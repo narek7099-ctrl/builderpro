@@ -40,3 +40,5 @@ portal/port7.css
 portal/rev7.css
 portal/hodash.css
 portal/oneapp.css
+portal/calclaunch.css
+portal/type.css
