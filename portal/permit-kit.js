@@ -113,7 +113,7 @@
       }).join('') + '</ul>'
       + '<p class="pk-note"><span class="ms">info</span>Every city is different. Check the list against <a href="https://www.google.com/search?q=' + q + '" target="_blank" rel="noopener">' + esc(k.city || 'your city') + '\'s permit page</a> before you apply.</p>'
       + '<div class="pk-acts"><button type="button" class="pm-btn" onclick="bpPkPacket()"><span class="ms">picture_as_pdf</span>Make permit packet</button>'
-      + '<button type="button" class="pm-btn ghost" onclick="bpPkFill()"><span class="ms">auto_fix_high</span>Fill the city\'s form</button></div>'
+      + '<button type="button" class="pm-btn ghost" onclick="bpPkFill()"><span class="ms">auto_fix_high</span>Get & fill the city\'s form</button></div>'
       + '</section>';
   }
   window.bpPkSet = function (k, v) { var j = job(); if (!j) return; kit(j)[k] = String(v || '').trim(); save(); if (window.bpPermitsRender) bpPermitsRender(j); };
@@ -222,21 +222,81 @@
   window.bpPkFill = function () {
     F = null; Out = null; pkfClose();
     var j = job(), k = j ? kit(j) : {}, city = k.city || 'your city';
-    var q = encodeURIComponent((k.city || '') + ' building permit application pdf');
     var body = '<div class="pkf" id="pkf"><button type="button" class="pkf-x" onclick="bpPkFillClose()" aria-label="Close"><span class="ms">close</span></button>'
       + '<h3>Fill the city\'s form</h3>'
-      + '<ol class="pkf-steps"><li><b>Get the form.</b> Download the permit application from ' + esc(city) + '\'s website as a PDF. <a href="https://www.google.com/search?q=' + q + '" target="_blank" rel="noopener">Find ' + esc(city) + '\'s form</a></li>'
-      + '<li><b>Open it here.</b> BuilderPro suggests what goes in each box from this job and your company.</li>'
-      + '<li><b>Check it and save.</b> You look over every box before you save the filled form.</li></ol>'
-      + '<label class="pm-btn pkf-pick"><span class="ms">upload_file</span>Open the city\'s PDF'
-      + '<input type="file" id="pkf-file" accept="application/pdf,.pdf" onchange="bpPkFillPick(event)"></label>'
+      + '<div id="pkf-find" class="pkf-find"></div>'
+      + '<div class="pkf-own"><span>Have the form already?</span>'
+      + '<label class="pm-btn ghost pkf-pick"><span class="ms">upload_file</span>Open a PDF'
+      + '<input type="file" id="pkf-file" accept="application/pdf,.pdf" onchange="bpPkFillPick(event)"></label></div>'
       + '<div class="pkf-msg" id="pkf-msg" role="status"></div><div id="pkf-body"></div></div>';
     var host = document.getElementById('bpx') || document.body, o = document.createElement('div');
     o.className = 'bpx-modal pkf-ov'; o.id = 'pkf-ov';
     o.innerHTML = '<div class="bpx-modalcard">' + body + '</div>';
     o.addEventListener('click', function (e) { if (e.target === o) pkfClose(); });
     host.appendChild(o);
+    findForm(j);
   };
+
+  /* ------------------------------------------- find the city's form --- */
+  /* permit-form looks the city up in BuilderPro's shared library of city forms (or searches
+     the city's site once) and sends the PDF back, so the contractor never has to hunt for it */
+  var Found = null;
+  function kindName(k) { return ((KINDS.filter(function (x) { return x[0] === k; })[0]) || [0, 'this work'])[1]; }
+  function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+  function monthYear(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }); }
+  function findForm(j) {
+    var box = document.getElementById('pkf-find'); if (!box) return;
+    Found = null;
+    var k = j ? kit(j) : {}, city = (k.city || '').split(',')[0].trim();
+    var gq = 'https://www.google.com/search?q=' + encodeURIComponent((city || 'my city') + ' building permit application pdf');
+    var manual = function (lead) {
+      box.innerHTML = '<div class="pkf-card"><span class="ms">travel_explore</span><div><b>' + lead + '</b>'
+        + '<small>Download the permit application from the city\'s website, then open it below.</small></div></div>'
+        + '<div class="pkf-acts2"><a class="pm-btn" href="' + gq + '" target="_blank" rel="noopener"><span class="ms">open_in_new</span>Find ' + esc(city || 'the city') + '\'s form</a></div>';
+    };
+    if (!city) { manual('Add the job\'s city in Permit help and BuilderPro finds its form for you.'); return; }
+    var api = window.bpAuthApi, url = (window.BP_URL || '') + '/functions/v1/permit-form';
+    if (!api) { manual('Sign in to find ' + esc(city) + '\'s form automatically.'); return; }
+    box.innerHTML = '<div class="pkf-look"><span class="pkf-spin"></span><span>Finding ' + esc(city) + '\'s permit form for ' + esc(kindName(k.kind).toLowerCase()) + '…</span></div>';
+    Promise.resolve(api(url, { op: 'find', place: k.city, kind: k.kind, kindLabel: kindName(k.kind) })).then(function (d) {
+      if (!document.getElementById('pkf-find')) return;
+      d = d || {};
+      var who = esc(d.issuer || city), meta = [d.issuer ? esc(d.issuer) : '', host(d.pdf_url || d.page_url) ? esc(host(d.pdf_url || d.page_url)) : '', d.checked_at ? 'checked ' + monthYear(d.checked_at) : ''].filter(Boolean).join(' · ');
+      var note = d.note ? '<p class="pkf-note"><span class="ms">info</span>' + esc(d.note) + '</p>' : '';
+      var portal = d.portal_url ? '<a class="pm-btn ghost" href="' + esc(d.portal_url) + '" target="_blank" rel="noopener"><span class="ms">language</span>Apply online</a>' : '';
+      if (d.ok && d.status === 'found' && d.pdf_b64) {
+        var bin = atob(d.pdf_b64), u8 = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        var nm = (city + ' ' + (d.title || 'permit application')).replace(/[\\/:*?"<>|]+/g, ' ').trim();
+        Found = { name: nm + '.pdf', bytes: u8.buffer };
+        box.innerHTML = '<div class="pkf-card ok"><span class="ms">task</span><div><em>Found it</em><b>' + esc(d.title || 'Permit application') + '</b><small>' + meta + '</small></div></div>' + note
+          + '<div class="pkf-acts2"><button type="button" class="pm-btn" onclick="bpPkUseFound()"><span class="ms">auto_fix_high</span>Fill this form</button>'
+          + '<button type="button" class="pm-btn ghost" onclick="bpPkSaveBlank()"><span class="ms">download</span>Blank copy</button>' + portal + '</div>';
+        return;
+      }
+      if (d.ok && d.status === 'page_only' && d.page_url) {
+        box.innerHTML = '<div class="pkf-card"><span class="ms">public</span><div><b>' + who + ' keeps its forms on its own site</b><small>The city doesn\'t let apps download them. Open the page, save the ' + esc(kindName(k.kind).toLowerCase()) + ' application, then open it below.</small></div></div>' + note
+          + '<div class="pkf-acts2"><a class="pm-btn" href="' + esc(d.page_url) + '" target="_blank" rel="noopener"><span class="ms">open_in_new</span>Open ' + esc(city) + '\'s forms page</a>' + portal + '</div>';
+        return;
+      }
+      if (d.reason === 'busy') { manual('BuilderPro is busy looking up forms right now.'); return; }
+      manual('BuilderPro couldn\'t find ' + esc(city) + '\'s form automatically.');
+    }, function () { manual('Couldn\'t reach BuilderPro to find ' + esc(city) + '\'s form.'); });
+  }
+  window.bpPkUseFound = function () {
+    if (!Found) return;
+    var b0 = document.getElementById('pkf-body'); if (b0) b0.innerHTML = '';
+    say('Reading the form…');
+    readForm(Found.bytes.slice(0), Found.name).then(function () { var m = document.getElementById('pkf-msg'); if (m && m.scrollIntoView) m.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+  };
+  window.bpPkSaveBlank = function () {
+    if (!Found) return;
+    var blob = new Blob([Found.bytes], { type: 'application/pdf' }), file = null;
+    try { file = new File([blob], Found.name, { type: 'application/pdf' }); } catch (e) {}
+    if (file && isTouch() && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: Found.name }).catch(function () {}); return; }
+    saveBlob(blob, Found.name);
+  };
+  function isTouch() { return /iPad|iPhone|iPod|Android/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)); }
   function readBuf(file) {
     if (file.arrayBuffer) return file.arrayBuffer();
     return new Promise(function (ok, bad) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = function () { bad(new Error('Couldn’t open that file.')); }; r.readAsArrayBuffer(file); });
@@ -248,9 +308,11 @@
     var b0 = document.getElementById('pkf-body'); if (b0) b0.innerHTML = '';
     if (file.size > 15 * 1024 * 1024) { say('That PDF is over 15 MB. Use the city\'s application form on its own.', true); return; }
     say('Reading the form…');
-    readBuf(file).then(function (buf) {
-      return loadLib().then(function (L) { return L.PDFDocument.load(buf, { ignoreEncryption: true }).then(function (doc) { return { L: L, doc: doc, buf: buf }; }); });
-    }).then(function (x) {
+    readBuf(file).then(function (buf) { return readForm(buf, file.name); }, function (err) { say((err && err.message) || 'Couldn’t open that file.', true); });
+  };
+  function readForm(buf, name) {
+    return loadLib().then(function (L) { return L.PDFDocument.load(buf, { ignoreEncryption: true }).then(function (doc) { return { L: L, doc: doc, buf: buf }; }); })
+    .then(function (x) {
       if (x.doc.isEncrypted) { say('The city locked this PDF, so its boxes can\'t be filled here. Print it and fill it by hand, or ask the city for an unlocked copy.', true); return; }
       var form = x.doc.getForm();
       try { if (form.hasXFA && form.hasXFA()) form.deleteXFA(); } catch (eX) {}
@@ -263,12 +325,12 @@
         else if (!(fd instanceof L.PDFTextField)) return;   /* signatures and buttons stay as they are */
         out.push({ name: n, kind: kind, options: opts.slice(0, 40) });
       });
-      if (!out.length) { say('This PDF has no fill-in boxes, so it can\'t be filled here. Ask the city for the fillable version, or print it and use the permit packet.', true); return; }
-      F = { name: file.name, bytes: x.buf, fields: out.slice(0, 300), values: {} };
+      if (!out.length) { say('This form has no fill-in boxes, so BuilderPro can\'t type into it. Save a blank copy, print it and fill it by hand. The permit packet has every answer you need.', true); return; }
+      F = { name: name, bytes: x.buf, fields: out.slice(0, 300), values: {} };
       say('Found ' + out.length + ' boxes. Asking BuilderPro what goes in each one…');
       return suggest();
     }).catch(function (err) { say((err && err.message) || 'Couldn’t read that PDF.', true); });
-  };
+  }
   function suggest() {
     var j = job(); if (!j || !F) return;
     var api = window.bpAuthApi, url = (window.BP_URL || '') + '/functions/v1/permit-fill';
@@ -322,7 +384,7 @@
       Out = { name: name, blob: new Blob([bytes], { type: 'application/pdf' }) };
       var j = job(); if (j) { kit(j).checks.app = true; save(); }
       var file = null; try { file = new File([Out.blob], name, { type: 'application/pdf' }); } catch (eF) {}
-      var touch = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)) || /Android/.test(navigator.userAgent);
+      var touch = isTouch();
       if (touch && file && navigator.canShare && navigator.canShare({ files: [file] })) {
         /* the share sheet needs a fresh tap, so the button turns into "Save to Files" */
         Out.file = file;

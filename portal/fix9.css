@@ -148,6 +148,23 @@
 @top .pkf-steps li{margin:0 0 6px !important}
 @top .pkf-steps b{color:var(--ink) !important;font-weight:600 !important}
 @top .pkf-steps a{color:#006fff !important;font-weight:600 !important;white-space:nowrap !important}
+@top .pkf-find{display:block !important;margin:0 0 16px !important}
+@top .pkf-look{display:flex !important;align-items:center !important;gap:10px !important;padding:14px !important;border:1px solid var(--line) !important;background:var(--bg-2,#f6f8fb) !important;font-size:13.5px !important;color:var(--grey) !important}
+@top .pkf-spin{flex:none !important;width:16px !important;height:16px !important;border-radius:50% !important;border:2px solid #d6e4ff !important;border-top-color:#006fff !important;animation:cqSpin .7s linear infinite}
+@top .pkf-card{display:flex !important;align-items:flex-start !important;gap:12px !important;padding:14px !important;border:1px solid var(--line) !important;background:var(--card,#fff) !important}
+@top .pkf-card>.ms{flex:none !important;font-size:24px !important;color:#006fff !important}
+@top .pkf-card.ok{border-color:#bfeedd !important;background:#f1fbf7 !important}
+@top .pkf-card.ok>.ms{color:#0b8a66 !important}
+@top .pkf-card em{display:block !important;font-style:normal !important;font-size:11.5px !important;font-weight:700 !important;letter-spacing:.04em !important;text-transform:uppercase !important;color:#0b8a66 !important;margin-bottom:2px !important}
+@top .pkf-card b{display:block !important;font-size:14.5px !important;font-weight:650 !important;color:var(--ink) !important;line-height:1.3 !important}
+@top .pkf-card small{display:block !important;margin-top:3px !important;font-size:12.5px !important;line-height:1.45 !important;color:var(--grey) !important}
+@top .pkf-note{display:flex !important;gap:8px !important;align-items:flex-start !important;margin:8px 0 0 !important;font-size:12.5px !important;line-height:1.45 !important;color:var(--grey) !important}
+@top .pkf-note .ms{font-size:16px !important;color:#006fff !important;margin-top:1px !important}
+@top .pkf-acts2{display:flex !important;flex-wrap:wrap !important;gap:8px !important;margin-top:12px !important}
+@top .pkf-acts2 a.pm-btn{text-decoration:none !important}
+@top .pkf-own{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:10px !important;flex-wrap:wrap !important;padding-top:14px !important;border-top:1px solid var(--line) !important;font-size:13px !important;color:var(--grey) !important}
+@top.bpx-dark .pkf-card.ok{background:rgba(22,199,154,.1) !important;border-color:rgba(22,199,154,.35) !important}
+@top.bpx-dark .pkf-look{background:rgba(255,255,255,.04) !important}
 @top .pkf-pick{position:relative !important;overflow:hidden !important;cursor:pointer !important}
 @top .pkf-pick input{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;opacity:0 !important;cursor:pointer !important;font-size:0 !important}
 @top .pkf-msg{margin:10px 0 !important;font-size:13px !important;color:var(--grey) !important}
