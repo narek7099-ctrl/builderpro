@@ -33,3 +33,23 @@
 }
 /* "Choose payment plan" never pokes out of its row */
 @top .qb-ivr .qb-pchip{max-width:100% !important;overflow:hidden !important;white-space:nowrap !important;text-overflow:ellipsis !important}
+
+/* Crew and sub apps on a computer: the sidebar shows the person's initials where
+   the contractor sees the logo; a later rule made them dark on the dark sidebar. */
+@top .hl-acct-logo.ca-me{background:rgba(255,255,255,.14) !important;color:#fff !important;border-radius:50% !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22) !important}
+@top .hl-acct-logo.ca-me .ca-mei{font-size:14px !important;font-weight:700 !important;color:#fff !important;letter-spacing:.02em !important}
+
+/* iPad (and narrow computer windows) */
+@media (min-width:761px) and (max-width:1180px){
+  /* Settings: label above its box, so the boxes get the full width (the email was cut off) */
+  @top .st-row{grid-template-columns:minmax(0,1fr) !important;gap:8px !important}
+  @top .st-row .st-ctl{width:100% !important;max-width:none !important}
+}
+@media (min-width:761px){
+  /* Contacts and Employees tables: phone numbers on one line, long emails end in "…",
+     and the table scrolls sideways inside its card instead of losing its last column */
+  @top .bpx-cwrap{overflow-x:auto !important}
+  @top .bpx-ctable td.bpx-cmuted{white-space:nowrap !important}
+  @top .bpx-ctable td:first-child :is(b,strong){white-space:nowrap !important}
+  @top .bpx-ctable td.bpx-cmuted:nth-child(4){max-width:240px !important;overflow:hidden !important;text-overflow:ellipsis !important}
+}
