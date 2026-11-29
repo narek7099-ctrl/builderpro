@@ -105,3 +105,41 @@
 /* "Loading…" spots become placeholder bars (portal/ui-kit.js) */
 .bp-skw{display:flex !important;flex-direction:column !important;gap:9px !important;padding:6px 0 !important;text-align:left !important}
 .bp-skw .bp-skl{display:block !important;height:12px !important;margin:0 !important}
+
+/* Permit help: checklist, packet and city-form filler on a job's Permits tab (portal/permit-kit.js) */
+@top .pk{display:block !important}
+@top .pk-h{display:flex !important;align-items:flex-start !important;justify-content:space-between !important;gap:12px !important;margin-bottom:12px !important}
+@top .pk-sub{font-size:12.5px !important;line-height:1.45 !important;margin-top:2px !important}
+@top .pk-n{flex:none !important;font-size:12.5px !important;color:var(--grey) !important;white-space:nowrap !important}
+@top .pk-n b{color:var(--ink) !important;font-size:15px !important}
+@top .pk-row{display:grid !important;grid-template-columns:1fr 1fr !important;gap:10px !important;margin-bottom:12px !important}
+@top .pk-f{display:block !important;margin:0 !important}
+@top .pk-f>span{display:block !important;font-size:12px !important;font-weight:600 !important;color:var(--grey) !important;margin-bottom:4px !important}
+@top .pk-f input,@top .pk-f select{width:100% !important;height:40px !important;box-sizing:border-box !important}
+@top .pk-bar{height:6px !important;background:var(--line-2,#eef1f5) !important;margin:0 0 10px !important;overflow:hidden !important}
+@top .pk-bar i{display:block !important;height:100% !important;background:#16C79A !important;transition:width .3s ease}
+@top .pk-list{list-style:none !important;margin:0 !important;padding:0 !important;border:1px solid var(--line) !important}
+@top .pk-list li{margin:0 !important;padding:0 !important;border-bottom:1px solid var(--line) !important}
+@top .pk-list li:last-child{border-bottom:0 !important}
+@top .pk-list label{display:flex !important;align-items:flex-start !important;gap:10px !important;padding:10px 12px !important;margin:0 !important;cursor:pointer !important;font-weight:400 !important}
+@top .pk-list input{flex:none !important;width:18px !important;height:18px !important;margin:1px 0 0 !important;accent-color:#16C79A}
+@top .pk-list b{display:block !important;font-size:13.5px !important;font-weight:600 !important;color:var(--ink) !important}
+@top .pk-list li.on b{color:var(--grey) !important}
+@top .pk-list small{display:block !important;font-size:12px !important;color:var(--grey) !important;margin-top:1px !important}
+@top .pk-auto{display:inline-block !important;margin-top:3px !important;padding:1px 7px !important;font-style:normal !important;font-size:11px !important;font-weight:600 !important;color:#0b6b52 !important;background:#e8f8f2 !important}
+@top .pk-note{display:flex !important;gap:8px !important;align-items:flex-start !important;margin:12px 0 0 !important;font-size:12.5px !important;color:var(--grey) !important;line-height:1.45 !important}
+@top .pk-note .ms{font-size:17px !important;color:#006fff !important}
+@top .pk-note a{color:#006fff !important;font-weight:600 !important}
+@top .pk-acts{display:flex !important;gap:8px !important;flex-wrap:wrap !important;margin-top:12px !important}
+@top .pk-acts .pm-btn{flex:1 1 200px !important;justify-content:center !important}
+@top .pkf .bpx-sub{margin:4px 0 14px !important}
+@top .pkf-msg{margin:10px 0 !important;font-size:13px !important;color:var(--grey) !important}
+@top .pkf-msg.bad{color:#b42318 !important}
+@top .pkf-list{max-height:52vh !important;overflow:auto !important;border:1px solid var(--line) !important}
+@top .pkf-row{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) !important;gap:10px !important;align-items:center !important;padding:8px 10px !important;margin:0 !important;border-bottom:1px solid var(--line) !important;font-weight:400 !important}
+@top .pkf-row>span{font-size:12px !important;color:var(--grey) !important;word-break:break-word !important}
+@top .pkf-row input:not([type=checkbox]),@top .pkf-row select{width:100% !important;height:36px !important;box-sizing:border-box !important}
+@top .pkf-row input[type=checkbox]{justify-self:start !important;width:18px !important;height:18px !important}
+@top .pkf-row.got input:not([type=checkbox]),@top .pkf-row.got select{background:#eaf3ff !important;border-color:#b3d0f5 !important}
+@top .pkf-acts{display:flex !important;justify-content:flex-end !important;gap:8px !important;margin-top:12px !important}
+@media (max-width:560px){@top .pk-row{grid-template-columns:1fr !important}@top .pkf-row{grid-template-columns:1fr !important;gap:4px !important}}
