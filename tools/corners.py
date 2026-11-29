@@ -14,7 +14,7 @@ changes the value:
 """
 import re
 
-NOT = 'html:not([data-bpcorner=round])'
+NOT = 'html:not([data-bpcorner=round]):not(:has(>body.bp-home))'  # homeowner pages stay rounded
 RAD = re.compile(r'^(border(?:-(?:top|bottom)-(?:left|right))?-radius)$')
 
 

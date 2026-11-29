@@ -545,3 +545,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-11-29 tracker renamed to embed/bp.js + bp-in endpoint; security tidy; RLS (select ...) wrap on 179 policies (backup in bp_backup.policies_20261129) + 12 FK indexes: restore to c4f2cd7
 - 2026-11-29 smaller text, Geist font, Calculators launcher: restore to 3620f03
 - 2026-11-29 sharp corners by default (Appearance > Corners for rounded): restore to baaa7b8
+- 2026-11-29 homeowner pages keep rounded corners: restore to b080e99

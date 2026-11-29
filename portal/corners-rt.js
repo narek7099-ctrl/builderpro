@@ -7,7 +7,7 @@
    the width/height the rule sets) and tiny radii (2px and under) stay. */
 (function () {
   'use strict';
-  var NOT = 'html:not([data-bpcorner=round])';
+  var NOT = 'html:not([data-bpcorner=round]):not(:has(>body.bp-home))'; /* homeowner pages stay rounded */
   var PROPS = ['border-radius', 'border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius'];
   var out = document.createElement('style'); out.id = 'bpCornersRt';
   var seen = typeof WeakSet === 'function' ? new WeakSet() : null;
