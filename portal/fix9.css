@@ -78,3 +78,13 @@
 @top.bp-m .pm-lic{display:flex !important;flex-wrap:wrap !important;align-items:flex-start !important;gap:10px 12px !important}
 @top.bp-m .pm-lic>div{flex:1 1 200px !important;min-width:0 !important}
 @top.bp-m .pm-lic>.pm-btn{flex:1 1 100% !important;justify-content:center !important;min-height:44px !important}
+
+/* Marked / in-progress jobs (2026-11-29): a job with its own photos is a picture card; one without
+   photos is a plain row like the Active jobs list (portal/dash.js projMixed, portal/mobile.js, app.html bpPjGrid) */
+@top.bp-m #bpxViewArea .h6-job.h6-row{align-items:center !important;padding:14px 16px !important}
+@top.bp-m #bpxViewArea .h6-job.h6-row .h6-jb{padding:0 !important}
+@top.bp-m #bpxViewArea .h6-job.h6-row .h6-bar{margin:10px 0 0 !important}
+@top.bp-m #bpxViewArea .h6-av{display:grid !important;place-items:center !important;flex:none !important;width:46px !important;height:46px !important;background:var(--blue-l,#e8f1ff) !important;color:#006fff !important;font-size:15px !important;font-weight:700 !important;letter-spacing:.02em !important}
+@top .dash-projs .pjl.pj-rows{border:1px solid var(--line) !important;background:var(--card,#fff) !important}
+@top .dash-projs .pjl.pj-rows.after{margin-top:14px !important}
+@top .pj-picrow{margin:0 0 14px !important}

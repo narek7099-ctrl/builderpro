@@ -362,8 +362,13 @@
       var est = +j.estimate || 0, got1 = +j.collected || 0, left = Math.max(est - got1, 0);
       var ph = j.plan && j.plan.phases && j.plan.phases.length ? j.plan.phases : null, dn = ph ? ph.filter(function (x) { return x.doneAt; }).length : 0;
       var wk = ph ? Math.round(dn / ph.length * 100) : (est ? Math.min(100, Math.round(got1 / est * 100)) : 0), nxt = ph ? ph.filter(function (x) { return !x.doneAt; })[0] : null;
-      var img = (j.photos && j.photos[0]) || '', pic = img ? (window.bpPF && bpPF.img ? bpPF.img(img, 'alt="" loading="lazy"') : '<img src="' + esc(img) + '" alt="" loading="lazy">') : (window.bpCover ? '<img src="' + bpCover(j, 0) + '" alt="" loading="lazy">' : '');
-      return '<button type="button" class="h6-job" onclick="bpProjOpen&&bpProjOpen(\'' + esc(j.id) + '\')"><span class="h6-pic">' + pic + '<span class="h6-pct">' + wk + '%</span></span>'
+      /* 2026-11-29: a job with its own photos shows as a picture card; without any it is a
+         plain row with the customer's initials (no stock picture standing in for theirs) */
+      var img = (j.photos && j.photos[0]) || '', pic = img ? (window.bpPF && bpPF.img ? bpPF.img(img, 'alt="" loading="lazy"') : '<img src="' + esc(img) + '" alt="" loading="lazy">') : '';
+      var ini = String(j.name || 'P').replace(/\([^)]*\)/g, ' ').trim().split(/\s+/).filter(Boolean).map(function (w) { return w.charAt(0); });
+      ini = ((ini[0] || 'P') + (ini.length > 1 ? ini[ini.length - 1] : '')).toUpperCase();
+      return '<button type="button" class="h6-job' + (img ? '' : ' h6-row') + '" onclick="bpProjOpen&&bpProjOpen(\'' + esc(j.id) + '\')">'
+        + (img ? '<span class="h6-pic">' + pic + '<span class="h6-pct">' + wk + '%</span></span>' : '<span class="h6-av">' + esc(ini) + '</span>')
         + '<span class="h6-jb"><b>' + esc(j.name || 'Project') + '</b><small>' + esc(j.title || 'Job') + '</small>'
         + '<span class="h6-bar"><i style="width:' + wk + '%"></i></span>'
         + '<span class="h6-jf"><span>' + (nxt ? 'Next: ' + esc(nxt.name) : ph ? 'All phases done' : (est ? Math.round(got1 / est * 100) + '% paid' : '')) + '</span><b>' + (left ? money(left) + ' left' : 'Paid') + '</b></span></span></button>';

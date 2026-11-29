@@ -116,7 +116,7 @@
        or four get photo cards. No empty columns either way. */
     var shown = jobs.slice(0, 4);
     return '<div class="dash-projs"><div class="dash-sec"><h3>' + (shown.some(function (j) { return j.starred; }) ? 'Marked jobs' : 'Jobs in motion') + '</h3><button class="bpx-linkbtn" onclick="bpNav(\'activejobs\')">'
-      + (jobs.length > shown.length ? 'All ' + jobs.length + ' jobs' : 'All jobs') + '</button></div>' + projCards(shown, crew) + '</div>';
+      + (jobs.length > shown.length ? 'All ' + jobs.length + ' jobs' : 'All jobs') + '</button></div>' + projMixed(shown, crew) + '</div>';
   }
   /* No photo yet: a soft tile that says what kind of job it is, rather
      than a big gray box apologizing for a missing picture. */
@@ -177,6 +177,16 @@
   }
 
   window.bpProjCards = projCards;
+  /* 2026-11-29: jobs with their own photos as picture cards; jobs without photos as plain
+     rows (the Active jobs list's row), so no stock picture stands in for the customer's job.
+     Adding a photo to a job turns its row into a card. */
+  function hasPics(j) { return !!(j.photos && j.photos.length); }
+  function projMixed(shown, crew) {
+    var pics = shown.filter(hasPics), rest = shown.filter(function (j) { return !hasPics(j); });
+    return (pics.length ? projCards(pics, crew) : '')
+      + (rest.length ? '<div class="pjl pj-rows' + (pics.length ? ' after' : '') + '">' + rest.map(function (j) { return window.bpPjRow ? bpPjRow(j) : ''; }).join('') + '</div>' : '');
+  }
+  window.bpProjMixed = projMixed;
 
   /* ---------- the period the money figures cover; the owner picks ---------- */
   var PERIODS = [['month', 'This month'], ['6m', '6 months'], ['1y', '1 year']];
