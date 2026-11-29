@@ -1,0 +1,35 @@
+/* ==================================================================
+   Clean-up pass, 2026-11-29 (owner's screenshots from an iPad and a sweep
+   of the contractor, crew and sub apps on phone, iPad and computer).
+   "@top" is expanded in site/assemble.py.
+   ================================================================== */
+
+/* Project sheet → More: on a computer or iPad each item stacked its icon over a
+   centered label (portal/pjs.css is phone-only, and nothing laid the menu out
+   from 761px up once it moved out of the tab row). One row per item. */
+@media (min-width:761px){
+  @top .pjs-menu .pjs-tab{display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:flex-start !important;gap:10px !important;width:100% !important;height:40px !important;padding:0 10px !important;text-align:left !important;font-size:13.5px !important;font-weight:500 !important;white-space:nowrap !important}
+  @top .pjs-menu .pjs-tab .ms{display:grid !important;place-items:center !important;flex:0 0 28px !important;width:28px !important;height:28px !important;margin:0 !important;font-size:17px !important;color:#006fff !important;background:rgba(0,111,255,.08) !important}
+  @top .pjs-menu .pjs-tab .pjs-tl{flex:1 1 auto !important;text-align:left !important}
+  @top .pjs-menu .pjs-tab .pjs-n{margin-left:auto !important}
+  @top .pjs-menu .pjs-tab .pjs-n:empty{display:none !important}
+  @top .pjs-menu{min-width:220px !important;padding:6px !important}
+  @top .pjs-menu .pjs-menu-h{padding:6px 10px 4px !important}
+}
+
+/* Finances → Invoices, "Ready to invoice": the row grid had six columns for five
+   cells, so the three buttons slid over the amount on an iPad. */
+@media (min-width:821px){
+  @top .pjl-r.qb-ivr{grid-template-columns:40px minmax(0,1fr) auto minmax(84px,auto) auto !important}
+  @top .qb-ivr .pjl-m{text-align:right !important;align-items:flex-end !important}
+}
+
+/* Sticky tab bars (Leads, Finances, Jobs...) on a computer or iPad: only the
+   tabs themselves had a background, so cards scrolling up showed through beside
+   them. A band of page color the full width of the page, painted as a clipped
+   shadow so it never makes the page scroll sideways. */
+@media (min-width:761px){
+  @top:not(.bp-m) .hl-tabs.has-slide{box-shadow:0 0 0 100vw var(--bg,#f4f6f9) !important;clip-path:inset(-10px -100vw -10px -100vw) !important}
+}
+/* "Choose payment plan" never pokes out of its row */
+@top .qb-ivr .qb-pchip{max-width:100% !important;overflow:hidden !important;white-space:nowrap !important;text-overflow:ellipsis !important}
