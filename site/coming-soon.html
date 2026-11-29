@@ -35,10 +35,11 @@ h1{font-family:'General Sans',Geist,sans-serif;font-size:clamp(76px,11vw,144px);
 .sub{font-family:'General Sans',Geist,sans-serif;font-size:clamp(22px,2.4vw,30px);line-height:1.2;font-weight:600;letter-spacing:-.02em;color:var(--navy);margin:0 0 14px;max-width:560px}
 h1 span{color:var(--blue);display:block}
 .lead{font-size:18px;line-height:1.55;color:var(--grey);max-width:520px;margin:0 0 28px}
-.call{display:inline-flex;align-items:center;gap:14px;padding:14px 22px 14px 14px;border-radius:18px;background:var(--navy);color:#fff;text-decoration:none;box-shadow:0 14px 30px -14px rgba(0,21,48,.55)}
-.call .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--navy)}
-.call small{display:block;font-size:12.5px;color:rgba(255,255,255,.7);letter-spacing:.02em}
-.call b{display:block;font-family:'General Sans',Geist,sans-serif;font-size:22px;font-weight:700;letter-spacing:.01em}
+.call{display:inline-flex;align-items:center;gap:16px;padding:0;background:none;color:var(--navy);text-decoration:none}
+.call:hover b{color:var(--blue)}
+.call .ic{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;background:var(--mint);color:#fff;box-shadow:0 10px 24px -10px rgba(22,199,154,.8)}
+.call small{display:block;font-size:13px;font-weight:600;color:var(--grey);letter-spacing:.06em;text-transform:uppercase}
+.call b{display:block;font-family:'General Sans',Geist,sans-serif;font-size:clamp(32px,3.6vw,44px);line-height:1.05;font-weight:600;letter-spacing:-.01em;color:var(--navy);transition:color .15s}
 .alt{margin:14px 0 0;font-size:14px;color:var(--grey)}
 .alt a{color:var(--blue);font-weight:600;text-decoration:none}
 .card{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 30px 60px -30px rgba(0,21,48,.28);backdrop-filter:blur(10px)}
