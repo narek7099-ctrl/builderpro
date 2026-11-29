@@ -53,3 +53,19 @@
   @top .bpx-ctable td:first-child :is(b,strong){white-space:nowrap !important}
   @top .bpx-ctable td.bpx-cmuted:nth-child(4){max-width:240px !important;overflow:hidden !important;text-overflow:ellipsis !important}
 }
+
+/* Phone: date and time boxes (Schedule → Start time / End time, and every other
+   one). iPhone drew them taller than the other boxes, with the time stuck at the
+   top and a second shade behind it. Same height and look as the text boxes. */
+@top.bp-m :is(input[type=time],input[type=date],input[type=datetime-local],input[type=month]){-webkit-appearance:none !important;appearance:none !important;display:block !important;width:100% !important;height:48px !important;min-height:48px !important;margin:0 !important;padding:0 14px !important;line-height:46px !important;box-sizing:border-box !important;border:1px solid var(--line) !important;background:var(--soft,#f4f6f9) !important;background-image:none !important;color:var(--ink) !important;font-size:16px !important;text-align:left !important}
+@top.bp-m :is(input[type=time],input[type=date],input[type=datetime-local],input[type=month])::-webkit-date-and-time-value{margin:0 !important;text-align:left !important;line-height:46px !important;min-height:46px !important}
+@top.bp-m :is(input[type=time],input[type=date])::-webkit-datetime-edit{padding:0 !important;line-height:46px !important}
+@top.bp-m label+:is(input[type=time],input[type=date]){margin-top:6px !important}
+
+/* Phone calendar: the Today / + / crew row ran off the left edge. One row that
+   fits: Today and + keep their size, the crew picker takes what is left. */
+@top.bp-m .cal-acts{display:flex !important;flex-wrap:nowrap !important;align-items:center !important;justify-content:flex-start !important;flex:1 1 100% !important;width:100% !important;max-width:100% !important;min-width:0 !important;gap:8px !important;margin:0 !important;padding:0 !important;overflow:visible !important;order:2}
+@top.bp-m .cal-acts>*{flex:0 0 auto !important}
+@top.bp-m .cal-acts .cal-crewsel{order:0 !important;flex:1 1 0 !important;width:auto !important;min-width:0 !important;max-width:none !important;height:44px !important;margin:0 !important}
+@top.bp-m .cal-top{display:flex !important;flex-wrap:wrap !important;gap:10px !important;min-width:0 !important}
+@top.bp-m .cal-top>*{min-width:0 !important;max-width:100% !important}

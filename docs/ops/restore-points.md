@@ -549,3 +549,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-11-29 cleanup pass 1 (More menu, Lead stats padding, invoice rows, sticky tabs, square pills) + Archivo titles: restore to 90db130
 - 2026-11-29 cleanup pass 2 (phone project sheet square, crew/sub sidebar initials, iPad settings/tables): restore to a348631
 - 2026-11-29 pills square, circles only for square boxes: restore to 2b52441
+- 2026-11-29 clock-in + sign-in stay round; phone time boxes; phone calendar toolbar: restore to c16b0f9
