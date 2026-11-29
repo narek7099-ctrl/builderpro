@@ -69,3 +69,12 @@
 @top.bp-m .cal-acts .cal-crewsel{order:0 !important;flex:1 1 0 !important;width:auto !important;min-width:0 !important;max-width:none !important;height:44px !important;margin:0 !important}
 @top.bp-m .cal-top{display:flex !important;flex-wrap:wrap !important;gap:10px !important;min-width:0 !important}
 @top.bp-m .cal-top>*{min-width:0 !important;max-width:100% !important}
+
+/* Phone project sheet → Materials: the search magnifier sat on the first letter
+   (a broader phone input rule took the box's left padding away) */
+@top#bpx.bp-m .pjs-body .ml-add .ml-q,@top#bpx.bp-m .ml-add>input.ml-q{padding-left:40px !important}
+/* Phone project sheet → Permits: "No company license on file" was squeezed into a
+   thin column between its icon and button; the button goes under the text */
+@top.bp-m .pm-lic{display:flex !important;flex-wrap:wrap !important;align-items:flex-start !important;gap:10px 12px !important}
+@top.bp-m .pm-lic>div{flex:1 1 200px !important;min-width:0 !important}
+@top.bp-m .pm-lic>.pm-btn{flex:1 1 100% !important;justify-content:center !important;min-height:44px !important}
