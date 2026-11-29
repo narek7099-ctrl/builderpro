@@ -43,8 +43,9 @@
       if (r.cssRules && r.media) { var sub = copy(r.cssRules); if (sub) txt += '@media ' + r.media.mediaText + '{' + sub + '}'; continue; }
       if (r.cssRules && r.conditionText != null && !r.selectorText) { var s2 = copy(r.cssRules); if (s2) txt += '@supports ' + r.conditionText + '{' + s2 + '}'; continue; }
       if (!r.selectorText || !r.style) continue;
-      var st = r.style, dims = ['width', 'height', 'min-width', 'min-height'].map(function (k) { return px(st.getPropertyValue(k)); }).filter(function (x) { return x; });
-      var half = dims.length ? Math.min.apply(null, dims) / 2 : null, decl = [];
+      var st = r.style, w = px(st.getPropertyValue('width')) || px(st.getPropertyValue('min-width')), h = px(st.getPropertyValue('height')) || px(st.getPropertyValue('min-height'));
+      /* a circle only when the rule makes the box square; a pill (height alone) goes square */
+      var half = (w && h && Math.abs(w - h) <= 2) ? Math.min(w, h) / 2 : null, decl = [];
       PROPS.forEach(function (k) {
         var v = st.getPropertyValue(k); if (!v) return;
         var s = sharpen(v, half); if (s != null) decl.push(k + ':' + s + (st.getPropertyPriority(k) ? ' !important' : ''));
