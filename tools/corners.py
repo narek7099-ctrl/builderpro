@@ -144,9 +144,11 @@ def copies(items):
         props = {}
         for d in decls:
             k, v = d.split(':', 1); props[k.strip().lower()] = v.strip()
-        dims = [px(props[k].replace('!important', '')) for k in ('width', 'height', 'min-width', 'min-height') if k in props]
-        dims = [x for x in dims if x]
-        half = min(dims) / 2 if dims else None
+        # a circle only when the rule makes the box square (same width and height);
+        # a pill sets a height alone, and goes square
+        g = lambda k: px(props[k].replace('!important', '')) if k in props else None
+        w, h = g('width') or g('min-width'), g('height') or g('min-height')
+        half = min(w, h) / 2 if (w and h and abs(w - h) <= 2) else None
         new = []
         for d in decls:
             k, v = d.split(':', 1); k = k.strip().lower()
