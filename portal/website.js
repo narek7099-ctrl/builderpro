@@ -1,9 +1,9 @@
 /* Marketing → Website: traffic on the contractor's OWN website.
 
-   The owner copies a one-line snippet (embed/track.js?u=<owner id>) into
+   The owner copies a one-line snippet (embed/bp.js?u=<owner id>) into
    their site's <head>. It batches page views, time on page and conversions
    (BuilderPro tool opened / completed / lead, tel: and mailto: taps, form
-   submits) to the site-track edge function, which writes public.site_events.
+   submits) to the bp-in edge function (site-track before 2026-11-29), which writes public.site_events.
    This page reads those rows back under RLS and draws them with the portal's
    chart kit (portal/charts.js).
 
@@ -13,7 +13,7 @@
 (function () {
   'use strict';
   var SITE = 'https://builderpro-os.com';
-  var VERIFY_URL = 'https://ttzwzouhiwdwamuimhpo.supabase.co/functions/v1/site-track';
+  var VERIFY_URL = 'https://ttzwzouhiwdwamuimhpo.supabase.co/functions/v1/bp-in';
   var DAY = 864e5;
   var esc = function (s) { return window.bpEsc ? bpEsc(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var $ = function (id) { return document.getElementById(id); };
@@ -61,7 +61,7 @@
   ];
 
   function snippet() {
-    return '<script async src="' + SITE + '/embed/track.js?u=' + (W.uid || 'YOUR-ACCOUNT-ID') + '"></' + 'script>';
+    return '<script async src="' + SITE + '/embed/bp.js?u=' + (W.uid || 'YOUR-ACCOUNT-ID') + '"></' + 'script>';
   }
 
   /* ---------------- data ---------------- */
