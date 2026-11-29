@@ -64,6 +64,18 @@ def build():
     # the stand-ins go right before the first marketing script that needs them
     k = s.index('<script>\n/* ---- basics ---- */')
     s = s[:k] + STANDINS.replace('__ANON__', anon) + s[k:]
+    # Coming soon (2026-11-29): while site/COMING_SOON exists, the homepage is
+    # site/coming-soon.html (customer and sign-in links still go on to the app),
+    # and the full homepage is kept at /preview.html, out of search results.
+    if os.path.exists(os.path.join(ROOT, 'site', 'COMING_SOON')):
+        full = s.replace('<head>\n', '<head>\n<meta name="robots" content="noindex">\n', 1)
+        io.open(os.path.join(ROOT, 'preview.html'), 'w', encoding='utf-8').write(full)
+        soon = io.open(os.path.join(ROOT, 'site', 'coming-soon.html'), encoding='utf-8').read()
+        assert '<head>\n' in soon
+        s = soon.replace('<head>\n', '<head>\n' + FORWARD, 1)
+        print('index.html: COMING SOON page (full homepage kept at preview.html)')
+    elif os.path.exists(os.path.join(ROOT, 'preview.html')):
+        os.remove(os.path.join(ROOT, 'preview.html'))
     io.open(OUT, 'w', encoding='utf-8').write(s)
     return n, len(s)
 

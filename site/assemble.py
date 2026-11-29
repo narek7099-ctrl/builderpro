@@ -117,3 +117,4 @@ print('assembled:', len(html), 'bytes, version', VER)
 import runpy
 runpy.run_path(str(ROOT / 'tools' / 'build-home.py'), run_name='__main__')
 runpy.run_path(str(ROOT / 'tools' / 'seo.py'), run_name='__main__')
+runpy.run_path(str(ROOT / 'tools' / 'coming_soon.py'), run_name='__main__')
