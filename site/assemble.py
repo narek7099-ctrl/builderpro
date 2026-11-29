@@ -101,6 +101,9 @@ for f in files:
     src = re.sub(r'@top(?=[\s.:#\[])', '#bpx' * 18, src)
     parts.append('/* ' + f + ' */\n' + squeeze(src))
 bundle = '\n'.join(parts) + '\n'
+# sharp corners unless Settings -> Appearance says Rounded (tools/corners.py)
+import sys as _sys; _sys.path.insert(0, str(ROOT / 'tools')); import corners as _corners
+bundle += _corners.build(bundle + '\n'.join(re.findall(r'<style[^>]*>(.*?)</style>', html, flags=re.S)))
 (ROOT / 'portal' / 'app.css').write_text(bundle, encoding='utf-8')
 h = hashlib.sha1(bundle.encode('utf-8')).hexdigest()[:10]
 html, n = re.subn(r'<link rel="stylesheet" href="portal/app\.css(\?v=[^"]*)?" data-bundle>', '<link rel="stylesheet" href="portal/app.css?v=%s" data-bundle>' % h, html)
