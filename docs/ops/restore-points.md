@@ -553,3 +553,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-11-29 phone materials search + permits license notice: restore to b24cbe8
 - 2026-11-29 website COMING SOON on (delete site/COMING_SOON + assemble to undo; full homepage at /preview.html): restore to 8a1cc54
 - 2026-11-29 coming-soon headline bigger: restore to 5be382f
+- 2026-11-29 coming-soon number out of the box: restore to 44fcf73
