@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#eef1f5);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#d9dee6);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261129-pj1">
-<link rel="stylesheet" href="site/present.css?v=20261129-pj1">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261129-pj1"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261129-u1">
+<link rel="stylesheet" href="site/present.css?v=20261129-u1">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261129-u1"}}</script>
 
 
 <style id="bpi-icons">
@@ -4843,9 +4843,11 @@ function bpCalUnsched(){
   };
   window.bpNoteDel=function(id){
     var n=bpNotesGet().filter(function(x){return x.id===id;})[0]; if(!n) return;
-    if(!bpAskDel('\u201c'+n.text.slice(0,60)+'\u201d','')) return;
+    /* gone at once, with a few seconds to undo (2026-11-29) */
     bpNotesCache(bpNotesGet().filter(function(x){return x.id!==id;})); bpDrawCalendar(); bpDaySheet(n.day);
-    if(window.BP_LIVE&&window.BP_SB&&!/^n\d/.test(id)) Promise.resolve(BP_SB.from('calendar_notes').delete().eq('id',id)).then(function(){},function(){});
+    var commit=function(){ if(window.BP_LIVE&&window.BP_SB&&!/^n\d/.test(id)) Promise.resolve(BP_SB.from('calendar_notes').delete().eq('id',id)).then(function(){},function(){}); };
+    if(!window.bpUndo){ commit(); return; }
+    bpUndo('Deleted \u201c'+n.text.slice(0,40)+'\u201d.',commit,function(){ var l=bpNotesGet(); l.push(n); bpNotesCache(l); bpDrawCalendar(); if(q('bpx-modal')) bpDaySheet(n.day); });
   };
   window.bpNoteOpen=function(day){ if(!day){ var t=new Date(); day=t.getFullYear()+'-'+(t.getMonth()<9?'0':'')+(t.getMonth()+1)+'-'+(t.getDate()<10?'0':'')+t.getDate(); } bpDaySheet(day,true); };
   /* everything on one day, and a place to add to it */
@@ -5565,10 +5567,24 @@ window.bpDeleteContact=async function(id){
   var c=bpFind(id);
   btn.disabled=true; btn.textContent='Deleting…';
   var fail=function(t){ msg.style.color='#dc2626'; msg.textContent=t||'Could not delete. Please try again.'; btn.disabled=false; btn.textContent='Delete'; };
-  try{
+  var del=async function(){
     var ok;
     if(c&&c.src==='bp'&&window.BP_SB){ var d=await BP_SB.from('contacts').delete().eq('id',id); ok=!d.error; }
     else { var res=await bpWrite({action:'delete',id:id}); ok=!!(res&&res.ok); }
+    return ok;
+  };
+  /* 2026-11-29: the contact leaves the list at once, with a few seconds to undo; the delete runs after */
+  if(window.bpUndo&&Array.isArray(window._bpContacts)){
+    var keep=window._bpContacts.slice();
+    window._bpContacts=keep.filter(function(x){ return x.id!==id; });
+    bpCloseModal(); if(window._bpCurView==='contacts') bpNav('contacts');
+    bpUndo('Deleted '+((c&&c.name)||'the contact')+'.',function(){
+      Promise.resolve(del()).then(function(ok){ if(!ok){ if(window.bpToast) bpToast('Couldn\u2019t delete '+((c&&c.name)||'the contact')+'. It\u2019s back in your list.','error'); if(window.bpLoadContacts) bpLoadContacts(); } },function(){ if(window.bpLoadContacts) bpLoadContacts(); });
+    },function(){ window._bpContacts=keep; if(window._bpCurView==='contacts') bpNav('contacts'); });
+    return;
+  }
+  try{
+    var ok=await del();
     if(!ok) return fail();
     msg.style.color='#087F61'; msg.textContent='Deleted.'; setTimeout(function(){ bpCloseModal(); bpLoadContacts(); },600);
   }catch(e){ fail(); }
@@ -8721,8 +8737,10 @@ window.bpSecOut=function(){
 window.bpFinDel=function(i){
   var fin=bpFinGet(), f=fin[i]; if(!f)return;
   var what=(f.note||f.category||'this entry')+' ('+bpMoneyFmt(+f.amount||0)+(f.recur?' '+BP_RECUR[f.recur].toLowerCase():'')+')';
-  if(!bpAskDel(what,f.recur?'This stops the recurring rule and removes every entry it created. Your totals and margin update straight away.':'Your totals and margin update straight away.'))return;
+  if(f.recur){ if(!bpAskDel(what,'This stops the recurring rule and removes every entry it created. Your totals and margin update straight away.'))return; fin.splice(i,1); bpFinSet(fin); bpFinances(); return; }
+  /* one entry: gone at once, with a few seconds to undo (2026-11-29) */
   fin.splice(i,1); bpFinSet(fin); bpFinances();
+  if(window.bpUndo) bpUndo('Deleted '+what+'.',null,function(){ var l=bpFinGet(); l.splice(Math.min(i,l.length),0,f); bpFinSet(l); if(window._bpCurView) bpNav(window._bpCurView); });
 };
 window.bpCsvLedger=function(){
   bpCsv('income-and-expenses',['Item','Category','Direction','Date','Amount'],(window._bpFinLedger||[]).map(function(x){
@@ -15333,7 +15351,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=40a0104824" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=366a016eaa" data-bundle>
 <script src="portal/team.js?v=20261115a"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
 <script src="portal/crew.js?v=20261128rt"></script>
@@ -15375,7 +15393,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/aiceo-map.js?v=20261128rt"></script>
 <script src="portal/mapstyle.js?v=20261128m2"></script>
 <script src="portal/installs.js?v=20261128eq"></script>
-<script src="portal/assets.js?v=20261128e2"></script>
+<script src="portal/assets.js?v=20261129u1"></script>
 <script src="portal/custlink.js?v=20261118f"></script>
 <script src="portal/hreview.js?v=20261127rv"></script>
 <script src="portal/bizreviews.js?v=20261127rv"></script>
@@ -15392,14 +15410,14 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261129-pj1"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261129-pj1"></script>
-<script src="site/vendor/SplitText.min.js?v=20261129-pj1"></script>
-<script src="site/site.js?v=20261129-pj1"></script>
-<script src="site/present.js?v=20261129-pj1"></script>
+<script src="site/vendor/gsap.min.js?v=20261129-u1"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261129-u1"></script>
+<script src="site/vendor/SplitText.min.js?v=20261129-u1"></script>
+<script src="site/site.js?v=20261129-u1"></script>
+<script src="site/present.js?v=20261129-u1"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<script src="portal/ui-kit.js?v=20261118f"></script>
+<script src="portal/ui-kit.js?v=20261129u1"></script>
 <script src="portal/slidetabs.js?v=20261117a"></script>
 <script src="portal/motion.js?v=20261118f"></script>
 <script src="portal/shell.js?v=20261127oa"></script>
