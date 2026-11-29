@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#eef1f5);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#d9dee6);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261129-trk">
-<link rel="stylesheet" href="site/present.css?v=20261129-trk">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261129-trk"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261129-tc3">
+<link rel="stylesheet" href="site/present.css?v=20261129-tc3">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261129-tc3"}}</script>
 
 
 <style id="bpi-icons">
@@ -2899,7 +2899,7 @@ function bpLogout(force){
   document.getElementById('bpxLogin').style.display='flex';if(window.bpLgStep)bpLgStep(1);
   document.getElementById('bpxPassword').value='';
 }
-var BPVIEWS={reviews:{t:'Reviews',s:'What your customers said about your work, and your replies.'},assets:{t:'Equipment',s:''},connections:{t:'Connections',s:''},aiteam:{t:'AI Team',s:''},crewdash:{t:'Home',s:''},crewclock:{t:'Time clock',s:''},crewhome:{t:'My crew',s:''},crewprojects:{t:'Jobs',s:''},crewid:{t:'My ID',s:''},crewmsgs:{t:'Messages',s:''},subjobs:{t:'Jobs',s:''},subinvoices:{t:'Invoices',s:''},subchanges:{t:'Change orders',s:''},subcomply:{t:'Compliance',s:''},subcompany:{t:'My company',s:''},subs:{t:'Subcontractors',s:''},routing:{t:'Driving routes',s:''},quote:{t:'Estimate',s:''},invoicebuilder:{t:'Invoice',s:''},teamchat:{t:'Team chat',s:''},dashboard:{t:'Dashboard',s:''},messaging:{t:'Texts',s:''},email:{t:'Email',s:''},contacts:{t:'Contacts',s:''},calendar:{t:'Calendar',s:''},closedeals:{t:'Close Deals',s:''},activejobs:{t:'Active jobs',s:''},installations:{t:'Installations',s:''},employees:{t:'Employees',s:''},finances:{t:'Finances',s:''},invoices:{t:'Invoices',s:''},estimates:{t:'Estimates',s:''},ledger:{t:'Income & expenses',s:''},finincome:{t:'Income',s:''},finexpenses:{t:'Expenses',s:''},finarchive:{t:'Tax years',s:''},payouts:{t:'Card payments',s:''},quickbooks:{t:'QuickBooks',s:''},checks:{t:'Lead stats',s:''},website:{t:'Website',s:''},automations:{t:'Automations',s:''},leadsources:{t:'Lead Sources',s:''},marketing:{t:'Ads & Listings',s:''},social:{t:'Social Media',s:''},competitors:{t:'Competitors',s:''},reputation:{t:'Reputation',s:''},supply:{t:'Order materials',s:''},supplyorders:{t:'Orders',s:''},matlists:{t:'Order lists',s:''},receipts:{t:'Receipts',s:''},prices:{t:'Prices',s:''},mattemplates:{t:'Templates',s:''},suppliers:{t:'Suppliers',s:''},calculator:{t:'My Calculators',s:''},customize:{t:'Customize',s:''},ai:{t:''+BP_AI_NAME+' AI',s:''},settings:{t:'Settings',s:''}};
+var BPVIEWS={reviews:{t:'Reviews',s:'What your customers said about your work, and your replies.'},assets:{t:'Equipment',s:''},connections:{t:'Connections',s:''},aiteam:{t:'AI Team',s:''},crewdash:{t:'Home',s:''},crewclock:{t:'Time clock',s:''},crewhome:{t:'My crew',s:''},crewprojects:{t:'Jobs',s:''},crewid:{t:'My ID',s:''},crewmsgs:{t:'Messages',s:''},subjobs:{t:'Jobs',s:''},subinvoices:{t:'Invoices',s:''},subchanges:{t:'Change orders',s:''},subcomply:{t:'Compliance',s:''},subcompany:{t:'My company',s:''},subs:{t:'Subcontractors',s:''},routing:{t:'Driving routes',s:''},quote:{t:'Estimate',s:''},invoicebuilder:{t:'Invoice',s:''},teamchat:{t:'Team chat',s:''},dashboard:{t:'Dashboard',s:''},messaging:{t:'Texts',s:''},email:{t:'Email',s:''},contacts:{t:'Contacts',s:''},calendar:{t:'Calendar',s:''},closedeals:{t:'Close Deals',s:''},activejobs:{t:'Active jobs',s:''},installations:{t:'Installations',s:''},employees:{t:'Employees',s:''},finances:{t:'Finances',s:''},invoices:{t:'Invoices',s:''},estimates:{t:'Estimates',s:''},ledger:{t:'Income & expenses',s:''},finincome:{t:'Income',s:''},finexpenses:{t:'Expenses',s:''},finarchive:{t:'Tax years',s:''},payouts:{t:'Card payments',s:''},quickbooks:{t:'QuickBooks',s:''},checks:{t:'Lead stats',s:''},website:{t:'Website',s:''},automations:{t:'Automations',s:''},leadsources:{t:'Lead Sources',s:''},marketing:{t:'Ads & Listings',s:''},social:{t:'Social Media',s:''},competitors:{t:'Competitors',s:''},reputation:{t:'Reputation',s:''},supply:{t:'Order materials',s:''},supplyorders:{t:'Orders',s:''},matlists:{t:'Order lists',s:''},receipts:{t:'Receipts',s:''},prices:{t:'Prices',s:''},mattemplates:{t:'Templates',s:''},suppliers:{t:'Suppliers',s:''},calculator:{t:'Calculators',s:''},customize:{t:'Customize',s:''},ai:{t:''+BP_AI_NAME+' AI',s:''},settings:{t:'Settings',s:''}};
 /* ---- sidebar: five branches, each a page or a group of pages ---- */
 var BP_ICO={
   dashboard:'<rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>',
@@ -13311,6 +13311,13 @@ function bpSettings(){
       +sec('notify','<div id="bpx-nt-host"></div>')
       +sec('appearance',
         row('Theme','Light and dark are both designed, not one dimmed. System follows your device.',themeSeg)
+        /* 2026-11-29: one font on computer and phone, and a smaller text size by default (portal/type.css) */
+        +row('Text size','Compact fits more on the screen. Larger is the old size.',(function(){ var cur='compact'; try{cur=localStorage.getItem('bpTextSize')==='large'?'large':'compact';}catch(e){}
+            return '<div class="bpx-jobtabs" id="bpx-text-seg">'+[['compact','Compact'],['large','Larger']].map(function(o2){
+              return '<button type="button" class="bpx-jt'+(cur===o2[0]?' on':'')+'" onclick="bpTypeSet(\'size\',\''+o2[0]+'\',this)">'+o2[1]+'</button>'; }).join('')+'</div>'; })())
+        +row('Font','Geist is the font on the BuilderPro website. Phone font is San Francisco on an iPhone.',(function(){ var cur='geist'; try{cur=localStorage.getItem('bpFont')||'geist';}catch(e){}
+            return '<div class="bpx-jobtabs" id="bpx-font-seg">'+[['geist','Geist'],['inter','Inter'],['system','Phone font']].map(function(o2){
+              return '<button type="button" class="bpx-jt'+(cur===o2[0]?' on':'')+'" style="font-family:'+(o2[0]==='geist'?'Geist':o2[0]==='inter'?'Inter':'-apple-system,system-ui')+',sans-serif" onclick="bpTypeSet(\'font\',\''+o2[0]+'\',this)">'+o2[1]+'</button>'; }).join('')+'</div>'; })())
         +row('Dashboard layout','Overview opens on the charts. Command center keeps your numbers and to-dos in a column on the right. Projects first leads with your jobs.',
           (function(){ var cur='overview'; try{cur=localStorage.getItem('bpDashLayout')||'overview';}catch(e){}
             return '<div class="bpx-jobtabs" id="bpx-dash-seg">'+[['overview','Overview'],['command','Command center'],['projects','Projects first']].map(function(o2){
@@ -15309,7 +15316,14 @@ window.bpRepCopy=function(text,btn){
 <!--/app-only-->
 </body>
 <!--app-only-->
-<link rel="stylesheet" href="portal/app.css?v=f054b1c0af" data-bundle>
+<script>/* text size and font chosen in Settings → Appearance (portal/type.css) */
+(function(){try{var d=document.documentElement,z=localStorage.getItem('bpTextSize'),f=localStorage.getItem('bpFont');if(z==='large')d.setAttribute('data-bptext','large');if(f==='inter'||f==='system')d.setAttribute('data-bpfont',f);}catch(e){}})();
+window.bpTypeSet=function(k,v,btn){var d=document.documentElement;try{localStorage.setItem(k==='size'?'bpTextSize':'bpFont',v);}catch(e){}
+  if(k==='size'){if(v==='large')d.setAttribute('data-bptext','large');else d.removeAttribute('data-bptext');}
+  else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
+  if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
+</script>
+<link rel="stylesheet" href="portal/app.css?v=a396e27519" data-bundle>
 <script src="portal/team.js?v=20261115a"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
 <script src="portal/crew.js?v=20261128rt"></script>
@@ -15363,14 +15377,15 @@ window.bpRepCopy=function(text,btn){
 <script src="portal/aibrain.js?v=20261118f"></script>
 <script src="portal/qr.js?v=20261001a"></script>
 <script src="portal/tools-share.js?v=20261114a"></script>
+<script src="portal/calclaunch.js?v=20261129c2"></script>
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261129-trk"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261129-trk"></script>
-<script src="site/vendor/SplitText.min.js?v=20261129-trk"></script>
-<script src="site/site.js?v=20261129-trk"></script>
-<script src="site/present.js?v=20261129-trk"></script>
+<script src="site/vendor/gsap.min.js?v=20261129-tc3"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261129-tc3"></script>
+<script src="site/vendor/SplitText.min.js?v=20261129-tc3"></script>
+<script src="site/site.js?v=20261129-tc3"></script>
+<script src="site/present.js?v=20261129-tc3"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261118f"></script>

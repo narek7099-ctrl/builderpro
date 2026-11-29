@@ -1,0 +1,65 @@
+/* ==================================================================
+   Type, 2026-11-29: one font on the computer and the phone, and a
+   smaller text size. The owner asked why the text was so big: the phone
+   used iPhone-sized large titles (34px) and 16-17px rows, and the
+   computer's headline numbers ran 26-34px. "Compact" (the default) takes
+   the biggest pieces down a step; "Larger" in Settings -> Appearance puts
+   the old sizes back (html[data-bptext=large] turns these rules off).
+
+   Font: Geist, the font on the BuilderPro website, everywhere in the app
+   (the computer was on Inter, the phone on the system font). Inter and
+   the phone's own font stay as choices (html[data-bpfont]).
+   "@top" is expanded in site/assemble.py; one more #bpx wins over m6.css.
+   ================================================================== */
+html:not([data-bpfont]) @top#bpx,html:not([data-bpfont]) @top#bpx.bp-m{--sans:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif !important}
+html[data-bpfont=inter] @top#bpx,html[data-bpfont=inter] @top#bpx.bp-m{--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif !important}
+html[data-bpfont=system] @top#bpx,html[data-bpfont=system] @top#bpx.bp-m{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif !important}
+
+/* ---------- phone ---------- */
+html:not([data-bptext=large]) @top#bpx.bp-m .bp-ltitle h2,html:not([data-bptext=large]) @top#bpx.bp-m .chm-hero h2{font-size:28px !important;font-weight:750 !important;letter-spacing:-.02em !important}
+html:not([data-bptext=large]) @top#bpx.bp-m #bpxViewArea .h6-hi h1{font-size:25px !important;font-weight:750 !important}
+html:not([data-bptext=large]) @top#bpx.bp-m #bpxViewArea .h6-big{font-size:32px !important;font-weight:750 !important}
+html:not([data-bptext=large]) @top#bpx.bp-m #bpxViewArea .h6-wh b,html:not([data-bptext=large]) @top#bpx.bp-m #bpxViewArea .h6-sh b{font-size:17px !important;font-weight:700 !important}
+html:not([data-bptext=large]) @top#bpx.bp-m #bpxViewArea .h6-day b{font-size:17px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m #bpxViewArea .h6-jb>b{font-size:15px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m #bpxViewArea .h6-evb b{font-size:14.5px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m #bpxViewArea .h6-free{font-size:14px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m #bpxViewArea .h6-ai .ms{font-size:23px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .st.st-menu .st-nav{min-height:50px !important;font-size:15px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .st.st-menu .st-nav .ms,html:not([data-bptext=large]) @top#bpx.bp-m .st-nav .ms{font-size:19px !important;width:22px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .st.st-menu .st-nav::after{font-size:19px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .hl-tab,html:not([data-bptext=large]) @top#bpx.bp-m .hl-tabs .hl-tab{font-size:14px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .hl-tab{min-height:44px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m #bpxViewArea .bpx-stat .val{font-size:21px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .cal-head .cal-month{font-size:17px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .pjs-hero h2,html:not([data-bptext=large]) @top#bpx.bp-m .pjs-hero .pjs-title{font-size:23px !important;font-weight:750 !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .pjs-job{font-size:14.5px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .pjs-stat b{font-size:15.5px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .pjs-ring b{font-size:14px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .pjs-h,html:not([data-bptext=large]) @top#bpx.bp-m .pjs-sec>label.pjs-h,html:not([data-bptext=large]) @top#bpx.bp-m .pjs-fh b{font-size:15px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .pjs-menu.pjs-menu-sheet .pjs-tab{height:48px !important;font-size:15px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .pjs-nav .pjs-nt{font-size:15px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .hr6-bt b,html:not([data-bptext=large]) @top#bpx.bp-m .pp6-amt b{font-size:17px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .hr6-tile b{font-size:19px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .cr6-t b,html:not([data-bptext=large]) @top#bpx.bp-m .hr6-empty b,html:not([data-bptext=large]) @top#bpx.bp-m .pjs-empty b{font-size:15.5px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .hr6-lh b,html:not([data-bptext=large]) @top#bpx.bp-m .hr6-rh b,html:not([data-bptext=large]) @top#bpx.bp-m .pp6-t b{font-size:15px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m #bpxViewArea .mj-amt{font-size:14.5px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .bp-mback .ms{font-size:30px !important}
+html:not([data-bptext=large]) @top#bpx.bp-m .st-back .ms{font-size:27px !important}
+
+/* ---------- computer ---------- */
+html:not([data-bptext=large]) @top#bpx:not(.bp-m) .db-kv,html:not([data-bptext=large]) @top#bpx:not(.bp-m) .cb .db-kv{font-size:26px !important}
+html:not([data-bptext=large]) @top#bpx:not(.bp-m) .hl-mv{font-size:22px !important}
+html:not([data-bptext=large]) @top#bpx:not(.bp-m) .hl-stack .hl-kv{font-size:24px !important}
+html:not([data-bptext=large]) @top#bpx:not(.bp-m) .d4-big{font-size:21px !important}
+html:not([data-bptext=large]) @top#bpx:not(.bp-m) #bpxViewArea .bpx-stat .val,html:not([data-bptext=large]) @top#bpx:not(.bp-m) .bpx-stat .val{font-size:24px !important}
+html:not([data-bptext=large]) @top#bpx:not(.bp-m) .st-head h2{font-size:16px !important}
+html:not([data-bptext=large]) @top#bpx:not(.bp-m) .st-nav{font-size:13px !important}
+html:not([data-bptext=large]) @top#bpx:not(.bp-m) .st-nav .ms{font-size:17px !important}
+html:not([data-bptext=large]) @top#bpx:not(.bp-m) .hl-tab{font-size:13.5px !important}
+html:not([data-bptext=large]) @top#bpx:not(.bp-m) .cal-head .cal-month{font-size:18px !important}
+html:not([data-bptext=large]) @top#bpx:not(.bp-m) .bpx-ptitle{font-size:15px !important}
+html:not([data-bptext=large]) @top#bpx:not(.bp-m) .pjs-hero h2,html:not([data-bptext=large]) @top#bpx:not(.bp-m) .pjs-hero .pjs-title{font-size:24px !important}
+html:not([data-bptext=large]) @top#bpx:not(.bp-m) .pjs-stat b{font-size:17px !important}
+html:not([data-bptext=large]) @top#bpx:not(.bp-m) .hr6-tile b{font-size:21px !important}
+html:not([data-bptext=large]) @top#bpx:not(.bp-m) .hr6-bt b,html:not([data-bptext=large]) @top#bpx:not(.bp-m) .pp6-amt b{font-size:18px !important}
