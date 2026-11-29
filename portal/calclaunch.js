@@ -38,21 +38,21 @@
   /* ---------- the cards ---------- */
   function home(area) {
     var tr = trade(), c = color();
-    area.innerHTML = '<div class="cl">'
-      + '<div class="cl-hd"><div class="cl-hd-t"><h2>Your calculators</h2>'
+    area.innerHTML = '<div class="cq">'
+      + '<div class="cq-hd"><div class="cq-hd-t"><h2>Your calculators</h2>'
       + '<p>Homeowners use these on your website to price a job, and each one who does lands in Leads. Set up for <b>' + esc(tr.name) + '</b>, from the trade in Business profile.</p></div>'
-      + '<button type="button" class="cl-btn alt" onclick="bpCustomize(\'calc\')"><span class="ms">tune</span>Edit prices &amp; look</button></div>'
-      + '<div class="cl-grid">' + tools().map(function (id) {
+      + '<button type="button" class="cq-btn alt" onclick="bpCustomize(\'calc\')"><span class="ms">tune</span>Edit prices &amp; look</button></div>'
+      + '<div class="cq-grid">' + tools().map(function (id) {
         var cp = window.bpToolCopy ? bpToolCopy(id, tr.id) : { h: NAME[id] };
-        return '<article class="cl-card" data-cl="' + id + '">'
-          + '<button type="button" class="cl-shot" style="--cl:' + c + '" onclick="bpCalcLaunch(\'' + id + '\')" aria-label="' + esc(BTN[id]) + '">'
-          + '<span class="cl-scr"><span class="cl-chip">' + esc(STEP[id]) + '</span><span class="cl-bar"><i></i></span>'
-          + '<span class="cl-h">' + esc(cp.h) + '</span><span class="cl-in"></span><span class="cl-go">Continue</span></span>'
-          + '<span class="cl-play"><span class="ms">play_arrow</span></span></button>'
-          + '<div class="cl-body"><div class="cl-t"><span class="cl-ic ms">' + ICO[id] + '</span><div><b>' + NAME[id] + '</b><small>' + esc(sub(id)) + '</small></div></div>'
-          + '<div class="cl-n" id="cl-n-' + id + '" hidden></div>'
-          + '<div class="cl-acts"><button type="button" class="cl-btn" onclick="bpCalcLaunch(\'' + id + '\')">' + BTN[id] + '</button>'
-          + '<button type="button" class="cl-btn alt" onclick="bpCalcLaunch(\'' + id + '\',1)"><span class="ms">ios_share</span>Share</button></div></div>'
+        return '<article class="cq-card" data-cl="' + id + '">'
+          + '<button type="button" class="cq-shot" style="--cq:' + c + '" onclick="bpCalcLaunch(\'' + id + '\')" aria-label="' + esc(BTN[id]) + '">'
+          + '<span class="cq-scr"><span class="cq-chip">' + esc(STEP[id]) + '</span><span class="cq-bar"><i></i></span>'
+          + '<span class="cq-h">' + esc(cp.h) + '</span><span class="cq-in"></span><span class="cq-go">Continue</span></span>'
+          + '<span class="cq-play"><span class="ms">play_arrow</span></span></button>'
+          + '<div class="cq-body"><div class="cq-t"><span class="cq-ic ms">' + ICO[id] + '</span><div><b>' + NAME[id] + '</b><small>' + esc(sub(id)) + '</small></div></div>'
+          + '<div class="cq-n" id="cq-n-' + id + '" hidden></div>'
+          + '<div class="cq-acts"><button type="button" class="cq-btn" onclick="bpCalcLaunch(\'' + id + '\')">' + BTN[id] + '</button>'
+          + '<button type="button" class="cq-btn alt" onclick="bpCalcLaunch(\'' + id + '\',1)"><span class="ms">ios_share</span>Share</button></div></div>'
           + '</article>';
       }).join('') + '</div></div>';
     counts();
@@ -63,7 +63,7 @@
     if (!(window.BP_LIVE && window.BP_SB)) return;
     var since = new Date(Date.now() - 30 * 864e5).toISOString();
     var put = function (id, n) {
-      var el = document.getElementById('cl-n-' + id); if (!el || n == null) return;
+      var el = document.getElementById('cq-n-' + id); if (!el || n == null) return;
       el.hidden = false; el.innerHTML = n ? '<b>' + n + '</b> lead' + (n === 1 ? '' : 's') + ' in the last 30 days' : 'No leads in the last 30 days yet';
       el.classList.toggle('on', !!n);
     };
@@ -79,24 +79,24 @@
   /* ---------- one calculator, loaded ---------- */
   function run(area, id, share) {
     var tr = trade();
-    area.innerHTML = '<div class="cl cl-on">'
-      + '<div class="cl-runbar"><button type="button" class="cl-back" onclick="bpCalcHome()"><span class="ms">arrow_back</span><span>All calculators</span></button>'
-      + '<div class="cl-runt"><span class="cl-ic ms">' + ICO[id] + '</span><div><b>' + NAME[id] + '</b><small>' + esc(tr.name) + ' · what homeowners see</small></div></div>'
-      + '<div class="cl-runacts"><button type="button" class="cl-btn alt" onclick="bpCalcFrameReload();bpCalcWatch()"><span class="ms">restart_alt</span>Restart</button>'
-      + '<button type="button" class="cl-btn alt" onclick="bpCustomize(\'calc\')"><span class="ms">tune</span>Edit prices &amp; look</button></div></div>'
-      + '<div class="bpt-layout"><div class="cl-stage"><div id="bpCalcPreviewBox" class="bpx-calc-frame"></div>'
-      + '<div class="cl-load" aria-live="polite"><span class="cl-spin"></span>Loading your ' + NAME[id].toLowerCase() + '…</div></div>'
+    area.innerHTML = '<div class="cq cq-on">'
+      + '<div class="cq-runbar"><button type="button" class="cq-back" onclick="bpCalcHome()"><span class="ms">arrow_back</span><span>All calculators</span></button>'
+      + '<div class="cq-runt"><span class="cq-ic ms">' + ICO[id] + '</span><div><b>' + NAME[id] + '</b><small>' + esc(tr.name) + ' · what homeowners see</small></div></div>'
+      + '<div class="cq-runacts"><button type="button" class="cq-btn alt" onclick="bpCalcFrameReload();bpCalcWatch()"><span class="ms">restart_alt</span>Restart</button>'
+      + '<button type="button" class="cq-btn alt" onclick="bpCustomize(\'calc\')"><span class="ms">tune</span>Edit prices &amp; look</button></div></div>'
+      + '<div class="bpt-layout"><div class="cq-stage"><div id="bpCalcPreviewBox" class="bpx-calc-frame"></div>'
+      + '<div class="cq-load" aria-live="polite"><span class="cq-spin"></span>Loading your ' + NAME[id].toLowerCase() + '…</div></div>'
       + (window.bpToolGetHtml ? bpToolGetHtml(id) : '') + '</div></div>';
     if (window.bpCalcFrameReload) bpCalcFrameReload();
     if (window.bpEmbedFill) bpEmbedFill();
     bpCalcWatch();
     /* start at the top: the page, and whichever box around the view scrolls */
     try { window.scrollTo(0, 0); for (var el = area; el; el = el.parentElement) if (el.scrollTop) el.scrollTop = 0; } catch (e) {}
-    if (share) setTimeout(function () { var g = document.querySelector('.bpt-get'); if (g) { g.classList.add('cl-flash'); g.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 120);
+    if (share) setTimeout(function () { var g = document.querySelector('.bpt-get'); if (g) { g.classList.add('cq-flash'); g.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 120);
   }
   /* fade the calculator in once its page has loaded */
   window.bpCalcWatch = function () {
-    var stage = document.querySelector('.cl-stage'); if (!stage) return;
+    var stage = document.querySelector('.cq-stage'); if (!stage) return;
     stage.classList.remove('ready');
     var tries = 0, t = setInterval(function () {
       var f = stage.querySelector('iframe');

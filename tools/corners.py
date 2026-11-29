@@ -7,8 +7,9 @@ html:not([data-bpcorner=round]) (Settings -> Appearance -> Corners sets that
 attribute for "Rounded"). The copy keeps the original's selectors, media
 query and !important, so whichever rule won before still wins; it only
 changes the value:
-  - circles and pills stay round: 50%, 30px and up, or a radius that is at
-    least half the width or height the same rule sets (dots, avatars, knobs)
+  - circles stay round: 50%, or a radius that is at least half the width
+    or height the same rule sets (dots, avatars, knobs). Pills (999px on a
+    chip or button) go square too (2026-11-29: "still some round sections").
   - 2px and under, 0 and inherit stay as they are
   - everything else becomes 0
 """
@@ -112,7 +113,7 @@ def sharpen(val, half):
             if n is None:            # var(), calc(), em: square it
                 keep = False
             else:
-                keep = n <= 2 or n >= 30 or (half is not None and n >= half - 0.5)
+                keep = n <= 2 or (half is not None and n >= half - 0.5)
         if keep: out.append(p)
         else: out.append('0'); changed = True
     if not changed: return None

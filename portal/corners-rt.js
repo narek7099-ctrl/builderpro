@@ -3,8 +3,8 @@
    <style> blocks at build time. Some screens add their own <style> from
    JavaScript; this copies the radius rules of each one as it appears, with
    the same selectors behind html:not([data-bpcorner=round]), using the same
-   rules as corners.py: circles and pills (50%, 30px and up, or at least half
-   the width/height the rule sets) and tiny radii (2px and under) stay. */
+   rules as corners.py: circles (50%, or at least half the width/height the
+   rule sets) and tiny radii (2px and under) stay; pills go square. */
 (function () {
   'use strict';
   var NOT = 'html:not([data-bpcorner=round]):not(:has(>body.bp-home))'; /* homeowner pages stay rounded */
@@ -19,7 +19,7 @@
     var parts = v.split(/\s+/).map(function (p) {
       var keep;
       if (/%$/.test(p)) keep = parseFloat(p) >= 30;
-      else { var n = px(p); keep = n != null && (n <= 2 || n >= 30 || (half != null && n >= half - 0.5)); }
+      else { var n = px(p); keep = n != null && (n <= 2 || (half != null && n >= half - 0.5)); }
       if (!keep) changed = true;
       return keep ? p : '0';
     });

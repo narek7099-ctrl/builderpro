@@ -546,3 +546,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-11-29 smaller text, Geist font, Calculators launcher: restore to 3620f03
 - 2026-11-29 sharp corners by default (Appearance > Corners for rounded): restore to baaa7b8
 - 2026-11-29 homeowner pages keep rounded corners: restore to b080e99
+- 2026-11-29 cleanup pass 1 (More menu, Lead stats padding, invoice rows, sticky tabs, square pills) + Archivo titles: restore to 90db130
