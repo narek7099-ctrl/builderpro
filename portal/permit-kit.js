@@ -213,25 +213,48 @@
     if (window.PDFLib) return Promise.resolve(window.PDFLib);
     return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = PDFLIB; s.onload = function () { ok(window.PDFLib); }; s.onerror = function () { bad(new Error('Couldn’t load the PDF reader.')); }; document.head.appendChild(s); });
   }
-  var F = null; /* {name, bytes, fields:[{name,kind,options}], values:{}} */
+  var F = null, Out = null; /* F: {name, bytes, fields:[{name,kind,options}], values:{}}; Out: the filled file, ready to save */
+  /* Opens on top of the job window (not in place of it), so closing it goes back to the job.
+     The file picker is a <label> around the input: on iPad and iPhone Safari a tap on a label
+     opens the picker every time, where a script's click on a hidden input can do nothing. */
+  function pkfClose() { var o = document.getElementById('pkf-ov'); if (o) o.remove(); }
+  window.bpPkFillClose = pkfClose;
   window.bpPkFill = function () {
-    F = null;
-    var body = '<div class="pkf" id="pkf"><h3>Fill the city\'s form</h3>'
-      + '<p class="bpx-sub">Download the permit application from the city\'s website (a fillable PDF), then open it here. BuilderPro suggests what goes in each box from this job and your company. You check every box before you download it.</p>'
-      + '<button type="button" class="pm-btn" onclick="document.getElementById(\'pkf-file\').click()"><span class="ms">upload_file</span>Open the city\'s PDF</button>'
-      + '<input type="file" id="pkf-file" accept="application/pdf" style="display:none" onchange="bpPkFillPick(event)">'
+    F = null; Out = null; pkfClose();
+    var j = job(), k = j ? kit(j) : {}, city = k.city || 'your city';
+    var q = encodeURIComponent((k.city || '') + ' building permit application pdf');
+    var body = '<div class="pkf" id="pkf"><button type="button" class="pkf-x" onclick="bpPkFillClose()" aria-label="Close"><span class="ms">close</span></button>'
+      + '<h3>Fill the city\'s form</h3>'
+      + '<ol class="pkf-steps"><li><b>Get the form.</b> Download the permit application from ' + esc(city) + '\'s website as a PDF. <a href="https://www.google.com/search?q=' + q + '" target="_blank" rel="noopener">Find ' + esc(city) + '\'s form</a></li>'
+      + '<li><b>Open it here.</b> BuilderPro suggests what goes in each box from this job and your company.</li>'
+      + '<li><b>Check it and save.</b> You look over every box before you save the filled form.</li></ol>'
+      + '<label class="pm-btn pkf-pick"><span class="ms">upload_file</span>Open the city\'s PDF'
+      + '<input type="file" id="pkf-file" accept="application/pdf,.pdf" onchange="bpPkFillPick(event)"></label>'
       + '<div class="pkf-msg" id="pkf-msg" role="status"></div><div id="pkf-body"></div></div>';
-    if (window.bpModal) bpModal(body); else alert('Open a job first.');
+    var host = document.getElementById('bpx') || document.body, o = document.createElement('div');
+    o.className = 'bpx-modal pkf-ov'; o.id = 'pkf-ov';
+    o.innerHTML = '<div class="bpx-modalcard">' + body + '</div>';
+    o.addEventListener('click', function (e) { if (e.target === o) pkfClose(); });
+    host.appendChild(o);
   };
+  function readBuf(file) {
+    if (file.arrayBuffer) return file.arrayBuffer();
+    return new Promise(function (ok, bad) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = function () { bad(new Error('Couldn’t open that file.')); }; r.readAsArrayBuffer(file); });
+  }
   function say(t, bad) { var m = document.getElementById('pkf-msg'); if (m) { m.textContent = t || ''; m.className = 'pkf-msg' + (bad ? ' bad' : ''); } }
   window.bpPkFillPick = function (e) {
-    var file = e.target.files && e.target.files[0]; if (!file) return;
+    var file = e.target.files && e.target.files[0]; try { e.target.value = ''; } catch (e0) {} if (!file) return;
+    if (!/pdf/i.test(file.type || '') && !/\.pdf$/i.test(file.name || '')) { say('That isn\'t a PDF. Open the permit application the city gives as a PDF.', true); return; }
+    var b0 = document.getElementById('pkf-body'); if (b0) b0.innerHTML = '';
     if (file.size > 15 * 1024 * 1024) { say('That PDF is over 15 MB. Use the city\'s application form on its own.', true); return; }
     say('Reading the form…');
-    file.arrayBuffer().then(function (buf) {
+    readBuf(file).then(function (buf) {
       return loadLib().then(function (L) { return L.PDFDocument.load(buf, { ignoreEncryption: true }).then(function (doc) { return { L: L, doc: doc, buf: buf }; }); });
     }).then(function (x) {
-      var form = x.doc.getForm(), fl = form.getFields(), out = [];
+      if (x.doc.isEncrypted) { say('The city locked this PDF, so its boxes can\'t be filled here. Print it and fill it by hand, or ask the city for an unlocked copy.', true); return; }
+      var form = x.doc.getForm();
+      try { if (form.hasXFA && form.hasXFA()) form.deleteXFA(); } catch (eX) {}
+      var fl = form.getFields(), out = [];
       var L = x.L;   /* the library's code is minified, so types are checked with instanceof, not class names */
       fl.forEach(function (fd) {
         var n = fd.getName(), kind = 'text', opts = [];
@@ -267,8 +290,14 @@
           : '<input data-i="' + i + '" value="' + esc(v) + '">';
       return '<label class="pkf-row' + (got ? ' got' : '') + '"><span>' + esc(fd.name) + '</span>' + input + '</label>';
     }).join('') + '</div>'
-      + '<div class="pkf-acts"><button type="button" class="pm-btn ghost" onclick="bpCloseModal()">Cancel</button><button type="button" class="pm-btn" onclick="bpPkFillDownload()"><span class="ms">download</span>Download filled form</button></div>';
+      + '<div class="pkf-acts"><button type="button" class="pm-btn ghost" onclick="bpPkFillClose()">Cancel</button><button type="button" class="pm-btn" id="pkf-dl" onclick="bpPkFillDownload()"><span class="ms">download</span>Save filled form</button></div>';
     var b = document.getElementById('pkf-body'); if (b) b.innerHTML = h;
+  }
+  function saveBlob(blob, name) {
+    var url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 4000);
   }
   window.bpPkFillDownload = function () {
     if (!F) return;
@@ -277,6 +306,7 @@
     var Lib = null;
     loadLib().then(function (L) { Lib = L; return L.PDFDocument.load(F.bytes, { ignoreEncryption: true }); }).then(function (doc) {
       var form = doc.getForm();
+      try { if (form.hasXFA && form.hasXFA()) form.deleteXFA(); } catch (eX) {}   /* so readers show the filled boxes, not the old XFA copy */
       F.fields.forEach(function (fd) {
         var v = vals[fd.name]; if (v === '' || v == null) return;
         try {
@@ -288,11 +318,21 @@
       });
       return doc.save();
     }).then(function (bytes) {
-      var blob = new Blob([bytes], { type: 'application/pdf' }), a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = F.name.replace(/\.pdf$/i, '') + ' (filled).pdf';
-      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      var name = F.name.replace(/\.pdf$/i, '') + ' (filled).pdf';
+      Out = { name: name, blob: new Blob([bytes], { type: 'application/pdf' }) };
       var j = job(); if (j) { kit(j).checks.app = true; save(); }
-      say('Downloaded. Sign it where the city asks, then submit it with the packet.');
+      var file = null; try { file = new File([Out.blob], name, { type: 'application/pdf' }); } catch (eF) {}
+      var touch = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)) || /Android/.test(navigator.userAgent);
+      if (touch && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        /* the share sheet needs a fresh tap, so the button turns into "Save to Files" */
+        Out.file = file;
+        var btn = document.getElementById('pkf-dl');
+        if (btn) { btn.innerHTML = '<span class="ms">ios_share</span>Save to Files or send'; btn.onclick = function () { navigator.share({ files: [Out.file], title: name }).catch(function () {}); }; }
+        say('Ready. Tap "Save to Files or send", then sign it where the city asks and submit it with the packet.');
+        return;
+      }
+      saveBlob(Out.blob, name);
+      say('Saved to your downloads. Sign it where the city asks, then submit it with the packet.');
     }).catch(function (err) { say((err && err.message) || 'Couldn’t fill that PDF.', true); });
   };
 })();

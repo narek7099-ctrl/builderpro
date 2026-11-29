@@ -139,6 +139,17 @@
 @top .pk-acts{display:flex !important;gap:8px !important;flex-wrap:wrap !important;margin-top:12px !important}
 @top .pk-acts .pm-btn{flex:1 1 200px !important;justify-content:center !important}
 @top .pkf .bpx-sub{margin:4px 0 14px !important}
+#bpx .bpx-modal.pkf-ov{z-index:100050 !important}
+@top .pkf{position:relative !important}
+@top .pkf h3{margin:0 40px 10px 0 !important}
+@top .pkf-x{position:absolute !important;top:-4px !important;right:-4px !important;display:grid !important;place-items:center !important;width:36px !important;height:36px !important;min-height:0 !important;padding:0 !important;border:1px solid var(--line) !important;background:var(--card,#fff) !important;color:var(--ink) !important;cursor:pointer !important;box-shadow:none !important}
+@top .pkf-x .ms{font-size:20px !important}
+@top .pkf-steps{margin:0 0 14px !important;padding:0 0 0 20px !important;font-size:13px !important;line-height:1.5 !important;color:var(--grey) !important}
+@top .pkf-steps li{margin:0 0 6px !important}
+@top .pkf-steps b{color:var(--ink) !important;font-weight:600 !important}
+@top .pkf-steps a{color:#006fff !important;font-weight:600 !important;white-space:nowrap !important}
+@top .pkf-pick{position:relative !important;overflow:hidden !important;cursor:pointer !important}
+@top .pkf-pick input{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;opacity:0 !important;cursor:pointer !important;font-size:0 !important}
 @top .pkf-msg{margin:10px 0 !important;font-size:13px !important;color:var(--grey) !important}
 @top .pkf-msg.bad{color:#b42318 !important}
 @top .pkf-list{max-height:52vh !important;overflow:auto !important;border:1px solid var(--line) !important}
