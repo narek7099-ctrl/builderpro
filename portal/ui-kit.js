@@ -52,7 +52,21 @@
     h.classList.toggle('dark', !!(px && px.classList.contains('bpx-dark')));
     return h;
   }
-  window.bpToast = function (msg, type) {
+  /* Deleted · Undo (2026-11-29): the delete happens on screen at once, and for a few seconds a toast
+     offers to take it back. commit() runs when the time is up (or the page is left); undo() puts it
+     back. Used instead of "Are you sure?" on everyday deletes. */
+  window.bpUndo = function (msg, commit, undo, ms) {
+    ms = ms || 5000;
+    var settled = false, t = window.bpToast(msg, 'success', { action: 'Undo', ms: ms, onAction: function () {
+      if (settled) return; settled = true; clearTimeout(timer); window.removeEventListener('pagehide', now);
+      try { undo && undo(); } catch (e) {} window.bpToast('Restored.', 'success');
+    } });
+    function now() { if (settled) return; settled = true; clearTimeout(timer); window.removeEventListener('pagehide', now); try { commit && commit(); } catch (e) {} }
+    var timer = setTimeout(now, ms);
+    window.addEventListener('pagehide', now);
+    return t;
+  };
+  window.bpToast = function (msg, type, opt) {
     type = type || (/^(could ?n|couldn|not |error|failed|something went wrong|network)/i.test(String(msg)) ? 'error' : 'success');
     var h = host(), t = document.createElement('div');
     t.className = 'hl-toast ' + type;
@@ -60,13 +74,20 @@
     var i = document.createElement('i'), s = document.createElement('span'), x = document.createElement('button');
     s.textContent = String(msg == null ? '' : msg);
     x.type = 'button'; x.setAttribute('aria-label', 'Dismiss'); x.textContent = '×';
-    t.appendChild(i); t.appendChild(s); t.appendChild(x);
+    t.appendChild(i); t.appendChild(s);
+    if (opt && opt.action) {
+      var a = document.createElement('button'); a.type = 'button'; a.className = 'hl-toast-act'; a.textContent = opt.action;
+      a.onclick = function () { if (opt.onAction) opt.onAction(); close(); };
+      t.appendChild(a);
+      var bar = document.createElement('b'); bar.className = 'hl-toast-bar'; bar.style.animationDuration = (opt.ms || 5000) + 'ms'; t.appendChild(bar);
+    }
+    t.appendChild(x);
     h.appendChild(t);
     while (h.children.length > 4) h.removeChild(h.firstChild);
     var gone = false;
     function close() { if (gone) return; gone = true; t.classList.add('out'); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 160); }
     x.onclick = close;
-    setTimeout(close, type === 'error' ? 6000 : 3500);
+    setTimeout(close, opt && opt.ms ? opt.ms : type === 'error' ? 6000 : 3500);
     return t;
   };
 
@@ -151,4 +172,85 @@
     setTimeout(function () { var y = el.querySelector('.bp-cf-yes'); if (y) y.focus(); }, 30);
     return false;
   };
+})();
+
+/* ==================================================================
+   Save buttons that answer (2026-11-29). Click Save (or Send, Publish,
+   Update…) and, while what it started is still talking to the server, the
+   button shows a spinner; when it is done it shows a check for a moment,
+   then goes back to its label. Works for every such button in the app at
+   once: it watches the requests that start right after the click, so no
+   screen needs its own code. A failed request just puts the label back.
+   ================================================================== */
+(function () {
+  'use strict';
+  if (window._bpSaveMorph) return; window._bpSaveMorph = 1;
+  var WORD = /^\s*(save|save changes|save draft|save signature|save pricing|save prices|publish|update|send|send invoice|send estimate|confirm and send|add|create)\b/i;
+  var cur = null, pending = 0, failed = false, armT = 0;
+  var of = window.fetch;
+  if (typeof of === 'function') {
+    window.fetch = function () {
+      var mine = cur && Date.now() - cur.at < 700;
+      if (mine) { pending++; busy(cur.btn); }
+      var p = of.apply(this, arguments);
+      if (mine) {
+        var b = cur;
+        p.then(function (r) { if (r && r.status >= 400) failed = true; }, function () { failed = true; })
+          .then(function () { pending = Math.max(0, pending - 1); if (!pending && cur === b) settle(b); });
+      }
+      return p;
+    };
+  }
+  function busy(btn) {
+    if (!btn || btn.classList.contains('bp-busy') || btn.classList.contains('bp-done')) return;
+    btn.style.setProperty('--bp-c', getComputedStyle(btn).color);
+    btn.classList.add('bp-busy');
+  }
+  function settle(b) {
+    var btn = b.btn; cur = null;
+    if (!btn || !btn.isConnected) return;
+    btn.classList.remove('bp-busy');
+    if (failed) return;
+    btn.classList.add('bp-done');
+    setTimeout(function () { btn.classList.remove('bp-done'); }, 1300);
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest && e.target.closest('#bpx button, #bpx .bpx-btn, #bpx-modal button');
+    if (!btn || btn.disabled || btn.closest('#hlToasts')) return;
+    var label = (btn.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!WORD.test(label) || label.length > 28) return;
+    cur = { btn: btn, at: Date.now() }; pending = 0; failed = false;
+    clearTimeout(armT); armT = setTimeout(function () { if (cur && cur.btn === btn && !pending) cur = null; }, 800);
+  }, true);
+})();
+
+/* ==================================================================
+   Skeletons instead of "Loading…" (2026-11-29). Any spot in the app that
+   says only "Loading…" while it fetches is shown as soft placeholder bars
+   in the shape of a short list, so the page does not jump from one line of
+   text to a full list. The real content replaces it as before.
+   ================================================================== */
+(function () {
+  'use strict';
+  if (window._bpSkelWatch || typeof MutationObserver !== 'function') return; window._bpSkelWatch = 1;
+  var RX = /^\s*Loading(…|\.\.\.)\s*$/;
+  function bars(el) {
+    var w = el.getBoundingClientRect().width || 300, n = w < 260 ? 2 : 3, h = '';
+    for (var i = 0; i < n; i++) h += '<span class="hl-skel bp-skl" style="width:' + [88, 64, 76][i] + '%"></span>';
+    return h;
+  }
+  function fix(root) {
+    if (!root || root.nodeType !== 1) return;
+    var all = [root].concat([].slice.call(root.querySelectorAll('div,span,p,section')));
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.children.length || !RX.test(el.textContent || '') || el.closest('button,select,option,[contenteditable],#hlToasts')) continue;
+      if (!el.closest('#bpx,#bpx-modal,.bpx-modal')) continue;
+      el.setAttribute('aria-busy', 'true'); el.setAttribute('aria-label', 'Loading');
+      el.classList.add('bp-skw'); el.innerHTML = bars(el);
+    }
+  }
+  new MutationObserver(function (ms) {
+    for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) fix(ms[i].addedNodes[j].nodeType === 1 ? ms[i].addedNodes[j] : ms[i].target);
+  }).observe(document.documentElement, { childList: true, subtree: true });
 })();

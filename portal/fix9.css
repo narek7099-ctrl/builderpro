@@ -88,3 +88,20 @@
 @top .dash-projs .pjl.pj-rows{border:1px solid var(--line) !important;background:var(--card,#fff) !important}
 @top .dash-projs .pjl.pj-rows.after{margin-top:14px !important}
 @top .pj-picrow{margin:0 0 14px !important}
+
+/* Save buttons: spinner while saving, a check when done (portal/ui-kit.js) */
+@top .bp-busy,@top .bp-done{position:relative !important;color:transparent !important;pointer-events:none}
+@top .bp-busy>*,@top .bp-done>*{visibility:hidden !important}
+@top .bp-busy::after{content:"" !important;position:absolute !important;left:50% !important;top:50% !important;width:16px !important;height:16px !important;margin:-8px 0 0 -8px !important;border:2px solid var(--bp-c,#fff) !important;border-right-color:transparent !important;border-radius:50% !important;animation:bpSpin .7s linear infinite !important;opacity:.9}
+@top .bp-done::after{content:"" !important;position:absolute !important;left:50% !important;top:50% !important;width:6px !important;height:12px !important;margin:-8px 0 0 -3px !important;border:solid var(--bp-c,#fff) !important;border-width:0 2.5px 2.5px 0 !important;transform:rotate(45deg) !important;animation:bpPop .25s ease both !important}
+@keyframes bpSpin{to{transform:rotate(360deg)}}
+@keyframes bpPop{from{opacity:0;transform:rotate(45deg) scale(.4)}to{opacity:1;transform:rotate(45deg) scale(1)}}
+/* Deleted · Undo toast */
+.hl-toast{position:relative;overflow:hidden}
+.hl-toast .hl-toast-act{all:unset;cursor:pointer;margin-left:6px;padding:4px 10px;font-weight:700;font-size:13px;color:#006fff;pointer-events:auto}
+#hlToasts.dark .hl-toast .hl-toast-act{color:#6ea8ff}
+.hl-toast .hl-toast-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#006fff;transform-origin:left;animation:hlToastBar linear forwards}
+@keyframes hlToastBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* "Loading…" spots become placeholder bars (portal/ui-kit.js) */
+.bp-skw{display:flex !important;flex-direction:column !important;gap:9px !important;padding:6px 0 !important;text-align:left !important}
+.bp-skw .bp-skl{display:block !important;height:12px !important;margin:0 !important}

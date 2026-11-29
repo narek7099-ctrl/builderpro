@@ -659,11 +659,19 @@
     }).catch(function (e) { btn.disabled = false; btn.textContent = D && D.id ? 'Save' : 'Add equipment'; say('Couldn’t save: ' + ((e && e.message) || 'try again')); });
   };
   A.remove = function () {
-    var a = byId(D && D.id); if (!a || !confirm('Delete ' + (a.name || 'this equipment') + ' and its service history? This can’t be undone.')) return;
-    Promise.resolve(live() ? BP_SB.from('assets').delete().eq('id', a.id) : null).then(function (r) {
-      if (r && r.error) { toast('Couldn’t delete: ' + r.error.message, 'error'); return; }
-      A.list = A.list.filter(function (x) { return x.id !== a.id; }); bpCloseModal(); D = null; A.back();
-    });
+    var a = byId(D && D.id); if (!a) return;
+    var go = function () { return Promise.resolve(live() ? BP_SB.from('assets').delete().eq('id', a.id) : null); };
+    if (!window.bpUndo) {
+      if (!confirm('Delete ' + (a.name || 'this equipment') + ' and its service history? This can’t be undone.')) return;
+      go().then(function (r) { if (r && r.error) { toast('Couldn’t delete: ' + r.error.message, 'error'); return; } A.list = A.list.filter(function (x) { return x.id !== a.id; }); bpCloseModal(); D = null; A.back(); });
+      return;
+    }
+    /* 2026-11-29: off the list at once, with a few seconds to undo; the delete runs after */
+    var keep = A.list.slice();
+    A.list = A.list.filter(function (x) { return x.id !== a.id; }); bpCloseModal(); D = null; A.back();
+    bpUndo('Deleted ' + (a.name || 'the equipment') + '.', function () {
+      go().then(function (r) { if (r && r.error) { toast('Couldn’t delete ' + (a.name || 'the equipment') + '. It’s back on your list.', 'error'); A.list = keep; A.back(); } });
+    }, function () { A.list = keep; A.back(); });
   };
   /* the next service date goes on the customer in HighLevel, for the reminder workflow */
   function remind(a) {

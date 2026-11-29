@@ -555,3 +555,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-11-29 coming-soon headline bigger: restore to 5be382f
 - 2026-11-29 coming-soon number out of the box: restore to 44fcf73
 - 2026-11-29 marked jobs: photo cards only when the job has photos, rows otherwise: restore to 24dfdc0
+- 2026-11-29 UI polish (undo deletes, save spinner/check, loading skeletons): restore to 56c440d
