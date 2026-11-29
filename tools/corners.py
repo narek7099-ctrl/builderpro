@@ -16,6 +16,8 @@ changes the value:
 import re
 
 NOT = 'html:not([data-bpcorner=round]):not(:has(>body.bp-home))'  # homeowner pages stay rounded
+# kept round on purpose (owner, 2026-11-29): the sign-in screen and the crew clock-in button
+EXEMPT = re.compile(r'bpxLogin|bpxSetPw|\.lg-|\.ck-btn|\.chm-go|#ca-go|#chm-go')
 RAD = re.compile(r'^(border(?:-(?:top|bottom)-(?:left|right))?-radius)$')
 
 
@@ -124,7 +126,7 @@ def prefix(sel):
     out = []
     for s in split_top(sel):
         s = s.strip()
-        if not s: continue
+        if not s or EXEMPT.search(s): continue
         if re.match(r'html(?![\w-])', s): out.append(NOT + s[4:])
         elif s.startswith(':root'): out.append(NOT + s[5:])
         else: out.append(NOT + ' ' + s)
@@ -155,7 +157,8 @@ def copies(items):
             if RAD.match(k):
                 s = sharpen(v, half)
                 if s is not None: new.append(k + ':' + s)
-        if new: res.append(prefix(sel) + '{' + ';'.join(new) + '}')
+        pre = prefix(sel) if new else ''
+        if pre: res.append(pre + '{' + ';'.join(new) + '}')
     return res
 
 

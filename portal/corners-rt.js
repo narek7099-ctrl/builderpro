@@ -8,6 +8,8 @@
 (function () {
   'use strict';
   var NOT = 'html:not([data-bpcorner=round]):not(:has(>body.bp-home))'; /* homeowner pages stay rounded */
+  /* kept round on purpose: the sign-in screen and the crew clock-in button */
+  var EXEMPT = /bpxLogin|bpxSetPw|\.lg-|\.ck-btn|\.chm-go|#ca-go|#chm-go/;
   var PROPS = ['border-radius', 'border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius'];
   var out = document.createElement('style'); out.id = 'bpCornersRt';
   var seen = typeof WeakSet === 'function' ? new WeakSet() : null;
@@ -29,7 +31,7 @@
     var res = [], depth = 0, cur = '';
     for (var i = 0; i < sel.length; i++) { var c = sel[i]; if (c === '(' || c === '[') depth++; else if (c === ')' || c === ']') depth--; if (c === ',' && !depth) { res.push(cur); cur = ''; } else cur += c; }
     res.push(cur);
-    return res.map(function (s) {
+    return res.filter(function (s) { return s.trim() && !EXEMPT.test(s); }).map(function (s) {
       s = s.trim();
       if (/^html(?![\w-])/.test(s)) return NOT + s.slice(4);
       if (s.indexOf(':root') === 0) return NOT + s.slice(5);
@@ -50,7 +52,8 @@
         var v = st.getPropertyValue(k); if (!v) return;
         var s = sharpen(v, half); if (s != null) decl.push(k + ':' + s + (st.getPropertyPriority(k) ? ' !important' : ''));
       });
-      if (decl.length) txt += prefix(r.selectorText) + '{' + decl.join(';') + '}';
+      var pre = decl.length ? prefix(r.selectorText) : '';
+      if (pre) txt += pre + '{' + decl.join(';') + '}';
     }
     return txt;
   }
