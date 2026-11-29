@@ -542,3 +542,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-11-28 new dark sign-in screen (planet glow, pill buttons, Last used): restore to 278b543
 - 2026-11-28 sign-in screen white with the website's moving silk: restore to fd04d22
 - 2026-11-28 sign-in: Apple/Google buttons (shown when enabled in Supabase), last-used per method, empty OAuth logins removed: restore to 961435a
+- 2026-11-29 tracker renamed to embed/bp.js + bp-in endpoint; security tidy; RLS (select ...) wrap on 179 policies (backup in bp_backup.policies_20261129) + 12 FK indexes: restore to c4f2cd7

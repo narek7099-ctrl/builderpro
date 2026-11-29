@@ -83,7 +83,7 @@
     try{ if(window.ResizeObserver) new ResizeObserver(report).observe(document.documentElement); }catch(e){}
     window.addEventListener("load",report); setInterval(report,1200);
   }
-  /* conversion events for the owner's site tracker (embed/track.js):
+  /* conversion events for the owner's site tracker (embed/bp.js):
      'bp:tool-open' when a tool loads inside a page, 'bp:lead' when a
      calculator sends its lead webhook (the checkers post their own). */
   if(KIND==="calc"&&window.parent!==window){
