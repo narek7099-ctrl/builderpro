@@ -31,7 +31,8 @@ def noindex(s): return bool(re.search(r'<meta name="robots" content="[^"]*noinde
 
 
 def plans():
-    s = read('index.html'); a = s.index('<!-- site:bottom -->')
+    # while the site says coming soon, the full homepage (and its prices) is preview.html
+    s = read('preview.html' if os.path.exists(os.path.join(ROOT, 'preview.html')) else 'index.html'); a = s.index('<!-- site:bottom -->')
     found = re.findall(r'class="pl_name">([^<]+)<.{0,400}?\$(\d+)', s[a:a + 30000], re.S)[:3]
     assert len(found) == 3, 'plan prices not found on the homepage'
     return found
@@ -94,7 +95,7 @@ def block(name, s):
     graph = None
     if k == 'home':
         graph = [ORG, {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': 'BuilderPro', 'publisher': {'@id': SITE + '/#org'}},
-                 software(), faq(s[s.index('<!-- site:bottom -->'):s.index('<!-- /site:bottom -->')])]
+                 software()] + ([faq(s[s.index('<!-- site:bottom -->'):s.index('<!-- /site:bottom -->')])] if '<!-- site:bottom -->' in s else [])
     elif k in ('trade', 'compare'):
         graph = [crumb, ORG, software()]
     elif k == 'calc':

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BuilderPro · Coming soon</title>
+<meta name="description" content="BuilderPro, the all-in-one app for contractors, is coming soon. Questions? Call or text 818-453-1111.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600,700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  The "coming soon" homepage (2026-11-29). While site/COMING_SOON exists,
+  tools/build-home.py writes this page as index.html and the marketing pages
+  forward here (tools/coming_soon.py); the full homepage is kept at
+  /preview.html. Delete site/COMING_SOON and run site/assemble.py to put the
+  site back. The form posts to the site-contact function, which saves the
+  message to the Command Center's request list.
+-->
+<style>
+:root{--navy:#001530;--blue:#006fff;--mint:#16C79A;--ink:#0f1729;--grey:#5b6576;--line:#dfe4ec}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#fff;color:var(--ink);font-family:Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.sky canvas{width:100%;height:100%;display:block}
+.wrap{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;max-width:1180px;margin:0 auto;padding:48px 40px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:40px}
+.brand img{width:40px;height:40px}
+.brand b{font-family:'General Sans',Geist,sans-serif;font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--navy)}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid rgba(0,111,255,.25);background:rgba(255,255,255,.75);color:var(--blue);font-size:13px;font-weight:600;letter-spacing:.02em;backdrop-filter:blur(6px)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(22,199,154,.18)}
+h1{font-family:'General Sans',Geist,sans-serif;font-size:clamp(40px,6vw,66px);line-height:1.04;font-weight:600;letter-spacing:-.035em;color:var(--navy);margin:18px 0 18px}
+h1 span{color:var(--blue)}
+.lead{font-size:18px;line-height:1.55;color:var(--grey);max-width:520px;margin:0 0 28px}
+.call{display:inline-flex;align-items:center;gap:14px;padding:14px 22px 14px 14px;border-radius:18px;background:var(--navy);color:#fff;text-decoration:none;box-shadow:0 14px 30px -14px rgba(0,21,48,.55)}
+.call .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--navy)}
+.call small{display:block;font-size:12.5px;color:rgba(255,255,255,.7);letter-spacing:.02em}
+.call b{display:block;font-family:'General Sans',Geist,sans-serif;font-size:22px;font-weight:700;letter-spacing:.01em}
+.alt{margin:14px 0 0;font-size:14px;color:var(--grey)}
+.alt a{color:var(--blue);font-weight:600;text-decoration:none}
+.card{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 30px 60px -30px rgba(0,21,48,.28);backdrop-filter:blur(10px)}
+.card h2{font-family:'General Sans',Geist,sans-serif;font-size:22px;font-weight:700;letter-spacing:-.01em;margin:0 0 4px;color:var(--navy)}
+.card p.s{margin:0 0 20px;color:var(--grey);font-size:14.5px;line-height:1.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin:0 0 12px}
+label span{display:block;margin-bottom:6px}
+label em{font-style:normal;font-weight:400;color:var(--grey)}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#f5f7fa;border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:0;transition:border-color .15s,box-shadow .15s,background .15s}
+input:focus,textarea:focus{background:#fff;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,111,255,.15)}
+textarea{min-height:110px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button{width:100%;height:52px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer;margin-top:4px;transition:filter .15s}
+button:hover{filter:brightness(1.07)}
+button[disabled]{opacity:.6;cursor:default}
+.msg{margin:12px 0 0;font-size:14px;line-height:1.45;min-height:1em}
+.msg.bad{color:#b42318}
+.done{display:none;text-align:center;padding:24px 6px}
+.done .ok{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;margin:0 auto 14px;background:rgba(22,199,154,.15);color:var(--mint)}
+.done h2{margin-bottom:6px}
+.card.sent form{display:none}.card.sent .done{display:block}
+footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;padding:0 20px 28px;font-size:13px;color:var(--grey)}
+footer a{color:var(--grey);text-decoration:none}footer a:hover{color:var(--ink)}
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr;gap:32px;padding:28px 20px 36px}
+  .brand{margin-bottom:24px}
+  .lead{font-size:16.5px}
+  .card{padding:22px}
+}
+@media (max-width:420px){.row{grid-template-columns:1fr;gap:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<main class="wrap">
+  <section>
+    <div class="brand"><img src="/assets/app/logo-256.png" alt=""><b>BuilderPro</b></div>
+    <span class="tag"><i></i>Coming soon</span>
+    <h1>Run your whole contracting business from <span>one app.</span></h1>
+    <p class="lead">Leads, estimates, jobs, crews and payments in one place, with an AI receptionist that answers your calls. We're putting the finishing touches on it. Leave your info and we'll reach out when it opens.</p>
+    <a class="call" href="tel:+18184531111">
+      <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+      <span><small>Call or text us</small><b>818-453-1111</b></span>
+    </a>
+    <p class="alt">Already a customer? <a href="/app.html">Sign in</a></p>
+  </section>
+
+  <section class="card" id="card">
+    <form id="f" novalidate>
+      <h2>Get in touch</h2>
+      <p class="s">Tell us about your business. We reply within one business day.</p>
+      <div class="row">
+        <label><span>Name</span><input name="name" autocomplete="name" required></label>
+        <label><span>Company <em>(optional)</em></span><input name="company" autocomplete="organization"></label>
+      </div>
+      <div class="row">
+        <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+        <label><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+      </div>
+      <label><span>Message <em>(optional)</em></span><textarea name="message" placeholder="Your trade, how many people on your crew, what you need help with"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="hp" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" id="go">Send</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="done">
+      <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
+      <h2>Thanks, we got it.</h2>
+      <p class="s">We'll be in touch within one business day. Need us sooner? Call or text <a href="tel:+18184531111">818-453-1111</a>.</p>
+    </div>
+  </section>
+</main>
+<footer><span>&copy; BuilderPro</span><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of service</a><a href="tel:+18184531111">818-453-1111</a></footer>
+
+<script>
+(function () {
+  var opened = Date.now();
+  var URL = 'https://ttzwzouhiwdwamuimhpo.supabase.co/functions/v1/site-contact';
+  var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (n) { return (f.elements[n].value || '').trim(); };
+    var email = v('email'), phone = v('phone');
+    msg.className = 'msg';
+    if (!v('name')) { msg.className = 'msg bad'; msg.textContent = 'Please add your name.'; f.elements.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && phone.replace(/\D/g, '').length < 10) {
+      msg.className = 'msg bad'; msg.textContent = 'Please add a phone number or an email so we can reach you.'; return;
+    }
+    go.disabled = true; go.textContent = 'Sending…'; msg.textContent = '';
+    /* text/plain keeps it a simple request: no preflight */
+    fetch(URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({
+      name: v('name'), company: v('company'), phone: phone, email: email, message: v('message'), hp: v('hp'), t: Date.now() - opened }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (d) {
+        if (d && d.ok) { document.getElementById('card').classList.add('sent'); return; }
+        throw new Error((d && d.error) || 'Something went wrong.');
+      })
+      .catch(function (err) {
+        go.disabled = false; go.textContent = 'Send';
+        msg.className = 'msg bad'; msg.textContent = (err && err.message && err.message !== 'Failed to fetch' ? err.message : 'Couldn’t send.') + ' You can also call or text 818-453-1111.';
+      });
+  });
+  /* the moving blue and green background from the main site */
+  var s = document.createElement('script'); s.src = '/site/silk.js?v=20261117a'; s.defer = true;
+  s.onload = function () { try { var k = window.bpSilk(document.getElementById('sky'), { waist: innerWidth < 900 ? 0.5 : 0.62 }); if (k && k.active) k.active(true); } catch (e) {} };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Coming soon (2026-11-29): forward the marketing pages to the homepage.
+
+While site/COMING_SOON exists, every marketing page at the top of the site
+(trade pages, calculators, comparisons, help) gets one marked line first in
+its <head> that sends the visitor to / (the coming-soon page). Remove the flag
+file and run site/assemble.py: the line comes out again and every page is
+back as it was. Pages that must keep working are left alone: the app, sign-up,
+legal pages (stores and payment companies link to them), the offline page and
+internal tools. Run by site/assemble.py after tools/seo.py.
+"""
+import glob, io, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ON = os.path.exists(os.path.join(ROOT, 'site', 'COMING_SOON'))
+KEEP = {'index.html', 'app.html', 'preview.html', 'signup.html', 'privacy.html', 'terms.html', 'data-deletion.html',
+        'offline.html', 'command.html', 'web-os.html', 'test-ai.html', 'test-system.html'}
+LINE = '<script data-soon>/* coming soon: tools/coming_soon.py */location.replace("/")</script>\n'
+MARK = re.compile(r'<script data-soon>.*?</script>\n?')
+
+
+def run():
+    changed = 0
+    for f in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
+        name = os.path.basename(f)
+        if name in KEEP:
+            continue
+        s = io.open(f, encoding='utf-8').read()
+        t = MARK.sub('', s)
+        if ON:
+            m = re.search(r'<head[^>]*>\n?', t)
+            if not m:
+                continue
+            t = t[:m.end()] + LINE + t[m.end():]
+        if t != s:
+            io.open(f, 'w', encoding='utf-8').write(t)
+            changed += 1
+    return changed
+
+
+if __name__ == '__main__':
+    print('coming soon %s: %d marketing pages updated' % ('ON' if ON else 'off', run()))
