@@ -130,6 +130,15 @@
           var lsec = el.querySelector('.pm-licsec'), tmp = document.createElement('div'); tmp.innerHTML = panel(jj);
           if (lsec && lsec.nextSibling) el.insertBefore(tmp.firstChild, lsec.nextSibling); else el.appendChild(tmp.firstChild);
         }
+        /* Add permit scrolls down to the form, past the panel: keep a way back to it on the form itself */
+        var fm = el && document.getElementById('pm-form');
+        if (fm && jj && !fm.querySelector('.pk-jump')) {
+          var st = state(jj), dn = st.filter(function (x) { return x.done; }).length, b = document.createElement('button');
+          b.type = 'button'; b.className = 'pk-jump';
+          b.innerHTML = '<span class="ms">checklist</span><span><b>Permit help</b><small>' + dn + ' of ' + st.length + ' ready · checklist, packet, fill the city\'s form</small></span><span class="ms">arrow_upward</span>';
+          b.onclick = function () { var p = document.getElementById('pk'); if (p) p.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+          fm.insertBefore(b, fm.firstChild);
+        }
       } catch (e) {}
       return out;
     };
