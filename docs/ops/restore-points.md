@@ -559,3 +559,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-11-29 permit help (checklist, packet, AI form fill): restore to b2f26fb
 - 2026-11-29 permit help bar on the Add permit form: restore to 38392b4
 - 2026-11-29 city form filler: iPad-safe picker, opens over the job, share-sheet save: restore to ecc5f30
+- 2026-11-29 permit form finder (permit-form function + permit_forms library): restore to f8e7e99
