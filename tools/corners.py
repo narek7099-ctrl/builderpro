@@ -158,5 +158,7 @@ def copies(items):
 
 
 def build(bundle):
+    # the bundle opens each file with a /* portal/x.css */ line: drop comments first
+    bundle = re.sub(r'/\*.*?\*/', '', bundle, flags=re.S)
     items, _ = parse(bundle)
     return '/* tools/corners.py: sharp corners unless Appearance says Rounded */\n' + ''.join(copies(items)) + '\n'
