@@ -139,3 +139,6 @@
   #bpSign .hd-hero{min-height:360px;padding:22px 22px 18px}
   #bpSign .hd-hero-body h2{font-size:38px}
 }
+
+/* phones: the visit time goes under the date instead of being cut off ("Dec 1 · 7:30 ...") */
+@media (max-width:480px){#bpSign .hd-h-fact b .hd-h-dot{display:none}#bpSign .hd-h-fact b .hd-h-tm{display:block;font-size:13px;font-weight:700;opacity:.85}}

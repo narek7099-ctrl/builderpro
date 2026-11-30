@@ -63,7 +63,7 @@
         + '<div class="hd-h-prog"><div><span>' + (now ? 'Now: <b>' + esc(now.name) + '</b>' + (late ? ' · running behind' : '') : 'Getting started') + '</span><b>' + pct + '%</b></div><i><i style="width:' + pct + '%"></i></i></div>'
       + '</div>'
       + '<div class="hd-hero-facts">'
-        + fact('event', 'Next visit', v ? esc(day(v.date, { month: 'short', day: 'numeric' })) + (v.time ? ' · ' + t12(v.time) : '') : 'Not booked')
+        + fact('event', 'Next visit', v ? esc(day(v.date, { month: 'short', day: 'numeric' })) + (v.time ? '<span class="hd-h-dot"> · </span><span class="hd-h-tm">' + t12(v.time) + '</span>' : '') : 'Not booked')
         + fact('account_balance_wallet', due > 0 ? 'Due now' : 'Left to pay', due > 0 ? usd(due) : left > 0 ? usd(left) : 'Paid up', due > 0 ? 'due' : '')
       + '</div>'
       + '<span class="hd-hero-go">Open project<span class=ms>arrow_forward</span></span>'
