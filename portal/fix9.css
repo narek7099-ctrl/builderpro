@@ -149,6 +149,19 @@
 @top .pkf-steps b{color:var(--ink) !important;font-weight:600 !important}
 @top .pkf-steps a{color:#006fff !important;font-weight:600 !important;white-space:nowrap !important}
 @top .pkf-find{display:block !important;margin:0 0 16px !important}
+@top .pkf-off{opacity:.45 !important;pointer-events:none !important}
+@top .pkf-busy{display:flex !important;align-items:flex-start !important;gap:12px !important;padding:14px !important;border:1px solid #cfe2ff !important;background:#f3f8ff !important}
+@top .pkf-busy .pkf-spin{width:20px !important;height:20px !important;border-width:2.5px !important;margin-top:1px !important}
+@top .pkf-busy>div{flex:1 !important;min-width:0 !important}
+@top .pkf-busy b{display:block !important;font-size:13.5px !important;font-weight:600 !important;color:var(--ink) !important;line-height:1.35 !important}
+@top .pkf-busy small{display:block !important;margin-top:3px !important;font-size:12.5px !important;color:var(--grey) !important;font-variant-numeric:tabular-nums !important}
+@top .pkf-prog{display:block !important;height:4px !important;margin-top:9px !important;background:#dbe8fb !important;overflow:hidden !important}
+@top .pkf-prog i{display:block !important;width:0;height:100% !important;background:#006fff !important;transition:width .5s linear}
+@top .pkf-gap{display:flex !important;gap:8px !important;align-items:flex-start !important;margin:0 0 10px !important;padding:10px 12px !important;background:#fff8e6 !important;border:1px solid #f3dfa6 !important;font-size:12.5px !important;line-height:1.45 !important;color:#5b4a1a !important}
+@top .pkf-gap .ms{font-size:17px !important;color:#b7791f !important}
+@top .pkf-gap b{color:inherit !important;font-weight:650 !important}
+@top.bpx-dark .pkf-busy{background:rgba(0,111,255,.1) !important;border-color:rgba(0,111,255,.3) !important}
+@top.bpx-dark .pkf-gap{background:rgba(183,121,31,.12) !important;border-color:rgba(183,121,31,.35) !important;color:#f0d89a !important}
 @top .pkf-look{display:flex !important;align-items:center !important;gap:10px !important;padding:14px !important;border:1px solid var(--line) !important;background:var(--bg-2,#f6f8fb) !important;font-size:13.5px !important;color:var(--grey) !important}
 @top .pkf-spin{flex:none !important;width:16px !important;height:16px !important;border-radius:50% !important;border:2px solid #d6e4ff !important;border-top-color:#006fff !important;animation:cqSpin .7s linear infinite}
 @top .pkf-card{display:flex !important;align-items:flex-start !important;gap:12px !important;padding:14px !important;border:1px solid var(--line) !important;background:var(--card,#fff) !important}
