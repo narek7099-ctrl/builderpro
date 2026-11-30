@@ -561,3 +561,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-11-29 city form filler: iPad-safe picker, opens over the job, share-sheet save: restore to ecc5f30
 - 2026-11-29 permit form finder (permit-form function + permit_forms library): restore to f8e7e99
 - 2026-11-30 permit form filler reads the form (PDF + box spots), spinner with time estimate, LA neighborhoods share LADBS: restore to 1d9d121
+- 2026-11-30 Add expense asks: for a job or business expense: restore to a4766d3

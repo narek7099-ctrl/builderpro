@@ -190,3 +190,20 @@
 @top .pkf-row.got input:not([type=checkbox]),@top .pkf-row.got select{background:#eaf3ff !important;border-color:#b3d0f5 !important}
 @top .pkf-acts{display:flex !important;justify-content:flex-end !important;gap:8px !important;margin-top:12px !important}
 @media (max-width:560px){@top .pk-row{grid-template-columns:1fr !important}@top .pkf-row{grid-template-columns:1fr !important;gap:4px !important}}
+
+/* Add expense: for a job or for the business (portal/expchoose.js) */
+@top .xc .xc-opt{display:flex !important;align-items:center !important;gap:12px !important;width:100% !important;min-height:0 !important;margin:0 0 10px !important;padding:14px !important;border:1px solid var(--line) !important;background:var(--card,#fff) !important;color:var(--ink) !important;text-align:left !important;cursor:pointer !important;box-shadow:none !important;font:inherit !important;transition:border-color .15s ease,background-color .15s ease}
+@top .xc .xc-opt:hover:not(:disabled){border-color:#006fff !important;background:#f5f9ff !important}
+@top .xc .xc-opt:disabled{opacity:.55 !important;cursor:default !important}
+@top .xc .xc-opt:first-of-type{margin-top:14px !important}
+@top .xc-ic{flex:none !important;display:grid !important;place-items:center !important;width:40px !important;height:40px !important;background:#e8f1ff !important;color:#006fff !important}
+@top .xc-ic.biz{background:#e7f8f2 !important;color:#0b8a66 !important}
+@top .xc-ic .ms{font-size:22px !important}
+@top .xc-t{flex:1 !important;min-width:0 !important}
+@top .xc-t b{display:block !important;font-size:15px !important;font-weight:650 !important;color:var(--ink) !important}
+@top .xc-t small{display:block !important;margin-top:2px !important;font-size:12.5px !important;line-height:1.4 !important;color:var(--grey) !important}
+@top .xc-go{flex:none !important;color:var(--grey) !important;font-size:22px !important}
+@top .xc-back{display:inline-flex !important;align-items:center !important;gap:2px !important;min-height:0 !important;margin:0 0 6px -6px !important;padding:4px 8px 4px 2px !important;border:0 !important;background:none !important;color:#006fff !important;font:600 13.5px/1 var(--sans) !important;cursor:pointer !important;box-shadow:none !important}
+@top .xc-back .ms{font-size:20px !important}
+@top .xc select,@top .xc input{width:100% !important;box-sizing:border-box !important}
+@top.bpx-dark .xc .xc-opt:hover:not(:disabled){background:rgba(0,111,255,.08) !important}
