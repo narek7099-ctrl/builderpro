@@ -102,7 +102,7 @@
         return;
       }
       bpNav('finexpenses'); await wait(350);
-      bpFinAddOpen('expense'); await until(function () { return $('bpx-fa-amt'); });
+      bpFinAddOpen('expense', 'general'); await until(function () { return $('bpx-fa-amt'); });
       if (t.amount) setVal('bpx-fa-amt', money(t.amount));
       if (t.category) pickOpt('bpx-fa-cat', t.category);
       setVal('bpx-fa-note', t.note);
