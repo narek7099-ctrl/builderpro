@@ -56,6 +56,18 @@ function normPlace(p: string): string {
   if (!s.includes(",")) { const m = /^(.*\S)\s+([a-z]{2})$/.exec(s); if (m) s = m[1] + ", " + m[2]; }
   return s;
 }
+/* neighborhoods inside the City of Los Angeles file with LADBS, so they share its entry */
+const LA_HOODS = new Set(["north hollywood", "van nuys", "sherman oaks", "studio city", "encino", "tarzana", "woodland hills", "reseda", "canoga park",
+  "northridge", "granada hills", "sylmar", "pacoima", "sun valley", "sunland", "tujunga", "sunland-tujunga", "panorama city", "valley village", "west hills",
+  "winnetka", "chatsworth", "porter ranch", "mission hills", "north hills", "arleta", "lake balboa", "toluca lake", "valley glen", "lake view terrace",
+  "hollywood", "silver lake", "echo park", "los feliz", "eagle rock", "highland park", "glassell park", "mount washington", "atwater village", "venice",
+  "westchester", "playa del rey", "playa vista", "bel air", "palms", "mar vista", "del rey", "sawtelle", "cheviot hills",
+  "san pedro", "wilmington", "harbor city", "harbor gateway", "watts", "boyle heights", "koreatown", "mid-city", "hancock park", "pacific palisades",
+  "west los angeles", "downtown los angeles", "hyde park", "leimert park", "baldwin hills", "el sereno", "lincoln heights", "cypress park", "chinatown"]);
+function cityOf(place: string): string {
+  const [c, st] = place.split(", ");
+  return st === "ca" && LA_HOODS.has(c) ? "los angeles, ca" : place;
+}
 const citySlug = (place: string) => place.split(",")[0].replace(/[^a-z]/g, "");
 
 /* only the city's own sites: .gov / .us, or the city's name in the host (lovelafayette.org) */
@@ -189,7 +201,7 @@ Deno.serve(async (req) => {
   const user = await userFromJwt(req);
   if (!user) return json({ ok: false, error: "sign in required", reason: "Sign in to use this." }, 401);
   if (!allow(user.id)) return json({ ok: false, error: "slow_down", reason: "That's a lot of lookups in an hour. Try again a bit later." }, 429);
-  const place = normPlace(b.place ?? ""), kind = KINDS.includes(String(b.kind)) ? String(b.kind) : "other", label = clip(b.kindLabel, 80) || kind;
+  const place = cityOf(normPlace(b.place ?? "")), kind = KINDS.includes(String(b.kind)) ? String(b.kind) : "other", label = clip(b.kindLabel, 80) || kind;
   if (!/^[a-z .'-]{2,}, [a-z .]{2,}$/.test(place)) return json({ ok: true, status: "none", reason: "no_city" });
 
   // 1. the library

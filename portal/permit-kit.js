@@ -153,6 +153,7 @@
     var parts = String(j.addr || '').split(',').map(function (x) { return x.trim(); });
     var sz = String(parts[2] || '').match(/^([A-Za-z .]+?)\s*(\d{5}(?:-\d{4})?)?$/) || [];
     var dates = ((j.sched && j.sched.dates) || []).slice().sort();
+    var ca = String(c.address || '').split(',').map(function (x) { return x.trim(); }), cz = String(ca[2] || '').match(/^([A-Za-z .]+?)\s*(\d{5}(?:-\d{4})?)?$/) || [];
     return {
       'Today\'s date': today(),
       'Job address (street)': parts[0] || '', 'Job city': parts[1] || '', 'Job state': (sz[1] || '').trim(), 'Job ZIP': sz[2] || '',
@@ -163,7 +164,10 @@
       'Description of work': [j.title, j.scope, j.notes].filter(Boolean).join('. ').slice(0, 600),
       'Job value (valuation)': +j.estimate > 0 ? String(Math.round(+j.estimate)) : '',
       'Start date': md(dates[0] || ''), 'Finish date': md(dates[dates.length - 1] || ''),
-      'Contractor company name': c.name || '', 'Contractor address': c.address || '', 'Contractor phone': c.phone || '', 'Contractor email': c.email || '',
+      'Property owner mailing address': j.addr || '',
+      'Contractor company name': c.name || '', 'Contractor address': c.address || '', 'Contractor street': ca[0] || '', 'Contractor city': ca[1] || '', 'Contractor state': (cz[1] || '').trim(), 'Contractor ZIP': cz[2] || '',
+      'Contractor phone': c.phone || '', 'Contractor email': c.email || '',
+      'Applicant': 'The contractor (' + (c.name || 'the company') + ')',
       'Contractor contact person': o.name || '',
       'Contractor license number': L ? L.number || '' : (c.license || ''), 'Contractor license class': L ? L.cls || '' : '', 'Contractor license state': L ? L.state || '' : '',
       'Contractor license expires': md(L ? L.expires || '' : ''),
@@ -257,9 +261,10 @@
     if (!city) { manual('Add the job\'s city in Permit help and BuilderPro finds its form for you.'); return; }
     var api = window.bpAuthApi, url = (window.BP_URL || '') + '/functions/v1/permit-form';
     if (!api) { manual('Sign in to find ' + esc(city) + '\'s form automatically.'); return; }
-    box.innerHTML = '<div class="pkf-look"><span class="pkf-spin"></span><span>Finding ' + esc(city) + '\'s permit form for ' + esc(kindName(k.kind).toLowerCase()) + '…</span></div>';
+    busy('Finding ' + city + '\'s permit form for ' + kindName(k.kind).replace(/\s*\(.*\)$/, '').toLowerCase(), 20, box);
     Promise.resolve(api(url, { op: 'find', place: k.city, kind: k.kind, kindLabel: kindName(k.kind) })).then(function (d) {
       if (!document.getElementById('pkf-find')) return;
+      clearInterval(busyT);
       d = d || {};
       var who = esc(d.issuer || city), meta = [d.issuer ? esc(d.issuer) : '', host(d.pdf_url || d.page_url) ? esc(host(d.pdf_url || d.page_url)) : '', d.checked_at ? 'checked ' + monthYear(d.checked_at) : ''].filter(Boolean).join(' · ');
       var note = d.note ? '<p class="pkf-note"><span class="ms">info</span>' + esc(d.note) + '</p>' : '';
@@ -281,12 +286,12 @@
       }
       if (d.reason === 'busy') { manual('BuilderPro is busy looking up forms right now.'); return; }
       manual('BuilderPro couldn\'t find ' + esc(city) + '\'s form automatically.');
-    }, function () { manual('Couldn\'t reach BuilderPro to find ' + esc(city) + '\'s form.'); });
+    }, function () { clearInterval(busyT); manual('Couldn\'t reach BuilderPro to find ' + esc(city) + '\'s form.'); });
   }
   window.bpPkUseFound = function () {
     if (!Found) return;
     var b0 = document.getElementById('pkf-body'); if (b0) b0.innerHTML = '';
-    say('Reading the form…');
+    busy('Reading the form…', 0);
     readForm(Found.bytes.slice(0), Found.name).then(function () { var m = document.getElementById('pkf-msg'); if (m && m.scrollIntoView) m.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
   };
   window.bpPkSaveBlank = function () {
@@ -301,13 +306,31 @@
     if (file.arrayBuffer) return file.arrayBuffer();
     return new Promise(function (ok, bad) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = function () { bad(new Error('Couldn’t open that file.')); }; r.readAsArrayBuffer(file); });
   }
-  function say(t, bad) { var m = document.getElementById('pkf-msg'); if (m) { m.textContent = t || ''; m.className = 'pkf-msg' + (bad ? ' bad' : ''); } }
+  function say(t, bad) { clearInterval(busyT); var m = document.getElementById('pkf-msg'); if (m) { m.textContent = t || ''; m.className = 'pkf-msg' + (bad ? ' bad' : ''); } }
+  /* a spinner with how long it usually takes and how long it has been, so nobody wonders if it froze */
+  var busyT = null;
+  function busy(t, est, el) {
+    var m = el || document.getElementById('pkf-msg'); if (!m) return;
+    clearInterval(busyT); var t0 = Date.now();
+    if (!el) m.className = 'pkf-msg';
+    m.innerHTML = '<div class="pkf-busy" role="status" aria-live="polite"><span class="pkf-spin"></span><div><b>' + esc(t) + '</b>'
+      + (est ? '<small></small><span class="pkf-prog"><i></i></span>' : '') + '</div></div>';
+    if (!est) return;
+    var sm = m.querySelector('small'), bar = m.querySelector('.pkf-prog i');
+    var tick = function () {
+      if (!document.body.contains(sm)) { clearInterval(busyT); return; }
+      var sec = Math.floor((Date.now() - t0) / 1000), left = est - sec;
+      sm.textContent = (left > 3 ? 'About ' + (left > 60 ? Math.round(left / 60) + ' min' : (left > 10 ? Math.round(left / 5) * 5 : left) + ' seconds') + ' left' : 'Almost done, finishing up') + ' · ' + sec + 's';
+      bar.style.width = Math.min(96, 100 * (1 - Math.exp(-2.2 * sec / est))) + '%';
+    };
+    tick(); busyT = setInterval(tick, 500);
+  }
   window.bpPkFillPick = function (e) {
     var file = e.target.files && e.target.files[0]; try { e.target.value = ''; } catch (e0) {} if (!file) return;
     if (!/pdf/i.test(file.type || '') && !/\.pdf$/i.test(file.name || '')) { say('That isn\'t a PDF. Open the permit application the city gives as a PDF.', true); return; }
     var b0 = document.getElementById('pkf-body'); if (b0) b0.innerHTML = '';
     if (file.size > 15 * 1024 * 1024) { say('That PDF is over 15 MB. Use the city\'s application form on its own.', true); return; }
-    say('Reading the form…');
+    busy('Reading the form…', 0);
     readBuf(file).then(function (buf) { return readForm(buf, file.name); }, function (err) { say((err && err.message) || 'Couldn’t open that file.', true); });
   };
   function readForm(buf, name) {
@@ -318,16 +341,28 @@
       try { if (form.hasXFA && form.hasXFA()) form.deleteXFA(); } catch (eX) {}
       var fl = form.getFields(), out = [];
       var L = x.L;   /* the library's code is minified, so types are checked with instanceof, not class names */
+      var pages = x.doc.getPages();
+      /* where the box sits: page number and [left, top, width, height] in percent, so the AI can read the label next to it */
+      var spot = function (fd) {
+        try {
+          var w = fd.acroField.getWidgets()[0]; if (!w) return {};
+          var r = w.getRectangle(), pref = w.P(), pi = -1;
+          for (var i = 0; i < pages.length && pi < 0; i++) if (pref && pages[i].ref === pref) pi = i;
+          if (pi < 0) for (var i2 = 0; i2 < pages.length && pi < 0; i2++) { var an = pages[i2].node.Annots && pages[i2].node.Annots(); if (an && an.asArray().some(function (a) { return a === w.dict || (x.doc.context.lookup(a) === w.dict); })) pi = i2; }
+          var pg = pages[pi < 0 ? 0 : pi], sz = pg.getSize(), f = function (v) { return Math.round(v * 1000) / 10; };
+          return { page: pi < 0 ? 0 : pi + 1, box: [f(r.x / sz.width), f((sz.height - r.y - r.height) / sz.height), f(r.width / sz.width), f(r.height / sz.height)] };
+        } catch (e) { return {}; }
+      };
       fl.forEach(function (fd) {
         var n = fd.getName(), kind = 'text', opts = [];
         if (fd instanceof L.PDFCheckBox) kind = 'checkbox';
         else if (fd instanceof L.PDFDropdown || fd instanceof L.PDFOptionList || fd instanceof L.PDFRadioGroup) { kind = 'choice'; try { opts = fd.getOptions(); } catch (e2) {} }
         else if (!(fd instanceof L.PDFTextField)) return;   /* signatures and buttons stay as they are */
-        out.push({ name: n, kind: kind, options: opts.slice(0, 40) });
+        var at = spot(fd);
+        out.push({ name: n, kind: kind, options: opts.slice(0, 40), page: at.page || 0, box: at.box || [] });
       });
       if (!out.length) { say('This form has no fill-in boxes, so BuilderPro can\'t type into it. Save a blank copy, print it and fill it by hand. The permit packet has every answer you need.', true); return; }
-      F = { name: name, bytes: x.buf, fields: out.slice(0, 300), values: {} };
-      say('Found ' + out.length + ' boxes. Asking BuilderPro what goes in each one…');
+      F = { name: name, bytes: x.buf, fields: out.slice(0, 300), values: {}, pages: pages.length };
       return suggest();
     }).catch(function (err) { say((err && err.message) || 'Couldn’t read that PDF.', true); });
   }
@@ -335,11 +370,38 @@
     var j = job(); if (!j || !F) return;
     var api = window.bpAuthApi, url = (window.BP_URL || '') + '/functions/v1/permit-fill';
     if (!api) { say('Sign in to use this.', true); return; }
-    return Promise.resolve(api(url, { op: 'fill', form: F.name, fields: F.fields, facts: facts(j) })).then(function (d) {
+    var pdf = F.bytes.byteLength <= 6 * 1024 * 1024 ? toB64(F.bytes) : '';
+    var est = Math.round(Math.min(90, Math.max(15, 12 + F.fields.length * 0.12 + (F.pages || 1) * 3 + (pdf ? 6 : 0))));
+    busy('BuilderPro is reading the form and filling ' + F.fields.length + ' boxes', est);
+    var mm = document.getElementById('pkf-msg'); if (mm && mm.scrollIntoView) mm.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    var lock = document.querySelectorAll('#pkf-find button, .pkf-pick'); lock.forEach(function (b) { b.classList.add('pkf-off'); });
+    var unlock = function () { lock.forEach(function (b) { b.classList.remove('pkf-off'); }); };
+    var fx = facts(j);
+    return Promise.resolve(api(url, { op: 'fill', form: F.name, fields: F.fields, facts: fx, pdf_b64: pdf })).then(function (d) {
+      unlock();
       if (!d || !d.ok) { say((d && (d.reason || d.error)) || 'Couldn’t get suggestions. You can still fill the boxes yourself below.', true); review({}); return; }
-      say('Check every box. Blue ones were filled from this job; empty ones BuilderPro didn\'t know.');
+      var n = Object.keys(d.values || {}).length;
+      say('Filled ' + n + ' of ' + F.fields.length + ' boxes from this job. Blue ones were filled; check every box before you save.');
       review(d.values || {});
-    }, function () { say('Couldn’t reach BuilderPro. You can still fill the boxes yourself below.', true); review({}); });
+      gaps(fx);
+    }, function () { unlock(); say('Couldn’t reach BuilderPro. You can still fill the boxes yourself below.', true); review({}); });
+  }
+  function toB64(buf) {
+    var u8 = new Uint8Array(buf), s = '', C = 0x8000;
+    for (var i = 0; i < u8.length; i += C) s += String.fromCharCode.apply(null, u8.subarray(i, i + C));
+    return btoa(s);
+  }
+  /* what's missing in Settings or on the job that would fill more boxes next time */
+  function gaps(fx) {
+    var want = [['Contractor license number', 'your license number (Settings → Licenses)'], ['Workers comp policy number', 'workers\' comp policy (Settings → Licenses)'],
+      ['Contractor address', 'your company address (Settings → Company)'], ['Contractor phone', 'your company phone (Settings → Company)'],
+      ['Contractor email', 'your company email (Settings → Company)'], ['Job value (valuation)', 'the job\'s price (an estimate on this job)'],
+      ['Property owner phone', 'the owner\'s phone (this job\'s contact)']];
+    var miss = want.filter(function (w) { return !fx[w[0]]; }).map(function (w) { return w[1]; });
+    var b = document.getElementById('pkf-body'); if (!b || !miss.length) return;
+    var d = document.createElement('p'); d.className = 'pkf-gap';
+    d.innerHTML = '<span class="ms">lightbulb</span><span><b>Fill more boxes next time:</b> add ' + miss.map(esc).join(', ') + '.</span>';
+    b.insertBefore(d, b.firstChild);
   }
   function review(vals) {
     F.values = vals;
