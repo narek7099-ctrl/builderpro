@@ -207,3 +207,16 @@
 @top .xc-back .ms{font-size:20px !important}
 @top .xc select,@top .xc input{width:100% !important;box-sizing:border-box !important}
 @top.bpx-dark .xc .xc-opt:hover:not(:disabled){background:rgba(0,111,255,.08) !important}
+
+/* Settings save bar (iPad/computer): the 84px gap on its right was room for the old floating
+   "Ask Lisa" button, which is gone now that Ask AI sits in the top bar. Line the button up with
+   the fields, and give the sticky bar the page background so fields don't show through it. */
+@media (min-width:761px){
+  @top .bpx-set-foot,@top .st-foot{padding:12px 0 !important;background:var(--bg) !important;border:0 !important;border-top:1px solid var(--line) !important;box-shadow:none !important}
+}
+
+/* Sub app (phone): "$3,440.50" in the Contract box ran into the box edge */
+@media (max-width:480px){
+  @top .sa-kpis>div{min-width:0 !important;padding:8px 9px !important}
+  @top .sa-kpis b{display:block !important;font-size:17px !important;letter-spacing:-.01em !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
+}
