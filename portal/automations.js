@@ -434,12 +434,14 @@
     job_scheduled: ['customer', 0], visit_tomorrow: ['customer', 0], crew_arrived: ['customer', 0], phase_done: ['customer', 0], schedule_moved: ['customer', 0],
     inspection_scheduled: ['customer', 0], change_order_waiting: ['customer', 0], payment_received: ['customer', 0], contract_signed: ['customer', 0],
     job_completed: ['customer', 0], warranty_followup: ['customer', 0], job_anniversary: ['customer', 0], invoice_overdue: ['customer', 0], estimate_followup: ['customer', 0],
-    appt_confirm: ['customer', 0], appt_cancelled: ['customer', 0], appt_noshow: ['customer', 0], appt_followup: ['owner', 1]
+    appt_confirm: ['customer', 0], appt_cancelled: ['customer', 0], appt_noshow: ['customer', 0], appt_followup: ['owner', 1],
+    lead_welcome: ['customer', 0], lead_waiting: ['owner', 1], reactivation: ['customer', 0], final_invoice: ['customer', 0], priority_alert: ['owner', 1]
   };
-  var BY_ID = { '07': 'estimate_followup', '16': 'invoice_overdue', '11': 'job_completed', '05': 'appt_confirm', '05b': 'appt_cancelled', '14': 'appt_noshow', '06': 'appt_followup', '20': 'visit_tomorrow' };
+  var BY_ID = { '07': 'estimate_followup', '16': 'invoice_overdue', '11': 'job_completed', '05': 'appt_confirm', '05b': 'appt_cancelled', '14': 'appt_noshow', '06': 'appt_followup', '20': 'visit_tomorrow',
+    '02': 'lead_welcome', 'S2': 'lead_waiting', 'S1': 'message_unanswered', '12': 'reactivation', '15': 'final_invoice', '19': 'job_anniversary', '19b': 'job_anniversary', '21': 'priority_alert', '22': 'priority_alert' };
   var BUILTIN = { '08': 'When your customer signs the estimate, BuilderPro emails them the deposit invoice by the job’s payment plan. Nothing to switch on.',
     '10': 'When a customer pays by card, BuilderPro marks the invoice and the job paid and tells you. Nothing to switch on.',
-    '51': 'This one runs inside BuilderPro itself.', '52': 'BuilderPro alerts you in the app when a storm hits near past customers.' };
+    '51': 'This one runs inside BuilderPro itself.', '13': 'Customers who reply to a BuilderPro email reach your own email inbox, so the conversation is yours from there.', '52': 'BuilderPro alerts you in the app when a storm hits near past customers.' };
   var TEXT_ONLY = { 1: 1 };   /* Leads and AI: texts and Lisa; they start with business texting */
   var keyOf = function (w) { var k = BY_ID[w.id] || w.kind; return k && NATIVE[k] ? k : ''; };
   var isOnK = function (k) { return S.on && k in S.on ? !!S.on[k] : !!(NATIVE[k] && NATIVE[k][1]); };

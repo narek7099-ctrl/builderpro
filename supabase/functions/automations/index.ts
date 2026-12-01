@@ -15,6 +15,10 @@
 //   3. Estimates sent but not answered: a follow-up email 2 and 5 days after.
 //   4. Calendar appointments (inspections): confirmation, a reminder the day before,
 //      cancelled and no-show emails, and "estimate due" to the contractor after the visit.
+//   5. Leads (new contacts from the website, calculators, Find a Pro...): a welcome email,
+//      an alert when one hasn't been picked up in 30 minutes, a check-in email after 90 quiet days.
+//   6. Urgent customer messages (leak, emergency, upset...): a high-priority alert.
+//   Also: when a job is marked done, the final balance invoice (functions/invoices).
 // Each send is written to automation_runs (the log the Automations page shows),
 // once per thing (unique dedupe), so a run that repeats never sends twice.
 //
@@ -97,6 +101,12 @@ const CATALOG: Record<string, Def> = {
   appt_cancelled: { to: "customer", on: false, button: "" },
   appt_noshow: { to: "customer", on: false, button: "" },
   appt_followup: { to: "owner", on: true },
+  /* leads, final invoice, urgent messages (2026-12-01) */
+  lead_welcome: { to: "customer", on: false },
+  lead_waiting: { to: "owner", on: true },
+  reactivation: { to: "customer", on: false },
+  final_invoice: { to: "customer", on: false },
+  priority_alert: { to: "owner", on: true },
   estimate_followup: { to: "customer", on: false, button: "See your estimate" },
 };
 
@@ -140,7 +150,7 @@ async function mail(co: Row, to: string, subject: string, text: string, button: 
 }
 
 /* ---------- per account ---------- */
-type Acct = { on: Record<string, boolean>; co: Row; jobs: Row[]; links: Record<string, string>; tz: string };
+type Acct = { on: Record<string, boolean>; since: Record<string, number>; co: Row; jobs: Row[]; links: Record<string, string>; tz: string };
 const TZ_BY_STATE: Record<string, string> = {
   CA: "America/Los_Angeles", WA: "America/Los_Angeles", OR: "America/Los_Angeles", NV: "America/Los_Angeles",
   AZ: "America/Phoenix", UT: "America/Denver", CO: "America/Denver", NM: "America/Denver", WY: "America/Denver", MT: "America/Denver", ID: "America/Boise",
@@ -157,7 +167,7 @@ const accts = new Map<string, Acct>();
 async function acct(owner: string): Promise<Acct> {
   const have = accts.get(owner); if (have) return have;
   const [set, cs, pf, ln] = await Promise.all([
-    rest(`automations?owner=eq.${owner}&select=key,enabled`).catch(() => []),
+    rest(`automations?owner=eq.${owner}&select=key,enabled,updated_at`).catch(() => []),
     rest(`client_settings?user_id=eq.${owner}&select=data&limit=1`).catch(() => []),
     rest(`portal_finance?owner=eq.${owner}&select=jobs&limit=1`).catch(() => []),
     rest(`customer_portal_links?owner=eq.${owner}&enabled=is.true&select=job_id,token`).catch(() => []),
@@ -165,6 +175,7 @@ async function acct(owner: string): Promise<Acct> {
   const c = (cs[0]?.data?.company ?? {}) as Row;
   const a: Acct = {
     on: Object.fromEntries(set.map((x) => [x.key, !!x.enabled])),
+    since: Object.fromEntries(set.map((x) => [x.key, Date.parse(x.updated_at) || 0])),
     co: { name: clean(c.name, 80), email: clean(c.email, 120), logo: /^https:\/\//i.test(String(c.logoUrl ?? "")) ? String(c.logoUrl) : "",
       review: /^https:\/\//i.test(String(c.reviewUrl ?? "")) ? String(c.reviewUrl) : "" },
     jobs: Array.isArray(pf[0]?.jobs) ? pf[0].jobs : [],
@@ -192,6 +203,7 @@ async function events(out: Row) {
   const rows = await rest(`ghl_events?bp_done_at=is.null&created_at=gte.${since}&order=created_at.asc&limit=200&select=id,owner,kind,job_id,data`);
   for (const ev of rows) {
     const def = CATALOG[ev.kind], a = await acct(ev.owner);
+    if (ev.kind === "job_completed") await finalInvoice(ev, a, out).catch((e) => (out.errors as string[]).push("final: " + String(e).slice(0, 120)));
     const mark = () => rest(`ghl_events?id=eq.${ev.id}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ bp_done_at: new Date().toISOString() }) }).catch(() => {});
     if (!def || !isOn(a, ev.kind)) { await mark(); out.off++; continue; }
     const j = a.jobs.find((x) => x && String(x.id) === String(ev.job_id)) ?? {};
@@ -308,6 +320,115 @@ async function appointments(out: Row) {
   }
 }
 
+/* when a job is marked done: the final balance invoice, emailed (functions/invoices) */
+async function finalInvoice(ev: Row, a: Acct, out: Row) {
+  if (!isOn(a, "final_invoice")) return;
+  const j = a.jobs.find((x) => x && String(x.id) === String(ev.job_id));
+  if (!j || isSample(j)) return;
+  const dd = `final:${j.id}`;
+  if (await done(ev.owner, dd)) return;
+  const method = String(j.pay?.method ?? "");
+  if (method === "financing" || method === "insurance") { await log(ev.owner, "final_invoice", j.id, dd, "email", "skipped", "", `paid by ${method}`); return; }
+  const open = await rest(`invoices?owner=eq.${ev.owner}&job_id=eq.${encodeURIComponent(String(j.id))}&status=in.(sent,viewed,partial)&select=total,paid`).catch(() => []);
+  const contract = r2(j.estimate), owed = r2(contract - r2(j.collected) - open.reduce((t, v) => t + Number(v.total) - Number(v.paid), 0));
+  if (!(owed >= 1)) { await log(ev.owner, "final_invoice", j.id, dd, "email", "skipped", "", "nothing left to bill"); return; }
+  const email = clean(j.email, 160);
+  const res = await fetch(`${SB_URL}/functions/v1/invoices`, { method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${SB_SERVICE}`, apikey: SB_SERVICE, "x-bp-internal": SB_SERVICE },
+    body: JSON.stringify({ action: "create", owner: ev.owner, contactId: String(j.contactId ?? ""), contactName: clean(j.name, 120).replace(/\s*\((sample|test|demo)\)\s*$/i, ""), phone: clean(j.phone, 30), email,
+      title: `Final balance: ${T(j)}`.slice(0, 140), kind: "final", amount: owed, dueDays: 7, send: email ? "email" : "sms", jobId: String(j.id),
+      items: [{ name: `Final balance for ${T(j)}`.slice(0, 120), description: contract ? `Balance on the ${money(contract)} job` : "", qty: 1, amount: owed }] }),
+    signal: AbortSignal.timeout(20000) }).catch(() => null);
+  const d = res ? await res.json().catch(() => ({})) as Row : {};
+  if (!d?.ok) { await log(ev.owner, "final_invoice", j.id, dd, "email", "failed", email, clean(d?.error ?? "invoice not created", 160)); return; }
+  await log(ev.owner, "final_invoice", j.id, dd, "email", d.sent ? "sent" : "skipped", email, d.sent ? `invoice #${d.number}` : `invoice #${d.number} made; ${d.reason || "not emailed"}`);
+  out[d.sent ? "emails" : "skipped"]++;
+  /* the job knows it was billed, the way the app records an invoice it sends */
+  const pf = (await rest(`portal_finance?owner=eq.${ev.owner}&select=jobs&limit=1`).catch(() => []))[0];
+  const jobs: Row[] = Array.isArray(pf?.jobs) ? pf.jobs : [];
+  const jj = jobs.find((x) => x && String(x.id) === String(j.id));
+  if (jj) {
+    jj.quote = jj.quote ?? {}; jj.quote.invoices = Array.isArray(jj.quote.invoices) ? jj.quote.invoices : [];
+    jj.quote.invoices.push({ id: d.id, type: "final", amount: owed, at: Date.now() });
+    if (jj.pay && jj.pay.method === "deposit") { jj.pay.sent = jj.pay.sent ?? {}; jj.pay.sent.final = { at: Date.now(), amount: owed, inv: d.id }; }
+    await rest(`portal_finance?owner=eq.${ev.owner}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ jobs }) }).catch(() => {});
+  }
+  await rpc("bp_notify", { p_owner: ev.owner, p_kind: "auto_final_invoice", p_title: d.sent ? `Final invoice sent to ${N(j)}` : `Send ${N(j)} the final invoice`,
+    p_body: d.sent ? `${money(owed)} for ${T(j)}, due in 7 days.` : `The ${money(owed)} invoice is ready but couldn't be emailed. Copy its link from Invoices.`,
+    p_link: "invoices", p_job: String(j.id), p_priority: d.sent ? "normal" : "high", p_dedupe: "auto:" + dd, p_audience: "office" }).catch(() => {});
+}
+
+/* 5. leads: new contacts that came in from the website, calculators, Find a Pro, missed calls... */
+const LAUNCH = Date.parse("2026-12-01T06:00:00Z");   // nothing that came in before this is touched
+const NOT_LEAD = /^(added by you|imported)$/i;
+async function leads(out: Row) {
+  const now = Date.now();
+  const recent = await rest(`contacts?date_added=gte.${new Date(Math.max(LAUNCH, now - 2 * 864e5)).toISOString()}&select=id,owner,name,phone,email,tags,date_added&order=date_added.asc&limit=500`);
+  const quiet = await rest(`contacts?date_added=gte.${new Date(now - 120 * 864e5).toISOString()}&date_added=lte.${new Date(now - 90 * 864e5).toISOString()}&email=neq.&select=id,owner,name,phone,email,tags,date_added&limit=500`);
+  const isLead = (c: Row) => !(c.tags ?? []).some((t: string) => NOT_LEAD.test(String(t))) && !sampleName(c.name) && !sampleMail(c.email);
+  const lc = (s: unknown) => clean(s, 120).toLowerCase().replace(/\s*\((sample|test|demo)\)\s*$/, "");
+  const jobFor = (a: Acct, c: Row) => a.jobs.filter((j) => j && (String(j.contactId ?? "") === String(c.id) || (lc(j.name) && lc(j.name) === lc(c.name))));
+  for (const c of recent) {
+    if (!isLead(c)) continue;
+    const a = await acct(c.owner), added = Date.parse(c.date_added), age = now - added, biz = a.co.name || "us";
+    if (isOn(a, "lead_welcome") && added > (a.since.lead_welcome || 0) && EMAIL.test(String(c.email ?? ""))) {
+      const dd = `lead-w:${c.id}`;
+      if (!await done(c.owner, dd)) {
+        const r = await mail(a.co, c.email, `Thanks for reaching out to ${biz}`,
+          `Hi ${first(c.name)}, thanks for reaching out to ${biz}! We got your request and will be in touch shortly. If it helps, reply to this email with a few photos and the best time to reach you.`, "");
+        if (r.status === "later") return;
+        await log(c.owner, "lead_welcome", "", dd, "email", r.status, c.email, r.detail);
+        out[r.status === "sent" ? "emails" : "skipped"]++;
+      }
+    }
+    if (isOn(a, "lead_waiting") && age >= 30 * 60e3 && age < 24 * 3600e3 && !jobFor(a, c).length) {
+      const dd = `lead-q:${c.id}`;
+      if (!await done(c.owner, dd)) {
+        const mins = Math.round(age / 60e3);
+        await rpc("bp_notify", { p_owner: c.owner, p_kind: "auto_lead_waiting", p_title: `New lead waiting: ${clean(c.name, 60) || "a new lead"}`.slice(0, 140),
+          p_body: `Came in ${mins < 90 ? mins + " minutes" : Math.round(mins / 60) + " hours"} ago and hasn't been picked up.${c.phone ? " Call " + clean(c.phone, 30) + "." : ""}`,
+          p_link: "contacts", p_job: null, p_priority: "high", p_dedupe: "auto:" + dd, p_audience: "office" }).catch(() => {});
+        await log(c.owner, "lead_waiting", "", dd, "alert", "sent", "", "");
+        out.alerts++;
+      }
+    }
+  }
+  for (const c of quiet) {
+    if (!isLead(c) || !EMAIL.test(String(c.email ?? ""))) continue;
+    const a = await acct(c.owner);
+    if (!isOn(a, "reactivation")) continue;
+    if (jobFor(a, c).some((j) => j.status === "active" || j.status === "done")) continue;   // they hired you
+    const dd = `react:${c.id}`;
+    if (await done(c.owner, dd)) continue;
+    const r = await mail(a.co, c.email, "Still thinking about your project?",
+      `Hi ${first(c.name)}, it's been a few months since you reached out to ${a.co.name || "us"}. Still thinking about your project? Reply to this email and we'll find a time that works. No pressure either way.`, "");
+    if (r.status === "later") return;
+    await log(c.owner, "reactivation", "", dd, "email", r.status, c.email, r.detail);
+    out[r.status === "sent" ? "emails" : "skipped"]++;
+  }
+}
+
+/* 6. urgent customer messages (the project page's Messages): an alert right away */
+const URGENT = /\b(leak(ing|s)?|flood(ing|ed)?|emergency|urgent|asap|water (is )?(coming|pouring)|fire|smoke|sparks?|gas smell|no heat|no power|unsafe|danger|collapsed?|angry|upset|unacceptable|refund|lawyer|attorney|cancel(l?ing)? (the )?(job|contract))\b/i;
+async function urgent(out: Row) {
+  const since = new Date(Math.max(LAUNCH, Date.now() - 864e5)).toISOString();
+  const rows = await rest(`customer_messages?from_customer=is.true&created_at=gte.${since}&select=id,owner,job_id,author,body,created_at&order=created_at.asc&limit=300`);
+  for (const m of rows) {
+    if (!URGENT.test(String(m.body ?? ""))) continue;
+    const a = await acct(m.owner);
+    if (!isOn(a, "priority_alert")) continue;
+    const dd = `urgent:${m.id}`;
+    if (await done(m.owner, dd)) continue;
+    const j = a.jobs.find((x) => x && String(x.id) === String(m.job_id)) ?? {};
+    if (j.id && isSample(j)) continue;
+    await rpc("bp_notify", { p_owner: m.owner, p_kind: "auto_priority", p_title: `Urgent: ${clean(m.author, 40) || N(j)} needs you`.slice(0, 140),
+      p_body: `"${clean(m.body, 220)}"${j.id ? " · " + T(j) : ""}`.slice(0, 400), p_link: m.job_id ? `activejobs:${m.job_id}` : "", p_job: m.job_id || null,
+      p_priority: "high", p_dedupe: "auto:" + dd, p_audience: "office" }).catch(() => {});
+    await log(m.owner, "priority_alert", m.job_id || "", dd, "alert", "sent", "", "");
+    out.alerts++;
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ ok: false }, 405);
   const key = req.headers.get("x-cron-key") || "";
@@ -317,7 +438,7 @@ Deno.serve(async (req) => {
   if (b.op !== "run") return json({ ok: false, error: "unknown op" }, 400);
   accts.clear(); sentThisRun = 0;
   const out: Row = { alerts: 0, emails: 0, skipped: 0, off: 0, errors: [] as string[] };
-  for (const [name, fn] of [["events", events], ["overdue", overdue], ["estimates", estimates], ["appointments", appointments]] as const) {
+  for (const [name, fn] of [["events", events], ["overdue", overdue], ["estimates", estimates], ["appointments", appointments], ["leads", leads], ["urgent", urgent]] as const) {
     try { await fn(out); } catch (e) { (out.errors as string[]).push(`${name}: ${String(e).slice(0, 160)}`); }
   }
   return json({ ok: true, ...out });
