@@ -123,6 +123,16 @@
     '41': ev('A change order is waiting on them', '“A change to {{job}} needs your OK”', 'A button to review and sign it.'),
 
     /* ---------------- job updates to customers ---------------- */
+    'P1': { triggers: [['bp', 'A project is made (on the computer, the phone, by Lisa, or synced from offline)']],
+      settings: MAIL.concat(['Texts too once your business number is live', 'OS and Enterprise']), steps: [
+      { 'if': 'Sample or test job?', paths: [
+        { label: 'Sample / test', steps: [['sys', 'Skipped, nothing is sent'], E] },
+        { label: 'Real project', steps: [
+          { 'if': 'Automatic project updates on for this project?', paths: [
+            { label: 'Off', when: 'Switched off on the project’s Customer tab', steps: [['sys', 'Skipped, nothing is sent'], E] },
+            { label: 'On', steps: [['sys', 'Their private project page link (made by itself; a link you turned off means nothing is sent)'],
+              ['email', '“Your project page: {{project}}”<br><span class="wa-q">Hi {{first name}}, here’s your project page for {{project}}: the schedule, photos, payments and messages, all in one place.</span>', 'Email with an Open your project page button'],
+              ['sms', '“Hi {{first name}}, it’s {{business}}. Here’s your project page for {{project}}: schedule, photos, payments and messages in one place. {{link}}”', 'Text (once your number is live)'], E] }] }] }] }] },
     '30': ev('Job put on the schedule', '“You’re on the schedule”', 'The start date and their project page link.'),
     '31': ev('Crew is coming tomorrow', '“See you tomorrow”', 'The address and time.'),
     '32': ev('First crew clock-in at the job', '“Our crew just arrived”', 'They’re getting started.'),

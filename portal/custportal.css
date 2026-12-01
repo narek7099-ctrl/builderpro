@@ -65,3 +65,8 @@
 #bpx .cp-nudge-x .ms{font-size:18px}
 #bpx .cp-nudge-x:hover{background:rgba(9,83,180,.1)}
 #bpx.bpx-dark .cp-nudge{background:#131d2a;border-color:#203a5b}#bpx.bpx-dark .cp-nudge>div{color:#8cb4e9}#bpx.bpx-dark .cp-nudge b{color:#a5cbfc}
+/* "Automatic project updates" switch for one project (2026-12-01) */
+#bpx .cp-auto{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border:1px solid var(--line,#dce3ec);background:var(--card,#fff)}
+#bpx .cp-auto>.ms{font-size:20px;color:#16C79A;flex:0 0 auto}#bpx .cp-auto.off>.ms{color:var(--grey,#788493)}
+#bpx .cp-auto>div{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}#bpx .cp-auto b{font-size:14px}#bpx .cp-auto span:not(.ms){font-size:12.5px;color:var(--grey,#56657a);line-height:1.4}
+#bpx .cp-auto .bpx-rowbtn{flex:0 0 auto}
