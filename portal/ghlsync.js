@@ -18,7 +18,8 @@
    ================================================================== */
 (function () {
   'use strict';
-  var live = function () { return !!(window.BP_LIVE && window.BP_SB && window.GHL_CAL_URL); };
+  /* off since 2026-12-01: the calendar is BuilderPro's own (functions/calendar) and already draws project days itself */
+  var live = function () { return !!(window.BP_LIVE && window.BP_SB && window.GHL_CAL_URL) && !/\/calendar$/.test(String(window.GHL_CAL_URL)); };
   var post = function (url, body) {
     /* the calendar function wants the signed-in user's token, not the public key */
     return (window.bpFx ? bpFx(url, body) : fetch(url, { method: 'POST', headers: { 'Authorization': 'Bearer ' + window.BP_ANON, 'apikey': window.BP_ANON, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }))

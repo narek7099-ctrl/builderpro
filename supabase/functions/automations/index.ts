@@ -13,6 +13,8 @@
 //          them on in Settings -> Automations.
 //   2. Invoices past due (BuilderPro invoices): a reminder email 1, 4 and 10 days late.
 //   3. Estimates sent but not answered: a follow-up email 2 and 5 days after.
+//   4. Calendar appointments (inspections): confirmation, a reminder the day before,
+//      cancelled and no-show emails, and "estimate due" to the contractor after the visit.
 // Each send is written to automation_runs (the log the Automations page shows),
 // once per thing (unique dedupe), so a run that repeats never sends twice.
 //
@@ -90,6 +92,11 @@ const CATALOG: Record<string, Def> = {
   job_anniversary: { to: "customer", on: false, subject: () => "A year already", button: "See your project",
     text: (j, _d, x) => `Hi ${first(j.name)}, it's been a year since we finished ${T(j)}. Want us to take a quick look to make sure everything is holding up? Just reply to this email. ${x.portal}` },
   invoice_overdue: { to: "customer", on: false, button: "View & pay invoice" },
+  /* appointments (the BuilderPro calendar, inspections) */
+  appt_confirm: { to: "customer", on: false, button: "" },
+  appt_cancelled: { to: "customer", on: false, button: "" },
+  appt_noshow: { to: "customer", on: false, button: "" },
+  appt_followup: { to: "owner", on: true },
   estimate_followup: { to: "customer", on: false, button: "See your estimate" },
 };
 
@@ -133,7 +140,19 @@ async function mail(co: Row, to: string, subject: string, text: string, button: 
 }
 
 /* ---------- per account ---------- */
-type Acct = { on: Record<string, boolean>; co: Row; jobs: Row[]; links: Record<string, string> };
+type Acct = { on: Record<string, boolean>; co: Row; jobs: Row[]; links: Record<string, string>; tz: string };
+const TZ_BY_STATE: Record<string, string> = {
+  CA: "America/Los_Angeles", WA: "America/Los_Angeles", OR: "America/Los_Angeles", NV: "America/Los_Angeles",
+  AZ: "America/Phoenix", UT: "America/Denver", CO: "America/Denver", NM: "America/Denver", WY: "America/Denver", MT: "America/Denver", ID: "America/Boise",
+  TX: "America/Chicago", OK: "America/Chicago", KS: "America/Chicago", NE: "America/Chicago", SD: "America/Chicago", ND: "America/Chicago", MN: "America/Chicago",
+  IA: "America/Chicago", MO: "America/Chicago", AR: "America/Chicago", LA: "America/Chicago", MS: "America/Chicago", AL: "America/Chicago", TN: "America/Chicago",
+  WI: "America/Chicago", IL: "America/Chicago", AK: "America/Anchorage", HI: "Pacific/Honolulu",
+};
+function tzOf(address: unknown): string {
+  const a = String(address ?? ""), st = (a.match(/\b([A-Z]{2})\b\s*\d{5}/) ?? a.match(/,\s*([A-Z]{2})\s*(?:,|$)/) ?? [])[1] ?? "";
+  return st ? (TZ_BY_STATE[st] ?? "America/New_York") : "America/Los_Angeles";
+}
+const when = (iso: unknown, tz: string) => { const d = new Date(String(iso ?? "")); return isNaN(d.getTime()) ? "" : d.toLocaleString("en-US", { timeZone: tz, weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }); };
 const accts = new Map<string, Acct>();
 async function acct(owner: string): Promise<Acct> {
   const have = accts.get(owner); if (have) return have;
@@ -150,6 +169,7 @@ async function acct(owner: string): Promise<Acct> {
       review: /^https:\/\//i.test(String(c.reviewUrl ?? "")) ? String(c.reviewUrl) : "" },
     jobs: Array.isArray(pf[0]?.jobs) ? pf[0].jobs : [],
     links: Object.fromEntries(ln.map((x) => [x.job_id, x.token])),
+    tz: tzOf(c.address),
   };
   accts.set(owner, a); return a;
 }
@@ -242,6 +262,52 @@ async function estimates(out: Row) {
   }
 }
 
+/* 4. appointments on the BuilderPro calendar (inspections and visits) */
+async function appointments(out: Row) {
+  const now = Date.now(), since = new Date(now - 3 * 864e5).toISOString(), soon = new Date(now + 26 * 3600e3).toISOString(), nowIso = new Date(now).toISOString();
+  const rows = await rest(`appointments?cal=eq.inspection&or=(updated_at.gte.${since},and(starts_at.gte.${nowIso},starts_at.lte.${soon}),and(ends_at.gte.${new Date(now - 2 * 864e5).toISOString()},ends_at.lte.${nowIso}))&select=*&order=starts_at.asc&limit=500`);
+  for (const a of rows) {
+    const acc = await acct(a.owner), start = Date.parse(a.starts_at), end = Date.parse(a.ends_at), sample = sampleName(a.customer) || sampleMail(a.email);
+    const what = clean(a.title, 120).replace(/\s*·\s*[^·]*$/, "") || "your visit", place = clean(a.address, 160);
+    const send = async (key: string, dd: string, subject: string, text: string) => {
+      if (!isOn(acc, key) || await done(a.owner, dd)) return true;
+      if (sample) { await log(a.owner, key, "", dd, "email", "skipped", "", "sample"); return true; }
+      const r = await mail(acc.co, a.email, subject, text, "");
+      if (r.status === "later") return false;
+      await log(a.owner, key, "", dd, "email", r.status, a.email, r.detail);
+      out[r.status === "sent" ? "emails" : "skipped"]++;
+      return true;
+    };
+    const hi = `Hi ${first(a.customer)}`, biz = acc.co.name || "us";
+    if (a.status === "confirmed" && start > now + 3600e3) {
+      const moved = Date.parse(a.updated_at) - Date.parse(a.created_at) > 120e3;
+      if (Date.parse(a.updated_at) >= Date.parse(since) && !await send("appt_confirm", `appt-c:${a.id}:${a.starts_at}`, moved ? "Your visit has a new time" : "You're booked",
+        `${hi}, ${moved ? "your " + what + " is now" : "you're booked for " + what} on ${when(a.starts_at, acc.tz)}${place ? " at " + place : ""}. If you need to change it, just reply to this email.`)) return;
+      if (start - now <= 26 * 3600e3 && Date.parse(a.updated_at) < now - 2 * 3600e3 && !await send("appt_confirm", `appt-r:${a.id}:${a.starts_at}`, "See you soon",
+        `${hi}, a reminder that we'll see you ${when(a.starts_at, acc.tz)}${place ? " at " + place : ""} for ${what}. Reply to this email if anything changes.`)) return;
+    }
+    if (a.status === "cancelled" && a.status_at && Date.parse(a.status_at) >= Date.parse(since) && start > Date.parse(a.status_at)) {
+      if (!await send("appt_cancelled", `appt-x:${a.id}`, "Your visit was cancelled",
+        `${hi}, your ${what} on ${when(a.starts_at, acc.tz)} was cancelled. Want a new time? Just reply to this email and ${biz} will set one up.`)) return;
+    }
+    if (a.status === "noshow" && a.status_at && Date.parse(a.status_at) >= Date.parse(since)) {
+      if (!await send("appt_noshow", `appt-n:${a.id}`, "Sorry we missed you",
+        `${hi}, we stopped by for your ${what} on ${when(a.starts_at, acc.tz)} but missed you. No problem, reply to this email with a day and time that works and we'll come back.`)) return;
+    }
+    /* to the contractor: the visit is over, time for the estimate */
+    if ((a.status === "confirmed" || a.status === "showed") && end < now && end > now - 2 * 864e5 && isOn(acc, "appt_followup")) {
+      const dd = `appt-f:${a.id}`;
+      if (!await done(a.owner, dd)) {
+        await rpc("bp_notify", { p_owner: a.owner, p_kind: "auto_appt_followup", p_title: `Estimate due: ${clean(a.customer, 60) || "your visit"}`.slice(0, 140),
+          p_body: `${what}${place ? " at " + place : ""} is done. Send the estimate while it's fresh, or mark the visit a no-show in the calendar.`.slice(0, 400),
+          p_link: "estimates", p_job: null, p_priority: "normal", p_dedupe: "auto:" + dd, p_audience: "office" }).catch(() => {});
+        await log(a.owner, "appt_followup", "", dd, "alert", "sent", "", "");
+        out.alerts++;
+      }
+    }
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ ok: false }, 405);
   const key = req.headers.get("x-cron-key") || "";
@@ -251,7 +317,7 @@ Deno.serve(async (req) => {
   if (b.op !== "run") return json({ ok: false, error: "unknown op" }, 400);
   accts.clear(); sentThisRun = 0;
   const out: Row = { alerts: 0, emails: 0, skipped: 0, off: 0, errors: [] as string[] };
-  for (const [name, fn] of [["events", events], ["overdue", overdue], ["estimates", estimates]] as const) {
+  for (const [name, fn] of [["events", events], ["overdue", overdue], ["estimates", estimates], ["appointments", appointments]] as const) {
     try { await fn(out); } catch (e) { (out.errors as string[]).push(`${name}: ${String(e).slice(0, 160)}`); }
   }
   return json({ ok: true, ...out });
