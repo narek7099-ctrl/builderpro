@@ -574,3 +574,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-01 Command Center Automations tab: restore to e214de6
 - 2026-12-01 mail-check (read-only Resend domain status): restore to 2e44359
 - 2026-12-01 mail-check lists email secret names: restore to 65938f7
+- 2026-12-01 Lisa by text (Claude) + Test Lisa chat: restore to 338ba49

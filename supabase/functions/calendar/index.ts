@@ -153,7 +153,7 @@ async function create(o: string, uid: string, b: Row) {
     owner: o, cal, title: clean(b.title, 160) || (cal === "jobs" ? "Job" : "Appointment"),
     starts_at: new Date(s).toISOString(), ends_at: new Date(e).toISOString(), address: clean(b.address, 240),
     contact_id: cid || null, customer: clean(c.name ?? b.name, 120), email: clean(c.email ?? b.email, 160), phone: clean(c.phone ?? b.phone, 40),
-    notes: clean(b.notes, 1000), source: b.source === "booking" ? "booking" : "app", created_by: UUID.test(uid) ? uid : null,
+    notes: clean(b.notes, 1000), source: ["booking", "lisa"].includes(String(b.source)) ? String(b.source) : "app", created_by: UUID.test(uid) ? uid : null,
   };
   const ins = await rest("appointments", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(row) });
   return json({ ok: true, id: ins[0]?.id ?? "", event: ins[0] ? out(ins[0]) : null });
