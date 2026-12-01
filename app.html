@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#eef1f5);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#d9dee6);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261130-sakpi">
-<link rel="stylesheet" href="site/present.css?v=20261130-sakpi">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261130-sakpi"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261201-tabs">
+<link rel="stylesheet" href="site/present.css?v=20261201-tabs">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261201-tabs"}}</script>
 
 
 <style id="bpi-icons">
@@ -9404,7 +9404,8 @@ function bpHpErr(msg){
    Phones get Home, Schedule, Photos, Pay, Messages and More; More opens a
    sheet with Documents and Changes (and carries their combined badge). */
 var BP_HP_TABS=[['overview','Overview','space_dashboard','Home'],['sched','Schedule','calendar_month','Schedule'],['photos','Photos','photo_library','Photos'],['docs','Documents','folder_open','Docs'],['pay','Payments','account_balance_wallet','Pay'],['msgs','Messages','forum','Messages'],['changes','Changes','edit_document','Changes'],['pros','Find a pro','person_search','Find a pro']];
-var BP_HP_PHONE=['overview','sched','photos','pay','msgs','more'],BP_HP_MORE=['docs','changes','pros'];
+/* phones: 5 tabs at most (4 + More); Photos sits in More, and Home already shows the latest ones */
+var BP_HP_PHONE=['overview','sched','pay','msgs','more'],BP_HP_MORE=['photos','docs','changes','pros'];
 var BP_HP_REQ=/^change request:\s*/i;
 function bpHpSkel(){
   return '<div class="hp-app hp-skel" aria-busy="true" aria-label="Loading your project">'
@@ -9413,7 +9414,7 @@ function bpHpSkel(){
     +'<div class="hp-main"><header class="hp-bar"><i class="sk" style="width:180px;height:16px"></i></header>'
       +'<div class="hp-content"><div class="hp-card"><i class="sk" style="width:40%;height:22px"></i><i class="sk" style="width:60%"></i><i class="sk" style="width:100%;height:10px;margin-top:18px"></i></div>'
       +'<div class="hp-grid"><div class="hp-card"><i class="sk" style="width:30%"></i><i class="sk"></i><i class="sk"></i><i class="sk" style="width:70%"></i></div><div class="hp-card"><i class="sk" style="width:30%"></i><i class="sk"></i><i class="sk" style="width:50%"></i></div></div></div></div>'
-    +'<nav class="hp-tabbar">'+[1,2,3,4,5,6].map(function(){return '<span><i class="sk sk-ic"></i></span>';}).join('')+'</nav>'
+    +'<nav class="hp-tabbar">'+[1,2,3,4,5].map(function(){return '<span><i class="sk sk-ic"></i></span>';}).join('')+'</nav>'
   +'</div>';
 }
 function bpHpInitials(s){var w=String(s||'').trim().split(/\s+/).filter(Boolean);return ((w[0]||'?').charAt(0)+(w.length>1?w[1].charAt(0):'')).toUpperCase();}
@@ -9759,6 +9760,7 @@ function bpHpMoreSheet(){
   return '<div class="hp-sheet-bg" onclick="bpHpMore(false)"></div>'
     +'<div class="hp-sheet" id="hpMore" role="dialog" aria-modal="true" aria-label="More">'
       +'<div class="hp-sheet-grip" aria-hidden="true"></div><div class="hp-sheet-h"><b>More</b><button type="button" class="hp-iconbtn" aria-label="Close" onclick="bpHpMore(false)"><span class=ms>close</span></button></div>'
+      +row('photos','photo_library','Photos',(function(){var n=(d.photos||[]).length;return n?n+' photo'+(n===1?'':'s')+' of the work':'Progress photos from the crew';})(),0)
       +row('docs','folder_open','Documents',uns?uns+' waiting for your signature':nDocs?nDocs+' contracts &amp; files':'Contracts, permits and files',uns)
       +row('changes','edit_document','Changes',pend?pend+' waiting for your approval':'Approve changes or request one',pend)
       +row('pros','person_search','Find a pro','Roofers, plumbers, electricians and more near you',0)
@@ -15351,7 +15353,8 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=951a3b4e7e" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=31cbf07041" data-bundle>
+<script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261115a"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
 <script src="portal/crew.js?v=20261128rt"></script>
@@ -15412,11 +15415,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261130-sakpi"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261130-sakpi"></script>
-<script src="site/vendor/SplitText.min.js?v=20261130-sakpi"></script>
-<script src="site/site.js?v=20261130-sakpi"></script>
-<script src="site/present.js?v=20261130-sakpi"></script>
+<script src="site/vendor/gsap.min.js?v=20261201-tabs"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261201-tabs"></script>
+<script src="site/vendor/SplitText.min.js?v=20261201-tabs"></script>
+<script src="site/site.js?v=20261201-tabs"></script>
+<script src="site/present.js?v=20261201-tabs"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
