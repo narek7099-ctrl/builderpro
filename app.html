@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#eef1f5);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#d9dee6);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261201-20261201e1">
-<link rel="stylesheet" href="site/present.css?v=20261201-20261201e1">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261201-20261201e1"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261201-20261201l1">
+<link rel="stylesheet" href="site/present.css?v=20261201-20261201l1">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261201-20261201l1"}}</script>
 
 
 <style id="bpi-icons">
@@ -3641,6 +3641,7 @@ function bpCalcPreview(){
 /* ---- Lisa AI tab: status, performance, knowledge that publishes live, voice & tone, test chat ---- */
 var AI_BRAIN_URL=BP_URL+'/functions/v1/ai-brain-sync';
 var AI_CHAT_URL=BP_URL+'/functions/v1/ai-chat';
+var LISA_URL=BP_URL+'/functions/v1/lisa';
 var _bpRgTab='knowledge', _bpRgRemote=null, _bpRgLinked=false, _bpRgHist=[], _bpRgLoaded=false;
 async function bpJwt(){ try{ var r=await BP_SB.auth.getSession(); return (r&&r.data&&r.data.session&&r.data.session.access_token)||''; }catch(e){ return ''; } }
 async function bpAuthApi(url,payload){
@@ -3797,7 +3798,7 @@ function bpRgPane(t){
   }
   var asks=['How much does a new roof cost?','Are you licensed and insured?','Can I book an inspection for Saturday?','Do you handle insurance claims?','What areas do you cover?'];
   return '<div class="bpx-rg-grid">'
-    +'<div class="bpx-panel" style="display:flex;flex-direction:column;min-height:440px"><div class="bpx-ptitle">Chat with '+BP_AI_NAME+'<span class="lg2">uses what you\'ve typed — even before you publish</span></div>'
+    +'<div class="bpx-panel" style="display:flex;flex-direction:column;min-height:440px"><div class="bpx-ptitle">Chat with '+BP_AI_NAME+'<span class="lg2">uses what you\'ve typed, even before you publish. Test chats don\'t save, book or text anyone.</span></div>'
       +'<div class="bpx-rg-chat" id="bpx-rg-chat">'+(_bpRgHist.length?_bpRgHist.map(function(m){return '<div class="bpx-rg-msg '+(m.role==='user'?'me':'ai')+'">'+bpEsc(m.content)+'</div>';}).join(''):'<div class="bpx-rg-msg ai">'+bpEsc(bpRgGreeting(window._bpRgTone,c))+'</div>')+'</div>'
       +'<div class="bpx-rg-input"><input id="bpx-rg-in" placeholder="Ask like a customer would…" onkeydown="if(event.key===\'Enter\')bpRgSend()"><button class="bpx-btn" style="width:auto;margin-top:0;padding:10px 18px" onclick="bpRgSend()">Send</button></div>'
     +'</div>'
@@ -3868,6 +3869,21 @@ window.bpRgSend=function(){
   box.scrollTop=box.scrollHeight;
   var d=bpRgDraft(), co=bpRgCompany();
   var business={assistant_name:BP_AI_NAME,business_name:co.name||'your company',industry:co.trade||'',tone:d.tone||'Friendly',services:d.services||'',pricing:d.pricing||'',faqs:d.faq||'',custom_instructions:d.rules||'',hours:co.hours||'',service_area:co.serviceArea||'',phone:co.phone||''};
+  var done=function(reply,acts){
+    _bpRgHist.push({role:'assistant',content:reply});
+    var ty=q('bpx-rg-typing'); if(ty){ty.classList.remove('typing');ty.id='';ty.textContent=reply;
+      if(acts&&acts.length)ty.insertAdjacentHTML('afterend',acts.map(function(a){return '<div class="bpx-rg-act">'+bpEsc(a.text)+'</div>';}).join(''));}
+    box.scrollTop=box.scrollHeight;
+  };
+  /* signed in: the real texting Lisa (functions/lisa, Claude), in test mode: nothing is saved, booked or sent */
+  if(window.BP_LIVE){
+    bpAuthApi(LISA_URL,{op:'test',message:t,history:_bpRgHist.slice(-20),business:business}).then(function(r){
+      if(r&&r.ok)return done(r.reply||'',r.actions);
+      _bpRgHist.pop();
+      var ty=q('bpx-rg-typing'); if(ty){ty.classList.remove('typing');ty.id='';ty.textContent=(r&&r.error==='needs_key')?BP_AI_NAME+'\'s texting brain isn\'t switched on yet. It needs the Claude key added in Supabase.':((r&&r.error)||'Couldn\'t reach '+BP_AI_NAME+' right now. Try again in a moment.');}
+    }).catch(function(){ _bpRgHist.pop(); var ty=q('bpx-rg-typing'); if(ty){ty.classList.remove('typing');ty.id='';ty.textContent='Couldn\'t reach '+BP_AI_NAME+' right now. Try again in a moment.';} });
+    return;
+  }
   var payload={message:t,history:_bpRgHist.slice(-10),business:business};
   if(_bpRgRemote&&_bpRgRemote.slug)payload.slug=_bpRgRemote.slug;
   fetch(AI_CHAT_URL,{method:'POST',headers:BP_HED,body:JSON.stringify(payload)}).then(function(r){return r.json();}).then(function(r){
@@ -11246,6 +11262,7 @@ window.bpFinAddSave=function(kind){
 .bpx-rg-msg.ai{background:var(--soft);color:#0f2540;border-bottom-left-radius:4px;align-self:flex-start;}
 .bpx-rg-msg.me{background:var(--blue);color:#fff;border-bottom-right-radius:4px;align-self:flex-end;}
 .bpx-rg-msg.typing{color:var(--grey);letter-spacing:2px;}
+.bpx-rg-act{align-self:flex-start;max-width:82%;font-size:12px;line-height:1.35;color:#087F61;background:rgba(22,199,154,.10);border:1px solid rgba(22,199,154,.35);padding:5px 10px;margin-top:-4px;}
 .bpx-rg-input{display:flex;gap:8px;margin-top:10px;}
 .bpx-rg-input input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:14px;}
 .bpx-rg-ask{padding:9px 12px;border:1px solid var(--line);border-radius:9px;margin-bottom:7px;font-size:13px;cursor:pointer;background:#fff;transition:.15s;}
@@ -15452,11 +15469,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261201-20261201e1"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261201-20261201e1"></script>
-<script src="site/vendor/SplitText.min.js?v=20261201-20261201e1"></script>
-<script src="site/site.js?v=20261201-20261201e1"></script>
-<script src="site/present.js?v=20261201-20261201e1"></script>
+<script src="site/vendor/gsap.min.js?v=20261201-20261201l1"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261201-20261201l1"></script>
+<script src="site/vendor/SplitText.min.js?v=20261201-20261201l1"></script>
+<script src="site/site.js?v=20261201-20261201l1"></script>
+<script src="site/present.js?v=20261201-20261201l1"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
