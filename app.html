@@ -47,7 +47,7 @@ try{ var h0=location.hash||''; window.__bpAuthHash=/access_token=|type=(recovery
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BuilderPro">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>try{if(/[#&](sign=[^&]|est=[a-f0-9]{24,64}|home=[^&]|pay=[A-Za-z0-9._-]{8,140})/i.test(location.hash||'')||/^#(pros|find-a-pro|my)\b/i.test(location.hash||''))document.documentElement.classList.add('bp-signing-boot');}catch(e){}</script>
+<script>try{if(/[#&](sign=[^&]|est=[a-f0-9]{24,64}|inv=[a-f0-9]{40}|home=[^&]|pay=[A-Za-z0-9._-]{8,140})/i.test(location.hash||'')||/^#(pros|find-a-pro|my)\b/i.test(location.hash||''))document.documentElement.classList.add('bp-signing-boot');}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap">
@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#eef1f5);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#d9dee6);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261201-cal3">
-<link rel="stylesheet" href="site/present.css?v=20261201-cal3">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261201-cal3"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261201-20261201i3">
+<link rel="stylesheet" href="site/present.css?v=20261201-20261201i3">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261201-20261201i3"}}</script>
 
 
 <style id="bpi-icons">
@@ -10318,7 +10318,7 @@ window.bpHpPay=function(){
   var b=document.getElementById('hpPay'),e=document.getElementById('hpPayMsg');
   b.disabled=true;
   bpHpApi('pay',{}).then(function(d){
-    if(d&&d.ok&&d.url){location.href=d.url;return;}
+    if(d&&d.ok&&d.url){location.href=d.url;if(/#inv=/.test(d.url))setTimeout(function(){location.reload();},30);return;}
     if(d&&d.ok&&d.sent){if(e){e.style.color='var(--ok,#087F61)';e.textContent=d.message;}return;}
     b.disabled=false;if(e)e.textContent=(d&&d.error)||'The payment page couldn\'t be opened.';
   }).catch(function(){b.disabled=false;if(e)e.textContent='Couldn\'t reach the server. Try again.';});
@@ -10806,9 +10806,10 @@ function bpFinEstimates(){_bpFinView='estimates';bpFinances();}
 function bpFinLedger(){_bpFinView='ledger';bpFinances();}
 function bpFinIncome(){_bpFinView='income';bpFinances();}
 function bpFinExpenses(){_bpFinView='expense';bpFinances();}
-var GHL_INV_URL=BP_URL+'/functions/v1/ghl-invoice';
+/* invoices are BuilderPro's own since 2026-12-01 (functions/invoices): no HighLevel */
+var GHL_INV_URL=BP_URL+'/functions/v1/invoices';
 var GHL_EST_URL=BP_URL+'/functions/v1/ghl-estimate';
-var BPEST_NOTE='<div class="bpx-when-note">Sent estimates show up here once your account finishes connecting, usually a few days after sign-up. Drafts work now.</div>';
+var BPEST_NOTE='<div class="bpx-when-note">Sent estimates couldn\u2019t load just now. Pull down or reopen the page to try again.</div>';
 /* ===== Charts on the invoice and estimate lists ==========================
    Both lists answer "what did I send"; neither answers "what am I owed, and
    how late is it" — which is the question that actually costs a contractor
@@ -10821,10 +10822,10 @@ function bpInvCharts(){
   var paid=0,owed=0,aging=[0,0,0,0];
   var LATE=['Not due yet','1–30 days late','31–60 days late','Over 60 days late'];
   items.forEach(function(v){
-    var amt=+v.total||0, s=st(v);
+    var amt=+v.total||0, s=st(v), got=Math.min(amt,+v.paid||0);
     if(s==='paid'){paid+=amt;return;}
     if(s==='void')return;
-    owed+=amt;
+    paid+=got; amt=Math.max(0,amt-got); owed+=amt;
     var due=v.dueDate?Date.parse(v.dueDate):NaN;
     var days=isNaN(due)?0:Math.floor((Date.now()-due)/864e5);
     aging[days<=0?0:days<=30?1:days<=60?2:3]+=amt;
@@ -10872,22 +10873,29 @@ function bpEstCharts(){
       fmt:bpMoneyFmt,axis:'Status',centre:bpMoneyFmt(tot),centreNote:'quoted'
     })+'</div></div>';
 }
+/* the estimates customers were sent, from BuilderPro itself (estimate_options, 2026-12-01).
+   One with an estimate sheet already shows under Sent to customers, so the table lists the
+   rest; the charts count them all. */
 function bpEstLoad(){
   var el=q('bpxEstList'); if(!el) return;
-  if(!window.BP_LIVE){ el.innerHTML='<span class="bpx-mut">Estimates are available on live accounts.</span>'; return; }
-  bpJwt().then(function(tok){ return fetch(GHL_EST_URL,{method:'POST',headers:{'Authorization':'Bearer '+(tok||BP_ANON),'apikey':BP_ANON,'Content-Type':'application/json'},body:JSON.stringify({action:'list'})}); })
-  .then(function(r){ if(r.status===404) throw 'nf'; return r.json(); })
-  .then(function(d){
+  if(!window.BP_LIVE||!window.BP_SB){ el.innerHTML='<span class="bpx-mut">Estimates are available on live accounts.</span>'; return; }
+  Promise.resolve(BP_SB.from('estimate_options').select('id,job_id,customer,title,status,tiers,chosen,recommended,expires_at,created_at').neq('status','void').order('created_at',{ascending:false}).limit(300))
+  .then(function(r){
     el.classList.remove('bpx-mut');
-    if(!(d&&d.ok)){ el.innerHTML=BPEST_NOTE+(d&&d.error&&!/fully set up/.test(d.error)?'<div class="bpx-mut" style="font-size:11.5px;margin-top:6px">'+bpEsc(String(d.error))+'</div>':''); return; }
-    window._bpEstItems=d.items||[];
+    if(!r||r.error){ el.innerHTML=BPEST_NOTE; return; }
+    var now=Date.now();
+    window._bpEstItems=(r.data||[]).map(function(x){
+      var ts=x.tiers||[], pick=ts.filter(function(t){return t.key===(x.chosen||x.recommended);})[0]||ts[0]||{};
+      var st=x.status==='chosen'?'accepted':x.status==='sent'&&x.expires_at&&Date.parse(x.expires_at)<now?'expired':x.status;
+      return {id:'opt:'+x.id,jobId:x.job_id||'',name:x.title||'Estimate',contact:x.customer||'',total:+pick.total||0,status:st,expiryDate:x.expires_at,createdAt:x.created_at};
+    });
     bpEstDraw();
-  })
-  .catch(function(){ el.classList.remove('bpx-mut'); el.innerHTML=BPEST_NOTE; });
+  },function(){ el.classList.remove('bpx-mut'); el.innerHTML=BPEST_NOTE; });
 }
 window.bpEstDraw=function(){
   var el=q('bpxEstList'); if(!el)return;
-  var items=window._bpEstItems||[];
+  var sheet={}; try{(bpJobsGet()||[]).forEach(function(j){if(j&&j.quote&&j.quote.estId)sheet[j.id]=1;});}catch(e){}
+  var items=(window._bpEstItems||[]).filter(function(v){return !(v.jobId&&sheet[v.jobId]);});
   var nSent=window._bpQbSentN||0, cnt=q('bpxEstCount'); if(cnt)cnt.textContent=(items.length+nSent)?((items.length+nSent)+' sent'):'';
   if(!items.length){ el.innerHTML=nSent?'':'<span class="bpx-mut">No estimates sent yet. Send your first with + New estimate.</span>'; return; }
   var pg=bpPage('estimates',items,5,'bpEstDraw()');
@@ -15367,7 +15375,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=92f19877ea" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=12de33c5ce" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261115a"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15385,7 +15393,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/supply-dir.js?v=20261024q36"></script>
 <script src="portal/matlists.js?v=20261124fd"></script>
 <script src="portal/moneyok.js?v=20261126mo"></script>
-<script src="portal/quote.js?v=20261126mo"></script>
+<script src="portal/quote.js?v=20261201i1"></script>
 <script src="portal/prices.js?v=20261118f"></script>
 <script src="portal/dash.js?v=20261127nlxc1"></script>
 <script src="portal/archive.js?v=20261001b"></script>
@@ -15417,23 +15425,25 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/bizreviews.js?v=20261127rv"></script>
 <script src="portal/hodash.js?v=20261130h5"></script>
 <script src="portal/hnav.js?v=20261128n5"></script>
-<script src="portal/estpick.js?v=20261118f"></script>
+<script src="portal/estpick.js?v=20261201i1"></script>
+<script src="portal/invpage.js?v=20261201i1"></script>
+<script src="portal/invlist.js?v=20261201i1"></script>
 <script src="portal/reviews.js?v=20261004a"></script>
 <script src="portal/automations.js?v=20261126sw"></script>
 <script src="portal/aibrain.js?v=20261118f"></script>
 <script src="portal/qr.js?v=20261001a"></script>
 <script src="portal/tools-share.js?v=20261114a"></script>
 <script src="portal/calclaunch.js?v=20261129c2"></script>
-<script src="portal/corners-rt.js?v=20261129k4"></script>
+<script src="portal/corners-rt.js?v=20261201r1"></script>
 <script src="portal/expchoose.js?v=20261130x1"></script>
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261201-cal3"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261201-cal3"></script>
-<script src="site/vendor/SplitText.min.js?v=20261201-cal3"></script>
-<script src="site/site.js?v=20261201-cal3"></script>
-<script src="site/present.js?v=20261201-cal3"></script>
+<script src="site/vendor/gsap.min.js?v=20261201-20261201i3"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261201-20261201i3"></script>
+<script src="site/vendor/SplitText.min.js?v=20261201-20261201i3"></script>
+<script src="site/site.js?v=20261201-20261201i3"></script>
+<script src="site/present.js?v=20261201-20261201i3"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>

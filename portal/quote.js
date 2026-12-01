@@ -373,13 +373,13 @@
           + '<label class="qs-f" style="margin-top:14px">The customer sees</label>' + seg(q.show, [['items', 'Every line'], ['sections', 'By section'], ['total', 'One price']], 'BPQ.show')
           + '<p class="qx-hint">' + (q.show === 'items' ? 'Each item with its quantity and unit price, the labor, every other cost and the tax.' : q.show === 'total' ? 'One price for the whole job, with the scope of work underneath.' : 'Three lines: Materials, Labor and Other costs, then the tax.') + '</p>'
           + '<div class="qs-f2"><label class="qs-f">Valid for<select onchange="BPQ.set(\'validDays\',this.value,1)">' + [7, 14, 30, 60].map(function (d) { return '<option value="' + d + '"' + (+q.validDays === d ? ' selected' : '') + '>' + d + ' days</option>'; }).join('') + '</select></label>'
-          + '<label class="qs-f">Send by<select onchange="BPQ.via(this.value)"><option value="sms"' + (q.via === 'sms' ? ' selected' : '') + '>Text</option><option value="email"' + (q.via === 'email' ? ' selected' : '') + '>Email</option><option value="both"' + (q.via === 'both' ? ' selected' : '') + '>Both</option></select></label></div>');
+          + '<label class="qs-f">Send by<select onchange="BPQ.via(this.value)"><option value="sms"' + (q.via === 'sms' ? ' selected' : '') + '>' + TXT() + '</option><option value="email"' + (q.via === 'email' ? ' selected' : '') + '>Email</option><option value="both"' + (q.via === 'both' ? ' selected' : '') + '>Both</option></select></label></div>');
     }
     if (cur === 'opts') return '<div id="qg-body"></div>';
     /* send: exactly what goes out */
     var G2 = gb(j), c = calc(j), ct = contactBy(j.contactId);
     var to = ct ? (q.via === 'email' ? ct.email : q.via === 'both' ? [ct.phone, ct.email].filter(Boolean).join(' and ') : ct.phone) : '';
-    return '<div class="qs-review"><div class="qs-to"><span class="ms">' + (q.via === 'email' ? 'mail' : 'sms') + '</span><div><b>' + (j.contactId ? 'Going to ' + esc(j.name) : 'Pick the customer first') + '</b><small>' + (j.contactId ? esc(to || 'No ' + (q.via === 'email' ? 'email' : 'phone') + ' on file') + ' · by ' + ({ sms: 'text', email: 'email', both: 'text and email' }[q.via] || 'text') + ' · valid ' + (+q.validDays || 14) + ' days' : '<a onclick="BPQ.go(\'job\')">Choose who it is for</a>') + '</small></div><select class="qs-via" aria-label="Send by" onchange="BPQ.viaSend(this.value)"><option value="sms"' + (q.via !== 'email' && q.via !== 'both' ? ' selected' : '') + '>Text</option><option value="email"' + (q.via === 'email' ? ' selected' : '') + '>Email</option><option value="both"' + (q.via === 'both' ? ' selected' : '') + '>Both</option></select></div>'
+    return '<div class="qs-review"><div class="qs-to"><span class="ms">' + (q.via === 'email' ? 'mail' : 'sms') + '</span><div><b>' + (j.contactId ? 'Going to ' + esc(j.name) : 'Pick the customer first') + '</b><small>' + (j.contactId ? esc(to || 'No ' + (q.via === 'email' ? 'email' : 'phone') + ' on file') + ' · by ' + ({ sms: 'text', email: 'email', both: 'text and email' }[q.via] || 'text') + ' · valid ' + (+q.validDays || 14) + ' days' : '<a onclick="BPQ.go(\'job\')">Choose who it is for</a>') + '</small></div><select class="qs-via" aria-label="Send by" onchange="BPQ.viaSend(this.value)"><option value="sms"' + (q.via !== 'email' && q.via !== 'both' ? ' selected' : '') + '>' + TXT() + '</option><option value="email"' + (q.via === 'email' ? ' selected' : '') + '>Email</option><option value="both"' + (q.via === 'both' ? ' selected' : '') + '>Both</option></select></div>'
       + '<div class="qb-msg" id="qb-msg"></div>'
       + (G2.on && G2.tiers && G2.mode === 'pick' && tiersOut(j).length === 1 ? (function () { var t1 = tierAsSheet(j, tiersOut(j)[0]); var ls = t1.lines.map(function (l) { return { name: l.name, desc: l.desc, qty: l.qty, price: l.price, unit: l.unit }; }); if (t1.tax) ls.push({ name: 'Sales tax (' + (+q.taxPct) + '%)', qty: 1, price: t1.tax }); return '<div class="qs-solo"><span class="ms">info</span><span>You’re sending your pick, <b>' + esc(t1.name) + '</b>, at ' + m2(t1.total) + '. ' + esc(j.contactId ? j.name.split(' ')[0] : 'They') + ' gets one price to approve. <a onclick="BPQ.go(\'opts\')">Change</a></span></div><div class="qs-paper">' + doc('est', { lines: ls, disc: t1.disc, cust: j.contactId ? j.name : '', days: +q.validDays, title: (j.title === 'New estimate' ? '' : j.title) + (t1.title ? ' · ' + t1.title : ''), desc: q.desc }) + '</div>'; })()
         : G2.on && !G2.tiers ? '<div class="qs-solo"><span class="ms">info</span><span>The Good and Best options aren’t built yet. <a onclick="BPQ.go(\'opts\')">Build them on the Options step</a></span></div>'
@@ -475,7 +475,10 @@
   Q.setJ = function (k, v) { var j = job(Q.id); if (!j) return; j[k] = String(v || '').trim() || (k === 'title' ? 'New estimate' : ''); save(); paint(); };
   Q.taxOn = function (v) { Q.set('taxOn', v); };
   /* the way the owner last sent something (text, email or both) is the next default */
-  function lastVia(v) { try { if (v) localStorage.setItem('bpSendVia', v); return localStorage.getItem('bpSendVia') || 'sms'; } catch (e) { return v || 'sms'; } }
+  /* BuilderPro emails estimates and invoices itself (2026-12-01). Texts from BuilderPro start once
+     business texting is approved (window.BP_TEXTING); until then "Text" hands you the link to text. */
+  var TXT = function () { return window.BP_TEXTING ? 'Text' : 'Text it myself'; };
+  function lastVia(v) { var dflt = window.BP_TEXTING ? 'sms' : 'email'; try { if (v) localStorage.setItem('bpSendVia', v); return localStorage.getItem('bpSendVia') || dflt; } catch (e) { return v || dflt; } }
   Q.via = function (v) { lastVia(v); Q.set('via', v); };
   /* changed on the Send step itself: redraw it so the line above says the new way */
   Q.viaSend = function (v) { var j = job(Q.id); if (!j) return; lastVia(v); j.quote.via = v; save(); render(); };
@@ -588,8 +591,8 @@
      budget way to do the same job) and Best (premium, with the upgrades
      that make sense for the trade) around it, through estimate-options.
      The contractor checks them, then sends ONE link with all three: the
-     customer picks one and signs, and that becomes the accepted estimate
-     in their HighLevel, so the deposit and everything after runs as usual.
+     customer picks one and signs, BuilderPro marks it accepted and emails
+     the deposit invoice by the job's payment plan (no HighLevel since 2026-12-01).
      ================================================================ */
   var OPT_URL = function () { return (window.BP_URL || '') + '/functions/v1/estimate-options'; };
   var TK = [['good', 'Good'], ['better', 'Better'], ['best', 'Best']];
@@ -882,7 +885,7 @@
           if (j && j.quote) quoteOf(j).invoices.forEach(function (v) { if (v.id === x.id) { v.id = d.id || v.id; delete v.queued; } });
           if (j && x.stepId && BPPx()) BPPx().markSent(j, x.stepId, x.payload.amount, d.id || '');
           if (j) save(true);
-          toast('Invoice sent to ' + (x.ctName || 'the customer') + ' from your outbox.', 'success');
+          toast(d.sent ? 'Invoice sent to ' + (x.ctName || 'the customer') + ' from your outbox.' : 'Invoice to ' + (x.ctName || 'the customer') + ' is saved. Copy its link from Invoices to send it.', 'success');
         } else {
           /* the server said no: take it back off the job, and say why */
           if (j && j.quote) { var qq = quoteOf(j); qq.invoices = qq.invoices.filter(function (v) { return v.id !== x.id; }); save(true); }
@@ -903,7 +906,7 @@
   Q.optLink = function (failed) {
     var j = job(Q.id), o = j && j.quote.opt; if (!o || !o.link) return;
     bpModal('<h3>' + (failed ? 'Send them this link' : 'The options link') + '</h3>'
-      + (failed ? '<p class="bpx-sub">' + esc((j.quote.via === 'email' ? WHY_EMAIL[o.reason] : WHY[o.reason]) || (j.quote.via === 'email' ? 'We couldn’t email it automatically' : 'We couldn’t text it automatically')) + ', so send this link to ' + esc(j.name.split(' ')[0]) + ' yourself. When they ' + ((o.sent || []).length > 1 ? 'pick an option' : 'approve it') + ' it shows up here.</p>' : '<p class="bpx-sub">The link ' + esc(j.name.split(' ')[0]) + ' got. Anyone with it can see the estimate.</p>')
+      + (failed ? '<p class="bpx-sub">' + esc((j.quote.via === 'email' ? WHY_EMAIL[o.reason] : WHY[o.reason]) || (window.bpSendWhy ? bpSendWhy(o.reason) : 'We couldn’t send it automatically')) + ', so send this link to ' + esc(j.name.split(' ')[0]) + ' yourself. When they ' + ((o.sent || []).length > 1 ? 'pick an option' : 'approve it') + ' it shows up here.</p>' : '<p class="bpx-sub">The link ' + esc(j.name.split(' ')[0]) + ' got. Anyone with it can see the estimate.</p>')
       + '<div class="qg-link"><input readonly value="' + esc(o.link) + '" onclick="this.select()"><button class="bpx-btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + esc(o.link) + '\');this.textContent=\'Copied\'">Copy</button></div>'
       + '<div class="row"><a class="bpx-btn ghost" href="' + esc(o.link) + '" target="_blank" rel="noopener">Open it</a><button class="bpx-btn" onclick="bpCloseModal()">Done</button></div>');
   };
@@ -958,8 +961,8 @@
   }
   var biz = function () { try { return ((bpSettingsGet() || {}).company || {}).name || 'Your contractor'; } catch (e) { return 'Your contractor'; } };
   /* every estimate goes out as a BuilderPro link (#est=): one price to approve,
-     or the options to choose from. The customer signs on that page and it
-     becomes the accepted estimate in HighLevel, deposit and all. */
+     or the options to choose from. The customer signs on that page; BuilderPro
+     marks it accepted and sends the deposit invoice (no HighLevel since 2026-12-01). */
   Q.send = function () {
     var j = job(Q.id);
     if (j && gb(j).on && !gb(j).tiers) { Q.mode = 'edit'; return Q.go('opts'); }
@@ -1096,7 +1099,7 @@
       var ls = invLines().filter(function (l) { return (+l.qty || 0) * (+l.price || 0) > 0; });
       var to = ct ? (s.via === 'email' ? ct.email : s.via === 'both' ? [ct.phone, ct.email].filter(Boolean).join(' and ') : ct.phone) : '';
       body = '<div class="qs-review"><div class="qs-to"><span class="ms">' + (s.via === 'email' ? 'mail' : 'sms') + '</span><div><b>' + (ct ? 'Going to ' + esc(ct.name) : 'Pick the customer first') + '</b><small>' + (ct ? esc(to || 'No ' + (s.via === 'email' ? 'email' : 'phone') + ' on file') + ' · with a secure Pay button' : '<a onclick="BPQ.invGo(\'who\')">Choose who it is for</a>') + '</small></div></div>'
-        + '<label class="qs-f">Send by</label>' + seg(s.via, [['sms', 'Text'], ['email', 'Email'], ['both', 'Both']], 'BPQ.invVia')
+        + '<label class="qs-f">Send by</label>' + seg(s.via, [['sms', TXT()], ['email', 'Email'], ['both', 'Both']], 'BPQ.invVia')
         + '<div class="qb-msg" id="qb-imsg"></div>'
         + '<div class="qs-paper">' + doc('inv', { lines: ls, disc: s.type === 'full' ? r2(s.disc || 0) : 0, cust: ct ? ct.name : '', days: +s.days, desc: s.desc, title: j && j.title !== 'New estimate' ? j.title : '' }) + '</div></div>';
     }
@@ -1187,7 +1190,8 @@
     /* the words Deposit / Final in the title drive the contact tags and workflows */
     var title = s.label && s.fixType === s.type && s.type !== 'full' ? s.label + (jt ? ': ' + jt : '') : s.type === 'deposit' ? 'Deposit' + (jt ? ': ' + jt : '') : s.type === 'final' ? 'Final balance' + (jt ? ': ' + jt : '') : s.type === 'progress' ? 'Progress payment' + (jt ? ': ' + jt : '') : (jt || 'Invoice');
     var payload = { action: 'create', contactId: s.contactId, contactName: ct.name || 'Customer', phone: ct.phone || '', email: ct.email || '',
-        title: title, amount: tot, items: gItems(ls), discount: disc, description: s.desc || '', send: s.via, businessName: biz(), dueDays: +s.days };
+        title: title, amount: tot, items: gItems(ls), discount: disc, description: s.desc || '', send: s.via, businessName: biz(), dueDays: +s.days,
+        jobId: j ? j.id : '', kind: ['deposit', 'progress', 'final', 'full'].indexOf(s.type) > -1 ? s.type : 'full' };
     /* no signal: into the outbox. The job counts it as billed right away, so it isn't invoiced twice. */
     var queueInv = function () {
       var oid = 'outinv-' + Date.now();
@@ -1209,8 +1213,10 @@
           if (s.stepId && BPPx()) BPPx().markSent(j, s.stepId, tot, d.id || '');
           save(true);
         }
-        toast('Invoice sent to ' + (ct.name || 'the customer') + '.', 'success');
+        if (d.sent) toast('Invoice sent to ' + (ct.name || 'the customer') + '.', 'success');
         Q.inv = null; if (quick) { if ($('qb-qsend') && window.bpCloseModal) bpCloseModal(); if (window.bpQbInvs) bpQbInvs(); if (window.bpInvLoad) setTimeout(bpInvLoad, 1500); } else bpNav('invoices');
+        /* saved, but BuilderPro couldn't email it (or texting isn't on yet): hand over the link */
+        if (!d.sent && d.link && window.bpLinkBox) setTimeout(function () { bpLinkBox({ title: 'Invoice #' + (d.number || '') + ' is ready', link: d.link, reason: d.reason, name: ct.name, phone: ct.phone, text: 'Here\u2019s your invoice: ', after: 'It shows as sent in Invoices.' }); }, 350);
       } else { say('Couldn’t send: ' + String((d && d.error) || 'unknown error')); btn.disabled = false; }
     } catch (e) { if (offlineErr(e)) return queueInv(); say('Network error. Try again.'); btn.disabled = false; }
   };

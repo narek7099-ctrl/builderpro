@@ -9,7 +9,8 @@
 // Handles, for Connect events:
 //   checkout.session.completed / payment_intent.succeeded
 //        -> log the payment and top up the job's "paid so far", so profit on
-//           the job is right without anyone typing it in
+//           the job is right without anyone typing it in; a BuilderPro invoice
+//           (metadata bp_inv, from functions/invoices) is marked paid or part-paid
 //   account.updated
 //        -> keep the Payouts page honest about what Stripe will allow
 //   account.application.deauthorized
@@ -159,6 +160,20 @@ async function markGhlPaid(loc: string, inv: string, dollars: number, intent: st
   return r.ok ? "" : `record-payment ${r.status}: ${(await r.text()).slice(0, 200)}`;
 }
 
+/* an invoice kept in BuilderPro (functions/invoices) paid by card: add it, and tell the office */
+async function markInvoicePaid(owner: string, id: string, dollars: number, intent: string, name: string) {
+  try {
+    const rows = await rest(`invoices?id=eq.${id}&owner=eq.${owner}&select=id,number,title,total,paid,paid_at,audit,customer`);
+    const inv = rows?.[0]; if (!inv) return;
+    const paid = Math.round((Number(inv.paid) + dollars) * 100) / 100, full = paid >= Number(inv.total) - 0.001;
+    const at = new Date().toISOString();
+    await rest(`invoices?id=eq.${id}`, { method: "PATCH", body: JSON.stringify({ paid, status: full ? "paid" : "partial", paid_at: full ? at : inv.paid_at, updated_at: at,
+      audit: [...(inv.audit ?? []), { at, event: "paid_card", amount: dollars, intent }] }) });
+    const fmt = (n: number) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    await rest("rpc/bp_notify", { method: "POST", body: JSON.stringify({ p_owner: owner, p_kind: "payment", p_title: `${inv.customer || name || "A customer"} paid ${fmt(dollars)}`,
+      p_body: `Invoice #${inv.number}${inv.title ? " · " + inv.title : ""}${full ? " · paid in full" : ""}`, p_link: "invoices", p_job: null, p_priority: "high", p_dedupe: "inv-paid-" + intent, p_audience: "office" }) }).catch(() => {});
+  } catch (e) { console.error("markInvoicePaid", e); }
+}
 /* put the money back on the job, the way a payment recorded by hand would */
 async function creditJob(owner: string, jobId: string, dollars: number, name: string) {
   if (!owner || !(dollars > 0)) return;
@@ -202,7 +217,7 @@ Deno.serve(async (req) => {
       const isSession = type === "checkout.session.completed";
       /* invoice pay links always go through Checkout: act on the session only, so the
          two events Stripe sends for one payment can't both mark the invoice paid */
-      if (!isSession && meta.bp_ghl_invoice) return json({ ok: true, skipped: "handled by checkout.session.completed" });
+      if (!isSession && (meta.bp_ghl_invoice || meta.bp_inv)) return json({ ok: true, skipped: "handled by checkout.session.completed" });
       const intent = String(isSession ? (obj?.payment_intent ?? "") : (obj?.id ?? ""));
       if (!intent) return json({ ok: true, skipped: "no payment intent" });
       // a Checkout session that has not actually been paid is not money
@@ -246,6 +261,8 @@ Deno.serve(async (req) => {
         }),
       });
 
+      /* an invoice kept in BuilderPro (functions/invoices): add the payment to it */
+      if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(meta.bp_inv ?? ""))) await markInvoicePaid(owner, meta.bp_inv, amount / 100, intent, name);
       await creditJob(owner, String(meta.bp_job ?? ""), amount / 100, name);
       return json({ ok: true, recorded: intent });
     }

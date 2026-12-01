@@ -4,9 +4,9 @@
    No login, like the signing page: the token in the link is the
    credential, and everything goes through the estimate-options function.
    They see the three options side by side, pick one, sign with a finger,
-   and that's their yes. The contractor is told at once, and the pick
-   becomes the accepted estimate in their HighLevel, so the deposit and the
-   rest follow on their own.
+   and that's their yes. The contractor is told at once, and BuilderPro
+   marks it accepted and emails the deposit invoice (#inv=) by the job's
+   payment plan. No HighLevel since 2026-12-01.
    ================================================================== */
 (function () {
   'use strict';
@@ -178,7 +178,7 @@
     var first = String(o.signer_name || o.customer || '').split(/\s+/)[0];
     host().innerHTML = '<div class="sg-wrap"><div class="sg-card ep-card ep-done">' + head()
       + '<div class="sg-tick">✓</div><h1 class="sg-h" style="text-align:center">You’re all set' + (first ? ', ' + esc(first) : '') + '</h1>'
-      + '<p class="sg-p" style="text-align:center">' + esc(co.name || 'Your contractor') + ' has your approval' + (solo(o) ? '' : ' for the <b>' + esc(t.name || '') + '</b> option') + '. They’ll be in touch with the next step, usually a deposit to get you on the schedule.</p>'
+      + '<p class="sg-p" style="text-align:center">' + esc(co.name || 'Your contractor') + ' has your approval' + (solo(o) ? '' : ' for the <b>' + esc(t.name || '') + '</b> option') + '. If a deposit is due, its invoice is on its way to your email with a Pay button. They’ll be in touch about the schedule.</p>'
       + '<div class="ep-grid one">' + card(t, o) + '</div>'
       + '<div class="sg-signed"><div class="sg-lbl">Approved by</div><span class="nm">' + esc(o.signer_name || '') + '</span>' + (o.chosen_at ? '<div class="sg-when">' + esc(new Date(o.chosen_at).toLocaleString('en-US')) + '</div>' : '') + '</div>'
       + '<button class="sg-btn" style="margin-top:18px" onclick="window.print()">Print / save a copy</button>'

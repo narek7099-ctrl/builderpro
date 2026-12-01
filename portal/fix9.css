@@ -234,3 +234,64 @@ html:has(#bpx),html:has(#bpSign){touch-action:manipulation}
 @top .cal-opts>summary .ms{margin:0 !important;font-size:20px !important}
 @top .cal-top .cal-left:empty{display:none !important}
 @top .cal-top:has(.cal-left:empty){justify-content:flex-end !important}
+
+/* ===== Invoices list (portal/invlist.js, 2026-12-01) ===== */
+@top .ivl{display:flex;flex-direction:column;border:1px solid var(--line,#e3e8ef);background:var(--card,#fff)}
+@top .ivl-r{display:grid;grid-template-columns:64px minmax(0,1fr) 92px 96px 120px 20px;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-top:1px solid var(--line,#e3e8ef);background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer}
+@top .ivl-r:first-child{border-top:0}
+@top .ivl-r:active{background:var(--soft,#f3f6fa)}
+@top .ivl-n{font-variant-numeric:tabular-nums;color:var(--mu,#6b7280);font-size:13px}
+@top .ivl-id{display:flex;flex-direction:column;min-width:0}
+@top .ivl-id b,@top .ivl-id small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@top .ivl-id small,@top .ivl-due small,@top .ivl-amt small{color:var(--mu,#6b7280);font-size:12px}
+@top .ivl-due{display:flex;flex-direction:column;font-size:13px}
+@top .ivl-amt{display:flex;flex-direction:column;align-items:flex-end;font-variant-numeric:tabular-nums}
+@top .ivl-go{color:var(--mu,#9aa3b2);font-size:20px}
+@top .ivl-st{justify-self:start;font-size:12px;font-weight:600;padding:3px 8px;border:1px solid currentColor;line-height:1.2;white-space:nowrap}
+@top .ivl-st.ok{color:#087F61}@top .ivl-st.part{color:#0661d9}@top .ivl-st.sent{color:#006fff}@top .ivl-st.late{color:#001530}@top .ivl-st.off{color:#8a93a3}
+@top .ivl-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+@top .ivl-sum>div{border:1px solid var(--line,#e3e8ef);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+@top .ivl-sum small{color:var(--mu,#6b7280);font-size:12px}
+@top .ivl-sum .ivl-st{border:0;padding:0;font-size:15px}
+@top .xc-opt.ivl-off .xc-ic{color:#8a93a3}
+@media (max-width:760px){
+  @top .ivl-r{grid-template-columns:minmax(0,1fr) auto 18px;grid-template-areas:"id amt go" "st due go";row-gap:6px;padding:12px}
+  @top .ivl-n{display:none}
+  @top .ivl-id{grid-area:id}@top .ivl-amt{grid-area:amt}@top .ivl-st{grid-area:st}@top .ivl-go{grid-area:go}
+  @top .ivl-due{grid-area:due;flex-direction:row;gap:4px;justify-content:flex-end;align-items:baseline}
+}
+
+/* ===== Customer invoice page #inv= (portal/invpage.js) ===== */
+#bpSign .iv-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 16px}
+#bpSign .iv-meta>div{background:#f5f7fa;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+#bpSign .iv-meta span{font-size:12px;color:#5b6778}
+#bpSign .iv-meta b{font-size:14px;color:#0f1729;font-variant-numeric:tabular-nums}
+#bpSign .iv-meta b.late{color:#001530;text-decoration:underline;text-decoration-color:#006fff;text-underline-offset:3px}
+#bpSign .iv-paid{display:flex;gap:12px;align-items:center;background:#e9f8f3;border-radius:12px;padding:14px 16px;margin:6px 0 14px;color:#065f46}
+#bpSign .iv-paid.wait{background:#eaf2ff;color:#003b8a}
+#bpSign .iv-paid .ms{font-size:28px}
+#bpSign .iv-paid b{display:block;font-size:15px}
+#bpSign .iv-paid small{font-size:13px;opacity:.85}
+#bpSign .iv-card .sg-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px}
+#bpSign .iv-fine{display:flex;gap:6px;align-items:flex-start;justify-content:center;text-align:center;font-size:12.5px;color:#5b6778;margin-top:10px;line-height:1.45}
+#bpSign .iv-fine .ms{font-size:16px}
+#bpSign .iv-fine a{color:#006fff}
+#bpSign .iv-acts{display:flex;justify-content:center;margin-top:6px}
+#bpSign .iv-acts .sg-decline{display:inline-flex;align-items:center;gap:6px}
+#bpSign .iv-acts .ms{font-size:18px}
+@media (max-width:420px){#bpSign .iv-meta{grid-template-columns:1fr 1fr}#bpSign .iv-meta>div:last-child{grid-column:1/-1}}
+@media print{#bpSign .iv-acts,#bpSign .iv-card .sg-btn,#bpSign .iv-fine,#bpSign .sg-msg{display:none!important}#bpSign .iv-meta>div{background:none;border:1px solid #ccd}}
+#bpSign .iv-card{max-width:640px}
+#bpSign .iv-card .ep-opt{display:flex;flex-direction:column;border:1.5px solid #e4e9f0;border-radius:18px;padding:16px 18px;background:#fff;text-align:left}
+#bpSign .iv-card .ep-lines{margin:0 0 4px}
+#bpSign .iv-card .ep-l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px dashed #e4e9f0;font-size:14.5px;color:#26262a}
+#bpSign .iv-card .ep-l span{min-width:0}
+#bpSign .iv-card .ep-l b{white-space:nowrap;font-variant-numeric:tabular-nums}
+#bpSign .iv-card .ep-l small{color:#8b93a1}
+#bpSign .iv-card .ep-ld{display:block;color:#8b93a1;font-size:12.5px;margin-top:2px}
+#bpSign .iv-card .ep-tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 0 4px;font-weight:700;color:#0c0c0d}
+#bpSign .iv-card .ep-tot span{font-size:15px}
+#bpSign .iv-card .ep-tot b{font-size:28px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#bpSign .iv-card .ep-scope{background:#f6f8fb;border:1px solid #e4e9f0;border-radius:12px;padding:12px 14px;margin:14px 0 0}
+#bpSign .iv-card .ep-scope b{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#6b7280}
+#bpSign .iv-card .ep-scope p{margin:4px 0 0;font-size:14px;line-height:1.6;white-space:pre-line}

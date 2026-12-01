@@ -6,11 +6,13 @@
 // the customer gets ONE link (#est=<token>). The contractor sends either their
 // one pick (the page is then a plain estimate to approve) or two or three
 // options side by side to choose from. Either way they sign on that page.
-// A plain estimate (no options) goes the same way, as one option. The pick
-// then becomes a normal accepted estimate in the contractor's HighLevel, so
-// everything that runs after an accepted estimate today still runs: the
-// deposit invoice and pay link (OS and Enterprise), workflow 08, the pipeline
-// stage, and the project when the deposit is paid.
+// A plain estimate (no options) goes the same way, as one option.
+// Since 2026-12-01 nothing goes through HighLevel: the link is emailed from
+// BuilderPro in the contractor's name (texts once business texting is
+// approved), and the customer's pick creates the deposit invoice in BuilderPro
+// (functions/invoices, by the job's payment plan or the estimate settings,
+// kept under the state's deposit cap), marks the estimate accepted on the
+// sheet and the deposit billed on the job.
 //
 // Signed in (owner or office):
 //   { op:"build", trade, title, scope, lines:[{name,desc,qty,unit,price,sec}] }
@@ -363,6 +365,24 @@ function brandEmail(text: string, button: string, logo = ""): string {
     + `</td></tr></table></body></html>`;
 }
 
+const RESEND_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
+const MAIL_FROM = Deno.env.get("ESTIMATE_FROM") || "Estimates <estimates@builderpro-os.com>";
+/* the estimate link by email, in the contractor's name, replies going to them */
+async function mailLink(co: Row, via: string, to: string, text: string, subject: string): Promise<{ sent: boolean; reason?: string }> {
+  if (via === "sms") return { sent: false, reason: "no_texting" };
+  if (!RESEND_KEY) return { sent: false, reason: "no_mailer" };
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to || "")) return { sent: false, reason: "no_email" };
+  const addr = (MAIL_FROM.match(/<([^>]+)>/) ?? ["", MAIL_FROM])[1];
+  const from = co.name ? `${String(co.name).replace(/[<>"]/g, "").slice(0, 60)} <${addr}>` : MAIL_FROM;
+  try {
+    const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${RESEND_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from, to: [to], reply_to: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(co.email || "")) ? co.email : undefined, subject, html: brandEmail(text, "See your estimate", String(co.logo || "")) }),
+      signal: AbortSignal.timeout(10000) });
+    if (r.ok) return { sent: true };
+    const d = await r.json().catch(() => ({}));
+    return { sent: false, reason: "mail_failed: " + clean(String((d as Row)?.message ?? r.status), 120) };
+  } catch (e) { return { sent: false, reason: "mail_failed: " + String(e).slice(0, 80) }; }
+}
 async function sendText(t: string, contactId: string, how: string, text: string, subject: string, logo = ""): Promise<{ sent: boolean; error: string }> {
   const out: string[] = []; let ok = false;
   const go = async (body: Row) => {
@@ -403,23 +423,16 @@ async function send(b: Row, who: { owner: string; uid: string }) {
   if (!ins.ok) return json({ ok: false, error: "Couldn't save the options." }, 500);
   const saved = (await ins.json())[0] as Row;
   const link = `${SITE}#est=${saved.token}`;
-  // text / email the link from the contractor's own HighLevel number and address
+  // email the link from BuilderPro in the contractor's name (2026-12-01; texts once texting is approved)
   let sent = false, reason = "";
-  const loc = await ownerLoc(who.owner);
-  if (!loc) reason = "no_highlevel";
-  else if (!ghlContact) reason = "no_contact";
-  else {
-    const t = await ghlToken(loc);
-    if (!t) reason = "no_token";
-    else {
-      const first = row.customer.split(/\s+/)[0] || "there";
-      const solo = tiers.length === 1;
-      const r = await sendText(t, ghlContact, via,
-        solo ? `${biz}: Hi ${first}, your estimate for ${row.title} is ready (${money(tiers[0].total)}). See it and approve it here: ${link}`
-          : `${biz}: Hi ${first}, your estimate for ${row.title} is ready. We put together ${tiers.length} options so you can pick what fits best: ${link}`,
-        solo ? `${biz}: your estimate` : `${biz}: your estimate options`, co.logo);
-      sent = r.sent; reason = r.sent ? "" : (r.error || "send_failed");
-    }
+  {
+    const first = row.customer.split(/\s+/)[0] || "there";
+    const solo = tiers.length === 1;
+    const r = await mailLink(co, via, row.email,
+      solo ? `${biz}: Hi ${first}, your estimate for ${row.title} is ready (${money(tiers[0].total)}). See it and approve it here: ${link}`
+        : `${biz}: Hi ${first}, your estimate for ${row.title} is ready. We put together ${tiers.length} options so you can pick what fits best: ${link}`,
+      solo ? `${biz}: your estimate` : `${biz}: your estimate options`);
+    sent = r.sent; reason = r.sent ? "" : (r.reason || "send_failed");
   }
   await rest(`estimate_options?id=eq.${saved.id}`, { method: "PATCH", body: JSON.stringify({ audit: [...row.audit, { at: new Date().toISOString(), event: sent ? "messaged" : "not_messaged", reason }] }) }).catch(() => {});
   return json({ ok: true, id: saved.id, token: saved.token, link, sent, reason, tiers });
@@ -452,7 +465,51 @@ async function notify(owner: string, kind: string, title: string, body: string, 
   await rest("rpc/bp_notify", { method: "POST", body: JSON.stringify({ p_owner: owner, p_kind: kind, p_title: title, p_body: body, p_link: link, p_job: null, p_priority: priority, p_dedupe: dedupe, p_audience: "office" }) }).catch(() => {});
 }
 
-/* the pick becomes an accepted estimate in the contractor's HighLevel */
+/* ---------- the deposit invoice, in BuilderPro (2026-12-01) ----------
+   The job's own payment plan decides: a deposit plan uses its deposit (and its cap); pay in full,
+   financing or insurance send no deposit. With no plan, the deposit % from the estimate settings
+   (30% if never set), kept under the state's home improvement cap (California: 10% or $1,000,
+   whichever is less; Maryland and Massachusetts: one third). */
+const DEP_CAPS: Record<string, { pct: number; max?: number }> = { CA: { pct: 10, max: 1000 }, MD: { pct: 33.33 }, MA: { pct: 33.33 } };
+async function toDeposit(r: Row, tier: Row): Promise<Row> {
+  const total = r2(tier.total);
+  const pf = r.job_id ? await one(`portal_finance?owner=eq.${r.owner}&select=jobs&limit=1`) : null;
+  const j = (Array.isArray(pf?.jobs) ? pf!.jobs : []).find((x: Row) => x && x.id === r.job_id) as Row | undefined;
+  const pay = j?.pay as Row | undefined;
+  let amt = 0, pct = 0;
+  if (pay && pay.method) {
+    if (pay.method !== "deposit") return { skipped: "plan_" + pay.method };
+    const d = (pay.dep ?? {}) as Row; pct = Number(d.pct) || 0; amt = r2(total * pct / 100);
+    if (Number(d.capPct) > 0) amt = Math.min(amt, r2(total * Number(d.capPct) / 100));
+    if (Number(d.max) > 0) amt = Math.min(amt, Number(d.max));
+  } else {
+    const s = await one(`client_settings?user_id=eq.${r.owner}&select=data&limit=1`);
+    const data = (s?.data ?? {}) as Row;
+    const set = Number((data.quoteDefaults ?? {}).depositPct);
+    pct = Number.isFinite(set) && set >= 0 ? set : 30;
+    amt = r2(total * pct / 100);
+    const addr = String((data.company ?? {}).address ?? "");
+    const st = (addr.match(/\b([A-Z]{2})\b\s*\d{5}/) ?? addr.match(/,\s*([A-Z]{2})\s*(?:,|$)/) ?? [])[1] ?? "";
+    const cap = DEP_CAPS[st];
+    if (cap) { amt = Math.min(amt, r2(total * cap.pct / 100)); if (cap.max) amt = Math.min(amt, cap.max); }
+  }
+  amt = r2(amt);
+  if (!(amt > 0)) return { skipped: "no_deposit" };
+  const title = String(r.title || "your project");
+  try {
+    const res = await fetch(`${SB_URL}/functions/v1/invoices`, { method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${SB_SERVICE}`, apikey: SB_SERVICE, "x-bp-internal": SB_SERVICE },
+      body: JSON.stringify({ action: "create", owner: r.owner, contactId: r.contact_id, contactName: r.customer, phone: r.phone, email: r.email,
+        title: `Deposit: ${title}`.slice(0, 140), kind: "deposit", amount: amt, dueDays: 7, send: r.email ? "email" : "sms", jobId: r.job_id || "", estimateId: r.id,
+        items: [{ name: `Deposit for ${title}`.slice(0, 120), description: `${amt < r2(total * pct / 100) ? "Deposit (capped by state law)" : pct + "% deposit"} on the approved ${money(total)}`, qty: 1, amount: amt }] }),
+      signal: AbortSignal.timeout(20000) });
+    const d = await res.json().catch(() => ({})) as Row;
+    if (!d?.ok) return { error: String(d?.error ?? `status ${res.status}`).slice(0, 160), amount: amt };
+    return { id: d.id, number: d.number, link: d.link, sent: !!d.sent, reason: d.reason || "", amount: amt };
+  } catch (e) { return { error: String(e).slice(0, 120), amount: amt }; }
+}
+
+/* (before 2026-12-01) the pick became an accepted estimate in the contractor's HighLevel; kept for reference, no longer called */
 async function toGhl(r: Row, tier: Row): Promise<Row> {
   const res: Row = {};
   const loc = await ownerLoc(r.owner);
@@ -532,7 +589,7 @@ async function moveDeal(t: string, loc: string, contact: string, total: number):
 }
 
 /* the estimate sheet in BuilderPro takes the chosen option's price */
-async function toSheet(r: Row, tier: Row, estId: string) {
+async function toSheet(r: Row, tier: Row, estId: string, dep: Row = {}) {
   if (!r.job_id) return;
   const pf = await one(`portal_finance?owner=eq.${r.owner}&select=jobs&limit=1`);
   const jobs: Row[] = Array.isArray(pf?.jobs) ? pf!.jobs : [];
@@ -544,6 +601,11 @@ async function toSheet(r: Row, tier: Row, estId: string) {
   j.quote.sentTotal = tier.total;
   j.quote.opt = { ...(j.quote.opt ?? {}), id: r.id, status: "chosen", chosen: tier.key, title: tier.title, total: tier.total, at: Date.now() };
   j.estimate = tier.total;
+  if (dep.id) {
+    j.quote.invoices = Array.isArray(j.quote.invoices) ? j.quote.invoices : [];
+    if (!j.quote.invoices.some((v: Row) => v.id === dep.id)) j.quote.invoices.push({ id: dep.id, type: "deposit", amount: dep.amount, at: Date.now() });
+    if (j.pay && j.pay.method === "deposit") { j.pay.sent = j.pay.sent ?? {}; j.pay.sent.dep = { at: Date.now(), amount: dep.amount, inv: dep.id }; }
+  }
   await rest(`portal_finance?owner=eq.${r.owner}`, { method: "PATCH", body: JSON.stringify({ jobs }) }).catch(() => {});
 }
 
@@ -571,11 +633,13 @@ async function choose(b: Row, req: Request) {
   await notify(r.owner, "estimate_accepted", (r.tiers ?? []).length > 1 ? `${r.customer || "Your customer"} picked ${tier.name}: ${money(tier.total)}` : `${r.customer || "Your customer"} approved the estimate: ${money(tier.total)}`,
     `${[r.title, tier.title].filter(Boolean).join(" · ")}. Signed by ${name}.`, r.job_id ? `quote:${r.job_id}` : "estimates", "high", `opt-pick:${r.id}`);
   const work = (async () => {
-    const g = await toGhl(row, tier);
-    if (g.error || g.accept_error || g.tagged === false) await notify(r.owner, "estimate_sync", "An approved estimate didn’t fully reach your CRM",
-      `${r.customer || "Your customer"} approved ${money(tier.total)}. ${g.error || g.accept_error || "The tag didn’t save."} Check the deposit and their stage.`, r.job_id ? `quote:${r.job_id}` : "estimates", "high", `opt-sync:${r.id}`);
-    await rest(`estimate_options?id=eq.${r.id}`, { method: "PATCH", body: JSON.stringify({ est_id: String(g.est_id ?? ""), deposit: g, updated_at: new Date().toISOString() }) }).catch(() => {});
-    await toSheet(row, tier, String(g.est_id ?? ""));
+    const g = await toDeposit(row, tier);
+    if (g.error) await notify(r.owner, "estimate_sync", "The deposit invoice didn’t go out",
+      `${r.customer || "Your customer"} approved ${money(tier.total)}, but the deposit invoice couldn’t be created: ${g.error} Send it from Invoices.`, r.job_id ? `quote:${r.job_id}` : "estimates", "high", `opt-sync:${r.id}`);
+    else if (g.id && !g.sent) await notify(r.owner, "estimate_sync", `Send ${r.customer || "your customer"} the deposit link`,
+      `The ${money(g.amount)} deposit invoice is ready, but it couldn’t be emailed (${g.reason || "no email"}). Copy its link from Invoices.`, "invoices", "high", `opt-dep:${r.id}`);
+    await rest(`estimate_options?id=eq.${r.id}`, { method: "PATCH", body: JSON.stringify({ deposit: g, updated_at: new Date().toISOString() }) }).catch(() => {});
+    await toSheet(row, tier, "", g);
   })();
   // deno-lint-ignore no-explicit-any
   const rt = (globalThis as any).EdgeRuntime;

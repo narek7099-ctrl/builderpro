@@ -7,7 +7,7 @@
    rule sets) and tiny radii (2px and under) stay; pills go square. */
 (function () {
   'use strict';
-  var NOT = 'html:not([data-bpcorner=round]):not(:has(>body.bp-home))'; /* homeowner pages stay rounded */
+  var NOT = 'html:not([data-bpcorner=round]):not(:has(>body.bp-home)):not(:has(>body.bp-signing))'; /* homeowner pages and customer link pages (estimate, invoice, signing) stay rounded */
   /* kept round on purpose: the sign-in screen and the crew clock-in button */
   var EXEMPT = /bpxLogin|bpxSetPw|\.lg-|\.ck-btn|\.chm-go|#ca-go|#chm-go/;
   var PROPS = ['border-radius', 'border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius'];
