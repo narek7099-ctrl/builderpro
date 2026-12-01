@@ -44,6 +44,12 @@ recognize from `ghl-build-log.md`. **Leave alone:**
 
 ## 1. Workflows for your own company (in the new "BuilderPro OS" sub-account)
 
+> **Built in BuilderPro (2026-12-01), no HighLevel needed.** W1–W7 now run in `supabase/functions/house`
+> (timer `bp-house`, every 15 minutes). Turn each one on or off in Command Center > Automations >
+> "BuilderPro's own", where each has its flow chart and log. Emails go now; texts start once
+> BuilderPro's own business number is live. Sign-ups no longer build a HighLevel sub-account either
+> (only when `ai_config ghl_provision` = `on`). The HighLevel steps below are kept for reference.
+
 **Set up first, in the new sub-account:**
 1. **Calendars → New → "BuilderPro demo"**: 20 minutes, Mon–Fri 9–5 your time, Zoom or phone.
 2. **Opportunities → Pipelines → New → "BuilderPro customers"** with these

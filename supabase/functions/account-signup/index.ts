@@ -2,7 +2,9 @@
 //   1) creates the BuilderPro login (confirmed, so they can sign straight in)
 //   2) saves the account (plan, price, every onboarding answer) and fills the
 //      portal's settings (company, owner, hours) so the software is set up
-//   3) starts the GHL build + AI receptionist in the background
+//   3) sets the account up in BuilderPro itself (2026-12-01, no HighLevel): Lisa's knowledge
+//      from their answers, onboard_state "ready". The old HighLevel build only runs when
+//      ai_config ghl_provision = "on"
 //   4) returns a Stripe Checkout link: card now, 14-day trial (30 days for the
 //      first pilot seats, ai_config.pilot_seats / pilot_seats()), then monthly
 //
@@ -11,7 +13,7 @@
 //
 // Deploy: --no-verify-jwt (the visitor has no login yet).
 // Secrets: STRIPE_SECRET_KEY, GHL_API_KEY, GHL_COMPANY_ID, GHL_SNAPSHOT_ID; SITE_URL (optional)
-import { SB_URL, SB_SERVICE, sb, provisionClient } from "./ghl.ts";
+import { SB_URL, SB_SERVICE, sb, provisionClient, hoursText } from "./ghl.ts";
 
 export const PLANS: Record<string, { name: string; price: number; minutes: number }> = {
   foundation: { name: "Foundation", price: 99, minutes: 150 },
@@ -247,13 +249,30 @@ Deno.serve(async (req) => {
       plan: { key: plan, name: PLANS[plan].name, price: PLANS[plan].price },
     } }) });
 
-  // GHL + AI receptionist in the background; the command center's onboarding
-  // queue retries a failed build and has the Builder team finish the setup
-  const work = (async () => {
-    const r = await provisionClient({ name, business, email, phone, trade, profile, plan, userId: uid });
-    await sb(`accounts?user_id=eq.${uid}`, { method: "PATCH", body: JSON.stringify({ ghl_location_id: r.locationId, onboard_state: r.locationId ? "provisioned" : "new", setup_log: r.error ? [...r.steps, "Error: " + r.error] : r.steps }) });
-  })().catch(async (e) => { await sb(`accounts?user_id=eq.${uid}`, { method: "PATCH", body: JSON.stringify({ setup_log: ["Error: " + String(e).slice(0, 200)] }) }); });
-  try { (globalThis as unknown as { EdgeRuntime?: { waitUntil(p: Promise<unknown>): void } }).EdgeRuntime?.waitUntil(work); } catch { await work; }
+  // BuilderPro sets the account up itself (2026-12-01): no HighLevel needed.
+  // Lisa's knowledge from their answers (the same row the AI page's Publish edits).
+  const steps = ["Your BuilderPro login and account", "Settings filled in from your answers (company, owner, hours)"];
+  const pv = (k: string) => String(profile[k] ?? "");
+  const rb = await sb("ai_brain?on_conflict=slug", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" },
+    body: JSON.stringify({ slug: `u-${uid.slice(0, 8)}`, owner: uid, owner_email: email, is_demo: false,
+      assistant_name: pv("assistantName") || "Lisa", business_name: business, industry: trade, tone: pv("tone") || "Friendly", phone,
+      services: pv("services"), pricing: pv("pricing"), hours: hoursText(profile.hours as Record<string, never> | undefined), service_area: pv("serviceArea"), faqs: pv("faqs"),
+      custom_instructions: [pv("emergency") ? "We offer emergency service: " + pv("emergency") : "", pv("leadGoal") ? "Main goal on every call: " + pv("leadGoal") : "",
+        pv("languages") ? "Languages spoken: " + pv("languages") : "", pv("notes")].filter(Boolean).join("\n") }) }).catch(() => null);
+  steps.push(rb?.ok ? `${pv("assistantName") || "Lisa"} set up with your services, hours and answers` : "Lisa: add her details on the AI page");
+  steps.push("Calendar, estimates, invoices and automations ready");
+  await sb(`accounts?user_id=eq.${uid}`, { method: "PATCH", body: JSON.stringify({ onboard_state: "ready", setup_log: steps }) });
+
+  // The old HighLevel build, only when switched back on (ai_config ghl_provision = "on"): in the
+  // background; the command center's onboarding queue retries a failed build.
+  const ghl = await sb("ai_config?key=eq.ghl_provision&select=value").then((r) => r.json()).catch(() => []);
+  if (String(ghl?.[0]?.value ?? "") === "on") {
+    const work = (async () => {
+      const r = await provisionClient({ name, business, email, phone, trade, profile, plan, userId: uid });
+      await sb(`accounts?user_id=eq.${uid}`, { method: "PATCH", body: JSON.stringify({ ghl_location_id: r.locationId, onboard_state: r.locationId ? "provisioned" : "new", setup_log: [...steps, ...r.steps, ...(r.error ? ["Error: " + r.error] : [])] }) });
+    })().catch(async (e) => { await sb(`accounts?user_id=eq.${uid}`, { method: "PATCH", body: JSON.stringify({ setup_log: [...steps, "HighLevel error: " + String(e).slice(0, 200)] }) }); });
+    try { (globalThis as unknown as { EdgeRuntime?: { waitUntil(p: Promise<unknown>): void } }).EdgeRuntime?.waitUntil(work); } catch { await work; }
+  }
 
   return json({ ok: true, trial_days: days, pilot, checkout_url: checkout.url || undefined });
 });

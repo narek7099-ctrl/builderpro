@@ -79,14 +79,15 @@ async function check() {
   const mint = await cfg("ghl_mint"), at = Date.parse((mint.match(/at (\d{4}-\d\d-\d\d \d\d:\d\d)/)?.[1] ?? "").replace(" ", "T") + ":00Z");
   const frozen = /not active/i.test(mint);
   if (!at || Date.now() - at > 20 * 6e4) problems.push({ area: "HighLevel", text: `The HighLevel watcher last ran ${at ? ago(at) : "never"} (it runs every 5 min)` });
-  if (frozen) notes.push({ area: "HighLevel", text: "HighLevel is frozen: new client setups, texts and tags wait until you unfreeze it" });
+  if (frozen) notes.push({ area: "HighLevel", text: "HighLevel is frozen. BuilderPro doesn't need it for sign-ups, texts or automations" });
   else if (/^no /.test(mint)) problems.push({ area: "HighLevel", text: `HighLevel won't let BuilderPro in: ${mint.slice(3, 120)}` });
   // 4. client accounts
   const accts = await (await sb("accounts?select=business,status,plan,onboard_state,ghl_location_id,created_at&status=in.(trial,active,past_due)")).json().catch(() => []);
   for (const a of Array.isArray(accts) ? accts : []) {
     const fresh = Date.now() - Date.parse(a.created_at) < 14 * 864e5, age = Date.now() - Date.parse(a.created_at);
     if (a.status === "past_due") problems.push({ area: "Billing", text: `${a.business}: their card payment failed (Stripe is retrying)` });
-    if (!a.ghl_location_id && age > 36e5 && fresh) (frozen ? notes : problems).push({ area: "Clients", text: `${a.business}: HighLevel setup isn't finished${a.onboard_state === "failed" ? " (it failed; Accounts → Retry setup)" : ""}${frozen ? ", waiting for HighLevel" : ""}` });
+    // BuilderPro sets accounts up itself (onboard_state "ready"); only an account sent down the old HighLevel build is checked
+    if (["new", "provisioned", "failed"].includes(String(a.onboard_state)) && !a.ghl_location_id && age > 36e5 && fresh) (frozen ? notes : problems).push({ area: "Clients", text: `${a.business}: HighLevel setup isn't finished${a.onboard_state === "failed" ? " (it failed; Accounts → Retry setup)" : ""}${frozen ? ", waiting for HighLevel" : ""}` });
   }
   const old = await (await sb(`support_requests?status=eq.open&created_at=lt.${new Date(Date.now() - 2 * 864e5).toISOString()}&select=id`)).json().catch(() => []);
   if (Array.isArray(old) && old.length) notes.push({ area: "Clients", text: `${old.length} request${old.length > 1 ? "s have" : " has"} been waiting more than 2 days` });
