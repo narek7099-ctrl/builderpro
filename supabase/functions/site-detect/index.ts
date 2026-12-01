@@ -1,6 +1,6 @@
 // site-detect: "type your website, we'll take you to the right place".
 //
-//   POST { domain: "smithroofing.com" }   (signed-in contractor; JWT checked by Supabase)
+//   POST { domain: "smithroofing.com" }   (signed-in contractor; checked below, the function runs with verify_jwt off)
 //     -> { domain, url, reachable, registrar: { name, login } | null,
 //          builder: { key, name } | null, sqsp: "<squarespace site id>" | null,
 //          installed: bool }
@@ -33,9 +33,40 @@ function clean(raw: string): string | null {
 }
 const apex = (d: string) => d.replace(/^www\./, "");
 
+/* a name that resolves to a private, loopback or link-local address is refused */
+const PRIVATE = /^(10\.|127\.|0\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|::1$|f[cd]|fe80:|::ffff:)/i;
+async function publicHost(h: string): Promise<boolean> {
+  if (!clean(h)) return false;
+  try {
+    // deno-lint-ignore no-explicit-any
+    const rd = (Deno as any).resolveDns; if (!rd) return true;
+    const ips: string[] = [...(await rd(h, "A").catch(() => [])), ...(await rd(h, "AAAA").catch(() => []))];
+    return !ips.some((ip) => PRIVATE.test(ip));
+  } catch { return true; }
+}
+/* follow redirects by hand (at most 5), checking every hop is a public site */
 async function timed(url: string, ms: number, init: RequestInit = {}): Promise<Response | null> {
   const ac = new AbortController(); const t = setTimeout(() => ac.abort(), ms);
-  try { return await fetch(url, { ...init, signal: ac.signal, redirect: "follow" }); } catch { return null; } finally { clearTimeout(t); }
+  try {
+    let u = url;
+    for (let i = 0; i < 6; i++) {
+      const host = new URL(u).hostname;
+      if (!/^rdap\.org$/.test(host) && !(await publicHost(host))) return null;
+      const r = await fetch(u, { ...init, signal: ac.signal, redirect: "manual" });
+      const loc = r.status >= 300 && r.status < 400 ? r.headers.get("location") : null;
+      if (!loc) return r;   // r.url is this hop, the final address
+      await r.body?.cancel(); u = new URL(loc, u).toString();
+      if (!/^https?:/.test(u)) return null;
+    }
+    return null;
+  } catch { return null; } finally { clearTimeout(t); }
+}
+/* the caller must be signed in to BuilderPro (2026-12-02) */
+async function signedIn(req: Request): Promise<boolean> {
+  const jwt = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
+  const anon = Deno.env.get("SUPABASE_ANON_KEY") ?? "", url = Deno.env.get("SUPABASE_URL") ?? "";
+  if (!jwt || jwt === anon || !url) return false;
+  try { const r = await fetch(`${url}/auth/v1/user`, { headers: { apikey: anon, Authorization: `Bearer ${jwt}` } }); return r.ok && !!(await r.json())?.id; } catch { return false; }
 }
 async function readCapped(r: Response, max = 600_000): Promise<string> {
   if (!r.body) return "";
@@ -106,6 +137,7 @@ const BUILDERS: [string, string, (h: string, hd: Headers) => boolean][] = [
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
+  if (!(await signedIn(req))) return json({ error: "Sign in first." }, 401);
   let body: any = {}; try { body = await req.json(); } catch { /* empty */ }
   const d = clean(body?.domain);
   if (!d) return json({ error: "bad_domain" }, 400);

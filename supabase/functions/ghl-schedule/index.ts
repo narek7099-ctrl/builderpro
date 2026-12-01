@@ -25,10 +25,45 @@ const ghlH = { Authorization: `Bearer ${GHL_TOKEN}`, Version: "2021-07-28", Acce
 
 async function sendOne(channel: string, contactId: string, message: string, subject: string) {
   const body: Record<string, unknown> = channel === "Email"
-    ? { type: "Email", contactId, subject, html: `<p>${message.replace(/\n/g, "<br>")}</p>`, emailTo: undefined }
+    ? { type: "Email", contactId, subject, html: `<p>${message.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" } as Record<string, string>)[c]).replace(/\n/g, "<br>")}</p>`, emailTo: undefined }
     : { type: "SMS", contactId, message };
   const r = await fetch(`${GHL_BASE}/conversations/messages`, { method: "POST", headers: ghlH, body: JSON.stringify(body) });
   return r.ok;
+}
+
+
+/* ---- who may use this function (2026-12-01) ----
+   It sends from BuilderPro's own HighLevel number and email, so only the house
+   account's owner or office login may create, list or cancel; "run" only from the
+   scheduler (x-cron-key, ai_config cron_key) or our own functions (service key). */
+const G_ANON = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+async function gRows(path: string): Promise<Record<string, unknown>[]> {
+  const r = await fetch(`${SB_URL}/rest/v1/${path}`, { headers: sbH });
+  return r.ok ? await r.json() : [];
+}
+const same = (a: string, b: string) => { if (!a || !b || a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
+async function isCron(req: Request): Promise<boolean> {
+  const jwt = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
+  if (same(jwt, SB_SERVICE)) return true;
+  const k = String((await gRows("ai_config?key=eq.cron_key&select=value"))[0]?.value ?? "");
+  return same(req.headers.get("x-cron-key") ?? "", k);
+}
+async function gate(req: Request): Promise<{ status: number; error: string } | null> {
+  const jwt = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
+  if (same(jwt, SB_SERVICE)) return null;
+  const no = { status: 401, error: "Sign in to use this." };
+  if (!jwt || jwt === G_ANON) return no;
+  try {
+    const r = await fetch(`${SB_URL}/auth/v1/user`, { headers: { apikey: G_ANON, Authorization: `Bearer ${jwt}` } });
+    if (!r.ok) return no;
+    const u = await r.json(); if (!u?.id) return no;
+    const tm = await gRows(`team_members?member=eq.${u.id}&accepted_at=not.is.null&select=owner,role&limit=1`);
+    if (tm[0] && tm[0].role !== "office") return { status: 403, error: "Only the owner and office can use this." };
+    const owner = String(tm[0]?.owner ?? u.id);
+    const cfg = await gRows(`ai_config?key=in.(ghl_events_owner,ghl_house_owners)&select=value`);
+    const house = cfg.flatMap((c) => String(c.value ?? "").split(",")).map((x) => x.trim()).filter(Boolean);
+    return house.includes(owner) ? null : { status: 403, error: "HighLevel isn't connected for this account." };
+  } catch { return no; }
 }
 
 Deno.serve(async (req) => {
@@ -39,6 +74,8 @@ Deno.serve(async (req) => {
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return json({ ok: false, error: "invalid JSON" }, 400); }
   const action = String(b.action ?? "");
+  if (action === "run") { if (!(await isCron(req))) return json({ ok: false }, 403); }
+  else { const g = await gate(req); if (g) return json({ ok: false, error: g.error }, g.status); }
 
   if (action === "create") {
     const contactIds = Array.isArray(b.contactIds) ? b.contactIds.map(String).filter(Boolean) : [];

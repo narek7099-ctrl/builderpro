@@ -187,10 +187,13 @@ async function depositPct(loc: string, t: string): Promise<number> {
    data). Without it anyone who knows a client's login email could call this. */
 const HOOK_SECRET = Deno.env.get("GHL_WEBHOOK_SECRET") ?? "";
 function hookOk(req: Request, b: Record<string, unknown>, cd: Record<string, unknown>): boolean {
-  if (!HOOK_SECRET) return true;
+  // fail closed (2026-12-02): no secret set means nobody gets in
+  if (!HOOK_SECRET) return false;
   let k = ""; try { k = new URL(req.url).searchParams.get("k") ?? ""; } catch { /* no url */ }
   k = k || req.headers.get("x-webhook-secret") || String(cd.secret ?? b.secret ?? "");
-  return k === HOOK_SECRET;
+  if (k.length !== HOOK_SECRET.length) return false;
+  let d = 0; for (let i = 0; i < k.length; i++) d |= k.charCodeAt(i) ^ HOOK_SECRET.charCodeAt(i);
+  return d === 0;
 }
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ ok: false, error: "POST only" }, 405);

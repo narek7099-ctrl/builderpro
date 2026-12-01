@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<style id="antiframe">html{display:none!important}</style>
+<script>/* the admin page never runs inside another site's frame (clickjacking) */
+if (window.top === window.self) { document.getElementById('antiframe').remove(); } else { try { window.top.location = window.self.location.href; } catch (e) {} }</script>
 <script src="portal/errors.js?v=20261118c"></script>
 <script src="portal/autoflows.js?v=20261201h1"></script>
 <script src="portal/automations.js?v=20261201h1"></script>
@@ -282,13 +286,15 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 <script>
 var SB_URL="https://ttzwzouhiwdwamuimhpo.supabase.co";
 var SB_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0end6b3VoaXdkd2FtdWltaHBvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxMTc2NjgsImV4cCI6MjA5ODY5MzY2OH0.oVqdHZlZLWJd_8nkgPRA9VgAqY4ytg51N1mT3Hqekso";
+/* sign out after 12 hours without using the Command Center */
+(function(){var seen=+localStorage.getItem('cc_seen')||0;if(seen&&Date.now()-seen>12*36e5){localStorage.removeItem('cc_tok');localStorage.removeItem('cc_rtok')}localStorage.setItem('cc_seen',Date.now())})();
 var TOKEN=localStorage.getItem('cc_tok')||'', RTOK=localStorage.getItem('cc_rtok')||'';
 var ME=null, TAB='home', AGENT='ceo', THREAD=null, BUSY=false, PENDING=0, ERRS=0;
 var AG={ceo:{c:'#e8612c',d:'Runs the company, delegates to the teams',h:['What should we focus on this week?','Get every team to report on where we stand','Which trials should we save before they end?']},
   sales:{c:'#16C79A',d:'Trials into customers',h:['Which trials end in the next 3 days?','Write a follow-up for trials that went quiet','Draft a call script for a roofer on day 10 of the trial']},
-  marketing:{c:'#7c5cff',d:'Ads, copy and SEO',h:['Write 3 Facebook ads for plumbers','Plan a 30-day content calendar','How do competitors position themselves?']},
+  marketing:{c:'#0a8fa8',d:'Ads, copy and SEO',h:['Write 3 Facebook ads for plumbers','Plan a 30-day content calendar','How do competitors position themselves?']},
   support:{c:'#2f80ed',d:'Keeps the software working, with a specialist for each feature',h:['Is any client having trouble with the software?','Have every specialist check their feature for problems','Any open support or cancellation requests?']},
-  builder:{c:'#c98a0b',d:'Builds GHL accounts',h:['Audit the newest client sub-account setup','Add standard roofing tags to a client','Fill in a client\'s AI receptionist knowledge']},
+  builder:{c:'#c98a0b',d:'Sets up new accounts and Lisa',h:['Did every sign-up this week finish setting up?','Whose Lisa knowledge is missing services or prices?','Fill in a client\'s AI receptionist knowledge']},
   research:{c:'#8a8f98',d:'Markets and competitors',h:['Top 5 lead sources for HVAC contractors in 2026','Compare our pricing with Jobber and ServiceTitan','Which trades grow fastest in Texas?']},
   finance:{c:'#087F61',d:'Revenue, costs and payments',h:['What is our MRR and what did AI cost this month?','Is any client costing more than they pay?','Any failed payments or chargebacks?']},
   success:{c:'#dd2590',d:'Keeps every client set up and staying',h:['Which new clients are stuck in setup?','Who looks likely to cancel, and why?','Draft check-ins for clients who went quiet']},
@@ -337,6 +343,7 @@ async function refresh(){
   TOKEN=d.access_token;RTOK=d.refresh_token||RTOK;localStorage.setItem('cc_tok',TOKEN);localStorage.setItem('cc_rtok',RTOK);return true;
 }
 async function call(fn,body,retried){
+  try{localStorage.setItem('cc_seen',Date.now())}catch(e){}
   var r=await fetch(SB_URL+'/functions/v1/'+fn,{method:'POST',headers:{Authorization:'Bearer '+TOKEN,apikey:SB_ANON,'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(r.status===403&&!retried&&await refresh())return call(fn,body,true);
   var d=await r.json().catch(function(){return {ok:false,error:'HTTP '+r.status}});

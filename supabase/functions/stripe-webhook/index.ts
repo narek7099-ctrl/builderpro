@@ -64,15 +64,26 @@ async function rest(path: string, init: RequestInit = {}) {
   return r.status === 204 ? null : r.json();
 }
 
-/* whose account this event belongs to: the charge says so, otherwise the
-   connected account id does */
+/* whose account this event belongs to: always the connected account the money
+   went to (Stripe signs that), never the charge's metadata. Every contractor holds
+   their own Stripe keys and can write any metadata on their own payments, so a
+   bp_owner that doesn't match the account means someone is pointing their payment
+   at another contractor: ignore it. */
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 async function ownerFor(accountId: string, meta: Record<string, string> = {}): Promise<string> {
-  if (meta.bp_owner) return meta.bp_owner;
   if (!accountId) return "";
   try {
     const rows = await rest(`stripe_accounts?account_id=eq.${encodeURIComponent(accountId)}&select=owner&limit=1`);
-    return rows?.[0]?.owner ?? "";
+    const owner = String(rows?.[0]?.owner ?? "");
+    if (!UUID.test(owner)) return "";
+    if (meta.bp_owner && meta.bp_owner !== owner) { console.error("bp_owner mismatch", accountId); return ""; }
+    return owner;
   } catch { return ""; }
+}
+/* the HighLevel sub-account on a pay link must be this contractor's own */
+async function ownsLoc(owner: string, loc: string): Promise<boolean> {
+  if (!loc) return false;
+  try { const r = await rest(`accounts?user_id=eq.${owner}&ghl_location_id=eq.${encodeURIComponent(loc)}&select=user_id&limit=1`); return !!r?.length; } catch { return false; }
 }
 
 /* what Stripe kept, so the contractor sees the real net. Best effort: the
@@ -238,7 +249,7 @@ Deno.serve(async (req) => {
 
       /* a HighLevel invoice paid through BuilderPro: show it paid there too.
          A failure answers 500 before anything is saved, so Stripe's retry starts clean. */
-      if (meta.bp_ghl_invoice && meta.bp_ghl_loc) {
+      if (meta.bp_ghl_invoice && meta.bp_ghl_loc && /^[A-Za-z0-9]{6,40}$/.test(meta.bp_ghl_invoice) && await ownsLoc(owner, meta.bp_ghl_loc)) {
         const err = await markGhlPaid(meta.bp_ghl_loc, meta.bp_ghl_invoice, amount / 100, intent);
         if (err && !/already|paid/i.test(err)) { console.error("markGhlPaid", err); return json({ ok: false, error: err }, 500); }
       }
@@ -262,7 +273,7 @@ Deno.serve(async (req) => {
       });
 
       /* an invoice kept in BuilderPro (functions/invoices): add the payment to it */
-      if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(meta.bp_inv ?? ""))) await markInvoicePaid(owner, meta.bp_inv, amount / 100, intent, name);
+      if (UUID.test(String(meta.bp_inv ?? ""))) await markInvoicePaid(owner, meta.bp_inv, amount / 100, intent, name);
       await creditJob(owner, String(meta.bp_job ?? ""), amount / 100, name);
       return json({ ok: true, recorded: intent });
     }

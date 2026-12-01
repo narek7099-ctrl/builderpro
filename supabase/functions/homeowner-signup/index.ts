@@ -29,8 +29,8 @@ async function take(key: string): Promise<boolean> {
     const r = await fetch(`${SB_URL}/rest/v1/rpc/rate_take`, {
       method: "POST", headers: sbH, body: JSON.stringify({ p_bucket: "homeowner-signup", p_key: key, p_max: 5, p_window_sec: 3600 }),
     });
-    return r.ok ? (await r.json()) === true : true;
-  } catch { return true; }
+    return r.ok ? (await r.json()) === true : false;
+  } catch { return false; }
 }
 
 Deno.serve(async (req) => {
@@ -49,7 +49,7 @@ Deno.serve(async (req) => {
 
   const r = await fetch(`${SB_URL}/auth/v1/admin/users`, {
     method: "POST", headers: sbH,
-    body: JSON.stringify({ email, password, email_confirm: true, user_metadata: { bp_role: "homeowner", full_name: name, phone } }),
+    body: JSON.stringify({ email, password, email_confirm: true, app_metadata: { self_signup: true }, user_metadata: { bp_role: "homeowner", full_name: name, phone } }),
   });
   if (r.ok) return json({ ok: true });
   const d = await r.json().catch(() => ({}));
