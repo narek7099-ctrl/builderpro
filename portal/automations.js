@@ -426,10 +426,57 @@
 
   var fmt = function (s) { return String(s).replace(/\{\{([^}]+)\}\}/g, function (m, k) { return '<span class="wa-chip">' + k.trim() + '</span>'; }); };
   var S = { plan: null, sel: '01', mine: 1, open: null, linked: undefined };
+  /* ---- BuilderPro runs these itself (2026-12-01, functions/automations; no HighLevel) ----
+     key -> [who it goes to, on by default]. Must match CATALOG in supabase/functions/automations. */
+  var NATIVE = {
+    over_budget: ['owner', 1], crew_no_show: ['owner', 1], job_stalled: ['owner', 1], materials_not_ready: ['owner', 1], weather_risk: ['owner', 1],
+    message_unanswered: ['owner', 1], sub_insurance_expiring: ['owner', 1], payment_overdue: ['owner', 1],
+    job_scheduled: ['customer', 0], visit_tomorrow: ['customer', 0], crew_arrived: ['customer', 0], phase_done: ['customer', 0], schedule_moved: ['customer', 0],
+    inspection_scheduled: ['customer', 0], change_order_waiting: ['customer', 0], payment_received: ['customer', 0], contract_signed: ['customer', 0],
+    job_completed: ['customer', 0], warranty_followup: ['customer', 0], job_anniversary: ['customer', 0], invoice_overdue: ['customer', 0], estimate_followup: ['customer', 0]
+  };
+  var BY_ID = { '07': 'estimate_followup', '16': 'invoice_overdue', '11': 'job_completed' };
+  var BUILTIN = { '08': 'When your customer signs the estimate, BuilderPro emails them the deposit invoice by the job’s payment plan. Nothing to switch on.',
+    '10': 'When a customer pays by card, BuilderPro marks the invoice and the job paid and tells you. Nothing to switch on.',
+    '51': 'This one runs inside BuilderPro itself.', '52': 'BuilderPro alerts you in the app when a storm hits near past customers.' };
+  var TEXT_ONLY = { 1: 1 };   /* Leads and AI: texts and Lisa; they start with business texting */
+  var keyOf = function (w) { var k = BY_ID[w.id] || w.kind; return k && NATIVE[k] ? k : ''; };
+  var isOnK = function (k) { return S.on && k in S.on ? !!S.on[k] : !!(NATIVE[k] && NATIVE[k][1]); };
+  function loadNative() {
+    if (!(window.BP_LIVE && window.BP_SB)) return;
+    try {
+      Promise.all([BP_SB.from('automations').select('key,enabled'), BP_SB.from('automation_runs').select('key,status,channel,to_addr,detail,created_at,job_id').order('created_at', { ascending: false }).limit(400)]).then(function (r) {
+        S.on = {}; ((r[0] && r[0].data) || []).forEach(function (x) { S.on[x.key] = !!x.enabled; });
+        S.runs = (r[1] && r[1].data) || [];
+        if (window._bpCurView === 'automations') render();
+      }, function () {});
+    } catch (e) {}
+  }
+  window.bpAutoSet = function (k, on) {
+    if (!NATIVE[k]) return;
+    S.on = S.on || {}; S.on[k] = !!on; render();
+    if (!(window.BP_LIVE && window.BP_SB)) return;
+    Promise.resolve(window.bpSetUser ? bpSetUser() : null).then(function (u) {
+      var owner = window.bpOwnerId ? bpOwnerId(u) : (u && u.id);
+      if (!owner) throw new Error('signin');
+      return BP_SB.from('automations').upsert({ owner: owner, key: k, enabled: !!on, updated_at: new Date().toISOString() }, { onConflict: 'owner,key' });
+    }).then(function (r) {
+      if (r && r.error) { S.on[k] = !on; render(); if (window.bpToast) bpToast('That didn’t save: ' + r.error.message, 'error'); }
+      else if (window.bpToast) bpToast(on ? 'Turned on.' : 'Turned off.', 'success');
+    }, function () { S.on[k] = !on; render(); if (window.bpToast) bpToast('That didn’t save. Try again.', 'error'); });
+  };
   function phoneLive() { try { var ph = (window.bpSettingsGet && bpSettingsGet().phone) || {}; return ph.status === 'live'; } catch (e) { return false; } }
   /* [text, tone, hint] for one workflow on this account */
   function chip(w) {
-    if (w.id === '51') return ['Runs in BuilderPro', 'ok', 'This one runs inside BuilderPro itself.'];
+    var k = keyOf(w);
+    if (k) {
+      var runs = (S.runs || []).filter(function (x) { return x.key === k && x.status === 'sent'; });
+      if (!isOnK(k)) return ['Off', '', ''];
+      return runs.length ? ['On · ran ' + runs.length + (runs.length === 1 ? ' time' : ' times') + ', last ' + ago(runs[0].created_at), 'ok', ''] : ['On · waiting for its first event', 'ok', ''];
+    }
+    if (BUILTIN[w.id]) return ['Runs in BuilderPro', 'ok', BUILTIN[w.id]];
+    if (TEXT_ONLY[G(w)] || PHONE[w.id] || w.id === '36') return ['Starts with business texting', 'warn', 'This one texts your customers or uses Lisa by phone. It switches on once business texting is approved for your number.'];
+    return ['Coming soon', '', 'This one is being moved into BuilderPro and switches on shortly.'];
     if (S.linked === false) return ['Starts soon', 'warn', ''];   // the banner above the list explains it
     if (PHONE[w.id] && !phoneLive()) return ['Needs your business number', 'warn', 'Texts and calls go out once your business number is connected (Settings > Business number).'];
     var fired = w.kind && S.fired ? S.fired[w.kind] : null;
@@ -464,8 +511,9 @@
     var w0 = WF.filter(function (w) { return w.id === S.sel; })[0]; if (!w0 || !avail(w0)) S.sel = '01';
     var list = WF.filter(avail);
     var nNew = list.filter(function (w) { return status(w) === 'new'; }).length, nChg = list.filter(function (w) { return status(w) === 'chg'; }).length;
-    var h = '<div class="wa"><div class="wa-top"><div class="wa-sum"><span class="wa-pill"><b>' + list.length + '</b>&nbsp;automations ' + (S.linked === false ? 'on' : 'running on') + ' your ' + PLANS[S.plan].name + ' plan</span></div></div>'
-      + (S.linked === false ? '<div class="wa-note warn"><b>These start once your account finishes connecting.</b> We’re finishing that on our side; every automation below turns on by itself.</div>' : '');
+    var nOn = list.filter(function (w) { var k = keyOf(w); return k ? isOnK(k) : !!BUILTIN[w.id]; }).length;
+    var h = '<div class="wa"><div class="wa-top"><div class="wa-sum"><span class="wa-pill new"><b>' + nOn + '</b>&nbsp;running in BuilderPro</span><span class="wa-pill"><b>' + list.length + '</b>&nbsp;on your ' + PLANS[S.plan].name + ' plan</span></div></div>'
+      + '<div class="wa-note soft">Automations run inside BuilderPro. Customer messages go by email from your business name, and replies come to your email. Messages to customers start off: switch on the ones you want.</div>';
     h += '<div class="wa-lay"><aside class="wa-list">';
     var shut = [];
     GROUPS.forEach(function (gr) {
@@ -484,7 +532,7 @@
       if (!S.open) { S.open = {}; var sw = WF.filter(function (w) { return w.id === S.sel; })[0]; S.open[sw ? G(sw) : 1] = 1; }
       var op = !!S.open[f];
       h += '<button class="wa-fold' + (op ? ' open' : '') + '" data-fold="' + f + '" aria-expanded="' + op + '"><span class="wa-fi">' + svg(op ? 'folderOpen' : 'folder') + '</span><span class="wa-fn">' + GN[f] + '</span><span class="wa-fc">' + items.length + '</span><svg class="wa-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="wa-fbody' + (op ? ' open' : '') + '"><div class="wa-fin">';
-      items.forEach(function (w) { var c = chip(w); h += '<button class="wa-wf' + (w.id === S.sel ? ' on' : '') + '" data-id="' + w.id + '"><span class="wa-nm">' + PN(w) + '</span>' + (c[1] === 'warn' && S.linked !== false ? '<span class="wa-warn" title="' + c[0] + '">!</span>' : '') + '</button>'; });
+      items.forEach(function (w) { var c = chip(w), k = keyOf(w); h += '<button class="wa-wf' + (w.id === S.sel ? ' on' : '') + '" data-id="' + w.id + '"><span class="wa-nm">' + PN(w) + '</span>' + (k || BUILTIN[w.id] ? '<span class="wa-st' + ((k ? isOnK(k) : 1) ? ' on' : '') + '" title="' + c[0] + '"></span>' : '<span class="wa-st soon" title="' + c[0] + '"></span>') + '</button>'; });
       if (locked.length) { var nd = Math.min.apply(null, locked.map(function (w) { return w.from; })); h += '<div class="wa-lockn wa-lockmore"><span class="wa-padlock">' + LOCK + '</span>' + PLANS[nd].name + ' adds: ' + lockNames() + ' · <a href="#" data-upg="' + PLANS[nd].k + '">Upgrade</a></div>'; }
       h += '</div></div>';
     });
@@ -497,20 +545,29 @@
     var merge = n > 1 ? '<div class="wa-merge"><svg viewBox="0 0 ' + W + ' 28" preserveAspectRatio="none" style="width:' + W + 'px">' + x.triggers.map(function (_, i) { var X = i * 232 + 110, c = W / 2; return '<path d="M' + X + ' 0 C' + X + ' 14 ' + c + ' 14 ' + c + ' 28" fill="none" stroke="#c3cbd6" stroke-width="2"/>'; }).join('') + '</svg></div>' : '<div class="wa-ln" style="height:20px"></div>';
     var ch = chip(w);
     if (ch[2]) note = '<div class="wa-note' + (ch[1] === 'warn' ? ' warn' : ' soft') + '">' + ch[2] + '</div>' + note;
-    if (w.kind) note += '<div class="wa-note soft">BuilderPro sends this event to your CRM with the job’s details in the <b>BP</b> fields; the workflow there sends the messages. Edit the wording in your CRM’s workflow builder.</div>';
+    var k = keyOf(w);
+    if (k) {
+      var on = isOnK(k), cust = NATIVE[k][0] === 'customer';
+      var rr = (S.runs || []).filter(function (x) { return x.key === k; }).slice(0, 6);
+      var SAYST = { sent: 'Sent', skipped: 'Skipped', failed: 'Didn’t go', later: 'Waiting' };
+      var WHYR = function (d) { return { no_email: 'no email on file', no_mailer: 'email isn’t set up yet', 'sample job': 'sample job', 'job not found': 'job was removed', sample: 'sample' }[d] || d; };
+      note += '<div class="wa-sw"><button type="button" class="ap-sw" role="switch" aria-checked="' + on + '" onclick="bpAutoSet(\'' + k + '\',' + (!on) + ')"><i></i></button>'
+        + '<div><b>' + (on ? 'On' : 'Off') + '</b><small>' + (cust ? 'Emails your customer from your business name. Replies come to your email. Texts too once business texting is approved.' : 'Sends you an alert in the app.') + '</small></div></div>'
+        + (rr.length ? '<div class="wa-runs"><b>Recent</b>' + rr.map(function (x) { return '<div class="wa-run"><span>' + (SAYST[x.status] || x.status) + (x.to_addr ? ' to ' + bpEscA(x.to_addr) : '') + (x.status !== 'sent' && x.detail ? ' · ' + bpEscA(WHYR(x.detail)) : '') + '</span><small>' + ago(x.created_at) + '</small></div>'; }).join('') + '</div>' : '');
+    }
     if (w.id === '36') note += '<div class="wa-storm"><b>Send a storm follow-up</b><span>Past customers whose job address contains any of these ZIP codes or towns get the text.</span>'
       + '<input id="wa-st-area" placeholder="e.g. 91605, 91606, Van Nuys"><input id="wa-st-note" placeholder="Optional line added to the text (e.g. Hail on Oct 3)" maxlength="200">'
       + '<button class="bpx-addbtn" id="wa-st-go">Send to past customers</button><div class="wa-st-msg" id="wa-st-msg"></div></div>'
       + (window.bpStormSettingsHtml ? bpStormSettingsHtml() : '');
     h += '</aside><main class="wa-det"><div class="wa-dh"><div class="wa-crumb">' + GN[G(w)] + '</div><div class="wa-row"><h2>' + PN(w) + '</h2><span class="wa-live ' + ch[1] + '">' + ch[0] + '</span></div>'
       + (SAY[w.id] ? '<p class="wa-say">' + SAY[w.id] + '</p>' : '') + note + '</div>'
-      + '<details class="wa-more"' + (S.steps ? ' open' : '') + '><summary>Show the steps</summary>'
+      + (k || BUILTIN[w.id] ? '<!--' : '') + '<details class="wa-more"' + (S.steps ? ' open' : '') + '><summary>Show the steps</summary>'
       + '<div class="wa-crm">' + (w.id === '51' ? 'Built into BuilderPro' : 'In your CRM: <b>' + w.id + ' ' + (x.name || w.name) + '</b>') + '</div>'
       + '<div class="wa-sets">' + (x.settings || ['Default settings']).map(function (s) { return '<span class="wa-pill">' + s + '</span>'; }).join('') + '</div>'
       + '<div class="wa-canvas"><div class="wa-stage"><div class="wa-trigs">' + x.triggers.map(trigHTML).join('') + '</div>' + merge + seq(x.steps) + '</div></div>'
       + '<div class="wa-leg"><span><i class="wa-msg"></i>Customer message</span><span><i class="wa-contact"></i>Contact / tags</span><span><i class="wa-pipe"></i>Pipeline</span><span><i class="wa-alert"></i>Alert to you</span><span><i class="wa-wait"></i>Wait</span><span><i class="wa-sys"></i>System</span><span><i class="wa-logic"></i>If / else</span></div>'
-      + '</details>'
-      + '<p class="wa-foot">Texts to customers go out between 8am and 8pm in their time zone, except the after-hours missed-call reply. These run once your workspace setup is finished and your business number is live; anything still needed shows at the top.</p></main></div></div>';
+      + '</details>' + (k || BUILTIN[w.id] ? '-->' : '')
+      + '<p class="wa-foot">Customer emails come from BuilderPro in your business name. Texts start once business texting is approved for your number.</p></main></div></div>';
     area.innerHTML = h;
     var more = area.querySelector('.wa-more'); if (more) more.addEventListener('toggle', function () { S.steps = more.open; });
     area.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { S.plan = +b.getAttribute('data-p'); render(); }; });
@@ -538,6 +595,7 @@
     var cv = area.querySelector('.wa-canvas'); if (cv) cv.scrollLeft = (cv.scrollWidth - cv.clientWidth) / 2;
     if (window.bpSpin) bpSpin(false);
   }
+  var bpEscA = function (s) { return window.bpEsc ? bpEsc(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
   function ago(t) { var m = Math.round((Date.now() - Date.parse(t)) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' days ago'; }
   /* how often each project automation has fired: the sent rows of ghl_events */
   function loadFired() {
@@ -566,7 +624,7 @@
   window.bpGhlLinked = function () { return loadLinked(); };
   window.bpGhlLinkedNow = function () { return S.linked; };
   window.bpAutomations = function () {
-    loadFired(); loadLinked();
+    loadNative();
     var k = (window._bpAcct || {}).plan, i = PLANS.map(function (p) { return p.k; }).indexOf(k);
     S.mine = i < 0 ? 1 : i; S.plan = S.mine;
     render();
@@ -615,5 +673,9 @@
     + '.wa-bwrap{display:flex;flex-direction:column;align-items:center}.wa-cols{display:flex;gap:18px;align-items:flex-start;position:relative;padding-top:14px;border-top:2px solid #c3cbd6}.wa-col{display:flex;flex-direction:column;align-items:center}'
     + '.wa-bl{font-size:11.5px;font-weight:600;background:#fff;border:1.5px solid #4376b8;color:#4376b8;border-radius:99px;padding:2px 10px;max-width:240px;text-align:center}.wa-bw{font-size:11px;color:#788493;margin-top:3px;max-width:240px;text-align:center}'
     + '.wa-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#5d6778}.wa-leg span{display:inline-flex;align-items:center;gap:6px}.wa-leg i{width:10px;height:10px;border-radius:3px;display:inline-block}.wa-foot{font-size:12px;color:#788493;margin:0}';
+  css.textContent += '.wa-st{width:8px;height:8px;border-radius:50%;background:#c3cbd6;flex:0 0 8px}.wa-st.on{background:#16C79A}.wa-st.soon{background:transparent;border:1.5px solid #c3cbd6;box-sizing:border-box}'
+    + '.wa-sw{display:flex;align-items:center;gap:12px;padding:10px 0 2px}.wa-sw b{display:block;font-size:14px}.wa-sw small{display:block;font-size:12.5px;color:#56657a;line-height:1.4;max-width:60ch}'
+    + '.wa-runs{display:flex;flex-direction:column;gap:0;margin-top:6px;border-top:1px solid #eaecf0;padding-top:8px}.wa-runs>b{font-size:12px;color:#667085;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}'
+    + '.wa-run{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px dashed #eaecf0}.wa-run small{color:#788493;white-space:nowrap}';
   document.head.appendChild(css);
 })();
