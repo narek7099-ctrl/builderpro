@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#eef1f5);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#d9dee6);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261201-20261201a1">
-<link rel="stylesheet" href="site/present.css?v=20261201-20261201a1">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261201-20261201a1"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261201-20261201c1">
+<link rel="stylesheet" href="site/present.css?v=20261201-20261201c1">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261201-20261201c1"}}</script>
 
 
 <style id="bpi-icons">
@@ -1924,7 +1924,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;margin-top:20px;}
     <span id="bpxUemail" hidden></span>
   </div>
 </div>
-<script src="portal/offline.js?v=20261118f"></script>
+<script src="portal/offline.js?v=20261201c1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js"></script>
 <!--/app-only-->
 <script>
@@ -2471,7 +2471,8 @@ var BP_SB=(window.supabase&&window.supabase.createClient)?window.supabase.create
 var BP_LIVE=!!BP_SB;
 var GHL_DASH_URL=BP_URL+'/functions/v1/ghl-dashboard';
 var GHL_CONTACTS_URL=BP_URL+'/functions/v1/ghl-contacts';
-var GHL_CAL_URL=BP_URL+'/functions/v1/ghl-calendar';
+/* the calendar is BuilderPro's own since 2026-12-01 (functions/calendar, table appointments): no HighLevel */
+var GHL_CAL_URL=BP_URL+'/functions/v1/calendar';
 var GHL_MSG_URL=BP_URL+'/functions/v1/ghl-messaging';
 var GHL_OPP_URL=BP_URL+'/functions/v1/ghl-opportunities';
 var BP_HED={'Authorization':'Bearer '+BP_ANON,'apikey':BP_ANON,'Content-Type':'application/json'};
@@ -5161,9 +5162,19 @@ function bpCalUnsched(){
     bpModal('<h3>'+bpEsc(e.title)+'</h3>'
       +'<div class="bpx-sub">'+dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' at '+bpFmtTime(e.start)+'</div>'
       +(e.address?'<div style="color:var(--mu);font-size:.85rem;margin-top:.4rem">'+bpEsc(e.address)+'</div>':'')
-      +'<div style="color:var(--mu);font-size:.8rem;margin-top:.6rem">Status: '+bpEsc(e.status)+'</div>'
+      +(e.customer?'<div style="font-size:.85rem;margin-top:.4rem">'+bpEsc(e.customer)+(e.phone?' \u00b7 <a href="tel:'+bpEsc(String(e.phone).replace(/[^0-9+]/g,''))+'">'+bpEsc(e.phone)+'</a>':'')+'</div>':'')
+      +'<div style="color:var(--mu);font-size:.8rem;margin-top:.6rem">'+({confirmed:'Booked',showed:'Done: they were there',noshow:'No-show',cancelled:'Cancelled'}[e.status]||bpEsc(e.status||'Booked'))+(e.source==='booking'?' \u00b7 booked online':'')+'</div>'
+      +(new Date(e.start).getTime()<Date.now()+3600000&&e.cal!=='jobs'?'<div class="row" style="flex-wrap:wrap"><button class="bpx-btn'+(e.status==='showed'?'':' ghost')+'" onclick="bpApptStatus(\''+id+'\',\'showed\')">They were there</button><button class="bpx-btn'+(e.status==='noshow'?'':' ghost')+'" onclick="bpApptStatus(\''+id+'\',\'noshow\')">No-show</button></div>':'')
       +'<div class="row" style="flex-wrap:wrap"><button class="bpx-btn" onclick="bpOpenReschedule(\''+id+'\')">Reschedule</button><button class="bpx-btn ghost" onclick="bpOpenApptEdit(\''+id+'\')">Edit</button></div>'
       +'<div class="row"><button class="bpx-btn danger" onclick="bpOpenApptCancel(\''+id+'\')">Cancel Appointment</button><button class="bpx-btn ghost" onclick="bpCloseModal()">Close</button></div>');
+  };
+
+  /* after the visit: they were there, or a no-show (the no-show email offers a new time, if it's on) */
+  window.bpApptStatus=async function(id,st){
+    var e=bpFindEv(id); if(!e) return;
+    var res=await bpCalWrite({action:'status',id:id,status:st,cal:e.cal||'inspection'});
+    if(res&&res.ok){ e.status=st; bpCloseModal(); if(window.bpToast) bpToast(st==='noshow'?'Marked as a no-show.':'Marked as done.','success'); bpLoadCalendar(); }
+    else if(window.bpToast) bpToast('That didn\u2019t save. Try again.','error');
   };
 
 /* ==== bpOpenBook ==== */
@@ -15387,7 +15398,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/supply-scan.js?v=20260930c"></script>
 <script src="portal/receipts.js?v=20261124ff"></script>
 <script src="portal/quickbooks.js?v=20261127qb"></script>
-<script src="portal/ghlsync.js?v=20261101a"></script>
+<script src="portal/ghlsync.js?v=20261201c1"></script>
 <script src="portal/autopause.js?v=20261114a"></script>
 <script src="portal/supply-kits.js?v=20260919cq"></script>
 <script src="portal/supply-dir.js?v=20261024q36"></script>
@@ -15429,7 +15440,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/invpage.js?v=20261201i1"></script>
 <script src="portal/invlist.js?v=20261201i1"></script>
 <script src="portal/reviews.js?v=20261004a"></script>
-<script src="portal/automations.js?v=20261201a1"></script>
+<script src="portal/automations.js?v=20261201c1"></script>
 <script src="portal/aibrain.js?v=20261118f"></script>
 <script src="portal/qr.js?v=20261001a"></script>
 <script src="portal/tools-share.js?v=20261114a"></script>
@@ -15439,11 +15450,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261201-20261201a1"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261201-20261201a1"></script>
-<script src="site/vendor/SplitText.min.js?v=20261201-20261201a1"></script>
-<script src="site/site.js?v=20261201-20261201a1"></script>
-<script src="site/present.js?v=20261201-20261201a1"></script>
+<script src="site/vendor/gsap.min.js?v=20261201-20261201c1"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261201-20261201c1"></script>
+<script src="site/vendor/SplitText.min.js?v=20261201-20261201c1"></script>
+<script src="site/site.js?v=20261201-20261201c1"></script>
+<script src="site/present.js?v=20261201-20261201c1"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>

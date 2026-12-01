@@ -107,7 +107,7 @@
   /* server functions whose changes may wait (round three): calendar bookings, and starting
      the AI's first text to a new lead (it sends when the signal returns, as if tapped then) */
   function fnWrite(name, b) {
-    if (name === 'ghl-calendar') return /^(create|update|delete|cancel)$/.test(String(b.action || ''));
+    if (name === 'ghl-calendar' || name === 'calendar') return /^(create|update|delete|cancel|status)$/.test(String(b.action || ''));
     if (name === 'lead-in') return b.op === 'push';
     /* round four: a reply to a customer waits in the outbox (bulk sends stay online-only, see app.html) */
     if (name === 'ghl-messaging') return b.action === 'send';
@@ -322,7 +322,7 @@
     if (fn === 'crew_clock') { url = url.replace('/rpc/crew_clock', '/rpc/crew_clock_at'); args.p_at = at; txt = JSON.stringify(args); body = txt; fn = 'crew_clock_at'; }
     if (fn === 'crew_break') { url = url.replace('/rpc/crew_break', '/rpc/crew_break_at'); args.p_at = at; if (!('p_kind' in args)) args.p_kind = 'break'; txt = JSON.stringify(args); body = txt; fn = 'crew_break_at'; }
     /* a booking made with no signal, then moved or cancelled before it was sent: change the waiting one */
-    if (/\/functions\/v1\/ghl-calendar/.test(u.pathname)) {
+    if (/\/functions\/v1\/(ghl-)?calendar$/.test(u.pathname)) {
       var cb = {}; try { cb = JSON.parse(txt || '{}') || {}; } catch (e) {}
       if (cb.action !== 'create' && /^q-/.test(String(cb.id || ''))) return editQueued(cb, u, method, txt, user, at);
     }
@@ -545,7 +545,7 @@
     if (/notifications/.test(u.pathname)) return 'Notification read';
     if (/\/rest\/v1\/assets/.test(u.pathname)) return 'Equipment';
     if (/ghl-messaging/.test(u.pathname)) return 'Message to a customer';
-    if (/ghl-calendar/.test(u.pathname)) return 'Calendar booking';
+    if (/\/functions\/v1\/(ghl-)?calendar$/.test(u.pathname)) return 'Calendar booking';
     if (/lead-in/.test(u.pathname)) return 'First text to a new lead';
     return 'Change';
   }
@@ -700,9 +700,9 @@
         });
       });
     }
-    if (/\/functions\/v1\/ghl-calendar/.test(u.pathname)) {
+    if (/\/functions\/v1\/(ghl-)?calendar$/.test(u.pathname)) {
       var qid = lastQ;
-      return patchKept('POST', SB + '/functions/v1/ghl-calendar', user, function (d, sent) {
+      return patchKept('POST', SB + u.pathname, user, function (d, sent) {
         if (!d || sent.action !== 'list' || !Array.isArray(d.events)) return;
         if (b.action === 'create') {
           if (b.cal && sent.cal && b.cal !== sent.cal) return;
