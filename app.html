@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#eef1f5);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#d9dee6);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261201-20261201l1">
-<link rel="stylesheet" href="site/present.css?v=20261201-20261201l1">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261201-20261201l1"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261201-20261201t1">
+<link rel="stylesheet" href="site/present.css?v=20261201-20261201t1">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261201-20261201t1"}}</script>
 
 
 <style id="bpi-icons">
@@ -1924,7 +1924,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;margin-top:20px;}
     <span id="bpxUemail" hidden></span>
   </div>
 </div>
-<script src="portal/offline.js?v=20261201c1"></script>
+<script src="portal/offline.js?v=20261201t1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js"></script>
 <!--/app-only-->
 <script>
@@ -2473,7 +2473,8 @@ var GHL_DASH_URL=BP_URL+'/functions/v1/ghl-dashboard';
 var GHL_CONTACTS_URL=BP_URL+'/functions/v1/ghl-contacts';
 /* the calendar is BuilderPro's own since 2026-12-01 (functions/calendar, table appointments): no HighLevel */
 var GHL_CAL_URL=BP_URL+'/functions/v1/calendar';
-var GHL_MSG_URL=BP_URL+'/functions/v1/ghl-messaging';
+/* Texts and Email are BuilderPro's own since 2026-12-01 (functions/inbox): no HighLevel */
+var GHL_MSG_URL=BP_URL+'/functions/v1/inbox';
 var GHL_OPP_URL=BP_URL+'/functions/v1/ghl-opportunities';
 var BP_HED={'Authorization':'Bearer '+BP_ANON,'apikey':BP_ANON,'Content-Type':'application/json'};
 /* every call to a portal function carries the signed-in user's token: the
@@ -3167,7 +3168,7 @@ function bpSendLive(){
   var text=inp.value.trim();if(!text)return;inp.disabled=true;
   bpApi(GHL_MSG_URL,{action:'send',msgType:_bpMsgType,contactId:_bpCurConv.contactId,message:text,subject:'Message from your BuilderPro team'}).then(function(res){
     if(res&&res.ok){inp.value='';if(res.queued)bpToast('Saved on this phone. It sends when you’re back online.');setTimeout(function(){bpLoadThread(_bpCurConv.id);},res.queued?300:800);}
-    else{alert('Could not send'+(res&&res.status?(' ('+res.status+')'):'')+'. Please try again.');}
+    else{bpToast((res&&res.error)||('Could not send'+(res&&res.status?(' ('+res.status+')'):'')+'. Please try again.'),'error');}
   }).catch(function(){bpToast('Could not send. Please try again.','error');}).then(function(){inp.disabled=false;inp.focus();});
 }
 function bpMessagingMock(){
@@ -5687,6 +5688,7 @@ function bpCalendar(){ if(typeof BP_LIVE!=='undefined' && !BP_LIVE){ bpCalendarM
     q('bpx-thread').innerHTML=
       '<div class="bpx-thead">'+bpEsc(_bpCurConv.name)+' <span style="color:var(--mu);font-weight:400;font-size:.8rem">'+bpEsc(contactInfo)+'</span></div>'
       +'<div class="bpx-tabs"><div class="bpx-mtab" id="tab-SMS" onclick="bpSetMsgType(\'SMS\')">Text</div><div class="bpx-mtab" id="tab-Email" onclick="bpSetMsgType(\'Email\')">Email</div></div>'
+      +(hasPhone&&_bpCurConv.lisa!=null?'<div class="bpx-lisabar" id="bpx-lisabar">'+(_bpCurConv.lisa?bpEsc(window.BP_AI_NAME||'Lisa')+' is answering this conversation. A text from you takes over for 24 hours.':'You\u2019re answering this one. <button onclick="bpLisaResume()">Let '+bpEsc(window.BP_AI_NAME||'Lisa')+' answer again</button>')+'</div>':'')
       +'<div class="bpx-tbody" id="bpx-tbody">'+(window.bpSkel?bpSkel('list'):'')+'</div>'
       +'<div class="bpx-reply"><input id="bpx-replyin" placeholder="Type a message\u2026" onkeydown="if(event.key===\'Enter\')bpSendMsg()"><button onclick="bpSendMsg()">Send</button></div>';
     bpSetMsgType(_bpMsgType);
@@ -5705,10 +5707,18 @@ function bpCalendar(){ if(typeof BP_LIVE!=='undefined' && !BP_LIVE){ bpCalendarM
         if(!m.body) continue;
         var cls='bpx-bub '+(m.dir==='outbound'?'out':'in')+(m.status==='failed'?' fail':'');
         var t=m.date?new Date(m.date).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
-        html+='<div class="'+cls+'">'+bpEsc(m.body)+'<div class="bt">'+t+(m.status==='failed'?' \u00b7 failed':m.status==='queued'?' \u00b7 sends when you\u2019re back online':'')+'</div></div>';
+        html+='<div class="'+cls+'">'+bpEsc(m.body)+'<div class="bt">'+(m.by?bpEsc(m.by)+' · ':'')+t+(m.status==='failed'?' \u00b7 failed':m.status==='queued'?' \u00b7 sends when you\u2019re back online':'')+'</div></div>';
       }
       b.innerHTML=html; b.scrollTop=b.scrollHeight;
     }catch(e){ var b=q('bpx-tbody'); if(b) b.innerHTML='<div class="bpx-tempty">Could not load messages.</div>'; }
+  };
+
+/* ==== bpLisaResume: hand a conversation back to Lisa ==== */
+  window.bpLisaResume=async function(){
+    if(!_bpCurConv) return;
+    try{ var r=await bpFx(GHL_MSG_URL,{op:'resume',contactId:_bpCurConv.contactId}).then(function(x){return x.json();});
+      if(r&&r.ok){ _bpCurConv.lisa=true; var b=q('bpx-lisabar'); if(b) b.textContent=(window.BP_AI_NAME||'Lisa')+' is answering this conversation again.'; }
+    }catch(e){ bpToast('That didn’t go through. Try again.','error'); }
   };
 
 /* ==== bpSetMsgType ==== */
@@ -5721,8 +5731,8 @@ function bpCalendar(){ if(typeof BP_LIVE!=='undefined' && !BP_LIVE){ bpCalendarM
     inp.disabled=true;
     try{
       var res=await bpFx(GHL_MSG_URL,{action:'send',msgType:_bpMsgType,contactId:_bpCurConv.contactId,message:text,subject:'Message from your roofer'}).then(function(r){return r.json();});
-      if(res.ok){ inp.value=''; if(res.queued) bpToast('Saved on this phone. It sends when you’re back online.'); setTimeout(function(){ bpLoadThread(_bpCurConv.id); },res.queued?300:800); }
-      else { alert('Could not send'+(res.status?(' ('+res.status+')'):'')+'. Please try again.'); }
+      if(res.ok){ inp.value=''; if(_bpMsgType==='SMS'&&_bpCurConv.lisa){ _bpCurConv.lisa=false; var lb=q('bpx-lisabar'); if(lb) lb.innerHTML='You\u2019re answering this one. <button onclick="bpLisaResume()">Let '+bpEsc(window.BP_AI_NAME||'Lisa')+' answer again</button>'; } if(res.queued) bpToast('Saved on this phone. It sends when you’re back online.'); setTimeout(function(){ bpLoadThread(_bpCurConv.id); },res.queued?300:800); }
+      else { bpToast(res.error||('Could not send'+(res.status?(' ('+res.status+')'):'')+'. Please try again.'),'error'); }
     }catch(e){ bpToast('Could not send. Please try again.','error'); }
     inp.disabled=false; inp.focus();
   };
@@ -5737,8 +5747,8 @@ window.bpNewTextOpen=async function(){
   bpModal('<h3>New text</h3><div class="bpx-sub">Loading your contacts…</div>');
   await bpEnsureContacts();
   var list=(_bpContacts||[]).filter(function(c){return c.phone;});
-  var gid=function(c){return c.src==='ghl'?c.id:(c.ghlId||'');};
-  var opt=function(c){var ok=!!gid(c);return '<option value="'+bpEsc(gid(c))+'"'+(ok?'':' disabled')+'>'+bpEsc((c.name||'No name')+' · '+c.phone)+(ok?'':' (can’t text yet)')+'</option>';};
+  var gid=function(c){return c.id?String(c.id):('p:'+String(c.phone||'').replace(/\D/g,'').slice(-10));};
+  var opt=function(c){return '<option value="'+bpEsc(gid(c))+'">'+bpEsc((c.name||'No name')+' · '+c.phone)+'</option>';};
   bpModal('<h3>New text</h3><div class="bpx-sub">Text one customer. It shows up in your Texts like any conversation.</div>'
     +'<label>To</label><input id="nt-find" placeholder="Search by name or phone" autocomplete="off" oninput="bpNewTextFind(this.value)">'
     +'<select id="nt-to" size="6" style="margin-top:6px;height:auto">'+(list.length?list.map(opt).join(''):'<option disabled>No contacts with a phone number yet</option>')+'</select>'
@@ -5763,7 +5773,7 @@ window.bpNewTextSend=async function(){
   try{
     var res=await bpFx(GHL_MSG_URL,{action:'send',msgType:'SMS',contactId:to,message:text,subject:'Message from your contractor'}).then(function(r){return r.json();});
     if(res.ok){ msg.style.color='#087F61'; msg.textContent=res.queued?'Saved on this phone. It sends when you’re back online.':'Sent.'; setTimeout(function(){ bpCloseModal(); if(window._bpCurView==='messaging') bpNav('messaging'); },800); return; }
-    msg.style.color='var(--err-t,#dc2626)'; msg.textContent='Could not send'+(res.status?(' ('+res.status+')'):'')+'. Please try again.';
+    msg.style.color='var(--err-t,#dc2626)'; msg.textContent=res.error||('Could not send'+(res.status?(' ('+res.status+')'):'')+'. Please try again.');
   }catch(e){ msg.style.color='var(--err-t,#dc2626)'; msg.textContent='Could not send. Please try again.'; }
   btn.disabled=false; btn.textContent='Send text';
 };
@@ -11262,6 +11272,7 @@ window.bpFinAddSave=function(kind){
 .bpx-rg-msg.ai{background:var(--soft);color:#0f2540;border-bottom-left-radius:4px;align-self:flex-start;}
 .bpx-rg-msg.me{background:var(--blue);color:#fff;border-bottom-right-radius:4px;align-self:flex-end;}
 .bpx-rg-msg.typing{color:var(--grey);letter-spacing:2px;}
+.bpx-lisabar{padding:8px 16px;font-size:12.5px;color:#34435a;background:rgba(0,111,255,.06);border-bottom:1px solid var(--line,#e4e9f0);display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bpx-lisabar button{all:unset;cursor:pointer;color:#006fff;font-weight:600}
 .bpx-rg-act{align-self:flex-start;max-width:82%;font-size:12px;line-height:1.35;color:#087F61;background:rgba(22,199,154,.10);border:1px solid rgba(22,199,154,.35);padding:5px 10px;margin-top:-4px;}
 .bpx-rg-input{display:flex;gap:8px;margin-top:10px;}
 .bpx-rg-input input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:14px;}
@@ -15459,7 +15470,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/invpage.js?v=20261201i1"></script>
 <script src="portal/invlist.js?v=20261201i1"></script>
 <script src="portal/reviews.js?v=20261004a"></script>
-<script src="portal/automations.js?v=20261201e1"></script>
+<script src="portal/automations.js?v=20261201t1"></script>
 <script src="portal/aibrain.js?v=20261118f"></script>
 <script src="portal/qr.js?v=20261001a"></script>
 <script src="portal/tools-share.js?v=20261114a"></script>
@@ -15469,11 +15480,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261201-20261201l1"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261201-20261201l1"></script>
-<script src="site/vendor/SplitText.min.js?v=20261201-20261201l1"></script>
-<script src="site/site.js?v=20261201-20261201l1"></script>
-<script src="site/present.js?v=20261201-20261201l1"></script>
+<script src="site/vendor/gsap.min.js?v=20261201-20261201t1"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261201-20261201t1"></script>
+<script src="site/vendor/SplitText.min.js?v=20261201-20261201t1"></script>
+<script src="site/site.js?v=20261201-20261201t1"></script>
+<script src="site/present.js?v=20261201-20261201t1"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
@@ -15483,7 +15494,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/mobile.js?v=20261127p7xc2"></script>
 <script src="portal/appfeel.js?v=20261126m6"></script>
 <script src="portal/calday.js?v=20261126c3c1"></script>
-<script src="portal/filming.js?v=20261101a"></script>
+<script src="portal/filming.js?v=20261201t1"></script>
 <script src="portal/notify.js?v=20261124fh"></script>
 <script src="portal/contacts-import.js?v=20261118f"></script>
 <script src="portal/pipeline.js?v=20261028a"></script>

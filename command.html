@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <script src="portal/errors.js?v=20261118c"></script>
-<script src="portal/automations.js?v=20261201e1"></script>
+<script src="portal/automations.js?v=20261201t1"></script>
 <title>Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap"><link rel="icon" href="assets/brand/logo-mark-64.png">
@@ -174,7 +174,7 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 .wf .num{text-align:right;white-space:nowrap}.wf .mut{color:var(--mut)}
 .wfs{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
 .wfs:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.wfs.pub{background:#e8f9f4;color:#087F61}.wfs.blt{background:#e6f0ff;color:#0058cc}.wfs.drf{background:#eef1f5;color:#5b6778}.wfs.off{background:#eef1f5;color:#5b6778}
+.wfs.pub{background:#e8f9f4;color:#087F61}.wfs.blt{background:#e6f0ff;color:#0058cc}.wfs.drf{background:#eef1f5;color:#5b6778}.wfs.rdy{background:#fdf3dc;color:#8a5d00}.wfs.off{background:#eef1f5;color:#5b6778}
 .wft{font-size:12.5px;white-space:nowrap}.wft i{margin-right:4px;color:var(--mut)}
 .wf tr.dx td{background:#fbfcfe;font-size:13px}.wf tr.dx .rr{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
 .wf .warnn{color:#c98a0b;font-weight:600}
@@ -707,13 +707,13 @@ function autoStats(){
 function drawAutos(){
   var d=AUTO.d; if(!d||!el('au'))return;
   var cat=(window.bpAutoCatalog?bpAutoCatalog():[]), st=autoStats();
-  var live=cat.filter(function(w){return w.status==='live'||w.status==='builtin';}).length, wait=cat.filter(function(w){return w.status==='texting';}).length;
+  var live=cat.filter(function(w){return w.status==='live'||w.status==='builtin';}).length, wait=cat.filter(function(w){return w.status==='ready'||w.status==='texting';}).length;
   var week=(d.runs||[]).reduce(function(t,x){return t+(+x.week||0);},0);
   var last=(d.cron||[])[0], mins=last?Math.round((Date.now()-Date.parse(last.start_time))/6e4):null, stale=mins===null||mins>12||(last&&last.status!=='succeeded');
   var body=d.last&&d.last.body||{}, errs=(body.errors||[]);
   var h='<div class="kpis">'
     +'<div class="kpi"><div class="l">Live in BuilderPro</div><div class="v">'+live+'<span class="muted" style="font-size:15px;font-weight:500"> of '+cat.length+'</span></div></div>'
-    +'<div class="kpi"><div class="l">Waiting on business texting</div><div class="v">'+wait+'</div></div>'
+    +'<div class="kpi"><div class="l">Built, waiting on a business number</div><div class="v">'+wait+'</div></div>'
     +'<div class="kpi"><div class="l">Ran in the last 7 days</div><div class="v">'+week.toLocaleString()+'</div></div>'
     +'<div class="kpi"><div class="l">Timer (every 5 minutes)</div><div class="v" style="font-size:17px;margin-top:10px"><span class="eng'+(stale?' stale':'')+'"><i></i>'+(last?(stale?'Check it':'Running')+' · '+(mins<1?'just now':mins+' min ago'):'No runs yet')+'</span></div>'+(errs.length?'<div style="font-size:12px;color:#c98a0b;margin-top:4px">'+esc(errs.join(' · ')).slice(0,200)+'</div>':'')+'</div>'
     +'</div>';
@@ -725,20 +725,20 @@ function drawAutos(){
   var SAY={sent:'Sent',skipped:'Skipped',failed:'Didn\u2019t go',later:'Waiting'}, nm={}; cat.forEach(function(w){ if(w.key&&!nm[w.key]) nm[w.key]=w.name; });
   var rec=d.recent||[];
   el('aur').innerHTML=rec.length?'<table class="wf"><thead><tr><th>Automation</th><th>What happened</th><th class="num">When</th></tr></thead><tbody>'+rec.map(function(x){
-    return '<tr><td><b>'+esc(nm[x.key]||x.key)+'</b></td><td>'+(x.status==='failed'?'<span class="warnn">'+SAY[x.status]+'</span>':esc(SAY[x.status]||x.status))+' · '+(x.channel==='alert'?'alert to the contractor':'email to the customer')+(x.detail?' <span class="mut">· '+esc(x.detail)+'</span>':'')+'</td><td class="num mut">'+ago(x.created_at)+'</td></tr>';
+    return '<tr><td><b>'+esc(nm[x.key]||x.key)+'</b></td><td>'+(x.status==='failed'?'<span class="warnn">'+SAY[x.status]+'</span>':esc(SAY[x.status]||x.status))+' · '+(x.channel==='alert'?'alert to the contractor':x.channel==='text'?'text to the customer':x.channel==='tag'?'contact tagged':'email to the customer')+(x.detail?' <span class="mut">· '+esc(x.detail)+'</span>':'')+'</td><td class="num mut">'+ago(x.created_at)+'</td></tr>';
   }).join('')+'</tbody></table>':'<div class="muted">Nothing has run yet.</div>';
 }
 function drawAutoTable(){
   var cat=(window.bpAutoCatalog?bpAutoCatalog():[]), st=autoStats(), q=AUTO.q.trim().toLowerCase();
   var rows=cat.filter(function(w){
-    var pub=w.status==='live'||w.status==='builtin';
+    var pub=w.status==='live'||w.status==='builtin'||w.status==='ready';
     if(AUTO.f==='pub'&&!pub)return false; if(AUTO.f==='drf'&&pub)return false;
     return !q||(w.name+' '+w.crm+' '+w.say).toLowerCase().indexOf(q)>-1;
   });
   var groups=[]; rows.forEach(function(w){ var g=groups.filter(function(x){return x.n===w.group;})[0]; if(!g){g={n:w.group,o:w.gn,l:[]};groups.push(g);} g.l.push(w); });
   groups.sort(function(a,b){return a.o-b.o;});
-  var stat=function(w){ if(w.status==='builtin')return '<span class="wfs blt">Built in</span>'; if(w.status==='live')return '<span class="wfs pub">Published</span>'; return '<span class="wfs drf">Draft</span>'; };
-  var to=function(w){ if(w.status==='builtin')return '<span class="wft"><i class="ti ti-settings-automation"></i>Runs inside the app</span>'; if(w.status!=='live')return '<span class="wft mut"><i class="ti ti-message"></i>Text · waits on texting</span>'; return w.to==='owner'?'<span class="wft"><i class="ti ti-bell"></i>Alert to contractor</span>':'<span class="wft"><i class="ti ti-mail"></i>Email to customer</span>'; };
+  var stat=function(w){ if(w.status==='builtin')return '<span class="wfs blt">Built in</span>'; if(w.status==='live')return '<span class="wfs pub">Published</span>'; if(w.status==='ready')return '<span class="wfs rdy">Ready · needs number</span>'; return '<span class="wfs drf">Draft</span>'; };
+  var to=function(w){ if(w.status==='builtin')return '<span class="wft"><i class="ti ti-settings-automation"></i>Runs inside the app</span>'; if(w.status==='ready')return w.to==='owner'?'<span class="wft"><i class="ti ti-bell"></i>Alert to contractor</span>':'<span class="wft"><i class="ti ti-message"></i>Text to customer</span>'; if(w.status!=='live')return '<span class="wft mut"><i class="ti ti-message"></i>Text · waits on texting</span>'; return w.to==='owner'?'<span class="wft"><i class="ti ti-bell"></i>Alert to contractor</span>':'<span class="wft"><i class="ti ti-mail"></i>Email to customer</span>'; };
   var h='<table class="wf"><thead><tr><th>Name</th><th>Status</th><th>Sends</th><th>Starts</th><th class="num">Accounts on</th><th class="num">Last 7 days</th><th class="num">Total runs</th><th class="num">Last run</th></tr></thead><tbody>';
   groups.forEach(function(g){
     var shut=!!AUTO.shut[g.n]; var nlive=g.l.filter(function(w){return w.status!=='texting';}).length;
