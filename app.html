@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#eef1f5);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#d9dee6);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261201-tabs">
-<link rel="stylesheet" href="site/present.css?v=20261201-tabs">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261201-tabs"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261201-cal3">
+<link rel="stylesheet" href="site/present.css?v=20261201-cal3">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261201-cal3"}}</script>
 
 
 <style id="bpi-icons">
@@ -4288,26 +4288,25 @@ function bpCalUnsched(){
 /* ==== bpRenderCalendar ==== */
   function bpRenderCalendar(){
     window._bpCalConnOpen=false; if(typeof _bpCalLink!=='undefined') _bpCalLink.open=0; if(window.bpGcal) bpGcal.open=false;
-    var k=_bpCalKind, all=k==='all', insp=k==='inspection', jobs=k==='jobs';
-    if(window.bpCalDayOpen) _bpCalView='month';   /* month only, phone and computer; a tapped day opens the day screen (portal/calday.js) */
-    var tab=function(id,ico,label){ return '<button class="bpx-jt'+(k===id?' on':'')+'" onclick="bpCalKind(\''+id+'\')"><span class=ms>'+ico+'</span> '+label+'</button>'; };
+    /* one calendar for everything (2026-12-01): inspections, jobs, crew days, notes and to-dos
+       together. "Add" asks what it is (bpOpenBook); the tools that used to sit on the separate
+       Inspections and Jobs tabs live in the options menu. */
+    _bpCalKind='all';
+    var k='all', all=true, insp=false, jobs=false;
     q('bpxViewArea').innerHTML=
-      '<div class="cal-top"><div class="cal-left"><div class="bpx-jobtabs cal-tabs">'+tab('all','calendar_month','Everything')+tab('inspection','roofing','Inspections')+tab('jobs','construction','Jobs')+'</div>'
-      +'</div>'   /* Day / Week / Month removed 2026-11-26: month only, a tapped day opens the day screen */
-      +'<div class="cal-acts">'+((all||insp)?'<button class="bpx-btn ghost cal-connbtn" id="bpx-calconn" hidden onclick="bpCalConnToggle()" title="Connected calendars" aria-label="Connected calendars"><span class=ms>link</span></button>':'')+((all||jobs)?bpCalCrewPick():'')+'<button class="bpx-btn ghost cal-today" onclick="bpCalToday()">Today</button>'
-        +(insp?'<button class="bpx-btn ghost cal-today" onclick="bpClosedOpen()"><span class=ms>event_busy</span> Closed days</button>':'')
-        +(jobs?'<button class="bpx-btn ghost cal-today" onclick="bpCrewBookOpen()"><span class=ms>groups</span> Schedule a crew</button>':'')
-        +(all?'<details class="cal-add" ontoggle="bpCalAddPos(this)"><summary class="bpx-btn"><span class=ms>add</span> Add</summary><div class="cal-addm">'
-             +'<button onclick="bpCalAddClose();window._bpApptCal=\'inspection\';bpOpenBook()"><span class=ms>roofing</span><span><b>Inspection</b><small>Book a visit with a customer</small></span></button>'
-             +'<button onclick="bpCalAddClose();bpCrewBookOpen()"><span class=ms>groups</span><span><b>Crew day</b><small>Put a crew on a project</small></span></button>'
-             +'<button onclick="bpCalAddClose();bpNoteOpen()"><span class=ms>sticky_note_2</span><span><b>Note or to-do</b><small>A reminder for you or your team</small></span></button></div></details>'
-             :'<button class="bpx-btn" onclick="bpOpenBook()"><span class=ms>add</span> '+(jobs?'Book job':'Book inspection')+'</button>')
+      '<div class="cal-top"><div class="cal-left"></div>'
+      +'<div class="cal-acts"><button class="bpx-btn ghost cal-connbtn" id="bpx-calconn" hidden onclick="bpCalConnToggle()" title="Connected calendars" aria-label="Connected calendars"><span class=ms>link</span></button>'+bpCalCrewPick()+'<button class="bpx-btn ghost cal-today" onclick="bpCalToday()">Today</button>'
+        +'<details class="cal-add cal-opts" ontoggle="bpCalAddPos(this)"><summary class="bpx-btn ghost" aria-label="Calendar options" title="Calendar options"><span class=ms>more_horiz</span></summary><div class="cal-addm">'
+             +'<button onclick="bpCalAddClose();bpCrewBookOpen()"><span class=ms>groups</span><span><b>Put a crew on a project</b><small>Pick work days for a job you already have</small></span></button>'
+             +'<button onclick="bpCalAddClose();bpClosedOpen()"><span class=ms>event_busy</span><span><b>Closed days</b><small>Days nobody can book an inspection</small></span></button>'
+             +'<button onclick="bpCalAddClose();bpCalBookLink()"><span class=ms>public</span><span><b>Online booking page</b><small>The link customers use to book an inspection</small></span></button></div></details>'
+        +'<button class="bpx-btn cal-addbtn" onclick="bpOpenBook()"><span class=ms>add</span> Add</button>'
       +'</div></div>'
       +'<div class="bpx-stats cal-stats" id="bpx-calstats"></div>'
       /* things that need a tap (projects with no days, a calendar to connect) sit over the calendar, only when there is one */
       +'<div class="cal-notes">'
-      +((all||jobs)?bpCalUnsched():'')
-      +(insp?'<div class="cal-sec cal-link" id="bpx-callink" hidden></div>':'')
+      +bpCalUnsched()
+      +'<div class="cal-sec cal-link" id="bpx-callink" hidden></div>'
       +((all||insp)?'<div class="cal-sec cal-gcal" id="bpx-gcal" hidden></div>':'')
       +'</div>'
       +'<div class="bpx-panel cal-panel cal-one cal-v-'+_bpCalView+(_bpCalView==='week'?' cw-panel':'')+'"><div class="cal-main">'
@@ -4325,8 +4324,9 @@ function bpCalUnsched(){
       +'</div>';
     bpLoadCalendar();
     if((all||insp)&&window.bpGcalPanel) bpGcalPanel();
-    if(insp){ bpCalLinkRender(); bpClosedLoad().then(function(){ if(q('bpx-calgrid')) bpDrawCalendar(); }); }
-    if(all){ bpNotesLoad().then(function(){ if(q('bpx-calgrid')) bpDrawCalendar(); }); }
+    if(typeof _bpCalLink!=='undefined'&&_bpCalLink.open2) bpCalLinkRender();
+    bpClosedLoad().then(function(){ if(q('bpx-calgrid')) bpDrawCalendar(); });
+    bpNotesLoad().then(function(){ if(q('bpx-calgrid')) bpDrawCalendar(); });
   }
 
 
@@ -4474,7 +4474,7 @@ function bpCalUnsched(){
       +'<div class="cd-grid" style="height:'+H+'px">'+lines+nowLine+'<div class="cd-lane">'+blocks+'</div>'
         +(timed.length?'':'<div class="cd-free">'+(allDay.length?'No set times today.':'Nothing booked yet.')+' <button type="button" onclick="bpDaySheet(\''+iso+'\',true)">Add something</button></div>')+'</div>'
       +'<div class="cd-foot"><button class="bpx-rowbtn" onclick="bpDaySheet(\''+iso+'\',true)"><span class=ms>add</span> Add to this day</button>'
-        +'<button class="bpx-rowbtn" onclick="window._bpApptCal=\'inspection\';bpOpenBook()"><span class=ms>event</span> Book an inspection</button>'
+        +'<button class="bpx-rowbtn" onclick="bpOpenBook(\'inspection\')"><span class=ms>event</span> Book an inspection</button>'
         +'<button class="bpx-rowbtn" onclick="bpCrewBookOpen(\''+iso+'\')"><span class=ms>groups</span> Schedule a crew</button></div>';
     bpDayBind(host);
   }
@@ -5091,7 +5091,7 @@ function bpCalUnsched(){
       var key=y+'-'+(m<9?'0':'')+(m+1)+'-'+(dnum<10?'0':'')+dnum;
       var notes=all?bpNotesFor(key):[];
       var gevs=(_bpCalKind!=='jobs'&&window.bpGcalDay)?bpGcalDay(key):[];
-      var isClosed=_bpCalKind==='inspection'&&!!closedMap[key];
+      var isClosed=!!closedMap[key];
       var count=pevs.length+evs.length+notes.length+gevs.length;
       var cls='bpx-day'+((isThisMonth&&today.getDate()===dnum)?' today':'')+(isPast?' past':'')+(count?' has':'')+(isClosed?' closed':'')+(all?' tap':'');
       var tap=window.bpCalDayOpen?' onclick="bpCalDayOpen(\''+key+'\')" title="Open this day"':all?' onclick="bpDaySheet(\''+key+'\')" title="Open this day"':((_bpCalKind==='inspection'&&!isPast)?' onclick="bpCalDayTap(\''+key+'\')" title="'+(isClosed?'Closed \u2014 tap to manage':'Tap to close this day')+'"':'');
@@ -5226,7 +5226,21 @@ function bpCalUnsched(){
     if(v.indexOf('c:')===0) row.crew_id=v.slice(2); else row.employee_id=v.slice(2);
     try{ Promise.resolve(BP_SB.from('crew_visits').insert(row)).catch(function(){}); }catch(e){}
   };
-  window.bpOpenBook=async function(){
+  /* bpOpenBook() asks what is being added; bpOpenBook('inspection' | 'jobs' | 'other', day) goes straight there */
+  window.bpCalBookLink=function(){ if(typeof _bpCalLink!=='undefined') _bpCalLink.open2=true; var el=q('bpx-callink'); if(!el){ bpNav('calendar'); return; } bpCalLinkRender(); setTimeout(function(){ if(el.scrollIntoView) el.scrollIntoView({block:'center',behavior:'smooth'}); },300); };
+  window.bpOpenBook=async function(kind,day){
+    if(!kind){
+      var dq=day?',\''+day+'\'':'';
+      var opt=function(k,ico,t,sub,cls){ return '<button type="button" class="xc-opt" onclick="bpOpenBook(\''+k+'\''+dq+')"><span class="xc-ic'+(cls||'')+'"><span class=ms>'+ico+'</span></span><span class="xc-t"><b>'+t+'</b><small>'+sub+'</small></span><span class="ms xc-go">chevron_right</span></button>'; };
+      bpModal('<div class="xc"><h3>Add to the calendar</h3><div class="bpx-sub">'+(day?new Date(day+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+'. ':'')+'What is it?</div>'
+        +opt('inspection','roofing','Inspection','A visit to look at the job and give an estimate')
+        +opt('jobs','construction','Job','Work at a customer\u2019s place, with the crew going',' biz')
+        +opt('other','edit_calendar','Something else','A meeting, reminder, note or to-do',' oth')
+        +'<div class="row"><button class="bpx-btn ghost" onclick="bpCloseModal()">Cancel</button></div></div>');
+      return;
+    }
+    if(kind==='other'){ bpCloseModal(); bpNoteOpen(day); return; }
+    window._bpApptCal=kind==='jobs'?'jobs':'inspection';
     bpModal('<h3>Book\u2026</h3><div class="bpx-sub">Loading your contacts\u2026</div>');
     var _bpLd=q('bpx-modal');
     await bpEnsureContacts();
@@ -5238,8 +5252,8 @@ function bpCalUnsched(){
     if(opts) opts='<option value="">Pick a customer…</option>'+opts;
     var tw=bpTradeWords();
     var contactSel='<label>Customer</label><select id="bpx-bk-contact" onchange="bpBookFillAddr(this.value)" style="width:100%;padding:.7rem .9rem;background:var(--soft);border:1px solid var(--line);border-radius:9px;color:var(--ink);font-family:inherit">'+(opts||'<option value="">No contacts found</option>')+'</select>';
-    if(_bpCalKind==='jobs'){
-      var d=new Date(Date.now()+86400000); var dd=bpFormatLA(d).slice(0,10);
+    if(kind==='jobs'){
+      var d=new Date(Date.now()+86400000); var dd=day||bpFormatLA(d).slice(0,10);
       bpModal('<h3>Book Job</h3>'+contactSel
         +'<label>Job title</label><input id="bpx-bk-title" value="'+bpEsc(tw.job)+'">'+bpBookCrewField()
         +'<label>Address</label><input id="bpx-bk-addr" placeholder="Job site location">'
@@ -15353,7 +15367,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=31cbf07041" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=92f19877ea" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261115a"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15373,13 +15387,13 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/moneyok.js?v=20261126mo"></script>
 <script src="portal/quote.js?v=20261126mo"></script>
 <script src="portal/prices.js?v=20261118f"></script>
-<script src="portal/dash.js?v=20261127nlx"></script>
+<script src="portal/dash.js?v=20261127nlxc1"></script>
 <script src="portal/archive.js?v=20261001b"></script>
 <script src="portal/pfiles.js?v=20261116a"></script>
 <script src="portal/permits.js?v=20261127st"></script>
 <script src="portal/permit-kit.js?v=20261130f1"></script>
 <script src="portal/projsheet.js?v=20261125pd"></script>
-<script src="portal/contact.js?v=20261124z"></script>
+<script src="portal/contact.js?v=20261124zc1"></script>
 <script src="portal/gcal.js?v=20261118f"></script>
 <script src="portal/inspect.js?v=20261024q36"></script>
 <script src="portal/custportal.js?v=20261127nl"></script>
@@ -15415,20 +15429,20 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261201-tabs"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261201-tabs"></script>
-<script src="site/vendor/SplitText.min.js?v=20261201-tabs"></script>
-<script src="site/site.js?v=20261201-tabs"></script>
-<script src="site/present.js?v=20261201-tabs"></script>
+<script src="site/vendor/gsap.min.js?v=20261201-cal3"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261201-cal3"></script>
+<script src="site/vendor/SplitText.min.js?v=20261201-cal3"></script>
+<script src="site/site.js?v=20261201-cal3"></script>
+<script src="site/present.js?v=20261201-cal3"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
 <script src="portal/slidetabs.js?v=20261117a"></script>
 <script src="portal/motion.js?v=20261118f"></script>
 <script src="portal/shell.js?v=20261127oa"></script>
-<script src="portal/mobile.js?v=20261127p7x"></script>
+<script src="portal/mobile.js?v=20261127p7xc2"></script>
 <script src="portal/appfeel.js?v=20261126m6"></script>
-<script src="portal/calday.js?v=20261126c3"></script>
+<script src="portal/calday.js?v=20261126c3c1"></script>
 <script src="portal/filming.js?v=20261101a"></script>
 <script src="portal/notify.js?v=20261124fh"></script>
 <script src="portal/contacts-import.js?v=20261118f"></script>
@@ -15439,6 +15453,6 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <!-- site/silk.js: moving background lines, off since 2026-11-24 (portal/appbg.js) -->
 <script src="portal/appbg.js?v=20261124fc"></script>
 <script src="portal/celebrate.js?v=20261122d"></script>
-<script src="portal/lisa-do.js?v=20261122bL"></script>
+<script src="portal/lisa-do.js?v=20261122bLc1"></script>
 <!--/app-only-->
 </html>

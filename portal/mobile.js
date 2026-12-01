@@ -227,7 +227,7 @@
     M.createClose(); M.appsClose();
     var big = [['estimates', "bpMobile.quick('estimates','bpEstOpen')", 'request_quote', 'Estimate', 1], ['invoices', "bpMobile.quick('invoices','bpInvOpen')", 'receipt_long', 'Invoice'],
       ['activejobs', "bpMobile.quick('activejobs','bpAddJobOpen')", 'add_business', 'Job'], ['contacts', "bpMobile.quick('contacts','bpOpenAdd')", 'person_add', 'Customer']].filter(function (q) { return allows(q[0]); });
-    var small = [['calendar', "window._bpApptCal='inspection';bpMobile.quick('calendar','bpOpenBook')", 'roofing', 'Book an inspection'], ['receipts', "bpMobile.createClose();bpNav('receipts');setTimeout(function(){if(window.SP&&SP.rcOpen)SP.rcOpen()},250)", 'photo_camera', 'Snap a receipt'],
+    var small = [['calendar', "bpMobile.quick('calendar','bpOpenBook','inspection')", 'roofing', 'Book an inspection'], ['receipts', "bpMobile.createClose();bpNav('receipts');setTimeout(function(){if(window.SP&&SP.rcOpen)SP.rcOpen()},250)", 'photo_camera', 'Snap a receipt'],
       ['calendar', "bpMobile.quick('calendar','bpNoteOpen')", 'sticky_note_2', 'Note or to-do']].filter(function (q) { return allows(q[0]); });
     var here = pageAddNow(), cur = window._bpCurView, same = big.filter(function (q) { return q[0] === cur; })[0];
     if (same) { here = null; big.forEach(function (q) { q[4] = q === same ? 1 : 0; }); big.splice(big.indexOf(same), 1); big.unshift(same); }   /* this page's tile leads */
@@ -259,7 +259,7 @@
     return '<button type="button" class="mh-c" onclick="' + fn + '"><span class="mh-c-r">' + (msIcon ? '<span class="ms">' + ic + '</span>' : ico(ic)) + '</span><span>' + esc(label) + '</span></button>';
   }
   M.day = function (i) { M._day = i; home(); };
-  M.book = function () { bpNav('calendar'); setTimeout(function () { var d = document.querySelector('#bpxViewArea .cal-add'); if (d) d.open = true; }, 500); };
+  M.book = function () { bpNav('calendar'); setTimeout(function () { if (window.bpOpenBook) bpOpenBook(); }, 300); };
   M.quick = function (v, fn, arg) {
     bpNav(v);
     if (locked(v)) return;
@@ -761,6 +761,9 @@
     /* Inspections and Jobs tabs: their Book and Closed days / Schedule a crew buttons go into a round + menu */
     document.querySelectorAll('#bpxViewArea .cal-acts').forEach(function (a) {
       if (a._bpk) return;
+      /* the one calendar (2026-12-01): its Add already asks what it is, so it just becomes a round + */
+      var one = a.querySelector(':scope>button.cal-addbtn');
+      if (one) { a._bpk = 1; one.innerHTML = '<span class="ms">add</span>'; one.setAttribute('aria-label', 'Add to the calendar'); one.classList.add('bp-iconadd'); return; }
       var prim = a.querySelector(':scope>button.bpx-btn:not(.ghost)'); if (!prim) return;
       a._bpk = 1;
       var extra = Array.prototype.filter.call(a.querySelectorAll(':scope>button.cal-today'), function (b) { return !/bpCalToday\(/.test(b.getAttribute('onclick') || ''); });
@@ -774,7 +777,7 @@
       d.innerHTML = '<summary class="bpx-btn"><span class="ms">add</span></summary><div class="cal-addm">' + html + '</div>';
       a.appendChild(d);
     });
-    document.querySelectorAll('#bpxViewArea .cal-add>summary').forEach(function (sm) {
+    document.querySelectorAll('#bpxViewArea .cal-add:not(.cal-opts)>summary').forEach(function (sm) {
       if (sm._bpi) return; sm._bpi = 1;
       Array.prototype.slice.call(sm.childNodes).forEach(function (n) { if (n.nodeType === 3 && n.textContent.trim()) n.textContent = ''; });
       sm.setAttribute('aria-label', 'Add to the calendar'); sm.classList.add('bp-iconadd');

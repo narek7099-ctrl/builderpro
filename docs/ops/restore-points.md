@@ -565,3 +565,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-11-30 homeowner next-visit time on its own line on phones: restore to 001798a
 - 2026-11-30 sweep fixes: settings save bar aligned + solid, sub app amounts fit: restore to 0f64085
 - 2026-12-01 native feel (no hover on touch, no double-tap zoom) + homeowner 5 tabs: restore to a4edc4d
+- 2026-12-01 one calendar: Add asks inspection/job/something else; tab tools in options menu: restore to 6de5026

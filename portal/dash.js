@@ -803,7 +803,7 @@
       ['request_quote', 'New estimate', 'Price a job and send it', "bpNav('estimates')", 'estimates'],
       ['add_business', 'Add a job', 'Start a project you won', "bpNav('activejobs')", 'activejobs'],
       ['receipt_long', 'Send an invoice', 'Bill a customer for work', 'window.bpInvOpen&&bpInvOpen()', 'finances'],
-      ['event', 'Book a visit', 'An inspection on the calendar', "window._bpApptCal='inspection';window.bpOpenBook&&bpOpenBook()", 'calendar'],
+      ['event', 'Book a visit', 'An inspection on the calendar', "window.bpOpenBook&&bpOpenBook('inspection')", 'calendar'],
       ['sms', 'Send a text', 'Message a customer', "bpNav('messaging');setTimeout(function(){window.bpNewTextOpen&&bpNewTextOpen()},400)", 'messaging']
     ].filter(function (a) { return !locked(a[4]); });
     return '<div class="bpx-panel d4-card d4-qa"><div class="d4-h"><div><div class="d4-t">Quick actions</div><div class="d4-s">Start the everyday jobs</div></div></div>'

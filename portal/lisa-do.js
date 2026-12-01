@@ -111,7 +111,7 @@
     visit: async function (t) {
       bpNav('calendar'); await wait(500);
       if (!window.bpOpenBook) return;
-      bpOpenBook(); await until(function () { return $('bpx-bk-title'); }, 6000);
+      bpOpenBook('inspection'); await until(function () { return $('bpx-bk-title'); }, 6000);
       var c = await contactFor(t.customer);
       if (c && $('bpx-bk-contact')) { $('bpx-bk-contact').value = c.id; $('bpx-bk-contact').dispatchEvent(new Event('change', { bubbles: true })); }
       var tm = t.time && t.time.length === 4 ? '0' + t.time : t.time;
