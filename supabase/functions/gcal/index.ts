@@ -18,6 +18,12 @@
 //      HighLevel answers, are written to their primary calendar, tagged
 //      private bp=1 so step 1 never reads them back. Changed ones are updated,
 //      gone ones removed (only for a source that was read this time).
+//   2b. BuilderPro's own calendar (appointments, 2026-12-01): every inspection and
+//      visit is written to Google too. A Google event they mark "customer
+//      appointment" becomes a real BuilderPro appointment (confirmations and
+//      reminders run on it), moves when it moves in Google, and is cancelled when
+//      it's deleted there. Everything else in Google blocks those times in
+//      functions/calendar, so Lisa and the booking form never book over it.
 //   3. -> HighLevel (only when it answers; frozen accounts just wait):
 //      busy / ask / dismissed  -> a blocked slot, so Lisa won't book over it
 //      appt (they said yes)    -> a real appointment for that contact, which
@@ -234,6 +240,8 @@ async function syncOne(link: Row): Promise<Row> {
       fresh.push({ owner, google_id: id, title, starts_at: new Date(s).toISOString(), ends_at: new Date(e).toISOString(), all_day: allDay, kind: ask ? "ask" : "busy" });
     } else if (old.title !== title || Date.parse(old.starts_at) !== s || Date.parse(old.ends_at) !== e) {
       const moved = Date.parse(old.starts_at) !== s || Date.parse(old.ends_at) !== e;
+      if (moved && old.bp_appt_id) await sb(`appointments?id=eq.${old.bp_appt_id}&owner=eq.${owner}`, { method: "PATCH",
+        body: JSON.stringify({ starts_at: new Date(s).toISOString(), ends_at: new Date(e).toISOString(), title: title, updated_at: new Date().toISOString() }) });
       await sb(`gcal_events?id=eq.${old.id}`, { method: "PATCH", body: JSON.stringify({ title, starts_at: new Date(s).toISOString(), ends_at: new Date(e).toISOString(), all_day: allDay,
         ghl_state: moved && (old.ghl_block_id || old.ghl_appt_id) ? "update" : old.ghl_state, updated_at: new Date().toISOString() }) });
     }
@@ -244,6 +252,8 @@ async function syncOne(link: Row): Promise<Row> {
     if (seen.has(x.google_id)) continue;
     const s = Date.parse(x.starts_at);
     if (s < Date.parse(from) || s > Date.parse(to)) continue;
+    if (x.bp_appt_id) await sb(`appointments?id=eq.${x.bp_appt_id}&owner=eq.${owner}&status=neq.cancelled`, { method: "PATCH",
+      body: JSON.stringify({ status: "cancelled", status_at: new Date().toISOString(), updated_at: new Date().toISOString() }) });
     if (x.ghl_block_id || x.ghl_appt_id) await sb(`gcal_events?id=eq.${x.id}`, { method: "PATCH", body: JSON.stringify({ ghl_state: "delete" }) });
     else await sb(`gcal_events?id=eq.${x.id}`, { method: "DELETE" });
   }
@@ -252,7 +262,7 @@ async function syncOne(link: Row): Promise<Row> {
 
   /* 2. BuilderPro -> Google */
   const want: Record<string, Row> = {};
-  const readOk: Record<string, boolean> = { job: false, ghl: false };
+  const readOk: Record<string, boolean> = { job: false, ghl: false, appt: false };
   const pf = await one(`portal_finance?owner=eq.${owner}&select=jobs&limit=1`);
   if (pf) {
     readOk.job = true;
@@ -272,6 +282,17 @@ async function syncOne(link: Row): Promise<Row> {
       }
     }
   }
+  {
+    const r = await sb(`appointments?owner=eq.${owner}&status=neq.cancelled&source=neq.google&starts_at=gte.${new Date(now - 864e5).toISOString()}&starts_at=lte.${new Date(now + DAYS * 864e5).toISOString()}&select=id,title,starts_at,ends_at,address,customer,phone&limit=1000`).catch(() => null);
+    if (r && r.ok) {
+      readOk.appt = true;
+      for (const a of (await r.json()) as Row[]) {
+        want[`appt:${a.id}`] = { summary: `${clean(a.title || "Appointment", 80)}${a.customer ? " · " + clean(a.customer, 60) : ""}`,
+          start: { dateTime: new Date(a.starts_at).toISOString(), timeZone: tz }, end: { dateTime: new Date(a.ends_at).toISOString(), timeZone: tz },
+          location: clean(a.address, 200), ...(a.phone ? { description: "Phone: " + clean(a.phone, 40) } : {}) };
+      }
+    }
+  }
   if (ghl && ghl.cal) {
     const r = await fetch(`${GHL}/calendars/events?locationId=${ghl.loc}&calendarId=${ghl.cal}&startTime=${now - 864e5}&endTime=${now + DAYS * 864e5}`, { headers: gH(ghl.tok) }).catch(() => null);
     if (r && r.ok) {
@@ -288,7 +309,7 @@ async function syncOne(link: Row): Promise<Row> {
   for (const [ref, body] of Object.entries(want)) {
     if (writes >= MAX_WRITES) break;
     const sig = JSON.stringify(body), p = pByRef[ref];
-    const ev = { ...body, description: "Added by BuilderPro. Change it in BuilderPro and this updates.", extendedProperties: { private: { bp: "1", bpref: ref } } };
+    const ev = { ...body, description: (body.description ? body.description + "\n" : "") + "Added by BuilderPro. Change it in BuilderPro and this updates.", extendedProperties: { private: { bp: "1", bpref: ref } } };
     if (!p) {
       const r = await fetch(GCAL, { method: "POST", headers: G, body: JSON.stringify(ev) }); writes++;
       if (r.ok) { const d = await r.json(); await sb("gcal_pushed", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ owner, ref, google_id: d.id, sig }) }); }
@@ -304,6 +325,16 @@ async function syncOne(link: Row): Promise<Row> {
     if (want[p.ref] || !readOk[src]) continue;
     await fetch(`${GCAL}/${encodeURIComponent(p.google_id)}`, { method: "DELETE", headers: G }).catch(() => null); writes++;
     await sb(`gcal_pushed?owner=eq.${owner}&ref=eq.${encodeURIComponent(p.ref)}`, { method: "DELETE" });
+  }
+
+  /* 2c. "customer appointment" answers -> BuilderPro appointments */
+  for (const x of await rows(`gcal_events?owner=eq.${owner}&kind=eq.appt&bp_appt_id=is.null&contact_id=not.is.null&ends_at=gte.${new Date(now).toISOString()}&select=*&limit=100`)) {
+    const c = await one(`contacts?id=eq.${x.contact_id}&owner=eq.${owner}&select=name,phone,email&limit=1`);
+    const r = await sb("appointments", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify({
+      owner, cal: "inspection", title: clean(x.title, 160) || "Appointment", starts_at: x.starts_at, ends_at: x.ends_at, contact_id: String(x.contact_id),
+      customer: clean(c?.name || x.contact_name, 120), phone: clean(c?.phone, 40), email: clean(c?.email, 160), notes: "From Google Calendar", source: "google" }) }).catch(() => null);
+    const made = r && r.ok ? ((await r.json()) as Row[])[0] : null;
+    if (made?.id) await sb(`gcal_events?id=eq.${x.id}`, { method: "PATCH", body: JSON.stringify({ bp_appt_id: made.id, updated_at: new Date().toISOString() }) });
   }
 
   /* 3. -> HighLevel */
@@ -431,7 +462,7 @@ Deno.serve(async (req) => {
       if (!c) return json({ ok: false, error: "Pick the customer." }, 400);
       await sb(`gcal_events?id=eq.${id}`, { method: "PATCH", body: JSON.stringify({ kind: "appt", contact_id: c.id, contact_name: clean(c.name, 120), ghl_state: "pending", updated_at: new Date().toISOString() }) });
     } else {
-      if (ev.kind === "appt" && ev.ghl_appt_id) return json({ ok: false, error: "This one is already a booked appointment. Cancel it in BuilderPro instead." }, 409);
+      if (ev.kind === "appt" && (ev.ghl_appt_id || ev.bp_appt_id)) return json({ ok: false, error: "This one is already a booked appointment. Cancel it in BuilderPro instead." }, 409);
       await sb(`gcal_events?id=eq.${id}`, { method: "PATCH", body: JSON.stringify({ kind: "dismissed", contact_id: null, contact_name: "", updated_at: new Date().toISOString() }) });
     }
     // push it to HighLevel now if it's reachable, not in five minutes

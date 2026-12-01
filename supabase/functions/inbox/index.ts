@@ -14,8 +14,15 @@
 //
 // The phone company calls these (Twilio webhooks, signed with the auth token):
 //   ?hook=sms        a text came in: STOP/START, then Lisa answers (or the team is alerted)
-//   ?hook=voice      a call came in: rings the owner's cell, or after hours says so and hangs up
-//   ?hook=voice_done the ring ended: unanswered = missed call text-back
+//   ?hook=voice      a call came in: rings the owner's cell for 20 seconds; after hours
+//                    (or with no cell set) Lisa answers right away
+//   ?hook=voice_done the ring ended: unanswered = Lisa answers (or, with her calls off,
+//                    the missed call text-back); caller hung up = missed call text-back
+//   ?hook=voice_turn Lisa heard them: she answers (functions/lisa op voice), and may
+//   ?hook=voice_wait transfer the call to the owner's cell, or say goodbye and hang up
+//   ?hook=xfer_done  the transfer ended: no answer = she takes a message
+//   ?hook=call_end   the call is over (the number's call status callback): a call
+//                    Lisa answered where they never spoke gets the missed call text
 //   ?hook=status     delivery receipts
 // The timer (pg_cron bp-texting, x-cron-key) sends what's due:
 //   { op:"flush" }
@@ -246,21 +253,121 @@ async function missedCall(num: Row, from: string, afterHours: boolean) {
   await rest("automation_runs?on_conflict=owner,dedupe", { method: "POST", headers: { Prefer: "return=minimal,resolution=ignore-duplicates" },
     body: JSON.stringify({ owner, key, dedupe: `mc:${phone}:${hourKey()}`, channel: "text", status: "sent", to_addr: pretty(phone), detail: "" }) }).catch(() => {});
 }
+/* ---------- Lisa on the phone ---------- */
+const VOICE = "Polly.Joanna-Neural";
+const say = (t: string) => `<Say voice="${VOICE}">${esc(t)}</Say>`;
+const hookUrl = (hook: string, q: Record<string, string | number>) => esc(`${SELF}?hook=${hook}&` + new URLSearchParams(Object.fromEntries(Object.entries(q).map(([k, v]) => [k, String(v)]))).toString());
+const listen = (text: string, q: Record<string, string | number>) =>
+  `<Gather input="speech" action="${hookUrl("voice_turn", q)}" method="POST" speechTimeout="auto" timeout="8" speechModel="phone_call" language="en-US" actionOnEmptyResult="true">${say(text)}</Gather>`;
+const lisaOn = (b: Biz) => isOn(b, "lisa_calls") && !!(Deno.env.get("ANTHROPIC_API_KEY") ?? "").trim();
+async function lisaPicksUp(num: Row, p: Record<string, string>): Promise<Response> {
+  const owner = String(num.owner), phone = digits(p.From), b = await biz(owner), sid = clean(p.CallSid, 64);
+  const c = phone.length === 10 ? await contactByPhone(owner, phone) : null;
+  if (phone.length === 10) {
+    await thread(owner, phone, { contact_id: c?.id ?? null });
+    await addMsg(owner, phone, "note", `Call from ${pretty(phone)}. ${b.assistant} answered.`, { call: sid, call_start: true, after_hours: !openNow(b) });
+  }
+  return xml(listen(`Hi, thanks for calling ${b.name}, this is ${b.assistant}. How can I help?`, { s: Date.now(), t: 0, e: 0 }));
+}
+/* what Lisa says for one turn, once functions/lisa has it */
+async function replyFor(owner: string, phone: string, sid: string, t: number): Promise<Row | null> {
+  return (await rest(`lisa_messages?owner=eq.${owner}&thread=eq.${phone}&role=eq.lisa&meta->>call=eq.${encodeURIComponent(sid)}&meta->>turn=eq.${t}&select=body,meta&limit=1`).catch(() => []))[0] ?? null;
+}
+async function waitReply(owner: string, phone: string, sid: string, t: number, ms: number): Promise<Row | null> {
+  const end = Date.now() + ms;
+  while (Date.now() < end) { const r = await replyFor(owner, phone, sid, t); if (r) return r; await new Promise((z) => setTimeout(z, 600)); }
+  return null;
+}
+async function speak(num: Row, r: Row, q: Record<string, string | number>): Promise<Response> {
+  const text = String(r.body ?? "").trim() || "Sorry, could you say that again?";
+  if (r.meta?.transfer) {
+    const fwd = digits(num.forward_to);
+    if (fwd.length === 10) return xml(`${say(text)}<Dial timeout="20" action="${hookUrl("xfer_done", q)}">${e164(fwd)}</Dial>`);
+    await notify(String(num.owner), "Call them back within the hour", `${pretty(String(q.from ?? ""))} asked for you on the phone.`, "high", `xfer:${q.sid}`);
+    return xml(`${say(text + " Actually, I can't reach them right this second. I'll have them call you back within the hour.")}<Hangup/>`);
+  }
+  if (r.meta?.end) return xml(`${say(text)}<Hangup/>`);
+  return xml(listen(text, { s: q.s, t: q.t, e: 0 }));
+}
+async function voiceTurn(p: Record<string, string>, url: URL): Promise<Response> {
+  const num = await numberByTo(p.To ?? ""); if (!num) return xml("<Hangup/>");
+  const owner = String(num.owner), phone = digits(p.From), sid = clean(p.CallSid, 64), b = await biz(owner);
+  const s = Number(url.searchParams.get("s")) || Date.now(), e = Number(url.searchParams.get("e")) || 0;
+  let t = Number(url.searchParams.get("t")) || 0;
+  const speech = clean(p.SpeechResult, 800);
+  // ten minutes is the most a call runs
+  if (Date.now() - s > 9.5 * 60e3) {
+    await notify(owner, `Call them back: ${pretty(phone)}`, `The call with ${b.assistant} ran long.`, "high", `long:${sid}`);
+    return xml(`${say("I need to let you go, but I'll have someone call you back shortly. Thanks for calling!")}<Hangup/>`);
+  }
+  if (!speech) {
+    if (e >= 1) return xml(`${say("Sorry, I didn't catch that. I'll send you a text in a moment.")}<Hangup/>`);   // call_end sends the text
+    return xml(listen("You still there?", { s, t, e: e + 1 }));
+  }
+  t += 1;
+  later(lisaVoice(owner, phone, speech, sid, t));
+  const r = await waitReply(owner, phone, sid, t, 6500);
+  if (r) return speak(num, r, { s, t, sid, from: phone });
+  return xml(`${say("One sec.")}<Redirect method="POST">${hookUrl("voice_wait", { s, t, w: 1 })}</Redirect>`);
+}
+async function voiceWait(p: Record<string, string>, url: URL): Promise<Response> {
+  const num = await numberByTo(p.To ?? ""); if (!num) return xml("<Hangup/>");
+  const owner = String(num.owner), phone = digits(p.From), sid = clean(p.CallSid, 64);
+  const s = Number(url.searchParams.get("s")) || Date.now(), t = Number(url.searchParams.get("t")) || 1, w = Number(url.searchParams.get("w")) || 1;
+  const r = await waitReply(owner, phone, sid, t, 9000);
+  if (r) return speak(num, r, { s, t, sid, from: phone });
+  if (w >= 2) {
+    await notify(owner, `Call them back: ${pretty(phone)}`, "Lisa couldn't answer on the phone.", "high", `vfail:${sid}`);
+    return xml(`${say("Sorry, I'm having trouble on my end. I'll have someone call you back within the hour.")}<Hangup/>`);
+  }
+  return xml(`${say("Bear with me.")}<Redirect method="POST">${hookUrl("voice_wait", { s, t, w: w + 1 })}</Redirect>`);
+}
+async function lisaVoice(owner: string, phone: string, speech: string, call: string, turn: number) {
+  await fetch(`${SB_URL}/functions/v1/lisa`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${SB_SERVICE}`, apikey: SB_SERVICE, "x-internal-key": SB_SERVICE },
+    body: JSON.stringify({ op: "voice", owner, from: phone, speech, call, turn }), signal: AbortSignal.timeout(60000) }).catch(() => null);
+}
+async function xferDone(p: Record<string, string>): Promise<Response> {
+  if (String(p.DialCallStatus) === "completed") return xml("<Hangup/>");
+  const num = await numberByTo(p.To ?? ""); if (!num) return xml("<Hangup/>");
+  const phone = digits(p.From);
+  await notify(String(num.owner), `Call them back within the hour: ${pretty(phone)}`, "They asked for you on the phone and the transfer wasn't picked up.", "high", `xfer:${clean(p.CallSid, 64)}`);
+  if (phone.length === 10) await addMsg(String(num.owner), phone, "note", "Transfer wasn't picked up. Promised a call back within the hour.", { call: clean(p.CallSid, 64) });
+  return xml(`${say("Sorry, I couldn't get them right now. I'll have them call you back within the hour. Thanks for calling!")}<Hangup/>`);
+}
+/* the call is over: Lisa answered but they never said anything = a missed call */
+async function callEnd(p: Record<string, string>) {
+  const num = await numberByTo(p.To ?? ""); if (!num) return;
+  const owner = String(num.owner), phone = digits(p.From), sid = clean(p.CallSid, 64);
+  if (phone.length !== 10 || !sid) return;
+  const rows = await rest(`lisa_messages?owner=eq.${owner}&thread=eq.${phone}&meta->>call=eq.${encodeURIComponent(sid)}&select=role,body,meta&order=created_at.asc&limit=100`).catch(() => []);
+  const start = rows.find((r) => r.meta?.call_start);
+  if (!start) return;   // Lisa never picked up: voice / voice_done already handled it
+  const said = rows.filter((r) => r.role === "customer");
+  if (!said.length) return missedCall(num, phone, !!start.meta?.after_hours);
+  if (!rows.some((r) => r.meta?.end || r.meta?.transfer || r.meta?.summary)) {
+    const b = await biz(owner);
+    await notify(owner, `Call with ${b.assistant}: ${pretty(phone)}`, `They hung up. Last thing they said: "${clean(said[said.length - 1].body, 200)}"`, "normal", `cend:${sid}`);
+  }
+}
 async function voice(p: Record<string, string>): Promise<Response> {
   const num = await numberByTo(p.To ?? ""); if (!num) return xml("<Reject/>");
   const b = await biz(String(num.owner));
+  if (!openNow(b) && lisaOn(b)) return lisaPicksUp(num, p);
   if (!openNow(b)) {
     await missedCall(num, p.From ?? "", true);
     return xml(`<Say voice="Polly.Joanna">Thanks for calling ${esc(b.name)}. We're closed right now. We'll text you in a moment, and call you back first thing in the morning.</Say><Hangup/>`);
   }
   const fwd = digits(num.forward_to);
   if (fwd.length === 10) return xml(`<Dial timeout="20" action="${SELF}?hook=voice_done">${e164(fwd)}</Dial>`);
+  if (lisaOn(b)) return lisaPicksUp(num, p);
   await missedCall(num, p.From ?? "", false);
   return xml(`<Say voice="Polly.Joanna">Thanks for calling ${esc(b.name)}. We can't pick up right now, so we'll text you right back.</Say><Hangup/>`);
 }
 async function voiceDone(p: Record<string, string>): Promise<Response> {
   if (String(p.DialCallStatus) === "completed") return xml("<Hangup/>");
   const num = await numberByTo(p.To ?? ""); if (!num) return xml("<Hangup/>");
+  // they hung up while it rang: a missed call; otherwise nobody picked up: Lisa does
+  if (String(p.CallStatus) !== "completed" && lisaOn(await biz(String(num.owner)))) return lisaPicksUp(num, p);
   await missedCall(num, p.From ?? "", false);
   return xml(`<Say voice="Polly.Joanna">Sorry we missed you. We'll text you right back.</Say><Hangup/>`);
 }
@@ -326,7 +433,8 @@ async function threadOf(owner: string, id: string) {
   const b = await biz(owner);
   const messages = [
     ...msgs.map((m) => m.role === "note" ? { id: m.id, dir: "", body: "", date: m.created_at, type: "note", activity: clean(m.body, 200) }
-      : { id: m.id, dir: m.role === "customer" ? "inbound" : "outbound", body: m.body, date: m.created_at, type: "SMS", by: m.role === "lisa" ? b.assistant : m.role === "team" ? "Team" : "", activity: null }),
+      : { id: m.id, dir: m.role === "customer" ? "inbound" : "outbound", body: m.body, date: m.created_at, type: m.meta?.channel === "call" ? "Call" : "SMS",
+          by: (m.role === "lisa" ? b.assistant : m.role === "team" ? "Team" : "") + (m.meta?.channel === "call" ? (m.role === "customer" ? "On the phone" : " · on the phone") : ""), activity: null }),
     ...mails.map((m) => ({ id: m.id, dir: "outbound", body: (m.subject ? m.subject + "\n\n" : "") + m.body, date: m.created_at, type: "Email", by: "Email", activity: null })),
   ].sort((a, b2) => Date.parse(a.date) - Date.parse(b2.date));
   return { ok: true, messages };
@@ -372,6 +480,10 @@ Deno.serve(async (req) => {
       if (hook === "sms") return await inboundSms(p);
       if (hook === "voice") return await voice(p);
       if (hook === "voice_done") return await voiceDone(p);
+      if (hook === "voice_turn") return await voiceTurn(p, new URL(req.url));
+      if (hook === "voice_wait") return await voiceWait(p, new URL(req.url));
+      if (hook === "xfer_done") return await xferDone(p);
+      if (hook === "call_end") { await callEnd(p); return xml(); }
       if (hook === "status" && p.MessageSid) {
         const st = String(p.MessageStatus);
         if (["delivered", "undelivered", "failed"].includes(st))

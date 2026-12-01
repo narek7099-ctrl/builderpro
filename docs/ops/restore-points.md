@@ -579,3 +579,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-01 Texts: Lisa/team bar in the open conversation: restore to 81a6ddb
 - 2026-12-01 Top bars roomier on every portal + homeowner bar clears the iPhone status bar: restore to a9619f8
 - 2026-12-01 Automations page: HighLevel-style workflow list + every flow drawn: restore to e1b5804
+- 2026-12-01 Lisa answers calls + Google Calendar two-way: restore to d62b9c5
