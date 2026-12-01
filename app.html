@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#eef1f5);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#d9dee6);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261201-20261201c1">
-<link rel="stylesheet" href="site/present.css?v=20261201-20261201c1">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261201-20261201c1"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261201-20261201b1">
+<link rel="stylesheet" href="site/present.css?v=20261201-20261201b1">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261201-20261201b1"}}</script>
 
 
 <style id="bpi-icons">
@@ -5001,23 +5001,17 @@ function bpCalUnsched(){
   /* which calendar takes inspections: Lisa's website chat books into it, and the
      Inspections view above shows it. (There is no public booking page any more:
      homeowners book by calling, texting or chatting with Lisa.) */
+  /* the online booking page (book/?u=<owner>, functions/book-public, 2026-12-01): homeowners pick an open
+     time from your business hours and it lands on this calendar. Shown when the menu's "Online booking page" opens it. */
   function bpCalLinkDraw(){
     var el=q('bpx-callink'); if(!el||!_bpCalLink.url) return;
     var s=_bpCalLink;
-    /* connected and nothing to fix: just a slim "connected" chip; Manage opens the full box */
-    if(s.ready===true) bpCalConnSeen();
-    el.hidden=(s.ready===null)||(s.ready===true&&!s.show&&!s.open);
-    if(el.hidden) return;
-    /* not set up and not being set up: one calm line, not a technical box (2026-11-26) */
-    if(s.ready===false&&!s.show){
-      el.innerHTML='<div class="cal-note"><span class="ms">info</span><span><b>'+bpEsc(window.BP_AI_NAME||'Lisa')+' can\u2019t book inspections yet.</b> Until it\u2019s set up, homeowners who chat with her are asked to call you.</span><button type="button" class="bpx-btn ghost" onclick="bpCalConnOpen()">Set up</button></div>';
-      return;
-    }
-    el.innerHTML='<div class="cal-side-h"><b>Inspection calendar</b><span class="bpx-badge">'+(s.ready===false?'Not set':'Connected')+'</span>'+(s.ready===false?'<button type="button" class="bpx-linkbtn" style="margin-left:auto" onclick="_bpCalLink.show=false;bpCalLinkDraw()">Not now</button>':'')+'</div>'
-      +'<div class="bpx-mut" style="font-size:13px;margin-bottom:12px">The calendar '+bpEsc(window.BP_AI_NAME||'Lisa')+' books inspections into when a homeowner chats on your website.</div>'
-
-      +bpCalConnHtml()
-      +(s.ready===true?'<div class="cal-link-acts"><button class="bpx-rowbtn" onclick="bpCalConnOpen()"><span class=ms>event_available</span> '+(s.mode==='portal'?'Use a different calendar':'Change calendar')+'</button><button class="bpx-linkbtn conn-hide" onclick="bpCalConnToggle(false)">Hide</button></div>':'');
+    el.hidden=!(s.open2||s.show); if(el.hidden) return;
+    var url=s.url;
+    el.innerHTML='<div class="cal-side-h"><b>Your online booking page</b><span class="bpx-badge">'+(s.ready===false?'Not ready':'Live')+'</span><button type="button" class="bpx-linkbtn" style="margin-left:auto" onclick="_bpCalLink.open2=false;_bpCalLink.show=false;bpCalLinkDraw()">Hide</button></div>'
+      +'<div class="bpx-mut" style="font-size:13px;margin-bottom:10px">Homeowners pick an open time and it lands on this calendar. Open times come from your business hours in Settings, and you get an alert for every booking. Put the link on your website, Google profile and texts.</div>'
+      +'<div class="qg-link"><input readonly value="'+bpEsc(url)+'" onclick="this.select()"><button type="button" class="bpx-btn" onclick="'+(window.bpLinkCopy?'bpLinkCopy(this,\''+bpEsc(url)+'\')':'navigator.clipboard&&navigator.clipboard.writeText(\''+bpEsc(url)+'\');this.textContent=\'Copied\'')+'">Copy</button></div>'
+      +'<div class="cal-link-acts"><a class="bpx-rowbtn" href="'+bpEsc(url)+'" target="_blank" rel="noopener"><span class=ms>open_in_new</span> Open it</a><button type="button" class="bpx-rowbtn" onclick="bpNav(\'settings\')"><span class=ms>schedule</span> Business hours</button></div>';
   }
   /* connected calendar boxes stay out of sight; the link button in the calendar's
      controls (shown once something is connected) brings them back */
@@ -15450,11 +15444,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261201-20261201c1"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261201-20261201c1"></script>
-<script src="site/vendor/SplitText.min.js?v=20261201-20261201c1"></script>
-<script src="site/site.js?v=20261201-20261201c1"></script>
-<script src="site/present.js?v=20261201-20261201c1"></script>
+<script src="site/vendor/gsap.min.js?v=20261201-20261201b1"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261201-20261201b1"></script>
+<script src="site/vendor/SplitText.min.js?v=20261201-20261201b1"></script>
+<script src="site/site.js?v=20261201-20261201b1"></script>
+<script src="site/present.js?v=20261201-20261201b1"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
