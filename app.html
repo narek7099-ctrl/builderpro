@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#eef1f5);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#d9dee6);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261201-20261201c1">
-<link rel="stylesheet" href="site/present.css?v=20261201-20261201c1">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261201-20261201c1"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261201-20261201b2">
+<link rel="stylesheet" href="site/present.css?v=20261201-20261201b2">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261201-20261201b2"}}</script>
 
 
 <style id="bpi-icons">
@@ -4300,7 +4300,7 @@ function bpCalUnsched(){
         +'<details class="cal-add cal-opts" ontoggle="bpCalAddPos(this)"><summary class="bpx-btn ghost" aria-label="Calendar options" title="Calendar options"><span class=ms>more_horiz</span></summary><div class="cal-addm">'
              +'<button onclick="bpCalAddClose();bpCrewBookOpen()"><span class=ms>groups</span><span><b>Put a crew on a project</b><small>Pick work days for a job you already have</small></span></button>'
              +'<button onclick="bpCalAddClose();bpClosedOpen()"><span class=ms>event_busy</span><span><b>Closed days</b><small>Days nobody can book an inspection</small></span></button>'
-             +'<button onclick="bpCalAddClose();bpCalBookLink()"><span class=ms>public</span><span><b>Online booking page</b><small>The link customers use to book an inspection</small></span></button></div></details>'
+             +'</div></details>'
         +'<button class="bpx-btn cal-addbtn" onclick="bpOpenBook()"><span class=ms>add</span> Add</button>'
       +'</div></div>'
       +'<div class="bpx-stats cal-stats" id="bpx-calstats"></div>'
@@ -4893,6 +4893,8 @@ function bpCalUnsched(){
   /* every visit to the page gets a token; a reply that arrives after the user has
      left and come back is ignored rather than wiping what is on screen */
   function bpCalLinkRender(){
+    /* 2026-12-01: no public booking page for now (contractors book inspections by phone); nothing to show here */
+    var _h=q('bpx-callink'); if(_h){ _h.hidden=true; _h.innerHTML=''; } return;
     var el=q('bpx-callink'); if(!el) return;
     var my=++_bpCalLink.seq;
     var shell=function(body,quiet){ if(my!==_bpCalLink.seq)return; el.hidden=!!quiet; el.innerHTML='<div class="cal-side-h"><b>Inspection calendar</b></div><div class="bpx-mut" style="font-size:13px">'+body+'</div>'; };
@@ -15450,11 +15452,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261201-20261201c1"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261201-20261201c1"></script>
-<script src="site/vendor/SplitText.min.js?v=20261201-20261201c1"></script>
-<script src="site/site.js?v=20261201-20261201c1"></script>
-<script src="site/present.js?v=20261201-20261201c1"></script>
+<script src="site/vendor/gsap.min.js?v=20261201-20261201b2"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261201-20261201b2"></script>
+<script src="site/vendor/SplitText.min.js?v=20261201-20261201b2"></script>
+<script src="site/site.js?v=20261201-20261201b2"></script>
+<script src="site/present.js?v=20261201-20261201b2"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
