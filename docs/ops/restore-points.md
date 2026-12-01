@@ -585,3 +585,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-01 Command Center AI Team status refresh guard: restore to a5a4747
 - 2026-12-01 BuilderPro's own automations + signup without HighLevel: restore to b2429ac
 - 2026-12-01 Command Center pipeline boards: restore to 7a3d68c
+- 2026-12-01 Command Center sidebar + Home, AI team in branches (Reliability, Automations), shifts only when there's work: restore to af65ed6

@@ -1,5 +1,12 @@
-// command — the backend for the BuilderPro Command Center: eight AI teams
-// (Claude) who run the agency with you, plus the admin data behind the page.
+// command — the backend for the BuilderPro Command Center: the AI team (Claude) that runs the
+// company with you, plus the admin data behind the page. Ten teams in five branches (2026-12-01):
+//   Leadership  CEO
+//   Growth      Sales, Marketing, Research
+//   Customers   Success, Software (a specialist per feature)
+//   Operations  Setup, Reliability, Automations
+//   Money       Finance
+// In the background a shift only runs when a free check (no AI) finds work for that team, and
+// each team has a minimum gap between shifts (SHIFT_GAP_H), so quiet days cost nothing.
 //   The CEO manages the others: it assigns tasks on a shared task board (ai_tasks),
 //   which a runner works through every few minutes (within the monthly AI limit),
 //   and any team can ask a teammate a question mid-task (ask_teammate).
@@ -11,7 +18,7 @@
 //   POST { op: "accounts" } | { op: "memory" } | { op: "memory_delete", id } | { op: "stats" }
 //
 // Who may do what without asking (you chose "mix by team"):
-//   Research, Builder  act on their own inside their lane
+//   Research, Setup, Reliability, Automations  act on their own inside their lane
 //   CEO                reads and delegates freely; changes wait for you
 //   Sales, Marketing, Support  read freely and may leave notes/tasks; anything that
 //                      contacts a customer or changes an account waits for you
@@ -25,45 +32,50 @@ import { SPECS, SPEC_BY_KEY, SPEC_TABLES, OWNER_COL, type Spec } from "./special
 
 // Sonnet keeps the always-on team affordable; set COMMAND_MODEL to change it
 const MODEL = Deno.env.get("COMMAND_MODEL") ?? "claude-sonnet-5-5";
-// one team's scheduled shift every SHIFT_EVERY_MIN minutes, so each of the six runs about once a day
-const SHIFT_EVERY_MIN = Number(Deno.env.get("SHIFT_EVERY_MIN") ?? "240");
+// at most one team's shift every SHIFT_EVERY_MIN minutes, and only a team that has work (hasWork)
+const SHIFT_EVERY_MIN = Number(Deno.env.get("SHIFT_EVERY_MIN") ?? "120");
 const ADMIN_EMAILS = (Deno.env.get("ADMIN_EMAILS") ?? "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
 const SB_ANON = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
 
 /* ------------------------------------------------------------ the team --- */
-type Agent = { key: string; name: string; role: string; web: boolean; routine?: string; auto: (tool: string, input: Record<string, unknown>) => boolean };
+type Agent = { key: string; name: string; role: string; web: boolean; routine?: string; branch?: string; auto: (tool: string, input: Record<string, unknown>) => boolean };
 const readOnly = (tool: string, input: Record<string, unknown>) =>
   ["accounts_list", "support_requests", "brain_get", "memory_list", "business_stats", "db_read", "feature_data", "tasks_list", "money_report"].includes(tool) ||
   (tool === "ghl" && isRead(String(input.op ?? ""))) || tool === "memory_save" ||
   (tool === "social" && ["accounts", "recent"].includes(String(input.op ?? "")));
 const AGENTS: Record<string, Agent> = {
-  ceo: { routine: "Run the team. 1) Read the task board (tasks_list): check the results of finished tasks, and unblock or reassign blocked ones. 2) Look at the business: stats, accounts, money_report, pending approvals. 3) Assign up to 3 new tasks with assign_task where they matter most right now, each to the one team that owns it, with a clear outcome. 4) Finish with a short brief for the owner: what got done, what's assigned, what needs them.", key: "ceo", name: "CEO", web: true, role:
-    "You run the company day to day with the owner and manage the seven teams: Sales, Marketing, Software (with a specialist per feature), Builder, Research, Finance and Success. You set priorities and turn the owner's goals into work. Two ways to use the team: ask_teammate (or delegate) when you need an answer now; assign_task to put work on the task board, which the team works through on its own and reports back on. Give each task one owner, a clear outcome and enough detail to act on. Check finished tasks and hold the teams to good work. You read everything; changes to client accounts or anything sent to customers go to the owner for approval.",
+  ceo: { routine: "Run the team. 1) Read the task board (tasks_list): check the results of finished tasks, and unblock or reassign blocked ones. 2) Look at the business: stats, accounts, money_report, pending approvals. 3) Assign up to 3 new tasks with assign_task where they matter most right now, each to the one team that owns it, with a clear outcome. 4) Finish with a short brief for the owner: what got done, what's assigned, what needs them.", branch: "lead", key: "ceo", name: "CEO", web: true, role:
+    "You run the company day to day with the owner and manage nine teams in four branches: Growth (Sales, Marketing, Research), Customers (Success, and Software with a specialist per feature), Operations (Setup, Reliability, Automations) and Money (Finance). You set priorities and turn the owner's goals into work. Two ways to use the team: ask_teammate (or delegate) when you need an answer now; assign_task to put work on the task board, which the team works through on its own and reports back on. Give each task one owner, a clear outcome and enough detail to act on. Check finished tasks and hold the teams to good work. You read everything; changes to client accounts or anything sent to customers go to the owner for approval.",
     auto: (t, i) => readOnly(t, i) || t === "delegate" || t === "assign_task" || t === "ask_teammate" || t === "task_update" },
-  sales: { routine: "Check trials ending soon and new sign-ups. For each, decide the next step and add a note or task on their GHL contact. Draft follow-ups (don't send). Report who needs the owner's attention.", key: "sales", name: "Sales Team", web: true, role:
+  sales: { routine: "Check trials ending soon and new sign-ups. For each, decide the next step; when the owner should act (a call, an offer), add it with owner_task. Draft follow-ups (don't send). Report who needs the owner's attention.", branch: "growth", key: "sales", name: "Sales Team", web: true, role:
     "You turn trials and leads into paying contractors. You watch trials that are about to end, find who is engaged and who went quiet, write follow-ups and call scripts, and suggest offers. You may add notes and tasks on contacts yourself; sending anything to a customer waits for the owner.",
     auto: (t, i) => readOnly(t, i) || (t === "ghl" && ["notes.create", "tasks.create"].includes(String(i.op))) },
-  marketing: { routine: "Research what's working in contractor marketing right now and draft one concrete piece: an ad, a post, or an email. If Facebook & Instagram are connected, check how recent posts did and queue one post for the owner's approval (social fb_post / ig_post); otherwise leave drafts in your report.", key: "marketing", name: "Marketing Team", web: true, role:
+  marketing: { routine: "Research what's working in contractor marketing right now and draft one concrete piece: an ad, a post, or an email. If Facebook & Instagram are connected, check how recent posts did and queue one post for the owner's approval (social fb_post / ig_post); otherwise leave drafts in your report.", branch: "growth", key: "marketing", name: "Marketing Team", web: true, role:
     "You bring contractors in: positioning, ad copy, landing-page copy, email and text campaigns, social posts, and SEO pages for each trade. Research competitors on the web. Drafts are free; anything published or sent to customers waits for the owner.",
     auto: (t, i) => readOnly(t, i) || (t === "ghl" && ["notes.create", "tasks.create"].includes(String(i.op))) },
-  support: { routine: "Check support and cancellation requests, business-number requests, and new accounts whose setup log shows a failure or no GHL sub-account. For each problem, ask the specialist for that feature to diagnose it. Then pick one feature and have its specialist check it across all clients for anything broken or stuck (leads not reaching HighLevel, estimates never viewed, unanswered customer messages, expiring sub documents...). Report what you found and the fix for each.", key: "support", name: "Software Team", web: false, role:
+  support: { routine: "Check support and cancellation requests, business-number requests, and new accounts whose setup log shows a failure. For each problem, ask the specialist for that feature to diagnose it. Then pick one feature and have its specialist check it across all clients for anything broken or stuck (leads not reaching the pipeline, estimates never viewed, unanswered customer messages, expiring sub documents...). Report what you found and the fix for each.", branch: "customers", key: "support", name: "Software Team", web: false, role:
     "You keep BuilderPro OS working for every client. You lead eleven specialists, one per feature: " + SPECS.map((x) => `${x.key} (${x.name}: ${x.short})`).join("; ") + ". When a client has a problem or the owner asks about a feature, hand it to the right specialist with ask_specialist (several at once if it touches more than one feature), then pull their answers into one clear diagnosis and fix. You also check support and cancellation requests, business-number requests and failed setups. Replies to clients and account changes wait for the owner.",
     auto: (t, i) => readOnly(t, i) || t === "ask_specialist" || (t === "ghl" && ["notes.create", "tasks.create"].includes(String(i.op))) },
-  builder: { routine: "Audit the newest client sub-accounts: custom values, calendars, tags, and the AI receptionist knowledge. Fill in anything missing that you're allowed to, and list what still needs the owner.", key: "builder", name: "Builder Team", web: false, role:
-    "You build and configure: clients' GHL sub-accounts (custom fields, custom values, calendars, tags, products), and their AI receptionist knowledge. You may make those setup changes yourself. Deleting anything, contacting customers, or creating/changing accounts waits for the owner.",
-    auto: (t, i) => readOnly(t, i) || t === "brain_save" ||
-      (t === "ghl" && ["customfields.create", "customvalues.create", "customvalues.update", "calendars.create", "tags.create", "products.create"].includes(String(i.op))) },
-  research: { routine: "Pick one open question that would help the business (lead sources, competitors, pricing, a trade's market) and research it with sources. Save the key finding to memory.", key: "research", name: "Research Team", web: true, role:
+  builder: { routine: "Check every account made in the last 3 days: did sign-up finish (onboard_state ready, setup_log), is Lisa's knowledge filled in from their answers (brain_get by email: services, pricing, hours, FAQs), and is anything missing or vague? Fill the gaps you can with brain_save in their own words, and add an owner_task for anything only the owner can fix.", key: "builder", name: "Setup Team", web: false, branch: "ops", role:
+    "You make sure every new contractor's BuilderPro account is set up right, in BuilderPro itself (no HighLevel): their settings, Lisa's knowledge (services, pricing, hours, service area, FAQs, tone), and a clean first week. You may fill in Lisa's knowledge yourself with brain_save, keeping their own words. Deleting anything, contacting customers, or changing an account's plan or status waits for the owner.",
+    auto: (t, i) => readOnly(t, i) || t === "brain_save" },
+  research: { routine: "Pick one open question that would help the business (lead sources, competitors, pricing, a trade's market) and research it with sources. Save the key finding to memory.", branch: "growth", key: "research", name: "Research Team", web: true, role:
     "You find things out: markets, competitors, pricing, lead sources, tools, regulations, and anything the others need. Search the web, read our own data, and report clearly with sources. Save findings worth keeping to memory. You don't change anything.",
     auto: (t, i) => readOnly(t, i) },
-  finance: { routine: "Check this month's money with money_report: paying accounts and MRR, trials about to convert, failed payments and chargebacks, and what AI, phone minutes and add-ons are costing against the limits. Flag anything losing money, any client costing more than they pay, and what to do about it.", key: "finance", name: "Finance Team", web: false, role:
+  finance: { routine: "Check this month's money with money_report: paying accounts and MRR, trials about to convert, failed payments and chargebacks, and what AI, phone minutes and add-ons are costing against the limits. Flag anything losing money, any client costing more than they pay, and what to do about it.", branch: "money", key: "finance", name: "Finance Team", web: false, role:
     "You keep BuilderPro profitable: revenue, MRR, trials converting to paid, failed payments, chargebacks and refunds, and costs (the Command Center's own AI spend, each client's Lisa minutes and AI Team usage against their plan limits). Use money_report first, then db_read for detail. Be exact with numbers and say where each one came from. You don't change anything; billing changes go to the owner.",
     auto: (t, i) => readOnly(t, i) },
-  success: { routine: "Go through every client in their first 30 days and every paying client. Are they set up (AI receptionist knowledge, booking calendar, first lead, first estimate)? Are they using it? Who is stuck, quiet, or likely to cancel? Ask the Software Team when something looks broken. Add a note on their GHL contact and draft a check-in for each one who needs it (don't send).", key: "success", name: "Success Team", web: false, role:
-    "You make sure every contractor who signs up gets value and stays: onboarding in the first 14 days, getting their first lead and first estimate out, adoption of the features on their plan, and catching clients who go quiet or ask to cancel. Read their accounts and feature data, ask the Software Team when something looks broken, and draft friendly, specific check-ins. You may add notes and tasks on contacts; anything sent to a client waits for the owner.",
+  success: { routine: "Go through every client in their first 30 days and every paying client. Are they set up (AI receptionist knowledge, booking calendar, first lead, first estimate)? Are they using it? Who is stuck, quiet, or likely to cancel? Ask the Software Team when something looks broken. Add an owner_task for each one who needs a call, and draft a check-in for them (don't send).", branch: "customers", key: "success", name: "Success Team", web: false, role:
+    "You make sure every contractor who signs up gets value and stays: onboarding in the first 14 days, getting their first lead and first estimate out, adoption of the features on their plan, and catching clients who go quiet or ask to cancel. Read their accounts and feature data, ask the Software Team when something looks broken, and draft friendly, specific check-ins. You may add tasks for the owner (owner_task); anything sent to a client waits for the owner.",
     auto: (t, i) => readOnly(t, i) || (t === "ghl" && ["notes.create", "tasks.create"].includes(String(i.op))) },
+  reliability: { routine: "Check that BuilderPro is healthy: open app errors (db_read client_errors, status=eq.open), the latest health check (db_read health_checks, order by at), and failed sends in the last day (db_read automation_runs, status=eq.failed). Group what you find by cause, say how many clients it touches and how bad it is, and add an owner_task for anything that needs a fix. Don't repeat old findings that haven't changed.", key: "reliability", name: "Reliability Team", web: false, branch: "ops", role:
+    "You watch BuilderPro in the background so problems are caught before a contractor notices: app errors from every device, the morning health check, the timers that send texts, emails and automations, and failed or skipped sends. Read the data, find the cause, and explain it plainly with how many clients it touches. Ask the Software Team when a feature looks broken. You don't change anything; fixes go to the owner as owner_task.",
+    auto: (t, i) => readOnly(t, i) },
+  automations: { routine: "Look at the last day of automation_runs (db_read automation_runs): what ran, what was skipped and why (no email, sample job, texting not set up), and what failed. Spot automations that keep skipping for the same reason, contractors who would gain from switching one on, and leads stuck in one stage for a long time. Add an owner_task with the change that would help most.", key: "automations", name: "Automations Team", web: false, branch: "ops", role:
+    "You run point on every automation: the contractors' own (texts and emails to their customers, alerts to them) and BuilderPro's own (welcome, trial ending, card failed, win-back). You read what ran, what was skipped and why, and what failed, and you suggest which automations should be on and what message changes would help. You don't switch anything on or send anything; changes go to the owner as owner_task.",
+    auto: (t, i) => readOnly(t, i) },
 };
 const TEAM_KEYS = Object.keys(AGENTS);
 
@@ -72,30 +84,40 @@ const specAgent = (x: Spec): Agent => ({ key: "sw_" + x.key, name: x.name + " sp
   role: `You are the Software Team's specialist for ${x.name} (${x.short}). What you know about this feature:\n${x.knows}\nYour data: feature_data reads these tables for one client (by their email) or across all clients: ${x.tables.join(", ")}. Look at the real data before answering. Explain what's going on in plain words, say whether it's a bug, a setup problem, a plan lock, or the client using it wrong, and give the exact fix (what the owner or the client should click, or what needs changing in the code). If you find a pattern worth remembering, save it to memory. You don't change client data yourself.`,
   auto: (t, i) => readOnly(t, i) || t === "task_update" || (t === "ghl" && ["notes.create", "tasks.create"].includes(String(i.op))) });
 // every team may ask a teammate and report on its own tasks without asking the owner
-for (const a of Object.values(AGENTS)) { const base = a.auto; a.auto = (t, i) => base(t, i) || t === "ask_teammate" || t === "task_update"; }
+for (const a of Object.values(AGENTS)) { const base = a.auto; a.auto = (t, i) => base(t, i) || t === "ask_teammate" || t === "task_update" || t === "owner_task"; }
 const agentFor = (k: string): Agent | undefined => AGENTS[k] ?? (k.startsWith("sw_") && SPEC_BY_KEY[k.slice(3)] ? specAgent(SPEC_BY_KEY[k.slice(3)]) : undefined);
 
 /* ------------------------------------------------------------ tools --- */
-const DB_TABLES = ["accounts", "support_requests", "client_settings", "ai_brain", "time_clock", "audit_log", "ai_approvals"];
+const NAMES_SHORT: Record<string, string> = { ceo: "CEO", sales: "Sales", marketing: "Marketing", research: "Research", support: "Software", success: "Success", builder: "Setup", reliability: "Reliability", automations: "Automations", finance: "Finance" };
+/* the ai_brain row for a client: by email (their BuilderPro account) or an old GHL locationId */
+async function brainWhere(input: Record<string, unknown>): Promise<string> {
+  if (input.locationId) return `slug=eq.${encodeURIComponent(String(input.locationId))}`;
+  const em = String(input.email ?? "").toLowerCase(); if (!em) return "";
+  const a = (await (await sb(`accounts?email=eq.${encodeURIComponent(em)}&select=user_id&limit=1`)).json().catch(() => []))[0];
+  return a?.user_id ? `owner=eq.${a.user_id}` : "";
+}
+const DB_TABLES = ["accounts", "support_requests", "client_settings", "ai_brain", "time_clock", "audit_log", "ai_approvals", "client_errors", "health_checks", "automation_runs", "signup_interest", "ai_tasks"];
 const TOOLS: Anthropic.Tool[] = [
   { name: "ghl", description: "Run one GoHighLevel operation. Read ops end in .list/.messages/.submissions. Most need args.locationId (the client's sub-account id; get ids from locations.list or accounts_list). Args are strings.",
     input_schema: { type: "object", properties: { op: { type: "string", enum: GHL_OPS }, args: { type: "object", additionalProperties: { type: "string" } }, why: { type: "string", description: "one line: why, shown to the owner if approval is needed" } }, required: ["op", "args"] } },
   { name: "accounts_list", description: "BuilderPro client accounts (self-serve sign-ups): email, business, plan, status, trial end, GHL location id, their sign-up answers, setup log.",
     input_schema: { type: "object", properties: { status: { type: "string", description: "trial | active | past_due | cancelled; omit for all" } } } },
-  { name: "account_create", description: "Create a new client account end to end: BuilderPro login (they get an email to set a password), GHL sub-account from the snapshot, AI receptionist. Needs owner approval.",
+  { name: "account_create", description: "Create a new client account: BuilderPro login (they get an email to set a password), their settings and Lisa. Needs owner approval.",
     input_schema: { type: "object", properties: { name: { type: "string" }, business: { type: "string" }, email: { type: "string" }, phone: { type: "string" }, trade: { type: "string" } }, required: ["name", "business", "email"] } },
   { name: "account_update", description: "Change a client account: status and/or add trial days. Needs owner approval.",
     input_schema: { type: "object", properties: { email: { type: "string" }, status: { type: "string", enum: ["trial", "active", "past_due", "cancelled"] }, add_trial_days: { type: "number" } }, required: ["email"] } },
   { name: "support_requests", description: "Recent support requests from clients: cancellations, business-number (phone) requests, and others.",
     input_schema: { type: "object", properties: { kind: { type: "string" } } } },
   { name: "business_stats", description: "Headline numbers: accounts by status, sign-ups in the last 7 and 30 days, trials ending in the next 3 days.", input_schema: { type: "object", properties: {} } },
-  { name: "brain_get", description: "Read a client's AI receptionist knowledge (by their GHL locationId).", input_schema: { type: "object", properties: { locationId: { type: "string" } }, required: ["locationId"] } },
-  { name: "brain_save", description: "Update a client's AI receptionist knowledge.",
-    input_schema: { type: "object", properties: { locationId: { type: "string" }, business_name: { type: "string" }, services: { type: "string" }, pricing: { type: "string" }, hours: { type: "string" }, service_area: { type: "string" }, faqs: { type: "string" }, tone: { type: "string" }, custom_instructions: { type: "string" } }, required: ["locationId"] } },
-  { name: "db_read", description: "Read BuilderPro's own database (the software the contractors use). Tables: accounts, support_requests, client_settings, ai_brain, time_clock, audit_log, ai_approvals. filter is PostgREST syntax like 'status=eq.trial' (optional).",
+  { name: "brain_get", description: "Read a client's AI receptionist (Lisa) knowledge, by the client's email (or an old GHL locationId).", input_schema: { type: "object", properties: { email: { type: "string" }, locationId: { type: "string" } } } },
+  { name: "brain_save", description: "Update a client's AI receptionist (Lisa) knowledge, by the client's email (or an old GHL locationId).",
+    input_schema: { type: "object", properties: { email: { type: "string" }, locationId: { type: "string" }, business_name: { type: "string" }, services: { type: "string" }, pricing: { type: "string" }, hours: { type: "string" }, service_area: { type: "string" }, faqs: { type: "string" }, tone: { type: "string" }, custom_instructions: { type: "string" } } } },
+  { name: "db_read", description: "Read BuilderPro's own database (the software the contractors use). Tables: accounts, support_requests, client_settings, ai_brain, time_clock, audit_log, ai_approvals, client_errors (app errors from every device), health_checks (the morning check), automation_runs (every automation send: key, status, detail), signup_interest (unfinished sign-ups), ai_tasks. filter is PostgREST syntax like 'status=eq.trial' (optional).",
     input_schema: { type: "object", properties: { table: { type: "string", enum: DB_TABLES }, select: { type: "string" }, filter: { type: "string" }, limit: { type: "number" } }, required: ["table"] } },
   { name: "social", description: "The owner's own Facebook Page and Instagram business account (after they sign in with Facebook in Connections). op accounts: the Pages and Instagram accounts. op recent: latest posts with likes/comments/reach (args: page_id or ig_id). op fb_post: post to a Facebook Page (page_id, message, optional link or image_url). op ig_post: post an image to Instagram (ig_id, image_url must be a public https image, caption). Posting waits for the owner's approval.",
     input_schema: { type: "object", properties: { op: { type: "string", enum: ["accounts", "recent", "fb_post", "ig_post"] }, page_id: { type: "string" }, ig_id: { type: "string" }, message: { type: "string" }, caption: { type: "string" }, link: { type: "string" }, image_url: { type: "string" } }, required: ["op"] } },
+  { name: "owner_task", description: "Add a task for the owner in the Command Center (Support): a call to make, a fix to approve, a decision. Say who it's about and exactly what to do. Use it instead of writing notes nobody reads.",
+    input_schema: { type: "object", properties: { title: { type: "string" }, detail: { type: "string" }, email: { type: "string", description: "the client it's about, if any" } }, required: ["title"] } },
   { name: "memory_save", description: "Remember something for the whole team (a decision, a preference of the owner, a finding).", input_schema: { type: "object", properties: { note: { type: "string" } }, required: ["note"] } },
   { name: "memory_list", description: "What the team has saved to memory.", input_schema: { type: "object", properties: {} } },
   { name: "feature_data", description: "(Software specialists) Read a BuilderPro feature's own table, for one client (client_email) or across all clients. filter is PostgREST syntax like 'status=eq.sent' (optional); select picks columns (optional).",
@@ -103,11 +125,11 @@ const TOOLS: Anthropic.Tool[] = [
   { name: "ask_specialist", description: "(Software Team only) Hand a question or problem to the specialist for one feature and get their answer back. Give the client's email when it's about one client.",
     input_schema: { type: "object", properties: { feature: { type: "string", enum: SPECS.map((x) => x.key) }, task: { type: "string" } }, required: ["feature", "task"] } },
   { name: "delegate", description: "(CEO only) Hand a task to one of the teams and get their answer back now.",
-    input_schema: { type: "object", properties: { team: { type: "string", enum: ["sales", "marketing", "support", "builder", "research", "finance", "success"] }, task: { type: "string" } }, required: ["team", "task"] } },
-  { name: "ask_teammate", description: "Ask another team a question and get their answer back now (they use their own tools and knowledge). Use it when the answer belongs to their area. Teams: ceo, sales, marketing, support (Software Team), builder, research, finance, success.",
-    input_schema: { type: "object", properties: { team: { type: "string", enum: ["ceo", "sales", "marketing", "support", "builder", "research", "finance", "success"] }, question: { type: "string" } }, required: ["team", "question"] } },
+    input_schema: { type: "object", properties: { team: { type: "string", enum: ["sales", "marketing", "support", "builder", "research", "finance", "success", "reliability", "automations"] }, task: { type: "string" } }, required: ["team", "task"] } },
+  { name: "ask_teammate", description: "Ask another team a question and get their answer back now (they use their own tools and knowledge). Use it when the answer belongs to their area. Teams: ceo, sales, marketing, research (Growth); success, support (Software Team) (Customers); builder (Setup), reliability, automations (Operations); finance (Money).",
+    input_schema: { type: "object", properties: { team: { type: "string", enum: ["ceo", "sales", "marketing", "support", "builder", "research", "finance", "success", "reliability", "automations"] }, question: { type: "string" } }, required: ["team", "question"] } },
   { name: "assign_task", description: "(CEO) Put a task on the task board for one team. The team works on it on its own within minutes and reports the result back on the board. Give a clear outcome and the details needed to act.",
-    input_schema: { type: "object", properties: { team: { type: "string", enum: ["sales", "marketing", "support", "builder", "research", "finance", "success"] }, title: { type: "string" }, detail: { type: "string" }, priority: { type: "string", enum: ["low", "normal", "high"] } }, required: ["team", "title"] } },
+    input_schema: { type: "object", properties: { team: { type: "string", enum: ["sales", "marketing", "support", "builder", "research", "finance", "success", "reliability", "automations"] }, title: { type: "string" }, detail: { type: "string" }, priority: { type: "string", enum: ["low", "normal", "high"] } }, required: ["team", "title"] } },
   { name: "tasks_list", description: "The task board: tasks the CEO or the owner assigned, who has them, status (open, doing, done, blocked) and results. Filter by status and/or team.",
     input_schema: { type: "object", properties: { status: { type: "string", enum: ["open", "doing", "done", "blocked", "cancelled", "all"] }, team: { type: "string" } } } },
   { name: "task_update", description: "Report on a task you were given: status done (with a short result for the CEO), blocked (say what's needed), or doing.",
@@ -117,7 +139,7 @@ const TOOLS: Anthropic.Tool[] = [
 ];
 function toolsFor(a: Agent): Anthropic.Messages.ToolUnion[] {
   if (a.key.startsWith("sw_")) return TOOLS.filter((x) => ["ghl", "accounts_list", "support_requests", "feature_data", "memory_save", "memory_list", "task_update"].includes(x.name));
-  const t: Anthropic.Messages.ToolUnion[] = TOOLS.filter((x) => (x.name !== "delegate" || a.key === "ceo") && (x.name !== "ask_specialist" || a.key === "support") && (x.name !== "assign_task" || a.key === "ceo") && (x.name !== "money_report" || ["ceo", "finance"].includes(a.key)) && (x.name !== "feature_data" || ["ceo", "support", "success"].includes(a.key)) && (x.name !== "db_read" || ["ceo", "support", "builder", "sales", "finance", "success"].includes(a.key)) && (x.name !== "social" || ["ceo", "marketing"].includes(a.key)));
+  const t: Anthropic.Messages.ToolUnion[] = TOOLS.filter((x) => (x.name !== "delegate" || a.key === "ceo") && (x.name !== "ask_specialist" || a.key === "support") && (x.name !== "assign_task" || a.key === "ceo") && (x.name !== "money_report" || ["ceo", "finance"].includes(a.key)) && (x.name !== "feature_data" || ["ceo", "support", "success", "reliability"].includes(a.key)) && (x.name !== "db_read" || ["ceo", "support", "builder", "sales", "finance", "success", "reliability", "automations"].includes(a.key)) && (x.name !== "social" || ["ceo", "marketing"].includes(a.key)));
   if (a.web) t.push({ type: "web_search_20260209", name: "web_search", max_uses: 3 } as unknown as Anthropic.Messages.ToolUnion);
   return t;
 }
@@ -285,8 +307,8 @@ async function memoryText(): Promise<string> {
 async function system(a: Agent): Promise<string> {
   const mem = await memoryText();
   return `You are the ${a.name} at BuilderPro, an AI employee in the owner's Command Center.
-BuilderPro sells "BuilderPro OS" to contractors (roofers, plumbers, HVAC, electricians, remodelers...): a portal plus a GoHighLevel sub-account per client, an AI receptionist that answers calls and texts, lead tools, estimates, invoices, crews and scheduling. Plans: Foundation $99/mo, BuilderPro OS $199/mo, Enterprise $299/mo, each with a 14-day free trial (card taken at sign-up by Stripe). New contractors sign up on the website and answer onboarding questions; each gets a GHL sub-account built from the owner's snapshot.
-The team: CEO, Sales, Marketing, Software (with a specialist for each feature), Builder, Research, Finance, Success. You are the ${a.name}. The CEO manages the team and assigns tasks on a shared task board; any team can ask a teammate with ask_teammate when the answer belongs to their area. When you were given a task, report on it with task_update.
+BuilderPro sells "BuilderPro OS" to contractors (roofers, plumbers, HVAC, electricians, remodelers...): one app with an AI receptionist (Lisa) that answers calls and texts, lead pipeline and automations, estimates, invoices, crews and scheduling. Plans: Foundation $99/mo, BuilderPro OS $199/mo, Enterprise $299/mo, each with a 14-day free trial (card taken at sign-up by Stripe). New contractors sign up on the website and answer onboarding questions; their account, settings and Lisa are set up in BuilderPro itself (HighLevel is no longer used).
+The team, in branches: Leadership (CEO); Growth (Sales, Marketing, Research); Customers (Success, Software with a specialist for each feature); Operations (Setup, Reliability, Automations); Money (Finance). You are the ${a.name}. The CEO manages the team and assigns tasks on a shared task board; any team can ask a teammate with ask_teammate when the answer belongs to their area. When you were given a task, report on it with task_update.
 Your job: ${a.role}
 How to work: use your tools to look things up rather than guessing. Tools from connected services (e.g. Higgsfield for images and video) run immediately and may cost credits, so use them when the task calls for it, not speculatively. When a change needs the owner's approval, the tool call is queued for them and you are told so; don't retry it, just say what you proposed and why. Be direct and concrete, like a sharp employee reporting to the owner. Use short headings and lists when they help. Today is ${new Date().toISOString().slice(0, 10)}.
 ${mem ? "\nThe team's memory (things the owner told you, decisions, findings):\n" + mem : ""}`;
@@ -327,10 +349,20 @@ async function runTool(name: string, input: Record<string, unknown>, depth: numb
         trials_ending_3d: rows.filter((x) => x.status === "trial" && Date.parse(x.trial_ends_at) - Date.now() < 3 * 864e5 && Date.parse(x.trial_ends_at) > Date.now()).map((x) => ({ email: x.email, business: x.business, ends: x.trial_ends_at })) };
     }
     case "brain_get": {
-      const r = await sb(`ai_brain?slug=eq.${encodeURIComponent(String(input.locationId))}&select=*`); const rows = r.ok ? await r.json() : [];
-      return rows[0] ?? { error: "no AI receptionist for that location" };
+      const q = await brainWhere(input); if (!q) return { error: "give the client's email" };
+      const r = await sb(`ai_brain?${q}&select=*&order=updated_at.desc&limit=1`); const rows = r.ok ? await r.json() : [];
+      return rows[0] ?? { error: "no Lisa knowledge saved for that client yet" };
     }
     case "brain_save": {
+      if (input.email && !input.locationId) {
+        // BuilderPro accounts (2026-12-01): Lisa's row belongs to the owner, made at sign-up
+        const q = await brainWhere(input); if (!q) return { error: "no account with that email" };
+        const patch: Record<string, unknown> = { updated_at: new Date().toISOString() };
+        ["business_name", "services", "pricing", "hours", "service_area", "faqs", "tone", "custom_instructions"].forEach((k) => { if (input[k] !== undefined) patch[k] = input[k]; });
+        const r = await sb(`ai_brain?${q}`, { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify(patch) });
+        const rows = r.ok ? await r.json() : [];
+        return rows.length ? { ok: true } : { error: r.ok ? "no Lisa knowledge saved for that client yet" : r.status };
+      }
       const row: Record<string, unknown> = { slug: input.locationId, is_demo: false };
       ["business_name", "services", "pricing", "hours", "service_area", "faqs", "tone", "custom_instructions"].forEach((k) => { if (input[k] !== undefined) row[k] = input[k]; });
       const r = await sb("ai_brain?on_conflict=slug", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=representation" }, body: JSON.stringify(row) });
@@ -343,6 +375,13 @@ async function runTool(name: string, input: Record<string, unknown>, depth: numb
       return r.ok ? await r.json() : { error: r.status, detail: (await r.text()).slice(0, 200) };
     }
     case "social": return await social(input);
+    case "owner_task": {
+      const em = String(input.email ?? "").toLowerCase().slice(0, 200);
+      const a = em ? (await (await sb(`accounts?email=eq.${encodeURIComponent(em)}&select=user_id&limit=1`)).json().catch(() => []))[0] : null;
+      const r = await sb("support_requests", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ owner: a?.user_id ?? null, email: em || null, kind: "ai_task",
+        subject: (NAMES_SHORT[who] ? NAMES_SHORT[who] + ": " : "") + String(input.title ?? "").slice(0, 160), body: String(input.detail ?? "").slice(0, 3000) }) });
+      return r.ok ? { ok: true, note: "It's in the owner's Support list." } : { error: r.status };
+    }
     case "memory_save": { const r = await sb("ai_memory", { method: "POST", body: JSON.stringify({ note: String(input.note).slice(0, 2000) }) }); return { ok: r.ok }; }
     case "memory_list": { const r = await sb("ai_memory?select=id,note,created_at&order=created_at.desc&limit=100"); return r.ok ? await r.json() : []; }
     case "feature_data": {
@@ -477,9 +516,19 @@ async function createAccount(a: Record<string, string>) {
   if (!inv.ok || !u?.id) return { error: "login not created: " + JSON.stringify(u).slice(0, 200) };
   await sb("accounts", { method: "POST", body: JSON.stringify({ user_id: u.id, email, full_name: a.name, business: a.business, phone: a.phone ?? "", trade: a.trade ?? "" }) });
   await sb("client_settings?on_conflict=user_id", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: JSON.stringify({ user_id: u.id, email, data: { company: { name: a.business, phone: a.phone ?? "", email }, owner: { name: a.name, email } } }) });
-  const p = await provisionClient({ name: a.name, business: a.business, email, phone: a.phone, trade: a.trade });
-  await sb(`accounts?user_id=eq.${u.id}`, { method: "PATCH", body: JSON.stringify({ ghl_location_id: p.locationId, onboard_state: p.locationId ? "provisioned" : "new", setup_log: p.error ? [...p.steps, "Error: " + p.error] : p.steps }) });
-  return { ok: p.ok, email, locationId: p.locationId, steps: p.steps, error: p.error, note: "They got an email invite to set their password." };
+  // set up in BuilderPro itself (2026-12-01): Lisa's knowledge row, ready to fill in on the AI page
+  const rb = await sb("ai_brain?on_conflict=slug", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" },
+    body: JSON.stringify({ slug: `u-${String(u.id).slice(0, 8)}`, owner: u.id, owner_email: email, is_demo: false, assistant_name: "Lisa", business_name: a.business, industry: a.trade ?? "", phone: a.phone ?? "" }) });
+  const steps = ["Login made (they got an email to set a password)", "Settings filled in", rb.ok ? "Lisa set up (add their services and prices on the AI page)" : "Lisa: add her details on the AI page"];
+  await sb(`accounts?user_id=eq.${u.id}`, { method: "PATCH", body: JSON.stringify({ onboard_state: "ready", setup_log: steps }) });
+  // the old HighLevel build only when switched back on (ai_config ghl_provision = "on")
+  const g = await sb("ai_config?key=eq.ghl_provision&select=value"); const ghlOn = String(((g.ok ? await g.json() : [])[0] ?? {}).value ?? "") === "on";
+  if (ghlOn) {
+    const p = await provisionClient({ name: a.name, business: a.business, email, phone: a.phone, trade: a.trade });
+    await sb(`accounts?user_id=eq.${u.id}`, { method: "PATCH", body: JSON.stringify({ ghl_location_id: p.locationId, onboard_state: p.locationId ? "provisioned" : "new", setup_log: [...steps, ...p.steps, ...(p.error ? ["Error: " + p.error] : [])] }) });
+    return { ok: p.ok, email, locationId: p.locationId, steps: [...steps, ...p.steps], error: p.error, note: "They got an email invite to set their password." };
+  }
+  return { ok: true, email, steps, note: "They got an email invite to set their password." };
 }
 
 /* ------------------------------------------------------------ threads --- */
@@ -655,7 +704,8 @@ async function shift(req: Request) {
   // onboarding runs in the background so the scheduler's 5-second call returns
   // deno-lint-ignore no-explicit-any
   const bg = (p: Promise<unknown>) => (globalThis as any).EdgeRuntime?.waitUntil?.(p);
-  bg(autoOnboard().catch(() => {}));
+  // the old HighLevel build-and-retry only when HighLevel is switched back on
+  if (get("ghl_provision") === "on") bg(autoOnboard().catch(() => {}));
   bg(poolTick(get("pool_fill")).catch(() => {}));
   if (get("house_location_id")) bg(houseSync(get("house_location_id")).then((l) => l.length && logCfg("house_log", l)).catch((e) => logCfg("house_log", ["Error: " + String(e).slice(0, 200)])));
   if (get("ghl_diag_req")) bg(ghlDiag().catch(() => {}));
@@ -666,18 +716,46 @@ async function shift(req: Request) {
   // the scheduler ticks every 5 min for onboarding; a team shift only every SHIFT_EVERY_MIN
   const lastAny = Math.max(0, ...rows.filter((r) => r.key.startsWith("shift_")).map((r) => Date.parse(r.value) || 0));
   if (Date.now() - lastAny < (SHIFT_EVERY_MIN - 1) * 6e4) return json({ ok: true, onboard });
-  let pick = "", oldest = Infinity;
-  for (const k of Object.keys(AGENTS)) { const t = Date.parse(get("shift_" + k) || "1970-01-01"); if (t < oldest) { oldest = t; pick = k; } }
+  // the team waiting longest whose gap has passed and that has work (a free check, no AI)
+  const last = (k: string) => Date.parse(get("shift_" + k) || "1970-01-01");
   const now = new Date().toISOString();
+  let pick = "", why = "";
+  for (const k of Object.keys(AGENTS).sort((x, y) => last(x) - last(y))) {
+    if (Date.now() - last(k) < (SHIFT_GAP_H[k] ?? 20) * 36e5) continue;
+    const w = await hasWork(k).catch(() => "");
+    if (w) { pick = k; why = w; break; }
+  }
+  if (!pick) { await setCfg("shift_idle", now); return json({ ok: true, onboard, idle: "no team has work right now" }); }
   await sb("ai_config?on_conflict=key", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: JSON.stringify({ key: "shift_" + pick, value: now }) });
   const a = AGENTS[pick];
   const run = (async () => {
     const th = await newThread(a.key, "Shift " + now.slice(0, 16).replace("T", " "), "shift");
-    await runAgent(a, th, "Your scheduled shift. " + a.routine + (await tasksFor(a.key)) + " Work on your own; the owner will read your report later. Keep the report short: what you did, what you found, what needs the owner.");
+    await runAgent(a, th, "Your scheduled shift (why now: " + why + "). " + a.routine + (await tasksFor(a.key)) + " Work on your own; the owner will read your report later. Keep the report short: what you did, what you found, what needs the owner.");
   })().catch(() => {});
   // deno-lint-ignore no-explicit-any
   (globalThis as any).EdgeRuntime?.waitUntil?.(run);
-  return json({ ok: true, agent: pick });
+  return json({ ok: true, agent: pick, why });
+}
+/* How often each team may take a shift (hours), and the free check that says it has work.
+   A quiet business costs nothing: no work, no AI call. */
+const SHIFT_GAP_H: Record<string, number> = { ceo: 20, sales: 20, marketing: 44, research: 68, support: 12, success: 20, builder: 12, reliability: 6, automations: 20, finance: 44 };
+async function hasWork(k: string): Promise<string> {
+  const n = async (path: string) => { const r = await sb(path, { headers: { Prefer: "count=exact", Range: "0-0" } }); await r.body?.cancel(); return Number((r.headers.get("content-range") ?? "*/0").split("/")[1] || 0); };
+  const ago = (h: number) => new Date(Date.now() - h * 36e5).toISOString();
+  const t = await n(`ai_tasks?assignee=eq.${k}&status=in.(open,blocked)&select=id`);
+  if (t) return `${t} task${t > 1 ? "s" : ""} on the board`;
+  if (k === "ceo" || k === "marketing" || k === "research" || k === "finance") return "its regular check-in";
+  if (k === "sales") { const a = await n("accounts?status=in.(trial,checkout)&select=user_id"), i = await n(`signup_interest?created_at=gte.${ago(72)}&select=email`); return a || i ? `${a} on trial, ${i} interested in the last 3 days` : ""; }
+  if (k === "success") { const a = await n("accounts?status=in.(trial,checkout,active,past_due)&select=user_id"); return a ? `${a} clients to look after` : ""; }
+  if (k === "support") { const r = await n("support_requests?status=eq.open&select=id"); return r ? `${r} open requests` : ""; }
+  if (k === "builder") { const a = await n(`accounts?created_at=gte.${ago(72)}&select=user_id`); return a ? `${a} new account${a > 1 ? "s" : ""}` : ""; }
+  if (k === "reliability") {
+    const e = await n("client_errors?status=eq.open&select=id"), f = await n(`automation_runs?status=eq.failed&created_at=gte.${ago(24)}&select=id`);
+    const h = (await (await sb("health_checks?select=ok&order=at.desc&limit=1")).json().catch(() => []))[0];
+    return e || f || h?.ok === false ? `${e} open app errors, ${f} failed sends, health check ${h?.ok === false ? "found problems" : "ok"}` : "";
+  }
+  if (k === "automations") { const r = await n(`automation_runs?created_at=gte.${ago(24)}&select=id`); return r ? `${r} automation runs in the last day` : ""; }
+  return "";
 }
 
 const setCfg = (key: string, value: string) => sb("ai_config?on_conflict=key", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: JSON.stringify({ key, value }) });

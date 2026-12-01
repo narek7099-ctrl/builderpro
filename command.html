@@ -52,6 +52,36 @@ input:focus,textarea:focus,select:focus{border-color:var(--pri);box-shadow:0 0 0
 .tabs button.on{color:var(--ink);background:#fff;border-color:var(--line)}
 .tabs .n{background:var(--pri);color:#fff;border-radius:9px;padding:0 6px;font-size:11px;margin-left:6px;font-weight:600}
 main{padding:14px 20px 32px;max-width:1240px;margin:0 auto;animation:enter .45s var(--ease)}
+/* the sidebar, grouped like the work: Overview, Customers, Automations, AI Team, System (2026-12-01) */
+.shell{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:calc(100dvh - 64px)}
+.pane{min-width:0}.pane main{padding-top:20px}
+.side{border-right:1px solid var(--line);background:rgba(255,255,255,.7);padding:10px 10px 24px;position:sticky;top:64px;height:calc(100dvh - 64px);overflow-y:auto}
+.side h6{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin:16px 10px 6px;font-weight:600}
+.side button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:10px;padding:8px 10px;color:var(--mut);font-weight:500;text-align:left;transition:background .15s,color .15s}
+.side button i{font-size:18px;width:20px;text-align:center}
+.side button:hover{background:var(--bg2);color:var(--ink)}
+.side button.on{background:#e6f0ff;color:var(--pri)}
+.side .n{margin-left:auto;background:var(--pri);color:#fff;border-radius:9px;padding:0 7px;font-size:11px;font-weight:600;line-height:18px}
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:sticky;top:64px;z-index:4;height:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);background:rgba(255,255,255,.92);backdrop-filter:blur(10px)}
+  .side h6{display:none}.side button{width:auto;white-space:nowrap;padding:7px 12px;border-radius:999px}.side button i{display:none}.side .n{margin-left:6px}
+}
+/* Home */
+.home-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+@media (max-width:900px){.home-grid{grid-template-columns:minmax(0,1fr)}}
+.hl-list{display:flex;flex-direction:column;margin-top:8px}
+.hl-item{display:flex;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;width:100%;color:var(--ink)}
+.hl-item:first-child{border-top:0}
+.hl-item i.ti{font-size:18px;color:var(--pri);width:22px;text-align:center;flex:0 0 22px}
+.hl-item.warn i.ti{color:#c98a0b}.hl-item.ok i.ti{color:#16C79A}
+.hl-item div{flex:1;min-width:0}.hl-item b{font-weight:600;display:block}.hl-item small{color:var(--mut);font-size:12.5px}
+.hl-item .go{color:var(--dim);font-size:16px;flex:0 0 auto}
+button.hl-item:hover b{color:var(--pri)}
+/* AI team branches */
+.brl{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:#fff;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;z-index:1}
+.brl i{font-size:14px;color:var(--pri)}
+.brh{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:8px 2px -2px;display:flex;align-items:center;gap:6px}.brh i{color:var(--pri);font-size:14px}
 @keyframes enter{from{opacity:0;transform:translateY(6px)}}
 h2{font-size:22px;font-weight:600;letter-spacing:-.025em;margin-bottom:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:16px}
@@ -245,16 +275,15 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 
 <div id="app" class="hidden">
   <div class="top"><b><img src="assets/brand/logo-mark-64.png" alt=""><span class="bp">Builder<b>Pro</b></span> <span class="sub">Command Center</span></b><span class="muted" id="who" style="margin-left:auto;font-size:12px"></span><button class="btn sm" onclick="doLogout()">Sign out</button></div>
-  <div class="tabs" id="tabs"></div>
-  <div id="warn"></div>
-  <main id="view"></main>
+  <div class="shell"><nav class="side" id="tabs" aria-label="Command Center"></nav>
+    <div class="pane"><div id="warn"></div><main id="view"></main></div></div>
 </div>
 
 <script>
 var SB_URL="https://ttzwzouhiwdwamuimhpo.supabase.co";
 var SB_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0end6b3VoaXdkd2FtdWltaHBvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxMTc2NjgsImV4cCI6MjA5ODY5MzY2OH0.oVqdHZlZLWJd_8nkgPRA9VgAqY4ytg51N1mT3Hqekso";
 var TOKEN=localStorage.getItem('cc_tok')||'', RTOK=localStorage.getItem('cc_rtok')||'';
-var ME=null, TAB='team', AGENT='ceo', THREAD=null, BUSY=false, PENDING=0, ERRS=0;
+var ME=null, TAB='home', AGENT='ceo', THREAD=null, BUSY=false, PENDING=0, ERRS=0;
 var AG={ceo:{c:'#e8612c',d:'Runs the company, delegates to the teams',h:['What should we focus on this week?','Get every team to report on where we stand','Which trials should we save before they end?']},
   sales:{c:'#16C79A',d:'Trials into customers',h:['Which trials end in the next 3 days?','Write a follow-up for trials that went quiet','Draft a call script for a roofer on day 10 of the trial']},
   marketing:{c:'#7c5cff',d:'Ads, copy and SEO',h:['Write 3 Facebook ads for plumbers','Plan a 30-day content calendar','How do competitors position themselves?']},
@@ -262,9 +291,15 @@ var AG={ceo:{c:'#e8612c',d:'Runs the company, delegates to the teams',h:['What s
   builder:{c:'#c98a0b',d:'Builds GHL accounts',h:['Audit the newest client sub-account setup','Add standard roofing tags to a client','Fill in a client\'s AI receptionist knowledge']},
   research:{c:'#8a8f98',d:'Markets and competitors',h:['Top 5 lead sources for HVAC contractors in 2026','Compare our pricing with Jobber and ServiceTitan','Which trades grow fastest in Texas?']},
   finance:{c:'#087F61',d:'Revenue, costs and payments',h:['What is our MRR and what did AI cost this month?','Is any client costing more than they pay?','Any failed payments or chargebacks?']},
-  success:{c:'#dd2590',d:'Keeps every client set up and staying',h:['Which new clients are stuck in setup?','Who looks likely to cancel, and why?','Draft check-ins for clients who went quiet']}};
-var ICON={ceo:'ti-briefcase',sales:'ti-trending-up',marketing:'ti-speakerphone',support:'ti-apps',builder:'ti-hammer',research:'ti-telescope',finance:'ti-coin',success:'ti-heart-handshake'};
-var NAMES={ceo:'CEO',sales:'Sales Team',marketing:'Marketing Team',support:'Software Team',builder:'Builder Team',research:'Research Team',finance:'Finance Team',success:'Success Team'};
+  success:{c:'#dd2590',d:'Keeps every client set up and staying',h:['Which new clients are stuck in setup?','Who looks likely to cancel, and why?','Draft check-ins for clients who went quiet']},
+  reliability:{c:'#126be0',d:'Watches errors, health and timers',h:['Is anything broken right now?','What are the most common app errors this week?','Did any texts, emails or automations fail today?']},
+  automations:{c:'#16C79A',d:'Runs point on every automation',h:['Which automations skipped the most this week, and why?','Which of our own automations should I switch on?','Are leads getting stuck in one stage?']}};
+AG.builder={c:'#c98a0b',d:'Sets up new accounts and Lisa',h:['Check the accounts made this week','Whose Lisa is missing services or prices?','Fill in Lisa for the newest account from their sign-up answers']};
+var ICON={ceo:'ti-briefcase',sales:'ti-trending-up',marketing:'ti-speakerphone',support:'ti-apps',builder:'ti-tool',research:'ti-telescope',finance:'ti-coin',success:'ti-heart-handshake',reliability:'ti-heartbeat',automations:'ti-bolt'};
+var NAMES={ceo:'CEO',sales:'Sales Team',marketing:'Marketing Team',support:'Software Team',builder:'Setup Team',research:'Research Team',finance:'Finance Team',success:'Success Team',reliability:'Reliability Team',automations:'Automations Team'};
+/* the AI team in branches (2026-12-01); the CEO leads them all */
+var BRANCHES=[['growth','Growth','ti-trending-up',['sales','marketing','research']],['customers','Customers','ti-heart-handshake',['success','support']],
+  ['ops','Operations','ti-settings',['builder','reliability','automations']],['money','Money','ti-coin',['finance']]];
 
 function el(i){return document.getElementById(i)}
 function esc(s){return (s==null?'':String(s)).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -322,11 +357,55 @@ async function start(){
   countPending(); countErrors(); tab(TAB);
 }
 async function countPending(){ var r=await api({op:'approvals',status:'pending'}); PENDING=(r.data||[]).length; drawTabs(); }
+var NAV=[['Overview',[['home','Home','ti-layout-dashboard']]],
+  ['Customers',[['accounts','Accounts','ti-users'],['pipeline','Pipeline','ti-layout-kanban'],['reqs','Requests','ti-inbox'],['phones','Phone numbers','ti-phone']]],
+  ['Automations',[['autos','Automations','ti-bolt']]],
+  ['AI Team',[['team','Team','ti-sitemap'],['tasks','Tasks','ti-list-check'],['approvals','Approvals','ti-checks'],['memory','Memory','ti-brain'],['conn','Connections','ti-plug-connected']]],
+  ['System',[['system','Health','ti-heartbeat'],['errors','App errors','ti-bug']]]];
 function drawTabs(){
-  var T=[['team','AI Team'],['tasks','Tasks'],['approvals','Approvals'+(PENDING?'<span class="n">'+PENDING+'</span>':'')],['accounts','Accounts'],['phones','Phone numbers'],['autos','Automations'],['errors','App errors'+(ERRS?'<span class="n">'+ERRS+'</span>':'')],['memory','Memory'],['conn','Connections']];
-  el('tabs').innerHTML=T.map(function(t){return '<button class="'+(t[0]===TAB?'on':'')+'" onclick="tab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('');
+  var badge={approvals:PENDING,errors:ERRS};
+  el('tabs').innerHTML=NAV.map(function(g){ return '<h6>'+g[0]+'</h6>'+g[1].map(function(t){
+    return '<button class="'+(t[0]===TAB?'on':'')+'" onclick="tab(\''+t[0]+'\')"><i class="ti '+t[2]+'"></i>'+t[1]+(badge[t[0]]?'<span class="n">'+badge[t[0]]+'</span>':'')+'</button>'; }).join(''); }).join('');
 }
-function tab(t){TAB=t;drawTabs();({team:viewTeam,tasks:viewTasks,approvals:viewApprovals,accounts:viewAccounts,phones:viewPhones,autos:viewAutos,errors:viewErrors,memory:viewMemory,conn:viewConn})[t]()}
+function tab(t){TAB=t;drawTabs();window.scrollTo(0,0);({home:viewHome,team:viewTeam,tasks:viewTasks,approvals:viewApprovals,accounts:viewAccounts,reqs:viewReqsPage,system:viewSystem,phones:viewPhones,
+  autos:function(){AUTO.view='wf';viewAutos();},pipeline:function(){AUTO.view='pipe';AUTO.who='own';viewAutos();},errors:viewErrors,memory:viewMemory,conn:viewConn})[t]()}
+
+/* ---------- Home: where BuilderPro stands, what needs you, what runs on its own ---------- */
+async function viewHome(){
+  var hr=new Date().getHours();
+  el('view').innerHTML='<div class="bhead"><div><h2>Good '+(hr<12?'morning':hr<18?'afternoon':'evening')+'</h2><p>Where BuilderPro stands right now.</p></div></div>'
+    +'<div class="kpis" id="hk">'+['Paying','Monthly revenue','On trial','Sign-ups this week','Automations sent (7 days)','AI spend this month'].map(function(l){return '<div class="kpi"><div class="l">'+l+'</div><div class="v muted">\u2013</div></div>';}).join('')+'</div>'
+    +'<div class="home-grid"><div class="card"><b>Needs you</b><div class="hl-list" id="hNeed"><div class="muted" style="padding:10px 0">Loading\u2026</div></div></div>'
+    +'<div class="card"><b>Running in the background</b><div class="hl-list" id="hBg"><div class="muted" style="padding:10px 0">Loading\u2026</div></div></div></div>';
+  countPending(); countErrors();
+  var safe=function(p){return p.then(function(x){return x||{};},function(){return {};});};
+  var R=await Promise.all([safe(api({op:'stats'})),safe(call('automations-report',{op:'report'})),safe(api({op:'status'})),safe(call('house',{op:'status'})),safe(call('cc-requests',{op:'list'})),safe(call('health-check',{op:'status'}))]);
+  if(TAB!=='home'||!el('hk'))return;
+  var st=R[0].data||{}, rep=R[1], ai=R[2], hs=R[3], rq=(R[4].data||[]), hc=R[5].data;
+  var bs=st.by_status||{}, week=(rep.runs||[]).reduce(function(t,x){return t+(+x.week||0);},0), sp=ai.spend;
+  var kpi=function(l,v,sub){return '<div class="kpi"><div class="l">'+l+'</div><div class="v">'+v+'</div>'+(sub?'<div class="muted" style="font-size:12px">'+sub+'</div>':'')+'</div>';};
+  el('hk').innerHTML=kpi('Paying',bs.active||0)+kpi('Monthly revenue','$'+(st.mrr_paying||0).toLocaleString())+kpi('On trial',(bs.trial||0)+(bs.checkout||0),bs.checkout?bs.checkout+' without a card yet':'')
+    +kpi('Sign-ups this week',st.signups_7d||0)+kpi('Automations sent (7 days)',week)+kpi('AI spend this month',sp?'$'+(sp.cents/100).toFixed(2):'$0',sp?'limit $'+sp.limit:'');
+  var item=function(cls,icon,title,sub,go){return '<'+(go?'button onclick="'+go+'"':'div')+' class="hl-item '+cls+'"><i class="ti '+icon+'"></i><div><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>'+(go?'<i class="ti ti-chevron-right go"></i>':'')+'</'+(go?'button':'div')+'>';};
+  var need=[], end=st.trials_ending_3d||[], on=Object.keys((hs&&hs.on)||{}).length;
+  if(PENDING) need.push(item('warn','ti-checks',PENDING+' AI action'+(PENDING>1?'s':'')+' waiting for your OK','The AI team asked before doing these.',"tab('approvals')"));
+  if(rq.length) need.push(item('','ti-inbox',rq.length+' open request'+(rq.length>1?'s':''),esc(rq.slice(0,2).map(function(x){return x.subject||x.kind;}).join(' \u00b7 ')),"tab('reqs')"));
+  if(end.length) need.push(item('warn','ti-hourglass',end.length+' trial'+(end.length>1?'s':'')+' end in the next 3 days',esc(end.slice(0,3).map(function(x){return x.business;}).join(', ')),"tab('pipeline')"));
+  if(bs.past_due) need.push(item('warn','ti-credit-card',bs.past_due+' card payment'+(bs.past_due>1?'s':'')+' failed','Stripe is retrying. Card payment failed can follow up for you.',"tab('pipeline')"));
+  if(ERRS) need.push(item('','ti-bug',ERRS+' open app error'+(ERRS>1?'s':''),'From contractors\u2019 and homeowners\u2019 devices.',"tab('errors')"));
+  if(hc&&hc.ok===false) need.push(item('warn','ti-heartbeat','The health check found '+(hc.problems||[]).length+' problem'+((hc.problems||[]).length===1?'':'s'),esc(((hc.problems||[])[0]||{}).text||''),"tab('system')"));
+  if(hs&&hs.ok&&!on) need.push(item('','ti-bolt','BuilderPro\u2019s own automations are all off','Welcome, trial ending, card failed and win-back emails to your customers.',"AUTO.who='own';tab('autos')"));
+  el('hNeed').innerHTML=need.length?need.join(''):item('ok','ti-circle-check','Nothing needs you right now','');
+  var last=(rep.cron||[])[0], mins=last?Math.round((Date.now()-Date.parse(last.start_time))/6e4):null;
+  var bg=[
+    item(last&&mins<=12?'ok':'warn','ti-clock','Automations timer',last?(mins<=12?'Running \u00b7 every 5 minutes \u00b7 last ran '+(mins<1?'just now':mins+' min ago'):'Last ran '+ago(last.start_time)+'. Check it.'):'No runs yet',"AUTO.who='bp';tab('autos')"),
+    item(on?'ok':'','ti-bolt','BuilderPro\u2019s own automations',on+' of 7 on'+(hs&&hs.mail?' \u00b7 email working':''),"AUTO.who='own';tab('autos')"),
+    item(ai.shifts_on===false?'':'ok','ti-sitemap','AI team',(ai.shifts_on===false?'Shifts paused':'Shifts on, only when a team has work')+(sp?' \u00b7 $'+(sp.cents/100).toFixed(2)+' of $'+sp.limit+' this month':''),"tab('team')"),
+    item(hc?(hc.ok?'ok':'warn'):'','ti-heartbeat','Morning health check',hc?(hc.ok?'All clear':'Found problems')+' \u00b7 '+ago(hc.at):'No check yet',"tab('system')"),
+    item(hs&&hs.number?'ok':'','ti-message','Texting and calls',hs&&hs.number?'Live on '+esc(hs.number):'Waiting on the business number (Twilio)','')
+  ];
+  el('hBg').innerHTML=bg.join('');
+}
 
 /* ---------- the task board: what the CEO (or you) assigned, and what came back ---------- */
 var TSTAT={open:['Waiting','#475467'],doing:['Working','#006fff'],done:['Done','#087F61'],blocked:['Blocked','#c0392b'],cancelled:['Cancelled','#98a2b3']};
@@ -362,15 +441,17 @@ async function tkOpen(k,tid){TAB='team';drawTabs();await viewTeam();await openAg
 
 /* ---------- AI team: the org board ---------- */
 /* the CEO in the middle, the seven teams around it (board-in is 1120 x 700) */
-var RING=['sales','marketing','research','support','builder','finance','success'];
+var RING=BRANCHES.reduce(function(a,b){return a.concat(b[3]);},[]);
 var TOOLSET={ceo:[['ti-sparkles','Claude','model'],['ti-database','Memory','shared']],
-  sales:[['ti-plug-connected','GHL','contacts, notes'],['ti-layout-dashboard','BuilderPro','accounts'],['ti-world-search','Web','search']],
+  sales:[['ti-layout-dashboard','BuilderPro','accounts'],['ti-checklist','Owner tasks','calls'],['ti-world-search','Web','search']],
   marketing:[['ti-brand-instagram','Instagram','soon',1],['ti-brand-facebook','Facebook','soon',1],['ti-world-search','Web','search']],
-  support:[['ti-users-group','11 specialists','one per feature'],['ti-layout-dashboard','BuilderPro','requests'],['ti-plug-connected','GHL','sub-accounts']],
-  builder:[['ti-plug-connected','GHL','build'],['ti-layout-dashboard','BuilderPro','receptionist']],
+  support:[['ti-users-group','11 specialists','one per feature'],['ti-layout-dashboard','BuilderPro','requests']],
+  builder:[['ti-layout-dashboard','BuilderPro','accounts'],['ti-sparkles','Lisa','knowledge']],
+  reliability:[['ti-bug','App errors','every device'],['ti-heartbeat','Health check','daily'],['ti-clock','Timers','sends']],
+  automations:[['ti-bolt','Automations','runs'],['ti-layout-kanban','Pipeline','stages']],
   research:[['ti-world-search','Web','search'],['ti-database','Memory','findings']],
   finance:[['ti-report-money','Money report','MRR, costs'],['ti-credit-card','Stripe alerts','failed, disputes'],['ti-database','BuilderPro','usage']],
-  success:[['ti-layout-dashboard','BuilderPro','accounts, usage'],['ti-plug-connected','GHL','notes'],['ti-users-group','Specialists','ask']]};
+  success:[['ti-layout-dashboard','BuilderPro','accounts, usage'],['ti-checklist','Owner tasks','check-ins'],['ti-users-group','Specialists','ask']]};
 TOOLSET.ceo=[['ti-sparkles','Claude','model'],['ti-list-check','Task board','assigns'],['ti-database','Memory','shared']];
 var TASKS={};
 var STATUS={}, SHIFTS=true, CONNS=[], SPECS=[], SPECST={}, SPEND=null;
@@ -389,7 +470,7 @@ function drawSpecs(){var b=el('sps');if(!b)return;var on=SPECS.length&&(AGENT===
 var CONN_ICON={facebook:'ti-brand-facebook',instagram:'ti-brand-instagram',higgsfield:'ti-movie',zapier:'ti-bolt',stripe:'ti-credit-card',supabase:'ti-server',clickup:'ti-checkbox',github:'ti-brand-github',airtable:'ti-table',linear:'ti-list-check'};
 function ago(t){var m=Math.round((Date.now()-Date.parse(t))/6e4);return m<1?'just now':m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago';}
 async function viewTeam(){
-  el('view').innerHTML='<div class="bhead"><div><h2>Your AI team</h2><p>Click anyone to talk to them. The CEO assigns work on the task board, and teams ask each other when they need to.</p></div>'
+  el('view').innerHTML='<div class="bhead"><div><h2>Your AI team</h2><p>Ten teams in four branches under the CEO. Click anyone to talk to them. In the background a team only works when there\u2019s something for it to do.</p></div>'
     +'<label class="sw"><input type="checkbox" id="shOn" onchange="SHIFTS=this.checked;api({op:\'shifts\',on:this.checked});drawBoard()"> Round-the-clock shifts</label></div>'
     +'<div class="board"><div class="board-in" id="bd"></div></div>'
     +'<div class="scrim" id="scr" onclick="closeDr()"></div><div class="drawer" id="dr"><div class="hd"><b id="drT"></b><select id="drTh" onchange="openThread(this.value||null)"></select><button class="xbtn" aria-label="Close" onclick="closeDr()"><i class="ti ti-x"></i></button></div>'
@@ -417,39 +498,43 @@ function nodeBox(k,live,st){
     +(tasksPill(k)?'<div class="tks">'+tasksPill(k)+'</div>':'')+'</span>';
 }
 function drawList(){
-  /* phones: the same team as a simple list, no canvas */
+  /* phones: the same team as a simple list grouped by branch, no canvas */
   el('bd').parentElement.style.height='auto'; el('bd').style.transform='none'; el('bd').style.width='auto'; el('bd').style.height='auto';
-  el('bd').innerHTML='<div style="display:grid;gap:10px;padding:14px">'+(SPEND?'<div class="bstat" style="position:static;flex-wrap:wrap">'+spendHtml()+'</div>':'')+['ceo'].concat(RING).map(function(k){
-    var st=STATUS[k]||{},live=isLive(k);
-    return '<button class="nd'+(k==='ceo'?' lead':'')+(live?' work':'')+'" style="position:static;transform:none;opacity:1;animation:none;width:100%" onclick="openAgent(\''+k+'\')"><div class="box" style="width:100%">'+(st.pending?'<span class="badge">'+st.pending+'</span>':'')+nodeBox(k,live,st)+'</div></button>';}).join('')+'</div>';
+  var card=function(k){ var st=STATUS[k]||{},live=isLive(k);
+    return '<button class="nd'+(k==='ceo'?' lead':'')+(live?' work':'')+'" style="position:static;transform:none;opacity:1;animation:none;width:100%" onclick="openAgent(\''+k+'\')"><div class="box" style="width:100%">'+(st.pending?'<span class="badge">'+st.pending+'</span>':'')+nodeBox(k,live,st)+'</div></button>'; };
+  el('bd').innerHTML='<div style="display:grid;gap:10px;padding:14px">'+(SPEND?'<div class="bstat" style="position:static;flex-wrap:wrap">'+spendHtml()+'</div>':'')+card('ceo')
+    +BRANCHES.map(function(b){ return '<div class="brh"><i class="ti '+b[2]+'"></i>'+b[1]+'</div>'+b[3].map(card).join(''); }).join('')+'</div>';
 }
 function isLive(k){var l=(STATUS[k]||{}).last;return !!(l&&Date.now()-Date.parse(l.updated_at)<5*6e4);}
 function drawBoard(){
   if(!el('bd'))return;   /* the AI Team tab isn't showing (status came back after a tab switch) */
   window._narrow=window.innerWidth<700; if(window._narrow)return drawList();
   el('bd').style.width=''; el('bd').style.height='';
-  /* Motion is state: an idle link carries one slow packet (the wire is up); a team
-     that is working gets a flowing link and a ring; two teams talking get a link
-     between them (the latest thread of one was started by the other). */
-  var W=1120,H=700,cx=560,cy=350,rx=430,ry=262,P={ceo:[cx,cy]},svg='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">',nodes='';
-  RING.forEach(function(k,i){var an=(-90+i*360/RING.length)*Math.PI/180;P[k]=[cx+rx*Math.cos(an),cy+ry*Math.sin(an)];});
-  RING.forEach(function(k,i){
-    var p=P[k],live=isLive(k),pid='pp'+k,d='M'+cx+','+cy+' L'+p[0]+','+p[1];
-    svg+='<path id="'+pid+'" class="ln" d="'+d+'"/>'+(live?'<path class="ln hot" d="'+d+'"/>':'')
-      +'<circle r="'+(live?2.8:2)+'" class="pk'+(live?' hot':'')+'"><animateMotion dur="'+(live?1.6:5.5+i*0.5)+'s" begin="'+(i*0.7)+'s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1"><mpath href="#'+pid+'"/></animateMotion></circle>';
-    /* a teammate asked this team something just now: draw them talking */
-    var by=((STATUS[k]||{}).last||{}).created_by;
-    if(live&&P[by]&&by!==k&&by!=='ceo'){var q=P[by],mx=(p[0]+q[0])/2+(cy-(p[1]+q[1])/2)*0.25,my=(p[1]+q[1])/2+((p[0]+q[0])/2-cx)*0.25;
-      svg+='<path class="ln talk" d="M'+q[0]+','+q[1]+' Q'+mx+','+my+' '+p[0]+','+p[1]+'"/>';}
-  });
-  var anyLive=false;
+  /* The CEO on top, a column per branch under it. Motion is state: an idle link carries one
+     slow packet; a team that is working gets a flowing link and a ring; two teams talking get
+     a link between them (the latest thread of one was started by the other). */
+  var W=1120,H=700,cx=560,cy=70,P={ceo:[cx,cy]},svg='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">',nodes='',labels='';
+  var colX=[150,430,710,990], BY=168, NY=[282,414,546];
+  BRANCHES.forEach(function(b,bi){ var x=colX[bi];
+    labels+='<div class="brl" style="left:'+(x/W*100)+'%;top:'+(BY/H*100)+'%"><i class="ti '+b[2]+'"></i>'+b[1]+'</div>';
+    b[3].forEach(function(k,ni){ P[k]=[x,NY[ni]]; }); });
+  var n=0;
+  BRANCHES.forEach(function(b,bi){ var x=colX[bi];
+    b[3].forEach(function(k){ var p=P[k],live=isLive(k),pid='pp'+k,i=n++;
+      var d='M'+cx+','+(cy+30)+' C'+cx+','+(BY-30)+' '+x+','+(BY-60)+' '+x+','+(BY-14)+' L'+x+','+p[1];
+      svg+='<path id="'+pid+'" class="ln" d="'+d+'"/>'+(live?'<path class="ln hot" d="'+d+'"/>':'')
+        +'<circle r="'+(live?2.8:2)+'" class="pk'+(live?' hot':'')+'"><animateMotion dur="'+(live?1.6:5.5+i*0.5)+'s" begin="'+(i*0.7)+'s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1"><mpath href="#'+pid+'"/></animateMotion></circle>';
+      var by=((STATUS[k]||{}).last||{}).created_by;
+      if(live&&P[by]&&by!==k&&by!=='ceo'){var q=P[by],mx=(p[0]+q[0])/2,my=Math.max(p[1],q[1])+70;
+        svg+='<path class="ln talk" d="M'+q[0]+','+q[1]+' Q'+mx+','+my+' '+p[0]+','+p[1]+'"/>';}
+    }); });
   ['ceo'].concat(RING).forEach(function(k,i){
-    var st=STATUS[k]||{},live=isLive(k),p=P[k]; if(live)anyLive=true;
-    nodes+='<button class="nd'+(k==='ceo'?' lead':'')+(live?' work':'')+((k===AGENT||(k==='support'&&spec(AGENT)))&&el('dr')&&el('dr').classList.contains('open')?' on':'')+'" style="--dl:'+(k==='ceo'?0:0.1+i*0.06)+'s;left:'+(p[0]/W*100)+'%;top:'+(p[1]/H*100)+'%" onclick="openAgent(\''+k+'\')" aria-label="Open '+NAMES[k]+'"><div class="box">'
+    var st=STATUS[k]||{},live=isLive(k),p=P[k];
+    nodes+='<button class="nd'+(k==='ceo'?' lead':'')+(live?' work':'')+((k===AGENT||(k==='support'&&spec(AGENT)))&&el('dr')&&el('dr').classList.contains('open')?' on':'')+'" style="--dl:'+(k==='ceo'?0:0.1+i*0.05)+'s;left:'+(p[0]/W*100)+'%;top:'+(p[1]/H*100)+'%" onclick="openAgent(\''+k+'\')" aria-label="Open '+NAMES[k]+'"><div class="box">'
       +(st.pending?'<span class="badge" title="Waiting for your approval">'+st.pending+'</span>':'')+nodeBox(k,live,st)+'</div></button>';
   });
   var nlive=['ceo'].concat(RING).filter(isLive).length, nt=Object.keys(TASKS).reduce(function(s,k){return s+TASKS[k].open+TASKS[k].doing;},0);
-  el('bd').innerHTML=svg+'</svg>'+nodes+'<div class="bstat"><span class="on">online</span><span><b>'+nlive+'</b> of '+(RING.length+1)+' working</span><span><b>'+nt+'</b> on the task board</span><span>shifts <b>'+(SHIFTS?'on':'paused')+'</b></span>'+spendHtml()+'</div>';
+  el('bd').innerHTML=svg+'</svg>'+labels+nodes+'<div class="bstat"><span class="on">online</span><span><b>'+nlive+'</b> of '+(RING.length+1)+' working</span><span><b>'+nt+'</b> on the task board</span><span>shifts <b>'+(SHIFTS?'on, when there\u2019s work':'paused')+'</b></span>'+spendHtml()+'</div>';
   fitBoard();
 }
 function closeDr(){el('dr').classList.remove('open');el('scr').classList.remove('open');drawBoard();}
@@ -521,15 +606,11 @@ async function decide(id,op,b){
 /* ---------- Accounts ---------- */
 async function viewAccounts(){
   el('view').innerHTML='<h2>Accounts</h2><div class="kpis" id="kp"></div>'
-    +'<details class="card newacct" style="margin-bottom:14px"><summary><b>+ New account</b></summary><div class="muted" style="font-size:12px;margin-bottom:8px">Makes their BuilderPro login (they get an email to set a password), a GHL sub-account from your snapshot, and their AI receptionist.</div>'
+    +'<details class="card newacct" style="margin-bottom:14px"><summary><b>+ New account</b></summary><div class="muted" style="font-size:12px;margin-bottom:8px">Makes their BuilderPro login (they get an email to set a password), their settings and Lisa. Add their services and prices on their AI page after.</div>'
     +'<div class="grid2"><input id="naName" placeholder="Owner name"><input id="naBiz" placeholder="Business name"><input id="naEmail" type="email" placeholder="Email"><input id="naPhone" placeholder="Phone"><input id="naTrade" placeholder="Trade (roofing, HVAC…)"><button class="btn pri" onclick="newAcct(this)">Create account</button></div><div id="naOut" style="margin-top:8px;font-size:13px"></div></details>'
-    +'<div class="card" id="hcC" style="margin-bottom:14px">Loading system health…</div>'
-    +'<div class="card" id="reqC" style="margin-bottom:14px">Loading requests…</div>'
-    +'<div class="card" id="backC" style="margin-bottom:14px"></div>'
-    +'<div class="card" id="poolC" style="margin-bottom:14px">Loading the ready pool…</div>'
-    +'<div class="card" id="useC" style="margin-bottom:14px">Loading call minutes…</div>'
-    +'<div class="card tw" id="al">Loading…</div>';
-  viewHealth(); viewReqs(); viewPool(); viewBack(); viewUsage();
+    +'<div class="card tw" id="al" style="margin-bottom:14px">Loading…</div>'
+    +'<div class="card" id="useC">Loading call minutes…</div>';
+  viewUsage();
   var s=await api({op:'stats'}); var st=s.data||{};
   el('kp').innerHTML=[['Accounts',st.total||0],['On trial',(st.by_status||{}).trial||0],['Paying',(st.by_status||{}).active||0],['MRR','$'+(st.mrr_paying||0)],['Sign-ups 7d',st.signups_7d||0],['Trials ending ≤3d',(st.trials_ending_3d||[]).length]].map(function(k){return '<div class="card kpi"><div class="l">'+k[0]+'</div><div class="v">'+k[1]+'</div></div>'}).join('');
   var r=await api({op:'accounts'}); var rows=r.data||[];
@@ -540,6 +621,15 @@ async function viewAccounts(){
       +'<td title="'+esc((x.setup_log||[]).join('\n'))+'">'+({ready:'<span class="st ok"><i class="ti ti-circle-check"></i>Set up</span>',onboarded:'<span class="st ok"><i class="ti ti-circle-check"></i>Set up by AI</span>',onboarding:'<span class="st warn"><i class="ti ti-loader-2"></i>Builder working</span>',failed:'<span class="st bad"><i class="ti ti-alert-triangle"></i>Failed, sent to Support</span>'+setupWhy(x)+' <button class="btn" style="padding:2px 8px;font-size:12px" onclick="retrySetup(\''+esc(x.user_id)+'\',this)">Retry setup</button>',built:'<span class="st ok"><i class="ti ti-check"></i>GHL built</span>'}[x.onboard_state]||(x.ghl_location_id?'<span class="st ok"><i class="ti ti-check"></i>GHL built</span>':x.onboard_state==='done'?'<span class="st ok"><i class="ti ti-check"></i>Set up</span>':'<span class="st off">Building</span>'))+'</td>'
       +'<td>'+(x.ghl_key?'<span class="st ok"><i class="ti ti-key"></i>Saved</span> <button class="btn" style="padding:2px 8px;font-size:12px" onclick="ghlKey(\''+esc(x.user_id)+'\',\''+esc(x.ghl_location_id||'')+'\',\''+esc(x.business)+'\')">Replace</button>':'<button class="btn" style="padding:4px 10px;font-size:12px" onclick="ghlKey(\''+esc(x.user_id)+'\',\''+esc(x.ghl_location_id||'')+'\',\''+esc(x.business)+'\')"><i class="ti ti-key"></i> Add key</button>')+'</td>'
       +'<td class="muted">'+esc(String(x.created_at).slice(0,10))+'</td></tr>'}).join('')+'</tbody></table>':'<span class="muted">No accounts yet. They appear here when contractors start a free trial on the website.</span>';
+}
+/* Requests that need a person, on their own page */
+function viewReqsPage(){ el('view').innerHTML='<h2>Requests</h2><p class="muted" style="margin:-8px 0 14px;font-size:13px">Cancellations, website add-ons, phone numbers, walkthroughs and tasks the AI team left for you.</p><div class="card" id="reqC">Loading requests…</div>'; viewReqs(); }
+/* System: the morning health check, backups, and the paused HighLevel tools */
+function viewSystem(){
+  el('view').innerHTML='<h2>Health</h2><div class="card" id="hcC" style="margin-bottom:14px">Loading system health…</div>'
+    +'<details class="card"><summary style="cursor:pointer"><b>HighLevel (paused)</b> <span class="muted" style="font-size:12.5px">BuilderPro no longer needs it for sign-ups, texts or automations</span></summary>'
+    +'<div id="backC" style="margin-top:12px"></div><div id="poolC" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">Loading…</div></details>';
+  viewHealth(); viewBack(); viewPool();
 }
 /* The ready pool: sub-accounts made ahead of time while the agency is on Agency Pro
    (HighLevel only lets the API create them on that plan). Sign-ups take one when
