@@ -32,7 +32,9 @@ async function allowed(req: Request): Promise<boolean> {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (!(await allowed(req))) return json({ ok: false, error: "not authorized" }, 403);
-  if (!RESEND) return json({ ok: false, error: "RESEND_API_KEY is not set" });
+  /* names only (never values) of secrets that look like an email service's, to spot a key saved under another name */
+  const names = Object.keys(Deno.env.toObject()).filter((k) => /RESEND|MAIL|SMTP|SENDGRID|POSTMARK/i.test(k)).sort();
+  if (!RESEND) return json({ ok: false, error: "RESEND_API_KEY is not set", secret_names: names });
   const h = { Authorization: `Bearer ${RESEND}` };
   const list = await fetch("https://api.resend.com/domains", { headers: h });
   const d = await list.json().catch(() => ({}));
