@@ -220,3 +220,8 @@
   @top .sa-kpis>div{min-width:0 !important;padding:8px 9px !important}
   @top .sa-kpis b{display:block !important;font-size:17px !important;letter-spacing:-.01em !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
 }
+
+/* No double-tap zoom anywhere in the app (phones already had it; iPad didn't). Pinch-to-zoom
+   still works; maps set their own touch handling. Taps also respond without the zoom wait. */
+html:has(#bpx),html:has(#bpSign){touch-action:manipulation}
+@top :is(button,a,[role=button],[onclick],label,select,input,textarea){touch-action:manipulation}
