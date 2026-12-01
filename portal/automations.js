@@ -719,8 +719,10 @@
 
   /* one workflow drawn on its canvas, for the Command Center's workflow builder view */
   window.bpAutoFlow = function (id) {
-    var w = WF.filter(function (x) { return x.id === id; })[0]; if (!w) return null;
-    var x = (window.BP_AUTOFLOWS || {})[w.id] || variant(w);
+    var w = WF.filter(function (x) { return x.id === id; })[0];
+    /* BuilderPro's own automations (H1-H7) have a flow but aren't contractor workflows */
+    var x = w ? ((window.BP_AUTOFLOWS || {})[w.id] || variant(w)) : (window.BP_AUTOFLOWS || {})[id];
+    if (!x) return null;
     return { stage: stageHtml(x), settings: x.settings || [], triggers: x.triggers.length,
       legend: '<span><i class="wa-msg"></i>Customer message</span><span><i class="wa-contact"></i>Contact / tags</span><span><i class="wa-pipe"></i>Pipeline</span><span><i class="wa-alert"></i>Alert</span><span><i class="wa-wait"></i>Wait</span><span><i class="wa-sys"></i>System</span><span><i class="wa-logic"></i>If / else</span>' };
   };

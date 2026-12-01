@@ -179,4 +179,45 @@
     '49': heads('A job starts soon and materials aren’t confirmed', 'Materials not ready for {{job}}', '', true),
     '50': heads('A job hasn’t moved in a while', '{{name}}: job looks stuck', '')
   };
+
+  /* ---------- BuilderPro's own automations (functions/house): our customers, the contractors ---------- */
+  var HS = ['Off until you switch it on (Command Center)', 'Email from BuilderPro, replies to support@', 'Texts too once BuilderPro’s number is live', 'Only for things that happen after it’s switched on'];
+  var ADD = window.BP_AUTOFLOWS;
+  ADD.H1 = { triggers: [['created', 'Someone starts a sign-up and doesn’t finish (45 minutes)'], ['created', 'Someone asks for a walkthrough on the homepage']], settings: HS, steps: [
+    { 'if': 'Did they make an account?', paths: [
+      { label: 'Yes', steps: [['sys', 'Nothing sent: they’re a customer now'], E] },
+      { label: 'No', steps: [['email', '“Want a quick look at BuilderPro?” or “Your BuilderPro walkthrough”<br><span class="wa-q">What BuilderPro does for you, and a button to book 20 minutes.</span>'],
+        ['sms', '“Hi {{first name}}, it’s Narek from BuilderPro. Want me to walk you through it this week?”'],
+        ['wait', '1 day'], { 'if': 'Still no account?', paths: [
+          { label: 'Still no account', steps: [['email', '“Still want that walkthrough?”'], ['sms', '“Still want that BuilderPro walkthrough? Takes 20 min.”'], E] },
+          { label: 'Signed up', steps: [E] }] }] }] }] };
+  ADD.H2 = { triggers: [['bp', 'A new BuilderPro account is made (sign-up)']], settings: HS, steps: [
+    ['email', '“Welcome to BuilderPro”<br><span class="wa-q">The 3 things that matter most this week: publish Lisa, add a project, invite the crew.</span>'], ['sms', '“Your account is ready: builderpro-os.com/app”'],
+    { 'if': 'Card added at checkout?', paths: [
+      { label: 'No card yet', when: 'After 1 hour', steps: [['email', '“Finish starting your free trial”, with the checkout button'], E] },
+      { label: 'Card added', steps: [E] }] },
+    ['wait', '2 days'], ['email', '“Quick wins for your first week”<br><span class="wa-q">Only what they haven’t done yet: publish Lisa, first project, invite the crew.</span>'],
+    ['wait', '1 day'], ['alert', 'Task for you in Support: “Call {{name}}: how’s setup going?” with what they still haven’t done', 'Task for you'],
+    ['wait', '2 days'], ['email', '“Put BuilderPro on your phone” (Add to Home Screen)'], E] };
+  ADD.H3 = { triggers: [['date', '3 days before the trial ends']], settings: HS, steps: [
+    { 'if': 'Card on file?', paths: [
+      { label: 'Card on file', steps: [['email', '“Your trial ends in 3 days. You keep everything when it switches to your plan.”'], E] },
+      { label: 'No card', steps: [['email', '“Your trial ends {{date}}. Add a card to keep your account.”'], E] }] },
+    ['wait', '2 days'], ['email', '“Last day of your trial tomorrow. Anything I can help with?”'], ['sms', 'Same, by text'], E] };
+  ADD.H4 = { triggers: [['bp', 'Their plan is paid (Stripe)']], settings: HS, steps: [
+    ['email', '“Thanks for choosing BuilderPro”<br><span class="wa-q">Reply any time and you’ll get a real person.</span>'],
+    ['wait', '30 days'], ['email', '“How’s BuilderPro working for you?” + ask them to tell another contractor'], ['sms', 'Same, by text'], E] };
+  ADD.H5 = { triggers: [['bp', 'Their card payment fails (Stripe)']], settings: HS, steps: [
+    ['email', '“Your payment didn’t go through”, with an Update my card button'],
+    ['wait', '3 days'], { 'if': 'Still failing?', paths: [
+      { label: 'Fixed', steps: [['sys', 'Stops: their status is back to paid'], E] },
+      { label: 'Still failing', steps: [['email', '“Your card still needs updating”'], ['sms', 'Same, by text'], ['wait', '4 more days'],
+        ['email', '“Please update your card”'], ['alert', 'Task for you in Support: “Call {{name}} about payment”', 'Task for you'], E] }] }] };
+  ADD.H6 = { triggers: [['bp', 'They cancel their plan']], settings: HS, steps: [
+    ['email', '“One quick question: what made you cancel?” (they reply)'],
+    ['wait', '30 days'], ['email', '“We’ve added a lot since you left”, with a walkthrough button'], ['sms', 'Same, by text'],
+    ['wait', '30 more days'], ['email', '“Still open to a quick look?” (last one)'], E] };
+  ADD.H7 = { triggers: [['date', 'They haven’t opened BuilderPro in 7 days (trial or paid)']], settings: HS, steps: [
+    ['email', '“Want help getting set up?”, with a button to book 15 minutes'], ['sms', 'Same, by text'],
+    ['sys', 'Once per absence: opening BuilderPro again resets it'], E] };
 })();

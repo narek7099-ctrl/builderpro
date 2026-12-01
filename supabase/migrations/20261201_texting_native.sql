@@ -78,7 +78,7 @@ do $$ begin
   if not exists (select 1 from cron.job where jobname = 'bp-texting') then
     perform cron.schedule('bp-texting', '* * * * *', $c$
       select net.http_post(
-        url := 'https://ttzwzouhiwdwamuimhpo.supabase.co/functions/v1/texting',
+        url := 'https://ttzwzouhiwdwamuimhpo.supabase.co/functions/v1/inbox',  -- was /texting, fixed in 20261201_house_automations.sql
         body := '{"op":"flush"}'::jsonb,
         headers := jsonb_build_object('Content-Type','application/json','x-cron-key',(select value from public.ai_config where key='cron_key'))
       ) where exists (select 1 from public.text_outbox where status = 'queued' and send_at <= now())

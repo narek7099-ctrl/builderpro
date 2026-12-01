@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <script src="portal/errors.js?v=20261118c"></script>
-<script src="portal/autoflows.js?v=20261201p1"></script>
-<script src="portal/automations.js?v=20261201p1"></script>
+<script src="portal/autoflows.js?v=20261201h1"></script>
+<script src="portal/automations.js?v=20261201h1"></script>
 <title>Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap"><link rel="icon" href="assets/brand/logo-mark-64.png">
@@ -166,6 +166,8 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 /* ---- App errors ---- */
 .ef{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 12px}
 /* Automations tab: laid out like HighLevel's Workflows list (folders, Published / Draft, enrolled counts) */
+.wf-who{margin:0 0 14px !important}
+@media (max-width:720px){.wf-own th:nth-child(n+3):not(:last-child),.wf-own td:nth-child(n+3):not(:last-child){display:none}.wf-own .nm small{max-width:none}}
 .wf-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.wf-bar input{max-width:280px;border-radius:999px;padding:8px 14px}
 .wf{width:100%;border-collapse:collapse;font-size:13.5px}.wf th{white-space:nowrap;background:var(--card2);position:sticky;top:0}
 .wf td{border-bottom:1px solid var(--line);vertical-align:middle}.wf tr.r{cursor:pointer}.wf tr.r:hover td{background:var(--bg2)}
@@ -524,7 +526,7 @@ async function viewAccounts(){
     var left=Math.ceil((Date.parse(x.trial_ends_at)-Date.now())/864e5);
     return '<tr><td><b>'+esc(x.business)+'</b></td><td>'+esc(x.full_name)+'<div class="muted" style="font-size:12px">'+esc(x.email)+(x.phone?' · '+esc(x.phone):'')+'</div></td><td>'+esc(({foundation:'Foundation',os:'BuilderPro OS',enterprise:'Enterprise'})[x.plan]||x.plan||'-')+(x.price_monthly?'<div class="muted" style="font-size:12px">$'+x.price_monthly+'/mo</div>':'')+'</td><td>'+esc(x.trade||'-')+'</td>'
       +'<td>'+esc(x.status)+(x.status==='trial'?'<div class="muted" style="font-size:12px">'+(left>0?left+' days left':'ended')+'</div>':'')+'</td>'
-      +'<td title="'+esc((x.setup_log||[]).join('\n'))+'">'+({onboarded:'<span class="st ok"><i class="ti ti-circle-check"></i>Set up by AI</span>',onboarding:'<span class="st warn"><i class="ti ti-loader-2"></i>Builder working</span>',failed:'<span class="st bad"><i class="ti ti-alert-triangle"></i>Failed, sent to Support</span>'+setupWhy(x)+' <button class="btn" style="padding:2px 8px;font-size:12px" onclick="retrySetup(\''+esc(x.user_id)+'\',this)">Retry setup</button>',built:'<span class="st ok"><i class="ti ti-check"></i>GHL built</span>'}[x.onboard_state]||(x.ghl_location_id?'<span class="st ok"><i class="ti ti-check"></i>GHL built</span>':x.onboard_state==='done'?'<span class="st off">No HighLevel yet</span>':'<span class="st off">Building</span>'))+'</td>'
+      +'<td title="'+esc((x.setup_log||[]).join('\n'))+'">'+({ready:'<span class="st ok"><i class="ti ti-circle-check"></i>Set up</span>',onboarded:'<span class="st ok"><i class="ti ti-circle-check"></i>Set up by AI</span>',onboarding:'<span class="st warn"><i class="ti ti-loader-2"></i>Builder working</span>',failed:'<span class="st bad"><i class="ti ti-alert-triangle"></i>Failed, sent to Support</span>'+setupWhy(x)+' <button class="btn" style="padding:2px 8px;font-size:12px" onclick="retrySetup(\''+esc(x.user_id)+'\',this)">Retry setup</button>',built:'<span class="st ok"><i class="ti ti-check"></i>GHL built</span>'}[x.onboard_state]||(x.ghl_location_id?'<span class="st ok"><i class="ti ti-check"></i>GHL built</span>':x.onboard_state==='done'?'<span class="st ok"><i class="ti ti-check"></i>Set up</span>':'<span class="st off">Building</span>'))+'</td>'
       +'<td>'+(x.ghl_key?'<span class="st ok"><i class="ti ti-key"></i>Saved</span> <button class="btn" style="padding:2px 8px;font-size:12px" onclick="ghlKey(\''+esc(x.user_id)+'\',\''+esc(x.ghl_location_id||'')+'\',\''+esc(x.business)+'\')">Replace</button>':'<button class="btn" style="padding:4px 10px;font-size:12px" onclick="ghlKey(\''+esc(x.user_id)+'\',\''+esc(x.ghl_location_id||'')+'\',\''+esc(x.business)+'\')"><i class="ti ti-key"></i> Add key</button>')+'</td>'
       +'<td class="muted">'+esc(String(x.created_at).slice(0,10))+'</td></tr>'}).join('')+'</tbody></table>':'<span class="muted">No accounts yet. They appear here when contractors start a free trial on the website.</span>';
 }
@@ -717,12 +719,46 @@ async function viewErrors(){
 async function errSet(id,st){ var r=await call('app-errors',{op:'set',id:id,status:st}); if(r.ok===false)alert(r.error||'Failed'); countErrors(); viewErrors(); }
 
 /* ---------- Automations (HighLevel-style workflow list) ---------- */
-var AUTO={f:'all',q:'',shut:{},open:'',d:null};
+var AUTO={f:'all',q:'',shut:{},open:'',d:null,who:'bp',h:null};
+/* BuilderPro's own automations (functions/house): for our customers, the contractors. W1-W7 used to be HighLevel workflows */
+var HOUSE=[
+  {id:'H1',key:'house_demo',crm:'W1',name:'Unfinished sign-ups and walkthroughs',say:'Started signing up or asked for a walkthrough and has no account after 45 minutes: an email, then a reminder the next day.'},
+  {id:'H2',key:'house_trial',crm:'W2',name:'New account: welcome and setup help',say:'Welcome email, a nudge if the card step wasn\u2019t finished, quick wins on day 2, a call task for you on day 3, a phone tip on day 5.'},
+  {id:'H3',key:'house_trial_ending',crm:'W3',name:'Trial ending',say:'3 days and 1 day before the trial ends. Without a card on file, it asks them to add one.'},
+  {id:'H4',key:'house_paid',crm:'W4',name:'Paid: thank you, then a referral ask',say:'A thank-you when they start paying, and 30 days later a referral ask.'},
+  {id:'H5',key:'house_payment_failed',crm:'W5',name:'Card payment failed',say:'Day 0, 3 and 7 to update the card, then a call task for you.'},
+  {id:'H6',key:'house_cancelled',crm:'W6',name:'Cancelled: why, then win-back',say:'Asks why they cancelled, then what\u2019s new at 30 and 60 days.'},
+  {id:'H7',key:'house_inactive',crm:'W7',name:'Not using BuilderPro',say:'Hasn\u2019t opened BuilderPro in 7 days: an offer to set it up together.'}];
+function houseCat(){ var on=(AUTO.h&&AUTO.h.on)||{}; return HOUSE.map(function(x){ return {id:x.id,name:x.name,group:'BuilderPro\u2019s own',key:x.key,status:on[x.key]?'on':'off',since:on[x.key]||'',say:x.say,crm:x.crm+' (was in HighLevel)',plan:'',dflt:false,own:true}; }); }
+function whoBar(){ return '<div class="ef wf-who"><div class="seg">'+[['bp','Contractors\u2019 automations'],['own','BuilderPro\u2019s own']].map(function(x){return '<button class="'+(AUTO.who===x[0]?'on':'')+'" onclick="AUTO.who=\''+x[0]+'\';drawAutos()">'+x[1]+'</button>';}).join('')+'</div></div>'; }
+function drawHouse(){
+  var cat=houseCat(), st=autoStats(), hs=AUTO.h||{};
+  var on=cat.filter(function(w){return w.status==='on';}).length, week=cat.reduce(function(t,w){return t+(+((st.R[w.key]||{}).week)||0);},0);
+  var kpi=function(l,v){ return '<div class="kpi"><div class="l">'+l+'</div><div class="v">'+v+'</div></div>'; };
+  var h=whoBar()+'<div class="kpis">'+kpi('On',on+'<span class="muted" style="font-size:15px;font-weight:500"> of '+cat.length+'</span>')+kpi('Ran in the last 7 days',week)
+    +kpi('Email',hs.mail?'Working':'Not set up')+kpi('Texts','<span style="font-size:15px">'+(hs.number?'From '+esc(hs.number):'Once BuilderPro\u2019s number is live')+'</span>')+'</div>';
+  if(!AUTO.h) h+='<div class="card muted" style="margin-bottom:12px">Couldn\u2019t load the switches. Press Refresh.</div>';
+  h+='<div class="card tw" style="padding:0"><table class="wf wf-own"><thead><tr><th>Name</th><th>Status</th><th>Sends</th><th class="num">Last 7 days</th><th class="num">Total runs</th><th class="num">Last run</th><th></th></tr></thead><tbody>'
+    +cat.map(function(w){ var R=st.R[w.key], isOn=w.status==='on';
+      return '<tr class="r" onclick="autoOpen(\''+w.id+'\')" title="Open the workflow"><td class="nm"><b>'+esc(w.name)+'</b><small>'+esc(w.say)+'</small></td><td>'+autoStatPill(w)+'</td>'
+        +'<td class="wft"><i class="ti ti-mail"></i>Email'+(hs.number?' + text':'')+'</td><td class="num">'+(R?(+R.week||0):'<span class="mut">0</span>')+'</td><td class="num">'+(R?(+R.total||0):'<span class="mut">0</span>')+'</td>'
+        +'<td class="num mut">'+(R&&R.last_at?ago(R.last_at):'\u2014')+'</td><td class="num"><button class="btn sm" onclick="event.stopPropagation();houseSet(\''+w.key+'\','+(!isOn)+')">'+(isOn?'Turn off':'Turn on')+'</button></td></tr>'; }).join('')
+    +'</tbody></table></div>'
+    +'<p class="muted" style="font-size:12.5px;margin:10px 2px 0;max-width:80ch">These go to BuilderPro\u2019s own customers: the contractors who sign up. Each one only acts on what happens after you switch it on, so turning one on never emails old accounts about old news. Replies go to support@builderpro-os.com.</p>';
+  el('au').innerHTML=h;
+}
+async function houseSet(key,on){
+  if(on&&!confirm('Turn this on? From now on it emails BuilderPro customers when this happens (and texts them once BuilderPro\u2019s number is live).'))return;
+  var r=await call('house',{op:'set',key:key,on:on});
+  if(!r||r.ok===false){ alert((r&&r.error)||'That didn\u2019t save.'); return; }
+  AUTO.h=AUTO.h||{}; AUTO.h.on=r.on; if(WFB.id) drawBuilder(); else drawAutos();
+}
 async function viewAutos(){
   el('view').innerHTML='<h2>Automations</h2><div class="muted" style="margin:-6px 0 14px">Every automation in BuilderPro, which ones are live, and how they ran across all accounts. They run inside BuilderPro every 5 minutes, not in HighLevel.</div><div id="au">Loading…</div>';
   var r=await call('automations-report',{op:'report'});
   if(!r||r.ok===false){ el('au').innerHTML='<div class="card muted">Could not load: '+esc((r&&r.error)||'')+'</div>'; return; }
-  AUTO.d=r; WFB.id=''; el('view').classList.remove('wfb-on'); drawAutos();
+  AUTO.d=r; AUTO.h=await call('house',{op:'status'}).then(function(x){return x&&x.ok?x:null;},function(){return null;});
+  WFB.id=''; el('view').classList.remove('wfb-on'); drawAutos();
 }
 function autoStats(){
   var d=AUTO.d, R={}, S={}; (d.runs||[]).forEach(function(x){R[x.key]=x;}); (d.switches||[]).forEach(function(x){S[x.key]=x;});
@@ -730,12 +766,13 @@ function autoStats(){
 }
 function drawAutos(){
   var d=AUTO.d; if(!d||!el('au'))return;
+  if(AUTO.who==='own'){ drawHouse(); return; }
   var cat=(window.bpAutoCatalog?bpAutoCatalog():[]), st=autoStats();
   var live=cat.filter(function(w){return w.status==='live'||w.status==='builtin';}).length, wait=cat.filter(function(w){return w.status==='ready'||w.status==='texting';}).length;
   var week=(d.runs||[]).reduce(function(t,x){return t+(+x.week||0);},0);
   var last=(d.cron||[])[0], mins=last?Math.round((Date.now()-Date.parse(last.start_time))/6e4):null, stale=mins===null||mins>12||(last&&last.status!=='succeeded');
   var body=d.last&&d.last.body||{}, errs=(body.errors||[]);
-  var h='<div class="kpis">'
+  var h=whoBar()+'<div class="kpis">'
     +'<div class="kpi"><div class="l">Live in BuilderPro</div><div class="v">'+live+'<span class="muted" style="font-size:15px;font-weight:500"> of '+cat.length+'</span></div></div>'
     +'<div class="kpi"><div class="l">Built, waiting on a business number</div><div class="v">'+wait+'</div></div>'
     +'<div class="kpi"><div class="l">Ran in the last 7 days</div><div class="v">'+week.toLocaleString()+'</div></div>'
@@ -746,7 +783,7 @@ function drawAutos(){
     +'<div class="card tw" style="padding:0"><div id="aut"></div></div>'
     +'<h3 style="font-size:15px;margin:22px 0 8px">Recent activity</h3><div class="card tw" id="aur"></div>';
   el('au').innerHTML=h; drawAutoTable();
-  var SAY={sent:'Sent',skipped:'Skipped',failed:'Didn\u2019t go',later:'Waiting'}, nm={}; cat.forEach(function(w){ if(w.key&&!nm[w.key]) nm[w.key]=w.name; });
+  var SAY={sent:'Sent',skipped:'Skipped',failed:'Didn\u2019t go',later:'Waiting'}, nm={}; cat.forEach(function(w){ if(w.key&&!nm[w.key]) nm[w.key]=w.name; }); houseCat().forEach(function(w){ nm[w.key]='BuilderPro\u2019s own: '+w.name; });
   var rec=d.recent||[];
   el('aur').innerHTML=rec.length?'<table class="wf"><thead><tr><th>Automation</th><th>What happened</th><th class="num">When</th></tr></thead><tbody>'+rec.map(function(x){
     return '<tr><td><b>'+esc(nm[x.key]||x.key)+'</b></td><td>'+(x.status==='failed'?'<span class="warnn">'+SAY[x.status]+'</span>':esc(SAY[x.status]||x.status))+' · '+(x.channel==='alert'?'alert to the contractor':x.channel==='text'?'text to the customer':x.channel==='tag'?'contact tagged':'email to the customer')+(x.detail?' <span class="mut">· '+esc(x.detail)+'</span>':'')+'</td><td class="num mut">'+ago(x.created_at)+'</td></tr>';
@@ -789,14 +826,14 @@ function drawAutoTable(){
    Top bar (back, name, status), Builder / Execution logs / Settings tabs, and the
    flow on a dotted canvas you can drag around and zoom. Drawn by portal/automations.js. */
 var WFB={id:'',tab:'build',z:1};
-function autoStatPill(w){ if(w.status==='builtin')return '<span class="wfs blt">Built in</span>'; if(w.status==='live')return '<span class="wfs pub">Published</span>'; if(w.status==='ready')return '<span class="wfs rdy">Ready · needs number</span>'; return '<span class="wfs drf">Draft</span>'; }
+function autoStatPill(w){ if(w.own)return w.status==='on'?'<span class="wfs pub">On</span>':'<span class="wfs drf">Off</span>'; if(w.status==='builtin')return '<span class="wfs blt">Built in</span>'; if(w.status==='live')return '<span class="wfs pub">Published</span>'; if(w.status==='ready')return '<span class="wfs rdy">Ready · needs number</span>'; return '<span class="wfs drf">Draft</span>'; }
 function autoOpen(id){ WFB.id=id; WFB.tab='build'; WFB.z=1; drawBuilder(); window.scrollTo(0,0); }
 function autoClose(){ WFB.id=''; el('view').classList.remove('wfb-on'); drawAutos(); }
 function drawBuilder(){
-  var cat=(window.bpAutoCatalog?bpAutoCatalog():[]), w=cat.filter(function(x){return x.id===WFB.id;})[0], f=window.bpAutoFlow?bpAutoFlow(WFB.id):null;
+  var own=/^H\d$/.test(WFB.id), cat=own?houseCat():(window.bpAutoCatalog?bpAutoCatalog():[]), w=cat.filter(function(x){return x.id===WFB.id;})[0], f=window.bpAutoFlow?bpAutoFlow(WFB.id):null;
   if(!w||!f||!el('au')){ autoClose(); return; }
   var st=autoStats(), R=w.key?st.R[w.key]:null, S=w.key?st.S[w.key]:null;
-  var on=w.key?(w.dflt?Math.max(0,st.N-((S&&S.off_n)||0)):((S&&S.on_n)||0)):null;
+  var on=w.key&&!own?(w.dflt?Math.max(0,st.N-((S&&S.off_n)||0)):((S&&S.on_n)||0)):null;
   var i=cat.indexOf(w), prev=cat[i-1], next=cat[i+1];
   var tab=function(k,t,n){ return '<button class="'+(WFB.tab===k?'on':'')+'" onclick="WFB.tab=\''+k+'\';drawBuilder()">'+t+(n!=null?'<span>'+n+'</span>':'')+'</button>'; };
   var runs=(AUTO.d&&AUTO.d.recent||[]).filter(function(x){return w.key&&x.key===w.key;});
@@ -806,7 +843,7 @@ function drawBuilder(){
     +'<div class="wfb-tabs">'+tab('build','Builder')+tab('logs','Execution logs',R?(+R.total||0):0)+tab('set','Settings')+'</div>'
     +'<div class="wfb-nav"><button class="btn sm" '+(prev?'onclick="autoOpen(\''+prev.id+'\')"':'disabled')+' title="Previous workflow"><i class="ti ti-chevron-left"></i></button><button class="btn sm" '+(next?'onclick="autoOpen(\''+next.id+'\')"':'disabled')+' title="Next workflow"><i class="ti ti-chevron-right"></i></button></div></div>';
   if(WFB.tab==='build'){
-    h+='<div class="wfb-sum"><span class="wfb-say">'+esc(w.say)+'</span><span class="wfb-k">'+(on===null?'Runs for every account':'On for <b>'+on+'</b> of '+st.N+' accounts')+' · <b>'+(R?(+R.week||0):0)+'</b> runs this week</span></div>'
+    h+='<div class="wfb-sum"><span class="wfb-say">'+esc(w.say)+'</span><span class="wfb-k">'+(own?(w.status==='on'?'On since '+esc(new Date(w.since).toLocaleDateString('en-US',{month:'short',day:'numeric'})):'Off')+' <button class="btn sm" style="margin-left:6px" onclick="houseSet(\''+w.key+'\','+(w.status!=='on')+')">'+(w.status==='on'?'Turn off':'Turn on')+'</button>':on===null?'Runs for every account':'On for <b>'+on+'</b> of '+st.N+' accounts')+' · <b>'+(R?(+R.week||0):0)+'</b> runs this week</span></div>'
       +'<div class="wfb-wrap"><div class="wfb-cv" id="wfbCv"><div class="wfb-zs" id="wfbZs" style="zoom:'+WFB.z+'">'+f.stage+'</div></div>'
       +'<div class="wfb-zoom"><button onclick="wfbZoom(.1)" title="Zoom in"><i class="ti ti-plus"></i></button><span id="wfbZp">'+Math.round(WFB.z*100)+'%</span><button onclick="wfbZoom(-.1)" title="Zoom out"><i class="ti ti-minus"></i></button><button onclick="wfbZoom(0)" title="Fit"><i class="ti ti-arrows-maximize"></i></button></div>'
       +'<div class="wfb-leg wa-leg">'+f.legend+'</div></div>';
@@ -814,17 +851,19 @@ function drawBuilder(){
     var SAY={sent:'Sent',skipped:'Skipped',failed:'Didn’t go',later:'Waiting'};
     h+='<div class="kpis" style="margin-top:14px"><div class="kpi"><div class="l">Total runs</div><div class="v">'+(R?(+R.total||0):0)+'</div></div><div class="kpi"><div class="l">Sent</div><div class="v">'+(R?(+R.sent||0):0)+'</div></div><div class="kpi"><div class="l">Skipped</div><div class="v">'+(R?(+R.skipped||0):0)+'</div></div><div class="kpi"><div class="l">Didn’t go</div><div class="v">'+(R?(+R.failed||0):0)+'</div></div></div>'
       +'<div class="card tw" style="padding:0">'+(runs.length?'<table class="wf"><thead><tr><th>What happened</th><th>To</th><th class="num">When</th></tr></thead><tbody>'+runs.map(function(x){
-        return '<tr><td>'+(x.status==='failed'?'<span class="warnn">'+SAY[x.status]+'</span>':esc(SAY[x.status]||x.status))+(x.detail?' <span class="mut">· '+esc(x.detail)+'</span>':'')+'</td><td>'+(x.channel==='alert'?'Alert to the contractor':x.channel==='text'?'Text to the customer':x.channel==='tag'?'Contact tagged':'Email to the customer')+'</td><td class="num mut">'+ago(x.created_at)+'</td></tr>';
+        return '<tr><td>'+(x.status==='failed'?'<span class="warnn">'+SAY[x.status]+'</span>':esc(SAY[x.status]||x.status))+(x.detail?' <span class="mut">· '+esc(x.detail)+'</span>':'')+'</td><td>'+(x.channel==='alert'?(own?'Task for you in Support':'Alert to the contractor'):x.channel==='text'?'Text to the customer':x.channel==='tag'?'Contact tagged':(own?'Email to the contractor':'Email to the customer'))+'</td><td class="num mut">'+ago(x.created_at)+'</td></tr>';
       }).join('')+'</tbody></table>':'<div class="muted" style="padding:16px">'+(w.key?'No runs in the recent activity yet.':w.status==='builtin'?'This one runs inside the app, so it has no run log.':'Switches on once business texting is approved.')+'</div>')+'</div>';
   } else {
     var row=function(l,v){ return '<div class="wfb-row"><span>'+l+'</span><div>'+v+'</div></div>'; };
     h+='<div class="card wfb-set">'
       +row('Status',autoStatPill(w))
-      +row('Starts',w.key?(w.dflt?'On for every account unless they switch it off':'Off until an account switches it on'):'Always on')
+      +(own?row('Switch',(w.status==='on'?'On since '+esc(new Date(w.since).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})):'Off')+' <button class="btn sm" style="margin-left:8px" onclick="houseSet(\''+w.key+'\','+(w.status!=='on')+')">'+(w.status==='on'?'Turn off':'Turn on')+'</button>')
+        +row('Goes to','BuilderPro\u2019s own customers (contractors). Replies go to support@builderpro-os.com')
+      :row('Starts',w.key?(w.dflt?'On for every account unless they switch it off':'Off until an account switches it on'):'Always on')
       +row('Accounts on',on===null?'Every account':on+' of '+st.N)
-      +row('Plan',esc(w.plan||'All'))
+      +row('Plan',esc(w.plan||'All')))
       +row('Workflow settings',f.settings.map(function(x){return '<span class="wa-pill">'+x+'</span>';}).join(' '))
-      +row('In the HighLevel snapshot',esc(w.crm)+' <span class="mut">('+esc(w.id)+')</span>')
+      +row(own?'Was in HighLevel as':'In the HighLevel snapshot',esc(w.crm)+' <span class="mut">('+esc(w.id)+')</span>')
       +(w.key?row('Switch name','<code>'+esc(w.key)+'</code>'):'')
       +'</div>';
   }

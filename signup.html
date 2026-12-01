@@ -339,14 +339,16 @@ async function submit(){
 /* after Stripe: show the build finishing, then send them into their portal */
 async function done(){
   $('stepper').innerHTML='';$('shell').classList.add('wide');
-  $('view').innerHTML='<div class="panel"><h1>You are in. We are setting everything up.</h1><p class="sub">This takes about a minute. You can open BuilderPro now; anything still running finishes in the background.</p><ul class="steps" id="stp"></ul><div class="nav"><a class="btn pri" href="app.html?portal=1" style="text-decoration:none">Open my BuilderPro</a></div></div>';
-  var tick=async function(){
+  $('view').innerHTML='<div class="panel"><h1>You are in. We are setting everything up.</h1><p class="sub">This takes a few seconds. You can open BuilderPro now; anything still running finishes in the background.</p><ul class="steps" id="stp"></ul><div class="nav"><a class="btn pri" href="app.html?portal=1" style="text-decoration:none">Open my BuilderPro</a></div></div>';
+  var tries=0, tick=async function(){
     var a=null; try{ if(SB){ var r=await SB.from('accounts').select('status,ghl_location_id,onboard_state,setup_log,checkout_url').maybeSingle(); a=r.data; } }catch(e){}
     var log=(a&&a.setup_log||[]).join(' ');
-    var items=[['Your BuilderPro login and settings',!!a],['Your BuilderPro workspace',!!(a&&a.ghl_location_id)],['Business details and booking calendar',/details filled/i.test(log)],['Your AI receptionist',/receptionist/i.test(log)],['Final check by our Builder team',a&&a.onboard_state==='onboarded']];
+    /* BuilderPro sets the account up itself (2026-12-01); no HighLevel step */
+    var ready=!!(a&&/^(ready|onboarded|built|done)$/.test(a.onboard_state||''));
+    var items=[['Your BuilderPro login and account',!!a],['Settings filled in from your answers',/settings filled/i.test(log)||ready],['Lisa, your AI receptionist',/set up with|receptionist/i.test(log)||ready],['Calendar, estimates, invoices and automations',/automations ready/i.test(log)||ready],['All set',ready]];
     var first=true; $('stp').innerHTML=items.map(function(x){var c=x[1]?'done':(first?(first=false,'run'):'');return '<li class="'+c+'"><i></i>'+x[0]+'</li>'}).join('');
     if(a&&a.status==='checkout'&&a.checkout_url&&!$('payag')){ $('stp').insertAdjacentHTML('afterend','<div class="note" id="payag">Your card is not on file yet. <a href="'+esc(a.checkout_url)+'">Finish checkout</a> to keep your trial.</div>'); }
-    if(!(a&&a.onboard_state==='onboarded'))setTimeout(tick,4000);
+    if(!ready&&(tries=(tries||0)+1)<60)setTimeout(tick,4000);
   }; tick();
 }
 async function payAgain(){
