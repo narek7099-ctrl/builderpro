@@ -576,6 +576,12 @@
     var qi = document.getElementById('wl-q'); if (qi) qi.oninput = function () { S.q = qi.value; var at = qi.selectionStart; renderList(); var n = document.getElementById('wl-q'); if (n) { n.focus(); n.setSelectionRange(at, at); } };
     if (window.bpSpin) bpSpin(false);
   }
+  /* the flow itself: triggers on top, joined into one line, then every step */
+  function stageHtml(x) {
+    var n = x.triggers.length, W = n * 232 - 12;
+    var merge = n > 1 ? '<div class="wa-merge"><svg viewBox="0 0 ' + W + ' 28" preserveAspectRatio="none" style="width:' + W + 'px">' + x.triggers.map(function (_, i) { var X = i * 232 + 110, c = W / 2; return '<path d="M' + X + ' 0 C' + X + ' 14 ' + c + ' 14 ' + c + ' 28" fill="none" stroke="#c3cbd6" stroke-width="2"/>'; }).join('') + '</svg></div>' : '<div class="wa-ln" style="height:20px"></div>';
+    return '<div class="wa-stage"><div class="wa-trigs">' + x.triggers.map(trigHTML).join('') + '</div>' + merge + seq(x.steps) + '</div>';
+  }
   function render() {
     if (S.mode !== 'builder') return renderList();
     var area = document.getElementById('bpxViewArea'); if (!area) return;
@@ -612,8 +618,6 @@
     if (st === 'new') note = '<div class="wa-note newn">Added in ' + PLANS[S.plan].name + '.</div>';
     else if (st === 'chg') note = '<div class="wa-note"><b>Upgraded in ' + PLANS[S.plan].name + ':</b> ' + x.change + '</div>';
     
-    var n = x.triggers.length, W = n * 232 - 12;
-    var merge = n > 1 ? '<div class="wa-merge"><svg viewBox="0 0 ' + W + ' 28" preserveAspectRatio="none" style="width:' + W + 'px">' + x.triggers.map(function (_, i) { var X = i * 232 + 110, c = W / 2; return '<path d="M' + X + ' 0 C' + X + ' 14 ' + c + ' 14 ' + c + ' 28" fill="none" stroke="#c3cbd6" stroke-width="2"/>'; }).join('') + '</svg></div>' : '<div class="wa-ln" style="height:20px"></div>';
     var ch = chip(w);
     if (ch[2]) note = '<div class="wa-note' + (ch[1] === 'warn' ? ' warn' : ' soft') + '">' + ch[2] + '</div>' + note;
     var k = keyOf(w);
@@ -634,7 +638,7 @@
       + (SAY[w.id] ? '<p class="wa-say">' + SAY[w.id] + '</p>' : '') + note + '</div>'
       + '<div class="wa-flow"><div class="wa-flh"><b>Workflow</b><span>Every step, top to bottom</span></div>'
       + '<div class="wa-sets">' + (x.settings || ['Default settings']).map(function (s) { return '<span class="wa-pill">' + s + '</span>'; }).join('') + '</div>'
-      + '<div class="wa-canvas"><div class="wa-stage"><div class="wa-trigs">' + x.triggers.map(trigHTML).join('') + '</div>' + merge + seq(x.steps) + '</div></div>'
+      + '<div class="wa-canvas">' + stageHtml(x) + '</div>'
       + '<div class="wa-leg"><span><i class="wa-msg"></i>Customer message</span><span><i class="wa-contact"></i>Contact / tags</span><span><i class="wa-pipe"></i>Pipeline</span><span><i class="wa-alert"></i>Alert to you</span><span><i class="wa-wait"></i>Wait</span><span><i class="wa-sys"></i>System</span><span><i class="wa-logic"></i>If / else</span></div>'
       + '</div>'
       + '<p class="wa-foot">Customer emails come from BuilderPro in your business name. Texts start once business texting is approved for your number.</p></main></div></div>';
@@ -707,6 +711,14 @@
       var st = k ? (NATIVE[k][2] ? 'ready' : 'live') : BUILTIN[w.id] ? 'builtin' : (TEXT_ONLY[G(w)] || PHONE[w.id] || w.id === '36') ? 'texting' : 'soon';
       return { id: w.id, name: PN(w), crm: w.name, group: GN[G(w)], gn: G(w), key: k, status: st, to: k ? NATIVE[k][0] : '', dflt: k ? !!NATIVE[k][1] : false, say: SAY[w.id] || BUILTIN[w.id] || '', plan: (PLANS[w.from] || {}).name || '' };
     });
+  };
+
+  /* one workflow drawn on its canvas, for the Command Center's workflow builder view */
+  window.bpAutoFlow = function (id) {
+    var w = WF.filter(function (x) { return x.id === id; })[0]; if (!w) return null;
+    var x = (window.BP_AUTOFLOWS || {})[w.id] || variant(w);
+    return { stage: stageHtml(x), settings: x.settings || [], triggers: x.triggers.length,
+      legend: '<span><i class="wa-msg"></i>Customer message</span><span><i class="wa-contact"></i>Contact / tags</span><span><i class="wa-pipe"></i>Pipeline</span><span><i class="wa-alert"></i>Alert</span><span><i class="wa-wait"></i>Wait</span><span><i class="wa-sys"></i>System</span><span><i class="wa-logic"></i>If / else</span>' };
   };
 
   var css2 = document.createElement('style');
