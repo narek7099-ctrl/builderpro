@@ -382,7 +382,9 @@ async function viewTeam(){
     +'<div class="scrim" id="scr" onclick="closeDr()"></div><div class="drawer" id="dr"><div class="hd"><b id="drT"></b><select id="drTh" onchange="openThread(this.value||null)"></select><button class="xbtn" aria-label="Close" onclick="closeDr()"><i class="ti ti-x"></i></button></div>'
     +'<div class="sps" id="sps" hidden></div><div class="msgs" id="msgs"></div><div class="compose"><textarea id="inp" placeholder="Message…" onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){event.preventDefault();send()}"></textarea><button class="btn pri" id="sendb" onclick="send()">Send</button></div></div>';
   drawBoard();
-  var r=await api({op:'status'}); STATUS=r.data||{}; CONNS=r.connections||[]; SPECS=r.specialists||[]; SPECST=r.specs||{}; SPEND=r.spend||null; TASKS=r.tasks||{}; SHIFTS=r.shifts_on!==false; el('shOn').checked=SHIFTS; drawBoard();
+  var r=await api({op:'status'}); STATUS=r.data||{}; CONNS=r.connections||[]; SPECS=r.specialists||[]; SPECST=r.specs||{}; SPEND=r.spend||null; TASKS=r.tasks||{}; SHIFTS=r.shifts_on!==false;
+  /* you may have moved to another tab while this loaded */
+  var sh=el('shOn'); if(sh) sh.checked=SHIFTS; if(TAB==='team'&&el('bd')) drawBoard();
 }
 function fitBoard(){
   var bd=el('bd'); if(!bd)return; var box=bd.parentElement, w=box.clientWidth, sc=Math.min(1,w/1120);
