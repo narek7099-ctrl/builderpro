@@ -576,3 +576,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-01 mail-check lists email secret names: restore to 65938f7
 - 2026-12-01 Lisa by text (Claude) + Test Lisa chat: restore to 338ba49
 - 2026-12-01 Texting automations, native inbox (Texts/Email), Lisa close-outs: restore to 4eb442d
+- 2026-12-01 Texts: Lisa/team bar in the open conversation: restore to 81a6ddb
