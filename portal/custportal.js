@@ -154,6 +154,7 @@
             + (j.email ? '<a class="bpx-btn ghost" href="mailto:' + escA(j.email) + '?subject=' + escA(encodeURIComponent('Your project page')) + '&body=' + escA(encodeURIComponent(msg)) + '"><span class="ms">mail</span>Email link</a>' : '')
             + '<a class="bpx-btn ghost" href="' + escA(url) + '" target="_blank" rel="noopener"><span class="ms">visibility</span>Preview</a></div>' : '')
           + '<div class="cp-acts sm"><button type="button" class="bpx-rowbtn" onclick="bpCustToggle()">' + (L.enabled ? 'Turn off' : 'Turn on') + '</button><button type="button" class="bpx-rowbtn" onclick="bpCustRegen()">New link</button><span class="bpx-mut">A new link stops the old one working.</span></div>')
+      + autoRow(j, first)
       + '</section>';
     var photos = arr(j.photos), docs = arr(j.docs);
     var shareSec = !L ? '' : '<section class="pjs-sec"><div class="pjs-h">Shared with the homeowner</div>'
@@ -198,6 +199,24 @@
     var pane = h.closest('[data-pj-pane]'); if (pane && !pane.hidden) markRead();
   }
   window.bpCustDraw = draw;
+  /* "Automatic project updates" for this one project (2026-12-01): off = none of the automatic
+     project messages (welcome, schedule, progress, change orders, receipts) go to this homeowner.
+     functions/automations reads job.noAutoMsgs. Invoice reminders are separate. */
+  function autoRow(j, first) {
+    var off = !!j.noAutoMsgs, who = esc(first || 'the homeowner');
+    return '<div class="cp-auto' + (off ? ' off' : '') + '"><span class="ms">' + (off ? 'notifications_off' : 'notifications_active') + '</span>'
+      + '<div><b>Automatic project updates ' + (off ? 'off' : 'on') + '</b><span>' + (off
+        ? 'Nothing automatic goes to ' + who + ' about this project. You can still message them yourself.'
+        : 'The welcome, schedule, progress and payment messages you turned on in Automations go to ' + who + '.') + '</span></div>'
+      + '<button type="button" class="bpx-rowbtn" onclick="bpCustAuto()">' + (off ? 'Turn on' : 'Turn off') + '</button></div>';
+  }
+  window.bpCustAuto = function () {
+    if (!window.bpJobsGet || !window.bpJobsSet) return;
+    var all = bpJobsGet(), j = all.filter(function (x) { return x.id === C.job; })[0]; if (!j) return;
+    if (j.noAutoMsgs) delete j.noAutoMsgs; else j.noAutoMsgs = true;
+    bpJobsSet(all); draw();
+    toast(j.noAutoMsgs ? 'Automatic updates are off for this project.' : 'Automatic updates are on for this project.');
+  };
 
   /* no logo yet: the homeowner's page shows initials. A quiet, dismissible
      pointer to Settings, once per device. */

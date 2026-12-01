@@ -308,7 +308,11 @@ the project is made.
    *When HighLevel is on:* make a test project, mark it scheduled, and check
    the contact's **BP Portal Link** field is filled and the "Job Scheduled"
    text has the link at the end.
-2. **"Your project page" welcome text (OS + Enterprise). TO BUILD.**
+2. **"Your project page" welcome text (OS + Enterprise). DONE IN BUILDERPRO (2026-12-01), no HighLevel needed.**
+   Settings > Automations > "Project page ready: welcome" (off until switched on): email now, text too once
+   the business number is live; per-project "Automatic project updates" switch on the Customer tab
+   (`supabase/functions/automations`, `supabase/migrations/20261201_project_welcome.sql`). The HighLevel
+   version below is only needed if HighLevel ever sends these instead.
    - Code (Claude, when HighLevel is unfrozen): a new event `project_created`
      with tag `bp-project-created` in `supabase/functions/ghl-events`, sent
      once per project when it's first saved, skipped for samples and for jobs
@@ -320,7 +324,9 @@ the project is made.
      your project page for your {{contact.bp_job_name}}: schedule, photos,
      payments and messages in one place. {{contact.bp_portal_link}}"
      Then the same by email, subject "Your {{contact.bp_job_name}} project page".
-3. **No blank links (all workflows that use `{{contact.bp_portal_link}}`). TO BUILD.**
+3. **No blank links (all workflows that use `{{contact.bp_portal_link}}`). DONE IN BUILDERPRO (2026-12-01).**
+   BuilderPro's own project messages make the link when a project has none, and leave the link part out
+   when the contractor turned the link off. The HighLevel If/Else below is only for HighLevel workflows.
    Projects made before 2026-11-27 may have no link. In 30 Job Scheduled, 32
    Crew Arrived, 33 Job Completed, 37 Contract Signed, 38 Phase Done, 41 Change
    Order Waiting and 43 Warranty Info, add an If/Else at the top: if **BP Portal

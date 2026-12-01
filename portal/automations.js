@@ -83,7 +83,7 @@
     '20': [3, 'Job and maintenance visit reminders'],
     '06': [4, 'Remind me to send the estimate'], '07': [4, 'Follow up on a sent estimate'], '08': [4, 'Estimate accepted'],
     '37': [4, 'Contract signed: welcome'], '41': [4, 'Change order waiting on them'],
-    '30': [5, 'Job scheduled'], '31': [5, 'Crew coming tomorrow'], '32': [5, 'Crew arrived'], '38': [5, 'Phase done: progress update'],
+    'P1': [5, 'Project page ready: welcome'], '30': [5, 'Job scheduled'], '31': [5, 'Crew coming tomorrow'], '32': [5, 'Crew arrived'], '38': [5, 'Phase done: progress update'],
     '39': [5, 'Schedule pushed back'], '42': [5, 'Permit inspection date'], '43': [5, 'Warranty info'], '51': [5, 'Move a crew’s later jobs too'],
     '10': [6, 'Invoice paid'], '15': [6, 'Job done: send the final invoice'], '16': [6, 'Chase the final invoice'],
     '34': [6, 'Payment overdue'], '40': [6, 'Payment received: thank you'],
@@ -125,6 +125,7 @@
     '08': 'When a customer accepts an estimate, they get a thank-you and the job moves to won.',
     '37': 'When a contract is signed, the customer gets a welcome with what happens next.',
     '41': 'When a change order is waiting on the customer, they get reminders to approve it.',
+    'P1': 'When you make a project, the homeowner gets their project page link: schedule, photos, payments and messages in one place.',
     '30': 'When a job is scheduled, the customer gets the dates.',
     '31': 'The day before, the customer gets a text that the crew is coming.',
     '32': 'When the crew arrives on site, the customer gets a text.',
@@ -305,6 +306,9 @@
     { id: '22', name: 'Priority Support Request', folder: 5, from: 2, v: [v(2, { triggers: [['tag', 'Tag added: ' + tg('priority-support')]], steps: [['alert', 'Email to BuilderPro support with your business and the contact', 'Internal notification · Email'], ['tagx', tg('priority-support')], E] })] }
     ,
     /* ---------- project automations: BuilderPro sends the event (tag + BP fields), the CRM workflow does the messaging ---------- */
+    { id: 'P1', kind: 'project_created', name: 'Project Page Ready', folder: 6, from: 1, v: [v(1, {
+      triggers: [['bp', 'A project is made']], settings: ['Contact time zone, 8am–8pm'],
+      steps: [['sms', 'Here’s your project page for {{contact.bp_job_name}}: {{contact.bp_portal_link}}'], E] })] },
     { id: '30', kind: 'job_scheduled', name: 'Job Scheduled', folder: 6, from: 1, v: [v(1, {
       triggers: [['bp', 'Tag added: ' + tg('bp-job-scheduled') + ' (a project gets its first day booked, or the start moves)']],
       settings: ['Re-entry on', 'Contact time zone, 8am–8pm'],
@@ -434,7 +438,7 @@
   var NATIVE = {
     over_budget: ['owner', 1], crew_no_show: ['owner', 1], job_stalled: ['owner', 1], materials_not_ready: ['owner', 1], weather_risk: ['owner', 1],
     message_unanswered: ['owner', 1], sub_insurance_expiring: ['owner', 1], payment_overdue: ['owner', 1],
-    job_scheduled: ['customer', 0], visit_tomorrow: ['customer', 0], crew_arrived: ['customer', 0], phase_done: ['customer', 0], schedule_moved: ['customer', 0],
+    project_created: ['customer', 0], job_scheduled: ['customer', 0], visit_tomorrow: ['customer', 0], crew_arrived: ['customer', 0], phase_done: ['customer', 0], schedule_moved: ['customer', 0],
     inspection_scheduled: ['customer', 0], change_order_waiting: ['customer', 0], payment_received: ['customer', 0], contract_signed: ['customer', 0],
     job_completed: ['customer', 0], warranty_followup: ['customer', 0], job_anniversary: ['customer', 0], invoice_overdue: ['customer', 0], estimate_followup: ['customer', 0],
     appt_confirm: ['customer', 0], appt_cancelled: ['customer', 0], appt_noshow: ['customer', 0], appt_followup: ['owner', 1],

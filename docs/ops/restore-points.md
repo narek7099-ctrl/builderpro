@@ -581,3 +581,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-01 Automations page: HighLevel-style workflow list + every flow drawn: restore to e1b5804
 - 2026-12-01 Lisa answers calls + Google Calendar two-way: restore to d62b9c5
 - 2026-12-01 Command Center workflow builder view: restore to 6353c68
+- 2026-12-01 Project page ready welcome + no blank links + per-project updates switch: restore to 02727cd

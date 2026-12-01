@@ -23,6 +23,11 @@
 //      own opener), two follow-ups when they don't answer, the 30-day check-in after
 //      "needs more time", and the storm follow-up to past customers.
 //   Also: when a job is marked done, the final balance invoice (functions/invoices).
+//   Also (2026-12-01): "Project page ready", the welcome email (and text, once the number is
+//   live) when a project is made, with the homeowner's link. Every project update carries a
+//   working link: a project with no link gets one made, and a link the contractor turned off
+//   leaves the link part out. A project with "Automatic project updates" off (job.noAutoMsgs,
+//   the project's Customer tab) gets none of the project messages.
 // Each send is written to automation_runs (the log the Automations page shows),
 // once per thing (unique dedupe), so a run that repeats never sends twice.
 //
@@ -63,6 +68,9 @@ const first = (s: unknown) => clean(s, 80).replace(/\s*\((sample|test|demo)\)\s*
 type Def = { to: "owner" | "customer"; on: boolean; title?: (j: Row, d: Row) => string; body?: (j: Row, d: Row) => string;
   subject?: (j: Row, d: Row, co: Row) => string; text?: (j: Row, d: Row, x: Row) => string; button?: string; priority?: string; sms?: (j: Row, d: Row, co: Row) => string };
 const T = (j: Row) => clean(j.title, 120) || "your project";
+/* the link part of a message: left out when the project has no working link */
+const lk = (x: Row, lead: string, without = "") => x.portal ? ` ${lead}: ${x.portal}` : without;
+const tail = (x: Row) => x.portal ? " " + x.portal : "";
 const N = (j: Row) => clean(j.name, 80).replace(/\s*\((sample|test|demo)\)\s*$/i, "") || "A customer";
 const CATALOG: Record<string, Def> = {
   /* alerts to the contractor */
@@ -77,29 +85,33 @@ const CATALOG: Record<string, Def> = {
 
   /* messages to the customer (off until the contractor turns them on) */
   job_scheduled: { to: "customer", on: false, subject: (j) => `You're on the schedule: ${T(j)}`, button: "See your project",
-    text: (j, d, x) => `Hi ${first(j.name)}, good news: ${T(j)} is on the schedule${dayOf(d.date) ? " to start " + dayOf(d.date) : ""}. You can follow along, see photos and message us on your project page: ${x.portal}` },
+    text: (j, d, x) => `Hi ${first(j.name)}, good news: ${T(j)} is on the schedule${dayOf(d.date) ? " to start " + dayOf(d.date) : ""}.${lk(x, "You can follow along, see photos and message us on your project page")}` },
   visit_tomorrow: { to: "customer", on: false, subject: () => "See you tomorrow", button: "See your project",
-    text: (j, _d, x) => `Hi ${first(j.name)}, a quick reminder that we'll be at ${clean(j.addr, 120) || "your home"} tomorrow${clean(j.sched?.time, 30) ? " (" + clean(j.sched.time, 30) + ")" : ""} for ${T(j)}. Reply to this email if anything changes. ${x.portal}` },
+    text: (j, _d, x) => `Hi ${first(j.name)}, a quick reminder that we'll be at ${clean(j.addr, 120) || "your home"} tomorrow${clean(j.sched?.time, 30) ? " (" + clean(j.sched.time, 30) + ")" : ""} for ${T(j)}. Reply to this email if anything changes.${tail(x)}` },
   crew_arrived: { to: "customer", on: false, subject: () => "Our crew just arrived", button: "See your project",
-    text: (j, _d, x) => `Hi ${first(j.name)}, our crew just arrived at ${clean(j.addr, 120) || "your home"} and is getting started on ${T(j)}. ${x.portal}` },
+    text: (j, _d, x) => `Hi ${first(j.name)}, our crew just arrived at ${clean(j.addr, 120) || "your home"} and is getting started on ${T(j)}.${tail(x)}` },
   phase_done: { to: "customer", on: false, subject: (j) => `Progress update: ${T(j)}`, button: "See your project",
-    text: (j, d, x) => `Hi ${first(j.name)}, progress on ${T(j)}: ${clean(d.phase, 80) || "the next step"} is done.${d.next ? " Next up: " + clean(d.next, 80) + "." : ""} Photos and the schedule are on your project page: ${x.portal}` },
+    text: (j, d, x) => `Hi ${first(j.name)}, progress on ${T(j)}: ${clean(d.phase, 80) || "the next step"} is done.${d.next ? " Next up: " + clean(d.next, 80) + "." : ""}${lk(x, "Photos and the schedule are on your project page")}` },
   schedule_moved: { to: "customer", on: false, subject: (j) => `Schedule update: ${T(j)}`, button: "See your project",
-    text: (j, d, x) => `Hi ${first(j.name)}, a schedule update for ${T(j)}${dayOf(d.date) ? ": the new start date is " + dayOf(d.date) : ""}. Sorry for any trouble, and reply here with any questions. ${x.portal}` },
+    text: (j, d, x) => `Hi ${first(j.name)}, a schedule update for ${T(j)}${dayOf(d.date) ? ": the new start date is " + dayOf(d.date) : ""}. Sorry for any trouble, and reply here with any questions.${tail(x)}` },
   inspection_scheduled: { to: "customer", on: false, subject: () => "Your inspection is scheduled", button: "See your project",
-    text: (j, d, x) => `Hi ${first(j.name)}, the ${clean(d.inspection, 60) || "city"} inspection for ${T(j)} is scheduled${dayOf(d.date) ? " for " + dayOf(d.date) : ""}. Nothing you need to do. ${x.portal}` },
+    text: (j, d, x) => `Hi ${first(j.name)}, the ${clean(d.inspection, 60) || "city"} inspection for ${T(j)} is scheduled${dayOf(d.date) ? " for " + dayOf(d.date) : ""}. Nothing you need to do.${tail(x)}` },
   change_order_waiting: { to: "customer", on: false, subject: (j) => `A change to ${T(j)} needs your OK`, button: "Review the change",
-    text: (j, d, x) => `Hi ${first(j.name)}, there's a change to ${T(j)}${d.amount ? " (" + money(d.amount) + ")" : ""} waiting for your approval. You can review and sign it here: ${x.portal}` },
+    text: (j, d, x) => `Hi ${first(j.name)}, there's a change to ${T(j)}${d.amount ? " (" + money(d.amount) + ")" : ""} waiting for your approval.${lk(x, "You can review and sign it here", " Reply to this email with any questions.")}` },
   payment_received: { to: "customer", on: false, subject: () => "Payment received, thank you", button: "See your project",
-    text: (j, d, x) => `Hi ${first(j.name)}, we received your payment${d.amount ? " of " + money(d.amount) : ""} for ${T(j)}. Thank you! Your receipts and balance are on your project page: ${x.portal}` },
+    text: (j, d, x) => `Hi ${first(j.name)}, we received your payment${d.amount ? " of " + money(d.amount) : ""} for ${T(j)}. Thank you!${lk(x, "Your receipts and balance are on your project page")}` },
   contract_signed: { to: "customer", on: false, subject: () => "Welcome aboard", button: "Open your project page",
-    text: (j, _d, x) => `Hi ${first(j.name)}, thanks for signing! Your project page has your schedule, photos, documents and payments, and you can message us there any time: ${x.portal}` },
+    text: (j, _d, x) => `Hi ${first(j.name)}, thanks for signing!${lk(x, "Your project page has your schedule, photos, documents and payments, and you can message us there any time", " We'll be in touch with next steps.")}` },
   job_completed: { to: "customer", on: false, subject: (j) => `${T(j)} is complete`, button: "Leave a review",
-    text: (j, _d, x) => `Hi ${first(j.name)}, ${T(j)} is complete. Thank you for choosing us! If you have a minute, a quick review means a lot to a small business like ours: ${x.review}` },
+    text: (j, _d, x) => `Hi ${first(j.name)}, ${T(j)} is complete. Thank you for choosing us! If you have a minute, a quick review means a lot to a small business like ours${x.review ? ": " + x.review : "."}` },
   warranty_followup: { to: "customer", on: false, subject: () => "Your warranty information", button: "See your project",
-    text: (j, _d, x) => `Hi ${first(j.name)}, your warranty details for ${T(j)} are saved on your project page. If anything ever needs a look, just reply to this email. ${x.portal}` },
+    text: (j, _d, x) => `Hi ${first(j.name)}, your warranty details for ${T(j)} are saved on your project page. If anything ever needs a look, just reply to this email.${tail(x)}` },
   job_anniversary: { to: "customer", on: false, subject: () => "A year already", button: "See your project",
-    text: (j, _d, x) => `Hi ${first(j.name)}, it's been a year since we finished ${T(j)}. Want us to take a quick look to make sure everything is holding up? Just reply to this email. ${x.portal}` },
+    text: (j, _d, x) => `Hi ${first(j.name)}, it's been a year since we finished ${T(j)}. Want us to take a quick look to make sure everything is holding up? Just reply to this email.${tail(x)}` },
+  /* "Project page ready": when a project is made (OS and Enterprise); email, plus a text once the number is live */
+  project_created: { to: "customer", on: false, subject: (j) => `Your project page: ${T(j)}`, button: "Open your project page",
+    text: (j, _d, x) => `Hi ${first(j.name)}, here's your project page for ${T(j)}: the schedule, photos, payments and messages, all in one place.${tail(x)}`,
+    sms: (j, _d, co) => `Hi ${first(j.name)}, it's ${co.name || "your contractor"}. Here's your project page for ${T(j)}: schedule, photos, payments and messages in one place.` },
   invoice_overdue: { to: "customer", on: false, button: "View & pay invoice" },
   /* appointments (the BuilderPro calendar, inspections) */
   appt_confirm: { to: "customer", on: false, button: "" },
@@ -233,6 +245,11 @@ async function events(out: Row) {
         p_link: ev.job_id ? `activejobs:${ev.job_id}` : "", p_job: ev.job_id || null, p_priority: def.priority || "normal", p_dedupe: "auto:" + ev.id, p_audience: "office" }).catch(() => {});
       await log(ev.owner, ev.kind, ev.job_id, dd, "alert", "sent", "", "");
       out.alerts++;
+    } else if (j.id && j.noAutoMsgs) {
+      await log(ev.owner, ev.kind, ev.job_id, dd, def.sms && ev.kind !== "project_created" ? "text" : "email", "skipped", "", "updates off for this project");
+      out.skipped++;
+    } else if (ev.kind === "project_created") {
+      if (!await welcome(ev, j, a, d, dd, out)) break;   // this run's email budget is used up
     } else if (def.sms) {
       const ph = digits(j.phone);
       if (!j.id || isSample(j)) await log(ev.owner, ev.kind, ev.job_id, dd, "text", "skipped", "", j.id ? "sample job" : "job not found");
@@ -247,7 +264,7 @@ async function events(out: Row) {
       }
     } else {
       if (!j.id || isSample(j)) { await log(ev.owner, ev.kind, ev.job_id, dd, "email", "skipped", "", j.id ? "sample job" : "job not found"); await mark(); out.skipped++; continue; }
-      const tok = a.links[String(j.id)];
+      const tok = await linkOf(ev.owner, a, String(j.id));
       const x = { portal: tok ? `${SITE}#home=${tok}` : "", review: a.co.review || (tok ? `${SITE}#home=${tok}&review=1` : "") };
       const text = def.text!(j, d, x).replace(/\s+$/, "");
       const r = await mail(a.co, clean(j.email, 160), def.subject!(j, d, a.co), text, def.button || "Open");
@@ -257,6 +274,41 @@ async function events(out: Row) {
     }
     await mark();
   }
+}
+
+/* the homeowner's link for a project. None yet (projects from before 2026-11-27): one is made,
+   the same as pressing "Create link". Turned off by the contractor: "" (the message leaves the link out). */
+async function linkOf(owner: string, a: Acct, jobId: string): Promise<string> {
+  if (a.links[jobId]) return a.links[jobId];
+  const have = await rest(`customer_portal_links?owner=eq.${owner}&job_id=eq.${encodeURIComponent(jobId)}&select=token,enabled&limit=1`).catch(() => []);
+  if (have.length) return have[0].enabled ? (a.links[jobId] = String(have[0].token)) : "";
+  const made = await rest("customer_portal_links?on_conflict=owner,job_id", { method: "POST", headers: { Prefer: "return=representation,resolution=ignore-duplicates" },
+    body: JSON.stringify({ owner, job_id: jobId }) }).catch(() => []);
+  return made[0]?.token ? (a.links[jobId] = String(made[0].token)) : "";
+}
+
+/* "Project page ready": the welcome email, and the text once the business number is live.
+   Returns false when this run's email budget is used up (the event waits for the next run). */
+async function welcome(ev: Row, j: Row, a: Acct, d: Row, dd: string, out: Row): Promise<boolean> {
+  const def = CATALOG.project_created, skip = async (why: string) => { await log(ev.owner, ev.kind, ev.job_id, dd, "email", "skipped", "", why); out.skipped++; };
+  if (!j.id || isSample(j)) { await skip(j.id ? "sample job" : "job not found"); return true; }
+  const tok = await linkOf(ev.owner, a, String(j.id));
+  if (!tok) { await skip("the homeowner link is turned off"); return true; }
+  const x = { portal: `${SITE}#home=${tok}` }, email = clean(j.email, 160), ph = digits(j.phone);
+  const canText = a.texts && ph.length === 10;
+  if (!EMAIL.test(email) && !canText) { await skip(a.texts ? "no email or phone" : "no email (texts start once your business number is live)"); return true; }
+  if (EMAIL.test(email) && !await done(ev.owner, dd)) {
+    const r = await mail(a.co, email, def.subject!(j, d, a.co), def.text!(j, d, x), def.button!);
+    if (r.status === "later") return false;
+    await log(ev.owner, ev.kind, ev.job_id, dd, "email", r.status, email, r.detail);
+    out[r.status === "sent" ? "emails" : "skipped"]++;
+  }
+  if (canText && !await done(ev.owner, dd + ":t")) {
+    await queueText(a, ev.owner, ph, `${def.sms!(j, d, a.co)} ${x.portal}`, ev.kind, "auto:" + dd + ":t", "");
+    await log(ev.owner, ev.kind, ev.job_id, dd + ":t", "text", "sent", ph, "");
+    out.texts++;
+  }
+  return true;
 }
 
 /* 2. BuilderPro invoices past due: reminders 1, 4 and 10 days late */
