@@ -1,5 +1,6 @@
 // mail-check — read-only: is BuilderPro's sending domain verified in Resend? (2026-12-01)
 //
+//   POST { op:"test" }     -> one email to delivered@resend.dev (Resend's test inbox): does the domain send?
 //   POST { op:"domains" }  (x-cron-key = ai_config.cron_key, or a Command Center admin)
 //     -> { ok, domains:[{ name, status, region, records:[{ record, name, type, value, priority, status }] }] }
 //
@@ -36,6 +37,15 @@ Deno.serve(async (req) => {
   const names = Object.keys(Deno.env.toObject()).filter((k) => /RESEND|MAIL|SMTP|SENDGRID|POSTMARK/i.test(k)).sort();
   if (!RESEND) return json({ ok: false, error: "RESEND_API_KEY is not set", secret_names: names });
   const h = { Authorization: `Bearer ${RESEND}` };
+  /* { op:"test" }: one email to Resend's own test inbox (delivered@resend.dev, no real person, free).
+     Resend refuses it when the sending domain isn't verified, so this proves the domain works. */
+  let b: Record<string, unknown> = {}; try { b = await req.json(); } catch { /* none */ }
+  if (b.op === "test") {
+    const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { ...h, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: "BuilderPro Check <updates@builderpro-os.com>", to: ["delivered@resend.dev"], subject: "BuilderPro sending check", text: "Sending check." }) });
+    const t = await r.json().catch(() => ({}));
+    return json({ ok: r.ok, status: r.status, id: (t as Record<string, unknown>)?.id ?? "", error: r.ok ? "" : String((t as Record<string, unknown>)?.message ?? "") });
+  }
   const list = await fetch("https://api.resend.com/domains", { headers: h });
   const d = await list.json().catch(() => ({}));
   if (!list.ok) return json({ ok: false, error: `resend ${list.status}: ${String(d?.message ?? "").slice(0, 160)}` });
