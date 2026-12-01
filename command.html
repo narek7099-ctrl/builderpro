@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <script src="portal/errors.js?v=20261118c"></script>
 <script src="portal/autoflows.js?v=20261201v1"></script>
-<script src="portal/automations.js?v=20261201v1"></script>
+<script src="portal/automations.js?v=20261201b1"></script>
 <title>Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap"><link rel="icon" href="assets/brand/logo-mark-64.png">
@@ -179,6 +179,27 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 .wft{font-size:12.5px;white-space:nowrap}.wft i{margin-right:4px;color:var(--mut)}
 .wf tr.dx td{background:#fbfcfe;font-size:13px}.wf tr.dx .rr{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
 .wf .warnn{color:#c98a0b;font-weight:600}
+/* one workflow, like HighLevel's builder */
+.wfb-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:10px 14px}
+.wfb-back{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ink);font-size:18px;cursor:pointer}.wfb-back:hover{background:var(--bg2)}
+.wfb-ttl{min-width:0;flex:1 1 260px}.wfb-crumb{font-size:12px;color:var(--mut)}.wfb-nm{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.wfb-nm b{font-size:17px;font-weight:600}
+.wfb-tabs{display:flex;gap:2px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.wfb-tabs button{background:none;border:0;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;color:var(--mut);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.wfb-tabs button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,21,48,.1)}
+.wfb-tabs button span{font-size:11px;background:var(--line);color:var(--ink);border-radius:999px;padding:0 7px;line-height:17px}
+.wfb-nav{display:flex;gap:6px}
+.wfb-sum{display:flex;justify-content:space-between;align-items:baseline;gap:8px 18px;flex-wrap:wrap;margin:14px 2px 10px;font-size:13.5px}.wfb-say{color:var(--ink);max-width:70ch}.wfb-k{color:var(--mut);white-space:nowrap}.wfb-k b{color:var(--ink)}
+.wfb-on>h2,.wfb-on>.muted{display:none}
+.wfb-wrap{position:relative}
+.wfb-cv{position:relative;height:calc(100vh - 320px);min-height:440px;overflow:auto;border:1px solid var(--line);border-radius:var(--r2);background:#eef1f5;background-image:radial-gradient(#cdd4de 1px,transparent 1px);background-size:18px 18px;cursor:grab;touch-action:pan-x pan-y}
+.wfb-cv.drag{cursor:grabbing;user-select:none}
+.wfb-zs{width:max-content;min-width:100%;padding-bottom:80px}
+.wfb-zoom{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;box-shadow:0 2px 8px rgba(0,21,48,.08)}
+.wfb-zoom button{width:30px;height:30px;border:0;background:none;border-radius:7px;color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:16px}.wfb-zoom button:hover{background:var(--bg2)}.wfb-zoom span{font-size:12px;min-width:40px;text-align:center;color:var(--mut);font-variant-numeric:tabular-nums}
+.wfb-leg{position:absolute;right:12px;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;gap:6px 12px;white-space:nowrap;max-width:calc(100% - 200px)}
+.wfb-set{display:flex;flex-direction:column;margin-top:14px;padding:4px 18px}
+.wfb-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px}.wfb-row:last-child{border-bottom:0}.wfb-row>span{color:var(--mut)}.wfb-row .wa-pill{margin:0 4px 4px 0}
+@media (max-width:760px){.wfb-tabs{order:5;width:100%;justify-content:space-between}.wfb-tabs button{padding:7px 10px}.wfb-nav{margin-left:auto}.wfb-leg{display:none}.wfb-row{grid-template-columns:1fr;gap:4px}.wfb-cv{height:calc(100vh - 300px)}}
 .eng{display:inline-flex;align-items:center;gap:8px}.eng i{width:9px;height:9px;border-radius:50%;background:#16C79A;box-shadow:0 0 0 4px rgba(22,199,154,.18)}.eng.stale i{background:#c98a0b;box-shadow:0 0 0 4px rgba(201,138,11,.18)}
 
 .ef .seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px}
@@ -699,7 +720,7 @@ async function viewAutos(){
   el('view').innerHTML='<h2>Automations</h2><div class="muted" style="margin:-6px 0 14px">Every automation in BuilderPro, which ones are live, and how they ran across all accounts. They run inside BuilderPro every 5 minutes, not in HighLevel.</div><div id="au">Loading…</div>';
   var r=await call('automations-report',{op:'report'});
   if(!r||r.ok===false){ el('au').innerHTML='<div class="card muted">Could not load: '+esc((r&&r.error)||'')+'</div>'; return; }
-  AUTO.d=r; drawAutos();
+  AUTO.d=r; WFB.id=''; el('view').classList.remove('wfb-on'); drawAutos();
 }
 function autoStats(){
   var d=AUTO.d, R={}, S={}; (d.runs||[]).forEach(function(x){R[x.key]=x;}); (d.switches||[]).forEach(function(x){S[x.key]=x;});
@@ -748,25 +769,78 @@ function drawAutoTable(){
     g.l.forEach(function(w){
       var R=w.key?st.R[w.key]:null, S=w.key?st.S[w.key]:null;
       var on=w.key?(w.dflt?Math.max(0,st.N-((S&&S.off_n)||0)):((S&&S.on_n)||0)):null;
-      h+='<tr class="r" onclick="AUTO.open=AUTO.open===\''+w.id+'\'?\'\':\''+w.id+'\';drawAutoTable()"><td class="nm"><b>'+esc(w.name)+'</b><small>'+esc(w.say)+'</small></td>'
+      h+='<tr class="r" onclick="autoOpen(\''+w.id+'\')" title="Open the workflow"><td class="nm"><b>'+esc(w.name)+'</b><small>'+esc(w.say)+'</small></td>'
         +'<td>'+stat(w)+'</td><td>'+to(w)+'</td>'
         +'<td class="wft">'+(w.key?(w.dflt?'On for everyone':'Off until switched on'):'<span class="mut">\u2014</span>')+'</td>'
         +'<td class="num">'+(on===null?'<span class="mut">\u2014</span>':on+' <span class="mut">of '+st.N+'</span>')+'</td>'
         +'<td class="num">'+(R?(+R.week||0):'<span class="mut">0</span>')+'</td>'
         +'<td class="num">'+(R?(+R.total||0)+((+R.failed)?' <span class="warnn" title="didn\u2019t go">· '+R.failed+' failed</span>':''):'<span class="mut">0</span>')+'</td>'
         +'<td class="num mut">'+(R&&R.last_at?ago(R.last_at):'\u2014')+'</td></tr>';
-      if(AUTO.open===w.id){
-        h+='<tr class="dx"><td colspan="8"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">'
-          +'<div><div class="mut" style="font-size:12px">In the HighLevel snapshot</div><b>'+esc(w.crm)+'</b> <span class="mut">('+esc(w.id)+')</span></div>'
-          +'<div><div class="mut" style="font-size:12px">Plan</div><b>'+esc(w.plan||'All')+'</b></div>'
-          +(R?'<div><div class="mut" style="font-size:12px">Outcomes</div><b>'+(+R.sent||0)+'</b> sent · '+(+R.skipped||0)+' skipped · '+(+R.failed||0)+' failed</div><div><div class="mut" style="font-size:12px">Accounts it ran for</div><b>'+(+R.accounts||0)+'</b></div>':'<div><div class="mut" style="font-size:12px">Outcomes</div>'+(w.status==='texting'?'Switches on once business texting is approved.':'Hasn\u2019t had anything to do yet.')+'</div>')
-          +'</div></td></tr>';
-      }
     });
   });
   h+='</tbody></table>';
   if(!rows.length) h='<div class="muted" style="padding:16px">No automations match.</div>';
   el('aut').innerHTML=h;
+}
+
+/* ---------- One workflow, opened like HighLevel's workflow builder ----------
+   Top bar (back, name, status), Builder / Execution logs / Settings tabs, and the
+   flow on a dotted canvas you can drag around and zoom. Drawn by portal/automations.js. */
+var WFB={id:'',tab:'build',z:1};
+function autoStatPill(w){ if(w.status==='builtin')return '<span class="wfs blt">Built in</span>'; if(w.status==='live')return '<span class="wfs pub">Published</span>'; if(w.status==='ready')return '<span class="wfs rdy">Ready · needs number</span>'; return '<span class="wfs drf">Draft</span>'; }
+function autoOpen(id){ WFB.id=id; WFB.tab='build'; WFB.z=1; drawBuilder(); window.scrollTo(0,0); }
+function autoClose(){ WFB.id=''; el('view').classList.remove('wfb-on'); drawAutos(); }
+function drawBuilder(){
+  var cat=(window.bpAutoCatalog?bpAutoCatalog():[]), w=cat.filter(function(x){return x.id===WFB.id;})[0], f=window.bpAutoFlow?bpAutoFlow(WFB.id):null;
+  if(!w||!f||!el('au')){ autoClose(); return; }
+  var st=autoStats(), R=w.key?st.R[w.key]:null, S=w.key?st.S[w.key]:null;
+  var on=w.key?(w.dflt?Math.max(0,st.N-((S&&S.off_n)||0)):((S&&S.on_n)||0)):null;
+  var i=cat.indexOf(w), prev=cat[i-1], next=cat[i+1];
+  var tab=function(k,t,n){ return '<button class="'+(WFB.tab===k?'on':'')+'" onclick="WFB.tab=\''+k+'\';drawBuilder()">'+t+(n!=null?'<span>'+n+'</span>':'')+'</button>'; };
+  var runs=(AUTO.d&&AUTO.d.recent||[]).filter(function(x){return w.key&&x.key===w.key;});
+  var h='<div class="wfb">'
+    +'<div class="wfb-top"><button class="wfb-back" onclick="autoClose()" title="Back to all workflows"><i class="ti ti-arrow-left"></i></button>'
+    +'<div class="wfb-ttl"><div class="wfb-crumb">Automations / '+esc(w.group)+'</div><div class="wfb-nm"><b>'+esc(w.name)+'</b>'+autoStatPill(w)+'</div></div>'
+    +'<div class="wfb-tabs">'+tab('build','Builder')+tab('logs','Execution logs',R?(+R.total||0):0)+tab('set','Settings')+'</div>'
+    +'<div class="wfb-nav"><button class="btn sm" '+(prev?'onclick="autoOpen(\''+prev.id+'\')"':'disabled')+' title="Previous workflow"><i class="ti ti-chevron-left"></i></button><button class="btn sm" '+(next?'onclick="autoOpen(\''+next.id+'\')"':'disabled')+' title="Next workflow"><i class="ti ti-chevron-right"></i></button></div></div>';
+  if(WFB.tab==='build'){
+    h+='<div class="wfb-sum"><span class="wfb-say">'+esc(w.say)+'</span><span class="wfb-k">'+(on===null?'Runs for every account':'On for <b>'+on+'</b> of '+st.N+' accounts')+' · <b>'+(R?(+R.week||0):0)+'</b> runs this week</span></div>'
+      +'<div class="wfb-wrap"><div class="wfb-cv" id="wfbCv"><div class="wfb-zs" id="wfbZs" style="zoom:'+WFB.z+'">'+f.stage+'</div></div>'
+      +'<div class="wfb-zoom"><button onclick="wfbZoom(.1)" title="Zoom in"><i class="ti ti-plus"></i></button><span id="wfbZp">'+Math.round(WFB.z*100)+'%</span><button onclick="wfbZoom(-.1)" title="Zoom out"><i class="ti ti-minus"></i></button><button onclick="wfbZoom(0)" title="Fit"><i class="ti ti-arrows-maximize"></i></button></div>'
+      +'<div class="wfb-leg wa-leg">'+f.legend+'</div></div>';
+  } else if(WFB.tab==='logs'){
+    var SAY={sent:'Sent',skipped:'Skipped',failed:'Didn’t go',later:'Waiting'};
+    h+='<div class="kpis" style="margin-top:14px"><div class="kpi"><div class="l">Total runs</div><div class="v">'+(R?(+R.total||0):0)+'</div></div><div class="kpi"><div class="l">Sent</div><div class="v">'+(R?(+R.sent||0):0)+'</div></div><div class="kpi"><div class="l">Skipped</div><div class="v">'+(R?(+R.skipped||0):0)+'</div></div><div class="kpi"><div class="l">Didn’t go</div><div class="v">'+(R?(+R.failed||0):0)+'</div></div></div>'
+      +'<div class="card tw" style="padding:0">'+(runs.length?'<table class="wf"><thead><tr><th>What happened</th><th>To</th><th class="num">When</th></tr></thead><tbody>'+runs.map(function(x){
+        return '<tr><td>'+(x.status==='failed'?'<span class="warnn">'+SAY[x.status]+'</span>':esc(SAY[x.status]||x.status))+(x.detail?' <span class="mut">· '+esc(x.detail)+'</span>':'')+'</td><td>'+(x.channel==='alert'?'Alert to the contractor':x.channel==='text'?'Text to the customer':x.channel==='tag'?'Contact tagged':'Email to the customer')+'</td><td class="num mut">'+ago(x.created_at)+'</td></tr>';
+      }).join('')+'</tbody></table>':'<div class="muted" style="padding:16px">'+(w.key?'No runs in the recent activity yet.':w.status==='builtin'?'This one runs inside the app, so it has no run log.':'Switches on once business texting is approved.')+'</div>')+'</div>';
+  } else {
+    var row=function(l,v){ return '<div class="wfb-row"><span>'+l+'</span><div>'+v+'</div></div>'; };
+    h+='<div class="card wfb-set">'
+      +row('Status',autoStatPill(w))
+      +row('Starts',w.key?(w.dflt?'On for every account unless they switch it off':'Off until an account switches it on'):'Always on')
+      +row('Accounts on',on===null?'Every account':on+' of '+st.N)
+      +row('Plan',esc(w.plan||'All'))
+      +row('Workflow settings',f.settings.map(function(x){return '<span class="wa-pill">'+x+'</span>';}).join(' '))
+      +row('In the HighLevel snapshot',esc(w.crm)+' <span class="mut">('+esc(w.id)+')</span>')
+      +(w.key?row('Switch name','<code>'+esc(w.key)+'</code>'):'')
+      +'</div>';
+  }
+  el('au').innerHTML=h+'</div>'; el('view').classList.add('wfb-on');
+  var cv=el('wfbCv'); if(cv){ var d=null;
+    cv.scrollLeft=Math.max(0,(cv.scrollWidth-cv.clientWidth)/2);
+    cv.onpointerdown=function(e){ if(e.button!==0||e.target.closest('button'))return; d={x:e.clientX,y:e.clientY,l:cv.scrollLeft,t:cv.scrollTop}; cv.classList.add('drag'); cv.setPointerCapture(e.pointerId); };
+    cv.onpointermove=function(e){ if(!d)return; cv.scrollLeft=d.l-(e.clientX-d.x); cv.scrollTop=d.t-(e.clientY-d.y); };
+    cv.onpointerup=cv.onpointercancel=function(){ d=null; cv.classList.remove('drag'); };
+    cv.onwheel=function(e){ if(!(e.ctrlKey||e.metaKey))return; e.preventDefault(); wfbZoom(e.deltaY<0?.1:-.1); };
+  }
+}
+function wfbZoom(dz){
+  var cv=el('wfbCv'), zs=el('wfbZs'); if(!cv||!zs)return;
+  if(dz===0){ zs.style.zoom=1; var fit=Math.min(1,(cv.clientWidth-40)/zs.scrollWidth,(cv.clientHeight-60)/zs.scrollHeight); WFB.z=Math.max(.3,Math.round(fit*100)/100); }
+  else WFB.z=Math.min(1.6,Math.max(.3,Math.round((WFB.z+dz)*10)/10));
+  zs.style.zoom=WFB.z; el('wfbZp').textContent=Math.round(WFB.z*100)+'%';
+  cv.scrollLeft=Math.max(0,(cv.scrollWidth-cv.clientWidth)/2);
 }
 
 /* ---------- Memory ---------- */
