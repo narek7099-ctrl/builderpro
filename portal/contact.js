@@ -133,7 +133,7 @@
 
     /* the one thing to do next, for where they are */
     var NEXT = [
-      ['Book an inspection', [['event', 'Book a visit', "window._bpApptCal='inspection';window.bpOpenBook&&bpOpenBook()", 1], ['request_quote', 'Write the estimate', "bpQuoteNew('" + c.id + "')"]]],
+      ['Book an inspection', [['event', 'Book a visit', "window.bpOpenBook&&bpOpenBook('inspection')", 1], ['request_quote', 'Write the estimate', "bpQuoteNew('" + c.id + "')"]]],
       ['Send the estimate', [['request_quote', 'Write the estimate', "bpQuoteNew('" + c.id + "')", 1], ['fact_check', 'Inspection report', 'bpCtpInspect()']]],
       ['Waiting on a yes. A quick text often gets the answer.', [['sms', 'Text ' + first, c.phone ? "location.href='sms:" + esc(c.phone) + "'" : '', 1]]],
       ['They said yes. Send the deposit invoice.', [['receipt_long', 'Send an invoice', 'window.bpInvOpen&&bpInvOpen()', 1]]],

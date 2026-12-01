@@ -225,3 +225,12 @@
    still works; maps set their own touch handling. Taps also respond without the zoom wait. */
 html:has(#bpx),html:has(#bpSign){touch-action:manipulation}
 @top :is(button,a,[role=button],[onclick],label,select,input,textarea){touch-action:manipulation}
+
+/* one calendar (2026-12-01): "Something else" in the Add chooser, and the options (⋯) button */
+@top .xc-ic.oth{background:#eef1f6 !important;color:#001530 !important}
+@top.bpx-dark .xc-ic.oth{background:rgba(255,255,255,.08) !important;color:#e9eef6 !important}
+@top .cal-opts>summary{width:40px !important;min-width:40px !important;padding:0 !important;justify-content:center !important;list-style:none !important}
+@top .cal-opts>summary::-webkit-details-marker{display:none}
+@top .cal-opts>summary .ms{margin:0 !important;font-size:20px !important}
+@top .cal-top .cal-left:empty{display:none !important}
+@top .cal-top:has(.cal-left:empty){justify-content:flex-end !important}

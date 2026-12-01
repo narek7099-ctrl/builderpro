@@ -99,7 +99,7 @@
     if (document.getElementById('bpx-calgrid') && window.bpCalRedrawMonth) bpCalRedrawMonth();
   };
   window.bpCalDayToday = function () { var t = iso(new Date()); if (t !== cur) { slide(document.getElementById('bpDayScr'), t > cur ? 1 : -1); window.bpDayPick(t); } };
-  window.bpCalDayAdd = function () { if (cur && window.bpDaySheet) bpDaySheet(cur, true); };
+  window.bpCalDayAdd = function () { if (!cur) return; if (window.bpOpenBook) bpOpenBook(null, cur); else if (window.bpDaySheet) bpDaySheet(cur, true); };
   /* data came back or something was booked: redraw the open day */
   window.bpCalDayRedraw = function () { if (cur && document.getElementById('bpDayScr') && window.bpDayPick) window.bpDayPick(cur); };
   /* leaving the calendar closes the day screen */
