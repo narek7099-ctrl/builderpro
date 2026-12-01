@@ -633,6 +633,15 @@
     render();
   };
 
+  /* the whole list with where each one stands, for the Command Center's Automations tab (command.html) */
+  window.bpAutoCatalog = function () {
+    return WF.map(function (w) {
+      var k = keyOf(w);
+      var st = k ? 'live' : BUILTIN[w.id] ? 'builtin' : (TEXT_ONLY[G(w)] || PHONE[w.id] || w.id === '36') ? 'texting' : 'soon';
+      return { id: w.id, name: PN(w), crm: w.name, group: GN[G(w)], gn: G(w), key: k, status: st, to: k ? NATIVE[k][0] : '', dflt: k ? !!NATIVE[k][1] : false, say: SAY[w.id] || BUILTIN[w.id] || '', plan: (PLANS[w.from] || {}).name || '' };
+    });
+  };
+
   var css = document.createElement('style');
   css.textContent = '.wa-lock{cursor:default;color:#98a2b3 !important;background:#f8fafc !important;border:1px dashed #d0d5dd !important;border-radius:10px;margin:4px 0 0}.wa-lock:hover{background:#f8fafc !important;color:#98a2b3}.wa-lock .wa-fn{text-decoration:none;color:#667085}'
     + '.wa-padlock{display:inline-grid;place-items:center;width:16px;height:16px;color:#98a2b3;flex:0 0 16px}.wa-padlock svg{width:14px;height:14px}'

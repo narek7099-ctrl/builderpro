@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <script src="portal/errors.js?v=20261118c"></script>
+<script src="portal/automations.js?v=20261201e1"></script>
 <title>Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap"><link rel="icon" href="assets/brand/logo-mark-64.png">
@@ -163,6 +164,22 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 .newacct summary{cursor:pointer;list-style:none;color:var(--blue,#006fff)}.newacct summary::-webkit-details-marker{display:none}.newacct[open] summary{margin-bottom:8px}.newacct .muted{margin-top:2px}
 /* ---- App errors ---- */
 .ef{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 12px}
+/* Automations tab: laid out like HighLevel's Workflows list (folders, Published / Draft, enrolled counts) */
+.wf-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.wf-bar input{max-width:280px;border-radius:999px;padding:8px 14px}
+.wf{width:100%;border-collapse:collapse;font-size:13.5px}.wf th{white-space:nowrap;background:var(--card2);position:sticky;top:0}
+.wf td{border-bottom:1px solid var(--line);vertical-align:middle}.wf tr.r{cursor:pointer}.wf tr.r:hover td{background:var(--bg2)}
+.wf tr.fd td{background:#f8fafc;font-weight:600;cursor:pointer;color:var(--ink)}.wf tr.fd i{color:var(--pri);margin-right:6px;font-size:16px;vertical-align:-2px}
+.wf tr.fd .c{color:var(--mut);font-weight:500;margin-left:6px}.wf tr.fd .chev{float:right;color:var(--mut);transition:transform .2s}.wf tr.fd.shut .chev{transform:rotate(-90deg)}
+.wf .nm b{font-weight:600}.wf .nm small{display:block;color:var(--mut);font-size:12px;margin-top:1px;max-width:460px}
+.wf .num{text-align:right;white-space:nowrap}.wf .mut{color:var(--mut)}
+.wfs{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.wfs:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.wfs.pub{background:#e8f9f4;color:#087F61}.wfs.blt{background:#e6f0ff;color:#0058cc}.wfs.drf{background:#eef1f5;color:#5b6778}.wfs.off{background:#eef1f5;color:#5b6778}
+.wft{font-size:12.5px;white-space:nowrap}.wft i{margin-right:4px;color:var(--mut)}
+.wf tr.dx td{background:#fbfcfe;font-size:13px}.wf tr.dx .rr{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.wf .warnn{color:#c98a0b;font-weight:600}
+.eng{display:inline-flex;align-items:center;gap:8px}.eng i{width:9px;height:9px;border-radius:50%;background:#16C79A;box-shadow:0 0 0 4px rgba(22,199,154,.18)}.eng.stale i{background:#c98a0b;box-shadow:0 0 0 4px rgba(201,138,11,.18)}
+
 .ef .seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px}
 .ef .seg button{background:none;border:0;border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--mut);font-weight:500}
 .ef .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,21,48,.08)}
@@ -271,10 +288,10 @@ async function start(){
 }
 async function countPending(){ var r=await api({op:'approvals',status:'pending'}); PENDING=(r.data||[]).length; drawTabs(); }
 function drawTabs(){
-  var T=[['team','AI Team'],['tasks','Tasks'],['approvals','Approvals'+(PENDING?'<span class="n">'+PENDING+'</span>':'')],['accounts','Accounts'],['phones','Phone numbers'],['errors','App errors'+(ERRS?'<span class="n">'+ERRS+'</span>':'')],['memory','Memory'],['conn','Connections']];
+  var T=[['team','AI Team'],['tasks','Tasks'],['approvals','Approvals'+(PENDING?'<span class="n">'+PENDING+'</span>':'')],['accounts','Accounts'],['phones','Phone numbers'],['autos','Automations'],['errors','App errors'+(ERRS?'<span class="n">'+ERRS+'</span>':'')],['memory','Memory'],['conn','Connections']];
   el('tabs').innerHTML=T.map(function(t){return '<button class="'+(t[0]===TAB?'on':'')+'" onclick="tab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('');
 }
-function tab(t){TAB=t;drawTabs();({team:viewTeam,tasks:viewTasks,approvals:viewApprovals,accounts:viewAccounts,phones:viewPhones,errors:viewErrors,memory:viewMemory,conn:viewConn})[t]()}
+function tab(t){TAB=t;drawTabs();({team:viewTeam,tasks:viewTasks,approvals:viewApprovals,accounts:viewAccounts,phones:viewPhones,autos:viewAutos,errors:viewErrors,memory:viewMemory,conn:viewConn})[t]()}
 
 /* ---------- the task board: what the CEO (or you) assigned, and what came back ---------- */
 var TSTAT={open:['Waiting','#475467'],doing:['Working','#006fff'],done:['Done','#087F61'],blocked:['Blocked','#c0392b'],cancelled:['Cancelled','#98a2b3']};
@@ -674,6 +691,82 @@ async function viewErrors(){
   }).join('')+'</tbody></table>':'<div class="muted">'+(ERRF.status==='open'?'No open errors. Nothing has broken on anyone\'s device that hasn\'t been dealt with.':'Nothing here.')+'</div>';
 }
 async function errSet(id,st){ var r=await call('app-errors',{op:'set',id:id,status:st}); if(r.ok===false)alert(r.error||'Failed'); countErrors(); viewErrors(); }
+
+/* ---------- Automations (HighLevel-style workflow list) ---------- */
+var AUTO={f:'all',q:'',shut:{},open:'',d:null};
+async function viewAutos(){
+  el('view').innerHTML='<h2>Automations</h2><div class="muted" style="margin:-6px 0 14px">Every automation in BuilderPro, which ones are live, and how they ran across all accounts. They run inside BuilderPro every 5 minutes, not in HighLevel.</div><div id="au">Loading…</div>';
+  var r=await call('automations-report',{op:'report'});
+  if(!r||r.ok===false){ el('au').innerHTML='<div class="card muted">Could not load: '+esc((r&&r.error)||'')+'</div>'; return; }
+  AUTO.d=r; drawAutos();
+}
+function autoStats(){
+  var d=AUTO.d, R={}, S={}; (d.runs||[]).forEach(function(x){R[x.key]=x;}); (d.switches||[]).forEach(function(x){S[x.key]=x;});
+  return {R:R,S:S,N:+d.accounts||0};
+}
+function drawAutos(){
+  var d=AUTO.d; if(!d||!el('au'))return;
+  var cat=(window.bpAutoCatalog?bpAutoCatalog():[]), st=autoStats();
+  var live=cat.filter(function(w){return w.status==='live'||w.status==='builtin';}).length, wait=cat.filter(function(w){return w.status==='texting';}).length;
+  var week=(d.runs||[]).reduce(function(t,x){return t+(+x.week||0);},0);
+  var last=(d.cron||[])[0], mins=last?Math.round((Date.now()-Date.parse(last.start_time))/6e4):null, stale=mins===null||mins>12||(last&&last.status!=='succeeded');
+  var body=d.last&&d.last.body||{}, errs=(body.errors||[]);
+  var h='<div class="kpis">'
+    +'<div class="kpi"><div class="l">Live in BuilderPro</div><div class="v">'+live+'<span class="muted" style="font-size:15px;font-weight:500"> of '+cat.length+'</span></div></div>'
+    +'<div class="kpi"><div class="l">Waiting on business texting</div><div class="v">'+wait+'</div></div>'
+    +'<div class="kpi"><div class="l">Ran in the last 7 days</div><div class="v">'+week.toLocaleString()+'</div></div>'
+    +'<div class="kpi"><div class="l">Timer (every 5 minutes)</div><div class="v" style="font-size:17px;margin-top:10px"><span class="eng'+(stale?' stale':'')+'"><i></i>'+(last?(stale?'Check it':'Running')+' · '+(mins<1?'just now':mins+' min ago'):'No runs yet')+'</span></div>'+(errs.length?'<div style="font-size:12px;color:#c98a0b;margin-top:4px">'+esc(errs.join(' · ')).slice(0,200)+'</div>':'')+'</div>'
+    +'</div>';
+  h+='<div class="wf-bar"><div class="ef" style="margin:0"><div class="seg">'+[['all','All'],['pub','Published'],['drf','Draft']].map(function(x){return '<button class="'+(AUTO.f===x[0]?'on':'')+'" onclick="AUTO.f=\''+x[0]+'\';drawAutos()">'+x[1]+'</button>';}).join('')+'</div></div>'
+    +'<input id="auq" placeholder="Search automations" value="'+esc(AUTO.q)+'" oninput="AUTO.q=this.value;drawAutoTable()"><button class="btn sm" style="margin-left:auto" onclick="viewAutos()"><i class="ti ti-refresh"></i> Refresh</button></div>'
+    +'<div class="card tw" style="padding:0"><div id="aut"></div></div>'
+    +'<h3 style="font-size:15px;margin:22px 0 8px">Recent activity</h3><div class="card tw" id="aur"></div>';
+  el('au').innerHTML=h; drawAutoTable();
+  var SAY={sent:'Sent',skipped:'Skipped',failed:'Didn\u2019t go',later:'Waiting'}, nm={}; cat.forEach(function(w){ if(w.key&&!nm[w.key]) nm[w.key]=w.name; });
+  var rec=d.recent||[];
+  el('aur').innerHTML=rec.length?'<table class="wf"><thead><tr><th>Automation</th><th>What happened</th><th class="num">When</th></tr></thead><tbody>'+rec.map(function(x){
+    return '<tr><td><b>'+esc(nm[x.key]||x.key)+'</b></td><td>'+(x.status==='failed'?'<span class="warnn">'+SAY[x.status]+'</span>':esc(SAY[x.status]||x.status))+' · '+(x.channel==='alert'?'alert to the contractor':'email to the customer')+(x.detail?' <span class="mut">· '+esc(x.detail)+'</span>':'')+'</td><td class="num mut">'+ago(x.created_at)+'</td></tr>';
+  }).join('')+'</tbody></table>':'<div class="muted">Nothing has run yet.</div>';
+}
+function drawAutoTable(){
+  var cat=(window.bpAutoCatalog?bpAutoCatalog():[]), st=autoStats(), q=AUTO.q.trim().toLowerCase();
+  var rows=cat.filter(function(w){
+    var pub=w.status==='live'||w.status==='builtin';
+    if(AUTO.f==='pub'&&!pub)return false; if(AUTO.f==='drf'&&pub)return false;
+    return !q||(w.name+' '+w.crm+' '+w.say).toLowerCase().indexOf(q)>-1;
+  });
+  var groups=[]; rows.forEach(function(w){ var g=groups.filter(function(x){return x.n===w.group;})[0]; if(!g){g={n:w.group,o:w.gn,l:[]};groups.push(g);} g.l.push(w); });
+  groups.sort(function(a,b){return a.o-b.o;});
+  var stat=function(w){ if(w.status==='builtin')return '<span class="wfs blt">Built in</span>'; if(w.status==='live')return '<span class="wfs pub">Published</span>'; return '<span class="wfs drf">Draft</span>'; };
+  var to=function(w){ if(w.status==='builtin')return '<span class="wft"><i class="ti ti-settings-automation"></i>Runs inside the app</span>'; if(w.status!=='live')return '<span class="wft mut"><i class="ti ti-message"></i>Text · waits on texting</span>'; return w.to==='owner'?'<span class="wft"><i class="ti ti-bell"></i>Alert to contractor</span>':'<span class="wft"><i class="ti ti-mail"></i>Email to customer</span>'; };
+  var h='<table class="wf"><thead><tr><th>Name</th><th>Status</th><th>Sends</th><th>Starts</th><th class="num">Accounts on</th><th class="num">Last 7 days</th><th class="num">Total runs</th><th class="num">Last run</th></tr></thead><tbody>';
+  groups.forEach(function(g){
+    var shut=!!AUTO.shut[g.n]; var nlive=g.l.filter(function(w){return w.status!=='texting';}).length;
+    h+='<tr class="fd'+(shut?' shut':'')+'" onclick="AUTO.shut[\''+esc(g.n).replace(/'/g,"\\'")+'\']='+(!shut)+';drawAutoTable()"><td colspan="8"><i class="ti ti-folder'+(shut?'':'-open')+'"></i>'+esc(g.n)+'<span class="c">'+nlive+' of '+g.l.length+' live</span><i class="ti ti-chevron-down chev"></i></td></tr>';
+    if(shut)return;
+    g.l.forEach(function(w){
+      var R=w.key?st.R[w.key]:null, S=w.key?st.S[w.key]:null;
+      var on=w.key?(w.dflt?Math.max(0,st.N-((S&&S.off_n)||0)):((S&&S.on_n)||0)):null;
+      h+='<tr class="r" onclick="AUTO.open=AUTO.open===\''+w.id+'\'?\'\':\''+w.id+'\';drawAutoTable()"><td class="nm"><b>'+esc(w.name)+'</b><small>'+esc(w.say)+'</small></td>'
+        +'<td>'+stat(w)+'</td><td>'+to(w)+'</td>'
+        +'<td class="wft">'+(w.key?(w.dflt?'On for everyone':'Off until switched on'):'<span class="mut">\u2014</span>')+'</td>'
+        +'<td class="num">'+(on===null?'<span class="mut">\u2014</span>':on+' <span class="mut">of '+st.N+'</span>')+'</td>'
+        +'<td class="num">'+(R?(+R.week||0):'<span class="mut">0</span>')+'</td>'
+        +'<td class="num">'+(R?(+R.total||0)+((+R.failed)?' <span class="warnn" title="didn\u2019t go">· '+R.failed+' failed</span>':''):'<span class="mut">0</span>')+'</td>'
+        +'<td class="num mut">'+(R&&R.last_at?ago(R.last_at):'\u2014')+'</td></tr>';
+      if(AUTO.open===w.id){
+        h+='<tr class="dx"><td colspan="8"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">'
+          +'<div><div class="mut" style="font-size:12px">In the HighLevel snapshot</div><b>'+esc(w.crm)+'</b> <span class="mut">('+esc(w.id)+')</span></div>'
+          +'<div><div class="mut" style="font-size:12px">Plan</div><b>'+esc(w.plan||'All')+'</b></div>'
+          +(R?'<div><div class="mut" style="font-size:12px">Outcomes</div><b>'+(+R.sent||0)+'</b> sent · '+(+R.skipped||0)+' skipped · '+(+R.failed||0)+' failed</div><div><div class="mut" style="font-size:12px">Accounts it ran for</div><b>'+(+R.accounts||0)+'</b></div>':'<div><div class="mut" style="font-size:12px">Outcomes</div>'+(w.status==='texting'?'Switches on once business texting is approved.':'Hasn\u2019t had anything to do yet.')+'</div>')
+          +'</div></td></tr>';
+      }
+    });
+  });
+  h+='</tbody></table>';
+  if(!rows.length) h='<div class="muted" style="padding:16px">No automations match.</div>';
+  el('aut').innerHTML=h;
+}
 
 /* ---------- Memory ---------- */
 async function viewMemory(){

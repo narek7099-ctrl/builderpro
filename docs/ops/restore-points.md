@@ -571,3 +571,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-01 calendar in BuilderPro + appointment automations: restore to 0e91deb
 - 2026-12-01 booking page stays off (call to book); calendar menu without booking link: restore to f3ad53d
 - 2026-12-01 automations: final invoice, lead welcome, lead waiting, reactivation, urgent messages: restore to 58d1cd4
+- 2026-12-01 Command Center Automations tab: restore to e214de6
