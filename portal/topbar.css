@@ -1,0 +1,50 @@
+/* ==================================================================
+   Top bars, 2026-12-01: "the top bars feel a little squished".
+   Every portal: contractor, crew and sub (.hl-top), the project sheet's
+   bar (.pjs-nav), and the homeowner bar (.pr-pbar).
+   - a little taller, with more room at the sides and between buttons
+   - on an iPhone home-screen app the bar starts under the clock and battery
+     (env(safe-area-inset-top)); the homeowner bar didn't, so its logo and
+     profile circle sat under the status bar
+   - the big page title gets air between it and the bar
+   Loaded last (portal/css-bundle.txt). "@top" is expanded in site/assemble.py.
+   ================================================================== */
+
+/* ---- contractor, crew, sub: computer and iPad ---- */
+@top .hl-top{height:60px !important;min-height:60px !important;padding:0 24px 0 28px !important;gap:14px !important}
+@top .hl-top .hl-tacts{gap:10px !important}
+@top .hl-tabs{top:60px !important}
+
+/* ---- contractor, crew, sub: phone ---- */
+@top.bp-m .hl-top{height:calc(62px + env(safe-area-inset-top)) !important;min-height:calc(62px + env(safe-area-inset-top)) !important;
+  padding:env(safe-area-inset-top) 14px 0 16px !important;gap:10px !important;box-sizing:border-box !important}
+@top.bp-m .hl-top .hl-tacts{gap:12px !important}
+@top.bp-m .hl-top .bp-mnew{width:36px !important;height:36px !important;margin:0 !important}
+@top.bp-m .hl-top .hl-burger{width:42px !important;height:42px !important;margin-left:-6px !important}
+@top.bp-m .hl-top #hlBell{width:42px !important;height:42px !important}
+/* the big title (Leads, Calendar...) and the home greeting: room under the bar */
+@top.bp-m .bp-ltitle:not([hidden]){padding:14px 20px 12px !important}
+@top.bp-m #bpxViewArea .h6-hi{padding:12px 4px 0 !important}
+/* pull to refresh starts under the taller bar */
+#bpPtr{top:calc(70px + env(safe-area-inset-top)) !important}
+
+/* ---- the project sheet's own bar on a phone (back, name, Save) ---- */
+@media (max-width:760px){
+  @top .pjs-nav{height:calc(58px + env(safe-area-inset-top)) !important;padding:env(safe-area-inset-top) 12px 0 !important}
+  @top .pjs-tabs{top:calc(58px + env(safe-area-inset-top)) !important}
+}
+
+/* ---- homeowner (and the customer link pages) ---- */
+#bpSign#bpSign .pr-pbar,#bpSign#bpSign .hp-bar{padding-left:20px !important;padding-right:20px !important;gap:14px !important}
+@media (max-width:899px){
+  #bpSign#bpSign .pr-pbar,#bpSign#bpSign .hp-bar{height:calc(60px + env(safe-area-inset-top)) !important;min-height:calc(60px + env(safe-area-inset-top)) !important;
+    padding-top:env(safe-area-inset-top) !important;box-sizing:border-box !important}
+  /* the small title that fades in: centered in the bar, not in the status bar */
+  #bpSign#bpSign .pr-pbar::after{top:calc(50% + env(safe-area-inset-top) / 2) !important}
+  #hoPtr{top:calc(68px + env(safe-area-inset-top)) !important}
+}
+/* the homeowner sidebar on a computer is a different shape: leave it alone */
+body.ho-has-tabs #bpSign#bpSign .pr-pbar{padding:16px 8px 14px !important}
+@media (max-width:899px){
+  body.ho-has-tabs #bpSign#bpSign .pr-pbar{padding:env(safe-area-inset-top) 20px 0 !important}
+}
