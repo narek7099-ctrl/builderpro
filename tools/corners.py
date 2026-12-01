@@ -15,7 +15,7 @@ changes the value:
 """
 import re
 
-NOT = 'html:not([data-bpcorner=round]):not(:has(>body.bp-home))'  # homeowner pages stay rounded
+NOT = 'html:not([data-bpcorner=round]):not(:has(>body.bp-home)):not(:has(>body.bp-signing))'  # homeowner pages and customer link pages (estimate, invoice, signing) stay rounded
 # kept round on purpose (owner, 2026-11-29): the sign-in screen and the crew clock-in button
 EXEMPT = re.compile(r'bpxLogin|bpxSetPw|\.lg-|\.ck-btn|\.chm-go|#ca-go|#chm-go')
 RAD = re.compile(r'^(border(?:-(?:top|bottom)-(?:left|right))?-radius)$')

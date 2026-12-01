@@ -25,9 +25,9 @@
 //   A link the owner turned off still opens a finished job for a signed-in homeowner
 //   who saved it (Authorization: their session): read-only, archived:true; only
 //   "get" and "review" work then.
-//   POST { op:"pay", token } -> { ok, url } a BuilderPro pay link for the
-//          homeowner's newest open invoice: card checkout on the contractor's
-//          own Stripe (stripe-pay), which then marks the invoice paid
+//   POST { op:"pay", token } -> { ok, url } the homeowner's newest open BuilderPro
+//          invoice (#inv=<token>): card checkout on the contractor's own Stripe
+//          (functions/invoices), which then marks the invoice paid
 //
 // Never returned: the owner id, other jobs, phone numbers of the crew, crew
 // pay, subcontractors and their prices or invoices, expenses or profit.
@@ -35,105 +35,12 @@
 // last an hour.
 //
 // Deploy:  supabase functions deploy customer-portal --no-verify-jwt
-// Secrets: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (injected), PORTAL_URL,
-//          GHL_TOKEN or GHL_API_KEY + GHL_COMPANY_ID (only for Pay now).
+// Secrets: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (injected), PORTAL_URL.
+// Nothing here talks to HighLevel since 2026-12-01.
 
 const SB_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SB_SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const PORTAL_URL = Deno.env.get("PORTAL_URL") ?? "https://builderpro-os.com";
-const GHL_TOKEN = Deno.env.get("GHL_TOKEN") ?? "";
-const GHL_API_KEY = Deno.env.get("GHL_API_KEY") ?? "";
-const GHL_COMPANY_ID = Deno.env.get("GHL_COMPANY_ID") ?? "";
-const GHL_BASE = "https://services.leadconnectorhq.com";
-const ghlH = (t: string) => ({ Authorization: `Bearer ${t}`, Version: "2021-07-28", Accept: "application/json", "Content-Type": "application/json" });
-// same token rules as ghl-invoice
-
-/* ---------- BuilderPro payments bridge ----------
-   Customers pay through the contractor's own Stripe connected in BuilderPro
-   (stripe-pay), not through HighLevel. The HighLevel invoice stays the record:
-   when the card goes through, stripe-webhook records the payment on it, so
-   "Invoice Paid" workflows fire as before. Contractors never see HighLevel. */
-const BR_SB = Deno.env.get("SUPABASE_URL") ?? "", BR_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-const BR_SITE = Deno.env.get("PORTAL_URL") || "https://builderpro-os.com/";
-/* the client's own HighLevel key, saved from the Command Center */
-async function savedKey(loc: string): Promise<string> {
-  if (!loc || !BR_SB) return "";
-  try {
-    const r = await fetch(`${BR_SB}/rest/v1/ghl_keys?location_id=eq.${encodeURIComponent(loc)}&select=token`, { headers: { apikey: BR_KEY, Authorization: `Bearer ${BR_KEY}` } });
-    return r.ok ? String((await r.json())?.[0]?.token ?? "") : "";
-  } catch { return ""; }
-}
-/* a pay link nobody can forge: location + invoice, signed on the server */
-async function paySig(loc: string, inv: string): Promise<string> {
-  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(Deno.env.get("PAY_LINK_SECRET") || BR_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const s = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(`${loc}.${inv}`)));
-  return btoa(String.fromCharCode(...s)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "").slice(0, 22);
-}
-async function bpPayLink(loc: string, inv: string): Promise<string> { return `${BR_SITE}#pay=${loc}.${inv}.${await paySig(loc, inv)}`; }
-
-/* the BuilderPro Connect app's agency login (ghl_oauth, saved when it was installed),
-   renewed when it's about to run out. It can open any sub-account; the agency key can't. */
-const APP_SB = Deno.env.get("SUPABASE_URL") ?? "", APP_SK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-const APP_ID = Deno.env.get("GHL_CLIENT_ID") ?? "", APP_SECRET = Deno.env.get("GHL_CLIENT_SECRET") ?? "", APP_CO = Deno.env.get("GHL_COMPANY_ID") ?? "";
-let appTok: { t: string; exp: number } | null = null;
-async function appToken(): Promise<string> {
-  if (appTok && appTok.exp > Date.now() + 60e3) return appTok.t;
-  try {
-    const h = { apikey: APP_SK, Authorization: `Bearer ${APP_SK}`, "Content-Type": "application/json" };
-    const row = (await (await fetch(`${APP_SB}/rest/v1/ghl_oauth?id=eq.1&select=*`, { headers: h })).json())?.[0];
-    if (!row?.refresh_token) return "";
-    const exp = Date.parse(row.expires_at ?? "") || 0;
-    if (row.access_token && exp > Date.now() + 60e3) { appTok = { t: row.access_token, exp }; return row.access_token; }
-    if (!APP_ID || !APP_SECRET) return "";
-    const r = await fetch("https://services.leadconnectorhq.com/oauth/token", {
-      method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
-      body: new URLSearchParams({ client_id: APP_ID, client_secret: APP_SECRET, grant_type: "refresh_token", refresh_token: row.refresh_token, user_type: "Company" }).toString(),
-    });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok || !d.access_token) return "";
-    const nexp = Date.now() + (Number(d.expires_in || 86400) - 60) * 1000;
-    appTok = { t: d.access_token, exp: nexp };
-    await fetch(`${APP_SB}/rest/v1/ghl_oauth?id=eq.1`, { method: "PATCH", headers: h, body: JSON.stringify({ access_token: d.access_token, refresh_token: d.refresh_token ?? row.refresh_token, expires_at: new Date(nexp).toISOString(), updated_at: new Date().toISOString() }) });
-    return d.access_token;
-  } catch { return ""; }
-}
-/* a token for one sub-account, opened with the app's login */
-const appLocTok: Record<string, string> = {};
-async function appMint(loc: string): Promise<string> {
-  if (!loc || !APP_CO) return "";
-  if (appLocTok[loc]) return appLocTok[loc];
-  const t = await appToken();
-  if (!t) return "";
-  try {
-    const r = await fetch("https://services.leadconnectorhq.com/oauth/locationToken", {
-      method: "POST", headers: { Authorization: `Bearer ${t}`, Version: "2021-07-28", Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ companyId: APP_CO, locationId: loc }).toString(), signal: AbortSignal.timeout(8000),
-    });
-    if (r.ok) { const d = await r.json(); if (d?.access_token) return (appLocTok[loc] = String(d.access_token)); }
-  } catch { /* none */ }
-  return "";
-}
-async function ghlToken(loc: string): Promise<string> {
-  const own = await savedKey(loc); if (own) return own;
-  if (GHL_TOKEN && (!loc || loc === Deno.env.get("GHL_LOCATION_ID"))) return GHL_TOKEN;   // BuilderPro's own account only
-  const app = await appMint(loc); if (app) return app;
-  if (GHL_API_KEY && GHL_COMPANY_ID && loc) {
-    try {
-      const r = await fetch(`${GHL_BASE}/oauth/locationToken`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${GHL_API_KEY}`, Version: "2021-07-28", Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ companyId: GHL_COMPANY_ID, locationId: loc }).toString(),
-      });
-      if (r.ok) { const d = await r.json(); if (d?.access_token) return d.access_token; }
-    } catch { /* fall through */ }
-  }
-  return GHL_API_KEY;
-}
-// the owner's own GHL sub-account; never a shared fallback (wrong Stripe)
-async function ghlLocation(owner: string): Promise<string> {
-  const r = rows(await rest(`ai_brain?owner=eq.${owner}&select=ghl_location_id&limit=1`))[0];
-  return String(r?.ghl_location_id ?? "");
-}
 const BUCKET = "project-files";
 
 const cors = {
@@ -332,7 +239,7 @@ async function view(c: Ctx) {
     rest(`customer_change_orders?owner=eq.${owner}&job_id=eq.${jid}&status=neq.void&select=id,title,description,amount,status,signer_name,signed_at,signature,created_at&order=created_at.desc`),
     rest(`contracts?owner=eq.${owner}&job_id=eq.${jid}&status=in.(sent,viewed,signed)&select=title,status,token,amount,signed_at,sent_at&order=created_at.desc`),
     rest(`stripe_payments?owner=eq.${owner}&invoice_ref=eq.${encodeURIComponent("portal:" + l.job_id)}&status=eq.succeeded&select=amount,paid_at,currency&order=paid_at.desc&limit=50`),
-    ghlLocation(owner),
+    rest(`stripe_accounts?owner=eq.${owner}&charges_enabled=is.true&select=account_id&limit=1`),
     rest(`review_requests?owner=eq.${owner}&job_id=eq.${jid}&used_at=not.is.null&sample=is.false&select=overall,overall_comment,cats,would_hire,photos,share,used_at,edited_at,reply,reply_at&order=used_at.desc&limit=1`),
   ]);
   const data = rows(cs)[0]?.data ?? {};
@@ -407,7 +314,7 @@ async function view(c: Ctx) {
     reviewable: j.status === "done",
     reviewUrl: /^https:\/\//i.test(String(co.reviewUrl ?? "")) && String(co.reviewUrl).length < 500 ? String(co.reviewUrl) : "",
     plan: planOf(j, moneyOf(j, changes, payments).contract, data.financing ?? {}),
-    canPay: !!(loc && (GHL_TOKEN || GHL_API_KEY || await savedKey(loc))),
+    canPay: rows(loc).length > 0,   // card payments on the contractor's own Stripe
     crew,
     photos, docs,
     contracts: rows(cts).map((k: Row) => ({ title: clean(k.title, 160), status: k.status, signed_at: k.signed_at, amount: k.amount, link: `${PORTAL_URL}#sign=${k.token}` })),
@@ -526,25 +433,15 @@ Deno.serve(async (req) => {
     if (b.op === "pay") {
       if (limited("pay:" + ip, 10)) return json({ ok: false, error: "Too many attempts. Try again in a few minutes." }, 429);
       const no = (error: string) => json({ ok: false, error });
-      const loc = await ghlLocation(owner);
-      const t = loc ? await ghlToken(loc) : "";
-      if (!loc || !t) return no("Online payment isn't set up yet. Contact your contractor to pay.");
-      const r = await fetch(`${GHL_BASE}/invoices/?altId=${loc}&altType=location&limit=100&offset=0`, { headers: ghlH(t) });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok) return no("Your invoice couldn't be opened. Try again, or contact your contractor.");
-      // this homeowner's invoices: same email, else same name
-      const em = String(c.job.email ?? "").trim().toLowerCase(), nm = String(c.job.name ?? "").trim().toLowerCase();
-      const open = arr(d?.invoices).filter((v) => {
-        const cd = (v.contactDetails ?? {}) as Row;
-        const st = String(v.status ?? "").toLowerCase();
-        const mine = (em && String(cd.email ?? "").toLowerCase() === em) || (nm && String(cd.name ?? "").trim().toLowerCase() === nm);
-        return mine && !["paid", "void", "draft"].includes(st);
-      }).sort((x, y) => String(y.createdAt ?? "").localeCompare(String(x.createdAt ?? "")));
-      const inv = open[0];
+      /* BuilderPro's own invoices (2026-12-01; no HighLevel): this job's newest open one, else one
+         sent to this homeowner's email. The link opens the invoice page, which pays by card on the
+         contractor's own Stripe and marks it paid. */
+      const sel = "select=token,total,paid,status,created_at&status=in.(sent,viewed,partial)&order=created_at.desc&limit=1";
+      let inv = rows(await rest(`invoices?owner=eq.${owner}&job_id=eq.${jid}&${sel}`))[0];
+      const em = String(c.job.email ?? "").trim().toLowerCase();
+      if (!inv && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) inv = rows(await rest(`invoices?owner=eq.${owner}&email=ilike.${encodeURIComponent(em)}&${sel}`))[0];
       if (!inv) return no("There's no open invoice yet. Your contractor will send one when a payment is due.");
-      const id = String(inv._id ?? inv.id ?? "");
-      /* paid through BuilderPro, into the contractor's own Stripe; paying marks this invoice paid */
-      return json({ ok: true, url: await bpPayLink(loc, id), amount: num(inv.amountDue ?? inv.total) });
+      return json({ ok: true, url: `${PORTAL_URL}#inv=${inv.token}`, amount: Math.max(0, num(inv.total) - num(inv.paid)) });
     }
 
     return json({ ok: false, error: "unknown op" }, 400);
