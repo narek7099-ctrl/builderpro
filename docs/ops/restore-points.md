@@ -567,3 +567,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-01 native feel (no hover on touch, no double-tap zoom) + homeowner 5 tabs: restore to a4edc4d
 - 2026-12-01 one calendar: Add asks inspection/job/something else; tab tools in options menu: restore to 6de5026
 - 2026-12-01 estimates & invoices in BuilderPro (no HighLevel), invoice page, rounded customer pages: restore to b6120d5
+- 2026-12-01 automations run in BuilderPro (engine, timer, Settings switches): restore to 98bff3b
