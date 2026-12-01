@@ -20,6 +20,9 @@
 //
 //   timer (pg_cron bp-house, x-cron-key):  { op:"run" }
 //   Command Center (ADMIN_EMAILS):         { op:"status" } | { op:"set", key, on }
+//                                          { op:"pipeline" } -> both boards: BuilderPro's own customers
+//                                          (interested, trial, paid, past due, cancelled) and every
+//                                          contractor's leads by stage (the app's Contacts stages)
 //
 // Deploy with JWT verification off; the checks are here.
 
@@ -278,6 +281,47 @@ async function setupLeft(uid: string): Promise<string[]> {
   return out;
 }
 
+/* ---------- the Command Center's two pipeline boards ---------- */
+const TAG = (t: unknown) => String(t ?? "").toLowerCase().trim().replace(/\s+/g, "-");
+/* a lead's stage, the same order as the app's Contacts page (bpStageOf in app.html) */
+function leadStage(tags: unknown): string {
+  const t = (Array.isArray(tags) ? tags : []).map(TAG), has = (x: string) => t.includes(x);
+  if (has("job-complete") || has("paid-in-full") || has("final-sent")) return "done";
+  if (has("deposit-sent") || has("estimate-accepted") || has("customer") || has("won")) return "won";
+  if (has("not-interested")) return "lost";
+  if (has("needs-time")) return "later";
+  if (has("estimate-sent") || has("estimate")) return "quoted";
+  if (has("inspection-booked") || has("booked") || has("booked-online")) return "booked";
+  if (has("contacted") || has("missed-call") || has("missed-call-no-response") || has("texted-lisa")) return "contacted";
+  return "new";
+}
+async function pipeline(): Promise<Row> {
+  const owners = (await cfg("ghl_house_owners")).split(",").map((x) => x.trim()).filter(Boolean);
+  const now = Date.now(), since = new Date(now - 180 * DAY).toISOString();
+  const [accts, interest, contacts, settings] = await Promise.all([
+    rest("accounts?select=user_id,email,full_name,business,plan,status,price_monthly,created_at,trial_ends_at,house_state,last_seen_at,pilot&order=created_at.desc&limit=1000"),
+    rest(`signup_interest?created_at=gte.${new Date(now - 60 * DAY).toISOString()}&select=email,name,business,plan,source,created_at&order=created_at.desc&limit=300`).catch(() => []),
+    rest(`contacts?date_added=gte.${since}&select=id,owner,name,tags,date_added,updated_at&order=date_added.desc&limit=3000`).catch(() => []),
+    rest("client_settings?select=user_id,data->company->>name&limit=2000").catch(() => []),
+  ]);
+  const biz = new Map<string, string>();
+  for (const x of settings) if (x.name) biz.set(String(x.user_id), clean(x.name, 80));
+  for (const a of accts) biz.set(String(a.user_id), clean(a.business, 80) || biz.get(String(a.user_id)) || "");
+  const emails = new Set(accts.map((a) => String(a.email).toLowerCase()));
+  const customers = accts.filter((a) => !owners.includes(String(a.user_id))).map((a) => ({
+    id: a.user_id, name: clean(a.business, 80) || a.email, who: clean(a.full_name, 80), email: a.email, plan: a.plan, price: a.price_monthly, pilot: !!a.pilot,
+    stage: a.status === "checkout" ? "trial" : a.status, card: a.status !== "checkout", since: a.house_state?.since || a.created_at,
+    trial_ends: a.trial_ends_at, seen: a.last_seen_at, test: /\+[^@]*@|@(example\.(com|org|net)|test\.com)$/i.test(String(a.email)),
+  }));
+  for (const s of interest) if (!emails.has(String(s.email).toLowerCase()))
+    customers.push({ id: "i:" + s.email, name: clean(s.business, 80) || clean(s.name, 80) || s.email, who: clean(s.name, 80), email: s.email, plan: s.plan, price: 0, pilot: false,
+      stage: "interested", card: false, since: s.created_at, trial_ends: null, seen: null, test: /@(example\.(com|org|net)|test\.com)$/i.test(String(s.email)), walk: s.source === "walkthrough" });
+  const leads = contacts.filter((c) => !/\((sample|test|demo)\)/i.test(String(c.name ?? "")) && !(c.tags ?? []).map(TAG).includes("system-test"))
+    .map((c) => ({ id: c.id, name: clean(c.name, 80) || "No name", account: biz.get(String(c.owner)) || "", owner: c.owner, stage: leadStage(c.tags), added: c.date_added, moved: c.updated_at || c.date_added }));
+  const accounts = [...new Set(leads.map((l) => l.owner))].map((o) => ({ id: o, name: biz.get(String(o)) || "Account" })).sort((x, y) => x.name.localeCompare(y.name));
+  return { customers, leads, accounts };
+}
+
 async function admin(req: Request): Promise<boolean> {
   const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
   if (!token || !ADMIN_EMAILS.length) return false;
@@ -303,6 +347,7 @@ Deno.serve(async (req) => {
     const number = house ? (await rest(`text_numbers?owner=eq.${house}&live=is.true&select=number&limit=1`).catch(() => []))[0]?.number ?? "" : "";
     return json({ ok: true, on: await switches(), mail: !!RESEND, number: TEXTING ? number : "" });
   }
+  if (b.op === "pipeline") return json({ ok: true, ...(await pipeline()) });
   if (b.op === "set" && (KEYS as readonly string[]).includes(String(b.key))) return json({ ok: true, on: await setSwitch(String(b.key), !!b.on) });
   return json({ ok: false, error: "unknown op" }, 400);
 });

@@ -166,7 +166,18 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 /* ---- App errors ---- */
 .ef{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 12px}
 /* Automations tab: laid out like HighLevel's Workflows list (folders, Published / Draft, enrolled counts) */
-.wf-who{margin:0 0 14px !important}
+.wf-who{margin:0 0 14px !important;gap:10px}
+.pl-board{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;align-items:flex-start;-webkit-overflow-scrolling:touch}
+.pl-col{flex:1 0 220px;max-width:320px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);display:flex;flex-direction:column;max-height:calc(100vh - 300px);min-height:220px}
+.pl-ch{display:flex;align-items:baseline;gap:8px;padding:12px 14px 8px;font-size:14px}.pl-n{font-size:12px;background:var(--line);border-radius:999px;padding:1px 8px;font-weight:600}.pl-sum{font-size:12.5px;color:var(--mut);margin-left:auto}
+.pl-autos{display:flex;flex-wrap:wrap;gap:5px;padding:0 12px 10px;border-bottom:1px solid var(--line)}
+.pl-auto{font-size:11.5px;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:3px 9px;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:4px;text-align:left}.pl-auto i{color:var(--pri);font-size:13px}.pl-auto:hover{border-color:var(--pri)}
+.pl-cards{overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.pl-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;font-size:13px}.pl-card b{font-weight:600}.pl-card span{color:var(--mut);font-size:12.5px}.pl-card small{color:var(--dim);font-size:11.5px}
+.pl-tags{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}.pl-tag{font-style:normal;font-size:11px;font-weight:600;background:#e6f0ff;color:#0058cc;border-radius:999px;padding:1px 8px}.pl-tag.warn{background:#fdf3dc;color:#8a5d00}.pl-tag.mut{background:#eef1f5;color:#5b6778}
+.pl-empty{color:var(--dim);font-size:12.5px;text-align:center;padding:14px 0}.pl-more{font-size:12px;text-align:center;padding:4px}
+.pl-sel{max-width:260px;padding:7px 10px;border-radius:999px}.pl-chk{display:inline-flex;align-items:center;gap:6px;font-size:13px}.pl-chk input{width:auto}
+@media (max-width:760px){.pl-col{flex-basis:78vw;max-height:none}}
 @media (max-width:720px){.wf-own th:nth-child(n+3):not(:last-child),.wf-own td:nth-child(n+3):not(:last-child){display:none}.wf-own .nm small{max-width:none}}
 .wf-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.wf-bar input{max-width:280px;border-radius:999px;padding:8px 14px}
 .wf{width:100%;border-collapse:collapse;font-size:13.5px}.wf th{white-space:nowrap;background:var(--card2);position:sticky;top:0}
@@ -719,7 +730,7 @@ async function viewErrors(){
 async function errSet(id,st){ var r=await call('app-errors',{op:'set',id:id,status:st}); if(r.ok===false)alert(r.error||'Failed'); countErrors(); viewErrors(); }
 
 /* ---------- Automations (HighLevel-style workflow list) ---------- */
-var AUTO={f:'all',q:'',shut:{},open:'',d:null,who:'bp',h:null};
+var AUTO={f:'all',q:'',shut:{},open:'',d:null,who:'bp',h:null,view:'wf',p:null,acct:'',test:false};
 /* BuilderPro's own automations (functions/house): for our customers, the contractors. W1-W7 used to be HighLevel workflows */
 var HOUSE=[
   {id:'H1',key:'house_demo',crm:'W1',name:'Unfinished sign-ups and walkthroughs',say:'Started signing up or asked for a walkthrough and has no account after 45 minutes: an email, then a reminder the next day.'},
@@ -730,7 +741,55 @@ var HOUSE=[
   {id:'H6',key:'house_cancelled',crm:'W6',name:'Cancelled: why, then win-back',say:'Asks why they cancelled, then what\u2019s new at 30 and 60 days.'},
   {id:'H7',key:'house_inactive',crm:'W7',name:'Not using BuilderPro',say:'Hasn\u2019t opened BuilderPro in 7 days: an offer to set it up together.'}];
 function houseCat(){ var on=(AUTO.h&&AUTO.h.on)||{}; return HOUSE.map(function(x){ return {id:x.id,name:x.name,group:'BuilderPro\u2019s own',key:x.key,status:on[x.key]?'on':'off',since:on[x.key]||'',say:x.say,crm:x.crm+' (was in HighLevel)',plan:'',dflt:false,own:true}; }); }
-function whoBar(){ return '<div class="ef wf-who"><div class="seg">'+[['bp','Contractors\u2019 automations'],['own','BuilderPro\u2019s own']].map(function(x){return '<button class="'+(AUTO.who===x[0]?'on':'')+'" onclick="AUTO.who=\''+x[0]+'\';drawAutos()">'+x[1]+'</button>';}).join('')+'</div></div>'; }
+function whoBar(){
+  var seg=function(k,list){ return '<div class="seg">'+list.map(function(x){return '<button class="'+(AUTO[k]===x[0]?'on':'')+'" onclick="AUTO.'+k+'=\''+x[0]+'\';drawAutos()">'+x[1]+'</button>';}).join('')+'</div>'; };
+  return '<div class="ef wf-who">'+seg('who',[['bp','Contractors\u2019 automations'],['own','BuilderPro\u2019s own']])+seg('view',[['wf','Workflows'],['pipe','Pipeline']])+'</div>';
+}
+/* ---------- Pipeline boards, like HighLevel's Opportunities: a column per stage, the automations that act there on top ---------- */
+var PIPE_OWN=[['interested','Interested',['H1']],['trial','Trial',['H2','H3']],['active','Paid',['H4','H7']],['past_due','Past due',['H5']],['cancelled','Cancelled',['H6']]];
+var PIPE_LEAD=[['new','New lead',['01','02','S2']],['contacted','Contacted',['04','V1','S5']],['booked','Inspection booked',['05','05b','14','06']],['quoted','Estimate out',['07']],
+  ['won','Won',['08','37','P1','30']],['done','Paid & done',['15','16','11']],['later','Not now',['03e','09']]];
+async function loadPipe(){
+  AUTO.p='loading';
+  var r=await call('house',{op:'pipeline'});
+  AUTO.p=r&&r.ok?r:{error:(r&&r.error)||'It didn\u2019t load.'};
+  if(AUTO.view==='pipe'&&!WFB.id) drawAutos();
+}
+function drawPipe(){
+  var h=whoBar();
+  if(!AUTO.p){ loadPipe(); }
+  if(!AUTO.p||AUTO.p==='loading'){ el('au').innerHTML=h+'<div class="card muted">Loading the pipeline\u2026</div>'; return; }
+  if(AUTO.p.error){ el('au').innerHTML=h+'<div class="card muted">Couldn\u2019t load the pipeline: '+esc(AUTO.p.error)+' <button class="btn sm" onclick="AUTO.p=null;drawAutos()">Try again</button></div>'; return; }
+  var own=AUTO.who==='own', cols=own?PIPE_OWN:PIPE_LEAD;
+  var names={}; (window.bpAutoCatalog?bpAutoCatalog():[]).forEach(function(w){names[w.id]=w.name;}); houseCat().forEach(function(w){names[w.id]=w.name;});
+  var items=own?(AUTO.p.customers||[]).filter(function(x){return AUTO.test||!x.test;})
+    :(AUTO.p.leads||[]).filter(function(x){return !AUTO.acct||x.owner===AUTO.acct;}).map(function(x){ return x.stage==='lost'?Object.assign({},x,{stage:'later',lost:true}):x; });
+  var days=function(t){ var d=Math.floor((Date.now()-Date.parse(t))/864e5); return d<1?'today':d===1?'1 day':d+' days'; };
+  var money=function(n){ return '$'+Math.round(+n||0).toLocaleString(); };
+  h+='<div class="wf-bar">'+(own
+      ?'<label class="pl-chk"><input type="checkbox" '+(AUTO.test?'checked':'')+' onchange="AUTO.test=this.checked;drawAutos()"> Show test accounts</label>'
+      :'<select class="pl-sel" onchange="AUTO.acct=this.value;drawAutos()"><option value="">All accounts ('+(AUTO.p.accounts||[]).length+')</option>'+(AUTO.p.accounts||[]).map(function(a){return '<option value="'+esc(a.id)+'"'+(AUTO.acct===a.id?' selected':'')+'>'+esc(a.name)+'</option>';}).join('')+'</select>')
+    +'<span class="muted" style="font-size:13px">'+items.length+' '+(own?'contractors':'leads from the last 6 months')+'</span>'
+    +'<button class="btn sm" style="margin-left:auto" onclick="AUTO.p=null;drawAutos()"><i class="ti ti-refresh"></i> Refresh</button></div>';
+  h+='<div class="pl-board">'+cols.map(function(c){
+    var list=items.filter(function(x){return x.stage===c[0];}).sort(function(a,b){return Date.parse(b.since||b.moved||0)-Date.parse(a.since||a.moved||0);});
+    var head=own&&c[0]==='active'?money(list.reduce(function(t,x){return t+(+x.price||0);},0))+'/mo':'';
+    return '<div class="pl-col"><div class="pl-ch"><b>'+c[1]+'</b><span class="pl-n">'+list.length+'</span><span class="pl-sum">'+head+'</span></div>'
+      +'<div class="pl-autos">'+c[2].map(function(id){return names[id]?'<button class="pl-auto" onclick="autoOpen(\''+id+'\')" title="Open this workflow"><i class="ti ti-bolt"></i>'+esc(names[id])+'</button>':'';}).join('')+'</div>'
+      +'<div class="pl-cards">'+(list.length?list.slice(0,60).map(function(x){
+        if(own){
+          var tags=(x.stage==='trial'&&!x.card?'<em class="pl-tag warn">No card yet</em>':'')+(x.walk?'<em class="pl-tag">Walkthrough</em>':'')+(x.pilot?'<em class="pl-tag">Pilot</em>':'')+(x.test?'<em class="pl-tag mut">Test</em>':'');
+          var meta=x.stage==='trial'&&x.trial_ends?(Date.parse(x.trial_ends)>Date.now()?'Trial ends in '+days(new Date(2*Date.now()-Date.parse(x.trial_ends)).toISOString()):'Trial ended'):'In this stage '+days(x.since);
+          return '<div class="pl-card" title="'+esc(x.email||'')+'"><b>'+esc(x.name)+'</b><span>'+esc([x.who,x.plan?((({foundation:'Foundation',os:'OS',enterprise:'Enterprise'})[x.plan]||x.plan)+(x.price?' \u00b7 '+money(x.price)+'/mo':'')):''].filter(Boolean).join(' \u00b7 '))+'</span>'
+            +(tags?'<div class="pl-tags">'+tags+'</div>':'')+'<small>'+meta+(x.seen?' \u00b7 last in '+ago(x.seen):'')+'</small></div>';
+        }
+        return '<div class="pl-card"><b>'+esc(x.name)+'</b><span>'+esc(x.account||'')+'</span>'+(x.lost?'<div class="pl-tags"><em class="pl-tag mut">Not interested</em></div>':'')+'<small>Added '+ago(x.added)+'</small></div>';
+      }).join('')+(list.length>60?'<div class="muted pl-more">and '+(list.length-60)+' more</div>':''):'<div class="pl-empty">Nobody here</div>')+'</div></div>';
+  }).join('')+'</div>'
+  +'<p class="muted" style="font-size:12.5px;margin:10px 2px 0;max-width:80ch">'+(own?'BuilderPro\u2019s own customers: the contractors who signed up, and people who started signing up or asked for a walkthrough in the last 60 days. On top of each column are the automations that work on that stage; tap one to see its flow.'
+    :'Every contractor\u2019s leads from the last 6 months, in the same stages as the Contacts page in the app. Samples and test leads are left out. On top of each column are the automations that act at that stage; tap one to see its flow.')+'</p>';
+  el('au').innerHTML=h;
+}
 function drawHouse(){
   var cat=houseCat(), st=autoStats(), hs=AUTO.h||{};
   var on=cat.filter(function(w){return w.status==='on';}).length, week=cat.reduce(function(t,w){return t+(+((st.R[w.key]||{}).week)||0);},0);
@@ -766,6 +825,7 @@ function autoStats(){
 }
 function drawAutos(){
   var d=AUTO.d; if(!d||!el('au'))return;
+  if(AUTO.view==='pipe'){ drawPipe(); return; }
   if(AUTO.who==='own'){ drawHouse(); return; }
   var cat=(window.bpAutoCatalog?bpAutoCatalog():[]), st=autoStats();
   var live=cat.filter(function(w){return w.status==='live'||w.status==='builtin';}).length, wait=cat.filter(function(w){return w.status==='ready'||w.status==='texting';}).length;
