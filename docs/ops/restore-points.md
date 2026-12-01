@@ -586,3 +586,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-01 BuilderPro's own automations + signup without HighLevel: restore to b2429ac
 - 2026-12-01 Command Center pipeline boards: restore to 7a3d68c
 - 2026-12-01 Command Center sidebar + Home, AI team in branches (Reliability, Automations), shifts only when there's work: restore to af65ed6
+- 2026-12-01 Security: payments owner check, locked old HighLevel functions, email-proof for team seats, site-detect sign-in, Command Center frame-block + 12h sign-out: restore to 0e593a7

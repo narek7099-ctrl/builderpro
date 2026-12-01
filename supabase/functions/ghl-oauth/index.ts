@@ -41,6 +41,10 @@ Deno.serve(async (req) => {
     const d = await r.json();
     if (!r.ok || !d.access_token) return back(false, `HighLevel turned the connection down: ${JSON.stringify(d).slice(0, 200)}`);
 
+    /* only BuilderPro's own agency may become the saved login (2026-12-02): anyone can
+       install the app in their own HighLevel and land here with a valid code */
+    const co = Deno.env.get("GHL_COMPANY_ID") ?? "";
+    if (!co || String(d.companyId ?? "") !== co) return back(false, "That HighLevel account isn't BuilderPro's agency.");
     const expires_at = new Date(Date.now() + (Number(d.expires_in || 86400) - 60) * 1000).toISOString();
     const save = await fetch(`${SB_URL}/rest/v1/ghl_oauth?on_conflict=id`, {
       method: "POST",

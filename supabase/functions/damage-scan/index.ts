@@ -180,7 +180,7 @@ Deno.serve(async (req) => {
     });
   } catch (e) {
     clearTimeout(timer);
-    return json({ ok: false, error: "unreachable", reason: String((e as Error).message ?? e) });
+    console.error("damage-scan", e); return json({ ok: false, error: "unreachable", reason: "The photo reader didn't answer. Try again in a minute." });
   }
   clearTimeout(timer);
   if (!r.ok) return json({ ok: false, error: "read_failed", reason: `The reader returned ${r.status}.` });

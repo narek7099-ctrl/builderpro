@@ -94,7 +94,7 @@ Deno.serve(async (req) => {
   if (!user) return json({ ok: false, error: "sign in required" }, 401);
 
   if (b.op === "sync") {
-    const [sup] = await rest(`suppliers?id=eq.${b.supplierId}&owner=eq.${user.id}&select=*`);
+    const [sup] = await rest(`suppliers?id=eq.${encodeURIComponent(String(b.supplierId ?? ""))}&owner=eq.${user.id}&select=*`);
     if (!sup) return json({ ok: false, error: "supplier not found" }, 404);
     const conn: Conn = sup.connection ?? { type: "pricebook" };
     if (conn.type !== "api") return json({ ok: false, error: "not_api", reason: "This supplier is a price book, not a live feed." });

@@ -74,7 +74,8 @@ serve(async (req) => {
     }
 
     // ---- Branch 2: measure the roof from coordinates ----
-    const { lat, lng } = body;
+    const lat = Number(body.lat), lng = Number(body.lng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return json({ error: "bad coordinates" }, 400);
     const key = Deno.env.get("GOOGLE_SOLAR_KEY");
     const url = `https://solar.googleapis.com/v1/buildingInsights:findClosest?location.latitude=${lat}&location.longitude=${lng}&requiredQuality=BASE&key=${key}`;
     const r = await fetch(url);
@@ -117,6 +118,6 @@ serve(async (req) => {
       roof: planes.length ? { planes } : null,
     });
   } catch (e) {
-    return json({ error: String(e) }, 500);
+    console.error("rapid-handler", e); return json({ error: "The roof lookup failed. Try again in a minute." }, 500);
   }
 });

@@ -35,7 +35,15 @@ async function verifyUser(req: Request): Promise<boolean> {
     const r = await fetch(`${SB_URL}/auth/v1/user`, { headers: { Authorization: `Bearer ${token}`, apikey: SB_SERVICE } });
     if (!r.ok) return false;
     const u = await r.json();
-    return !!u?.id;
+    if (!u?.id) return false;
+    /* the contact lives in BuilderPro's own HighLevel account: only its owner or
+       office logins may tag it (2026-12-02) */
+    const rows = async (path: string) => { const x = await fetch(`${SB_URL}/rest/v1/${path}`, { headers: { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}` } }); return x.ok ? await x.json() : []; };
+    const tm = await rows(`team_members?member=eq.${u.id}&accepted_at=not.is.null&select=owner,role&limit=1`);
+    if (tm[0] && tm[0].role !== "office") return false;
+    const owner = String(tm[0]?.owner ?? u.id);
+    const cfg = await rows(`ai_config?key=in.(ghl_events_owner,ghl_house_owners)&select=value`);
+    return cfg.flatMap((c: { value?: string }) => String(c.value ?? "").split(",")).map((x: string) => x.trim()).includes(owner);
   } catch { return false; }
 }
 
@@ -64,7 +72,7 @@ Deno.serve(async (req) => {
   let body: { contactId?: string; nextService?: string };
   try { body = await req.json(); } catch { return json({ ok: false, error: "invalid JSON" }, 400); }
   const contactId = (body.contactId ?? "").toString().trim();
-  if (!contactId) return json({ ok: false, error: "contactId required" }, 400);
+  if (!/^[A-Za-z0-9]{10,40}$/.test(contactId)) return json({ ok: false, error: "contactId required" }, 400);
   const nextService = /^\d{4}-\d{2}-\d{2}$/.test(body.nextService ?? "") ? body.nextService! : "";
 
   const token = await ghlToken();
