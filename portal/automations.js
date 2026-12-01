@@ -435,10 +435,15 @@
     inspection_scheduled: ['customer', 0], change_order_waiting: ['customer', 0], payment_received: ['customer', 0], contract_signed: ['customer', 0],
     job_completed: ['customer', 0], warranty_followup: ['customer', 0], job_anniversary: ['customer', 0], invoice_overdue: ['customer', 0], estimate_followup: ['customer', 0],
     appt_confirm: ['customer', 0], appt_cancelled: ['customer', 0], appt_noshow: ['customer', 0], appt_followup: ['owner', 1],
-    lead_welcome: ['customer', 0], lead_waiting: ['owner', 1], reactivation: ['customer', 0], final_invoice: ['customer', 0], priority_alert: ['owner', 1]
+    lead_welcome: ['customer', 0], lead_waiting: ['owner', 1], reactivation: ['customer', 0], final_invoice: ['customer', 0], priority_alert: ['owner', 1],
+    /* texting (the third flag): on by default, they start once the business number is live */
+    lisa_texts: ['customer', 1, 1], calc_text: ['customer', 1, 1], find_pro_text: ['customer', 1, 1], lisa_sort: ['owner', 1, 1], needs_time: ['customer', 1, 1],
+    not_interested: ['owner', 1, 1], missed_call_text: ['customer', 1, 1], missed_call_after_hours: ['customer', 1, 1], lisa_handoff: ['owner', 1, 1], storm_followup: ['customer', 1, 1]
   };
   var BY_ID = { '07': 'estimate_followup', '16': 'invoice_overdue', '11': 'job_completed', '05': 'appt_confirm', '05b': 'appt_cancelled', '14': 'appt_noshow', '06': 'appt_followup', '20': 'visit_tomorrow',
-    '02': 'lead_welcome', 'S2': 'lead_waiting', 'S1': 'message_unanswered', '12': 'reactivation', '15': 'final_invoice', '19': 'job_anniversary', '19b': 'job_anniversary', '21': 'priority_alert', '22': 'priority_alert' };
+    '02': 'lead_welcome', 'S2': 'lead_waiting', 'S1': 'message_unanswered', '12': 'reactivation', '15': 'final_invoice', '19': 'job_anniversary', '19b': 'job_anniversary', '21': 'priority_alert', '22': 'priority_alert',
+    '01': 'lisa_texts', 'S3': 'lisa_texts', '02a': 'calc_text', '23': 'find_pro_text', '03a': 'lisa_sort', '03b': 'lisa_sort', '03c': 'lisa_sort',
+    '03e': 'needs_time', '09': 'not_interested', '04': 'missed_call_text', 'S4': 'missed_call_after_hours', 'S5': 'lisa_handoff' };
   var BUILTIN = { '08': 'When your customer signs the estimate, BuilderPro emails them the deposit invoice by the job’s payment plan. Nothing to switch on.',
     '10': 'When a customer pays by card, BuilderPro marks the invoice and the job paid and tells you. Nothing to switch on.',
     '51': 'This one runs inside BuilderPro itself.', '13': 'Customers who reply to a BuilderPro email reach your own email inbox, so the conversation is yours from there.', '52': 'BuilderPro alerts you in the app when a storm hits near past customers.' };
@@ -448,6 +453,7 @@
   function loadNative() {
     if (!(window.BP_LIVE && window.BP_SB)) return;
     try {
+      BP_SB.from('text_numbers').select('number').eq('live', true).limit(1).then(function (r) { S.texting = !!(r && r.data && r.data.length); if (window._bpCurView === 'automations') render(); }, function () {});
       Promise.all([BP_SB.from('automations').select('key,enabled'), BP_SB.from('automation_runs').select('key,status,channel,to_addr,detail,created_at,job_id').order('created_at', { ascending: false }).limit(400)]).then(function (r) {
         S.on = {}; ((r[0] && r[0].data) || []).forEach(function (x) { S.on[x.key] = !!x.enabled; });
         S.runs = (r[1] && r[1].data) || [];
@@ -475,6 +481,7 @@
     if (k) {
       var runs = (S.runs || []).filter(function (x) { return x.key === k && x.status === 'sent'; });
       if (!isOnK(k)) return ['Off', '', ''];
+      if (NATIVE[k][2] && !(S.texting || phoneLive())) return ['On · starts with business texting', 'warn', 'Built and switched on. It starts texting once your business number is approved.'];
       return runs.length ? ['On · ran ' + runs.length + (runs.length === 1 ? ' time' : ' times') + ', last ' + ago(runs[0].created_at), 'ok', ''] : ['On · waiting for its first event', 'ok', ''];
     }
     if (BUILTIN[w.id]) return ['Runs in BuilderPro', 'ok', BUILTIN[w.id]];
@@ -555,7 +562,7 @@
       var SAYST = { sent: 'Sent', skipped: 'Skipped', failed: 'Didn’t go', later: 'Waiting' };
       var WHYR = function (d) { return { no_email: 'no email on file', no_mailer: 'email isn’t set up yet', 'sample job': 'sample job', 'job not found': 'job was removed', sample: 'sample' }[d] || d; };
       note += '<div class="wa-sw"><button type="button" class="ap-sw" role="switch" aria-checked="' + on + '" onclick="bpAutoSet(\'' + k + '\',' + (!on) + ')"><i></i></button>'
-        + '<div><b>' + (on ? 'On' : 'Off') + '</b><small>' + (cust ? 'Emails your customer from your business name. Replies come to your email. Texts too once business texting is approved.' : 'Sends you an alert in the app.') + '</small></div></div>'
+        + '<div><b>' + (on ? 'On' : 'Off') + '</b><small>' + (NATIVE[k][2] ? (cust ? 'Texts your customer from your business number, 8am to 8pm their time. Anyone who texts STOP never gets another.' : 'Sends you an alert in the app.') : cust ? 'Emails your customer from your business name. Replies come to your email. Texts too once business texting is approved.' : 'Sends you an alert in the app.') + '</small></div></div>'
         + (rr.length ? '<div class="wa-runs"><b>Recent</b>' + rr.map(function (x) { return '<div class="wa-run"><span>' + (SAYST[x.status] || x.status) + (x.to_addr ? ' to ' + bpEscA(x.to_addr) : '') + (x.status !== 'sent' && x.detail ? ' · ' + bpEscA(WHYR(x.detail)) : '') + '</span><small>' + ago(x.created_at) + '</small></div>'; }).join('') + '</div>' : '');
     }
     if (w.id === '36') note += '<div class="wa-storm"><b>Send a storm follow-up</b><span>Past customers whose job address contains any of these ZIP codes or towns get the text.</span>'
@@ -637,7 +644,7 @@
   window.bpAutoCatalog = function () {
     return WF.map(function (w) {
       var k = keyOf(w);
-      var st = k ? 'live' : BUILTIN[w.id] ? 'builtin' : (TEXT_ONLY[G(w)] || PHONE[w.id] || w.id === '36') ? 'texting' : 'soon';
+      var st = k ? (NATIVE[k][2] ? 'ready' : 'live') : BUILTIN[w.id] ? 'builtin' : (TEXT_ONLY[G(w)] || PHONE[w.id] || w.id === '36') ? 'texting' : 'soon';
       return { id: w.id, name: PN(w), crm: w.name, group: GN[G(w)], gn: G(w), key: k, status: st, to: k ? NATIVE[k][0] : '', dflt: k ? !!NATIVE[k][1] : false, say: SAY[w.id] || BUILTIN[w.id] || '', plan: (PLANS[w.from] || {}).name || '' };
     });
   };

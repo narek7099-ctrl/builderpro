@@ -57,7 +57,7 @@
   function hook() {
     var real = window.bpFx; if (!real || real._film) return !!(real && real._film);
     var wrapped = function (url, payload) {
-      if (/\/functions\/v1\/ghl-messaging/.test(String(url)) && payload) {
+      if (/\/functions\/v1\/(ghl-messaging|inbox)/.test(String(url)) && payload) {
         LIST = LIST || convos();
         if (payload.action === 'list') return Promise.resolve(fake({ conversations: LIST.map(function (c) { var o = {}; for (var k in c) if (k !== 'msgs') o[k] = c[k]; return o; }) }));
         if (payload.action === 'thread') { var c = LIST.filter(function (x) { return x.id === payload.id; })[0]; if (c) c.unread = 0; return Promise.resolve(fake({ messages: c ? c.msgs : [] })); }

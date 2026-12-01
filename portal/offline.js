@@ -110,7 +110,7 @@
     if (name === 'ghl-calendar' || name === 'calendar') return /^(create|update|delete|cancel|status)$/.test(String(b.action || ''));
     if (name === 'lead-in') return b.op === 'push';
     /* round four: a reply to a customer waits in the outbox (bulk sends stay online-only, see app.html) */
-    if (name === 'ghl-messaging') return b.action === 'send';
+    if (name === 'ghl-messaging' || name === 'inbox') return b.action === 'send';
     return false;
   }
   /* functions that must never be answered from the device (sign-ins, money, live checks) */
@@ -544,7 +544,7 @@
     if (/roof_checks/.test(u.pathname)) return 'Roof check';
     if (/notifications/.test(u.pathname)) return 'Notification read';
     if (/\/rest\/v1\/assets/.test(u.pathname)) return 'Equipment';
-    if (/ghl-messaging/.test(u.pathname)) return 'Message to a customer';
+    if (/(ghl-messaging|\/inbox$)/.test(u.pathname)) return 'Message to a customer';
     if (/\/functions\/v1\/(ghl-)?calendar$/.test(u.pathname)) return 'Calendar booking';
     if (/lead-in/.test(u.pathname)) return 'First text to a new lead';
     return 'Change';
@@ -686,14 +686,14 @@
         d.forEach(function (x) { if (fits(x, u.href)) Object.assign(x, b); }); return d;
       });
     }
-    if (/\/functions\/v1\/ghl-messaging/.test(u.pathname) && b.action === 'send') {
+    if (/\/functions\/v1\/(ghl-messaging|inbox)$/.test(u.pathname) && b.action === 'send') {
       var mid = lastQ, conv = '';
-      return patchKept('POST', SB + '/functions/v1/ghl-messaging', user, function (d, sent) {
+      return patchKept('POST', SB + u.pathname, user, function (d, sent) {
         if (!d || sent.action !== 'list' || !Array.isArray(d.conversations)) return;
         d.conversations.forEach(function (c) { if (c.contactId === b.contactId) { conv = c.id; c.last = b.message || ''; c.lastDate = at; c.dir = 'outbound'; } });
         return d;
       }).then(function () {
-        return patchKept('POST', SB + '/functions/v1/ghl-messaging', user, function (d, sent) {
+        return patchKept('POST', SB + u.pathname, user, function (d, sent) {
           if (!d || sent.action !== 'thread' || !conv || sent.id !== conv || !Array.isArray(d.messages)) return;
           d.messages.push({ id: mid, dir: 'outbound', body: b.message || '', date: at, type: b.msgType === 'Email' ? 'TYPE_EMAIL' : 'TYPE_SMS', status: 'queued', activity: null });
           return d;

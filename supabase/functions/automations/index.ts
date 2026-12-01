@@ -18,13 +18,17 @@
 //   5. Leads (new contacts from the website, calculators, Find a Pro...): a welcome email,
 //      an alert when one hasn't been picked up in 30 minutes, a check-in email after 90 quiet days.
 //   6. Urgent customer messages (leak, emergency, upset...): a high-priority alert.
+//   7. Texts (once the account's business number is live, functions/inbox sends them):
+//      Lisa's first text to every new lead (calculator and Find a Pro leads get their
+//      own opener), two follow-ups when they don't answer, the 30-day check-in after
+//      "needs more time", and the storm follow-up to past customers.
 //   Also: when a job is marked done, the final balance invoice (functions/invoices).
 // Each send is written to automation_runs (the log the Automations page shows),
 // once per thing (unique dedupe), so a run that repeats never sends twice.
 //
 // Never sends to sample or test jobs (sample flag, "(sample)" / "(test)" names,
-// demo job ids, example.com addresses). Texts are not sent yet: business texting
-// needs carrier registration; until then every customer message goes by email.
+// demo job ids, example.com addresses). Texts only go to accounts with a live business
+// number (text_numbers) once the phone company is connected (TWILIO_ACCOUNT_SID).
 //
 // Deploy with JWT verification off; the cron key is the check.
 
@@ -34,6 +38,7 @@ const RESEND_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
 const SITE = (Deno.env.get("PORTAL_URL") || "https://builderpro-os.com/").replace(/\/?$/, "/");
 const FROM_ADDR = "updates@builderpro-os.com";
 const MAX_EMAILS = 80;   // per run, all accounts together
+const TEXTING = !!(Deno.env.get("TWILIO_ACCOUNT_SID") ?? "").trim();
 
 // deno-lint-ignore no-explicit-any
 type Row = Record<string, any>;
@@ -56,7 +61,7 @@ const first = (s: unknown) => clean(s, 80).replace(/\s*\((sample|test|demo)\)\s*
 /* ---------- the catalog: each automation, who it goes to, on by default or not ----------
    key = the event kind (or invoice_overdue / estimate_followup); the Automations page uses the same keys. */
 type Def = { to: "owner" | "customer"; on: boolean; title?: (j: Row, d: Row) => string; body?: (j: Row, d: Row) => string;
-  subject?: (j: Row, d: Row, co: Row) => string; text?: (j: Row, d: Row, x: Row) => string; button?: string; priority?: string };
+  subject?: (j: Row, d: Row, co: Row) => string; text?: (j: Row, d: Row, x: Row) => string; button?: string; priority?: string; sms?: (j: Row, d: Row, co: Row) => string };
 const T = (j: Row) => clean(j.title, 120) || "your project";
 const N = (j: Row) => clean(j.name, 80).replace(/\s*\((sample|test|demo)\)\s*$/i, "") || "A customer";
 const CATALOG: Record<string, Def> = {
@@ -108,6 +113,18 @@ const CATALOG: Record<string, Def> = {
   final_invoice: { to: "customer", on: false },
   priority_alert: { to: "owner", on: true },
   estimate_followup: { to: "customer", on: false, button: "See your estimate" },
+  /* texting (2026-12-01): on by default, they only run once the business number is live */
+  lisa_texts: { to: "customer", on: true },
+  calc_text: { to: "customer", on: true },
+  find_pro_text: { to: "customer", on: true },
+  lisa_sort: { to: "owner", on: true },
+  needs_time: { to: "customer", on: true },
+  not_interested: { to: "owner", on: true },
+  missed_call_text: { to: "customer", on: true },
+  missed_call_after_hours: { to: "customer", on: true },
+  lisa_handoff: { to: "owner", on: true },
+  storm_followup: { to: "customer", on: true,
+    sms: (j, d, co) => `Hi ${first(j.name)}, it's ${co.name || "us"}. After the recent storm we're offering free roof checks for past customers. Want us to swing by? Just reply YES.${d.note ? " " + clean(d.note, 200) : ""}` },
 };
 
 /* ---------- email in the contractor's name ---------- */
@@ -150,7 +167,7 @@ async function mail(co: Row, to: string, subject: string, text: string, button: 
 }
 
 /* ---------- per account ---------- */
-type Acct = { on: Record<string, boolean>; since: Record<string, number>; co: Row; jobs: Row[]; links: Record<string, string>; tz: string };
+type Acct = { on: Record<string, boolean>; since: Record<string, number>; co: Row; jobs: Row[]; links: Record<string, string>; tz: string; texts: boolean; assistant: string; phone: string };
 const TZ_BY_STATE: Record<string, string> = {
   CA: "America/Los_Angeles", WA: "America/Los_Angeles", OR: "America/Los_Angeles", NV: "America/Los_Angeles",
   AZ: "America/Phoenix", UT: "America/Denver", CO: "America/Denver", NM: "America/Denver", WY: "America/Denver", MT: "America/Denver", ID: "America/Boise",
@@ -166,11 +183,13 @@ const when = (iso: unknown, tz: string) => { const d = new Date(String(iso ?? ""
 const accts = new Map<string, Acct>();
 async function acct(owner: string): Promise<Acct> {
   const have = accts.get(owner); if (have) return have;
-  const [set, cs, pf, ln] = await Promise.all([
+  const [set, cs, pf, ln, num, br] = await Promise.all([
     rest(`automations?owner=eq.${owner}&select=key,enabled,updated_at`).catch(() => []),
     rest(`client_settings?user_id=eq.${owner}&select=data&limit=1`).catch(() => []),
     rest(`portal_finance?owner=eq.${owner}&select=jobs&limit=1`).catch(() => []),
     rest(`customer_portal_links?owner=eq.${owner}&enabled=is.true&select=job_id,token`).catch(() => []),
+    TEXTING ? rest(`text_numbers?owner=eq.${owner}&live=is.true&select=number&limit=1`).catch(() => []) : Promise.resolve([]),
+    rest(`ai_brain?owner=eq.${owner}&select=assistant_name&order=updated_at.desc&limit=1`).catch(() => []),
   ]);
   const c = (cs[0]?.data?.company ?? {}) as Row;
   const a: Acct = {
@@ -181,6 +200,7 @@ async function acct(owner: string): Promise<Acct> {
     jobs: Array.isArray(pf[0]?.jobs) ? pf[0].jobs : [],
     links: Object.fromEntries(ln.map((x) => [x.job_id, x.token])),
     tz: tzOf(c.address),
+    texts: TEXTING && num.length > 0, assistant: clean(br[0]?.assistant_name || "Lisa", 40), phone: clean(c.phone, 30),
   };
   accts.set(owner, a); return a;
 }
@@ -213,6 +233,18 @@ async function events(out: Row) {
         p_link: ev.job_id ? `activejobs:${ev.job_id}` : "", p_job: ev.job_id || null, p_priority: def.priority || "normal", p_dedupe: "auto:" + ev.id, p_audience: "office" }).catch(() => {});
       await log(ev.owner, ev.kind, ev.job_id, dd, "alert", "sent", "", "");
       out.alerts++;
+    } else if (def.sms) {
+      const ph = digits(j.phone);
+      if (!j.id || isSample(j)) await log(ev.owner, ev.kind, ev.job_id, dd, "text", "skipped", "", j.id ? "sample job" : "job not found");
+      else if (!a.texts) await log(ev.owner, ev.kind, ev.job_id, dd, "text", "skipped", "", "texting isn't set up yet");
+      else if (ph.length !== 10) await log(ev.owner, ev.kind, ev.job_id, dd, "text", "skipped", "", "no phone");
+      else {
+        await queueText(a, ev.owner, ph, def.sms(j, d, a.co), ev.kind, "auto:" + dd, "");
+        // their YES goes to Lisa, who books the visit
+        await rest("lisa_threads?on_conflict=owner,thread", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ owner: ev.owner, thread: ph, name: clean(j.name, 80), paused_until: null, last_at: new Date().toISOString() }) }).catch(() => {});
+        await log(ev.owner, ev.kind, ev.job_id, dd, "text", "sent", ph, "");
+        out.texts++;
+      }
     } else {
       if (!j.id || isSample(j)) { await log(ev.owner, ev.kind, ev.job_id, dd, "email", "skipped", "", j.id ? "sample job" : "job not found"); await mark(); out.skipped++; continue; }
       const tok = a.links[String(j.id)];
@@ -408,6 +440,91 @@ async function leads(out: Row) {
   }
 }
 
+/* 7. texts: Lisa's first text to new leads, follow-ups, "needs time" check-ins.
+   Queued in text_outbox; functions/inbox sends them 8am to 8pm where the business is. */
+const digits = (s: unknown) => String(s ?? "").replace(/\D/g, "").slice(-10);
+async function queueText(a: Acct, owner: string, to: string, body: string, key: string, dedupe: string, contactId: string) {
+  await rest("text_outbox?on_conflict=owner,dedupe", { method: "POST", headers: { Prefer: "return=minimal,resolution=ignore-duplicates" },
+    body: JSON.stringify({ owner, to_phone: digits(to), body: body.slice(0, 1200), kind: "auto:" + key, contact_id: contactId || null, dedupe }) });
+}
+const NO_TEXT = /^(added by you|imported|added-manually|system-test|do-not-contact|booked online|customer|texted lisa|not interested|needs time)$/i;
+const FIRST_KINDS = ["auto:lisa_texts", "auto:calc_text", "auto:find_pro_text"];
+async function texts(out: Row) {
+  if (!TEXTING) return;
+  const now = Date.now();
+  /* first text: new leads with a phone and no conversation yet */
+  const recent = await rest(`contacts?date_added=gte.${new Date(Math.max(LAUNCH, now - 2 * 864e5)).toISOString()}&date_added=lte.${new Date(now - 60e3).toISOString()}&phone=neq.&select=id,owner,name,phone,email,tags,date_added&order=date_added.asc&limit=300`);
+  for (const c of recent) {
+    const ph = digits(c.phone), tags: string[] = (c.tags ?? []).map(String);
+    if (ph.length !== 10 || sampleName(c.name) || sampleMail(c.email) || tags.some((t) => NO_TEXT.test(t))) continue;
+    const a = await acct(c.owner);
+    if (!a.texts || !isOn(a, "lisa_texts")) continue;
+    if (a.jobs.some((j) => j && digits(j.phone) === ph && ["active", "done"].includes(String(j.status)))) continue;   // already a customer
+    const [th, opt] = await Promise.all([
+      rest(`lisa_threads?owner=eq.${c.owner}&thread=eq.${ph}&select=id&limit=1`).catch(() => []),
+      rest(`text_optouts?owner=eq.${c.owner}&phone=eq.${ph}&active=is.true&select=phone&limit=1`).catch(() => []),
+    ]);
+    if (th.length || opt.length) continue;   // they've already texted, called or been texted, or said STOP
+    const calc = tags.some((t) => /calculator/i.test(t)), pro = tags.some((t) => /find.?a.?pro|quote.?request/i.test(t));
+    const key = calc ? "calc_text" : pro ? "find_pro_text" : "lisa_texts";
+    if (!isOn(a, key)) continue;
+    const biz = a.co.name || "us", fn = first(c.name);
+    const body = calc ? `Hi ${fn}, this is ${a.assistant} with ${biz}. Thanks for getting an instant quote! Want us to come out and confirm the numbers with a free inspection?`
+      : pro ? `Hi ${fn}, this is ${biz}. Got your quote request, we'll text you shortly.`
+      : `Hi ${fn}, this is ${a.assistant} with ${biz}. Thanks for reaching out! What kind of project can we help you with?`;
+    const dd = `lt1:${c.id}`;
+    await queueText(a, c.owner, ph, body, key, dd, String(c.id));
+    // Find a Pro: the owner answers first, Lisa takes over after 4 hours
+    await rest("lisa_threads?on_conflict=owner,thread", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: JSON.stringify({ owner: c.owner, thread: ph, contact_id: String(c.id), name: clean(c.name, 80), last_at: new Date().toISOString(), paused_until: pro ? new Date(now + 4 * 3600e3).toISOString() : null }) }).catch(() => {});
+    if (pro) await rpc("bp_notify", { p_owner: c.owner, p_kind: "auto_find_pro", p_title: `New quote request: ${clean(c.name, 60) || ph}`.slice(0, 140),
+      p_body: `They got a text saying you'll reply shortly. Answer from Texts. ${a.assistant} takes over in 4 hours if you don't.`, p_link: "messaging", p_job: null, p_priority: "high", p_dedupe: "auto:fp:" + c.id, p_audience: "office" }).catch(() => {});
+    await log(c.owner, key, "", dd, "text", "sent", ph, "");
+    out.texts++;
+  }
+  /* follow-ups: no answer a day after the first text, then 3 days after; then "needs time" */
+  const sent = await rest(`text_outbox?kind=in.(${FIRST_KINDS.join(",")})&status=in.(sent,delivered)&sent_at=gte.${new Date(now - 14 * 864e5).toISOString()}&sent_at=lte.${new Date(now - 864e5).toISOString()}&select=owner,to_phone,contact_id,kind,sent_at&limit=300`).catch(() => []);
+  for (const t of sent) {
+    const a = await acct(t.owner), key = String(t.kind).slice(5);
+    if (!a.texts || !isOn(a, key)) continue;
+    const ph = t.to_phone, cid = String(t.contact_id ?? ph), age = now - Date.parse(t.sent_at);
+    const [heard, th] = await Promise.all([
+      rest(`lisa_messages?owner=eq.${t.owner}&thread=eq.${ph}&role=in.(customer,team)&created_at=gt.${t.sent_at}&select=id&limit=1`).catch(() => []),
+      rest(`lisa_threads?owner=eq.${t.owner}&thread=eq.${ph}&select=name,paused_until&limit=1`).catch(() => []),
+    ]);
+    if (heard.length) continue;
+    if (key === "find_pro_text" && age >= 4 * 3600e3 && !await done(t.owner, `fp4:${cid}`)) {
+      await rpc("bp_notify", { p_owner: t.owner, p_kind: "auto_find_pro", p_title: `Quote request still waiting: ${clean(th[0]?.name, 60) || ph}`.slice(0, 140),
+        p_body: `${a.assistant} is following up with them now.`, p_link: "messaging", p_job: null, p_priority: "normal", p_dedupe: "auto:fp4:" + cid, p_audience: "office" }).catch(() => {});
+      await log(t.owner, key, "", `fp4:${cid}`, "alert", "sent", "", "");
+    }
+    const fn = first(th[0]?.name), biz = a.co.name || "us";
+    if (age >= 864e5 && !await done(t.owner, `lt2:${cid}`)) {
+      await queueText(a, t.owner, ph, `Hi ${fn}, just checking in. Do you still need help with your project? Happy to set up a free inspection.`, key, `lt2:${cid}`, String(t.contact_id ?? ""));
+      await log(t.owner, key, "", `lt2:${cid}`, "text", "sent", ph, ""); out.texts++;
+    } else if (age >= 4 * 864e5 && await done(t.owner, `lt2:${cid}`) && !await done(t.owner, `lt3:${cid}`)) {
+      await queueText(a, t.owner, ph, `Last check-in from ${biz}. If you ever need us, just text here${a.phone ? " or call " + a.phone : ""}.`, key, `lt3:${cid}`, String(t.contact_id ?? ""));
+      await log(t.owner, key, "", `lt3:${cid}`, "text", "sent", ph, ""); out.texts++;
+    } else if (age >= 7 * 864e5 && await done(t.owner, `lt3:${cid}`) && !await done(t.owner, `lt4:${cid}`) && t.contact_id) {
+      const c = (await rest(`contacts?id=eq.${t.contact_id}&select=tags&limit=1`).catch(() => []))[0];
+      if (c) await rest(`contacts?id=eq.${t.contact_id}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ tags: Array.from(new Set([...(c.tags ?? []), "Needs time"])) }) }).catch(() => {});
+      await log(t.owner, key, "", `lt4:${cid}`, "tag", "sent", "", "no answer: needs time");
+    }
+  }
+  /* "needs more time" (Lisa's close-out): a check-in 30 days later, and Lisa answers again */
+  const notes = await rest(`lisa_messages?role=eq.note&meta->>close=eq.needs_time&created_at=gte.${new Date(now - 45 * 864e5).toISOString()}&created_at=lte.${new Date(now - 30 * 864e5).toISOString()}&select=id,owner,thread,created_at&limit=200`).catch(() => []);
+  for (const n of notes) {
+    const a = await acct(n.owner), dd = `nt:${n.id}`;
+    if (!a.texts || !isOn(a, "needs_time") || await done(n.owner, dd)) continue;
+    const heard = await rest(`lisa_messages?owner=eq.${n.owner}&thread=eq.${n.thread}&role=eq.customer&created_at=gt.${n.created_at}&select=id&limit=1`).catch(() => []);
+    if (heard.length) continue;
+    const th = (await rest(`lisa_threads?owner=eq.${n.owner}&thread=eq.${n.thread}&select=name,contact_id&limit=1`).catch(() => []))[0] ?? {};
+    await queueText(a, n.owner, n.thread, `Hi ${first(th.name)}, it's ${a.assistant} with ${a.co.name || "us"} checking back in. Still thinking about your project? Happy to set up a free inspection whenever works.`, "needs_time", dd, String(th.contact_id ?? ""));
+    await rest(`lisa_threads?owner=eq.${n.owner}&thread=eq.${n.thread}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ paused_until: null }) }).catch(() => {});
+    await log(n.owner, "needs_time", "", dd, "text", "sent", n.thread, ""); out.texts++;
+  }
+}
+
 /* 6. urgent customer messages (the project page's Messages): an alert right away */
 const URGENT = /\b(leak(ing|s)?|flood(ing|ed)?|emergency|urgent|asap|water (is )?(coming|pouring)|fire|smoke|sparks?|gas smell|no heat|no power|unsafe|danger|collapsed?|angry|upset|unacceptable|refund|lawyer|attorney|cancel(l?ing)? (the )?(job|contract))\b/i;
 async function urgent(out: Row) {
@@ -437,8 +554,8 @@ Deno.serve(async (req) => {
   let b: Row = {}; try { b = await req.json(); } catch { /* none */ }
   if (b.op !== "run") return json({ ok: false, error: "unknown op" }, 400);
   accts.clear(); sentThisRun = 0;
-  const out: Row = { alerts: 0, emails: 0, skipped: 0, off: 0, errors: [] as string[] };
-  for (const [name, fn] of [["events", events], ["overdue", overdue], ["estimates", estimates], ["appointments", appointments], ["leads", leads], ["urgent", urgent]] as const) {
+  const out: Row = { alerts: 0, emails: 0, texts: 0, skipped: 0, off: 0, errors: [] as string[] };
+  for (const [name, fn] of [["events", events], ["overdue", overdue], ["estimates", estimates], ["appointments", appointments], ["leads", leads], ["urgent", urgent], ["texts", texts]] as const) {
     try { await fn(out); } catch (e) { (out.errors as string[]).push(`${name}: ${String(e).slice(0, 160)}`); }
   }
   return json({ ok: true, ...out });
