@@ -577,3 +577,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-01 Lisa by text (Claude) + Test Lisa chat: restore to 338ba49
 - 2026-12-01 Texting automations, native inbox (Texts/Email), Lisa close-outs: restore to 4eb442d
 - 2026-12-01 Texts: Lisa/team bar in the open conversation: restore to 81a6ddb
+- 2026-12-01 Top bars roomier on every portal + homeowner bar clears the iPhone status bar: restore to a9619f8
