@@ -74,6 +74,17 @@
       ['sys', 'The reply goes straight to your own email inbox (every email’s reply-to is your address)'], E] },
 
     /* ---------------- missed calls and messages ---------------- */
+    'V1': { triggers: [['call', 'You don’t pick up in 20 seconds (it rings your cell first)'], ['call', 'A call comes in when you’re closed (Settings > Hours)']],
+      settings: ['Starts once your business number is live', 'Up to 10 minutes a call', 'The whole call shows up in Texts'], steps: [
+      ['ai', '“Hi, thanks for calling {{business}}, this is {{Lisa}}. How can I help?”', 'Lisa picks up'],
+      ['ai', 'Same brain as her texts: answers from what she knows, asks one or two questions, offers the free inspection', 'Lisa talks with them'],
+      { 'if': 'What do they need?', paths: [
+        { label: 'A visit', steps: [['sys', 'Checks your calendar (and your Google Calendar) and books it'], ['sms', 'Confirms the day, time and address out loud']] },
+        { label: 'You, or an emergency', steps: [['sys', 'Puts the call through to your cell'], { 'if': 'Did you pick up?', paths: [
+          { label: 'Yes', steps: [E] },
+          { label: 'No', steps: [['alert', 'Call them back within the hour (high priority)'], E] }] }] },
+        { label: 'They hang up without talking', steps: [['goto', 'Text back a missed call']] }] },
+      ['ai', 'Sums up what happens next and says goodbye'], ['alert', 'Lisa took a call: who it was and what was set up'], E] },
     '04': { triggers: [['call', 'A call to your business number isn’t answered (it rings your cell for 20 seconds)']], settings: ['Any time', 'Never to anyone who texted STOP', 'Starts once your business number is live'], steps: [
       ['alert', 'Missed call from {{name or number}}'],
       { 'if': 'Who called?', paths: [

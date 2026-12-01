@@ -77,7 +77,7 @@
     '03a': [1, 'Repair lead from Lisa'], '03b': [1, 'Replacement lead from Lisa'], '03c': [1, 'Storm or insurance lead from Lisa'],
     '03e': [1, 'Lead needs more time'], '09': [1, 'Not interested: close it out'], '13': [1, 'First email gets a reply'],
     '23': [1, 'Find a Pro quote requests'], 'S3': [1, 'Catch any lead that slipped in'],
-    '04': [2, 'Text back a missed call'], 'S4': [2, 'Missed call after hours'], 'S1': [2, 'Customer waiting on a reply'],
+    'V1': [2, 'Lisa answers your calls'], '04': [2, 'Text back a missed call'], 'S4': [2, 'Missed call after hours'], 'S1': [2, 'Customer waiting on a reply'],
     'S2': [2, 'New lead nobody has reached'], 'S5': [2, 'Lisa hands a conversation to you'], '44': [2, 'Portal message unanswered'],
     '05': [3, 'Inspection booked: confirm and remind'], '05b': [3, 'Inspection cancelled'], '14': [3, 'Inspection no-show: rebook'],
     '20': [3, 'Job and maintenance visit reminders'],
@@ -109,6 +109,7 @@
     '13': 'When a lead replies to your first email, the conversation is handed to you.',
     '23': 'Quote requests from Find a Pro come in as new leads and get a text right away.',
     'S3': 'A safety net: any new contact that didn’t get a first text gets one.',
+    'V1': 'When you don’t pick up (or you’re closed), Lisa answers the phone: she books the free inspection, saves the lead, or puts the call through to you.',
     '04': 'When you miss a call, the caller gets a text back right away and you get a heads-up.',
     'S4': 'When you miss a call after hours, the caller gets a text that you’ll get back to them.',
     'S1': 'When a customer has been waiting on a reply, you get a reminder.',
@@ -180,6 +181,7 @@
     { id: '03b', name: 'Replacement Lead', folder: 1, from: 0, v: [v(0, intent('replacement', 'Replacement'))] },
     { id: '03c', name: 'Storm or Insurance Lead', folder: 1, from: 0, v: [v(0, intent('storm', 'Storm or insurance'))] },
     { id: '03e', name: 'Needs Time', folder: 1, from: 0, v: [v(0, { triggers: [['ai', 'Lisa action: Needs time']], steps: [['tag', tg('ai-qualified')], ['tagx', tg('bot-active') + ' (Lisa stops; 12 Reactivation follows up later)'], E] })] },
+    { id: 'V1', name: 'Voice AI: Lisa (calls)', folder: 1, from: 0, v: [v(0, { triggers: [['call', 'Call not answered, or after hours']], steps: [['sys', 'Lisa answers'], E] })] },
     { id: '04', name: 'Missed Call Text-Back', folder: 1, from: 0, v: [v(0, {
       triggers: [['call', 'Incoming call: busy, canceled, no answer or voicemail']],
       settings: ['Re-entry on (every missed call)', 'Contact time zone, 8am–8pm'],
@@ -439,12 +441,12 @@
     lead_welcome: ['customer', 0], lead_waiting: ['owner', 1], reactivation: ['customer', 0], final_invoice: ['customer', 0], priority_alert: ['owner', 1],
     /* texting (the third flag): on by default, they start once the business number is live */
     lisa_texts: ['customer', 1, 1], calc_text: ['customer', 1, 1], find_pro_text: ['customer', 1, 1], lisa_sort: ['owner', 1, 1], needs_time: ['customer', 1, 1],
-    not_interested: ['owner', 1, 1], missed_call_text: ['customer', 1, 1], missed_call_after_hours: ['customer', 1, 1], lisa_handoff: ['owner', 1, 1], storm_followup: ['customer', 1, 1]
+    not_interested: ['owner', 1, 1], lisa_calls: ['customer', 1, 1], missed_call_text: ['customer', 1, 1], missed_call_after_hours: ['customer', 1, 1], lisa_handoff: ['owner', 1, 1], storm_followup: ['customer', 1, 1]
   };
   var BY_ID = { '07': 'estimate_followup', '16': 'invoice_overdue', '11': 'job_completed', '05': 'appt_confirm', '05b': 'appt_cancelled', '14': 'appt_noshow', '06': 'appt_followup', '20': 'visit_tomorrow',
     '02': 'lead_welcome', 'S2': 'lead_waiting', 'S1': 'message_unanswered', '12': 'reactivation', '15': 'final_invoice', '19': 'job_anniversary', '19b': 'job_anniversary', '21': 'priority_alert', '22': 'priority_alert',
     '01': 'lisa_texts', 'S3': 'lisa_texts', '02a': 'calc_text', '23': 'find_pro_text', '03a': 'lisa_sort', '03b': 'lisa_sort', '03c': 'lisa_sort',
-    '03e': 'needs_time', '09': 'not_interested', '04': 'missed_call_text', 'S4': 'missed_call_after_hours', 'S5': 'lisa_handoff' };
+    '03e': 'needs_time', '09': 'not_interested', 'V1': 'lisa_calls', '04': 'missed_call_text', 'S4': 'missed_call_after_hours', 'S5': 'lisa_handoff' };
   var BUILTIN = { '08': 'When your customer signs the estimate, BuilderPro emails them the deposit invoice by the job’s payment plan. Nothing to switch on.',
     '10': 'When a customer pays by card, BuilderPro marks the invoice and the job paid and tells you. Nothing to switch on.',
     '51': 'This one runs inside BuilderPro itself.', '13': 'Customers who reply to a BuilderPro email reach your own email inbox, so the conversation is yours from there.', '52': 'BuilderPro alerts you in the app when a storm hits near past customers.' };
@@ -482,7 +484,7 @@
     if (k) {
       var runs = (S.runs || []).filter(function (x) { return x.key === k && x.status === 'sent'; });
       if (!isOnK(k)) return ['Off', '', ''];
-      if (NATIVE[k][2] && !(S.texting || phoneLive())) return ['On · starts with business texting', 'warn', 'Built and switched on. It starts texting once your business number is approved.'];
+      if (NATIVE[k][2] && !(S.texting || phoneLive())) return k === 'lisa_calls' ? ['On · starts with your business number', 'warn', 'Built and switched on. Lisa starts answering calls once your business number is set up.'] : ['On · starts with business texting', 'warn', 'Built and switched on. It starts texting once your business number is approved.'];
       return runs.length ? ['On · ran ' + runs.length + (runs.length === 1 ? ' time' : ' times') + ', last ' + ago(runs[0].created_at), 'ok', ''] : ['On · waiting for its first event', 'ok', ''];
     }
     if (BUILTIN[w.id]) return ['Runs in BuilderPro', 'ok', BUILTIN[w.id]];
@@ -621,7 +623,7 @@
       var SAYST = { sent: 'Sent', skipped: 'Skipped', failed: 'Didn’t go', later: 'Waiting' };
       var WHYR = function (d) { return { no_email: 'no email on file', no_mailer: 'email isn’t set up yet', 'sample job': 'sample job', 'job not found': 'job was removed', sample: 'sample' }[d] || d; };
       note += '<div class="wa-sw"><button type="button" class="ap-sw" role="switch" aria-checked="' + on + '" onclick="bpAutoSet(\'' + k + '\',' + (!on) + ')"><i></i></button>'
-        + '<div><b>' + (on ? 'On' : 'Off') + '</b><small>' + (NATIVE[k][2] ? (cust ? 'Texts your customer from your business number, 8am to 8pm their time. Anyone who texts STOP never gets another.' : 'Sends you an alert in the app.') : cust ? 'Emails your customer from your business name. Replies come to your email. Texts too once business texting is approved.' : 'Sends you an alert in the app.') + '</small></div></div>'
+        + '<div><b>' + (on ? 'On' : 'Off') + '</b><small>' + (k === 'lisa_calls' ? 'Lisa answers calls on your business number when you don\'t pick up in 20 seconds or you\'re closed. Calls run up to 10 minutes.' : NATIVE[k][2] ? (cust ? 'Texts your customer from your business number, 8am to 8pm their time. Anyone who texts STOP never gets another.' : 'Sends you an alert in the app.') : cust ? 'Emails your customer from your business name. Replies come to your email. Texts too once business texting is approved.' : 'Sends you an alert in the app.') + '</small></div></div>'
         + (rr.length ? '<div class="wa-runs"><b>Recent</b>' + rr.map(function (x) { return '<div class="wa-run"><span>' + (SAYST[x.status] || x.status) + (x.to_addr ? ' to ' + bpEscA(x.to_addr) : '') + (x.status !== 'sent' && x.detail ? ' · ' + bpEscA(WHYR(x.detail)) : '') + '</span><small>' + ago(x.created_at) + '</small></div>'; }).join('') + '</div>' : '');
     }
     if (w.id === '36') note += '<div class="wa-storm"><b>Send a storm follow-up</b><span>Past customers whose job address contains any of these ZIP codes or towns get the text.</span>'

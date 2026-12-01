@@ -6,6 +6,8 @@ All of it is free to leave as is; turning it on costs money (number + per text).
 ## What's built
 - `functions/inbox`: sends and receives texts, missed calls, and the app's Texts / Email pages.
 - `functions/lisa`: Lisa's brain (Claude). Answers texts, books, saves leads, hands off, closes out.
+  Also answers phone calls (op `voice`): same brain, phone rules, can transfer to the owner's cell
+  or say goodbye and hang up. Every call gets a summary note in the conversation.
 - `functions/automations`: first text to new leads, two follow-ups, "needs time" 30-day check-in,
   storm follow-up texts.
 - Tables: `text_numbers`, `text_outbox`, `text_optouts`, `email_log`, `lisa_threads`, `lisa_messages`.
@@ -21,6 +23,17 @@ All of it is free to leave as is; turning it on costs money (number + per text).
 3. On the Twilio number, set the webhooks (HTTP POST):
    - A message comes in: `https://ttzwzouhiwdwamuimhpo.supabase.co/functions/v1/inbox?hook=sms`
    - A call comes in: `https://ttzwzouhiwdwamuimhpo.supabase.co/functions/v1/inbox?hook=voice`
+   - Call status changes: `https://ttzwzouhiwdwamuimhpo.supabase.co/functions/v1/inbox?hook=call_end`
 4. Add the number to `text_numbers` (number in +1 format, the account's owner id, the owner's cell in
-   `forward_to`, `live = true`). Calls ring the cell for 20 seconds; unanswered or after hours = text-back.
-5. Test with your own phone before any customer: text the number, call it and don't answer.
+   `forward_to`, `live = true`). Calls ring the cell for 20 seconds. Not picked up, or after hours:
+   Lisa answers (Automations > "Voice AI: Lisa (calls)", on by default, needs `ANTHROPIC_API_KEY`).
+   With that switched off: the missed-call text-back. Calls with Lisa are capped at 10 minutes.
+5. Test with your own phone before any customer: text the number, call it and don't answer,
+   talk to Lisa, ask her for the owner (transfer), and hang up without talking (text-back).
+
+## Google Calendar
+- `functions/gcal` syncs both ways every 5 minutes (timer `gcal-sync`): Google events block Lisa's
+  open times, BuilderPro appointments show in Google, moving or deleting one in Google moves or
+  cancels it here.
+- If Settings shows "Reconnect", sign in to Google again. While the Google app is in Testing mode,
+  Google expires the sign-in every 7 days; publishing the Google app ends that.

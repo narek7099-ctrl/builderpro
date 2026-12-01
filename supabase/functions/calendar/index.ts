@@ -11,8 +11,8 @@
 // cal is "inspection" (visits and inspections) or "jobs".
 //
 // Open times (slots) come from the business hours in Settings (Mon-Fri 8-5 when
-// never set), one hour each, at least 2 hours ahead, skipping closed days and
-// anything already booked. Times are worked out in the business's time zone,
+// never set), one hour each, at least 2 hours ahead, skipping closed days,
+// anything already booked, and busy time in their Google Calendar (gcal_events). Times are worked out in the business's time zone,
 // from the state in its address (Pacific when there's none).
 //
 // Who may call: the owner or office (their sign-in), or our own functions
@@ -100,10 +100,13 @@ async function list(o: string, b: Row) {
 
 async function freeSlots(o: string, from: number, to: number): Promise<{ slots: Record<string, string[]>; tz: string }> {
   const { tz, hours, len } = await settings(o);
-  const [closed, busy] = await Promise.all([
+  const [closed, busy, google] = await Promise.all([
     rest(`booking_closed_days?owner=eq.${o}&select=day`).catch(() => []),
     rest(`appointments?owner=eq.${o}&status=neq.cancelled&ends_at=gte.${new Date(from).toISOString()}&starts_at=lte.${new Date(to).toISOString()}&select=starts_at,ends_at`).catch(() => []),
+    // their Google Calendar (functions/gcal): busy time there isn't open here either
+    rest(`gcal_events?owner=eq.${o}&kind=neq.appt&ends_at=gte.${new Date(from).toISOString()}&starts_at=lte.${new Date(to).toISOString()}&select=starts_at,ends_at`).catch(() => []),
   ]);
+  busy.push(...google);
   const shut = new Set(closed.map((x) => String(x.day).slice(0, 10)));
   const taken = busy.map((x) => [Date.parse(x.starts_at), Date.parse(x.ends_at)]);
   const earliest = Date.now() + 2 * 3600e3;
