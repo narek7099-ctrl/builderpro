@@ -1,0 +1,48 @@
+// mail-check — read-only: is BuilderPro's sending domain verified in Resend? (2026-12-01)
+//
+//   POST { op:"domains" }  (x-cron-key = ai_config.cron_key, or a Command Center admin)
+//     -> { ok, domains:[{ name, status, region, records:[{ record, name, type, value, priority, status }] }] }
+//
+// Lists the domains on BuilderPro's Resend account and the DNS records each one
+// needs, with Resend's own verified / not verified for every record. Sends nothing.
+// Deploy with JWT verification off; the checks are here.
+
+const SB_URL = Deno.env.get("SUPABASE_URL") ?? "";
+const SB_SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+const SB_ANON = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+const RESEND = Deno.env.get("RESEND_API_KEY") ?? "";
+const ADMIN_EMAILS = (Deno.env.get("ADMIN_EMAILS") ?? "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
+const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-cron-key", "Access-Control-Allow-Methods": "POST, OPTIONS" };
+const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
+
+async function allowed(req: Request): Promise<boolean> {
+  const key = req.headers.get("x-cron-key") || "";
+  if (key) {
+    const r = await fetch(`${SB_URL}/rest/v1/ai_config?key=eq.cron_key&select=value`, { headers: { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}` } });
+    const v = r.ok ? (await r.json())?.[0]?.value : "";
+    if (v && key === v) return true;
+  }
+  const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
+  if (!token || !ADMIN_EMAILS.length) return false;
+  const u = await fetch(`${SB_URL}/auth/v1/user`, { headers: { Authorization: `Bearer ${token}`, apikey: SB_ANON || SB_SERVICE } });
+  if (!u.ok) return false;
+  return ADMIN_EMAILS.includes(String((await u.json())?.email ?? "").toLowerCase());
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  if (!(await allowed(req))) return json({ ok: false, error: "not authorized" }, 403);
+  if (!RESEND) return json({ ok: false, error: "RESEND_API_KEY is not set" });
+  const h = { Authorization: `Bearer ${RESEND}` };
+  const list = await fetch("https://api.resend.com/domains", { headers: h });
+  const d = await list.json().catch(() => ({}));
+  if (!list.ok) return json({ ok: false, error: `resend ${list.status}: ${String(d?.message ?? "").slice(0, 160)}` });
+  const out = [];
+  for (const dom of (d?.data ?? []).slice(0, 10)) {
+    const one = await fetch(`https://api.resend.com/domains/${dom.id}`, { headers: h });
+    const x = one.ok ? await one.json() : {};
+    out.push({ name: dom.name, status: dom.status, region: dom.region, created_at: dom.created_at,
+      records: (x?.records ?? []).map((r: Record<string, unknown>) => ({ record: r.record, name: r.name, type: r.type, value: r.value, priority: r.priority, status: r.status })) });
+  }
+  return json({ ok: true, domains: out });
+});
