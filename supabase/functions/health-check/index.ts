@@ -78,7 +78,9 @@ async function check() {
   // 3. HighLevel: the watcher stamps every run
   const mint = await cfg("ghl_mint"), at = Date.parse((mint.match(/at (\d{4}-\d\d-\d\d \d\d:\d\d)/)?.[1] ?? "").replace(" ", "T") + ":00Z");
   const frozen = /not active/i.test(mint);
-  if (!at || Date.now() - at > 20 * 6e4) problems.push({ area: "HighLevel", text: `The HighLevel watcher last ran ${at ? ago(at) : "never"} (it runs every 5 min)` });
+  // HighLevel is paused (2026-12-01): its watcher only matters when the HighLevel build is switched back on
+  const ghlOn = (await cfg("ghl_provision")) === "on";
+  if (ghlOn && (!at || Date.now() - at > 20 * 6e4)) problems.push({ area: "HighLevel", text: `The HighLevel watcher last ran ${at ? ago(at) : "never"} (it runs every 5 min)` });
   if (frozen) notes.push({ area: "HighLevel", text: "HighLevel is frozen. BuilderPro doesn't need it for sign-ups, texts or automations" });
   else if (/^no /.test(mint)) problems.push({ area: "HighLevel", text: `HighLevel won't let BuilderPro in: ${mint.slice(3, 120)}` });
   // 4. client accounts
