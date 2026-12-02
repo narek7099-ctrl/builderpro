@@ -23,6 +23,12 @@
 //           and the conversation lands in their inbox. A signed-in homeowner's request
 //           is also kept in homeowner_requests for "My projects". { ok }
 //
+//   { op:"request", ..., more:true }  also sends the same request to up to 2 other pros nearby
+//        who do the same work (the homeowner ticks "Also ask 2 more pros"), so nobody waits on
+//        one contractor. -> { ok, name, also:[names] }
+//   { op:"report", id, reason, details? }  a homeowner reports a listing. Reports from 3 different
+//        people in 30 days hide it until BuilderPro reviews it (Command Center > Support).
+//
 // Reads public.bp_directory (filled from Settings by bp_dir_sync) with the
 // service key and hands back only the public fields: never the owner's user
 // id, street address or email. No sign-in: the homeowner is anonymous.
@@ -125,13 +131,14 @@ function place(p: Pro, loc: string): "area" | "nearby" | "" {
   if (String(p.city || "").toLowerCase().includes(l)) return "nearby";
   return "";
 }
-const COLS = "id,name,trade,services,about,city,state,zips,area,phone,website,logo,color,yelp_id,yelp,yelp_at,photos,bp_rating,bp_count,bp_reviews,bp_cats,bp_hire,sample";
+const COLS = "id,name,trade,services,about,city,state,zips,area,phone,website,logo,color,yelp_id,yelp,yelp_at,photos,bp_rating,bp_count,bp_reviews,bp_cats,bp_hire,sample,license";
 const pub = (p: Pro, m: string) => ({
   id: p.id, name: p.name, trade: p.trade, services: services(p.services), about: p.about,
   city: p.city, state: p.state, area: p.area, phone: p.phone,
   website: p.website ? (/^https?:\/\//i.test(p.website) ? p.website : "https://" + p.website) : "",
   logo: p.logo, color: p.color, match: m, ...summary(p),
   sample: !!p.sample, // a test company with written-by-us reviews: the page labels it
+  license: String(p.license || "").slice(0, 40), // the number they gave us; homeowners can look it up with their state
 });
 const services = (s: string) => String(s || "").split(/[,;\n]+/).map((x) => x.trim()).filter(Boolean).slice(0, 8);
 
@@ -398,14 +405,59 @@ async function request(b: Pro, req: Request) {
   });
   if (!ins.ok) return json({ ok: false, error: "We couldn't send that. Try again in a minute." }, 502);
   const user = await signedIn(req);
+  /* "Also ask 2 more pros": the same request to the two best matches nearby, never the same company */
+  const also: { id: string; name: string; user_id: string }[] = [];
+  if (b.more === true) {
+    const all = await rest(`bp_directory?listed=eq.true&sample=not.is.true&id=neq.${id}&user_id=neq.${pro.user_id}&select=${COLS},user_id&limit=1000`);
+    const rows: Pro[] = all.ok ? await all.json() : [];
+    const me = (await rest(`bp_directory?id=eq.${id}&select=trade,city,zips&limit=1`).then((r) => r.ok ? r.json() : []).catch(() => []))[0] ?? {};
+    const groups = stems([service, String(me.trade || "")].filter(Boolean).join(" "));
+    const near = loc || (Array.isArray(me.zips) && me.zips[0]) || String(me.city || "");
+    const picks = rows.map((p) => ({ p, s: score(p, groups), m: place(p, near) })).filter((x) => x.s > 0 && x.m)
+      .sort((a, b2) => (a.m === b2.m ? 0 : a.m === "area" ? -1 : 1) || b2.s - a.s).slice(0, 2);
+    for (const { p } of picks) {
+      if (!(await take("pros-req-pro", p.user_id + ":" + phone.replace(/\D/g, ""), 2, 86400))) continue;
+      const ok = await rest("contacts", { method: "POST", headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({ owner: p.user_id, name, phone, email, tags: ["Find a Pro", ...(service ? [service.slice(0, 40)] : [])], notes: notes + "\n(Also sent to 1-2 other pros nearby.)" }) });
+      if (ok.ok) also.push({ id: String(p.id), name: String(p.name), user_id: String(p.user_id) });
+    }
+  }
   const after = Promise.all([
     user ? rest("homeowner_requests", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ user_id: user, pro_id: id, pro_name: pro.name, service, details }) }).catch(() => {}) : null,
+    ...(user ? also.map((a) => rest("homeowner_requests", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ user_id: user, pro_id: a.id, pro_name: a.name, service, details }) }).catch(() => {})) : []),
     toGhl(pro.user_id, { name, phone, email, service, details, loc }),
+    ...also.map((a) => toGhl(a.user_id, { name, phone, email, service, details, loc })),
   ]);
   // deno-lint-ignore no-explicit-any
   const rt = (globalThis as any).EdgeRuntime;
   if (rt?.waitUntil) rt.waitUntil(after); else await after;
-  return json({ ok: true, name: pro.name });
+  return json({ ok: true, name: pro.name, also: also.map((a) => a.name) });
+}
+
+/* a homeowner reports a listing: kept, the owner of BuilderPro is told, and 3 reports from
+   different people in 30 days hide the listing until it's reviewed */
+const REASONS: Record<string, string> = { fake: "Not a real business", noshow: "Took money or didn't show up", rude: "Unsafe or abusive", wrong: "Wrong information", other: "Something else" };
+async function report(b: Pro, req: Request) {
+  const id = clean(b.id, 40), reason = clean(b.reason, 20), details = clean(b.details, 1000);
+  if (!UUID.test(id) || !REASONS[reason]) return json({ ok: false, error: "Pick what's wrong." }, 400);
+  const ip = clientIp(req);
+  if (!(await take("pros-report", ip, 5, 86400))) return json({ ok: false, error: "You've sent a lot of reports today. We'll look at them." }, 429);
+  const r = await rest(`bp_directory?id=eq.${id}&select=user_id,name,hidden_at&limit=1`);
+  const pro = r.ok ? ((await r.json()) as Pro[])[0] : null;
+  if (!pro) return json({ ok: false, error: "Not found" }, 404);
+  // one hashed id per network (not per day, so one person can't count three times over three days)
+  const who = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip + "|report|" + SB_SERVICE.slice(-12)))))
+    .map((x) => x.toString(16).padStart(2, "0")).join("").slice(0, 24);
+  await rest("listing_reports", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ pro_id: id, reason, details, reporter: who }) });
+  const since = new Date(Date.now() - 30 * 864e5).toISOString();
+  const recent: { reporter: string }[] = await rest(`listing_reports?pro_id=eq.${id}&created_at=gte.${since}&select=reporter&limit=200`).then((x) => x.ok ? x.json() : []).catch(() => []);
+  const people = new Set(recent.map((x) => x.reporter)).size;
+  const hide = people >= 3 && !pro.hidden_at;
+  if (hide) await rest(`bp_directory?id=eq.${id}`, { method: "PATCH", body: JSON.stringify({ hidden_at: new Date().toISOString(), hidden_reason: "reports", listed: false, block_reason: "review" }) });
+  await rest("support_requests", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ owner: pro.user_id, kind: "listing_report",
+    subject: `${hide ? "Hidden for review: " : "Report: "}${String(pro.name).slice(0, 80)} (${REASONS[reason]})`,
+    body: `${REASONS[reason]}.${details ? "\n\n" + details : ""}\n\n${people} ${people === 1 ? "person has" : "different people have"} reported this listing in the last 30 days.${hide ? " It's hidden from Find a Pro until you restore it." : ""}` }) }).catch(() => {});
+  return json({ ok: true });
 }
 
 // the homeowner's user id when the request carries their sign-in, else ""
@@ -462,6 +514,7 @@ Deno.serve(async (req) => {
     if (b.op === "request") return await request(b, req);
     if (b.op === "pro") return await one(b, req);
     if (b.op === "yelp_check") return await yelpCheck(b, req);
+    if (b.op === "report") return await report(b, req);
     return json({ ok: false, error: "Unknown op" }, 400);
   } catch (e) {
     console.error("pros", e);

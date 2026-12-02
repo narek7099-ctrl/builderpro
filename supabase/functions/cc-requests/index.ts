@@ -2,6 +2,8 @@
 //   { op: "list" }        open requests (cancellations, website add-ons, phone numbers,
 //                         failed setups...), Enterprise clients first (priority support)
 //   { op: "done", id }    mark one handled
+//   { op: "listing", id, action: "restore"|"hide" }   a Find a Pro report (kind listing_report):
+//                         put the reported listing back, or keep it hidden; either way the report is handled
 // Deploy: --no-verify-jwt (the admin check is below)
 const SB_URL = Deno.env.get("SUPABASE_URL") ?? "", SB_SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const ADMINS = (Deno.env.get("ADMIN_EMAILS") ?? "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
@@ -21,6 +23,17 @@ Deno.serve(async (req) => {
   if (b.op === "done") {
     const r = await sb(`support_requests?id=eq.${encodeURIComponent(String(b.id ?? ""))}`, { method: "PATCH", body: JSON.stringify({ status: "done", handled_at: new Date().toISOString() }) });
     return json({ ok: r.ok });
+  }
+  if (b.op === "listing") {
+    const g = await (await sb(`support_requests?id=eq.${encodeURIComponent(String(b.id ?? ""))}&kind=eq.listing_report&select=owner&limit=1`)).json();
+    const owner = Array.isArray(g) ? String(g[0]?.owner ?? "") : "";
+    if (!/^[0-9a-f-]{36}$/i.test(owner)) return json({ ok: false, error: "That report wasn't found." }, 404);
+    const restore = b.action === "restore";
+    await sb(`bp_directory?user_id=eq.${owner}`, { method: "PATCH", body: JSON.stringify(restore ? { hidden_at: null, hidden_reason: "" } : { hidden_at: new Date().toISOString(), hidden_reason: "reviewed", listed: false, block_reason: "review" }) });
+    if (restore) await sb("rpc/bp_dir_sync", { method: "POST", body: JSON.stringify({ p_user: owner }) });
+    // every open report on this listing is settled by the decision
+    await sb(`support_requests?owner=eq.${owner}&kind=eq.listing_report&status=eq.open`, { method: "PATCH", body: JSON.stringify({ status: "done", handled_at: new Date().toISOString() }) });
+    return json({ ok: true });
   }
   const rows = await (await sb("support_requests?status=eq.open&select=id,owner,email,kind,subject,body,created_at&order=created_at.desc&limit=100")).json();
   const ids = [...new Set((Array.isArray(rows) ? rows : []).map((x: { owner: string }) => x.owner).filter(Boolean))];

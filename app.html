@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#eef1f5);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#d9dee6);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261202-cp1">
-<link rel="stylesheet" href="site/present.css?v=20261202-cp1">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261202-cp1"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261202-mk1">
+<link rel="stylesheet" href="site/present.css?v=20261202-mk1">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261202-mk1"}}</script>
 
 
 <style id="bpi-icons">
@@ -9993,7 +9993,8 @@ function bpPrDetHtml(D){
   var svcs=(p.services||[]).map(function(s){return '<span>'+bpEsc(s)+'</span>';}).join('');
   var sent=_bpPr.sent[D.id];
   return head+'<div class="pr-det-scroll"><div class="pr-det-gal">'+gal+'</div><div class="pr-det-in">'
-    +'<div class="pr-top pr-det-top">'+logo+'<div class="pr-who"><h2>'+bpEsc(p.name)+'</h2><span>'+bpEsc([p.trade,loc].filter(Boolean).join(' · '))+'</span></div></div>'
+    +'<div class="pr-top pr-det-top">'+logo+'<div class="pr-who"><h2>'+bpEsc(p.name)+'</h2><span>'+bpEsc([p.trade,loc].filter(Boolean).join(' · '))+'</span>'
+      +(p.license?'<em class="pr-badge sm pr-lic" title="The license number this business gave us. Check it with your state before you hire."><span class=ms>badge</span>License '+bpEsc(p.license)+'</em>':'')+'</div></div>'
     +(p.sample?'<div class="hp-note pr-smp-note"><span class=ms>info</span><span><b>Sample listing.</b> This is a BuilderPro test company. Its photos and reviews are examples to show how listings look.</span></div>':'')
     +'<div class="pr-scores">'+rate+'</div>'
     +bpPrStart(p,full,tel,sent)
@@ -10002,8 +10003,10 @@ function bpPrDetHtml(D){
     +(p.area||loc?'<section class="pr-sec"><h3>Service area</h3><p class="pr-area"><span class=ms>location_on</span>'+bpEsc(p.area||loc)+'</p></section>':'')
     +(rv?'<section class="pr-sec"><h3>Reviews</h3>'+rv+'</section>':'')
     +'<section class="pr-sec pr-why"><span class=ms>dashboard</span><p><b>Every BuilderPro job comes with a project page</b> like the one you see here: schedule, photos, payments and messages in one place.</p></section>'
-    +(sent?'<div class="hp-note ok pr-sent"><span class=ms>check_circle</span><span><b>Request sent.</b> '+bpEsc(p.name)+' will reach out to you soon.</span></div>':bpPrForm(p))
+    +(sent?'<div class="hp-note ok pr-sent"><span class=ms>check_circle</span><span><b>Request sent.</b> '+(function(n){n=n.map(bpEsc);return n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n[0];})([p.name].concat(Array.isArray(sent)?sent:[]))+' will reach out to you soon.'+'</span></div>':bpPrForm(p))
     +(p.website?'<a class="pr-web" href="'+bpHpEscA(p.website)+'" target="_blank" rel="noopener nofollow"><span class=ms>language</span>Visit website</a>':'')
+    +'<p class="pr-disc">BuilderPro lists independent local businesses. We don\'t employ, inspect or guarantee them, so check their license and insurance before you hire. <a href="terms.html#directory" target="_blank" rel="noopener">How listings work</a></p>'
+    +(p.sample?'':'<button type="button" class="pr-report" onclick="bpPrReport(\''+bpHpEscA(p.id)+'\')"><span class=ms>flag</span>Report this listing</button>')
   +'</div></div>'
   +(sent?'':'<div class="pr-det-foot">'+(tel?'<a class="hx-btn" href="'+bpHpEscA(tel)+'"><span class=ms>call</span>Call</a>':'')+'<button type="button" class="hx-btn pri" onclick="bpPrToForm()"><span class=ms>request_quote</span>Get a free quote</button></div>');
 }
@@ -10067,6 +10070,29 @@ window.bpPrChatSend=function(){
       _bpPrChat.busy=false;_bpPrChat.msgs.push({role:'assistant',content:(d&&d.reply)||'Sorry, I didn’t catch that. Could you try again?'});bpPrChatDraw();
     }).catch(function(){_bpPrChat.busy=false;_bpPrChat.msgs.push({role:'assistant',content:'We lost the connection for a second. Try sending that again.'});bpPrChatDraw();});
 };
+/* a homeowner reports a listing: 3 reports from different people hide it until BuilderPro reviews it */
+window.bpPrReport=function(id){
+  var host=document.getElementById('bpSign');if(!host)return;
+  var el=document.getElementById('prRep');if(el)el.remove();
+  el=document.createElement('div');el.id='prRep';el.className='pr-det pr-frame pr-rep';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+  var R=[['fake','Not a real business'],['noshow','Took money or didn\'t show up'],['rude','Unsafe or abusive'],['wrong','Wrong information'],['other','Something else']];
+  el.innerHTML='<div class="pr-det-bar"><button type="button" class="pr-x" onclick="document.getElementById(\'prRep\').remove()" aria-label="Close"><span class=ms>close</span></button><b>Report this listing</b><span></span></div>'
+    +'<form class="pr-rep-in" onsubmit="event.preventDefault();bpPrReportSend(\''+bpHpEscA(id)+'\')"><p class="pr-rep-sub">What\'s wrong? BuilderPro reviews every report.</p>'
+    +R.map(function(r,i){return '<label class="pr-rep-o"><input type="radio" name="reason" value="'+r[0]+'"'+(i?'':' required')+'><span>'+r[1]+'</span></label>';}).join('')
+    +'<label class="pr-rep-d">Anything we should know? <small>optional</small><textarea name="details" rows="3" maxlength="1000"></textarea></label>'
+    +'<div class="pr-err" id="prRepMsg" role="alert" hidden></div>'
+    +'<button type="submit" class="hx-btn pri"><span class=ms>flag</span>Send report</button></form>';
+  host.appendChild(el);
+};
+window.bpPrReportSend=function(id){
+  var f=document.querySelector('#prRep form');if(!f)return;var r=f.querySelector('input[name=reason]:checked'),m=document.getElementById('prRepMsg');
+  if(!r){m.hidden=false;m.textContent='Pick what\'s wrong.';return;}
+  var b=f.querySelector('button[type=submit]');b.disabled=true;
+  bpPrApi({op:'report',id:id,reason:r.value,details:f.elements.details.value}).then(function(d){
+    if(d&&d.ok){f.innerHTML='<div class="hp-note ok"><span class=ms>check_circle</span><span><b>Thanks, we got it.</b> BuilderPro will look into this listing.</span></div>';return;}
+    b.disabled=false;m.hidden=false;m.textContent=(d&&d.error)||'Couldn\'t send that. Try again.';
+  }).catch(function(){b.disabled=false;m.hidden=false;m.textContent='Couldn\'t reach the server. Try again.';});
+};
 window.bpPrGalScroll=function(g){var n=document.getElementById('prGalN');if(!n)return;var i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));n.textContent=(i+1)+' / '+g.children.length;};
 window.bpPrToForm=function(){var f=document.querySelector('#prDet .pr-form');if(!f)return;try{f.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}var i=f.querySelector('input[name=name]');if(i&&i.value)i=f.querySelector('input[name=phone]');if(i)setTimeout(function(){i.focus({preventScroll:true});},350);};
 window.bpPrShare=function(){
@@ -10086,9 +10112,10 @@ function bpPrForm(p){
     +'<label><span>Email <small>optional</small></span><input name="email" type="email" autocomplete="email" inputmode="email" value="'+bpHpEscA(acct.email||'')+'"></label>'
     +'<label>What do you need?<textarea name="details" rows="3" maxlength="1000" placeholder="A few words about the job, e.g. '+bpHpEscA(svc?svc.toLowerCase()+' at my house':'small leak over the garage')+'"></textarea></label>'
     +'<input type="hidden" name="service" value="'+bpHpEscA(svc)+'">'
+    +(p.sample?'':'<label class="pr-more"><input type="checkbox" name="more"><span><b>Also ask 2 more pros near me</b><small>So you\'re not waiting on one company. Compare quotes, pick who you like.</small></span></label>')
     +(m?'<div class="pr-err" role="alert">'+bpEsc(m)+'</div>':'')
     +'<button type="submit" class="hx-btn pri"><span class=ms>send</span>Send request</button>'
-    +'<p class="pr-fine"><span class=ms>lock</span>Goes only to '+bpEsc(p.name)+'. They\'ll call or text you back.</p>'
+    +'<p class="pr-fine"><span class=ms>lock</span>Goes only to '+bpEsc(p.name)+' (and 2 more pros if you tick the box). They\'ll call or text you back.</p>'
   +'</form>';
 }
 function bpPrFormEl(){return document.querySelector('#prDet .pr-form');}
@@ -10100,9 +10127,10 @@ window.bpPrSend=function(id){
   if(!v('name'))return err('Add your name.','name');
   if(v('phone').replace(/\D/g,'').length<10)return err('Add a phone number with area code.','phone');
   var b=f.querySelector('button[type=submit]'); if(b){b.disabled=true;b.innerHTML='<span class=ms>hourglass_top</span>Sending…';}
-  bpPrApi({op:'request',id:id,name:v('name'),phone:v('phone'),email:v('email'),details:v('details'),service:v('service'),loc:_bpPr.loc})
+  var more=!!(f.elements.more&&f.elements.more.checked);
+  bpPrApi({op:'request',id:id,name:v('name'),phone:v('phone'),email:v('email'),details:v('details'),service:v('service'),loc:_bpPr.loc,more:more})
     .then(function(d){
-      if(d&&d.ok){_bpPr.sent[id]=true;_bpPr.msg[id]='';bpPrDetDraw(true);bpPrDraw();var n=document.querySelector('#prDet .pr-sent');if(n)try{n.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}return;}
+      if(d&&d.ok){_bpPr.sent[id]=(d.also&&d.also.length)?d.also:true;_bpPr.msg[id]='';bpPrDetDraw(true);bpPrDraw();var n=document.querySelector('#prDet .pr-sent');if(n)try{n.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}return;}
       err((d&&d.error)||'We couldn\'t send that. Try again.');
     }).catch(function(){err('Couldn\'t reach the server. Check your connection and try again.');});
 };
@@ -10612,6 +10640,9 @@ function bpHoSide(reqs,docs,ups){
   if(D)D.innerHTML=docs.length?bpHoSec('Documents','<div class="ho-card">'+docs.slice(0,8).map(function(x){var k=BP_MY_KIND[x.kind]||['description','Document'];
     return '<button type="button" class="ho-row" onclick="bpGo(\'#'+x.kind+'='+bpHpEscA(x.token)+'\')"><span class="ho-row-ic"><span class=ms>'+k[0]+'</span></span><div><b>'+bpEsc(x.title||k[1])+'</b><span>'+bpEsc(k[1]+' · opened '+bpHpDay(String(x.opened_at).slice(0,10),{month:'short',day:'numeric'}))+'</span></div><span class="ms ho-chev">chevron_right</span></button>';}).join('')+'</div>'):'';
   if(R)R.innerHTML=reqs.length?bpHoSec('Quote requests','<div class="ho-card">'+reqs.slice(0,8).map(function(r){
+    /* two days with no reply: point them at other pros for the same job */
+    var old=Date.now()-Date.parse(r.created_at)>2*864e5&&Date.now()-Date.parse(r.created_at)<21*864e5;
+    if(old)return '<button type="button" class="ho-row" onclick="bpGo(\'#pros'+(r.service?'?q='+encodeURIComponent(r.service):'')+'\')"><span class="ho-row-ic"><span class=ms>travel_explore</span></span><div><b>'+bpEsc(r.pro_name||'Contractor')+'</b><span>'+bpEsc([r.service,'sent '+bpHpDay(String(r.created_at).slice(0,10),{month:'short',day:'numeric'})].filter(Boolean).join(' · '))+'</span><span class="ho-row-nudge">Still waiting? Ask other pros</span></div><span class="ms ho-chev">chevron_right</span></button>';
     return '<button type="button" class="ho-row"'+(r.pro_id?' onclick="bpGo(\'#pros?pro='+bpHpEscA(r.pro_id)+'\')"':'')+'><span class="ho-row-ic"><span class=ms>request_quote</span></span><div><b>'+bpEsc(r.pro_name||'Contractor')+'</b><span>'+bpEsc([r.service,'sent '+bpHpDay(String(r.created_at).slice(0,10),{month:'short',day:'numeric'})].filter(Boolean).join(' · '))+'</span></div><span class="ho-pill sent">Sent</span></button>';}).join('')+'</div>'):'';
   var seen=ups.filter(function(n){return n.read_at;});
   if(U)U.innerHTML=seen.length?bpHoSec('Recent updates','<div class="ho-card">'+seen.slice(0,5).map(function(n){var go=/^#(home|est|sign|pay)=[A-Za-z0-9._-]+$/.test(n.link||'')?n.link:'';
@@ -11666,8 +11697,31 @@ body.bp-home{background:#f6f7f9;}
 #bpSign .pr-form input,#bpSign .pr-form textarea{width:100%;border:1px solid var(--hp-line);border-radius:12px;padding:12px;font:inherit;font-size:16px;line-height:1.4;color:var(--hp-ink);background:#fff;resize:vertical;}
 #bpSign .pr-form input:focus,#bpSign .pr-form textarea:focus{outline:none;border-color:var(--hp-blue);box-shadow:0 0 0 3px var(--hp-ring,rgba(47,107,255,.12));}
 #bpSign .pr-err{font-size:13.5px;font-weight:600;color:#b91c1c;}
+.st-lststat{display:flex;gap:8px;align-items:center;margin:-4px 0 10px;font-size:13px;color:var(--bpx-mut,#5b6573);}
+.st-lststat:empty{display:none;}
+.st-lststat .ms{font-size:18px;color:#c98a0b;}
+.st-lststat.ok .ms{color:#16C79A;}
+.st-lststat a{color:#006fff;}
 #bpSign .pr-fine{display:flex;gap:6px;align-items:center;margin:0;font-size:12.5px;color:var(--hp-grey);}
 #bpSign .pr-fine .ms{font-size:15px;}
+#bpSign .pr-form label.pr-more{display:flex;flex-direction:row;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--hp-line,#e1e6ee);border-radius:14px;background:var(--hp-bluesoft,#eef5ff);cursor:pointer;}
+#bpSign .pr-more input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto;accent-color:#006fff;}
+#bpSign .pr-form label.pr-more>span{display:flex;flex-direction:column;gap:2px;font-size:14px;}
+#bpSign .pr-form label.pr-more small{color:var(--hp-grey);font-size:12.5px;font-weight:400;line-height:1.4;}
+#bpSign .pr-form label.pr-more b{font-weight:700;color:var(--hp-ink,#0e1726);}
+#bpSign .pr-lic{margin-top:6px;}
+#bpSign .pr-disc{margin:18px 0 6px;font-size:12.5px;line-height:1.5;color:var(--hp-grey);}
+#bpSign .pr-disc a{color:inherit;text-decoration:underline;}
+#bpSign .pr-report{display:inline-flex;align-items:center;gap:6px;margin:2px 0 8px;padding:8px 0;border:0;background:none;color:var(--hp-grey);font:inherit;font-size:13px;cursor:pointer;}
+#bpSign .pr-report .ms{font-size:17px;}
+#bpSign .pr-rep-in{display:flex;flex-direction:column;gap:10px;padding:18px 20px 24px;max-width:560px;margin:0 auto;width:100%;box-sizing:border-box;}
+#bpSign .pr-rep-sub{margin:0 0 4px;color:var(--hp-grey);font-size:14px;}
+#bpSign .pr-rep-o{display:flex;gap:10px;align-items:center;padding:13px 14px;border:1px solid var(--hp-line,#e1e6ee);border-radius:14px;font-size:15px;cursor:pointer;}
+#bpSign .pr-rep-o input{width:18px;height:18px;margin:0;accent-color:#006fff;}
+#bpSign .pr-rep-d{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;}
+#bpSign .pr-rep-d small{font-weight:400;color:var(--hp-grey);}
+#bpSign .pr-rep-d textarea{font:inherit;font-weight:400;padding:10px 12px;border:1px solid var(--hp-line,#e1e6ee);border-radius:12px;resize:vertical;}
+.ho-row-nudge{display:block;margin-top:2px;color:#006fff;font-size:12.5px;font-weight:600;}
 #bpSign .pr-empty{background:var(--hp-card);border:1px dashed var(--hp-line);border-radius:20px;padding:26px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;}
 #bpSign .pr-empty b{font-size:16px;}
 #bpSign .pr-empty p{margin:0 0 6px;font-size:14px;line-height:1.5;color:var(--hp-grey);max-width:340px;}
@@ -13355,7 +13409,7 @@ function bpSettings(){
         f('set-cname','Business name',c.name,'Acme Roofing')
         +f('set-ctrade','Trade',c.trade,'Roofing','text','Picks which calculator you get.')
         +'<datalist id="bpTradeList">'+BP_CALC_IDS.map(function(p){return '<option value="'+bpEsc(p[1])+'"></option>';}).join('')+'</datalist>'
-        +f('set-clic','License number',c.license,'License / insurance #','text','Optional. Printed on contracts and door hangers.')
+        +f('set-clic','License number',c.license,'License / insurance #','text','Optional. Printed on contracts and door hangers, and shown on your Find a Pro listing.')
         +grp('Contact & coverage')
         +f('set-cphone','Phone',c.phone,'(555) 555-5555','tel')
         +f('set-cemail','Email',c.email,'you@company.com','email')
@@ -13365,6 +13419,7 @@ function bpSettings(){
       )
       +sec('listing',
         row('Show my business in Find a Pro','Homeowners searching BuilderPro\'s Find a Pro (builderpro-os.com/#pros, and every client portal) can find you and ask for a quote. Requests land in Contacts.','<label class="st-tog"><input type="checkbox" id="set-clisted"'+(c.listed===false?'':' checked')+'><span>Listed</span></label>','set-clisted')
+        +'<div id="set-lststat" class="st-lststat" aria-live="polite"></div>'+(setTimeout(function(){bpListingStatus();},60),'')
         +f('set-csvc','Services you offer',c.services,'Roof repair, Gutters, Skylights','text','Separate with commas. This is what homeowners search for.')
         +f('set-cabout','About your business',c.about,'Family-owned since 2009. Free estimates.','text','One or two sentences on your listing.')
         +row('Listing photos','Your best work, up to 10. The first one is the cover homeowners see in search. Photos of finished jobs work best.',bpListPhotosHtml(),'')
@@ -13533,6 +13588,25 @@ function bpPhoneRender(){
         +'<div class="ph-two"><input id="ph-legal" class="ph-in" placeholder="Legal business name" value="'+bpEsc(ph.legal||'')+'"><input id="ph-ein" class="ph-in" placeholder="EIN (optional for sole proprietors)" value="'+bpEsc(ph.ein||'')+'"></div>'):'')
     +(ph.type&&path?'<div class="ph-foot"><span class="bpx-mmsg" id="ph-msg"></span><button class="bpx-btn" style="width:auto;padding:12px 22px" onclick="bpPhoneSend()">'+(ph.status==='requested'?'Send updated request':'Send to BuilderPro')+'</button></div>':'');
 }
+/* why the Find a Pro listing is or isn't live (bp_my_listing), with the fix */
+window.bpListingStatus=async function(){
+  var el=document.getElementById('set-lststat'); if(!el||!window.BP_SB)return;
+  var r=await BP_SB.rpc('bp_my_listing').then(function(x){return x;},function(){return {};});
+  var d=(r&&r.data)||null; el=document.getElementById('set-lststat'); if(!el||!d)return;
+  if(d.block==='email'){ var v=await BP_SB.rpc('bp_mark_email_verified').then(function(x){return x&&x.data;},function(){return false;}); if(v){ d.block=''; d.listed=true; } }
+  var M={review:['visibility_off','Hidden while BuilderPro reviews reports about this listing.'],card:['credit_card','Add a card to your trial to show up in Find a Pro.'],
+    email:['mark_email_unread','Confirm your email to show up in Find a Pro.'],plan:['block','Your plan isn\'t active, so your listing is hidden.'],name:['badge','Add your business name to show up.'],
+    phone:['call','Add your business phone (10 digits) above to show up.']};
+  if(d.listed){ el.innerHTML='<span class=ms>check_circle</span><span>Live in Find a Pro. <a href="/#pros" target="_blank" rel="noopener">See it</a></span>'; el.className='st-lststat ok'; return; }
+  var m=M[d.block]; if(!m){ el.innerHTML=''; el.className='st-lststat'; return; }
+  el.className='st-lststat';
+  el.innerHTML='<span class=ms>'+m[0]+'</span><span>'+m[1]+(d.block==='email'?' <button type="button" class="bpx-btn ghost" style="width:auto;padding:6px 12px;margin-left:6px" onclick="bpListingEmail(this)">Send me the link</button>':d.block==='card'?' <a href="signup.html?step=pay">Add card</a>':'')+'</span>';
+};
+window.bpListingEmail=async function(b){
+  var u=await bpSetUser(); if(!u||!u.email)return; b.disabled=true;
+  var r=await BP_SB.auth.signInWithOtp({email:u.email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+'/app#settings'}});
+  b.outerHTML='<span>'+(r&&r.error?'Couldn\'t send it. Try again in a minute.':'Check '+bpEsc(u.email)+' and tap the link.')+'</span>';
+};
 window.bpPhoneSend=async function(){
   var m=q('ph-msg'), num=(q('ph-num')||{}).value||'', legal=((q('ph-legal')||{}).value||'').trim(), ein=((q('ph-ein')||{}).value||'').trim();
   if(!/\d{7,}/.test(num.replace(/\D/g,'')+'')){ m.style.color='#dc2626'; m.textContent='Enter your business number first.'; return; }
@@ -15422,7 +15496,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=afb901aff6" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=e7001e15e3" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261115a"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15487,17 +15561,17 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261202-cp1"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261202-cp1"></script>
-<script src="site/vendor/SplitText.min.js?v=20261202-cp1"></script>
-<script src="site/site.js?v=20261202-cp1"></script>
-<script src="site/present.js?v=20261202-cp1"></script>
+<script src="site/vendor/gsap.min.js?v=20261202-mk1"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261202-mk1"></script>
+<script src="site/vendor/SplitText.min.js?v=20261202-mk1"></script>
+<script src="site/site.js?v=20261202-mk1"></script>
+<script src="site/present.js?v=20261202-mk1"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
 <script src="portal/slidetabs.js?v=20261117a"></script>
 <script src="portal/motion.js?v=20261118f"></script>
-<script src="portal/shell.js?v=20261127oa"></script>
+<script src="portal/shell.js?v=20261202m1"></script>
 <script src="portal/mobile.js?v=20261127p7xc2"></script>
 <script src="portal/appfeel.js?v=20261126m6"></script>
 <script src="portal/calday.js?v=20261126c3c1"></script>
