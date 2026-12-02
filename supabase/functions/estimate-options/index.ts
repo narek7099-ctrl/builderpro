@@ -298,14 +298,14 @@ function tierOut(key: string, name: string, t: Row, lines: Line[]): Row {
     warranty: clean(t?.warranty, 80), lines,
   };
 }
-async function build(b: Row, who: { owner: string }) {
+async function build(b: Row, who: { owner: string }, free = false) {   // Free plan: the rule-based options, no AI call
   const base = linesOf(b.lines);
   if (!base.length) return json({ ok: false, error: "Price the estimate first. Its lines become the Better option." }, 400);
   if (!(await take("tiers", who.owner, 60, 3600))) return json({ ok: false, error: "too many" }, 429);
   const sub = subOf(base);
   const trade = clean(b.trade, 40), title = clean(b.title, 120), scope = clean(b.scope, 2000);
   let raw: Row | null = null, ai = false, aiErr = "";
-  if (GEMINI_API_KEY) {
+  if (GEMINI_API_KEY && !free) {
     const g = await gemini({
       systemInstruction: { parts: [{ text: BUILD_PROMPT }] },
       contents: [{ role: "user", parts: [{ text: JSON.stringify({ trade, job: title, scope, better_subtotal: sub, better_lines: base.map((l) => ({ name: l.name, desc: l.desc, qty: l.qty, unit: l.unit, price: l.price, sec: l.sec === "all" ? "oth" : l.sec })) }) }] }],
@@ -673,8 +673,7 @@ Deno.serve(async (req) => {
   if (b.op === "decline") return decline(b, req);
   const who = await caller(req);
   if (!who) return json({ ok: false, error: "Sign in as the owner or office to send estimates." }, 401);
-  if (b.op === "build" && await onFree(who.owner)) return json({ ok: false, upgrade: true, error: "This is on paid plans. Upgrade to Solo ($49 a month) in Settings > Plan & billing." }, 402);
-  if (b.op === "build") return build(b, who);
+  if (b.op === "build") return build(b, who, await onFree(who.owner));
   if (b.op === "send") return send(b, who);
   return json({ ok: false, error: "unknown op" }, 400);
 });
