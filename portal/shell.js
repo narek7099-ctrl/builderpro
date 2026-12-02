@@ -540,7 +540,10 @@
       { t: 'Search and shortcuts', ico: 'key', right: '<kbd>' + (isMac ? '⌘K' : 'Ctrl K') + '</kbd>', fn: function () { S.palette(); } },
       { t: 'Setup checklist', ico: 'list', fn: function () { bpNav('dashboard'); } },
       { sep: 1 },
-      { t: 'Email support', ico: 'mail', fn: function () { location.href = 'mailto:support@builderpro-os.com'; } }
+      /* the free plan gets the help center; email support comes with a paid plan */
+      ((window._bpAcct || {}).plan === 'free'
+        ? { t: 'Help center', ico: 'help', fn: function () { window.open('help.html', '_blank', 'noopener'); } }
+        : { t: 'Email support', ico: 'mail', fn: function () { location.href = 'mailto:support@builderpro-os.com'; } })
     ], { align: 'right' });
   };
 

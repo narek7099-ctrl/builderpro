@@ -589,3 +589,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-01 Security: payments owner check, locked old HighLevel functions, email-proof for team seats, site-detect sign-in, Command Center frame-block + 12h sign-out: restore to 0e593a7
 - 2026-12-02 Command Center: pages left mid-load no longer crash (Phones error #21): restore to 20c8bb4
 - 2026-12-02 Cost protection: US/CA-only texts, rate limits, monthly texts/minutes, unpaid accounts paused, spam-call rules, card before number, 50-login cap: restore to 5e8e3f6
+- 2026-12-02 marketplace safety (ask 2 more pros, verified listings, report button, directory terms, free-plan help): restore to 456bd85
