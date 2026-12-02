@@ -46,7 +46,9 @@ async function stripe(path: string, body?: Record<string, string>) {
   if (!r.ok) throw new Error(d?.error?.message ?? "Stripe error");
   return d;
 }
+const TAX = (Deno.env.get("STRIPE_TAX") ?? "").trim().toLowerCase() === "on";
 const item = (i: number, name: string, price: number, key: string) => ({
+  [`line_items[${i}][price_data][tax_behavior]`]: "exclusive",   // prices are before tax; tax is added on top where it applies
   [`line_items[${i}][quantity]`]: "1", [`line_items[${i}][price_data][currency]`]: "usd",
   [`line_items[${i}][price_data][unit_amount]`]: String(price * 100), [`line_items[${i}][price_data][recurring][interval]`]: "month",
   [`line_items[${i}][price_data][product_data][name]`]: name, [`line_items[${i}][price_data][product_data][metadata][key]`]: key,
@@ -58,8 +60,11 @@ export async function checkoutFor(uid: string, email: string, business: string, 
   if (!customer) customer = (await stripe("/customers", { email, name: business, "metadata[user_id]": uid })).id;
   let lines: Record<string, string> = item(0, `BuilderPro ${p.name}`, p.price, "plan");
   addons.forEach((k, i) => { lines = { ...lines, ...item(i + 1, `BuilderPro ${ADDONS[k].name}`, ADDONS[k].price, k) }; });
+  /* sales tax on the subscription (about 20 states tax software). Off until the STRIPE_TAX secret is "on":
+     Stripe Tax costs 0.5% a charge and needs the state registrations added in the Stripe dashboard first. */
+  const tax: Record<string, string> = TAX ? { "automatic_tax[enabled]": "true", billing_address_collection: "required", "customer_update[address]": "auto", "customer_update[name]": "auto" } : {};
   const s = await stripe("/checkout/sessions", {
-    mode: "subscription", customer, client_reference_id: uid, ...lines,
+    mode: "subscription", customer, client_reference_id: uid, ...lines, ...tax,
     "subscription_data[trial_period_days]": String(days),
     "subscription_data[metadata][trial_days]": String(days), "metadata[trial_days]": String(days),
     "subscription_data[metadata][user_id]": uid, "subscription_data[metadata][plan]": plan, "subscription_data[metadata][addons]": addons.join(","),
@@ -92,7 +97,7 @@ async function change(a: any, plan: string, want: Addons) {
     const put = (key: string, name: string, price: number) => {
       if (have[key]) body[`items[${i}][id]`] = have[key];
       body[`items[${i}][price_data][currency]`] = "usd"; body[`items[${i}][price_data][unit_amount]`] = String(price * 100);
-      body[`items[${i}][price_data][recurring][interval]`] = "month";
+      body[`items[${i}][price_data][recurring][interval]`] = "month"; body[`items[${i}][price_data][tax_behavior]`] = "exclusive";
       i++;
     };
     // price_data on an item needs a product id: make one per key the first time

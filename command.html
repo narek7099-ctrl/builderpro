@@ -366,7 +366,7 @@ async function start(){
   countPending(); countErrors(); tab(TAB);
 }
 async function countPending(){ var r=await api({op:'approvals',status:'pending'}); PENDING=(r.data||[]).length; drawTabs(); }
-var NAV=[['Overview',[['home','Home','ti-layout-dashboard']]],
+var NAV=[['Overview',[['home','Home','ti-layout-dashboard'],['money','Money','ti-report-money']]],
   ['Customers',[['accounts','Accounts','ti-users'],['pipeline','Pipeline','ti-layout-kanban'],['reqs','Requests','ti-inbox'],['phones','Phone numbers','ti-phone']]],
   ['Automations',[['autos','Automations','ti-bolt']]],
   ['AI Team',[['team','Team','ti-sitemap'],['tasks','Tasks','ti-list-check'],['approvals','Approvals','ti-checks'],['memory','Memory','ti-brain'],['conn','Connections','ti-plug-connected']]],
@@ -377,7 +377,7 @@ function drawTabs(){
     return '<button class="'+(t[0]===TAB?'on':'')+'" onclick="tab(\''+t[0]+'\')"><i class="ti '+t[2]+'"></i>'+t[1]+(badge[t[0]]?'<span class="n">'+badge[t[0]]+'</span>':'')+'</button>'; }).join(''); }).join('');
 }
 function tab(t){TAB=t;drawTabs();window.scrollTo(0,0);({home:viewHome,team:viewTeam,tasks:viewTasks,approvals:viewApprovals,accounts:viewAccounts,reqs:viewReqsPage,system:viewSystem,phones:viewPhones,
-  autos:function(){AUTO.view='wf';viewAutos();},pipeline:function(){AUTO.view='pipe';AUTO.who='own';viewAutos();},errors:viewErrors,memory:viewMemory,conn:viewConn})[t]()}
+  autos:function(){AUTO.view='wf';viewAutos();},pipeline:function(){AUTO.view='pipe';AUTO.who='own';viewAutos();},errors:viewErrors,memory:viewMemory,conn:viewConn,money:viewMoney})[t]()}
 
 /* ---------- Home: where BuilderPro stands, what needs you, what runs on its own ---------- */
 async function viewHome(){
@@ -388,7 +388,7 @@ async function viewHome(){
     +'<div class="card"><b>Running in the background</b><div class="hl-list" id="hBg"><div class="muted" style="padding:10px 0">Loading\u2026</div></div></div></div>';
   countPending(); countErrors();
   var safe=function(p){return p.then(function(x){return x||{};},function(){return {};});};
-  var R=await Promise.all([safe(api({op:'stats'})),safe(call('automations-report',{op:'report'})),safe(api({op:'status'})),safe(call('house',{op:'status'})),safe(call('cc-requests',{op:'list'})),safe(call('health-check',{op:'status'}))]);
+  var R=await Promise.all([safe(api({op:'stats'})),safe(call('automations-report',{op:'report'})),safe(api({op:'status'})),safe(call('house',{op:'status'})),safe(call('cc-requests',{op:'list'})),safe(call('health-check',{op:'status'})),safe(call('cc-money',{op:'get'}))]);
   if(TAB!=='home'||!el('hk'))return;
   var st=R[0].data||{}, rep=R[1], ai=R[2], hs=R[3], rq=(R[4].data||[]), hc=R[5].data;
   var bs=st.by_status||{}, week=(rep.runs||[]).reduce(function(t,x){return t+(+x.week||0);},0), sp=ai.spend;
@@ -403,6 +403,7 @@ async function viewHome(){
   if(bs.past_due) need.push(item('warn','ti-credit-card',bs.past_due+' card payment'+(bs.past_due>1?'s':'')+' failed','Stripe is retrying. Card payment failed can follow up for you.',"tab('pipeline')"));
   if(ERRS) need.push(item('','ti-bug',ERRS+' open app error'+(ERRS>1?'s':''),'From contractors\u2019 and homeowners\u2019 devices.',"tab('errors')"));
   if(hc&&hc.ok===false) need.push(item('warn','ti-heartbeat','The health check found '+(hc.problems||[]).length+' problem'+((hc.problems||[]).length===1?'':'s'),esc(((hc.problems||[])[0]||{}).text||''),"tab('system')"));
+  ((R[6]&&R[6].warnings)||[]).filter(function(w){return w.level!=='info';}).slice(0,2).forEach(function(w){need.push(item('warn','ti-report-money','Money: check your prices',esc(w.text),"tab('money')"));});
   if(hs&&hs.ok&&!on) need.push(item('','ti-bolt','BuilderPro\u2019s own automations are all off','Welcome, trial ending, card failed and win-back emails to your customers.',"AUTO.who='own';tab('autos')"));
   (el('hNeed')||NOEL).innerHTML=need.length?need.join(''):item('ok','ti-circle-check','Nothing needs you right now','');
   var last=(rep.cron||[])[0], mins=last?Math.round((Date.now()-Date.parse(last.start_time))/6e4):null;
@@ -787,18 +788,85 @@ async function newAcct(b){
 function setupWhy(x){var e=String((x.setup_log||[]).filter(function(l){return /^Error/.test(l)}).slice(-1)[0]||'');if(!e)return '';
   var t=/does not have access to this feature/i.test(e)?'HighLevel plan doesn\u2019t allow creating sub-accounts by API. Make it by hand and Add key.':/not set/i.test(e)?'HighLevel keys missing in Supabase.':e.replace(/^Error:\s*/,'').slice(0,90);
   return '<div class="muted" style="font-size:12px;margin-top:3px;max-width:240px;white-space:normal">'+esc(t)+'</div>';}
+/* ---------- Money (cc-money): profit after every cost, plan margins, price checks, the before-launch list ---------- */
+var MONEY=null;
+function usd(n){n=Number(n)||0;return (n<0?'-$':'$')+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:Math.abs(n)<1&&n%0.01?3:2});}
+async function viewMoney(){
+  (el('view')||NOEL).innerHTML='<h2>Money</h2><p class="muted" style="margin:-8px 0 14px;font-size:13px">This month after every cost: per-use (calls, texts, numbers, Stripe, AI) and fixed (servers, accounts, fees). The prices below drive every number here, so when Twilio or Anthropic change theirs, change them here.</p><div id="mnC"><div class="card">Loading…</div></div>';
+  var r=await call('cc-money',{op:'get'}); if(TAB!=='money')return;
+  if(!r||r.ok===false){(el('mnC')||NOEL).innerHTML='<div class="card">Could not load: '+esc((r&&r.error)||'')+'</div>';return}
+  MONEY=r; var u=r.unit, v=r.variable;
+  var kpi=function(l,val,sub){return '<div class="kpi"><div class="l">'+l+'</div><div class="v">'+val+'</div>'+(sub?'<div class="muted" style="font-size:12px">'+sub+'</div>':'')+'</div>';};
+  var W=(r.warnings||[]).map(function(w){return '<div class="hl-item '+(w.level==='info'?'':'warn')+'"><i class="ti '+(w.level==='info'?'ti-info-circle':'ti-alert-triangle')+'"></i><div><small style="font-size:13px;color:inherit">'+esc(w.text)+'</small></div></div>';}).join('');
+  var row=function(l,n,sub){return '<tr><td>'+l+(sub?'<div class="muted" style="font-size:12px">'+sub+'</div>':'')+'</td><td style="text-align:right">'+usd(n)+'</td></tr>';};
+  var tw=r.twilio;
+  var inp=function(k,l,step,pre,post){return '<label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600">'+l+'<span style="display:flex;align-items:center;gap:4px">'+(pre||'')+'<input id="mu-'+k+'" type="number" step="'+step+'" min="0" value="'+esc(u[k])+'" style="width:100%">'+(post||'')+'</span></label>';};
+  (el('mnC')||NOEL).innerHTML=
+    '<div class="kpis">'+kpi('Monthly revenue',usd(r.revenue.mrr),r.revenue.paying+' paying')+kpi('Per-use costs',usd(r.variable_total),r.usage.minutes+' Lisa min · '+r.usage.texts+' texts')
+      +kpi('Fixed costs',usd(r.fixed_month)+'/mo',r.one_time?usd(r.one_time)+' one-time':'')+kpi('Profit this month',usd(r.profit),r.break_even!=null?r.break_even+' customer'+(r.break_even===1?'':'s')+' cover the fixed costs':'')+'</div>'
+    +(W?'<div class="card" style="margin-bottom:14px"><b>Check these</b><div class="hl-list">'+W+'</div></div>':'')
+    +'<div class="home-grid">'
+    +'<div class="card"><b>Each plan if a customer uses everything</b><div class="muted" style="font-size:12px;margin:2px 0 8px">Every included Lisa minute and text, the number, Stripe\'s fee'+(r.tax_on?', sales tax':'')+(r.plans.some(function(p){return p.plan==='enterprise';})?', and the AI Team on Enterprise':'')+'. Most customers use far less.</div>'
+      +'<table><thead><tr><th>Plan</th><th style="text-align:right">Price</th><th style="text-align:right">Worst-case cost</th><th style="text-align:right">Keeps</th></tr></thead><tbody>'
+      +r.plans.map(function(p){return '<tr><td>'+esc(p.name)+'<div class="muted" style="font-size:12px">'+p.minutes+' min · '+p.texts+' texts</div></td><td style="text-align:right">'+usd(p.price)+'</td><td style="text-align:right">'+usd(p.worst_cost)+'</td><td style="text-align:right"><span class="st '+(p.margin>=30?'ok':'warn')+'">'+p.margin+'%</span></td></tr>';}).join('')+'</tbody></table></div>'
+    +'<div class="card"><b>Where this month\'s money goes</b><table style="margin-top:8px"><tbody>'
+      +row('Lisa call minutes',v.calls,r.usage.minutes+' min × '+usd(u.call_min))+row('Texts',v.texts,r.usage.texts+' × '+usd(u.text))+row('Business numbers',v.numbers,r.usage.numbers+' live'+(r.usage.texting_pending?' ('+r.usage.texting_pending+' waiting on texting approval)':''))
+      +row('Stripe fees',v.stripe)+(r.tax_on?row('Stripe Tax',v.tax):'')+row('AI Team (customers)',v.ai_team)+row('Command Center AI',v.command_center_ai)+row('<b>Fixed costs</b>',r.fixed_month,'per month, yearly ones spread out')
+      +'<tr><td><b>Profit</b></td><td style="text-align:right"><b>'+usd(r.profit)+'</b></td></tr></tbody></table></div>'
+    +'</div>'
+    +'<div class="card" style="margin-top:14px"><b>Twilio\'s bill this month</b><div class="muted" style="font-size:13px;margin-top:4px">'
+      +(!tw?'Shows once Twilio is connected (TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN). Then the real price per text and per call minute is compared with the prices below every time this page opens.'
+        :tw.error?esc(tw.error):usd(tw.total)+' so far: calls '+usd(tw.calls.usd)+' ('+tw.calls.minutes+' min'+(tw.per_min!=null?', '+usd(tw.per_min)+'/min with speech':'')+'), texts '+usd(tw.sms.usd)+' ('+tw.sms.count+(tw.per_text!=null?', '+usd(tw.per_text)+' each':'')+'), numbers '+usd(tw.numbers.usd)+'.')
+      +'</div></div>'
+    +'<div class="card" style="margin-top:14px"><b>What things cost us</b><div class="muted" style="font-size:12px;margin:2px 0 10px">A whole Lisa minute includes the phone call, speech and the AI. Last checked: '+(u.checked_at?esc(String(u.checked_at).slice(0,10)):'never')+'.</div>'
+      +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">'
+      +inp('call_min','Lisa, per minute','0.001','$')+inp('text','Per text','0.001','$')+inp('number_month','Number, per month','0.01','$')+inp('a2p_once','Texting registration (once)','1','$')
+      +inp('ai_msg','AI Team, per message','0.01','$')+inp('stripe_pct','Stripe fee','0.1','','%')+inp('stripe_fixed','Stripe per charge','0.01','$')+inp('tax_pct','Stripe Tax','0.1','','%')+'</div>'
+      +'<div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button class="btn pri sm" onclick="moneySaveUnit(this)">Save prices</button><span class="muted" style="font-size:12px" id="muOut"></span></div></div>'
+    +'<div class="home-grid" style="margin-top:14px">'
+    +'<div class="card"><b>Fixed costs</b><div class="muted" style="font-size:12px;margin:2px 0 8px">Things we pay no matter how many customers there are.</div><div id="mfList"></div>'
+      +'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" onclick="moneyFixedAdd()">Add a cost</button><button class="btn pri sm" onclick="moneySaveFixed(this)">Save</button></div></div>'
+    +'<div class="card"><b>Before launch: put these in the LLC\'s name</b><div class="muted" style="font-size:12px;margin:2px 0 8px">Stripe, Twilio and Anthropic have to belong to an adult or the business. Tick each one as it moves.</div><div class="hl-list">'
+      +r.checklist.map(function(c){return '<label class="hl-item '+(c.done?'ok':'')+'" style="cursor:pointer"><input type="checkbox" style="width:auto;flex:0 0 auto;margin:2px 0 0" '+(c.done?'checked ':'')+'onchange="moneyCheck(\''+esc(c.key)+'\',this)"><div><b>'+esc(c.title)+'</b>'+(c.note||c.done?'<small>'+esc(c.note)+(c.done?(c.note?' · ':'')+'done '+esc(c.done):'')+'</small>':'')+'</div></label>';}).join('')+'</div></div>'
+    +'</div>';
+  moneyFixedDraw();
+}
+function moneyFixedDraw(){
+  var f=(MONEY&&MONEY.fixed)||[];
+  (el('mfList')||NOEL).innerHTML=f.map(function(x,i){return '<div style="display:grid;grid-template-columns:minmax(0,1fr) 80px 112px 34px;gap:6px;margin-bottom:6px;align-items:center">'
+    +'<input value="'+esc(x.name)+'" oninput="MONEY.fixed['+i+'].name=this.value" aria-label="Name"><input type="number" min="0" step="1" value="'+esc(x.usd)+'" oninput="MONEY.fixed['+i+'].usd=+this.value" aria-label="Dollars">'
+    +'<select onchange="MONEY.fixed['+i+'].every=this.value" aria-label="How often">'+[['month','a month'],['year','a year'],['once','once']].map(function(o){return '<option value="'+o[0]+'"'+(x.every===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select>'
+    +'<button class="btn sm" title="Remove" aria-label="Remove" onclick="MONEY.fixed.splice('+i+',1);moneyFixedDraw()"><i class="ti ti-x"></i></button></div>';}).join('')||'<span class="muted" style="font-size:13px">None yet.</span>';
+}
+function moneyFixedAdd(){MONEY.fixed.push({name:'',usd:0,every:'month'});moneyFixedDraw();}
+async function moneySaveFixed(b){b.disabled=true;var r=await call('cc-money',{op:'save',fixed:MONEY.fixed});b.disabled=false;if(!r||r.ok===false){alert((r&&r.error)||'Failed');return}viewMoney();}
+async function moneySaveUnit(b){var u={};['call_min','text','number_month','a2p_once','ai_msg','stripe_pct','stripe_fixed','tax_pct'].forEach(function(k){var i=el('mu-'+k);if(i)u[k]=+i.value;});
+  b.disabled=true;var r=await call('cc-money',{op:'save',unit:u});b.disabled=false;if(!r||r.ok===false){alert((r&&r.error)||'Failed');return}viewMoney();}
+async function moneyCheck(k,cb){var o={};o[k]=cb.checked;var r=await call('cc-money',{op:'save',checklist:o});if(!r||r.ok===false){cb.checked=!cb.checked;alert((r&&r.error)||'Failed');return}viewMoney();}
 /* ---------- Phone numbers (phone-admin) ---------- */
 var PH_PATH={port:'Move number',text:'Text-enable',fwd:'Forward'};
 async function viewPhones(){
-  (el('view')||NOEL).innerHTML='<h2>Phone numbers</h2><div class="muted" style="margin:-6px 0 12px">Clients who started Settings to Business number. Mark a client Live once the number is connected in GHL and A2P is approved.</div><div class="card tw" id="ph">Loading…</div>';
+  (el('view')||NOEL).innerHTML='<h2>Phone numbers</h2><div class="muted" style="margin:-6px 0 12px">Two steps. <b>Connect</b> the Twilio number as soon as it\'s bought: calls work right away and Lisa answers. Carriers take 1 to 2 weeks to approve a business for texting (A2P 10DLC); mark <b>Texting approved</b> once Twilio says the campaign is verified. Until then missed calls go to the owner as a call-back alert, not a text.</div><div class="card tw" id="ph">Loading…</div>';
   var r=await call('phone-admin',{op:'list'}); var rows=r.data||[];
   if(r.ok===false){(el('ph')||NOEL).textContent='Could not load: '+(r.error||'');return}
+  var st=function(x){return x.status==='live'?'<span class="st ok"><i class="ti ti-circle-check"></i>Calls and texts</span>'
+    :x.status==='calls'?'<span class="st warn"><i class="ti ti-phone-check"></i>Calls live · texting pending</span>'
+    :(x.status==='pending'||x.status==='requested')?'<span class="st warn"><i class="ti ti-clock"></i>Waiting for a number</span>':'<span class="muted">Not sent</span>';};
+  var acts=function(x){var u=esc(x.user_id);
+    if(x.status==='live')return '<button class="btn sm" onclick="phoneSet(\''+u+'\',\'pending\')">Texting off</button> <button class="btn sm" onclick="phoneSet(\''+u+'\',\'none\')">Switch off</button>';
+    if(x.status==='calls')return '<button class="btn ok sm" onclick="phoneSet(\''+u+'\',\'live\')">Texting approved</button> <button class="btn sm" onclick="phoneSet(\''+u+'\',\'none\')">Switch off</button>';
+    return '<button class="btn ok sm" onclick="phoneConnect(\''+u+'\',\''+esc(String(x.number||'').replace(/\D/g,'').slice(-10))+'\')">Connect number</button>';};
   (el('ph')||NOEL).innerHTML=rows.length?'<table><thead><tr><th>Client</th><th>Number</th><th>Plan</th><th>Status</th><th></th></tr></thead><tbody>'+rows.map(function(x){
     return '<tr><td><b>'+esc(x.business||x.email)+'</b><div class="muted" style="font-size:12px">'+esc(x.email)+'</div></td><td>'+esc(x.number||'-')+'</td><td>'+esc(PH_PATH[x.path]||'-')+'</td>'
-      +'<td>'+(x.status==='live'?'<span class="st ok"><i class="ti ti-circle-check"></i>Live</span>':(x.status==='pending'||x.status==='requested')?'<span class="st warn"><i class="ti ti-clock"></i>Pending A2P</span>':'<span class="muted">Not sent</span>')+'</td>'
-      +'<td style="text-align:right">'+(x.status!=='live'?'<button class="btn ok sm" onclick="phoneSet(\''+esc(x.user_id)+'\',\'live\')">Mark live</button>':'<button class="btn sm" onclick="phoneSet(\''+esc(x.user_id)+'\',\'pending\')">Back to pending</button>')+'</td></tr>'}).join('')+'</tbody></table>':'<span class="muted">No clients have started the Business number step yet.</span>';
+      +'<td>'+st(x)+'</td><td style="text-align:right;white-space:nowrap">'+acts(x)+'</td></tr>'}).join('')+'</tbody></table>':'<span class="muted">No clients have started the Business number step yet.</span>';
 }
-async function phoneSet(uid,st){ if(!confirm(st==='live'?'Mark live? Their texting switches on.':'Put back to Pending A2P?'))return; var r=await call('phone-admin',{op:'set',user_id:uid,status:st}); if(r.ok===false)alert(r.error||'Failed'); viewPhones(); }
+async function phoneConnect(uid,num){
+  var n=prompt('The Twilio number for this client (10 digits). Calls go live right away; texting waits for approval.',num||''); if(n==null)return;
+  var r=await call('phone-admin',{op:'connect',user_id:uid,number:n});
+  if(r.ok===false){alert(r.error||'Failed');return}
+  alert('Calls are live. '+(r.hooks||'')); viewPhones();
+}
+async function phoneSet(uid,st){ if(!confirm(st==='live'?'Texting approved? Their texts start going out.':st==='pending'?'Turn texting off? Calls keep working.':'Switch this number off? Calls and texts stop.'))return; var r=await call('phone-admin',{op:'set',user_id:uid,status:st}); if(r.ok===false)alert(r.error||'Failed'); viewPhones(); }
 
 /* ---------- App errors: crashes people's devices reported (portal/errors.js -> app-errors) ---------- */
 var ERRF={status:'open',area:''};

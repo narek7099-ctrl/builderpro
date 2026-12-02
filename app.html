@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#eef1f5);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#d9dee6);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261202-mk1">
-<link rel="stylesheet" href="site/present.css?v=20261202-mk1">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261202-mk1"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261202-lr1">
+<link rel="stylesheet" href="site/present.css?v=20261202-lr1">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261202-lr1"}}</script>
 
 
 <style id="bpi-icons">
@@ -6581,6 +6581,7 @@ window.bpMailComposeSend=async function(){
 function bpTextsPendingBanner(){
   var ph=(bpSettingsGet().phone)||{};
   if(ph.status==='live') return '';
+  if(ph.status==='calls') return '<div class="bpx-a2p"><span class=ms>phone_in_talk</span><div><b>Calls are live. Texting is waiting on carrier approval</b><span>'+bpEsc(BP_AI_NAME)+' answers calls to '+bpEsc(ph.number?bpPhPretty(ph.number):'your number')+' now. Texts turn on once the carriers approve your registration, usually 1 to 2 weeks. Until then we alert you to call people back.</span></div></div>';
   var sent=ph.status==='requested'||ph.status==='pending';
   return '<div class="bpx-a2p"><span class=ms>'+(sent?'hourglass_top':'info')+'</span><div><b>'+(sent?'Pending A2P authorization':'Connect your business number to start texting')+'</b>'
     +'<span>'+(sent?'Texting turns on once the carriers approve your registration, usually 1 to 2 weeks. Nothing to do on your side.'
@@ -13557,16 +13558,19 @@ var BP_PH_PATHS={
     note:'Texts people send straight to your old number still only reach your phone.'}
 };
 function bpPhoneState(){ var s=bpSettingsGet(); return s.phone||{}; }
+/* +18185550100 -> (818) 555-0100 (the Command Center saves connected numbers in +1 form) */
+function bpPhPretty(n){ var d=String(n||'').replace(/\D/g,'').slice(-10); return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):String(n||''); }
 function bpPhoneSave(ph){ var s=bpSettingsGet(); s.phone=Object.assign({},s.phone||{},ph); bpSettingsSet(s); bpSettingsPush(s); }
 window.bpPhoneType=function(t){ bpPhoneSave({type:t,path:t==='cell'?'port':(t==='landline'||t==='voip')?'text':'port'}); bpPhoneRender(); };
 window.bpPhonePath=function(p){ bpPhoneSave({path:p}); bpPhoneRender(); };
 function bpPhoneRender(){
   var el=q('bpx-ph-host'); if(!el)return;
   var ph=bpPhoneState(), c=(bpSettingsGet().company)||{};
-  var num=ph.number||c.phone||'';
+  var num=bpPhPretty(ph.number||c.phone||'');
   var types=[['cell','A cell phone','smartphone'],['landline','A landline or office phone','call'],['voip','Internet phone (RingCentral, Google Voice, Grasshopper…)','cloud'],['unsure','Not sure','help']];
   var path=ph.path||'';
   var status=(ph.status==='requested'||ph.status==='pending')?'<div class="ph-status"><span class=ms>hourglass_top</span><div><b>Pending A2P authorization</b><span>Request sent '+(ph.requestedAt?bpEsc(new Date(ph.requestedAt).toLocaleDateString()):'')+'. Texting turns on once the carriers approve your registration, usually 1 to 2 weeks. We email you the forms within 1 business day; you can change your choice below and send it again.</span></div></div>'
+    :ph.status==='calls'?'<div class="ph-status ok"><span class=ms>phone_in_talk</span><div><b>Calls are live</b><span>'+bpEsc(BP_AI_NAME)+' answers calls to '+bpEsc(num)+' now (and tells callers she\'s an AI assistant). Texting turns on once the carriers approve your registration, usually 1 to 2 weeks.</span></div></div>'
     :ph.status==='live'?'<div class="ph-status ok"><span class=ms>check_circle</span><div><b>Your number is connected</b><span>Texts to '+bpEsc(num)+' arrive in Texts, and '+bpEsc(BP_AI_NAME)+' answers them.</span></div></div>':'';
   var step=function(n,title,body){ return '<div class="ph-step"><div class="ph-n">'+n+'</div><div class="ph-sb"><div class="ph-st">'+title+'</div>'+body+'</div></div>'; };
   el.innerHTML=status
@@ -13621,7 +13625,7 @@ window.bpPhoneSend=async function(){
     body:'Number: '+num+'\nType: '+ph.type+'\nChosen: '+P.t+'\nLegal name: '+(legal||'(not given)')+'\nEIN: '+(ein||'(not given)')+'\nBusiness: '+(c.name||'')+' · '+(c.address||'')+' · '+(c.website||'')});
   if(r.error){ m.style.color='#dc2626'; m.textContent='Could not send. '+(r.error.message||''); return; }
   /* the EIN goes to the team in the request only; it is not kept in settings */
-  bpPhoneSave({number:num.trim(),legal:legal,status:'requested',requestedAt:new Date().toISOString()});
+  bpPhoneSave({number:num.trim(),legal:legal,status:(ph.status==='calls'||ph.status==='live')?ph.status:'requested',requestedAt:new Date().toISOString()});   /* an update never turns a connected number back to pending */
   bpPhoneRender(); var m2=q('ph-msg'); if(m2){ m2.style.color='#087F61'; m2.textContent='Sent. Watch your email for the forms.'; }
 };
 window.bpHrsCopy=function(){
@@ -15561,11 +15565,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261202-mk1"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261202-mk1"></script>
-<script src="site/vendor/SplitText.min.js?v=20261202-mk1"></script>
-<script src="site/site.js?v=20261202-mk1"></script>
-<script src="site/present.js?v=20261202-mk1"></script>
+<script src="site/vendor/gsap.min.js?v=20261202-lr1"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261202-lr1"></script>
+<script src="site/vendor/SplitText.min.js?v=20261202-lr1"></script>
+<script src="site/site.js?v=20261202-lr1"></script>
+<script src="site/present.js?v=20261202-lr1"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
