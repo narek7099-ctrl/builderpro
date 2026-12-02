@@ -54,6 +54,13 @@ Deno.serve(async (req) => {
     const g = await fetch(`${SB_URL}/rest/v1/client_settings?user_id=eq.${encodeURIComponent(b.user_id)}&select=data`, { headers: H });
     const row = (g.ok ? await g.json() : [])[0];
     if (!row) return json({ ok: false, error: "client not found" }, 404);
+    /* a live number costs money to register and run: only for accounts with a card on file (2026-12-02) */
+    if (status === "live") {
+      const a = await fetch(`${SB_URL}/rest/v1/accounts?user_id=eq.${encodeURIComponent(b.user_id)}&select=status,checkout_url,stripe_subscription_id&limit=1`, { headers: H });
+      const ac = (a.ok ? await a.json() : [])[0];
+      const noCard = ac && (["checkout", "past_due", "cancelled"].includes(String(ac.status)) || (ac.status === "trial" && ac.checkout_url && !ac.stripe_subscription_id));
+      if (noCard) return json({ ok: false, error: ac.status === "past_due" ? "Their payment failed. Switch the number on once their card is updated." : ac.status === "cancelled" ? "Their plan is cancelled." : "They haven't added a card yet. Switch the number on once they have." }, 409);
+    }
     const data = row.data ?? {};
     data.phone = { ...(data.phone ?? {}), status: status === "none" ? "" : status, ...(status === "live" ? { liveAt: new Date().toISOString() } : {}) };
     const p = await fetch(`${SB_URL}/rest/v1/client_settings?user_id=eq.${encodeURIComponent(b.user_id)}`, {

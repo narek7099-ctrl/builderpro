@@ -27,6 +27,14 @@
 // The timer (pg_cron bp-texting, x-cron-key) sends what's due:
 //   { op:"flush" }
 //
+// Cost protection (2026-12-02), all here so every text and call passes it:
+//   - texts only go to US and Canadian numbers (no Caribbean +1 or premium area codes)
+//   - per account: 60 texts an hour, 300 a day; per person: 4 automatic texts a day (25 in a conversation)
+//   - the plan's monthly texts and Lisa minutes (plan_limits, counted in usage_month); trials get 30 minutes, 100 texts
+//   - an account that's past due, cancelled or never added a card: no texts, no Lisa, calls get a short message
+//   - calls: blocked or failed caller ID and spoofed numbers never reach Lisa; at most 4 Lisa calls a day from one
+//     number and 20 an hour per account; 10 minutes and 20 back-and-forths per call
+//
 // Deploy with JWT verification off; the checks are here.
 
 const SB_URL = Deno.env.get("SUPABASE_URL") ?? "";
@@ -104,6 +112,59 @@ async function notify(owner: string, title: string, body: string, priority: stri
 }
 const hourKey = () => now().slice(0, 13);
 
+/* ---------- cost protection ---------- */
+/* +1 numbers outside the US and Canada (the Caribbean and Bermuda), where text fraud sends texts */
+const NON_US_NPA = new Set(["242", "246", "264", "268", "284", "345", "441", "473", "649", "658", "664", "721", "758", "767", "784", "809", "829", "849", "868", "869", "876"]);
+const PREMIUM_NPA = new Set(["900", "976", "500", "521", "522", "523", "524", "525", "526", "527", "528", "529", "532", "533", "544", "566", "577", "588", "600", "700", "710"]);
+const usNumber = (d: string) => /^[2-9]\d{2}[2-9]\d{6}$/.test(d) && !NON_US_NPA.has(d.slice(0, 3)) && !PREMIUM_NPA.has(d.slice(0, 3)) && !/^[2-9]11$/.test(d.slice(0, 3)) && !/^[2-9]11$/.test(d.slice(3, 6));
+const AUTO_PER_PERSON = 4, CHAT_PER_PERSON = 25, PER_HOUR = 60, PER_DAY = 300;
+const segments = (t: string) => { const n = String(t ?? "").length; return n <= 160 ? 1 : Math.ceil(n / 153); };
+const month = () => now().slice(0, 7);
+async function count(path: string): Promise<number> {
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/${path}`, { headers: { ...sbH, Prefer: "count=exact", Range: "0-0" } }); await r.body?.cancel();
+    return Number((r.headers.get("content-range") ?? "*/0").split("/")[1] || 0);
+  } catch { return 0; }
+}
+type Acct = { paused: string; lisaMin: number; usedMin: number; texts: number; usedTexts: number };
+const acctCache = new Map<string, Acct>();
+let limCache: Row[] | null = null;
+/* where an account stands this month. No accounts row (BuilderPro's own house account) = no limits. */
+async function acct(owner: string): Promise<Acct> {
+  if (acctCache.has(owner)) return acctCache.get(owner)!;
+  const a = (await rest(`accounts?user_id=eq.${owner}&select=status,plan,checkout_url,stripe_subscription_id&limit=1`).catch(() => []))[0];
+  // a trial that went to Stripe checkout but never got a subscription has no card yet
+  if (a && a.status === "trial" && a.checkout_url && !a.stripe_subscription_id) a.status = "checkout";
+  let out: Acct = { paused: "", lisaMin: 1e9, usedMin: 0, texts: 1e9, usedTexts: 0 };
+  if (a) {
+    const st = String(a.status ?? "");
+    const paused = st === "past_due" ? "past_due" : st === "cancelled" ? "cancelled" : st === "checkout" ? "no_card" : "";
+    limCache ??= await rest("plan_limits?select=plan,call_minutes,texts").catch(() => []);
+    const lim = limCache.find((x) => x.plan === (st === "trial" ? "trial" : String(a.plan ?? ""))) ?? limCache.find((x) => x.plan === "trial") ?? {};
+    const u = (await rest(`usage_month?user_id=eq.${owner}&month=eq.${month()}&select=lisa_minutes,texts&limit=1`).catch(() => []))[0] ?? {};
+    out = { paused, lisaMin: Number(lim.call_minutes ?? 30), usedMin: Number(u.lisa_minutes ?? 0), texts: Number(lim.texts ?? 100), usedTexts: Number(u.texts ?? 0) };
+  }
+  acctCache.set(owner, out); return out;
+}
+const PAUSED_WHY: Record<string, string> = { past_due: "your card payment didn't go through", cancelled: "your plan is cancelled", no_card: "there's no card on your account yet" };
+async function pausedNotice(owner: string, why: string) {
+  await notify(owner, "Texts and Lisa are paused", `Lisa isn't answering and texts aren't going out because ${PAUSED_WHY[why] ?? "your account is paused"}. Update your plan in Settings to turn them back on.`, "high", `paused:${why}:${now().slice(0, 10)}`, "settings");
+}
+const usageAdd = (owner: string, minutes: number, texts: number) =>
+  rest("rpc/bp_usage_add", { method: "POST", body: JSON.stringify({ p_owner: owner, p_minutes: minutes, p_texts: texts }) }).catch(() => {});
+/* may Lisa answer this call? "" = yes, otherwise why not */
+async function lisaCallBlocked(owner: string, phone: string, p: Record<string, string>): Promise<string> {
+  const a = await acct(owner);
+  if (a.paused) return "paused";
+  if (a.usedMin >= a.lisaMin) return "minutes";
+  if (phone.length !== 10 || !usNumber(phone)) return "caller";                 // blocked, private or overseas caller ID
+  if (/^TN-Validation-Failed/i.test(String(p.StirVerstat ?? ""))) return "spoofed"; // the phone company says the caller ID is fake
+  const day = new Date(Date.now() - 864e5).toISOString(), hour = new Date(Date.now() - 3600e3).toISOString();
+  if (await count(`lisa_messages?owner=eq.${owner}&thread=eq.${phone}&meta->>call_start=eq.true&created_at=gt.${day}&select=id`) >= 4) return "repeat";
+  if (await count(`lisa_messages?owner=eq.${owner}&meta->>call_start=eq.true&created_at=gt.${hour}&select=id`) >= 20) return "flood";
+  return "";
+}
+
 /* ---------- numbers, contacts, opt-outs ---------- */
 async function numberByTo(to: string): Promise<Row | null> {
   return (await rest(`text_numbers?number=eq.${encodeURIComponent(e164(to))}&live=is.true&select=*&limit=1`).catch(() => []))[0] ?? null;
@@ -164,6 +225,27 @@ async function sendRow(row: Row): Promise<string> {
   const num = await numberOf(row.owner);
   if (!num || !providerReady()) { await set({ status: "held", detail: "texting not set up" }); return "held"; }
   if (await optedOut(row.owner, row.to_phone)) { await set({ status: "skipped", detail: "opted out" }); return "skipped"; }
+  // cost protection: where it goes, how many, and whether the account is paying
+  const to = digits(row.to_phone);
+  if (!usNumber(to)) { await set({ status: "skipped", detail: "not a US or Canadian number" }); return "skipped"; }
+  const a = await acct(row.owner);
+  if (a.paused) { await set({ status: "held", detail: "account paused: " + a.paused }); await pausedNotice(row.owner, a.paused); return "held"; }
+  if (a.usedTexts + segments(row.body) > a.texts) {
+    await set({ status: "held", detail: "monthly texts used up" });
+    await notify(row.owner, "You've used this month's texts", `Your plan includes ${a.texts} texts a month and they're used up, so texts are on hold until the 1st. Move to a bigger plan in Settings to keep texting.`, "high", `texts-cap:${month()}`, "settings");
+    await rest(`usage_month?user_id=eq.${row.owner}&month=eq.${month()}&texts_capped_at=is.null`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ texts_capped_at: now() }) }).catch(() => {});
+    return "held";
+  }
+  const hourAgo = new Date(Date.now() - 3600e3).toISOString(), dayAgo = new Date(Date.now() - 864e5).toISOString();
+  const sentSince = (t: string, extra = "") => count(`text_outbox?owner=eq.${row.owner}&status=in.(sent,delivered)&sent_at=gt.${t}${extra}&select=id`);
+  if (await sentSince(hourAgo) >= PER_HOUR) { await set({ status: "queued", send_at: new Date(Date.now() + 20 * 60e3).toISOString() }); return "later"; }
+  if (await sentSince(dayAgo) >= PER_DAY) {
+    await set({ status: "held", detail: "daily text limit" });
+    await notify(row.owner, "Texting paused for today", `Your account sent ${PER_DAY} texts in the last day, so the rest wait. If that wasn't you, tell us right away.`, "high", `texts-day:${now().slice(0, 10)}`);
+    return "held";
+  }
+  const chat = row.kind === "lisa" || row.kind === "team";
+  if (await sentSince(dayAgo, `&to_phone=eq.${to}` + (chat ? "" : "&kind=like.auto*")) >= (chat ? CHAT_PER_PERSON : AUTO_PER_PERSON)) { await set({ status: "skipped", detail: "too many texts to this number today" }); return "skipped"; }
   const b = await biz(row.owner);
   // automation texts only go out 8am to 8pm where the business is
   if (!QUIET_OK.has(row.kind)) {
@@ -175,6 +257,7 @@ async function sendRow(row: Row): Promise<string> {
   }
   const r = await twilioSend(num.number, row.to_phone, row.body);
   await set(r.ok ? { status: "sent", provider_id: r.id, sent_at: now(), detail: "" } : { status: "failed", detail: r.detail });
+  if (r.ok) { await usageAdd(row.owner, 0, segments(row.body)); a.usedTexts += segments(row.body); }
   if (r.ok && row.log) {
     await addMsg(row.owner, row.to_phone, row.kind === "team" ? "team" : "lisa", row.body, { kind: row.kind });
     await thread(row.owner, row.to_phone, row.contact_id ? { contact_id: row.contact_id } : {});
@@ -212,7 +295,9 @@ async function inboundSms(p: Record<string, string>): Promise<Response> {
   const c = await contactByPhone(owner, phone), cust = await isCustomer(owner, phone);
   const name = clean(c?.name || cust?.name || "", 80) || pretty(phone);
   // existing customers and switched-off Lisa: the team answers
-  if (cust || !isOn(b, "lisa_texts") || await optedOut(owner, phone)) {
+  const ac = await acct(owner);
+  if (ac.paused) await pausedNotice(owner, ac.paused);
+  if (cust || !isOn(b, "lisa_texts") || await optedOut(owner, phone) || ac.paused || ac.usedTexts >= ac.texts || !usNumber(phone)) {
     await thread(owner, phone, { contact_id: c?.id ?? null, name: c?.name ?? "" });
     await addMsg(owner, phone, "customer", body);
     await notify(owner, `New text from ${name}`, body.slice(0, 300), "normal", `txt-in:${phone}:${hourKey()}`);
@@ -237,7 +322,7 @@ async function lisaAnswers(owner: string, phone: string, body: string, c: Row | 
 /* ---------- calls ---------- */
 async function missedCall(num: Row, from: string, afterHours: boolean) {
   const owner = String(num.owner), phone = digits(from), b = await biz(owner);
-  if (phone.length !== 10) return;
+  if (phone.length !== 10 || !usNumber(phone)) return;
   const c = await contactByPhone(owner, phone), cust = await isCustomer(owner, phone);
   const who = clean(c?.name || cust?.name || "", 80) || pretty(phone);
   await notify(owner, `Missed call from ${who}`, afterHours ? "After hours. They got a text saying you'll call in the morning." : "They got a text back. Call them when you can.", "normal", `call:${phone}:${hourKey()}`);
@@ -295,8 +380,8 @@ async function voiceTurn(p: Record<string, string>, url: URL): Promise<Response>
   const s = Number(url.searchParams.get("s")) || Date.now(), e = Number(url.searchParams.get("e")) || 0;
   let t = Number(url.searchParams.get("t")) || 0;
   const speech = clean(p.SpeechResult, 800);
-  // ten minutes is the most a call runs
-  if (Date.now() - s > 9.5 * 60e3) {
+  // ten minutes and twenty back-and-forths is the most a call runs
+  if (Date.now() - s > 9.5 * 60e3 || t >= 20) {
     await notify(owner, `Call them back: ${pretty(phone)}`, `The call with ${b.assistant} ran long.`, "high", `long:${sid}`);
     return xml(`${say("I need to let you go, but I'll have someone call you back shortly. Thanks for calling!")}<Hangup/>`);
   }
@@ -339,9 +424,15 @@ async function callEnd(p: Record<string, string>) {
   const num = await numberByTo(p.To ?? ""); if (!num) return;
   const owner = String(num.owner), phone = digits(p.From), sid = clean(p.CallSid, 64);
   if (phone.length !== 10 || !sid) return;
-  const rows = await rest(`lisa_messages?owner=eq.${owner}&thread=eq.${phone}&meta->>call=eq.${encodeURIComponent(sid)}&select=role,body,meta&order=created_at.asc&limit=100`).catch(() => []);
+  const rows = await rest(`lisa_messages?owner=eq.${owner}&thread=eq.${phone}&meta->>call=eq.${encodeURIComponent(sid)}&select=role,body,meta,created_at&order=created_at.asc&limit=100`).catch(() => []);
   const start = rows.find((r) => r.meta?.call_start);
   if (!start) return;   // Lisa never picked up: voice / voice_done already handled it
+  // Lisa's minutes this month (whole minutes, like the phone company bills)
+  const secs = Number(p.CallDuration ?? 0) || Math.max(0, (Date.now() - Date.parse(String(start.created_at ?? now()))) / 1000);
+  if (secs > 0 && !rows.some((r) => r.meta?.billed)) {
+    await usageAdd(owner, Math.max(1, Math.ceil(secs / 60)), 0);
+    await addMsg(owner, phone, "note", `Call ended (${Math.max(1, Math.ceil(secs / 60))} min).`, { call: sid, billed: true });
+  }
   const said = rows.filter((r) => r.role === "customer");
   if (!said.length) return missedCall(num, phone, !!start.meta?.after_hours);
   if (!rows.some((r) => r.meta?.end || r.meta?.transfer || r.meta?.summary)) {
@@ -349,9 +440,26 @@ async function callEnd(p: Record<string, string>) {
     await notify(owner, `Call with ${b.assistant}: ${pretty(phone)}`, `They hung up. Last thing they said: "${clean(said[said.length - 1].body, 200)}"`, "normal", `cend:${sid}`);
   }
 }
+/* calls Lisa won't take: forward to the owner's cell when there is one, else a short message (no text for robocalls) */
+async function noLisa(num: Row, p: Record<string, string>, why: string): Promise<Response> {
+  const owner = String(num.owner), b = await biz(owner), phone = digits(p.From);
+  if (why === "spoofed") return xml("<Reject/>");
+  if (why === "paused") {
+    await pausedNotice(owner, (await acct(owner)).paused);
+    return xml(`<Say voice="Polly.Joanna">Thanks for calling ${esc(b.name)}. This line can't take calls right now. Please try again later.</Say><Hangup/>`);
+  }
+  if (why === "minutes") await notify(owner, "Lisa's minutes are used up", "Lisa used this month's call minutes, so calls ring your cell (or get a text back) until the 1st. Move to a bigger plan in Settings for more.", "high", `min-cap:${month()}`, "settings");
+  const fwd = digits(num.forward_to);
+  if (fwd.length === 10 && openNow(b)) return xml(`<Dial timeout="20" action="${SELF}?hook=voice_done&amp;nolisa=1">${e164(fwd)}</Dial>`);
+  if (why === "minutes" || why === "repeat") await missedCall(num, phone, !openNow(b));
+  return xml(`<Say voice="Polly.Joanna">Thanks for calling ${esc(b.name)}. We can't pick up right now${why === "minutes" || why === "repeat" ? ", so we'll text you right back" : ""}.</Say><Hangup/>`);
+}
 async function voice(p: Record<string, string>): Promise<Response> {
   const num = await numberByTo(p.To ?? ""); if (!num) return xml("<Reject/>");
   const b = await biz(String(num.owner));
+  const why = await lisaCallBlocked(String(num.owner), digits(p.From), p);
+  if (why === "paused" || why === "spoofed") return noLisa(num, p, why);
+  if (why && (lisaOn(b) || !openNow(b))) return noLisa(num, p, why);
   if (!openNow(b) && lisaOn(b)) return lisaPicksUp(num, p);
   if (!openNow(b)) {
     await missedCall(num, p.From ?? "", true);
@@ -367,7 +475,11 @@ async function voiceDone(p: Record<string, string>): Promise<Response> {
   if (String(p.DialCallStatus) === "completed") return xml("<Hangup/>");
   const num = await numberByTo(p.To ?? ""); if (!num) return xml("<Hangup/>");
   // they hung up while it rang: a missed call; otherwise nobody picked up: Lisa does
-  if (String(p.CallStatus) !== "completed" && lisaOn(await biz(String(num.owner)))) return lisaPicksUp(num, p);
+  if (String(p.CallStatus) !== "completed" && lisaOn(await biz(String(num.owner)))) {
+    const why = await lisaCallBlocked(String(num.owner), digits(p.From), p);
+    if (!why) return lisaPicksUp(num, p);
+    if (why === "caller" || why === "flood") return xml(`<Say voice="Polly.Joanna">Sorry we missed you. Please try again later.</Say><Hangup/>`);
+  }
   await missedCall(num, p.From ?? "", false);
   return xml(`<Say voice="Polly.Joanna">Sorry we missed you. We'll text you right back.</Say><Hangup/>`);
 }
@@ -444,6 +556,10 @@ async function sendText(owner: string, id: string, text: string) {
   if (w.phone.length !== 10) return { ok: false, status: "no phone", error: "There's no phone number for this person." };
   if (!(await numberOf(owner)) || !providerReady()) return { ok: false, status: "texting off", error: "Business texting isn't set up yet. Texts go out once your business number is approved." };
   if (await optedOut(owner, w.phone)) return { ok: false, status: "opted out", error: "They texted STOP, so texts can't go to them." };
+  if (!usNumber(w.phone)) return { ok: false, status: "not US", error: "Texts only go to US and Canadian numbers." };
+  const ac = await acct(owner);
+  if (ac.paused) return { ok: false, status: "paused", error: `Texting is paused because ${PAUSED_WHY[ac.paused]}. Update your plan in Settings.` };
+  if (ac.usedTexts >= ac.texts) return { ok: false, status: "used up", error: `This month's ${ac.texts} texts are used up. Move to a bigger plan in Settings to keep texting.` };
   // the team took over: Lisa stays out of this conversation for a day
   await thread(owner, w.phone, { contact_id: w.contact?.id ?? null, paused_until: new Date(Date.now() + 24 * 3600e3).toISOString() });
   const row = await queue(owner, w.phone, text, "team", { contactId: w.contact?.id });
@@ -470,7 +586,7 @@ async function sendEmail(owner: string, uid: string, id: string, b0: Row) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ ok: false, error: "POST only" }, 405);
-  bizCache.clear();
+  bizCache.clear(); acctCache.clear();
   const hook = new URL(req.url).searchParams.get("hook");
   if (hook) {
     const form = await req.formData().catch(() => null);

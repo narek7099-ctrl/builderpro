@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#eef1f5);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#d9dee6);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261202-bs1">
-<link rel="stylesheet" href="site/present.css?v=20261202-bs1">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261202-bs1"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261202-cp1">
+<link rel="stylesheet" href="site/present.css?v=20261202-cp1">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261202-cp1"}}</script>
 
 
 <style id="bpi-icons">
@@ -13537,6 +13537,9 @@ window.bpPhoneSend=async function(){
   var m=q('ph-msg'), num=(q('ph-num')||{}).value||'', legal=((q('ph-legal')||{}).value||'').trim(), ein=((q('ph-ein')||{}).value||'').trim();
   if(!/\d{7,}/.test(num.replace(/\D/g,'')+'')){ m.style.color='#dc2626'; m.textContent='Enter your business number first.'; return; }
   var ph=bpPhoneState(), P=BP_PH_PATHS[ph.path], c=(bpSettingsGet().company)||{};
+  /* a business number only once a card is on the account (it costs us to register) */
+  var acs=(window._bpAcct||{}).status;
+  if(acs==='checkout'||acs==='past_due'||acs==='cancelled'){ m.style.color='#dc2626'; m.innerHTML=(acs==='checkout'?'Add a card to your trial first, then request your number. ':acs==='past_due'?'Update your card first, then request your number. ':'Restart your plan first, then request your number. ')+'<a href="signup.html?step=pay" style="color:var(--blue)">'+(acs==='cancelled'?'Choose a plan':'Add card')+'</a>'; return; }
   var u=await bpSetUser(); if(!u){ m.style.color='#dc2626'; m.textContent='Sign in again, then send.'; return; }
   m.style.color='var(--blue)'; m.textContent='Sending…';
   var r=await bpSetSB.from('support_requests').insert({owner:bpOwnerId(u),email:u.email,kind:'phone',
@@ -15484,11 +15487,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261202-bs1"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261202-bs1"></script>
-<script src="site/vendor/SplitText.min.js?v=20261202-bs1"></script>
-<script src="site/site.js?v=20261202-bs1"></script>
-<script src="site/present.js?v=20261202-bs1"></script>
+<script src="site/vendor/gsap.min.js?v=20261202-cp1"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261202-cp1"></script>
+<script src="site/vendor/SplitText.min.js?v=20261202-cp1"></script>
+<script src="site/site.js?v=20261202-cp1"></script>
+<script src="site/present.js?v=20261202-cp1"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>

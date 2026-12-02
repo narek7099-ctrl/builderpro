@@ -76,6 +76,12 @@ async function planOf(owner: string): Promise<string> {
 async function limitReason(owner: string, role: string, ignoreId = ""): Promise<string> {
   const plan = await planOf(owner);
   if (role === "office" && NO_OFFICE.has(plan)) return `On ${PLAN_NAME[plan]} you are the office login. Extra office logins come with Enterprise.`;
+  /* every plan, the unlimited one too: one business per account, so a fair-use ceiling of 50
+     team logins; past that it's a conversation with us, not another login (2026-12-02) */
+  if (role !== "sub") {
+    const all: Member[] = await rest(`team_members?owner=eq.${owner}&role=neq.sub&select=id`);
+    if (all.filter((m) => m.id !== ignoreId).length >= 50) return "Your account has 50 team logins, the most one business can have. If you need more, contact us at support@builderpro-os.com.";
+  }
   const max = CREW_MAX[plan];
   if (role === "crew" && max) {
     const rows: Member[] = await rest(`team_members?owner=eq.${owner}&role=eq.crew&select=id`);
