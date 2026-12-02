@@ -88,7 +88,12 @@ Deno.serve(async (req) => {
     await patch(o.metadata?.user_id, { ai_addon: st, ai_addon_sub_id: o.id });
   } else if (ev.type === "checkout.session.completed" && o.mode === "subscription") {
     // the trial clock starts at checkout, not at signup
-    await patch(o.client_reference_id || o.metadata?.user_id, { status: "trial", trial_ends_at: new Date(Date.now() + (Number(o.metadata?.trial_days) || TRIAL_DAYS) * 864e5).toISOString(), stripe_subscription_id: o.subscription ?? "", stripe_customer_id: o.customer ?? "", checkout_url: "" });
+    // a Free account upgrading stays on Free until here: the plan and price come with the checkout
+    const days = Number(o.metadata?.trial_days) || 0;
+    await patch(o.client_reference_id || o.metadata?.user_id, { status: days > 0 || !o.metadata?.trial_days ? "trial" : "active",
+      trial_ends_at: new Date(Date.now() + (o.metadata?.trial_days ? days : TRIAL_DAYS) * 864e5).toISOString(), stripe_subscription_id: o.subscription ?? "", stripe_customer_id: o.customer ?? "", checkout_url: "",
+      ...(o.metadata?.plan ? { plan: o.metadata.plan } : {}), ...(Number(o.metadata?.price) > 0 ? { price_monthly: Number(o.metadata.price) } : {}),
+      ...(String(o.metadata?.addons ?? "").split(",").includes("ai") ? { ai_addon: "active" } : {}) });
     await firstClientReminder(o);
   } else if (ev.type === "customer.subscription.updated" || ev.type === "customer.subscription.deleted") {
     const uid = o.metadata?.user_id;

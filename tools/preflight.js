@@ -60,11 +60,11 @@ function serve() {
 // what each page must show (signed out, no backend)
 const CHECKS = [
   /* while the site says coming soon (site/COMING_SOON), the pricing checks run on the saved full homepage */
-  { page: require('fs').existsSync(require('path').join(__dirname, '..', 'site', 'COMING_SOON')) ? 'preview.html' : 'index.html', w: 1366, want: async (p) => { const t = await p.evaluate(() => document.body.innerText); return [['shows $99/$199/$299', /\$99/.test(t) && /\$199/.test(t) && /\$299/.test(t)], ['says the free trial (pilot month or 14 days)', /14[- ]day|14 days|first month free/i.test(t)]]; } },
+  { page: require('fs').existsSync(require('path').join(__dirname, '..', 'site', 'COMING_SOON')) ? 'preview.html' : 'index.html', w: 1366, want: async (p) => { const t = await p.evaluate(() => document.body.innerText); return [['shows $49/$129/$249', /\$49/.test(t) && /\$129/.test(t) && /\$249/.test(t)], ['says the free trial (pilot month or 14 days)', /14[- ]day|14 days|first month free/i.test(t)]]; } },
   { page: 'index.html', w: 390, want: async (p) => [['fits a phone (no sideways scroll)', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)]] },
   { page: 'app.html', w: 1366, want: async (p) => [['log-in form is there', await p.evaluate(() => !!document.getElementById('bpxLoginForm') && !!document.getElementById('bpxPassword'))]] },
   { page: 'app.html', w: 390, want: async (p) => [['log-in form fits a phone', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)]] },
-  { page: 'signup.html', w: 1366, want: async (p) => { const t = await p.evaluate(() => document.body.innerText); return [['sign-up shows the plans', /Foundation/i.test(t) && /Enterprise/i.test(t)]]; } },
+  { page: 'signup.html', w: 1366, want: async (p) => { const t = await p.evaluate(() => document.body.innerText); return [['sign-up shows the plans', /Solo/i.test(t) && /Unlimited/i.test(t) && /Free/.test(t)]]; } },
   { page: 'command.html', w: 1366, want: async (p) => [['Command Center log-in is there', await p.evaluate(() => !!document.getElementById('login'))]] },
   { page: 'roof-estimator-tool.html', w: 1366, want: async (p) => [['calculator has inputs', await p.evaluate(() => document.querySelectorAll('input,select,iframe').length > 0)]] },
   { page: 'help.html', w: 1366, want: async () => [] },

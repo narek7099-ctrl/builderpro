@@ -31,6 +31,13 @@ const CORS = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
+/* Free plan (2026-12-02): nothing that costs BuilderPro per use */
+async function onFree(owner: string): Promise<boolean> {
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/accounts?user_id=eq.${encodeURIComponent(owner)}&select=plan&limit=1`, { headers: { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}` } });
+    return r.ok ? (await r.json())[0]?.plan === "free" : false;
+  } catch { return false; }
+}
 const OK_MIME = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
 const MAX_BYTES = 8 * 1024 * 1024;
 // deno-lint-ignore no-explicit-any
@@ -297,6 +304,8 @@ Deno.serve(async (req) => {
   const uid = await userOf(req);
   if (!uid) return json({ ok: false, error: "sign in required" }, 401);
   if (b.op === "remind") return remind(b, uid);
+  const tmo = await one(`team_members?member=eq.${uid}&accepted_at=not.is.null&select=owner&limit=1`);
+  if (await onFree(String(tmo?.owner ?? uid))) return json({ ok: false, upgrade: true, error: "This is on paid plans. Upgrade to Solo ($49 a month) in Settings > Plan & billing." }, 402);
   if (!GEMINI_API_KEY) return json({ ok: false, error: "not_configured", reason: "The AI reader isn't switched on yet." });
   if (!(await take(uid, b.op === "ask" ? 120 : 60, 3600))) return json({ ok: false, error: "too_many", reason: "That's a lot of scans in an hour. Try again in a bit." }, 429);
   if (b.op === "scan") return scan(b);

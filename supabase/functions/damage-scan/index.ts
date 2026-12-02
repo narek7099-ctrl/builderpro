@@ -98,6 +98,13 @@ const MIN = 60 * 1000;
 // falls back to the in-memory answer: a broken counter must never block a scan.
 const SB_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+/* Free plan (2026-12-02): nothing that costs BuilderPro per use */
+async function onFree(owner: string): Promise<boolean> {
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/accounts?user_id=eq.${encodeURIComponent(owner)}&select=plan&limit=1`, { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` } });
+    return r.ok ? (await r.json())[0]?.plan === "free" : false;
+  } catch { return false; }
+}
 async function take(bucket: string, key: string, max: number, windowSec: number): Promise<boolean | null> {
   if (!SB_URL || !SB_KEY) return null;
   const ctl = new AbortController();
@@ -140,6 +147,7 @@ Deno.serve(async (req) => {
 
   let b: Record<string, unknown> = {};
   try { b = await req.json(); } catch { /* no body */ }
+  if (b.owner && await onFree(String(b.owner))) return json({ ok: false, error: "This tool isn't available right now." }, 402);
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("cf-connecting-ip") || "anon";
   // 3 scans per 10 minutes and 10 a day per visitor; 600 an hour overall

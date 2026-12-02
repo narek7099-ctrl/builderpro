@@ -73,6 +73,13 @@ const cors = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
+/* Free plan (2026-12-02): nothing that costs BuilderPro per use */
+async function onFree(owner: string): Promise<boolean> {
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/accounts?user_id=eq.${encodeURIComponent(owner)}&select=plan&limit=1`, { headers: { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}` } });
+    return r.ok ? (await r.json())[0]?.plan === "free" : false;
+  } catch { return false; }
+}
 const sbH = { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}`, "Content-Type": "application/json" };
 const rest = (path: string, init: RequestInit = {}) => fetch(`${SB_URL}/rest/v1/${path}`, { ...init, headers: { ...sbH, ...(init.headers ?? {}) } });
 const ghlH = (t: string, v = "2021-07-28") => ({ Authorization: `Bearer ${t}`, Version: v, Accept: "application/json", "Content-Type": "application/json" });
@@ -666,6 +673,7 @@ Deno.serve(async (req) => {
   if (b.op === "decline") return decline(b, req);
   const who = await caller(req);
   if (!who) return json({ ok: false, error: "Sign in as the owner or office to send estimates." }, 401);
+  if (b.op === "build" && await onFree(who.owner)) return json({ ok: false, upgrade: true, error: "This is on paid plans. Upgrade to Solo ($49 a month) in Settings > Plan & billing." }, 402);
   if (b.op === "build") return build(b, who);
   if (b.op === "send") return send(b, who);
   return json({ ok: false, error: "unknown op" }, 400);

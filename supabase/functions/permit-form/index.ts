@@ -30,6 +30,20 @@ const CORS = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
+/* Free plan (2026-12-02): nothing that costs BuilderPro per use */
+async function onFree(owner: string): Promise<boolean> {
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/accounts?user_id=eq.${encodeURIComponent(owner)}&select=plan&limit=1`, { headers: { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}` } });
+    return r.ok ? (await r.json())[0]?.plan === "free" : false;
+  } catch { return false; }
+}
+/* a team member works on their owner's account */
+async function ownerOf(uid: string): Promise<string> {
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/team_members?member=eq.${encodeURIComponent(uid)}&accepted_at=not.is.null&select=owner&limit=1`, { headers: { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}` } });
+    return (r.ok ? (await r.json())[0]?.owner : "") || uid;
+  } catch { return uid; }
+}
 const clip = (v: unknown, n: number) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 const KINDS = ["roof", "elec", "plumb", "hvac", "remodel", "addition", "solar", "deck", "concrete", "demo", "other"];
 
@@ -221,6 +235,7 @@ Deno.serve(async (req) => {
   }
 
   // 2. a search, within the daily budget
+  if (await onFree(await ownerOf(user.id))) return json({ ok: false, upgrade: true, error: "This is on paid plans. Upgrade to Solo ($49 a month) in Settings > Plan & billing." }, 402);
   if ((await searchesToday()) >= DAILY_SEARCHES) return json({ ok: true, status: row ? row.status : "none", reason: "busy", ...(row ? pub(row) : {}) });
   const s = await search(place, label);
   if (!s) return json({ ok: true, status: "none", reason: "search_failed" });
