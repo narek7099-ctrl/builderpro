@@ -25,7 +25,7 @@ try{ var h0=location.hash||''; window.__bpAuthHash=/access_token=|type=(recovery
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QM37G969Z0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QM37G969Z0');</script>
 <title>BuilderPro OS. Simple software for growing contractors.</title>
-<meta name="description" content="Simple software for growing contractors. Lisa answers every call, estimates turn into invoices, and payments collect themselves. From $99 a month.">
+<meta name="description" content="Simple software for growing contractors. Lisa answers every call, estimates turn into invoices, and payments collect themselves. Free to start, paid plans from $49 a month.">
 <link rel="canonical" href="https://builderpro-os.com/">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/logo-mark-64.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/logo-mark-32.png">
@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#eef1f5);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#d9dee6);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261202-lr1">
-<link rel="stylesheet" href="site/present.css?v=20261202-lr1">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261202-lr1"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261202-pr3">
+<link rel="stylesheet" href="site/present.css?v=20261202-pr3">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261202-pr3"}}</script>
 
 
 <style id="bpi-icons">
@@ -381,7 +381,10 @@ html.bp-standalone .my-inst{display:none !important}
 .pl.is-dark{background:#001530;color:#fff}
 .pl.is-dark .pl_tag{background:rgba(255,255,255,.1);color:#9ec5ff}
 .pl.is-dark li svg{background:rgba(0,111,255,.25);stroke:#6fb0ff}
-.pl-adds{display:grid;grid-template-columns:1fr;gap:var(--gutter,6px)}
+.pl-adds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter,6px)}
+.pl-add .pl-add_p{align-self:flex-start}
+.pl-free{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding:1.4rem 1.6rem;margin-bottom:var(--gutter,6px)}
+.pl-free_t{flex:1 1 320px;min-width:0}.pl-free_t b{font-size:18px;font-weight:600}.pl-free_t p{margin:5px 0 0;font-size:14.5px;color:#4a5869;line-height:1.5}
 .pl-add{display:flex;align-items:center;gap:16px;padding:1.4rem 1.6rem}
 .pl-add_ic{flex:none;width:48px;height:48px;border-radius:14px;background:#e6f0ff;color:#006fff;display:grid;place-items:center}
 .pl-add b{font-size:17px;font-weight:600}.pl-add p{margin:3px 0 0;font-size:14px;color:#6b7888;line-height:1.45}
@@ -596,7 +599,7 @@ html.bp-standalone .my-inst{display:none !important}
     </div>
     <input id="dfWeb" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <button class="btn" type="submit" onclick="dlContactSend(this)">Start my free trial</button>
-    <div class="b-s muted" style="margin-top:8px">14 days free. Plans from $99 a month.</div>
+    <div class="b-s muted" style="margin-top:8px">Free to start. Paid plans from $49 a month, 14 days free.</div>
     <div class="drawer_msg" aria-live="polite"></div>
   </form>
 </aside>
@@ -732,7 +735,7 @@ html.bp-standalone .my-inst{display:none !important}
           <li><span class="sg-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Lisa answers every call and text, on every plan</li>
           <li><span class="sg-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Built for projects: budgets, payment plans, insurance claims and materials</li>
           <li><span class="sg-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Website calculators and review requests that bring the work in</li>
-          <li><span class="sg-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>One flat price from $99. No contracts, no per-tech fees, live in 3 to 4 days</li>
+          <li><span class="sg-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Start free, paid plans from $49. No contracts, no per-tech fees, live in 3 to 4 days</li>
         </ul>
       </div>
     </div>
@@ -810,21 +813,21 @@ html.bp-standalone .my-inst{display:none !important}
         <b class="gw-t">Just you</b>
         <p>You are on the roof and the phone is ringing. Lisa answers, books the visit and texts back every missed call. Estimates, invoices and payments go out from your phone.</p>
         <ul class="gw-l"><li>AI receptionist and missed-call text-back</li><li>Calendar and scheduling</li><li>Estimates, invoices and payments</li></ul>
-        <a class="gw-plan" href="#pricing"><span>Foundation</span><b>$99<small>/mo</small></b></a>
+        <a class="gw-plan" href="#pricing"><span>Solo</span><b>$49<small>/mo</small></b></a>
       </div>
       <div class="card gw is-mid">
         <div class="gw-top"><span class="gw-stage">Stage 2</span><span class="gw-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></div>
         <b class="gw-t">A small crew</b>
         <p>You have a few people and more jobs than you can keep in your head. Projects, contracts, payment plans, material lists and job costs keep every job and every dollar in one place.</p>
-        <ul class="gw-l"><li>Projects, contracts and e-signature</li><li>Deposits, progress payments, financing and insurance</li><li>You plus 5 crew logins</li></ul>
-        <a class="gw-plan" href="#pricing"><span>BuilderPro OS</span><b>$199<small>/mo</small></b></a>
+        <ul class="gw-l"><li>Projects, contracts and e-signature</li><li>Deposits, progress payments, financing and insurance</li><li>5 logins, with the crew app and time clock</li></ul>
+        <a class="gw-plan" href="#pricing"><span>Crew</span><b>$129<small>/mo</small></b></a>
       </div>
       <div class="card gw is-top">
         <div class="gw-top"><span class="gw-stage">Stage 3</span><span class="gw-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
         <b class="gw-t">A growing team</b>
         <p>More crews, more trucks, maybe a second location. An AI team follows up on quotes, keeps customers updated and answers whenever you ask.</p>
-        <ul class="gw-l"><li>The AI Team, only on Enterprise</li><li>Unlimited crew and office logins</li><li>Priority support</li></ul>
-        <a class="gw-plan" href="#pricing"><span>Enterprise</span><b>$299<small>/mo</small></b></a>
+        <ul class="gw-l"><li>The AI Team and Calculators included</li><li>Unlimited logins</li><li>Priority support</li></ul>
+        <a class="gw-plan" href="#pricing"><span>Unlimited</span><b>$249<small>/mo</small></b></a>
       </div>
     </div>
     <div class="card gw-note"><span class="gw-note_ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><p>Moving up a plan takes one click. Your customers, jobs, photos and numbers stay right where they are. No migration, no new system to learn.</p><button class="btn js-open-drawer" type="button">Start free</button></div>
@@ -1119,9 +1122,9 @@ html.bp-standalone .my-inst{display:none !important}
         <div class="at-brief_btns"><span class="at-ok">Approve all</span><span>Review</span></div>
       </div>
       <div class="card at-side is-blue on-blue">
-        <span class="at-side_tag">Enterprise only</span>
-        <div class="at-side_p">$299<small>/ month</small></div>
-        <p>The AI Team comes with the Enterprise plan, ready on day one. Nothing goes out to a customer until you tap approve.</p>
+        <span class="at-side_tag">Add-on or Unlimited</span>
+        <div class="at-side_p">$49<small>/ month</small></div>
+        <p>Add the AI Team to Solo or Crew, or get it included with Unlimited. Ready on day one. Nothing goes out to a customer until you tap approve.</p>
         <a class="btn is-on-blue" href="signup.html?plan=enterprise">Start free trial</a>
       </div>
     </div>
@@ -1279,38 +1282,41 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;margin-top:20px;}
     <div class="pl-grid">
       <div class="card pl ">
         <span class="pl_tag">Just you</span>
-        <div class="pl_name">Foundation</div>
-        <div class="pl_price"><b>$99</b><span>/ month</span></div>
-        <p class="pl_desc">For the owner-operator. Never miss a call, and send estimates and invoices from your phone.</p>
+        <div class="pl_name">Solo</div>
+        <div class="pl_price"><b>$49</b><span>/ month</span></div>
+        <p class="pl_desc">For the owner-operator. Lisa answers every call and text, and you send estimates and invoices from your phone.</p>
         <a class="btn is-outline" href="signup.html?plan=foundation">Start free trial</a>
         <div class="pl_rule"><span>What's included</span></div>
-        <ul><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Lisa AI receptionist, 150 call minutes</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Missed-call text-back</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Calendar and scheduling</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Contacts, texts and email</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Estimates, invoices and payments</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Review requests</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>You plus 1 crew login</span></li></ul>
+        <ul><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Lisa AI receptionist, 100 call minutes</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Your business number and texting</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Missed-call text-back and automations</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Unlimited contacts and jobs</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Estimates, invoices and card payments</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Calendar, finances and supply lists</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>1 login</span></li></ul>
       </div>
       <div class="card pl is-pop">
         <span class="pl_tag"><i></i>Small crew · most popular</span>
-        <div class="pl_name">BuilderPro OS</div>
-        <div class="pl_price"><b>$199</b><span>/ month</span></div>
-        <p class="pl_desc">For a crew of a few. Every job, every payment plan and every dollar from one login.</p>
+        <div class="pl_name">Crew</div>
+        <div class="pl_price"><b>$129</b><span>/ month</span></div>
+        <p class="pl_desc">For a crew of a few. Every job, every crew member and every dollar from one place.</p>
         <a class="btn is-on-blue" href="signup.html?plan=os">Start free trial</a>
         <div class="pl_rule"><span>What's included</span></div>
-        <ul><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Everything in Foundation</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>300 call minutes, you plus 5 crew logins</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Projects, contracts and e-signature</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Payment plans, financing and insurance claims</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Finances, budgets and payroll</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Supply and material orders</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>All calculators and Roof Age Checker</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Calculator leads and follow-up automations</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Review requests to happy customers</span></li></ul>
+        <ul><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Everything in Solo</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>5 logins: crew app and time clock</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>300 call minutes</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Subcontractors and driving routes</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Payroll checks and QuickBooks</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Receipt scanning and tax years</span></li></ul>
       </div>
       <div class="card pl is-dark">
         <span class="pl_tag">Growing team</span>
-        <div class="pl_name">Enterprise</div>
-        <div class="pl_price"><b>$299</b><span>/ month</span></div>
+        <div class="pl_name">Unlimited</div>
+        <div class="pl_price"><b>$249</b><span>/ month</span></div>
         <p class="pl_desc">For more crews and locations, with an AI team doing the follow-ups and customer updates.</p>
         <a class="btn is-on-blue" href="signup.html?plan=enterprise">Start free trial</a>
         <div class="pl_rule"><span>What's included</span></div>
-        <ul><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Everything in BuilderPro OS</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>AI Team, only on Enterprise</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>500 call minutes</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Unlimited crew and office logins</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Priority support</span></li></ul>
+        <ul><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Everything in Crew</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>AI Team included</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Instant-quote calculators included</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>500 call minutes</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Unlimited logins</span></li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Priority support</span></li></ul>
       </div>
     </div>
+    <div class="card pl-free"><div class="pl-free_t"><b>Free forever: get listed on Find a Pro</b><p>Your business in BuilderPro's contractor directory, with 30 contacts, 3 active jobs at a time, calendar, estimates and invoices. No card needed.</p></div><a class="btn is-outline" href="signup.html?plan=free">Create a free account</a></div>
     <div class="pl-adds">
-      <div class="card pl-add"><span class="pl-add_ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Website <span class="pl-add_tag">Add-on</span></b><p>We build and host your site, with your calculators and Lisa built in. Add it to any plan.</p></div><div class="pl-add_p">$49<small>/mo</small></div></div>
+      <div class="card pl-add"><span class="pl-add_ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5c.6 3.7 2.8 5.9 6.5 6.5-3.7.6-5.9 2.8-6.5 6.5-.6-3.7-2.8-5.9-6.5-6.5 3.7-.6 5.9-2.8 6.5-6.5z"/></svg></span><div><b>AI Team <span class="pl-add_tag">Add-on</span></b><p>Sales, client care and office assistants, led by an AI CEO. Included on Unlimited.</p></div><div class="pl-add_p">$49<small>/mo</small></div></div>
+      <div class="card pl-add"><span class="pl-add_ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2"/></svg></span><div><b>Calculators <span class="pl-add_tag">Add-on</span></b><p>Instant-quote calculators for your website, and the leads they bring in. Included on Unlimited.</p></div><div class="pl-add_p">$29<small>/mo</small></div></div>
+      <div class="card pl-add"><span class="pl-add_ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Website <span class="pl-add_tag">Add-on</span></b><p>We build and host your site, with your calculators and Lisa built in.</p></div><div class="pl-add_p">$49<small>/mo</small></div></div>
     </div>
     <div class="card pl-trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>14 days free</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>No contracts, cancel anytime</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Extra call minutes $0.25 each</span></div>
     <div class="card pl-walk" id="walkthrough">
-      <div class="pl-walk_t"><b>Not ready to start a trial?</b><p>Get a free 20-minute walkthrough of BuilderPro. Leave your number and we'll text you to set up a time that works.</p></div>
+      <div class="pl-walk_t"><b>Want to see it first?</b><p>Get a free 20-minute walkthrough of BuilderPro. Leave your number and we'll text you to set up a time that works.</p></div>
       <form class="pl-walk_f" id="walkForm" onsubmit="return bpWalk(event)" novalidate>
         <input id="wkName" autocomplete="name" placeholder="Your name" aria-label="Your name" required>
         <input id="wkBiz" autocomplete="organization" placeholder="Business name" aria-label="Business name">
@@ -1396,13 +1402,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;margin-top:20px;}
     </div>
     <div class="faq">
       <div class="qa"><button class="qa-q" type="button">How is BuilderPro different from the big field service platforms?<span class="pm"></span></button><div class="qa-a"><p>The big platforms do a lot, and much of it is built for a large office: dispatch boards, layers of permissions and long setups. BuilderPro starts from the other end. It is built for the owner who still answers the phone and wants to grow: the tools you use every day, set up for you in a few days, at one flat monthly price. When you add crews or locations you move up a plan and keep everything you already have.</p></div></div>
-      <div class="qa"><button class="qa-q" type="button">What exactly is included in the BuilderPro OS plan?<span class="pm"></span></button><div class="qa-a"><p>Everything a contracting business runs on: Lisa answering your phone 24/7, missed-call text-back, a calendar Lisa books inspections into, contacts and messaging, estimates, contracts with e-signature, projects with photos and costs, invoices, finances with profit per job, an instant-quote calculator for your site, and review requests to happy customers.</p></div></div>
+      <div class="qa"><button class="qa-q" type="button">What exactly is included in BuilderPro?<span class="pm"></span></button><div class="qa-a"><p>Everything a contracting business runs on: Lisa answering your phone 24/7, missed-call text-back, a calendar Lisa books inspections into, contacts and messaging, estimates, contracts with e-signature, projects with photos and costs, invoices, finances with profit per job, and review requests to happy customers. Instant-quote calculators for your site and the AI Team are add-ons, both included on Unlimited.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">Is this only for roofers?<span class="pm"></span></button><div class="qa-a"><p>No. BuilderPro OS runs roofing, HVAC, plumbing, electrical, painting, concrete, flooring, remodeling, pools and landscaping companies. Lisa is trained on your trade, the calculator is built around your services, and the model sites cover every one of them.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">How fast will my system be live?<span class="pm"></span></button><div class="qa-a"><p>You can sign up and start using BuilderPro today. Your business phone number and texting take a few days to switch on, because phone carriers have to approve business texting. Most accounts are fully live in 3 to 4 days, and your 14-day trial covers that time.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">Do you build my website?<span class="pm"></span></button><div class="qa-a"><p>Only if you want one. A website is an add-on at $49 a month on any plan. We build it on one of the four model sites, tailor it to your brand, photos and services, and host and maintain it. If you already have a site you like, keep it and embed the calculator on it.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">What does Lisa AI actually do?<span class="pm"></span></button><div class="qa-a"><p>Lisa is your 24/7 AI receptionist. She answers calls and texts, explains your services, gives ballpark pricing you approve, qualifies the customer and books the appointment straight into your calendar. When you miss a call, she texts the caller back within seconds. She is trained on your business, your hours and your service area.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">Is there a contract or can I cancel anytime?<span class="pm"></span></button><div class="qa-a"><p>No long-term contracts. Cancel anytime. We earn your business every month by keeping your jobs, your money and your customers in order, not by locking you in.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">How does the 14-day trial work?<span class="pm"></span></button><div class="qa-a"><p>Sign up, then add a card with Stripe. You are not charged today. You get the full system for 14 days, with real calls and real jobs. Cancel any time before the trial ends and you pay nothing; otherwise your plan starts on day 15.</p></div></div>
+      <div class="qa"><button class="qa-q" type="button">Is there a free plan?<span class="pm"></span></button><div class="qa-a"><p>Yes. The Free plan lists your business on Find a Pro, BuilderPro's contractor directory, and gives you 30 contacts, 3 active jobs at a time, a calendar, estimates and invoices, with no card and no time limit. Lisa, texting and the AI tools come with the paid plans, which start at $49 a month.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">Is there a setup fee?<span class="pm"></span></button><div class="qa-a"><p>No. There is no setup fee and no contract. Your business phone number, the carrier registration for texting, training Lisa on your business and importing your customers are all part of your plan.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">Do I need to be tech-savvy to use this?<span class="pm"></span></button><div class="qa-a"><p>No. We set everything up and keep it running. You get one dashboard where you see your calls, jobs, invoices and profit, and the Lisa tab where you can change what she says. Nothing technical to touch.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">What are the calculators?<span class="pm"></span></button><div class="qa-a"><p>A calculator you embed on your website that lets a customer price a job in under a minute, whether that is a roof measured from satellite imagery, an HVAC tune-up or a pool build. Before showing the number it captures their name, phone and email, and the lead lands in your portal with Lisa following up.</p></div></div>
@@ -2615,36 +2622,89 @@ window.addEventListener('storage',function(e){
 });
 /* Which plan this account is on, and where billing stands, from the
    accounts row signup.html created (Stripe keeps its status current). */
-var BP_PLANS={foundation:{name:'Foundation',price:99,min:150},os:{name:'BuilderPro OS',price:199,min:300},enterprise:{name:'Enterprise',price:299,min:500}};
-/* What each plan leaves out. Locked pages stay in the sidebar with a lock and
+var BP_PLANS={free:{name:'Free',price:0,min:0},foundation:{name:'Solo',price:49,min:100},os:{name:'Crew',price:129,min:300},enterprise:{name:'Unlimited',price:249,min:500}};
+var BP_PLAN_ORDER=['free','foundation','os','enterprise'];
+/* add-ons on Solo and Crew (Unlimited includes the AI Team and Calculators) and the pages they open */
+var BP_ADDONS={ai:{name:'AI Team',price:49,views:['aiteam'],about:'Sales, marketing and office assistants, led by an AI CEO you can ask anything.'},
+  calcs:{name:'Calculators',price:29,views:['calculator','customize'],about:'Instant-quote calculators for your website, and the leads they bring in.'},
+  website:{name:'Website',price:49,views:[],about:'We build and host your site, with your calculator and '+BP_AI_NAME+' built in.'}};
+/* What each plan leaves out (2026-12-02 pricing). Locked pages stay in the sidebar with a lock and
    open an upgrade card, so the contractor sees what the next plan gives them.
    No accounts row (demo, older clients) means nothing is locked. */
-var BP_LOCK={foundation:['reviews','activejobs','routing','installations','assets','employees','subs','supply','supplyorders','suppliers','receipts','matlists','prices','mattemplates','finarchive','quickbooks','connections','leadsources','marketing','website','social','competitors','checks','calculator','customize','reputation','aiteam'],
-  /* the AI Team is an Enterprise feature, not an add-on */
-  os:['aiteam']};
-/* which plan opens a page: Enterprise for what even OS leaves out, OS otherwise */
-function bpLockPlan(v){ return BP_LOCK.os.indexOf(v)>=0?'enterprise':'os'; }
-var BP_WHY={assets:'Equipment records and nameplate scanning',quickbooks:'QuickBooks sync',activejobs:'Projects, contracts and e-signature',installations:'Installation tracking',employees:'Employees, hours and payroll',supply:'Supply and material orders',supplyorders:'Supply and material orders',suppliers:'Supply and material orders',matlists:'Material lists',receipts:'Material lists',prices:'Material lists',mattemplates:'Material lists',
-  finances:'Finances and profit per job',ledger:'Finances and profit per job',leadsources:'Lead Sources',marketing:'Ads and listings',website:'Website traffic',connections:'Website traffic',social:'Social Media',competitors:'Competitor Analysis',subs:'Subcontractors',routing:'Routing',checks:'Calculator leads',calculator:'Instant-quote calculators',customize:'Instant-quote calculators',reputation:'Reputation and reviews',aiteam:'The AI Team'};
-function bpLocked(v){ var p=(window._bpAcct||{}).plan; return !!(BP_LOCK[p]&&BP_LOCK[p].indexOf(v)>=0); }
+var BP_TEAMPAGES=['employees','subs','routing','assets','installations','teamchat'];
+var BP_DEEPPAGES=['finarchive','quickbooks','leadsources','marketing','website','social','competitors','connections','reputation'];
+var BP_LOCK={
+  /* Free: nothing that costs BuilderPro per use (no Lisa, no texting, no AI), one login */
+  free:BP_TEAMPAGES.concat(BP_DEEPPAGES,['messaging','lisa','automations','receipts','aiteam','calculator','customize']),
+  /* Solo: one login, Lisa included; the crew tools and deeper finances are on Crew */
+  foundation:BP_TEAMPAGES.concat(BP_DEEPPAGES,['aiteam','calculator','customize']),
+  os:['aiteam','calculator','customize'],
+  enterprise:[]};
+function bpIsFree(){ return (window._bpAcct||{}).plan==='free'; }
+function bpHasAddon(k){ var a=window._bpAcct||{}; return !!(((a.profile||{}).addons||{})[k]||(k==='ai'&&a.ai_addon==='active')); }
+function bpAddonOf(v){ for(var k in BP_ADDONS) if(BP_ADDONS[k].views.indexOf(v)>=0) return k; return ''; }
+/* the cheapest plan that opens a page */
+function bpLockPlan(v){ for(var i=1;i<BP_PLAN_ORDER.length;i++){ var p=BP_PLAN_ORDER[i]; if(BP_LOCK[p].indexOf(v)<0) return p; } return 'enterprise'; }
+var BP_WHY={assets:'Equipment records',quickbooks:'QuickBooks sync',activejobs:'Projects, contracts and e-signature',installations:'Installation tracking',employees:'Employees, hours and payroll',subs:'Subcontractors',routing:'Driving routes',teamchat:'Team chat',
+  supply:'Supply and material orders',supplyorders:'Supply and material orders',suppliers:'Supply and material orders',matlists:'Material lists',receipts:'Receipt and invoice scanning',prices:'Material lists',mattemplates:'Material lists',
+  finances:'Finances and profit per job',ledger:'Finances and profit per job',finarchive:'Tax years',leadsources:'Lead Sources',marketing:'Ads and listings',website:'Website traffic',connections:'Website traffic',social:'Social Media',competitors:'Competitor Analysis',
+  checks:'Lead stats',lisa:BP_AI_NAME+', your AI receptionist',calculator:'Instant-quote calculators',customize:'Instant-quote calculators',reputation:'Reputation and reviews',aiteam:'The AI Team',messaging:'Business texting',automations:'Automations'};
+function bpLocked(v){ var p=(window._bpAcct||{}).plan; if(!(BP_LOCK[p]&&BP_LOCK[p].indexOf(v)>=0)) return false;
+  var ad=bpAddonOf(v); return !(ad&&p!=='free'&&bpHasAddon(ad)); }
+var BP_GIVES={foundation:BP_AI_NAME+' answers your calls and texts, plus unlimited contacts and jobs, texting and automations.',
+  os:'Crew adds up to 5 logins, the crew app, time clock, subcontractors, driving routes, payroll checks and QuickBooks.',
+  enterprise:'Unlimited includes the AI Team and Calculators, with unlimited logins.'};
 function bpUpgradeCard(v){
-  var tp=bpLockPlan(v), P=BP_PLANS[tp], cur=(BP_PLANS[(window._bpAcct||{}).plan]||{}).name||'current';
-  var gives=tp==='enterprise'?'Enterprise adds the AI Team: an AI CEO you can ask anything about the business, with sales, client care, office and project assistants.'
-    :'BuilderPro OS adds projects, crews, supply, calculators and lead tracking.';
+  var p=(window._bpAcct||{}).plan, ad=bpAddonOf(v), tp=bpLockPlan(v), P=BP_PLANS[tp], cur=(BP_PLANS[p]||{}).name||'current';
+  /* an add-on page on Solo or Crew: the add-on is the cheaper way in */
+  var addon=ad&&p!=='free'?BP_ADDONS[ad]:null;
+  var btn=addon?'<button class="bpx-btn" onclick="bpChangePlan(null,{'+ad+':true})">Add '+addon.name+' for $'+addon.price+'/mo</button>'
+      +'<div style="margin-top:10px"><a href="#" onclick="bpChangePlan(\'enterprise\');return false" style="color:#006fff;font-size:14px">Or get Unlimited, with the AI Team and Calculators included</a></div>'
+    :'<button class="bpx-btn" onclick="bpChangePlan(\''+tp+'\')">'+(p==='free'?'Try '+P.name+' free for 14 days':'Upgrade to '+P.name)+'</button>';
   return '<div style="max-width:560px;margin:40px auto;background:#fff;border:1px solid #dbe3ec;border-radius:22px;padding:34px;text-align:center">'
     +'<div style="width:52px;height:52px;border-radius:50%;background:#eaf2ff;color:#006fff;display:grid;place-items:center;margin:0 auto 16px"><span class="ms">lock</span></div>'
-    +'<h2 style="margin:0 0 8px;font-size:22px;color:#001530">'+(BP_WHY[v]||'This page')+' is on '+P.name+'</h2>'
-    +'<p style="color:#5b6b7f;margin:0 0 20px;line-height:1.5">It is not part of your '+bpEsc(cur)+' plan. '+gives+' $'+P.price+' a month.</p>'
-    +'<button class="bpx-btn" onclick="bpChangePlan(\''+tp+'\')">Upgrade to '+P.name+'</button>'
-    +'<div style="margin-top:12px"><a href="#" onclick="bpNav(\'settings\');return false" style="color:#006fff;font-size:14px">Compare plans in Settings</a></div></div>';
+    +'<h2 style="margin:0 0 8px;font-size:22px;color:#001530">'+(BP_WHY[v]||'This page')+(addon?' is an add-on':' is on '+P.name)+'</h2>'
+    +'<p style="color:#5b6b7f;margin:0 0 20px;line-height:1.5">It is not part of your '+bpEsc(cur)+' plan. '+(addon?addon.about+' $'+addon.price+' a month.':BP_GIVES[tp]+' $'+P.price+' a month.')+'</p>'
+    +btn
+    +'<div style="margin-top:12px"><a href="#" onclick="bpNav(\'settings\');setTimeout(function(){bpSetTab(\'plan\')},300);return false" style="color:#006fff;font-size:14px">Compare plans</a></div></div>';
+}
+/* the Free plan's limits: 30 contacts, 3 active jobs at a time (the server checks them too) */
+var BP_FREE={contacts:30,jobs:3,photos:50};
+function bpFreeLimit(kind){
+  var t={contacts:['You have '+BP_FREE.contacts+' contacts','The Free plan keeps up to '+BP_FREE.contacts+' contacts you add. Quote requests from Find a Pro always come in.'],
+    jobs:['Free has '+BP_FREE.jobs+' active jobs at a time','Finish a job to start another, or move up to Solo for unlimited jobs. This one is saved as a quote.'],
+    photos:[BP_FREE.photos+' photos per job on Free','Move up to Solo for unlimited photos.']}[kind]||['That\'s past the Free plan',''];
+  var host=document.getElementById('bpxApp')||document.body, old=document.getElementById('bpFreeCap'); if(old) old.remove();
+  var d=document.createElement('div'); d.id='bpFreeCap'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true');
+  d.style.cssText='position:fixed;inset:0;z-index:80;background:rgba(0,21,48,.45);display:flex;align-items:center;justify-content:center;padding:16px';
+  d.innerHTML='<div style="background:#fff;max-width:420px;width:100%;padding:26px;text-align:center;box-shadow:0 20px 50px -20px rgba(0,21,48,.5)">'
+    +'<div style="width:46px;height:46px;border-radius:50%;background:#eaf2ff;color:#006fff;display:grid;place-items:center;margin:0 auto 12px"><span class="ms">lock</span></div>'
+    +'<h3 style="margin:0 0 6px;font-size:19px;color:#001530">'+t[0]+'</h3><p style="color:#5b6b7f;margin:0 0 18px;line-height:1.5">'+t[1]+'</p>'
+    +'<button class="bpx-btn" onclick="document.getElementById(\'bpFreeCap\').remove();bpChangePlan(\'foundation\')">Try Solo free for 14 days</button>'
+    +'<div style="margin-top:10px"><a href="#" onclick="document.getElementById(\'bpFreeCap\').remove();return false" style="color:#5b6b7f;font-size:14px">Not now</a></div></div>';
+  d.onclick=function(e){ if(e.target===d) d.remove(); };
+  host.appendChild(d);
+}
+/* a save that would make a 4th active job on Free: that job goes back to what it was (a new one becomes a quote) */
+function bpFreeJobCap(a){
+  if(!bpIsFree()||!Array.isArray(a)) return a;
+  var prev={}; try{ JSON.parse(localStorage.getItem('bpJobs')||'[]').forEach(function(j){ if(j&&j.id) prev[j.id]=j.status; }); }catch(e){}
+  var n=a.filter(function(j){ return j&&!j._gone&&j.status==='active'&&prev[j.id]==='active'; }).length, blocked=0;
+  a.forEach(function(j){ if(!j||j._gone||j.status!=='active'||prev[j.id]==='active') return; if(n<BP_FREE.jobs){ n++; return; } j.status=prev[j.id]&&prev[j.id]!=='active'?prev[j.id]:'quote'; blocked++; });
+  if(blocked) setTimeout(function(){ bpFreeLimit('jobs'); },0);
+  return a;
 }
 
 async function bpChangePlan(plan,addons){
-  if(!confirm(plan?'Switch to '+BP_PLANS[plan].name+' for $'+BP_PLANS[plan].price+' a month? The difference is prorated on your next bill.':'Update your add-ons? The difference is prorated on your next bill.'))return;
+  var A=window._bpAcct||{}, fromFree=A.plan==='free'||!A.stripe_subscription_id;
+  if(plan==='free'){ alert('To move to Free, cancel your plan below. You keep everything until the period ends.'); return; }
+  if(!confirm(plan&&fromFree?'Try '+BP_PLANS[plan].name+' free for 14 days? You\'ll add a card on the next page. Nothing is charged until the trial ends, and you can cancel any time. Then $'+BP_PLANS[plan].price+' a month.'
+    :plan?'Switch to '+BP_PLANS[plan].name+' for $'+BP_PLANS[plan].price+' a month? The difference is prorated on your next bill.':'Update your add-ons? The difference is prorated on your next bill.'))return;
   try{
     var ses=(await BP_SB.auth.getSession()).data.session;
     var r=await fetch(BP_URL+'/functions/v1/account-signup',{method:'POST',headers:{'Content-Type':'application/json',apikey:BP_ANON,Authorization:'Bearer '+ses.access_token},body:JSON.stringify({op:'change',plan:plan||undefined,addons:addons||{}})});
     var d=await r.json(); if(!d.ok)throw new Error(d.error||'Could not change your plan.');
+    if(d.checkout_url){ location.href=d.checkout_url; return; }   /* Free to a paid plan: the card at Stripe, then back here */
     await bpAcctLoad(); bpBuildNav(); bpNav(window._bpCurView||'dashboard');
   }catch(e){ alert(e.message||e); }
 }
@@ -2653,15 +2713,18 @@ function bpPlanInfo(){
   var st=a.status||'active', days=a.trial_ends_at?Math.max(0,Math.ceil((Date.parse(a.trial_ends_at)-Date.now())/864e5)):0;
   var m={trial:['Free trial','ok','Free trial, '+days+' day'+(days===1?'':'s')+' left. Billed monthly after that, cancel any time.'],
     checkout:['Card needed','warn','Add a card to keep your free trial going.'],past_due:['Payment due','warn','Your last payment did not go through. Update your card to keep your account running.'],
-    cancelled:['Cancelled','warn','Your plan is canceled.'],active:['Active','ok','Billed monthly, cancel any time.']}[st]||['Active','ok','Billed monthly, cancel any time.'];
+    cancelled:['Cancelled','warn','Your plan is canceled.'],active:['Active','ok','Billed monthly, cancel any time.'],
+    free:['Free','ok','Free forever: 30 contacts, 3 active jobs at a time and a Find a Pro listing. Try a paid plan free for 14 days.']}[st]||['Active','ok','Billed monthly, cancel any time.'];
   // set to end (Cancel pressed): Stripe stops it then, with no further charges
   if(a.cancel_at&&st!=='cancelled'){ m=['Ends '+new Date(a.cancel_at).toLocaleDateString(undefined,{month:'short',day:'numeric'}),'warn','Your plan ends on '+new Date(a.cancel_at).toLocaleDateString(undefined,{month:'long',day:'numeric'})+'. You won\'t be charged again.']; }
-  var ad=(a.profile||{}).addons||{}, extra=(ad.website?49:0)+(ad.ai&&a.plan!=='enterprise'?49:0);
-  return {name:pl.name,price:pl.price+extra,label:m[0],badge:m[1],note:m[2],status:st};
+  var ad=(a.profile||{}).addons||{}, extra=(ad.website?BP_ADDONS.website.price:0)+(ad.ai&&a.plan!=='enterprise'?BP_ADDONS.ai.price:0)+(ad.calcs&&a.plan!=='enterprise'?BP_ADDONS.calcs.price:0);
+  /* what they actually pay (an account moved from an older price keeps its own until it's switched) */
+  var paid=Number(a.price_monthly)>0&&a.plan!=='free'?Number(a.price_monthly):pl.price+extra;
+  return {name:pl.name,price:paid,label:m[0],badge:m[1],note:m[2],status:st};
 }
 async function bpAcctLoad(){
   if(!BP_LIVE)return;
-  try{ var r=await BP_SB.from('accounts').select('plan,status,trial_ends_at,checkout_url,stripe_subscription_id,ai_addon,profile,trade,cancel_at').maybeSingle(); if(r&&r.data){ /* a trial that went to Stripe checkout but never got a subscription still needs its card */ if(r.data.status==='trial'&&r.data.checkout_url&&!r.data.stripe_subscription_id)r.data.status='checkout'; var had=(window._bpAcct||{}).plan; window._bpAcct=r.data; bpBillBanner(); bpTouch(); if(had!==r.data.plan){ bpBuildNav(); if(bpLocked(window._bpCurView))bpNav(window._bpCurView); } } }catch(e){}
+  try{ var r=await BP_SB.from('accounts').select('plan,status,trial_ends_at,checkout_url,stripe_subscription_id,ai_addon,profile,trade,cancel_at').maybeSingle(); if(r&&r.data){ /* a trial that went to Stripe checkout but never got a subscription still needs its card */ if(r.data.status==='trial'&&r.data.checkout_url&&!r.data.stripe_subscription_id)r.data.status='checkout'; var had=(window._bpAcct||{}).plan; window._bpAcct=r.data; document.documentElement.classList.toggle('bp-free',r.data.plan==='free'); bpBillBanner(); bpTouch(); if(had!==r.data.plan){ bpBuildNav(); if(bpLocked(window._bpCurView))bpNav(window._bpCurView); } } }catch(e){}
 }
 /* the owner opened BuilderPro: at most once an hour, so 7 days without a visit can start
    the house account's "not using it" follow-up (W7) */
@@ -5588,8 +5651,10 @@ window.bpSaveContact=async function(id){
     if(!id&&live){
       /* the id is made here, so a contact added with no signal keeps the same id once it reaches the server */
       var nid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(ch){var r=Math.random()*16|0;return (ch==='x'?r:(r&3|8)).toString(16);});
+      /* Free keeps 30 contacts (the server checks too) */
+      if(bpIsFree()){ var cn=await BP_SB.from('contacts').select('id',{count:'exact',head:true}); if(cn&&cn.count>=BP_FREE.contacts){ fail('The Free plan keeps up to '+BP_FREE.contacts+' contacts.'); bpCloseModal(); bpFreeLimit('contacts'); return; } }
       var ins=await BP_SB.from('contacts').insert({id:nid,owner:window.bpOwnerId?bpOwnerId():null,name:name||phone||email,phone:phone,email:email,tags:['Added by you'],notes:''}).select('id').single();
-      if(ins.error) return fail('Could not save: '+ins.error.message);
+      if(ins.error){ if(/free_contacts_limit/.test(ins.error.message||'')){ fail('The Free plan keeps up to '+BP_FREE.contacts+' contacts.'); bpCloseModal(); bpFreeLimit('contacts'); return; } return fail('Could not save: '+ins.error.message); }
       /* a builder that asked for a new customer (estimate, invoice) gets it picked straight away */
       if(typeof window._bpAfterContact==='function'){ var cb=window._bpAfterContact; window._bpAfterContact=null; try{ cb({id:ins.data.id,name:name||phone||email,phone:phone,email:email}); }catch(e){} }
       var lisa=q('bpx-f-lisa'); if(!(lisa&&lisa.checked)) return done('Saved.');
@@ -6941,7 +7006,7 @@ function bpStamp(kind,list){
   bpSnapTake(kind,list);
 }
 function bpJobsGet(){ if(_bpJobs) return _bpJobs; try{_bpJobs=JSON.parse(localStorage.getItem('bpJobs')||'[]');}catch(e){_bpJobs=[];} bpSnapTake('jobs',_bpJobs); return _bpJobs; }
-function bpJobsSet(a){ if(!_bpJobs) bpJobsGet(); bpStamp('jobs',a); bpUnsentMark(); _bpJobs=a; try{localStorage.setItem('bpJobs',JSON.stringify(a));}catch(e){} bpFinCloudPush(); if(window.bpGeoFreshSoon) bpGeoFreshSoon(); }
+function bpJobsSet(a){ if(!_bpJobs) bpJobsGet(); a=bpFreeJobCap(a); bpStamp('jobs',a); bpUnsentMark(); _bpJobs=a; try{localStorage.setItem('bpJobs',JSON.stringify(a));}catch(e){} bpFinCloudPush(); if(window.bpGeoFreshSoon) bpGeoFreshSoon(); }
 function bpFinGet(){ if(_bpFin) return _bpFin; try{_bpFin=JSON.parse(localStorage.getItem('bpFin')||'[]');}catch(e){_bpFin=[];} bpSnapTake('fin',_bpFin); return _bpFin; }
 function bpFinSet(a){ if(!_bpFin) bpFinGet(); bpStamp('fin',a); bpUnsentMark(); _bpFin=a; try{localStorage.setItem('bpFin',JSON.stringify(a));}catch(e){} bpFinCloudPush(); }
 /* BuilderPro open in two tabs: when the other tab saves, take its copy, so this tab's
@@ -13382,19 +13447,25 @@ function bpSettings(){
       return '<div class="st-gh">'+bpEsc(g[0])+'</div><div class="st-navg">'+items.map(function(t){ return navBtn(t).replace('<button ','<button data-kw="'+bpEsc((t[1]+' '+(SKW[t[0]]||'')).toLowerCase())+'" '); }).join('')+'</div>';
     }).join('')+'<div class="st-none" id="st-none" hidden>No setting matches that. Try a different word.</div>';
   var sec=function(id,body){var t=SECS.filter(function(x){return x[0]===id;})[0];
+    /* Free: the business number and Lisa cost per use, so these sections offer Solo instead */
+    var lockV=({phone:'messaging',ridge:'lisa'})[id]; if(lockV&&bpLocked(lockV)) body=bpUpgradeCard(lockV);
     return '<section id="set-sec-'+id+'" class="st-sec"'+(_bpSetSec===id?'':' style="display:none"')+'><div class="st-head"><h2>'+t[1]+'</h2><p>'+t[3]+'</p></div>'+body+'</section>';};
   var themeSeg='<div class="bpx-jobtabs" id="bpx-theme-seg">'+[['light','Light','light_mode'],['dark','Dark','dark_mode'],['system','System','contrast']].map(function(o2){
       return '<button class="bpx-jt'+((localStorage.getItem('bpxTheme')||'light')===o2[0]?' on':'')+'" onclick="bpApplyTheme(\''+o2[0]+'\');bpSettings()"><span class="ms">'+o2[2]+'</span> '+o2[1]+'</button>';}).join('')+'</div>';
   var _pk=(window._bpAcct||{}).plan||'os', _ad=((window._bpAcct||{}).profile||{}).addons||{};
-  var feats=({foundation:[BP_AI_NAME+' AI receptionist, 150 call minutes','Missed-call text-back','Calendar and scheduling','Contacts, texts and email','Estimates, invoices and payments','Finance overview: income, costs and profit','You plus 1 crew login'],
-    os:['Everything in Foundation','300 '+BP_AI_NAME+' call minutes','You plus 5 crew logins','Projects, contracts and e-signature','Finances, budgets and payroll','Supply and material orders','Instant-quote calculators and calculator leads','Lead Sources and website traffic','Social, reputation and competitors','AI Team on Enterprise'],
-    enterprise:['Everything in BuilderPro OS','AI Team included','500 '+BP_AI_NAME+' call minutes','Unlimited crew and office logins','Priority support']})[_pk]||[];
-  var planPick='<div class="st-plan-row">'+['foundation','os','enterprise'].map(function(k){var P=BP_PLANS[k],me=k===_pk;
-      return '<div class="st-plan-card"><b>'+P.name+'</b><p>$'+P.price+' / month · '+P.min+' call minutes</p>'+(me?'<span class="bpx-badge ok">Your plan</span>':'<button class="bpx-rowbtn" style="margin:0" onclick="bpChangePlan(\''+k+'\')">'+(P.price>BP_PLANS[_pk].price?'Upgrade':'Switch')+'</button>')+'</div>';}).join('')+'</div>'
-    +'<div class="st-plan-row">'+[['ai','AI Team','Sales, marketing and office assistants, led by an AI CEO you can ask anything. Only on Enterprise.'],['website','Website','We build and host your site, with your calculator and '+BP_AI_NAME+' built in.']].map(function(a){
-      var inc=a[0]==='ai'&&_pk==='enterprise', on=inc||_ad[a[0]]||(a[0]==='ai'&&(window._bpAcct||{}).ai_addon==='active');
-      if(a[0]==='ai'&&!inc) return '<div class="st-plan-card st-plan-lock"><b><span class="ms" style="font-size:16px;vertical-align:-3px;color:#98a2b3">lock</span> '+a[1]+'</b><p>'+a[2]+'</p><button class="bpx-rowbtn" style="margin:0" onclick="bpChangePlan(\'enterprise\')">Upgrade to Enterprise</button></div>';
-      return '<div class="st-plan-card"><b>'+a[1]+'</b><p>'+a[2]+'</p>'+(inc?'<span class="bpx-badge ok">Included</span>':on?'<button class="bpx-rowbtn" style="margin:0" onclick="bpChangePlan(null,{'+a[0]+':false})">Remove · $49/mo</button>':'<button class="bpx-rowbtn" style="margin:0" onclick="bpChangePlan(null,{'+a[0]+':true})">Add for $49/mo</button>')+'</div>';}).join('')+'</div>';
+  var PLAN_FEATS={free:['1 login','30 contacts, 3 active jobs at a time','Calendar with Google Calendar sync','Estimates and invoices, card payments','Income and expenses','Supply order lists','Your Find a Pro listing'],
+    foundation:['Everything in Free, with no limits on contacts or jobs',BP_AI_NAME+' answers calls and texts, 100 minutes','Business number and texting','Automations and review requests','1 login'],
+    os:['Everything in Solo','5 logins: crew app and time clock','Subcontractors and driving routes','Payroll checks, QuickBooks, tax years','Receipt scanning','300 '+BP_AI_NAME+' minutes'],
+    enterprise:['Everything in Crew','AI Team and Calculators included','Unlimited logins','500 '+BP_AI_NAME+' minutes','Priority support']};
+  var feats=PLAN_FEATS[_pk]||[];
+  var _rank=function(k){ return BP_PLAN_ORDER.indexOf(k); };
+  var planPick='<div class="st-plan-row st-plan-4">'+BP_PLAN_ORDER.map(function(k){var P=BP_PLANS[k],me=k===_pk;
+      return '<div class="st-plan-card'+(me?' st-plan-me':'')+'"><b>'+P.name+'</b><p>'+(P.price?'$'+P.price+' / month':'$0, free forever')+'</p>'
+        +'<ul class="st-plan-feats">'+PLAN_FEATS[k].slice(0,4).map(function(f){return '<li>'+bpEsc(f)+'</li>';}).join('')+'</ul>'
+        +(me?'<span class="bpx-badge ok">Your plan</span>':k==='free'?'<span style="font-size:12px;color:var(--bpx-mute,#6b7a90)">Cancel your plan to move here</span>':'<button class="bpx-rowbtn" style="margin:0" onclick="bpChangePlan(\''+k+'\')">'+(_pk==='free'?'Try free for 14 days':_rank(k)>_rank(_pk)?'Upgrade':'Switch')+'</button>')+'</div>';}).join('')+'</div>'
+    +(_pk==='free'?'<p class="bpx-mut" style="font-size:13px;margin:8px 0 0">Add-ons come with a paid plan.</p>':'<div class="st-plan-row">'+['ai','calcs','website'].map(function(k){ var A=BP_ADDONS[k];
+      var inc=(k==='ai'||k==='calcs')&&_pk==='enterprise', on=inc||bpHasAddon(k);
+      return '<div class="st-plan-card"><b>'+A.name+'</b><p>'+bpEsc(A.about)+'</p>'+(inc?'<span class="bpx-badge ok">Included</span>':on?'<button class="bpx-rowbtn" style="margin:0" onclick="bpChangePlan(null,{'+k+':false})">Remove · $'+A.price+'/mo</button>':'<button class="bpx-rowbtn" style="margin:0" onclick="bpChangePlan(null,{'+k+':true})">Add for $'+A.price+'/mo</button>')+'</div>';}).join('')+'</div>');
 
   setTimeout(bpUsageMeter,0);
   q('bpxViewArea').innerHTML=
@@ -13484,7 +13555,7 @@ function bpSettings(){
         +((window._bpAcct||{}).plan?planPick:'')
         +'<div class="st-plan-row">'
           +'<div class="st-plan-card"><div class="st-plan-ic"><span class=ms>receipt_long</span></div><b>Billing</b><p>Questions about an invoice, a card on file, or a change of plan.</p><a class="bpx-rowbtn" style="text-decoration:none;display:inline-block;margin:0" href="mailto:support@builderpro-os.com?subject='+encodeURIComponent('Question about my BuilderPro plan')+'">Contact us about billing</a></div>'
-          +((window._bpAcct||{}).cancel_at&&(window._bpAcct||{}).status!=='cancelled'
+          +((window._bpAcct||{}).plan==='free'?'':(window._bpAcct||{}).cancel_at&&(window._bpAcct||{}).status!=='cancelled'
             ?'<div class="st-plan-card"><div class="st-plan-ic warn"><span class=ms>event_busy</span></div><b>Your plan is set to end</b><p>'+bpEsc(bpPlanInfo().note)+' Changed your mind? Keep it and nothing changes.</p><button class="bpx-rowbtn" style="margin:0" onclick="bpCancelUndo()">Keep my plan</button></div>'
             :'<div class="st-plan-card"><div class="st-plan-ic warn"><span class=ms>logout</span></div><b>Cancel</b><p>Ends the membership at the end of the current period. On a free trial you\'re never charged. Your data stays for 30 days.</p><button class="bpx-rowbtn st-danger" style="margin:0" onclick="bpCancelOpen()">Cancel my plan</button></div>')
         +'</div>'):'')
@@ -13617,6 +13688,7 @@ window.bpPhoneSend=async function(){
   var ph=bpPhoneState(), P=BP_PH_PATHS[ph.path], c=(bpSettingsGet().company)||{};
   /* a business number only once a card is on the account (it costs us to register) */
   var acs=(window._bpAcct||{}).status;
+  if(bpIsFree()){ m.style.color='#dc2626'; m.innerHTML='A business number comes with Solo and up. <a href="#" onclick="bpChangePlan(\'foundation\');return false" style="color:var(--blue)">Try Solo free for 14 days</a>'; return; }
   if(acs==='checkout'||acs==='past_due'||acs==='cancelled'){ m.style.color='#dc2626'; m.innerHTML=(acs==='checkout'?'Add a card to your trial first, then request your number. ':acs==='past_due'?'Update your card first, then request your number. ':'Restart your plan first, then request your number. ')+'<a href="signup.html?step=pay" style="color:var(--blue)">'+(acs==='cancelled'?'Choose a plan':'Add card')+'</a>'; return; }
   var u=await bpSetUser(); if(!u){ m.style.color='#dc2626'; m.textContent='Sign in again, then send.'; return; }
   m.style.color='var(--blue)'; m.textContent='Sending…';
@@ -15184,6 +15256,13 @@ window.bpRepCopy=function(text,btn){
 #bpx .st-plan .st-feats>div{display:flex;align-items:flex-start;gap:8px;line-height:1.4}
 #bpx .st-plan .st-feats .ms{margin:1px 0 0;font-size:18px;flex:none}
 #bpx .st-plan-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+/* Free: no AI assistant button (it costs per question) */
+.bp-free .hl-rb.p{display:none!important}
+#bpx .st-plan-row.st-plan-4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+#bpx .st-plan-card.st-plan-me{border-color:#006fff;box-shadow:0 0 0 1px #006fff inset}
+#bpx .st-plan-feats{margin:0 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--grey);line-height:1.4}
+#bpx .st-plan-feats li{padding-left:16px;position:relative}
+#bpx .st-plan-feats li:before{content:'';position:absolute;left:2px;top:6px;width:6px;height:6px;border-radius:50%;background:#16C79A}
 #bpx .st-plan-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;box-shadow:inset 0 1px 0 var(--edge),0 1px 2px rgba(var(--sh-c),.05)}
 #bpx .st-plan-ic{width:38px;height:38px;border-radius:11px;background:var(--blue-l);color:var(--blue-d);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
 #bpx .st-plan-ic .ms{font-size:21px}
@@ -15502,7 +15581,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 </script>
 <link rel="stylesheet" href="portal/app.css?v=e7001e15e3" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
-<script src="portal/team.js?v=20261115a"></script>
+<script src="portal/team.js?v=20261202p1"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
 <script src="portal/crew.js?v=20261128rt"></script>
 <script src="portal/charts.js?v=20261124ff"></script>
@@ -15555,7 +15634,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/invlist.js?v=20261201i1"></script>
 <script src="portal/reviews.js?v=20261004a"></script>
 <script src="portal/autoflows.js?v=20261201h1"></script>
-<script src="portal/automations.js?v=20261201h1"></script>
+<script src="portal/automations.js?v=20261202p1"></script>
 <script src="portal/aibrain.js?v=20261118f"></script>
 <script src="portal/qr.js?v=20261001a"></script>
 <script src="portal/tools-share.js?v=20261114a"></script>
@@ -15565,11 +15644,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261202-lr1"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261202-lr1"></script>
-<script src="site/vendor/SplitText.min.js?v=20261202-lr1"></script>
-<script src="site/site.js?v=20261202-lr1"></script>
-<script src="site/present.js?v=20261202-lr1"></script>
+<script src="site/vendor/gsap.min.js?v=20261202-pr3"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261202-pr3"></script>
+<script src="site/vendor/SplitText.min.js?v=20261202-pr3"></script>
+<script src="site/site.js?v=20261202-pr3"></script>
+<script src="site/present.js?v=20261202-pr3"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>

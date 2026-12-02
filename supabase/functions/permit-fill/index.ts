@@ -23,12 +23,27 @@ const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
 const MODEL = Deno.env.get("PERMIT_MODEL") ?? Deno.env.get("BLUEPRINT_MODEL") ?? "gemini-3.1-pro-preview";
 const SB_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SB_ANON = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+const SB_SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
+/* Free plan (2026-12-02): nothing that costs BuilderPro per use */
+async function onFree(owner: string): Promise<boolean> {
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/accounts?user_id=eq.${encodeURIComponent(owner)}&select=plan&limit=1`, { headers: { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}` } });
+    return r.ok ? (await r.json())[0]?.plan === "free" : false;
+  } catch { return false; }
+}
+/* a team member works on their owner's account */
+async function ownerOf(uid: string): Promise<string> {
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/team_members?member=eq.${encodeURIComponent(uid)}&accepted_at=not.is.null&select=owner&limit=1`, { headers: { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}` } });
+    return (r.ok ? (await r.json())[0]?.owner : "") || uid;
+  } catch { return uid; }
+}
 const clip = (v: unknown, n: number) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 
 const hits = new Map<string, { n: number; at: number }>();
@@ -81,6 +96,7 @@ Deno.serve(async (req) => {
   if (b.op !== "fill") return json({ ok: false, error: "unknown op" }, 400);
   const user = await userFromJwt(req);
   if (!user) return json({ ok: false, error: "sign in required", reason: "Sign in to use this." }, 401);
+  if (await onFree(await ownerOf(user.id))) return json({ ok: false, upgrade: true, error: "This is on paid plans. Upgrade to Solo ($49 a month) in Settings > Plan & billing." }, 402);
   if (!allow(user.id)) return json({ ok: false, error: "slow_down", reason: "That's a lot of forms in an hour. Try again a bit later." }, 429);
 
   const fields = (Array.isArray(b.fields) ? b.fields : []).slice(0, 300).map((f: Record<string, unknown>) => ({

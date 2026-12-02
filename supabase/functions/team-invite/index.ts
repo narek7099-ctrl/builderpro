@@ -62,31 +62,27 @@ async function sendInvite(email: string, name: string, byName: string): Promise<
   return { emailed: false, note: t.slice(0, 160) };
 }
 
-/* What each plan allows. On Foundation and BuilderPro OS the owner is the
-   office: no other office logins. Foundation adds 1 crew login, OS up to 5.
-   Subcontractor logins are outside the team count; they only see the jobs they
-   are put on. Enterprise has no limit. */
-const CREW_MAX: Record<string, number> = { foundation: 1, os: 5 };
-const NO_OFFICE = new Set(["foundation", "os"]);
-const PLAN_NAME: Record<string, string> = { foundation: "Foundation", os: "BuilderPro OS" };
-const NEXT_PLAN: Record<string, string> = { foundation: "BuilderPro OS", os: "Enterprise" };
+/* What each plan allows (2026-12-02 pricing). Free and Solo are one login: just the owner, no team
+   and no subcontractor logins. Crew is 5 logins: the owner plus up to 4, crew or office.
+   Unlimited has no plan limit (the fair-use ceiling of 50 below). Subcontractor logins are outside
+   the team count on Crew and Unlimited; they only see the jobs they are put on. */
+const TEAM_MAX: Record<string, number> = { free: 0, foundation: 0, os: 4 };
+const PLAN_NAME: Record<string, string> = { free: "Free", foundation: "Solo", os: "Crew" };
+const NEXT_PLAN: Record<string, string> = { free: "Crew", foundation: "Crew", os: "Unlimited" };
 async function planOf(owner: string): Promise<string> {
   try { const r = await rest(`accounts?user_id=eq.${owner}&select=plan&limit=1`); return String(r?.[0]?.plan ?? ""); } catch { return ""; }
 }
 async function limitReason(owner: string, role: string, ignoreId = ""): Promise<string> {
   const plan = await planOf(owner);
-  if (role === "office" && NO_OFFICE.has(plan)) return `On ${PLAN_NAME[plan]} you are the office login. Extra office logins come with Enterprise.`;
+  const max = TEAM_MAX[plan];
+  if (max === 0) return `${PLAN_NAME[plan]} is one login, just you. Move to Crew for 5 logins, with the crew app${role === "sub" ? " and subcontractor logins" : ""}.`;
   /* every plan, the unlimited one too: one business per account, so a fair-use ceiling of 50
      team logins; past that it's a conversation with us, not another login (2026-12-02) */
   if (role !== "sub") {
     const all: Member[] = await rest(`team_members?owner=eq.${owner}&role=neq.sub&select=id`);
-    if (all.filter((m) => m.id !== ignoreId).length >= 50) return "Your account has 50 team logins, the most one business can have. If you need more, contact us at support@builderpro-os.com.";
-  }
-  const max = CREW_MAX[plan];
-  if (role === "crew" && max) {
-    const rows: Member[] = await rest(`team_members?owner=eq.${owner}&role=eq.crew&select=id`);
-    const n = rows.filter((m) => m.id !== ignoreId).length;
-    if (n >= max) return `${PLAN_NAME[plan]} includes ${max} crew login${max === 1 ? "" : "s"} and you have ${n}. Remove one, or move to ${NEXT_PLAN[plan]} for more.`;
+    const n = all.filter((m) => m.id !== ignoreId).length;
+    if (n >= 50) return "Your account has 50 team logins, the most one business can have. If you need more, contact us at support@builderpro-os.com.";
+    if (max && n >= max) return `${PLAN_NAME[plan]} is 5 logins: you plus ${max} more, and you have ${n}. Remove one, or move to ${NEXT_PLAN[plan]} for unlimited logins.`;
   }
   return "";
 }
@@ -125,7 +121,7 @@ Deno.serve(async (req) => {
       if (!Array.isArray(subs) || !subs.length) return json({ ok: false, error: "no_sub", reason: "That subcontractor is not on your list." });
       if (subs[0].team_id) return json({ ok: false, error: "exists", reason: "That subcontractor already has a login." });
     }
-    if (role !== "sub") { const lim = await limitReason(user.id, role); if (lim) return json({ ok: false, error: "plan_limit", reason: lim }); }
+    { const lim = await limitReason(user.id, role); if (lim) return json({ ok: false, error: "plan_limit", reason: lim }); }
     const existing: Member[] = await rest(`team_members?owner=eq.${user.id}&email=eq.${encodeURIComponent(email)}&select=*&limit=1`);
     if (existing.length) return json({ ok: false, error: "exists", reason: "They are already on your team." });
     const [row]: Member[] = await rest(`team_members`, {

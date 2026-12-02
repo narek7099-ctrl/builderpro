@@ -31,8 +31,8 @@ const UNIT0 = { call_min: 0.12, text: 0.011, number_month: 3, a2p_once: 19, ai_m
 type Unit = typeof UNIT0;
 type Fixed = { name: string; usd: number; every: "month" | "year" | "once" };
 /* the plans' monthly prices (the pricing switch updates these) */
-const PRICES: Record<string, number> = { foundation: 99, os: 199, enterprise: 299 };
-const NAMES: Record<string, string> = { foundation: "Foundation", os: "BuilderPro OS", enterprise: "Enterprise" };
+const PRICES: Record<string, number> = { foundation: 49, os: 129, enterprise: 249 };
+const NAMES: Record<string, string> = { foundation: "Solo", os: "Crew", enterprise: "Unlimited" };
 /* the before-launch checklist: accounts that have to be in the LLC's (or an adult's) name */
 const CHECKLIST = [
   ["llc", "LLC formed and EIN issued", "Everything below goes in its name."],
@@ -92,7 +92,8 @@ async function report() {
   const fixed: Fixed[] = parse<Fixed[]>(fixedS, []);
   const checked: Record<string, string> = parse<Record<string, string>>(checkS, {});
 
-  const paying = accts.filter((a) => a.status === "active" && !/\+test|@example\./i.test(String(a.email ?? "")));
+  const paying = accts.filter((a) => a.status === "active" && a.plan !== "free" && !/\+test|@example\./i.test(String(a.email ?? "")));
+  const freeCount = accts.filter((a) => a.plan === "free").length;
   const mrr = paying.reduce((s, a) => s + (Number(a.price_monthly) || 0), 0);
   const minutes = um.reduce((s, u) => s + (Number(u.lisa_minutes) || 0), 0), texts = um.reduce((s, u) => s + (Number(u.texts) || 0), 0);
   const aiTeam = cai.reduce((s, x) => s + (Number(x.cost_cents) || 0), 0) / 100, ccAi = cc.reduce((s, x) => s + (Number(x.cost_cents) || 0), 0) / 100;
@@ -136,7 +137,7 @@ async function report() {
 
   return {
     ok: true, month, unit, fixed, tax_on: TAX_ON,
-    revenue: { mrr, paying: paying.length },
+    revenue: { mrr, paying: paying.length, free: freeCount },
     usage: { minutes, texts, numbers: nums.length, texting_pending: nums.filter((n) => n.texts_ok === false).length },
     variable: varCost, variable_total: variable, fixed_month: fixedMonth, one_time: oneTime, profit, break_even: breakEven,
     plans, twilio, warnings,

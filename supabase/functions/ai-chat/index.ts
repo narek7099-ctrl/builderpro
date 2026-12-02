@@ -32,6 +32,13 @@ function json(body: unknown, status = 200) {
 }
 const ghlHeaders = (token: string) => ({ Authorization: `Bearer ${token}`, Version: "2021-07-28", Accept: "application/json", "Content-Type": "application/json" });
 const sbHeaders = { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}`, "Content-Type": "application/json" };
+/* Free plan (2026-12-02): nothing that costs BuilderPro per use */
+async function onFree(owner: string): Promise<boolean> {
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/accounts?user_id=eq.${encodeURIComponent(owner)}&select=plan&limit=1`, { headers: { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}` } });
+    return r.ok ? (await r.json())[0]?.plan === "free" : false;
+  } catch { return false; }
+}
 
 // --- same token strategy as the agency function: per-location secret → OAuth mint → fallbacks ---
 let _agencyTok: { token: string; exp: number } | null = null;
@@ -227,6 +234,7 @@ async function handleOwner(req: Request, payload: { message?: string; history?: 
   const user0 = await verifyUser(req);
   const user = user0 ? await effectiveOwner(user0.id, (user0 as { email?: string }).email) : user0;
   if (!user) return json({ error: "not signed in", reply: "Please sign in to your dashboard first." }, 401);
+  if (await onFree(user.id)) return json({ ok: false, upgrade: true, error: "This is on paid plans. Upgrade to Solo ($49 a month) in Settings > Plan & billing." }, 402);
   const message = (payload.message ?? "").toString().slice(0, 2000).trim();
   if (!message) return json({ error: "message required" }, 400);
 
@@ -351,7 +359,7 @@ async function effectiveOwner(id: string, email?: string): Promise<{ id: string;
 }
 /* One website-chat reply counted against the business's plan; at the limit the
    chat hands visitors the business's phone number and the contractor is told once. */
-async function chatLimit(brain: Record<string, string>): Promise<{ ok: boolean } | null> {
+async function chatLimit(brain: Record<string, string>): Promise<{ ok: boolean; free?: boolean } | null> {
   try {
     let owner = brain.owner || "";
     if (!owner && (brain.owner_email || brain.ghl_location_id)) {
@@ -360,6 +368,7 @@ async function chatLimit(brain: Record<string, string>): Promise<{ ok: boolean }
       owner = (r.ok ? await r.json() : [])[0]?.user_id ?? "";
     }
     if (!owner) return null;
+    if (await onFree(owner)) return { ok: false, free: true };
     const r = await fetch(`${SB_URL}/rest/v1/rpc/bp_chat_count`, { method: "POST", headers: { ...sbHeaders, "Content-Type": "application/json" }, body: JSON.stringify({ p_owner: owner }) });
     const d = r.ok ? await r.json() : null;
     if (d && d.ok === false && d.first) {
@@ -390,6 +399,7 @@ Deno.serve(async (req) => {
   // the plan's monthly limit on Lisa's website-chat replies (plan_limits.chat_replies)
   if (brain && String(brain.is_demo) !== "true") {
     const lim = await chatLimit(brain);
+    if (lim?.free) return json({ ok: false, error: "This tool isn't available right now." }, 402);
     if (lim && !lim.ok) return json({ reply: `Thanks for reaching out! Our chat assistant is offline right now. Please call or text ${brain.phone || "us"} and we'll get right back to you.`, limited: true });
   }
   // the caller may preview wording (the owner's test chat) but never choose

@@ -40,6 +40,13 @@ const RATES: Record<string, [number, number, number]> = {
 };
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-internal-key", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
+/* Free plan (2026-12-02): nothing that costs BuilderPro per use */
+async function onFree(owner: string): Promise<boolean> {
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/accounts?user_id=eq.${encodeURIComponent(owner)}&select=plan&limit=1`, { headers: { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}` } });
+    return r.ok ? (await r.json())[0]?.plan === "free" : false;
+  } catch { return false; }
+}
 const sbH = { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}`, "Content-Type": "application/json" };
 // deno-lint-ignore no-explicit-any
 type Row = Record<string, any>;
@@ -412,6 +419,7 @@ Deno.serve(async (req) => {
     if (!w) return json({ ok: false, error: "Sign in as the owner or office to test Lisa." }, 401);
     const biz = await loadBiz(w.owner, b.business && typeof b.business === "object" ? b.business : null);
     if (op === "preview") return json({ ok: true, model: MODEL, key: hasKey, system: systemPrompt(biz), now: nowLine(biz, "") });
+    if (await onFree(w.owner)) return json({ ok: false, upgrade: true, error: "This is on paid plans. Upgrade to Solo ($49 a month) in Settings > Plan & billing." }, 402);
     if (!hasKey) return json({ ok: false, error: "needs_key", detail: "ANTHROPIC_API_KEY isn't set in Supabase yet." }, 503);
     if (!allow("t:" + w.owner, 80)) return json({ ok: false, error: "That's a lot of test messages this hour. Try again later." }, 429);
     const msg = clean(b.message, 1000); if (!msg) return json({ ok: false, error: "Type a message." }, 400);

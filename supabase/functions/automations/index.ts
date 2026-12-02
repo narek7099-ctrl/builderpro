@@ -179,7 +179,7 @@ async function mail(co: Row, to: string, subject: string, text: string, button: 
 }
 
 /* ---------- per account ---------- */
-type Acct = { on: Record<string, boolean>; since: Record<string, number>; co: Row; jobs: Row[]; links: Record<string, string>; tz: string; texts: boolean; assistant: string; phone: string };
+type Acct = { free?: boolean; on: Record<string, boolean>; since: Record<string, number>; co: Row; jobs: Row[]; links: Record<string, string>; tz: string; texts: boolean; assistant: string; phone: string };
 const TZ_BY_STATE: Record<string, string> = {
   CA: "America/Los_Angeles", WA: "America/Los_Angeles", OR: "America/Los_Angeles", NV: "America/Los_Angeles",
   AZ: "America/Phoenix", UT: "America/Denver", CO: "America/Denver", NM: "America/Denver", WY: "America/Denver", MT: "America/Denver", ID: "America/Boise",
@@ -203,8 +203,10 @@ async function acct(owner: string): Promise<Acct> {
     TEXTING ? rest(`text_numbers?owner=eq.${owner}&live=is.true&select=number&limit=1`).catch(() => []) : Promise.resolve([]),
     rest(`ai_brain?owner=eq.${owner}&select=assistant_name&order=updated_at.desc&limit=1`).catch(() => []),
   ]);
+  /* the Free plan has no automations: nothing on it costs BuilderPro per use (2026-12-02) */
+  const plan = String((await rest(`accounts?user_id=eq.${owner}&select=plan&limit=1`).catch(() => []))[0]?.plan ?? "");
   const c = (cs[0]?.data?.company ?? {}) as Row;
-  const a: Acct = {
+  const a: Acct = { free: plan === "free",
     on: Object.fromEntries(set.map((x) => [x.key, !!x.enabled])),
     since: Object.fromEntries(set.map((x) => [x.key, Date.parse(x.updated_at) || 0])),
     co: { name: clean(c.name, 80), email: clean(c.email, 120), logo: /^https:\/\//i.test(String(c.logoUrl ?? "")) ? String(c.logoUrl) : "",
@@ -216,7 +218,7 @@ async function acct(owner: string): Promise<Acct> {
   };
   accts.set(owner, a); return a;
 }
-const isOn = (a: Acct, key: string) => key in a.on ? a.on[key] : !!CATALOG[key]?.on;
+const isOn = (a: Acct, key: string) => !a.free && (key in a.on ? a.on[key] : !!CATALOG[key]?.on);
 const sampleName = (s: unknown) => /\((sample|test|demo)\)/i.test(String(s ?? ""));
 const sampleMail = (s: unknown) => /@(example\.(com|org|net)|test\.com)$/i.test(String(s ?? ""));
 const isSample = (j: Row) => !!j.sample || sampleName(j.name) || /^j?(demo|test|sample)/i.test(String(j.id ?? "")) || sampleMail(j.email);

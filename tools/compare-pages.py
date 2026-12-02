@@ -6,17 +6,17 @@ import html, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import mkt_nav   # the homepage's nav
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ASOF = "October 2026"
+ASOF = "December 2026"
 e = lambda s: html.escape(s, quote=True)
 
 # rows: (what, BuilderPro, Jobber, Housecall Pro, ServiceTitan); a leading "+" marks a good answer, "-" a weaker one
 ROWS = [
- ("AI receptionist", "+Included on every plan: Lisa answers calls and texts, 150 to 500 minutes", "-Add-on, about $29/mo for 30 conversations, then $0.79 each (included on the top plan)", "-Add-on (CSR AI), price only from sales", "-Add-on (Voice Agents), price only from sales"),
- ("Marketing and reviews", "+Review requests on every plan; website calculators and lead tracking from BuilderPro OS", "-Marketing Suite add-on, about $99/mo", "Check with Housecall Pro", "-Sold as add-on modules"),
+ ("AI receptionist", "+Included on every paid plan: Lisa answers calls and texts, 100 to 500 minutes", "-Add-on, about $29/mo for 30 conversations, then $0.79 each (included on the top plan)", "-Add-on (CSR AI), price only from sales", "-Add-on (Voice Agents), price only from sales"),
+ ("Marketing and reviews", "+Review requests on every paid plan; website calculators $29/mo, included on Unlimited", "-Marketing Suite add-on, about $99/mo", "Check with Housecall Pro", "-Sold as add-on modules"),
  ("Built for", "+Project jobs: roofing, remodeling, exteriors, painting, concrete", "Home service businesses, many with recurring visits", "Home service calls", "Large HVAC, plumbing and electrical companies"),
- ("Crew logins", "+Included: you plus 1, you plus 5, or unlimited, by plan", "-Extra users about $29/mo each", "-Extra users on MAX $35/mo each", "-Priced per technician"),
+ ("Crew logins", "+Included: 1, 5 or unlimited logins, by plan", "-Extra users about $29/mo each", "-Extra users on MAX $35/mo each", "-Priced per technician"),
  ("Setup fee and contract", "+None. Monthly, cancel anytime", "+None, monthly available", "+None, monthly available", "-Setup fees reported from about $5,000; 12-month contracts reported"),
- ("Roughly, for a 5-person crew", "+$199/mo, AI receptionist included", "About $270/mo with the receptionist and marketing add-ons", "About $189/mo plus CSR AI (price from sales)", "About $1,200 to $2,000/mo, plus setup"),
+ ("Roughly, for a 5-person crew", "+$129/mo (Crew), AI receptionist included", "About $270/mo with the receptionist and marketing add-ons", "About $189/mo plus CSR AI (price from sales)", "About $1,200 to $2,000/mo, plus setup"),
 ]
 COMP = {
  "jobber": ("Jobber", 2,
@@ -176,7 +176,7 @@ pages = {"compare": page("compare", "BuilderPro vs Jobber, Housecall Pro, Servic
     [0, 1, 2, 3], "The big platforms charge extra for an AI receptionist, marketing and more users. Here is what a contractor actually gets.", None)}
 for slug, (name, col, intro, fit) in COMP.items():
     pages[f"{slug}-alternative"] = page(f"{slug}-alternative", f"{name} Alternative for Contractors | BuilderPro",
-        f"Looking for a {name} alternative? BuilderPro includes an AI receptionist, project tools and lead generation for one flat price from $99, with no contract.",
+        f"Looking for a {name} alternative? BuilderPro includes an AI receptionist, project tools and lead generation with a free plan and paid plans from $49, no contract.",
         f"A {e(name)} alternative <em>built for contractors.</em>",
         f"Comparing {name} with BuilderPro? Here is what each includes and costs, and when each one is the better fit.",
         [0, col - 1], intro, (name, fit))

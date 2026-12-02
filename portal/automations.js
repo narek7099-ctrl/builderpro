@@ -6,7 +6,7 @@
    ================================================================== */
 (function () {
   'use strict';
-  var PLANS = [{ k: 'foundation', name: 'Foundation', price: '$99' }, { k: 'os', name: 'OS', price: '$199' }, { k: 'enterprise', name: 'Enterprise', price: '$299' }];
+  var PLANS = [{ k: 'foundation', name: 'Solo', price: '$49' }, { k: 'os', name: 'Crew', price: '$129' }, { k: 'enterprise', name: 'Unlimited', price: '$249' }];
   var FOLDERS = { 1: 'Leads and AI', 2: 'Appointments', 3: 'Estimates and Payments', 4: 'Follow-up and Reviews', 5: 'Enterprise', 6: 'Project automations', 7: 'Alerts to you' };
   var I = {
     sms: '<path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',

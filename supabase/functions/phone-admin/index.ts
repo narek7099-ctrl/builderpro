@@ -41,8 +41,9 @@ async function admin(req: Request): Promise<string> {
 
 /* a number costs money to register and run: only for accounts with a card on file (2026-12-02). "" = fine */
 async function cardOk(uid: string): Promise<string> {
-  const a = await fetch(`${SB_URL}/rest/v1/accounts?user_id=eq.${encodeURIComponent(uid)}&select=status,checkout_url,stripe_subscription_id&limit=1`, { headers: H });
+  const a = await fetch(`${SB_URL}/rest/v1/accounts?user_id=eq.${encodeURIComponent(uid)}&select=status,plan,checkout_url,stripe_subscription_id&limit=1`, { headers: H });
   const ac = (a.ok ? await a.json() : [])[0];
+  if (ac && (ac.status === "free" || ac.plan === "free")) return "They're on the Free plan, which has no business number. It comes with Solo and up.";
   const noCard = ac && (["checkout", "past_due", "cancelled"].includes(String(ac.status)) || (ac.status === "trial" && ac.checkout_url && !ac.stripe_subscription_id));
   if (!noCard) return "";
   return ac.status === "past_due" ? "Their payment failed. Switch the number on once their card is updated." : ac.status === "cancelled" ? "Their plan is cancelled." : "They haven't added a card yet. Switch the number on once they have.";

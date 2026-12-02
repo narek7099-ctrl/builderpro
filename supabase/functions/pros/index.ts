@@ -300,14 +300,14 @@ async function ghlTokenFor(loc: string): Promise<string> {
 // what the listing can offer beyond a quote request
 async function extras(owner: string): Promise<{ calc: string; book: string; chat: string; assistant: string }> {
   const [a, br, hs] = await Promise.all([
-    rest(`accounts?user_id=eq.${owner}&select=plan,status&limit=1`).then((r) => r.ok ? r.json() : []).catch(() => []),
+    rest(`accounts?user_id=eq.${owner}&select=plan,status,profile&limit=1`).then((r) => r.ok ? r.json() : []).catch(() => []),
     rest(`ai_brain?owner=eq.${owner}&select=ghl_location_id,booking_calendar_id,is_demo,slug,assistant_name&limit=1`).then((r) => r.ok ? r.json() : []).catch(() => []),
     houseOwners(),
   ]);
   const acc = a[0] ?? {}, b = br[0] ?? {};
   const live = ["active", "trial"].includes(String(acc.status));
-  // calculators are on every plan but Foundation
-  const calc = live && acc.plan !== "foundation" ? "yes" : "";
+  // calculators: included on Unlimited, an add-on on Solo and Crew (2026-12-02); never on Free
+  const calc = live && (acc.plan === "enterprise" || !!acc.profile?.addons?.calcs) ? "yes" : "";
   // no public booking page any more: homeowners book by chatting with the assistant below
   const book = "";
   // chat with their assistant (ai-chat, by the brain's slug): only on a live
