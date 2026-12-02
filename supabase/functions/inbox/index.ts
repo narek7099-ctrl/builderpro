@@ -172,6 +172,10 @@ async function numberByTo(to: string): Promise<Row | null> {
 async function numberOf(owner: string): Promise<Row | null> {
   return (await rest(`text_numbers?owner=eq.${owner}&live=is.true&select=*&limit=1`).catch(() => []))[0] ?? null;
 }
+/* calls work the day a number is connected; texts wait until the carriers approve the
+   business's registration (A2P 10DLC, 1-2 weeks), when the Command Center sets texts_ok */
+const textsOn = (num: Row | null) => !!num && num.texts_ok !== false;
+const backBy = (num: Row | null) => textsOn(num) ? "text" : "call";
 const providerReady = () => !!(TW_SID && TW_TOKEN);
 async function optedOut(owner: string, phone: string): Promise<boolean> {
   return (await rest(`text_optouts?owner=eq.${owner}&phone=eq.${phone}&active=is.true&select=phone&limit=1`).catch(() => [])).length > 0;
@@ -224,6 +228,7 @@ async function sendRow(row: Row): Promise<string> {
   const set = (p: Row) => rest(`text_outbox?id=eq.${row.id}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify(p) }).catch(() => {});
   const num = await numberOf(row.owner);
   if (!num || !providerReady()) { await set({ status: "held", detail: "texting not set up" }); return "held"; }
+  if (!textsOn(num)) { await set({ status: "held", detail: "texting not approved yet" }); return "held"; }
   if (await optedOut(row.owner, row.to_phone)) { await set({ status: "skipped", detail: "opted out" }); return "skipped"; }
   // cost protection: where it goes, how many, and whether the account is paying
   const to = digits(row.to_phone);
@@ -297,7 +302,7 @@ async function inboundSms(p: Record<string, string>): Promise<Response> {
   // existing customers and switched-off Lisa: the team answers
   const ac = await acct(owner);
   if (ac.paused) await pausedNotice(owner, ac.paused);
-  if (cust || !isOn(b, "lisa_texts") || await optedOut(owner, phone) || ac.paused || ac.usedTexts >= ac.texts || !usNumber(phone)) {
+  if (cust || !textsOn(num) || !isOn(b, "lisa_texts") || await optedOut(owner, phone) || ac.paused || ac.usedTexts >= ac.texts || !usNumber(phone)) {
     await thread(owner, phone, { contact_id: c?.id ?? null, name: c?.name ?? "" });
     await addMsg(owner, phone, "customer", body);
     await notify(owner, `New text from ${name}`, body.slice(0, 300), "normal", `txt-in:${phone}:${hourKey()}`);
@@ -325,6 +330,10 @@ async function missedCall(num: Row, from: string, afterHours: boolean) {
   if (phone.length !== 10 || !usNumber(phone)) return;
   const c = await contactByPhone(owner, phone), cust = await isCustomer(owner, phone);
   const who = clean(c?.name || cust?.name || "", 80) || pretty(phone);
+  if (!textsOn(num)) {   // no text-back until texting is approved: the owner calls them
+    await notify(owner, `Missed call from ${who}`, `Call them back at ${pretty(phone)}. Missed-call texts start once your business number is approved for texting.`, "high", `call:${phone}:${hourKey()}`);
+    return;
+  }
   await notify(owner, `Missed call from ${who}`, afterHours ? "After hours. They got a text saying you'll call in the morning." : "They got a text back. Call them when you can.", "normal", `call:${phone}:${hourKey()}`);
   const key = afterHours ? "missed_call_after_hours" : "missed_call_text";
   if (!isOn(b, key) || await optedOut(owner, phone)) return;
@@ -332,7 +341,7 @@ async function missedCall(num: Row, from: string, afterHours: boolean) {
   const text = afterHours
     ? `${fn ? "Hi " + fn + ", s" : "S"}orry we missed you! This is ${b.name}. We'll call you first thing in the morning. If it's easier, just text us here what you need.`
     : cust ? `Hi ${fn || "there"}, sorry we missed your call! We'll call you right back, or just text us here.`
-    : `Hi, this is ${b.assistant} with ${b.name}. Sorry we missed your call! How can we help?`;
+    : `Hi, this is ${b.assistant}, ${b.name}'s AI assistant. Sorry we missed your call! How can we help?`;
   await thread(owner, phone, { contact_id: c?.id ?? null });
   await queue(owner, phone, text, "auto:" + key, { dedupe: `mc:${phone}:${hourKey()}`, contactId: c?.id });
   await rest("automation_runs?on_conflict=owner,dedupe", { method: "POST", headers: { Prefer: "return=minimal,resolution=ignore-duplicates" },
@@ -352,7 +361,8 @@ async function lisaPicksUp(num: Row, p: Record<string, string>): Promise<Respons
     await thread(owner, phone, { contact_id: c?.id ?? null });
     await addMsg(owner, phone, "note", `Call from ${pretty(phone)}. ${b.assistant} answered.`, { call: sid, call_start: true, after_hours: !openNow(b) });
   }
-  return xml(listen(`Hi, thanks for calling ${b.name}, this is ${b.assistant}. How can I help?`, { s: Date.now(), t: 0, e: 0 }));
+  // callers are told up front it's an AI that takes notes (state AI-disclosure rules; calls are never recorded)
+  return xml(listen(`Hi, thanks for calling ${b.name}. I'm ${b.assistant}, their AI assistant, and I'll take notes so the team can follow up. How can I help?`, { s: Date.now(), t: 0, e: 0 }));
 }
 /* what Lisa says for one turn, once functions/lisa has it */
 async function replyFor(owner: string, phone: string, sid: string, t: number): Promise<Row | null> {
@@ -386,7 +396,7 @@ async function voiceTurn(p: Record<string, string>, url: URL): Promise<Response>
     return xml(`${say("I need to let you go, but I'll have someone call you back shortly. Thanks for calling!")}<Hangup/>`);
   }
   if (!speech) {
-    if (e >= 1) return xml(`${say("Sorry, I didn't catch that. I'll send you a text in a moment.")}<Hangup/>`);   // call_end sends the text
+    if (e >= 1) return xml(`${say(textsOn(num) ? "Sorry, I didn't catch that. I'll send you a text in a moment." : "Sorry, I didn't catch that. Someone will call you right back.")}<Hangup/>`);   // call_end sends the text (or tells the owner)
     return xml(listen("You still there?", { s, t, e: e + 1 }));
   }
   t += 1;
@@ -452,7 +462,7 @@ async function noLisa(num: Row, p: Record<string, string>, why: string): Promise
   const fwd = digits(num.forward_to);
   if (fwd.length === 10 && openNow(b)) return xml(`<Dial timeout="20" action="${SELF}?hook=voice_done&amp;nolisa=1">${e164(fwd)}</Dial>`);
   if (why === "minutes" || why === "repeat") await missedCall(num, phone, !openNow(b));
-  return xml(`<Say voice="Polly.Joanna">Thanks for calling ${esc(b.name)}. We can't pick up right now${why === "minutes" || why === "repeat" ? ", so we'll text you right back" : ""}.</Say><Hangup/>`);
+  return xml(`<Say voice="Polly.Joanna">Thanks for calling ${esc(b.name)}. We can't pick up right now${why === "minutes" || why === "repeat" ? `, so we'll ${backBy(num)} you right back` : ""}.</Say><Hangup/>`);
 }
 async function voice(p: Record<string, string>): Promise<Response> {
   const num = await numberByTo(p.To ?? ""); if (!num) return xml("<Reject/>");
@@ -463,13 +473,13 @@ async function voice(p: Record<string, string>): Promise<Response> {
   if (!openNow(b) && lisaOn(b)) return lisaPicksUp(num, p);
   if (!openNow(b)) {
     await missedCall(num, p.From ?? "", true);
-    return xml(`<Say voice="Polly.Joanna">Thanks for calling ${esc(b.name)}. We're closed right now. We'll text you in a moment, and call you back first thing in the morning.</Say><Hangup/>`);
+    return xml(`<Say voice="Polly.Joanna">Thanks for calling ${esc(b.name)}. We're closed right now. ${textsOn(num) ? "We'll text you in a moment, and call you back" : "We'll call you back"} first thing in the morning.</Say><Hangup/>`);
   }
   const fwd = digits(num.forward_to);
   if (fwd.length === 10) return xml(`<Dial timeout="20" action="${SELF}?hook=voice_done">${e164(fwd)}</Dial>`);
   if (lisaOn(b)) return lisaPicksUp(num, p);
   await missedCall(num, p.From ?? "", false);
-  return xml(`<Say voice="Polly.Joanna">Thanks for calling ${esc(b.name)}. We can't pick up right now, so we'll text you right back.</Say><Hangup/>`);
+  return xml(`<Say voice="Polly.Joanna">Thanks for calling ${esc(b.name)}. We can't pick up right now, so we'll ${backBy(num)} you right back.</Say><Hangup/>`);
 }
 async function voiceDone(p: Record<string, string>): Promise<Response> {
   if (String(p.DialCallStatus) === "completed") return xml("<Hangup/>");
@@ -481,7 +491,7 @@ async function voiceDone(p: Record<string, string>): Promise<Response> {
     if (why === "caller" || why === "flood") return xml(`<Say voice="Polly.Joanna">Sorry we missed you. Please try again later.</Say><Hangup/>`);
   }
   await missedCall(num, p.From ?? "", false);
-  return xml(`<Say voice="Polly.Joanna">Sorry we missed you. We'll text you right back.</Say><Hangup/>`);
+  return xml(`<Say voice="Polly.Joanna">Sorry we missed you. We'll ${backBy(num)} you right back.</Say><Hangup/>`);
 }
 
 /* ---------- the Texts and Email pages ---------- */
@@ -554,7 +564,9 @@ async function threadOf(owner: string, id: string) {
 async function sendText(owner: string, id: string, text: string) {
   const w = await who(owner, id);
   if (w.phone.length !== 10) return { ok: false, status: "no phone", error: "There's no phone number for this person." };
-  if (!(await numberOf(owner)) || !providerReady()) return { ok: false, status: "texting off", error: "Business texting isn't set up yet. Texts go out once your business number is approved." };
+  const tn = await numberOf(owner);
+  if (!tn || !providerReady()) return { ok: false, status: "texting off", error: "Business texting isn't set up yet. Texts go out once your business number is approved." };
+  if (!textsOn(tn)) return { ok: false, status: "texting pending", error: "Texting turns on once the phone carriers approve your business number (usually 1 to 2 weeks). Calls already work." };
   if (await optedOut(owner, w.phone)) return { ok: false, status: "opted out", error: "They texted STOP, so texts can't go to them." };
   if (!usNumber(w.phone)) return { ok: false, status: "not US", error: "Texts only go to US and Canadian numbers." };
   const ac = await acct(owner);
@@ -624,7 +636,7 @@ Deno.serve(async (req) => {
   const w = await signedIn(req);
   if (!w) return json({ ok: false, error: "Sign in as the owner or office." }, 401);
   try {
-    if (b.op === "status") { const n = await numberOf(w.owner); return json({ ok: true, live: !!n && providerReady(), number: n ? pretty(n.number) : "" }); }
+    if (b.op === "status") { const n = await numberOf(w.owner); return json({ ok: true, live: !!n && providerReady(), texts: textsOn(n) && providerReady(), number: n ? pretty(n.number) : "" }); }
     if (b.op === "resume") {
       const x = await who(w.owner, clean(b.contactId, 120));
       if (x.phone.length === 10) await thread(w.owner, x.phone, { paused_until: null });

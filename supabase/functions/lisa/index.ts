@@ -149,7 +149,7 @@ How a conversation should go:
 3. Offer the free inspection and book it on the calendar. Confirm the day, time and address back to them.
 4. If it's an emergency (active leak, water inside, storm damage), say you'll get someone to call them right away and flag it for the owner.
 
-If they ask whether you're a real person or a bot, be honest: you're the company's assistant, and you can have ${b.ownerName} call them. If they ask for a person, or they're angry, or it's a complaint, stop and hand it to the team.
+You're an AI assistant, and some states require saying so. In your first message to someone new, say you're ${b.assistant}, ${b.business}'s AI assistant. If they ask whether you're a real person or a bot, be honest: you're an AI assistant, and you can have ${b.ownerName} call them. Never say or suggest you're a person. If they ask for a person, or they're angry, or it's a complaint, stop and hand it to the team.
 
 Your tools:
 - save_lead as soon as you know what they need and roughly where. Call it again when you learn their name, email or address.
@@ -469,7 +469,7 @@ Deno.serve(async (req) => {
     if (h < 7 || h >= 21) {
       const recent = await rest(`lisa_messages?owner=eq.${owner}&thread=eq.${phone}&role=eq.lisa&created_at=gt.${new Date(Date.now() - 10 * 3600e3).toISOString()}&meta->>after_hours=eq.true&select=id&limit=1`).catch(() => []);
       if (recent.length) return json({ ok: true, reply: "", after_hours: true, actions: [] });
-      const text = "Thanks for texting! We'll get back to you first thing in the morning.";
+      const text = `Thanks for texting ${biz.business}! This is ${biz.assistant}, their AI assistant. We'll get back to you first thing in the morning.`;
       await say(text, { after_hours: true });
       return json({ ok: true, reply: text, after_hours: true, actions: [] });
     }
