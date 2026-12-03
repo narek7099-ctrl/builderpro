@@ -17,3 +17,9 @@
 
 /* on/off switches: a rounded track around the round knob */
 @keep :is([role=switch]:not(input), .bpx-switch, .ap-sw, .brn-tg, .hl-sw, .ck-sw, .nt-sw i) { border-radius: 999px !important }
+
+/* navigation side bars (owner, 2026-12-03: "make the side bars for navigation slightly rounded too"):
+   the main sidebar's items, its sliding highlight, search and + button, and the Settings page's menu */
+@keep #bpxSide :is(.hl-ni, .bp-slide, .hl-search, .hl-srow > button, .hl-srow > a) { border-radius: 8px !important }
+@keep #bpxSide #hlKbd { border-radius: 4px !important }
+@keep .st-navs :is(.st-nav, .st-find, .st-find input, .st-plan) { border-radius: 8px !important }
