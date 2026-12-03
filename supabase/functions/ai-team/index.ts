@@ -502,13 +502,16 @@ Deno.serve(async (req) => {
   }
   if (op === "subscribe") {
     if (on) return json({ ok: true, already: true });
+    if (acct.plan === "free") return json({ ok: false, upgrade: true, error: "Add-ons come with a paid plan. Pick one in Settings > Plan & billing." }, 402);
     if (!SK) return json({ ok: false, error: "Billing isn't set up yet. Contact support@builderpro-os.com." }, 400);
     let customer = acct.stripe_customer_id;
     if (!customer) { customer = (await stripe("/customers", { email: acct.email, name: acct.business, "metadata[user_id]": u.id })).id; await sb(`accounts?user_id=eq.${u.id}`, { method: "PATCH", body: JSON.stringify({ stripe_customer_id: customer }) }); }
     const s = await stripe("/checkout/sessions", {
       mode: "subscription", customer, client_reference_id: u.id,
       "line_items[0][quantity]": "1", "line_items[0][price_data][currency]": "usd", "line_items[0][price_data][unit_amount]": String(PRICE * 100),
-      "line_items[0][price_data][recurring][interval]": "month", "line_items[0][price_data][product_data][name]": "BuilderPro AI Team",
+      "line_items[0][price_data][recurring][interval]": "month", "line_items[0][price_data][product_data][name]": "BuilderPro AI Team", "line_items[0][price_data][tax_behavior]": "exclusive",
+      /* sales tax, the same switch as the plans (account-signup): on once STRIPE_TAX is "on" */
+      ...((Deno.env.get("STRIPE_TAX") ?? "").trim().toLowerCase() === "on" ? { "automatic_tax[enabled]": "true", billing_address_collection: "required", "customer_update[address]": "auto", "customer_update[name]": "auto" } : {}),
       "metadata[user_id]": u.id, "metadata[kind]": "ai_addon", "subscription_data[metadata][user_id]": u.id, "subscription_data[metadata][kind]": "ai_addon",
       success_url: `${SITE}/index.html?portal=1&aiteam=on`, cancel_url: `${SITE}/index.html?portal=1&aiteam=off`,
     });

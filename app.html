@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#eef1f5);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#d9dee6);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261202-pr3">
-<link rel="stylesheet" href="site/present.css?v=20261202-pr3">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261202-pr3"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261203-pr4">
+<link rel="stylesheet" href="site/present.css?v=20261203-pr4">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261203-pr4"}}</script>
 
 
 <style id="bpi-icons">
@@ -2696,9 +2696,10 @@ function bpFreeJobCap(a){
 }
 
 async function bpChangePlan(plan,addons){
-  var A=window._bpAcct||{}, fromFree=A.plan==='free'||!A.stripe_subscription_id;
+  var A=window._bpAcct||{}, fromFree=A.plan==='free'||!A.stripe_subscription_id, restart=A.status==='cancelled';
   if(plan==='free'){ alert('To move to Free, cancel your plan below. You keep everything until the period ends.'); return; }
-  if(!confirm(plan&&fromFree?'Try '+BP_PLANS[plan].name+' free for 14 days? You\'ll add a card on the next page. Nothing is charged until the trial ends, and you can cancel any time. Then $'+BP_PLANS[plan].price+' a month.'
+  if(!confirm(plan&&fromFree&&restart?'Restart '+BP_PLANS[plan].name+' for $'+BP_PLANS[plan].price+' a month? You\'ll add a card on the next page.'
+    :plan&&fromFree?'Try '+BP_PLANS[plan].name+' free for 14 days? You\'ll add a card on the next page. Nothing is charged until the trial ends, and you can cancel any time. Then $'+BP_PLANS[plan].price+' a month.'
     :plan?'Switch to '+BP_PLANS[plan].name+' for $'+BP_PLANS[plan].price+' a month? The difference is prorated on your next bill.':'Update your add-ons? The difference is prorated on your next bill.'))return;
   try{
     var ses=(await BP_SB.auth.getSession()).data.session;
@@ -2713,7 +2714,7 @@ function bpPlanInfo(){
   var st=a.status||'active', days=a.trial_ends_at?Math.max(0,Math.ceil((Date.parse(a.trial_ends_at)-Date.now())/864e5)):0;
   var m={trial:['Free trial','ok','Free trial, '+days+' day'+(days===1?'':'s')+' left. Billed monthly after that, cancel any time.'],
     checkout:['Card needed','warn','Add a card to keep your free trial going.'],past_due:['Payment due','warn','Your last payment did not go through. Update your card to keep your account running.'],
-    cancelled:['Cancelled','warn','Your plan is canceled.'],active:['Active','ok','Billed monthly, cancel any time.'],
+    cancelled:a.plan==='free'?['Free','ok','Your paid plan ended, so you\'re on Free now: 30 contacts, 3 active jobs at a time and your Find a Pro listing. Everything you saved is still here.']:['Cancelled','warn','Your plan is canceled.'],active:['Active','ok','Billed monthly, cancel any time.'],
     free:['Free','ok','Free forever: 30 contacts, 3 active jobs at a time and a Find a Pro listing. Try a paid plan free for 14 days.']}[st]||['Active','ok','Billed monthly, cancel any time.'];
   // set to end (Cancel pressed): Stripe stops it then, with no further charges
   if(a.cancel_at&&st!=='cancelled'){ m=['Ends '+new Date(a.cancel_at).toLocaleDateString(undefined,{month:'short',day:'numeric'}),'warn','Your plan ends on '+new Date(a.cancel_at).toLocaleDateString(undefined,{month:'long',day:'numeric'})+'. You won\'t be charged again.']; }
@@ -13462,7 +13463,7 @@ function bpSettings(){
   var planPick='<div class="st-plan-row st-plan-4">'+BP_PLAN_ORDER.map(function(k){var P=BP_PLANS[k],me=k===_pk;
       return '<div class="st-plan-card'+(me?' st-plan-me':'')+'"><b>'+P.name+'</b><p>'+(P.price?'$'+P.price+' / month':'$0, free forever')+'</p>'
         +'<ul class="st-plan-feats">'+PLAN_FEATS[k].slice(0,4).map(function(f){return '<li>'+bpEsc(f)+'</li>';}).join('')+'</ul>'
-        +(me?'<span class="bpx-badge ok">Your plan</span>':k==='free'?'<span style="font-size:12px;color:var(--bpx-mute,#6b7a90)">Cancel your plan to move here</span>':'<button class="bpx-rowbtn" style="margin:0" onclick="bpChangePlan(\''+k+'\')">'+(_pk==='free'?'Try free for 14 days':_rank(k)>_rank(_pk)?'Upgrade':'Switch')+'</button>')+'</div>';}).join('')+'</div>'
+        +(me?'<span class="bpx-badge ok">Your plan</span>':k==='free'?'<span style="font-size:12px;color:var(--bpx-mute,#6b7a90)">Cancel your plan to move here</span>':'<button class="bpx-rowbtn" style="margin:0" onclick="bpChangePlan(\''+k+'\')">'+(_pk==='free'?((window._bpAcct||{}).status==='cancelled'?'Restart':'Try free for 14 days'):_rank(k)>_rank(_pk)?'Upgrade':'Switch')+'</button>')+'</div>';}).join('')+'</div>'
     +(_pk==='free'?'<p class="bpx-mut" style="font-size:13px;margin:8px 0 0">Add-ons come with a paid plan.</p>':'<div class="st-plan-row">'+['ai','calcs','website'].map(function(k){ var A=BP_ADDONS[k];
       var inc=(k==='ai'||k==='calcs')&&_pk==='enterprise', on=inc||bpHasAddon(k);
       return '<div class="st-plan-card"><b>'+A.name+'</b><p>'+bpEsc(A.about)+'</p>'+(inc?'<span class="bpx-badge ok">Included</span>':on?'<button class="bpx-rowbtn" style="margin:0" onclick="bpChangePlan(null,{'+k+':false})">Remove · $'+A.price+'/mo</button>':'<button class="bpx-rowbtn" style="margin:0" onclick="bpChangePlan(null,{'+k+':true})">Add for $'+A.price+'/mo</button>')+'</div>';}).join('')+'</div>');
@@ -15616,7 +15617,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/teamchat.js?v=20261118f"></script>
 <script src="portal/subapp.js?v=20261127p7"></script>
 <script src="portal/subs.js?v=20261118f"></script>
-<script src="portal/aiteam.js?v=20261124fk"></script>
+<script src="portal/aiteam.js?v=20261203p1"></script>
 <script src="portal/aiboard.js?v=20261114a"></script>
 <script src="portal/aiceo.js?v=20261128r2"></script>
 <script src="portal/storm.js?v=20261114a"></script>
@@ -15644,11 +15645,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261202-pr3"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261202-pr3"></script>
-<script src="site/vendor/SplitText.min.js?v=20261202-pr3"></script>
-<script src="site/site.js?v=20261202-pr3"></script>
-<script src="site/present.js?v=20261202-pr3"></script>
+<script src="site/vendor/gsap.min.js?v=20261203-pr4"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261203-pr4"></script>
+<script src="site/vendor/SplitText.min.js?v=20261203-pr4"></script>
+<script src="site/site.js?v=20261203-pr4"></script>
+<script src="site/present.js?v=20261203-pr4"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
@@ -15660,7 +15661,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/calday.js?v=20261126c3c1"></script>
 <script src="portal/filming.js?v=20261201t1"></script>
 <script src="portal/notify.js?v=20261124fh"></script>
-<script src="portal/contacts-import.js?v=20261118f"></script>
+<script src="portal/contacts-import.js?v=20261203p1"></script>
 <script src="portal/pipeline.js?v=20261028a"></script>
 <script src="portal/tour.js?v=20261109b"></script>
 <script src="portal/native.js?v=20261104a"></script>

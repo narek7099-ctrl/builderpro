@@ -2,7 +2,7 @@
 //   checkout.session.completed      -> trial (card on file, 14 days free; 30 for a pilot seat)
 //   customer.subscription.updated   -> trial | active | past_due | cancelled, and cancel_at
 //                                      (when a plan set to end will end)
-//   customer.subscription.deleted   -> cancelled
+//   customer.subscription.deleted   -> cancelled, and the plan drops to Free
 //   invoice.payment_failed          -> a "payment_failed" request in the Command Center
 //   charge.dispute.created          -> a "dispute" request (answer it in Stripe within the deadline)
 //   customer.subscription.trial_will_end -> a "trial_ending" note (Stripe sends this 3 days before)
@@ -100,6 +100,8 @@ Deno.serve(async (req) => {
     const body: Record<string, unknown> = { status: ev.type.endsWith("deleted") ? "cancelled" : (STATUS[o.status] ?? o.status), stripe_subscription_id: o.id };
     if (o.trial_end) body.trial_ends_at = new Date(o.trial_end * 1000).toISOString();
     if (o.metadata?.plan) body.plan = o.metadata.plan;
+    // the plan has ended: they keep everything and drop to Free (status stays "cancelled", so texting and the number stay off)
+    if (ev.type.endsWith("deleted")) { body.plan = "free"; body.price_monthly = 0; body.stripe_subscription_id = ""; body.cancel_at = null; }
     // set to end (Cancel in the portal, or in the Stripe dashboard): when; cleared if they keep it
     if (ev.type.endsWith("updated")) { const end = o.cancel_at ?? (o.cancel_at_period_end ? o.current_period_end ?? o.items?.data?.[0]?.current_period_end : null); body.cancel_at = end ? new Date(end * 1000).toISOString() : null; }
     // an AI Team bought with the plan lives and dies with the plan's subscription

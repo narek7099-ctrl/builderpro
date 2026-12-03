@@ -146,8 +146,16 @@
     var b = $('bpx-savebtn'), msg = $('bpx-mmsg'), p = plan();
     if (!p.add.length) return;
     if (!(window.BP_LIVE && window.BP_SB)) { msg.style.color = '#dc2626'; msg.textContent = 'Importing works on live accounts.'; return; }
-    var owner = window.bpOwnerId ? bpOwnerId() : null, done = 0;
+    var owner = window.bpOwnerId ? bpOwnerId() : null, done = 0, left = -1;
     b.disabled = true;
+    /* Free keeps 30 contacts: import what fits and say how many were left out */
+    if (window.bpIsFree && bpIsFree()) {
+      var cap = (window.BP_FREE && BP_FREE.contacts) || 30, q = BP_SB.from('contacts').select('id', { count: 'exact', head: true });
+      var cnt = await (owner ? q.eq('owner', owner) : q);
+      var room = Math.max(0, cap - ((cnt && cnt.count) || 0));
+      if (!room) { b.disabled = false; if (window.bpFreeLimit) { if (window.bpCloseModal) bpCloseModal(); bpFreeLimit('contacts'); } else { msg.style.color = '#dc2626'; msg.textContent = 'The Free plan keeps up to ' + cap + ' contacts.'; } return; }
+      if (p.add.length > room) { left = p.add.length - room; p = { add: p.add.slice(0, room) }; }
+    }
     for (var i = 0; i < p.add.length; i += 200) {
       b.textContent = 'Importing ' + Math.min(i + 200, p.add.length) + ' of ' + p.add.length + '…';
       var chunk = p.add.slice(i, i + 200).map(function (c) { var r = { name: c.name, phone: c.phone, email: c.email, notes: c.notes, tags: c.tags }; if (owner) r.owner = owner; return r; });
@@ -162,9 +170,9 @@
       done += chunk.length;
     }
     msg.style.color = '#087F61';
-    msg.textContent = done + (done === 1 ? ' contact' : ' contacts') + ' imported.';
+    msg.textContent = done + (done === 1 ? ' contact' : ' contacts') + ' imported.' + (left > 0 ? ' ' + left + ' more didn\u2019t fit: the Free plan keeps up to ' + ((window.BP_FREE && BP_FREE.contacts) || 30) + ' contacts. Solo has no limit.' : '');
     b.textContent = 'Done';
-    setTimeout(function () { if (window.bpCloseModal) bpCloseModal(); if (window.bpLoadContacts) bpLoadContacts(); }, 1200);
+    setTimeout(function () { if (window.bpCloseModal) bpCloseModal(); if (window.bpLoadContacts) bpLoadContacts(); }, left > 0 ? 6000 : 1200);
   };
   I._parse = parse; I._guess = guess;   /* for tests */
 })();
