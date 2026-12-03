@@ -101,9 +101,10 @@ Deno.serve(async (req) => {
     if (o.trial_end) body.trial_ends_at = new Date(o.trial_end * 1000).toISOString();
     if (o.metadata?.plan) body.plan = o.metadata.plan;
     // the plan has ended: they keep everything and drop to Free (status stays "cancelled", so texting and the number stay off)
-    if (ev.type.endsWith("deleted")) { body.plan = "free"; body.price_monthly = 0; body.stripe_subscription_id = ""; body.cancel_at = null; }
+    const ended = ev.type.endsWith("deleted") || o.status === "canceled" || o.status === "incomplete_expired";   // events can arrive out of order
+    if (ended) { body.plan = "free"; body.price_monthly = 0; body.stripe_subscription_id = ""; body.cancel_at = null; }
     // set to end (Cancel in the portal, or in the Stripe dashboard): when; cleared if they keep it
-    if (ev.type.endsWith("updated")) { const end = o.cancel_at ?? (o.cancel_at_period_end ? o.current_period_end ?? o.items?.data?.[0]?.current_period_end : null); body.cancel_at = end ? new Date(end * 1000).toISOString() : null; }
+    if (ev.type.endsWith("updated") && !ended) { const end = o.cancel_at ?? (o.cancel_at_period_end ? o.current_period_end ?? o.items?.data?.[0]?.current_period_end : null); body.cancel_at = end ? new Date(end * 1000).toISOString() : null; }
     // an AI Team bought with the plan lives and dies with the plan's subscription
     if (String(o.metadata?.addons ?? "").split(",").includes("ai")) body.ai_addon = body.status === "trial" ? "active" : body.status;
     await patch(uid, body);
