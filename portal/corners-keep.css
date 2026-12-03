@@ -1,0 +1,19 @@
+/* Kept rounded in the sharp-corner look (owner, 2026-12-03): "make the
+   dashboard and the switch buttons rounded".
+   site/assemble.py appends this after the generated sharp-corner rules
+   (tools/corners.py) and turns @keep into the same scope those use
+   (sharp look only, so Settings -> Appearance -> Rounded and the homeowner
+   pages keep their own radii) plus a long #bpx chain, so it wins over
+   the older stacked rules. Section-top buttons (Export CSV, New contact...)
+   stay square. */
+
+/* the dashboard's buttons: Send invoice, Add job, New estimate, Do it */
+@keep .db4 :is(.bpx-btn, .bpx-rowbtn, .bpx-addbtn, .bp-cta) { border-radius: 999px !important }
+
+/* switch buttons: one choice out of a few, slightly rounded ends.
+   The row is 10px, the buttons and the sliding pill inside it 7px. */
+@keep :is(.db-per, .hl-tabs, .wl-seg, .bpx-jobtabs, .bpx-seg, .bpt-seg, .qb-seg, .qx-seg, .pp-seg, .hp-seg, .mh4-seg, .insp-seg, .pjb-seg, .eq-seg, .bpx-caltoggle) { border-radius: 10px !important }
+@keep :is(.db-per, .hl-tabs, .wl-seg, .bpx-jobtabs, .bpx-seg, .bpt-seg, .qb-seg, .qx-seg, .pp-seg, .hp-seg, .mh4-seg, .insp-seg, .pjb-seg, .eq-seg, .bpx-caltoggle) > :is(button, a, label, .bp-slide, .bpx-jt, .hl-tab) { border-radius: 7px !important }
+
+/* on/off switches: a rounded track around the round knob */
+@keep :is([role=switch]:not(input), .bpx-switch, .ap-sw, .brn-tg, .hl-sw, .ck-sw, .nt-sw i) { border-radius: 999px !important }
