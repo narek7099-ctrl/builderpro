@@ -571,7 +571,8 @@
       });
     });
     h += '</div><p class="wa-foot">Tap a workflow to see every step. Customer emails come from your business name and replies come to your email. Texts go out from your business number once it’s approved.</p></div>';
-    area.innerHTML = h;
+    /* back to Settings, where Automations lives (2026-12-03), the same link as on Calculators */
+    area.innerHTML = '<button type="button" class="eq-back set-back" onclick="window._bpBackAt=Date.now();bpNav(\'settings\')"><span class="ms">chevron_left</span>Settings</button>' + h;
     area.querySelectorAll('[data-f]').forEach(function (b) { b.onclick = function () { S.f = b.getAttribute('data-f'); renderList(); }; });
     area.querySelectorAll('[data-g]').forEach(function (b) { b.onclick = function () { var g = b.getAttribute('data-g'); S.shut = S.shut || {}; S.shut[g] = !S.shut[g]; renderList(); }; });
     area.querySelectorAll('[data-open]').forEach(function (b) { b.onclick = function () { var w = WF.filter(function (x) { return x.id === b.getAttribute('data-open'); })[0];
