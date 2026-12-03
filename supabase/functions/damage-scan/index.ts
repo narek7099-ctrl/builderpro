@@ -98,12 +98,21 @@ const MIN = 60 * 1000;
 // falls back to the in-memory answer: a broken counter must never block a scan.
 const SB_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-/* Free plan (2026-12-02): nothing that costs BuilderPro per use */
-async function onFree(owner: string): Promise<boolean> {
+/* Who pays for this scan (2026-12-03). The photo scan is part of Calculators: included on
+   Unlimited, an add-on on Solo and Crew, never on Free. "paid": a live account that has it.
+   "no": an account without it (the page then shows its rules-based report). "demo": no
+   business behind the page (BuilderPro's own site), held to a small shared daily budget. */
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+async function payer(owner: string): Promise<"paid" | "no" | "demo"> {
+  if (!owner || !UUID.test(owner)) return "demo";
   try {
-    const r = await fetch(`${SB_URL}/rest/v1/accounts?user_id=eq.${encodeURIComponent(owner)}&select=plan&limit=1`, { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` } });
-    return r.ok ? (await r.json())[0]?.plan === "free" : false;
-  } catch { return false; }
+    const r = await fetch(`${SB_URL}/rest/v1/accounts?user_id=eq.${owner}&select=plan,status,profile&limit=1`, { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` } });
+    if (!r.ok) return "paid";   // a lookup that fails never blocks a homeowner; the IP limits still hold
+    const a = (await r.json())[0];
+    if (!a) return "demo";
+    const live = ["active", "trial"].includes(String(a.status));
+    return live && (a.plan === "enterprise" || !!a.profile?.addons?.calcs) ? "paid" : "no";
+  } catch { return "paid"; }
 }
 async function take(bucket: string, key: string, max: number, windowSec: number): Promise<boolean | null> {
   if (!SB_URL || !SB_KEY) return null;
@@ -147,11 +156,13 @@ Deno.serve(async (req) => {
 
   let b: Record<string, unknown> = {};
   try { b = await req.json(); } catch { /* no body */ }
-  if (b.owner && await onFree(String(b.owner))) return json({ ok: false, error: "This tool isn't available right now." }, 402);
+  const who = await payer(String(b.owner ?? ""));
+  if (who === "no") return json({ ok: false, error: "not_on_plan", reason: "This tool isn't available right now." });
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("cf-connecting-ip") || "anon";
   // 3 scans per 10 minutes and 10 a day per visitor; 600 an hour overall
-  if (over("ip10:" + ip, 3, 10 * MIN) || over("ipday:" + ip, 10, 1440 * MIN) || over("all", 600, 60 * MIN) || await overShared(ip)) {
+  if (over("ip10:" + ip, 3, 10 * MIN) || over("ipday:" + ip, 10, 1440 * MIN) || over("all", 600, 60 * MIN) || await overShared(ip)
+      || (who === "demo" && (over("demo", 60, 1440 * MIN) || (await take("scan_demo", "all", 60, 86400)) === false))) {
     return json({ ok: false, error: "rate_limited", reason: "You've run a few scans already. Please try again later, or contact the contractor for a free inspection." }, 429);
   }
 
