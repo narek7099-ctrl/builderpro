@@ -576,7 +576,10 @@
       + SHOWN().map(function (k) { return '<div class="ai-card"><span class="ms">' + AG[k].ic + '</span><div><b>' + AG[k].n + '</b><span class="bpx-mut" style="font-size:13.5px">' + AG[k].d + '</span></div></div>'; }).join('')
       + '</div></div></div>';
     $('aiAdd').onclick = async function () {
-      var b = this; b.disabled = true; b.textContent = 'Opening checkout...';
+      var b = this, ac = window._bpAcct || {};
+      /* on a plan that's billed already, the AI Team joins that bill (one invoice, prorated) */
+      if (ac.stripe_subscription_id && ac.status !== 'cancelled' && ac.plan !== 'free' && window.bpChangePlan) { await bpChangePlan(null, { ai: true }); return window.bpAiTeam(); }
+      b.disabled = true; b.textContent = 'Opening checkout...';
       var r = await api({ op: 'subscribe' });
       if (r.url) { location.href = r.url; return; }
       if (r.already) return window.bpAiTeam();

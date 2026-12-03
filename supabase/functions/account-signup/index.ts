@@ -118,10 +118,10 @@ async function change(a: any, plan: string, want: Addons) {
   if (plan === "free" && PAID(a.plan)) return json({ ok: false, error: "To move to Free, cancel your plan in Settings. You keep everything and drop to Free when it ends." }, 400);
   /* Free (or no subscription yet) to a paid plan: card at Stripe Checkout, with the 14-day trial.
      The account stays on Free until checkout finishes (billing-webhook moves it then). */
-  if (PAID(plan) && !a.stripe_subscription_id) {
+  if (PAID(plan) && (!a.stripe_subscription_id || a.status === "cancelled")) {
     if (!SK) return json({ ok: false, error: "Billing isn't set up yet. Contact support@builderpro-os.com." }, 400);
     let c;
-    try { c = await checkoutFor(a.user_id, a.email, a.business, plan, a.stripe_customer_id ?? "", addons, a.plan === "free" ? TRIAL_DAYS : 0); }
+    try { c = await checkoutFor(a.user_id, a.email, a.business, plan, a.stripe_customer_id ?? "", addons, a.plan === "free" && a.status === "free" ? TRIAL_DAYS : 0); }   /* one trial: an ended plan restarts without one */
     catch (e) { console.error("stripe upgrade", e); return json({ ok: false, error: "The payment page couldn't be opened. Try again in a minute." }, 502); }
     await sb(`accounts?user_id=eq.${a.user_id}`, { method: "PATCH", body: JSON.stringify({ stripe_customer_id: c.customer, checkout_url: c.url }) });
     return json({ ok: true, checkout_url: c.url });

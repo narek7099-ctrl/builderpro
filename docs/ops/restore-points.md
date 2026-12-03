@@ -592,3 +592,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-02 marketplace safety (ask 2 more pros, verified listings, report button, directory terms, free-plan help): restore to 456bd85
 - 2026-12-02 launch risks 9-14 (calls before texting approval, AI disclosure, Stripe Tax switch, Money page, LLC checklist): restore to 28bbfab
 - 2026-12-02 pricing switch (Free/Solo/Crew/Unlimited): restore to 62da001
+- 2026-12-03 cancel->Free, Free import cap, AI Team add-on tax: restore to f84d2df
