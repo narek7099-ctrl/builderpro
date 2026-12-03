@@ -28,12 +28,13 @@ SRC_DIR = os.path.join(ROOT, 'embed-src')
 os.makedirs(OUT, exist_ok=True)
 
 # the loader inside every document fetches pricing with no owner filter; on a
-# client's site it must ask for that client's row and tag the config with them
+# client's site it must ask for that client's row and tag the config with them;
+# with no client in the link (BuilderPro's own demo) it keeps its default prices
 # roofing selects pricing,owner (it files roof checks); the other six select pricing only
 LOADER_RE = re.compile(r'fetch\(U\+"/rest/v1/calculator_pricing\?calc_id=eq\."\+CID\+"&select=(pricing(?:,owner)?)",')
 LOADER_NEW = ('var OWN="";try{OWN=(new URLSearchParams(location.search).get("u")||"").replace(/[^0-9a-f-]/gi,"");}catch(e){}'
               'if(OWN&&typeof E_CONFIG!=="undefined")E_CONFIG.ownerId=OWN;'
-              'fetch(U+"/rest/v1/calculator_pricing?calc_id=eq."+CID+(OWN?"&owner=eq."+OWN:"")+"&select=\\1",')
+              'if(OWN)fetch(U+"/rest/v1/calculator_pricing?calc_id=eq."+CID+"&owner=eq."+OWN+"&select=\\1",')
 
 def source_for(t):
     """The document for a trade, from embed-src/."""

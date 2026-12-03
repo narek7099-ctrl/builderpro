@@ -283,8 +283,9 @@ var money=function(n){n=Math.round(n/50)*50;return '$'+n.toLocaleString('en-US')
 var range=function(r){return money(r[0])+' – '+money(r[1]);};
 
 /* owner's prices and booking link: same row the trade's calculator reads */
-try{
-  fetch(SB+'/rest/v1/calculator_pricing?calc_id=eq.'+CK_TRADE+(OWN?'&owner=eq.'+OWN:'')+'&select=pricing,owner',{headers:{apikey:ANON,Authorization:'Bearer '+ANON}})
+/* only the business in the link: with none (BuilderPro's own demo) the page keeps its default prices */
+if(OWN)try{
+  fetch(SB+'/rest/v1/calculator_pricing?calc_id=eq.'+CK_TRADE+'&owner=eq.'+OWN+'&select=pricing,owner',{headers:{apikey:ANON,Authorization:'Bearer '+ANON}})
   .then(function(r){return r.ok?r.json():[];}).then(function(rows){
     if(!rows||!rows.length)return; var p=rows[0].pricing||{};
     if(rows[0].owner)CFG.owner=rows[0].owner;
