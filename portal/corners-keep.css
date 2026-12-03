@@ -23,3 +23,9 @@
 @keep #bpxSide :is(.hl-ni, .bp-slide, .hl-search, .hl-srow > button, .hl-srow > a) { border-radius: 8px !important }
 @keep #bpxSide #hlKbd { border-radius: 4px !important }
 @keep .st-navs :is(.st-nav, .st-find, .st-find input, .st-plan) { border-radius: 8px !important }
+
+/* the Ask AI button in the top bar: slightly rounded (owner, 2026-12-03) */
+@keep #hlTop .hl-rb.p { border-radius: 8px !important }
+/* the AI Team page's tab bar is a switch too (portal/aiteam.js .ai-seg) */
+@keep .ai-seg { border-radius: 10px !important }
+@keep .ai-seg > .ai-tab { border-radius: 7px !important }

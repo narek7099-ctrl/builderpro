@@ -97,6 +97,15 @@
       '.ai-see{display:flex;gap:6px;align-items:flex-start;justify-content:center;max-width:520px;margin:10px auto 0;font-size:12.5px;line-height:1.45;color:var(--mu,#788493);text-align:left}.ai-see .ms{font-size:16px;margin-top:1px}',
       '.ai-pick{position:relative;padding-right:30px}.ai-pick select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;padding:0;margin:0;outline:0}.ai-pick select option{color:#0b1526;background:#fff}.ai-pick .ai-pick-dn{position:absolute;right:9px;top:50%;translate:0 -50%;font-size:18px;pointer-events:none}',
       '.ai-tab .n{background:#0970F7;color:#fff;border-radius:9px;font-size:11px;padding:0 6px}',
+      /* the tab bar as one switch, like the other switches in the app */
+      '#bpx#bpx#bpx#bpx#bpx#bpx .ai-seg{display:inline-flex;align-items:center;gap:2px;flex:none;padding:4px;border-radius:10px;background:#eef1f5}',
+      '#bpx#bpx#bpx#bpx#bpx#bpx .ai-seg .ai-tab{border:0 !important;background:transparent !important;box-shadow:none !important;color:#4a5668 !important;padding:7px 12px !important;border-radius:7px;font-size:13.5px;font-weight:550;translate:none !important}',
+      '#bpx#bpx#bpx#bpx#bpx#bpx .ai-seg .ai-tab .ms{color:#7a8699 !important;font-size:17px}',
+      '#bpx#bpx#bpx#bpx#bpx#bpx .ai-seg .ai-tab:hover{color:#0f1729 !important}',
+      '#bpx#bpx#bpx#bpx#bpx#bpx .ai-seg .ai-tab.on{background:#fff !important;color:#0f1729 !important;box-shadow:0 1px 2px rgba(0,21,48,.12),0 0 0 1px rgba(0,21,48,.04) !important}',
+      '#bpx#bpx#bpx#bpx#bpx#bpx .ai-seg .ai-tab.on .ms{color:#006fff !important}',
+      '#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .ai-seg{background:rgba(255,255,255,.06)}',
+      '#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .ai-seg .ai-tab{color:#aeb9c9 !important}#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .ai-seg .ai-tab.on{background:rgba(255,255,255,.12) !important;color:#fff !important;box-shadow:none !important}',
       '.ai-use{margin-left:auto;flex:none;padding-right:24px;font-size:13px;color:var(--mu,#788493);display:flex;align-items:center;gap:8px}',
       '.ai-use i{display:block;width:90px;height:6px;border-radius:6px;background:#e7ecf2;overflow:hidden}.ai-use i b{display:block;height:100%;background:var(--a,#006fff)}',
       '.ai-wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0;border:1px solid var(--line,#dce3ec);border-radius:16px;background:#fff;overflow:hidden;height:calc(100vh - 190px);min-height:480px}',
@@ -591,18 +600,19 @@
   function tabsHtml() {
     var st = A.st || {}, on = st.ok && st.addon === 'active', pct = on ? Math.min(100, Math.round(100 * st.used / Math.max(1, st.cap))) : 0;
     var ceo = ceoOn() ? '<button class="ai-tab' + (A.tab === 'ceo' ? ' on' : '') + '" data-ceo="1"><span class="ms">insights</span>Briefing &amp; map</button>' : '';
-    if (!A.st) return ceo;
+    if (!A.st) return ceo ? '<div class="ai-seg">' + ceo + '</div>' : '';
     /* Your team first, then the AI CEO, then each assistant */
-    if (!on) return '<button class="ai-tab' + (A.tab !== 'ceo' ? ' on' : '') + '" data-pitch="1"><span class="ms">diversity_3</span>AI Team</button>' + ceo;
+    if (!on) return '<div class="ai-seg"><button class="ai-tab' + (A.tab !== 'ceo' ? ' on' : '') + '" data-pitch="1"><span class="ms">diversity_3</span>AI Team</button>' + ceo + '</div>';
     var ntk = st.tasks ? Object.keys(st.tasks).reduce(function (s, k) { return s + st.tasks[k].open + st.tasks[k].doing + st.tasks[k].blocked; }, 0) : 0;
-    return '<button class="ai-tab' + (A.tab === 'board' || A.tab === 'map' ? ' on' : '') + '" data-board="1"><span class="ms">account_tree</span>Your team</button>'
+    /* one switch (2026-12-03): the tabs sit together in a grey bar, the chosen one white */
+    return '<div class="ai-seg"><button class="ai-tab' + (A.tab === 'board' || A.tab === 'map' ? ' on' : '') + '" data-board="1"><span class="ms">account_tree</span>Your team</button>'
       + '<button class="ai-tab' + (A.tab === 'tasks' ? ' on' : '') + '" data-tasks="1"><span class="ms">checklist</span>Tasks' + (ntk ? '<span class="n">' + ntk + '</span>' : '') + '</button>' + ceo
       /* the assistants share one picker, so the row fits on any screen */
       + '<label class="ai-tab ai-pick' + (A.tab === 'chat' ? ' on' : '') + '"><span class="ms">' + (A.tab === 'chat' && AG[A.agent] ? AG[A.agent].ic : 'forum') + '</span>'
       + '<select data-agsel aria-label="Talk to an assistant">' + (A.tab === 'chat' ? '' : '<option value="" selected disabled>Talk to…</option>')
       + SHOWN().map(function (k) { return '<option value="' + k + '"' + (A.tab === 'chat' && A.agent === k ? ' selected' : '') + '>' + AG[k].n + '</option>'; }).join('')
       + '</select><span class="ms ai-pick-dn">expand_more</span></label>'
-      + '<button class="ai-tab' + (A.tab === 'wait' ? ' on' : '') + '" data-wait="1"><span class="ms">task_alt</span>Waiting for you' + (st.pending ? '<span class="n">' + st.pending + '</span>' : '') + '</button>'
+      + '<button class="ai-tab' + (A.tab === 'wait' ? ' on' : '') + '" data-wait="1"><span class="ms">task_alt</span>Waiting for you' + (st.pending ? '<span class="n">' + st.pending + '</span>' : '') + '</button></div>'
       + '<span class="ai-use" title="Messages you sent this month">' + st.used + ' of ' + st.cap + ' messages<i><b style="width:' + pct + '%"></b></i></span>';
   }
   function wire() {

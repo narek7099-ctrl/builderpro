@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#eef1f5);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#d9dee6);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261203-rk3">
-<link rel="stylesheet" href="site/present.css?v=20261203-rk3">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261203-rk3"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261203-rk6">
+<link rel="stylesheet" href="site/present.css?v=20261203-rk6">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261203-rk6"}}</script>
 
 
 <style id="bpi-icons">
@@ -3760,20 +3760,20 @@ function bpAtlasView(hostId){
   window._bpRgTone=d.tone||'Friendly';
   var ph=BP_ATLAS_PHONE||'';
   var phFmt=ph.replace(/^\+1?/,'').replace(/(\d{3})(\d{3})(\d{4})/,'($1) $2-$3');
-  var tabs=[['knowledge','Knowledge'],['voice','Voice & tone'],['test','Test '+BP_AI_NAME],['stats','Performance']];
+  var tabs=[['knowledge','Knowledge'],['voice','Voice & tone'],['test','Test '+BP_AI_NAME],['stats','Performance'],['learn','Learns from your work']];
   host.innerHTML=
-    /* the same living network the marketing site uses, as the receptionist's face */
-    '<div class="bpx-rg-hero">'
-      +'<div class="bpx-rg-net"><canvas id="bpx-rg-net" aria-hidden="true"></canvas></div>'
-      +'<div class="bpx-rg-heromain"><div class="bpx-rg-eyebrow">Your AI receptionist</div><b>'+bpEsc(BP_AI_NAME)+' is answering 24/7</b>'
-        +'<div class="bpx-mut" style="font-size:13px">Every call and text to '+bpEsc(phFmt||'your business line')+'</div>'
-        +'<div class="bpx-rg-herostatus" id="bpx-rg-status">'+bpRgStatusHTML()+'</div></div>'
-      +(ph?'<div class="bpx-rg-heroacts"><a class="bpx-btn" href="tel:'+bpEsc(ph)+'"><span class=ms>call</span> Call</a><a class="bpx-btn ghost" href="sms:'+bpEsc(ph)+'"><span class=ms>sms</span> Text</a></div>':'')
+    /* a small status card (2026-12-03: "neater and simple"): who she is, which line, whether she's live */
+    '<div class="bpx-rg-card">'
+      +'<span class="bpx-rg-av ms" aria-hidden="true">support_agent</span>'
+      +'<div class="bpx-rg-cm"><b>'+bpEsc(BP_AI_NAME)+' answers your calls and texts 24/7</b>'
+        +'<span>Every call and text to '+bpEsc(phFmt||'your business line')+'</span></div>'
+      +'<div class="bpx-rg-herostatus" id="bpx-rg-status">'+bpRgStatusHTML()+'</div>'
     +'</div>'
-    +'<div class="bpx-jobtabs" style="margin-bottom:16px;flex-wrap:wrap">'+tabs.map(function(t){return '<button class="bpx-jt'+(_bpRgTab===t[0]?' on':'')+'" data-rg-tab="'+t[0]+'" onclick="bpRgTab(\''+t[0]+'\')">'+t[1]+'</button>';}).join('')+'</div>'
+    /* one row for everything about her: no second row of tabs above this one */
+    +'<div class="bpx-jobtabs bpx-rg-tabs" role="tablist">'+tabs.map(function(t){return '<button class="bpx-jt'+(_bpRgTab===t[0]?' on':'')+'" role="tab" data-rg-tab="'+t[0]+'" onclick="bpRgTab(\''+t[0]+'\')">'+t[1]+'</button>';}).join('')+'</div>'
     +'<div id="bpx-rg-panes">'+bpRgPane(_bpRgTab)+'</div>';
   bpRgStats();
-  try{ bpPlexus(q('bpx-rg-net'),{density:520,min:26}); }catch(e){}
+  if(_bpRgTab==='learn'&&window.bpBrainRender) bpBrainRender();
   if(window.BP_LIVE&&!_bpRgLoaded)bpRgLoadRemote();
 }
 function bpRgLoadRemote(){
@@ -3797,6 +3797,7 @@ window.bpRgTab=function(t){
   _bpRgTab=t;
   document.querySelectorAll('[data-rg-tab]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-rg-tab')===t);});
   var p=q('bpx-rg-panes'); if(p)p.innerHTML=bpRgPane(t);
+  if(t==='learn'&&window.bpBrainRender) bpBrainRender();
   if(t==='stats')bpRgStats();
 };
 function bpRgKeepDraft(){ var s=bpSettingsGet(); s.ridge=bpRgFromForm(); delete s.atlas; bpSettingsSet(s); }
@@ -3809,6 +3810,7 @@ window.bpRgSetName=function(v){
   if(window._bpCurView==='settings'){ bpSettings(); } else if(q('bpx-rg-host')) bpRidgeView('bpx-rg-host'); else bpRidgeView();
 };
 function bpRgPane(t){
+  if(t==='learn') return '<p class="st-subd">'+bpEsc(BP_AI_NAME)+' learns your prices, services and answers from your calculator, finished jobs and reviews. Answer the questions she couldn\'t, then teach her.</p><div id="bpx-br-host"></div>';
   var s=bpSettingsGet(), c=s.company||{}, d=bpRgDraft();
   var ta=function(id,label,hint,val,ph){return '<div class="bpx-fld"><label>'+label+'</label>'+(hint?'<div class="bpx-fldhint" style="margin:0 0 6px">'+hint+'</div>':'')+'<textarea id="'+id+'" placeholder="'+ph+'" oninput="bpRgTouched()">'+bpEsc(val||'')+'</textarea></div>';};
   if(t==='stats'){
@@ -13512,10 +13514,8 @@ function bpSettings(){
         +f('set-oemail','Owner email',o.email,'owner@company.com','email','Saved to your account.'))
       +sec('phone','<div id="bpx-ph-host"></div>')
       /* her page in two tabs (2026-11-27): her setup, and the knowledge and rules she works from */
-      +sec('ridge','<div class="bpx-jobtabs st-sub" role="tablist" aria-label="'+bpEsc(BP_AI_NAME)+'"><button type="button" class="bpx-jt on" role="tab" data-sub="setup" onclick="bpSetSub(\'setup\')"><span class="ms">tune</span> Setup</button>'
-          +'<button type="button" class="bpx-jt" role="tab" data-sub="brain" onclick="bpSetSub(\'brain\')"><span class="ms">psychology</span> Knowledge &amp; rules</button></div>'
-        +'<div class="st-subp" data-subp="setup"><div id="bpx-rg-host"></div></div>'
-        +'<div class="st-subp" data-subp="brain" id="set-brain" hidden><p class="st-subd">Your prices, services and answers she uses with customers. Fill in anything she couldn\'t answer.</p><div id="bpx-br-host"></div></div>')
+      /* her page (2026-12-03): one status card and one row of tabs, "Learns from your work" included */
+      +sec('ridge','<div id="bpx-rg-host"></div>')
       +sec('signature','<div id="bpx-us-host"></div>')
       +sec('security',
         '<div class="st-row"><div class="st-row-t"><b>Change password</b><p>Signed in as <span id="bpx-sec-who"></span>. Pick at least 8 characters.</p></div>'
@@ -13583,12 +13583,7 @@ window.bpSetFind=function(v){
   });
   var no=q('st-none'); if(no) no.hidden=any;
 };
-window.bpSetSub=function(k){
-  document.querySelectorAll('#set-sec-ridge .st-sub [data-sub]').forEach(function(b){ var on=b.getAttribute('data-sub')===k; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); });
-  document.querySelectorAll('#set-sec-ridge [data-subp]').forEach(function(p){ p.hidden=p.getAttribute('data-subp')!==k; });
-  if(k==='brain'&&window.bpBrainRender) bpBrainRender();
-  var m=document.querySelector('#bpx .bpx-main'); if(m&&m.scrollTop>200) m.scrollTop=0;
-};
+window.bpSetSub=function(k){ if(window.bpRgTab) bpRgTab(k==='brain'?'learn':'knowledge'); };
 window.bpSetFindGo=function(){ var b=document.querySelector('#bpxViewArea .st-navg [data-kw]:not([hidden])'); if(b) b.click(); };
 window.bpAiView=function(){ _bpSetSec='ridge'; bpSettings(); };
 window.bpSetTab=function(t){
@@ -15142,6 +15137,16 @@ window.bpRepCopy=function(text,btn){
 #bpx .bpx-rg-name input{flex:1;min-width:0;font-weight:700;font-size:16px}
 #bpx .bpx-rg-name .bpx-rowbtn{margin:0;flex:none}
 @media(max-width:600px){#bpx .bpx-rg-hero{padding:14px}#bpx .bpx-rg-net{width:84px;height:84px}}
+/* Lisa's status card (2026-12-03): one line about her, her line, and whether she's live */
+#bpx #bpxViewArea .bpx-rg-card{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:none}
+#bpx .bpx-rg-av{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#e8f1ff;color:#006fff;font-size:21px}
+#bpx .bpx-rg-cm{flex:1;min-width:0}
+#bpx .bpx-rg-cm b{display:block;font-size:15px;font-weight:650;line-height:1.3;color:var(--ink)}
+#bpx .bpx-rg-cm span{display:block;margin-top:2px;font-size:13px;color:var(--grey)}
+#bpx .bpx-rg-card .bpx-rg-herostatus{flex:none;margin:0}
+#bpx .bpx-rg-tabs{margin:0 0 16px;flex-wrap:wrap}
+#bpx.bpx-dark .bpx-rg-av{background:rgba(0,111,255,.18)}
+@media(max-width:600px){#bpx #bpxViewArea .bpx-rg-card{flex-wrap:wrap;padding:12px 14px}#bpx .bpx-rg-card .bpx-rg-herostatus{width:100%;padding-left:54px}}
 #bpx #bgWrap{border-radius:var(--r-lg) !important;border:1px solid var(--line) !important;box-shadow:inset 0 1px 0 var(--edge),0 12px 32px -16px rgba(var(--sh-c),.3) !important}
 /* basemap tint: softened in light so the dots lead; inverted and re-hued in
    dark so the map is part of the dark UI. Only the tile pane, never the markers. */
@@ -15580,7 +15585,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=c45c0579ee" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=c42e36bad3" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261202p1"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15617,7 +15622,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/teamchat.js?v=20261118f"></script>
 <script src="portal/subapp.js?v=20261127p7"></script>
 <script src="portal/subs.js?v=20261118f"></script>
-<script src="portal/aiteam.js?v=20261203p1"></script>
+<script src="portal/aiteam.js?v=20261203p2"></script>
 <script src="portal/aiboard.js?v=20261114a"></script>
 <script src="portal/aiceo.js?v=20261128r2"></script>
 <script src="portal/storm.js?v=20261114a"></script>
@@ -15639,17 +15644,17 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/aibrain.js?v=20261118f"></script>
 <script src="portal/qr.js?v=20261001a"></script>
 <script src="portal/tools-share.js?v=20261114a"></script>
-<script src="portal/calclaunch.js?v=20261129c2"></script>
+<script src="portal/calclaunch.js?v=20261203c1"></script>
 <script src="portal/corners-rt.js?v=20261201r1"></script>
 <script src="portal/expchoose.js?v=20261130x1"></script>
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261203-rk3"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261203-rk3"></script>
-<script src="site/vendor/SplitText.min.js?v=20261203-rk3"></script>
-<script src="site/site.js?v=20261203-rk3"></script>
-<script src="site/present.js?v=20261203-rk3"></script>
+<script src="site/vendor/gsap.min.js?v=20261203-rk6"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261203-rk6"></script>
+<script src="site/vendor/SplitText.min.js?v=20261203-rk6"></script>
+<script src="site/site.js?v=20261203-rk6"></script>
+<script src="site/present.js?v=20261203-rk6"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
