@@ -104,6 +104,9 @@ bundle = '\n'.join(parts) + '\n'
 # sharp corners unless Settings -> Appearance says Rounded (tools/corners.py)
 import sys as _sys; _sys.path.insert(0, str(ROOT / 'tools')); import corners as _corners
 bundle += _corners.build(bundle + '\n'.join(re.findall(r'<style[^>]*>(.*?)</style>', html, flags=re.S)))
+# a few things stay rounded in the sharp look (portal/corners-keep.css): the dashboard's buttons and the switches
+_keep = (ROOT / 'portal' / 'corners-keep.css').read_text(encoding='utf-8')
+bundle += '/* portal/corners-keep.css */\n' + squeeze(_keep.replace('@keep', _corners.NOT + ' ' + '#bpx' * 20)) + '\n'
 (ROOT / 'portal' / 'app.css').write_text(bundle, encoding='utf-8')
 h = hashlib.sha1(bundle.encode('utf-8')).hexdigest()[:10]
 html, n = re.subn(r'<link rel="stylesheet" href="portal/app\.css(\?v=[^"]*)?" data-bundle>', '<link rel="stylesheet" href="portal/app.css?v=%s" data-bundle>' % h, html)
