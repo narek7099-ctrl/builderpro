@@ -597,3 +597,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-03 damage-scan payer rule + embeds use only the linked business: restore to 15f091e
 - 2026-12-03 dashboard buttons + switches rounded in the sharp look: restore to fc7d166
 - 2026-12-03 navigation side bars slightly rounded: restore to df2912c
+- 2026-12-03 Ask AI rounded, AI Team tab switch, Lisa settings card + one tab row, Calculators list: restore to 06e21c5
