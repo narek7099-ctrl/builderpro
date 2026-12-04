@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#eef1f5);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#d9dee6);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261203-ab1">
-<link rel="stylesheet" href="site/present.css?v=20261203-ab1">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261203-ab1"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261204-ai3">
+<link rel="stylesheet" href="site/present.css?v=20261204-ai3">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261204-ai3"}}</script>
 
 
 <style id="bpi-icons">
@@ -4556,7 +4556,7 @@ function bpCalUnsched(){
           return '<div class="cd-ev '+x.kind+(x.done?' done':'')+' flat" style="'+bpCrewCss(x)+'"'+bpDayAttrs(x,iso)+'><b>'+bpEsc(x.title)+'</b><span>'+bpEsc(x.sub)+'</span></div>';
         }).join('')+'</div>':'')
       +'<div class="cd-grid" style="height:'+H+'px">'+lines+nowLine+'<div class="cd-lane">'+blocks+'</div>'
-        +(timed.length?'':'<div class="cd-free">'+(allDay.length?'No set times today.':'Nothing booked yet.')+' <button type="button" onclick="bpDaySheet(\''+iso+'\',true)">Add something</button></div>')+'</div>'
+        +(timed.length?'':'<div class="cd-free">'+(allDay.length?'No set times today.':'Nothing booked yet.')+' <button type="button" onclick="bpOpenBook(null,\''+iso+'\')">Add something</button></div>')+'</div>'
       +'<div class="cd-foot"><button class="bpx-rowbtn" onclick="bpDaySheet(\''+iso+'\',true)"><span class=ms>add</span> Add to this day</button>'
         +'<button class="bpx-rowbtn" onclick="bpOpenBook(\'inspection\')"><span class=ms>event</span> Book an inspection</button>'
         +'<button class="bpx-rowbtn" onclick="bpCrewBookOpen(\''+iso+'\')"><span class=ms>groups</span> Schedule a crew</button></div>';
@@ -15622,7 +15622,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/teamchat.js?v=20261118f"></script>
 <script src="portal/subapp.js?v=20261127p7"></script>
 <script src="portal/subs.js?v=20261118f"></script>
-<script src="portal/aiteam.js?v=20261203p2"></script>
+<script src="portal/aiteam.js?v=20261204a1"></script>
 <script src="portal/aiboard.js?v=20261114a"></script>
 <script src="portal/aiceo.js?v=20261128r2"></script>
 <script src="portal/storm.js?v=20261114a"></script>
@@ -15650,11 +15650,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261203-ab1"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261203-ab1"></script>
-<script src="site/vendor/SplitText.min.js?v=20261203-ab1"></script>
-<script src="site/site.js?v=20261203-ab1"></script>
-<script src="site/present.js?v=20261203-ab1"></script>
+<script src="site/vendor/gsap.min.js?v=20261204-ai3"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261204-ai3"></script>
+<script src="site/vendor/SplitText.min.js?v=20261204-ai3"></script>
+<script src="site/site.js?v=20261204-ai3"></script>
+<script src="site/present.js?v=20261204-ai3"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
