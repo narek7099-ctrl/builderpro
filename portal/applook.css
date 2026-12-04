@@ -1,0 +1,137 @@
+/* App look (owner, 2026-12-04, after trying Base44: "it feels more like an app, ours doesn't.
+   Make ours feel the same way while keeping our theme").
+   Same colors (navy ink, brand mint, cobalt, warm grey) and Inter Tight, phone + iPad app layout:
+   - no heavy top bar: it blends into the page; the blue + becomes a mint floating button
+   - big title, small uppercase section labels with a cobalt link on the right
+   - every list item is its own white card with a soft shadow and room around it
+   - chips (navy when picked) instead of tab panels, quiet call/text buttons
+   - week strip with a navy circle on the picked day, schedule in one grouped card
+   - tab bar: plain icons, the open tab in navy, no highlight box
+   Light mode only for colors; dark mode keeps its own look. Loaded last in the bundle. */
+
+/* corner sizes: square in the sharp look; Settings -> Appearance -> Corners -> Rounded gives soft cards and pills.
+   @al is a long #bpx chain plus .bp-m:not(.al-x); tools/corners.py and portal/corners-rt.js leave .al-x rules alone. */
+#bpx { --al-r: 0px; --al-ri: 0px; --al-p: 0px; --al-sw: 10px; --al-swi: 7px }
+html[data-bpcorner=round] #bpx { --al-r: 16px; --al-ri: 12px; --al-p: 999px; --al-sw: 999px; --al-swi: 999px }
+
+/* ---------- page + top bar ---------- */
+@al:not(.bpx-dark) .bpx-main,
+@al:not(.bpx-dark) #bpxViewArea { background: #F4F3F0 !important }
+@al:not(.bpx-dark) #hlTop { background: #F4F3F0 !important; border-bottom: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important }
+@al #hlTop .hl-rb:not(.bp-mnew) { background: transparent !important; border: 0 !important; box-shadow: none !important }
+@al:not(.bpx-dark) #hlTop .hl-rb:not(.bp-mnew) .hl-i { color: #0E1B2E !important; stroke: currentColor }
+
+/* the + floats at the bottom right, in brand mint (like a native app's create button) */
+@al #bpMNew { position: fixed !important; right: 18px !important; bottom: calc(env(safe-area-inset-bottom, 0px) + 78px) !important; width: 56px !important; height: 56px !important; border-radius: 999px !important; background: #16C79A !important; border: 0 !important; color: #0E1B2E !important; box-shadow: 0 8px 22px rgba(14,27,46,.22), 0 2px 6px rgba(14,27,46,.12) !important; z-index: 60 !important }
+@al #bpMNew .hl-i { width: 26px !important; height: 26px !important; color: #0E1B2E !important; stroke: #0E1B2E !important; stroke-width: 2.2 !important }
+@al.bp-m-detail #bpMNew { display: none !important }
+
+/* ---------- titles ---------- */
+@al #bpLTitle { background: transparent !important; padding-bottom: 4px !important }
+@al #bpLTitle h2 { font-size: 30px !important; font-weight: 700 !important; letter-spacing: -.025em !important; line-height: 1.1 !important }
+@al .h6-hi small { font-size: 12px !important; font-weight: 600 !important; letter-spacing: .09em !important; text-transform: uppercase !important; color: #6E7380 !important }
+@al .h6-hi h1 { font-size: 28px !important; font-weight: 700 !important; letter-spacing: -.025em !important; margin-top: 4px !important }
+
+/* ---------- section tabs as chips (Jobs / Equipment / Driving routes ...) ---------- */
+@al #hlTabs { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 6px 16px 6px !important; gap: 8px !important }
+@al #hlTabs .bp-slide { display: none !important }
+@al #hlTabs .hl-tab { height: 36px !important; min-height: 36px !important; padding: 0 16px !important; border-radius: var(--al-p) !important; font-size: 14px !important; font-weight: 600 !important; background: #FFFFFF !important; color: #0E1B2E !important; border: 1px solid #E7E4DE !important; box-shadow: none !important }
+@al #hlTabs .hl-tab.on { background: #0E1B2E !important; color: #FFFFFF !important; border-color: #0E1B2E !important }
+
+/* switch (Active / Completed): white track, navy pick */
+@al:not(.bpx-dark) :is(.bpx-jobtabs, .bpx-seg, .wl-seg, .eq-seg, .pjb-seg) { background: #FFFFFF !important; border: 1px solid #E7E4DE !important; padding: 3px !important; box-shadow: none !important }
+@al:not(.bpx-dark) :is(.bpx-jobtabs, .bpx-seg, .wl-seg, .eq-seg, .pjb-seg) > :is(button, a) { min-height: 34px !important; height: 34px !important; font-size: 14px !important; font-weight: 600 !important; color: #4A5060 !important; background: transparent !important; box-shadow: none !important; border-radius: var(--al-swi) !important }
+@al:not(.bpx-dark) :is(.bpx-jobtabs, .bpx-seg, .wl-seg, .eq-seg, .pjb-seg) > :is(button, a):is(.on, [aria-pressed=true], [aria-selected=true]) { background: #0E1B2E !important; color: #FFFFFF !important }
+@al:not(.bpx-dark) :is(.bpx-jobtabs, .bpx-seg, .wl-seg, .eq-seg, .pjb-seg) { border-radius: var(--al-sw) !important }
+@al :is(.bpx-jobtabs, .bpx-seg) .bp-slide { display: none !important }
+
+/* "All · 3" picker: a small white chip, not a grey bar */
+@al:not(.bpx-dark) .bp-chipsel { display: inline-flex !important; width: auto !important; align-self: flex-start !important; height: 36px !important; min-height: 36px !important; background: #0E1B2E !important; color: #FFFFFF !important; border: 0 !important; border-radius: var(--al-p) !important; padding: 0 12px 0 16px !important; margin: 4px 0 12px !important }
+@al:not(.bpx-dark) .bp-chipsel select { color: #FFFFFF !important; font-size: 14px !important; font-weight: 600 !important; background: transparent !important; height: 36px !important; padding-right: 22px !important }
+@al:not(.bpx-dark) .bp-chipsel .ms { color: #FFFFFF !important }
+
+/* search boxes */
+@al:not(.bpx-dark) :is(.pjk-search, .bpx-searchwrap, .bpx-csearch, .bp-msearch) { background: #FFFFFF !important; border: 1px solid #E7E4DE !important; box-shadow: none !important; border-radius: var(--al-r) !important }
+@al:not(.bpx-dark) .bpx-searchwrap .bpx-csearch { border: 0 !important }
+@al:not(.bpx-dark) :is(.pjk-search input, .bpx-csearch) { background: transparent !important; font-size: 15px !important; color: #0E1B2E !important }
+
+/* ---------- lists: every item its own card ---------- */
+@al:not(.bpx-dark) .pjl { background: transparent !important; border: 0 !important; box-shadow: none !important; display: flex !important; flex-direction: column !important; gap: 12px !important }
+@al:not(.bpx-dark) .pjl > .mj { background: #FFFFFF !important; border: 0 !important; border-radius: var(--al-r) !important; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) !important; padding: 16px !important; margin: 0 !important }
+@al .mj .mj-r1 b { font-size: 17px !important; font-weight: 650 !important; letter-spacing: -.01em !important }
+@al .mj .mj-r2 small { font-size: 14px !important; color: #6E7380 !important }
+@al .mj .mj-amt { font-size: 17px !important; font-weight: 650 !important }
+@al .mj .mj-bar { height: 6px !important; border-radius: var(--al-p) !important; background: #EEECE7 !important; margin-top: 12px !important; overflow: hidden }
+@al .mj .mj-bar i { border-radius: var(--al-p) !important; background: #16C79A !important }
+@al .mj .mj-pill { border-radius: var(--al-p) !important; font-size: 12px !important; font-weight: 600 !important; padding: 3px 10px !important }
+
+/* leads */
+@al:not(.bpx-dark) :is(.bpx-cwrap, .bpx-ctable.bp-mcards, .bpx-ctable.bp-mcards tbody) { background: transparent !important; border: 0 !important; box-shadow: none !important }
+@al:not(.bpx-dark) .bpx-ctable.bp-mcards tbody { display: flex !important; flex-direction: column !important; gap: 12px !important }
+@al:not(.bpx-dark) .bpx-ctable.bp-mcards tr.bpx-crow-m { background: transparent !important; border: 0 !important; box-shadow: none !important }
+@al:not(.bpx-dark) .bpx-cm { background: #FFFFFF !important; border: 0 !important; border-radius: var(--al-r) !important; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) !important; padding: 14px 14px 14px 16px !important }
+@al .bpx-cm-t b { font-size: 16px !important; font-weight: 650 !important }
+@al:not(.bpx-dark) .bpx-cm-b { width: 40px !important; height: 40px !important; border-radius: 999px !important; background: #FFFFFF !important; border: 1px solid #E7E4DE !important; color: #0E1B2E !important }
+@al .bpx-cm-b .ms { font-size: 19px !important }
+@al .bpx-cm-t span > :first-child:not(i) { border-radius: var(--al-p) !important; font-size: 12px !important; font-weight: 600 !important; padding: 2px 10px !important }
+
+/* ---------- home ---------- */
+/* week strip on the page, picked day in a navy circle */
+@al:not(.bpx-dark) .h6-week { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important }
+@al .h6-wh { padding: 0 2px !important; margin: 0 0 8px !important; align-items: baseline !important }
+@al .h6-wh b, @al .h6-wh span { font-size: 12px !important; font-weight: 650 !important; letter-spacing: .09em !important; text-transform: uppercase !important; color: #6E7380 !important }
+@al .h6-wh { gap: 6px !important }
+@al .h6-wh span::before { content: '·'; margin-right: 6px }
+@al .h6-wh button, @al .h6-sh button { font-size: 14px !important; font-weight: 600 !important; color: #2456D3 !important; background: transparent !important; border: 0 !important; padding: 0 !important; text-transform: none !important; letter-spacing: 0 !important }
+@al .h6-days { gap: 0 !important; margin: 0 0 14px !important; display: grid !important; grid-template-columns: repeat(7, 1fr) !important }
+@al .h6-day { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 4px 0 2px !important; height: auto !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 6px !important; color: #0E1B2E !important }
+@al .h6-day small { font-size: 11px !important; font-weight: 600 !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: #8A8F98 !important }
+@al .h6-day b { width: 40px !important; height: 40px !important; display: grid !important; place-items: center !important; border-radius: 999px !important; font-size: 17px !important; font-weight: 600 !important; color: #0E1B2E !important }
+@al .h6-day.on b { background: #0E1B2E !important; color: #FFFFFF !important }
+@al .h6-day i { width: 5px !important; height: 5px !important; border-radius: 999px !important; background: transparent !important }
+@al .h6-day i.has { background: #16C79A !important }
+@al:not(.bpx-dark) .h6-agenda { background: #FFFFFF !important; border-radius: var(--al-r) !important; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) !important; overflow: hidden }
+@al .h6-ev { padding: 14px 16px !important; border-bottom: 1px solid #F0EEEA !important; background: transparent !important }
+@al .h6-ev:last-child { border-bottom: 0 !important }
+@al .h6-evt { font-size: 13px !important; color: #6E7380 !important; font-weight: 500 !important; min-width: 64px !important }
+@al .h6-free { padding: 14px 16px !important; background: transparent !important }
+@al .h6-free span { color: #6E7380 !important; font-size: 15px !important }
+@al .h6-free button .ms { color: #0E1B2E !important }
+@al:not(.bpx-dark) .h6-free button { background: #16C79A !important; color: #0E1B2E !important; border: 0 !important; border-radius: var(--al-p) !important; height: 36px !important; padding: 0 16px 0 12px !important; font-weight: 600 !important; font-size: 14px !important }
+
+/* quick actions: four even tiles, small mint icon */
+@al .h6-acts { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 10px !important }
+@al:not(.bpx-dark) .h6-act { background: #FFFFFF !important; border-radius: var(--al-r) !important; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) !important; padding: 14px 4px 12px !important; height: auto !important; gap: 8px !important; font-size: 13px !important; font-weight: 600 !important; color: #0E1B2E !important }
+@al:not(.bpx-dark) .h6-act .h6-ai, @al:not(.bpx-dark).bp-m #bpxViewArea .h6-act.pri .h6-ai { width: 40px !important; height: 40px !important; border-radius: var(--al-ri) !important; background: #E4F6EF !important; border: 0 !important; box-shadow: none !important; color: #0F8A6C !important }
+@al:not(.bpx-dark) .h6-act .h6-ai .ms { font-size: 21px !important; color: #0F8A6C !important }
+
+/* section labels */
+@al .h6-sh { align-items: baseline !important; margin: 0 2px 10px !important }
+@al .h6-sh b { font-size: 12px !important; font-weight: 650 !important; letter-spacing: .09em !important; text-transform: uppercase !important; color: #6E7380 !important }
+@al .h6-sh > span { font-size: 12px !important; color: #6E7380 !important; background: transparent !important; padding: 0 !important }
+
+/* tiles and job cards */
+@al:not(.bpx-dark) :is(.h6-tile, .h6-job) { background: #FFFFFF !important; border: 0 !important; border-radius: var(--al-r) !important; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) !important }
+@al .h6-jobs { display: flex !important; flex-direction: column !important; gap: 12px !important }
+@al .h6-job { padding: 16px !important; margin: 0 !important }
+@al .h6-jb b { font-size: 17px !important; font-weight: 650 !important }
+@al .h6-bar { height: 6px !important; border-radius: var(--al-p) !important; background: #EEECE7 !important; overflow: hidden }
+@al .h6-bar i { background: #16C79A !important; border-radius: var(--al-p) !important }
+@al .h6-ti { border-radius: var(--al-ri) !important }
+
+/* ---------- bottom tab bar ---------- */
+@al:not(.bpx-dark) #bpTabbar { background: #FFFFFF !important; border-top: 1px solid #ECEAE5 !important; box-shadow: none !important }
+@al #bpTabbar .bp-slide { display: none !important }
+@al #bpTabbar .bp-tab { background: transparent !important; color: #8A8F98 !important }
+@al #bpTabbar .bp-tab :is(.bp-tab-i, .bp-tab-l) { background: transparent !important; color: inherit !important }
+@al #bpTabbar .bp-tab-l { font-size: 11px !important; font-weight: 600 !important }
+@al:not(.bpx-dark) #bpTabbar .bp-tab.on { color: #0E1B2E !important }
+@al #bpTabbar .bp-tab.on svg { stroke-width: 2.2 }
+
+/* ---------- iPad in the app layout: the sidebar is a drawer, the page a centered column ---------- */
+@al .bpx-app.on { grid-template-columns: minmax(0, 1fr) !important }
+@al .bpx-side { position: fixed !important; left: 0; top: 0; bottom: 0; z-index: 40; width: min(300px, 86vw); transform: translateX(-102%); transition: transform 200ms cubic-bezier(.2,0,0,1); height: 100% }
+@al .hl-drawer .bpx-side { transform: none; box-shadow: 0 0 40px rgba(14,27,46,.35) !important }
+@al .hl-drawer .hl-scrim { display: block; position: fixed; inset: 0; z-index: 39; background: rgba(16,24,40,.5) }
+@al .hl-burger { display: grid !important }
+html.bp-tab @al :is(#hlTop, #bpLTitle, #hlTabs, #bpxViewArea, #bpTabbar) { padding-left: max(16px, calc((100% - 720px) / 2)) !important; padding-right: max(16px, calc((100% - 720px) / 2)) !important }

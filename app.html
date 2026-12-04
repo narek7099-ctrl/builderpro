@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#F5F3EE);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#E4E1DB);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261204-it1">
-<link rel="stylesheet" href="site/present.css?v=20261204-it1">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261204-it1"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261204-applook3">
+<link rel="stylesheet" href="site/present.css?v=20261204-applook3">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261204-applook3"}}</script>
 
 
 <style id="bpi-icons">
@@ -13535,7 +13535,7 @@ function bpSettings(){
         +row('Text size','Compact fits more on the screen. Larger is the old size.',(function(){ var cur='compact'; try{cur=localStorage.getItem('bpTextSize')==='large'?'large':'compact';}catch(e){}
             return '<div class="bpx-jobtabs" id="bpx-text-seg">'+[['compact','Compact'],['large','Larger']].map(function(o2){
               return '<button type="button" class="bpx-jt'+(cur===o2[0]?' on':'')+'" onclick="bpTypeSet(\'size\',\''+o2[0]+'\',this)">'+o2[1]+'</button>'; }).join('')+'</div>'; })())
-        +row('Corners','Sharp is the new look. Rounded is the old one.',(function(){ var cur='sharp'; try{cur=localStorage.getItem('bpCorners')==='round'?'round':'sharp';}catch(e){}
+        +row('Corners on the computer','The phone and iPad app is always rounded.',(function(){ var cur='sharp'; try{cur=localStorage.getItem('bpCorners')==='round'?'round':'sharp';}catch(e){}
             return '<div class="bpx-jobtabs" id="bpx-corner-seg">'+[['sharp','Sharp'],['round','Rounded']].map(function(o2){
               return '<button type="button" class="bpx-jt'+(cur===o2[0]?' on':'')+'" onclick="bpTypeSet(\'corners\',\''+o2[0]+'\',this)">'+o2[1]+'</button>'; }).join('')+'</div>'; })())
         +row('Font','Inter Tight is BuilderPro\'s font. Phone font is San Francisco on an iPhone.',(function(){ var cur='geist'; try{cur=localStorage.getItem('bpFont')||'geist';}catch(e){}
@@ -15578,14 +15578,19 @@ window.bpRepCopy=function(text,btn){
 </body>
 <!--app-only-->
 <script>/* text size and font chosen in Settings → Appearance (portal/type.css) */
-(function(){try{var d=document.documentElement,z=localStorage.getItem('bpTextSize'),f=localStorage.getItem('bpFont');if(z==='large')d.setAttribute('data-bptext','large');if(f==='inter'||f==='system')d.setAttribute('data-bpfont',f);if(localStorage.getItem('bpCorners')==='round')d.setAttribute('data-bpcorner','round');}catch(e){}})();
+/* the app layout (bottom tabs, one centered column) runs on phones and tablets (owner, 2026-12-04, after Base44:
+   "it feels more like an app"); it is always rounded. Settings -> Appearance -> Corners is for the computer. */
+(function(){var ua=navigator.userAgent||'';window.bpIsTablet=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)||(/Android/.test(ua)&&!/Mobile/.test(ua));
+window.bpAppLayout=function(){return !!window.bpIsTablet||!!(window.matchMedia&&matchMedia('(max-width: 760px)').matches);};
+window.bpCornersPaint=function(){var d=document.documentElement,r=false;try{r=localStorage.getItem('bpCorners')==='round';}catch(e){}if(r||bpAppLayout())d.setAttribute('data-bpcorner','round');else d.removeAttribute('data-bpcorner');};})();
+(function(){try{var d=document.documentElement,z=localStorage.getItem('bpTextSize'),f=localStorage.getItem('bpFont');if(z==='large')d.setAttribute('data-bptext','large');if(f==='inter'||f==='system')d.setAttribute('data-bpfont',f);}catch(e){}bpCornersPaint();})();
 window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corners')try{localStorage.setItem(k==='size'?'bpTextSize':'bpFont',v);}catch(e){}
-  if(k==='corners'){if(v==='round')d.setAttribute('data-bpcorner','round');else d.removeAttribute('data-bpcorner');try{localStorage.setItem('bpCorners',v);}catch(e){}}
+  if(k==='corners'){try{localStorage.setItem('bpCorners',v);}catch(e){}bpCornersPaint();}
   else if(k==='size'){if(v==='large')d.setAttribute('data-bptext','large');else d.removeAttribute('data-bptext');}
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=108e0ea153" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=11b5b7678d" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261202p1"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15645,23 +15650,24 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/qr.js?v=20261001a"></script>
 <script src="portal/tools-share.js?v=20261114a"></script>
 <script src="portal/calclaunch.js?v=20261203c1"></script>
-<script src="portal/corners-rt.js?v=20261201r1"></script>
+<script src="portal/corners-rt.js?v=20261204al1"></script>
+<script src="portal/tablet.js?v=20261204a2"></script>
 <script src="portal/expchoose.js?v=20261130x1"></script>
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261204-it1"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261204-it1"></script>
-<script src="site/vendor/SplitText.min.js?v=20261204-it1"></script>
-<script src="site/site.js?v=20261204-it1"></script>
-<script src="site/present.js?v=20261204-it1"></script>
+<script src="site/vendor/gsap.min.js?v=20261204-applook3"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261204-applook3"></script>
+<script src="site/vendor/SplitText.min.js?v=20261204-applook3"></script>
+<script src="site/site.js?v=20261204-applook3"></script>
+<script src="site/present.js?v=20261204-applook3"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
 <script src="portal/slidetabs.js?v=20261117a"></script>
 <script src="portal/motion.js?v=20261118f"></script>
 <script src="portal/shell.js?v=20261202m1"></script>
-<script src="portal/mobile.js?v=20261204n2"></script>
+<script src="portal/mobile.js?v=20261204al1"></script>
 <script src="portal/appfeel.js?v=20261126m6"></script>
 <script src="portal/calday.js?v=20261126c3c1"></script>
 <script src="portal/filming.js?v=20261201t1"></script>
