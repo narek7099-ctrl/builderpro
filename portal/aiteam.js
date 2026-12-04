@@ -97,6 +97,7 @@
       '.ai-see{display:flex;gap:6px;align-items:flex-start;justify-content:center;max-width:520px;margin:10px auto 0;font-size:12.5px;line-height:1.45;color:var(--mu,#788493);text-align:left}.ai-see .ms{font-size:16px;margin-top:1px}',
       '.ai-pick{position:relative;padding-right:30px}.ai-pick select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;padding:0;margin:0;outline:0}.ai-pick select option{color:#0b1526;background:#fff}.ai-pick .ai-pick-dn{position:absolute;right:9px;top:50%;translate:0 -50%;font-size:18px;pointer-events:none}',
       '.ai-tab .n{background:#0970F7;color:#fff;border-radius:9px;font-size:11px;padding:0 6px}',
+      '.ai-gon{margin-left:4px;background:#0970F7;color:#fff;border-radius:9px;font-size:11px;line-height:16px;padding:0 6px}',
       /* the tab bar as one switch, like the other switches in the app */
       '#bpx#bpx#bpx#bpx#bpx#bpx .ai-seg{display:inline-flex;align-items:center;gap:2px;flex:none;padding:4px;border-radius:10px;background:#eef1f5}',
       '#bpx#bpx#bpx#bpx#bpx#bpx .ai-seg .ai-tab{border:0 !important;background:transparent !important;box-shadow:none !important;color:#4a5668 !important;padding:7px 12px !important;border-radius:7px;font-size:13.5px;font-weight:550;translate:none !important}',
@@ -467,12 +468,20 @@
       + '<text x="' + cx + '" y="' + (cy + R + 20) + '" text-anchor="middle" style="font-family:inherit;font-size:' + (small ? 15 : 14) + 'px;font-weight:700;fill:var(--ink)">' + esc(AG[k].n) + '</text></g>';
     return '<g class="aim-in">' + links + dots + nodes + '</g>' + me;
   }
+  /* what used to be on the top bar: the task board, what's waiting for you, and the CEO's briefing */
+  function goLinks() {
+    var st = A.st || {}, ntk = st.tasks ? Object.keys(st.tasks).reduce(function (n, k) { return n + st.tasks[k].open + st.tasks[k].doing + st.tasks[k].blocked; }, 0) : 0;
+    var b = function (t, ic, label, n) { return '<button type="button" class="aim-btn" onclick="bpAiGo(\'' + t + '\')"><span class="ms">' + ic + '</span><span class="t2">' + label + '</span>' + (n ? '<span class="ai-gon">' + n + '</span>' : '') + '</button>'; };
+    return b('tasks', 'checklist', 'Tasks', ntk) + b('wait', 'task_alt', 'Waiting for you', st.pending || 0) + (ceoOn() ? b('ceo', 'insights', 'Briefing', 0) : '');
+  }
+  window.bpAiGo = function (t) { A.tab = t; draw(); };
   function mapHtml() {
     var f = !!A.focus, k = A.sel;
     return '<div class="aim-bar">' + (f ? '<button type="button" class="aim-btn" data-team="1"><span class="ms">arrow_back</span>Whole team</button><span class="aim-crumb">Team <span class="ms" style="font-size:15px">chevron_right</span><b>' + esc(AG[k].n) + '</b></span>'
       + '<span style="flex:1"></span><button type="button" class="aim-btn aim-pri" data-chat="1"><span class="ms">chat</span><span class="t2">Chat with ' + esc(AG[k].n) + '</span></button><button type="button" class="aim-btn" data-give="1"><span class="ms">add_task</span><span class="t2">Task</span></button>'
       + '<button type="button" class="aim-btn" data-step="-1" aria-label="Previous"><span class="ms">chevron_left</span></button><button type="button" class="aim-btn" data-step="1" aria-label="Next"><span class="ms">chevron_right</span></button>'
       : '<span class="aim-crumb"><b>Your team</b><span class="t">&nbsp;· tap anyone to see what they work from</span></span><span style="flex:1"></span>'
+        + goLinks()
         + '<label class="aim-q"><span class="ms">search</span><input id="aimQ" placeholder="Search your team" value="' + esc(A.q || '') + '" autocomplete="off"></label>') + '</div>'
       + '<svg id="aimSvg" aria-label="' + (f ? 'What ' + esc(AG[k].n) + ' is connected to' : 'Your AI team') + '"></svg>'
       + '<div class="aim-leg">' + (f ? '<span><i style="background:#006fff"></i>Tools</span><span><i style="background:#7fb0ff"></i>Pages it reads</span><span><i style="background:#16C79A"></i>The web</span>'
@@ -604,15 +613,11 @@
     /* Your team first, then the AI CEO, then each assistant */
     if (!on) return '<div class="ai-seg"><button class="ai-tab' + (A.tab !== 'ceo' ? ' on' : '') + '" data-pitch="1"><span class="ms">diversity_3</span>AI Team</button>' + ceo + '</div>';
     var ntk = st.tasks ? Object.keys(st.tasks).reduce(function (s, k) { return s + st.tasks[k].open + st.tasks[k].doing + st.tasks[k].blocked; }, 0) : 0;
-    /* one switch (2026-12-03): the tabs sit together in a grey bar, the chosen one white */
+    /* the bar (owner, 2026-12-04): "only your team and all the AI chats, nothing else".
+       Tasks, Waiting for you and the Briefing moved onto the Your team page (mapHtml). */
     return '<div class="ai-seg"><button class="ai-tab' + (A.tab === 'board' || A.tab === 'map' ? ' on' : '') + '" data-board="1"><span class="ms">account_tree</span>Your team</button>'
-      + '<button class="ai-tab' + (A.tab === 'tasks' ? ' on' : '') + '" data-tasks="1"><span class="ms">checklist</span>Tasks' + (ntk ? '<span class="n">' + ntk + '</span>' : '') + '</button>' + ceo
-      /* the assistants share one picker, so the row fits on any screen */
-      + '<label class="ai-tab ai-pick' + (A.tab === 'chat' ? ' on' : '') + '"><span class="ms">' + (A.tab === 'chat' && AG[A.agent] ? AG[A.agent].ic : 'forum') + '</span>'
-      + '<select data-agsel aria-label="Talk to an assistant">' + (A.tab === 'chat' ? '' : '<option value="" selected disabled>Talk to…</option>')
-      + SHOWN().map(function (k) { return '<option value="' + k + '"' + (A.tab === 'chat' && A.agent === k ? ' selected' : '') + '>' + AG[k].n + '</option>'; }).join('')
-      + '</select><span class="ms ai-pick-dn">expand_more</span></label>'
-      + '<button class="ai-tab' + (A.tab === 'wait' ? ' on' : '') + '" data-wait="1"><span class="ms">task_alt</span>Waiting for you' + (st.pending ? '<span class="n">' + st.pending + '</span>' : '') + '</button></div>'
+      + SHOWN().map(function (k) { return '<button class="ai-tab' + (A.tab === 'chat' && A.agent === k ? ' on' : '') + '" data-ag="' + k + '"><span class="ms">' + AG[k].ic + '</span>' + esc(AG[k].n) + '</button>'; }).join('')
+      + '</div>'
       + '<span class="ai-use" title="Messages you sent this month">' + st.used + ' of ' + st.cap + ' messages<i><b style="width:' + pct + '%"></b></i></span>';
   }
   function wire() {
@@ -621,7 +626,8 @@
     var p = a.querySelector('[data-pitch]'); if (p) p.onclick = function () { A.tab = 'pitch'; draw(); };
     a.querySelectorAll('[data-ag]').forEach(function (b) { b.onclick = function () { A.tab = 'chat'; A.agent = b.getAttribute('data-ag'); A.thread = null; draw(); }; });
     var top = a.querySelector('.ai-top'), cur = top && top.querySelector('.ai-tab.on');
-    if (cur && top.scrollWidth > top.clientWidth) top.scrollLeft = Math.max(0, cur.offsetLeft - 12);
+    /* bring the chosen tab into view (measured on screen: the tabs sit inside the .ai-seg box) */
+    if (cur && top.scrollWidth > top.clientWidth) { var x = cur.getBoundingClientRect().left - top.getBoundingClientRect().left + top.scrollLeft; top.scrollLeft = x + cur.offsetWidth > top.clientWidth ? Math.max(0, x - 12) : 0; }
     var sel = a.querySelector('[data-agsel]'); if (sel) sel.onchange = function () { if (!sel.value) return; A.tab = 'chat'; A.agent = sel.value; A.thread = null; draw(); };
     var w = a.querySelector('[data-wait]'); if (w) w.onclick = function () { A.tab = 'wait'; draw(); };
     var bd = a.querySelector('[data-board]'); if (bd) bd.onclick = function () { A.tab = 'board'; draw(); };

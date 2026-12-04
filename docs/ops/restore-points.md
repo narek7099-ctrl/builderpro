@@ -599,3 +599,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-03 navigation side bars slightly rounded: restore to df2912c
 - 2026-12-03 Ask AI rounded, AI Team tab switch, Lisa settings card + one tab row, Calculators list: restore to 06e21c5
 - 2026-12-03 Automations back to Settings: restore to 530afd1
+- 2026-12-04 AI Team bar = team + chats; calendar Add something offers 3 choices: restore to fa3935e
