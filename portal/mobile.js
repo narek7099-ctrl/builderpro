@@ -47,7 +47,10 @@
     /* owner: the big + in the middle makes anything new; everything else is under the avatar (top right) */
     /* Leads is a tab because new customers are the money; Calendar is one tap from Home (Today card, Apps) */
     /* 2026-11-26: five plain tabs like a native app; "More" opens every section, the + is in the top bar */
-    owner: [['home', 'Home', 'home', 'dashboard'], ['leads', 'Leads', 'leads', 'contacts'], ['projects', 'Jobs', 'projects', 'activejobs'], ['inbox', 'Inbox', 'convos', 'messaging'], ['apps', 'More', 'apps', null]],
+    /* 2026-12-04 (owner's pick, "by the day"): what a contractor opens most, left to right.
+       Customers text all day (Inbox), the calendar says where to be, Jobs is the work itself;
+       Leads and money are in More, in the order a job runs. */
+    owner: [['home', 'Home', 'home', 'dashboard'], ['inbox', 'Inbox', 'convos', 'messaging'], ['calendar', 'Calendar', 'calendar', 'calendar'], ['projects', 'Jobs', 'projects', 'activejobs'], ['apps', 'More', 'apps', null]],
     crew: [['home', 'Today', 'home', 'crewdash'], ['projects', 'Jobs', 'projects', 'crewprojects'], ['msgs', 'Messages', 'convos', 'crewmsgs'], ['apps', 'Me', 'user', null]],
     sub: [['jobs', 'Jobs', 'projects', 'subjobs'], ['inv', 'Invoices', 'inv', 'subinvoices'], ['chg', 'Changes', 'page', 'subchanges'], ['msgs', 'Messages', 'convos', 'crewmsgs'], ['apps', 'More', 'dots', null]]
   };
@@ -59,7 +62,7 @@
       var g = window.bpNavGroupOf ? bpNavGroupOf(v) : null;
       if (g === 'convos') return 'inbox';
       if (g === 'projects') return 'projects';
-      if (g === 'leads' || v === 'closedeals') return 'leads';
+      if (v === 'calendar' || g === 'calendar') return 'calendar';
       return 'apps';   /* everything else is reached through More */
     }
     if (r === 'crew' && v === 'crewclock') return 'home';   /* the time clock belongs to the Today tab */
@@ -171,12 +174,19 @@
     if ($('bpApps')) return M.appsClose();
     var r = role(), grid = '', more = '';
     if (r === 'owner') {
-      (window.BP_NAV || []).forEach(function (g) {
+      /* More, in the order a job runs (2026-12-04): find it, price it, buy for it, staff it, the books, help */
+      var byId = {}; (window.BP_NAV || []).forEach(function (g) { byId[g.id] = g; });
+      var group = function (id, label, ic) {
+        var g = byId[id]; if (!g) return;
         var ks = g.kids ? g.kids.filter(function (k) { return allows(k[0]); }) : null;
-        if (g.id === 'dashboard' || (ks ? !ks.length : !allows(g.id))) return;
+        if (ks ? !ks.length : !allows(g.id)) return;
         var lk = ks ? ks.every(function (k) { return locked(k[0]); }) : locked(g.id);
-        grid += tile(g.ico || g.id, g.id === 'projects' ? 'Jobs' : g.l, "bpMobile.go('" + g.id + "')", { lock: lk });
-      });
+        grid += tile(ic || g.ico || g.id, label || g.l, "bpMobile.go('" + g.id + "')", { lock: lk });
+      };
+      group('leads', 'Leads');
+      if (allows('estimates')) grid += tile('inv', 'Estimates & invoices', "bpMobile.nav('estimates')", { lock: locked('estimates') });
+      group('supply'); group('people', 'Employees'); group('finances'); group('aiteam');
+      if (window.BP_MARKETING_ON !== false) group('marketing');
       if (allows('settings')) grid += tile('settings', 'Settings', "bpMobile.nav('settings')");
       more = '<button type="button" class="bp-sheet-row" onclick="bpMobile.appsClose();bpShell.ai()">' + ico('spark') + '<span>Ask ' + esc(window.BP_AI_NAME || 'Lisa') + ', your assistant</span></button>'
         + '<button type="button" class="bp-sheet-row" onclick="bpMobile.appsClose();bpShell.palette()">' + ico('search') + '<span>Search everything</span></button>';
