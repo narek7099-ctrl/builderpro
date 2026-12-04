@@ -137,11 +137,14 @@
   function news() { var day = Date.now() - 864e5; return N.items.filter(function (n) { return !n.read_at && !QUIET[n.kind] && !(TODAY_ONLY[n.kind] && Date.parse(n.created_at) < day); }).length; }
   function badge() {
     var n = $('hlBellN'); if (!n) return;
-    var c = news();
+    var c = news() + conns().length;
     n.textContent = c > 9 ? '9+' : String(c); n.hidden = !c;
     var b = $('hlBell'); if (b) b.setAttribute('aria-label', c ? 'Notifications, ' + c + ' unread' : 'Notifications');
   }
   function paint() { badge(); var m = openPanel(); if (m) fill(m); }
+  N.paint = paint;
+  /* connection problems (Google Calendar signed out or not syncing): portal/gcal.js */
+  function conns() { try { return (!crew() && !sub() && window.bpConnWarnings) ? bpConnWarnings() : []; } catch (e) { return []; } }
 
   /* ---------- panel ---------- */
   function openPanel() { var m = document.querySelector('.hl-menu.nt-menu'); return m && m.parentNode ? m : null; }
@@ -172,6 +175,10 @@
     var h = '';
     if (today.length) h += '<div class="nt-lab">Today</div>' + today.map(row).join('');
     if (earlier.length) h += '<div class="nt-lab">Earlier</div>' + earlier.map(row).join('');
+    var cw = conns();
+    if (cw.length) h = '<div class="nt-lab">Connections</div>' + cw.map(function (w) {
+      return '<button type="button" role="menuitem" class="nt-it unread hi" onclick="' + esc(w.go) + '"><span class="nt-ic kn">' + svg('alert') + '</span><span class="nt-tx"><b>' + esc(w.t) + '</b><small>' + esc(w.s) + '</small></span><span class="nt-meta"><i class="nt-dot" aria-label="Needs you"></i></span></button>';
+    }).join('') + h;
     var f = feed();
     if (f.needs.length) {
       h += '<div class="nt-lab">Needs you</div>' + f.needs.slice(0, 6).map(function (r, i) {
