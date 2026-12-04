@@ -24,7 +24,7 @@
   var esc = function (s) { return window.bpEsc ? bpEsc(s) : String(s == null ? '' : s); };
   var mq = window.matchMedia ? window.matchMedia('(max-width: 760px)') : { matches: false };
   var M = window.bpMobile = {};
-  M.on = function () { return !!mq.matches; };
+  M.on = function () { return !!mq.matches || !!window.bpIsTablet; };   /* tablets get the app layout too (2026-12-04) */
 
   function S() { return window.bpShell || {}; }
   function ico(k) { return S().ico ? S().ico(k) : ''; }
@@ -816,7 +816,7 @@
     if (mv && M.on() && !/viewport-fit/.test(mv.content)) mv.content = mv.content + ', viewport-fit=cover';
     var dark = !!($('bpx') && $('bpx').classList.contains('bpx-dark'));
     var tc = document.querySelector('meta[name="theme-color"]');
-    if (tc && M.on()) tc.content = dark ? '#101216' : '#ffffff';
+    if (tc && M.on()) tc.content = dark ? '#101216' : '#F4F3F0';
   }
   if (window.visualViewport) {
     var kbT = 0;
@@ -835,7 +835,7 @@
   /* ----------------------------------------------------------- hooks --- */
   function apply() {
     var x = $('bpx'); if (!x) return;
-    x.classList.toggle('bp-m', M.on());
+    x.classList.toggle('bp-m', M.on()); if (window.bpCornersPaint) bpCornersPaint();
     if (!M.on()) { M.appsClose(); x.classList.remove('bp-m-home'); }
     paintTabs(); paintTop(); watch(); tidy(); deviceFit();
   }
