@@ -21,7 +21,18 @@
       : s.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + ', ' + s.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
   };
 
-  G.status = function () { if (!live()) return Promise.resolve(null); return Promise.resolve(api('status')).then(function (s) { G.st = s && s.ok ? s : null; return G.st; }, function () { return null; }); };
+  G.status = function () { if (!live()) return Promise.resolve(null); return Promise.resolve(api('status')).then(function (s) { G.st = s && s.ok ? s : null; ring(); return G.st; }, function () { return null; }); };
+  /* connection problems live in the notifications (bell), not on the calendar page (owner, 2026-12-04) */
+  window.bpConnWarnings = function () {
+    var s = G.st, out = [];
+    if (!s || !s.configured) return out;
+    if (!s.connected && s.reconnect) out.push({ t: 'Google Calendar signed out', s: 'Google signed BuilderPro out. Connect again to keep your calendars in step.', go: 'bpGcalConnect()' });
+    else if (s.connected && s.error) out.push({ t: 'Google Calendar isn’t syncing', s: String(s.error), go: 'bpGcalSync()' });
+    return out;
+  };
+  function ring() { try { if (window.bpNotify && bpNotify.paint) bpNotify.paint(); } catch (e) {} }
+  /* check once after the app opens, so the bell knows from any page */
+  setTimeout(function boot(n) { if (live()) G.status(); else if ((n || 0) < 10) setTimeout(function () { boot((n || 0) + 1); }, 3000); }, 4000);
   G.load = function () {
     if (!live()) return Promise.resolve();
     var from = new Date(Date.now() - 40 * 864e5).toISOString();
@@ -65,6 +76,7 @@
     if (!s || !s.configured) { el.hidden = true; return; }
     el.hidden = false;
     var head = '<div class="cal-side-h"><b><span class="ms gc-ic">calendar_month</span> Google Calendar</b>' + (s.connected ? '<span class="bpx-badge gc-ok">Connected</span>' : '') + '</div>';
+    if (!s.connected && s.reconnect) { el.hidden = true; return; }   /* the warning is in the notifications */
     if (!s.connected) {
       el.innerHTML = head + '<div class="bpx-mut gc-p">' + (s.reconnect ? 'Google signed BuilderPro out. Connect again to keep your calendars in step.'
         : 'See your personal events here so ' + esc(window.BP_AI_NAME || 'Lisa') + ' never books over them, and get your BuilderPro schedule on your phone’s calendar.') + '</div>'
@@ -77,7 +89,7 @@
     /* connected, nothing waiting, no error: shrink to a slim chip; Manage opens it */
     if (window.bpCalConnSeen) bpCalConnSeen();
     /* connected, nothing waiting, no error: out of sight; the calendar's link button opens it */
-    if (!ask.length && !s.error && !G.open) { el.hidden = true; return; }
+    if (!ask.length && !G.open) { el.hidden = true; return; }   /* a sync error is in the notifications */
     el.innerHTML = head
       + '<div class="bpx-mut gc-p">' + esc(s.email || 'Your Google account') + (ago == null ? '' : ' · synced ' + (ago < 1 ? 'just now' : ago + ' min ago')) + '</div>'
       + (s.error ? '<div class="gc-err">' + esc(s.error) + '</div>' : '')

@@ -6,12 +6,12 @@
    the biggest pieces down a step; "Larger" in Settings -> Appearance puts
    the old sizes back (html[data-bptext=large] turns these rules off).
 
-   Font: IBM Plex Sans everywhere in the app since 2026-12-04 (was Geist, the website's font)
+   Font: Inter Tight everywhere in the app since 2026-12-04 (IBM Plex Sans for an hour before) (was Geist, the website's font)
    (the computer was on Inter, the phone on the system font). Inter and
    the phone's own font stay as choices (html[data-bpfont]).
    "@top" is expanded in site/assemble.py; one more #bpx wins over m6.css.
    ================================================================== */
-html:not([data-bpfont]) @top#bpx,html:not([data-bpfont]) @top#bpx.bp-m{--sans:'IBM Plex Sans','Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif !important}
+html:not([data-bpfont]) @top#bpx,html:not([data-bpfont]) @top#bpx.bp-m{--sans:'Inter Tight','Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif !important}
 html[data-bpfont=inter] @top#bpx,html[data-bpfont=inter] @top#bpx.bp-m{--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif !important}
 html[data-bpfont=system] @top#bpx,html[data-bpfont=system] @top#bpx.bp-m{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif !important}
 
@@ -64,12 +64,12 @@ html:not([data-bptext=large]) @top#bpx:not(.bp-m) .pjs-stat b{font-size:17px !im
 html:not([data-bptext=large]) @top#bpx:not(.bp-m) .hr6-tile b{font-size:21px !important}
 html:not([data-bptext=large]) @top#bpx:not(.bp-m) .hr6-bt b,html:not([data-bptext=large]) @top#bpx:not(.bp-m) .pp6-amt b{font-size:18px !important}
 
-/* ---------- the signature font (2026-11-29; IBM Plex Sans since 2026-12-04, owner: "serious and professional") ----------
+/* ---------- the signature font (2026-11-29; Inter Tight since 2026-12-04, owner: "serious and professional", then "sharper") ----------
    Archivo, set a little wide, for page titles, section headings and the big
    numbers in the contractor, crew and sub apps; everything you read in a
    sentence stays in Geist. Homeowner pages (#bpSign) keep their own type.
    Loaded in app.html (Google Fonts, Archivo with its width axis). */
-@top#bpx{--sig:'IBM Plex Sans','Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+@top#bpx{--sig:'Inter Tight','Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 @top#bpx :is(h1,h2,h3,.hl-ttl,#bpxVtitle,.bp-ltitle h2,.db-greet,.h6-hi h1,.cal-month,.st-head h2,.cq-hd-t h2,.pjs-title,.pjs-hero h2,.bpc-t,.bpx-ptitle,.h6-wh b,.h6-sh b,.hr6-bt b,.cr6-t b,
-  .db-kv,.hl-mv,.hl-kv,.d4-big,.bpx-stat .val,.h6-big,.hr6-tile b,.pjs-stat b,.pp6-amt b,.cq-t b,.cq-runt b){font-family:var(--sig) !important;font-stretch:100% !important;letter-spacing:-.015em !important}
+  .db-kv,.hl-mv,.hl-kv,.d4-big,.bpx-stat .val,.h6-big,.hr6-tile b,.pjs-stat b,.pp6-amt b,.cq-t b,.cq-runt b){font-family:var(--sig) !important;font-stretch:100% !important;letter-spacing:-.02em !important}
 @top#bpx :is(.db-kv,.hl-mv,.hl-kv,.d4-big,.bpx-stat .val,.h6-big,.hr6-tile b,.pjs-stat b,.pp6-amt b){font-variant-numeric:tabular-nums !important;font-weight:700 !important}
