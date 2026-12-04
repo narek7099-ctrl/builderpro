@@ -110,17 +110,17 @@
   };
   I.file = function (inp) {
     var f = inp.files && inp.files[0], msg = $('bpx-mmsg'); if (!f) return;
-    if (f.size > 10 * 1024 * 1024) { msg.style.color = '#dc2626'; msg.textContent = 'That file is over 10 MB. Split it into smaller files and import each.'; return; }
+    if (f.size > 10 * 1024 * 1024) { msg.style.color = '#B54A3C'; msg.textContent = 'That file is over 10 MB. Split it into smaller files and import each.'; return; }
     var rd = new FileReader();
     rd.onload = function () {
       var all = parse(rd.result);
-      if (all.length < 2) { msg.style.color = '#dc2626'; msg.textContent = 'That file has no rows under the column headings.'; return; }
+      if (all.length < 2) { msg.style.color = '#B54A3C'; msg.textContent = 'That file has no rows under the column headings.'; return; }
       I.head = all[0]; I.rows = all.slice(1, MAX + 1); I.map = guess(I.head);
       msg.textContent = all.length - 1 > MAX ? 'Only the first ' + MAX + ' rows are imported at a time.' : '';
       msg.style.color = '';
       draw();
     };
-    rd.onerror = function () { msg.style.color = '#dc2626'; msg.textContent = 'Could not read that file.'; };
+    rd.onerror = function () { msg.style.color = '#B54A3C'; msg.textContent = 'Could not read that file.'; };
     rd.readAsText(f);
   };
   I.set = function (k, v) { I.map[k] = v === '' ? undefined : +v; draw(); };
@@ -134,8 +134,8 @@
       + shown.map(function (k) { var f = FIELDS.filter(function (x) { return x[0] === k; })[0]; return '<span>' + f[1] + '</span><select style="margin:0" onchange="bpImport.set(\'' + k + '\',this.value)">' + opts(k) + '</select>'; }).join('')
       + '</div>'
       + '<div style="margin:12px 0 4px;font-size:13px;color:var(--mu,#5b6678)">City, state, ZIP, company and tags are picked up too when the file has them.</div>'
-      + (ex.length ? '<div style="margin-top:10px;border:1px solid var(--line,#e5e8ef);border-radius:10px;font-size:13px">' + ex.map(function (c) {
-          return '<div style="padding:8px 12px;border-bottom:1px solid var(--line,#e5e8ef)"><b>' + esc(c.name) + '</b><div style="color:var(--mu,#5b6678)">' + esc([c.phone, c.email].filter(Boolean).join(' · ') || 'No phone or email') + '</div></div>';
+      + (ex.length ? '<div style="margin-top:10px;border:1px solid var(--line,#EDEBE7);border-radius:10px;font-size:13px">' + ex.map(function (c) {
+          return '<div style="padding:8px 12px;border-bottom:1px solid var(--line,#EDEBE7)"><b>' + esc(c.name) + '</b><div style="color:var(--mu,#5b6678)">' + esc([c.phone, c.email].filter(Boolean).join(' · ') || 'No phone or email') + '</div></div>';
         }).join('') + '</div>' : '')
       + '<p style="font-size:13.5px;margin:12px 0 0"><b>' + p.add.length + ' new ' + (p.add.length === 1 ? 'contact' : 'contacts') + '</b> to import'
       + (p.dupe ? ' &middot; ' + p.dupe + ' already in Contacts' : '') + (p.empty ? ' &middot; ' + p.empty + ' empty rows' : '') + ' (skipped).</p>'
@@ -145,7 +145,7 @@
   I.go = async function () {
     var b = $('bpx-savebtn'), msg = $('bpx-mmsg'), p = plan();
     if (!p.add.length) return;
-    if (!(window.BP_LIVE && window.BP_SB)) { msg.style.color = '#dc2626'; msg.textContent = 'Importing works on live accounts.'; return; }
+    if (!(window.BP_LIVE && window.BP_SB)) { msg.style.color = '#B54A3C'; msg.textContent = 'Importing works on live accounts.'; return; }
     var owner = window.bpOwnerId ? bpOwnerId() : null, done = 0, left = -1;
     b.disabled = true;
     /* Free keeps 30 contacts: import what fits and say how many were left out */
@@ -153,7 +153,7 @@
       var cap = (window.BP_FREE && BP_FREE.contacts) || 30, q = BP_SB.from('contacts').select('id', { count: 'exact', head: true });
       var cnt = await (owner ? q.eq('owner', owner) : q);
       var room = Math.max(0, cap - ((cnt && cnt.count) || 0));
-      if (!room) { b.disabled = false; if (window.bpFreeLimit) { if (window.bpCloseModal) bpCloseModal(); bpFreeLimit('contacts'); } else { msg.style.color = '#dc2626'; msg.textContent = 'The Free plan keeps up to ' + cap + ' contacts.'; } return; }
+      if (!room) { b.disabled = false; if (window.bpFreeLimit) { if (window.bpCloseModal) bpCloseModal(); bpFreeLimit('contacts'); } else { msg.style.color = '#B54A3C'; msg.textContent = 'The Free plan keeps up to ' + cap + ' contacts.'; } return; }
       if (p.add.length > room) { left = p.add.length - room; p = { add: p.add.slice(0, room) }; }
     }
     for (var i = 0; i < p.add.length; i += 200) {
@@ -161,7 +161,7 @@
       var chunk = p.add.slice(i, i + 200).map(function (c) { var r = { name: c.name, phone: c.phone, email: c.email, notes: c.notes, tags: c.tags }; if (owner) r.owner = owner; return r; });
       var res = await BP_SB.from('contacts').insert(chunk);
       if (res.error) {
-        msg.style.color = '#dc2626';
+        msg.style.color = '#B54A3C';
         msg.textContent = (done ? done + ' imported, then it stopped: ' : 'Could not import: ') + res.error.message;
         b.disabled = false; b.textContent = 'Try again';
         if (done && window.bpLoadContacts) bpLoadContacts();

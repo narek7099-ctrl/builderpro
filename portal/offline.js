@@ -811,15 +811,15 @@
       document.body.appendChild(pill);
       var css = document.createElement('style'); css.textContent =
         '#bpSync{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:2600;display:none;align-items:center;gap:8px;' +
-        'padding:8px 14px 8px 11px;border-radius:999px;border:1px solid rgba(0,111,255,.16);background:rgba(255,255,255,.96);color:#0b1a33;font:600 13px/1.2 Inter,system-ui,sans-serif;' +
+        'padding:8px 14px 8px 11px;border-radius:999px;border:1px solid rgba(36,86,211,.16);background:rgba(255,255,255,.96);color:#0b1a33;font:600 13px/1.2 Inter,system-ui,sans-serif;' +
         'box-shadow:0 10px 28px -12px rgba(0,30,80,.35);cursor:pointer;opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.22,1,.36,1)}' +
         '#bpSync.show{display:inline-flex;opacity:1;transform:translate(-50%,0)}' +
-        '#bpSync i{width:9px;height:9px;border-radius:50%;background:#006fff;flex:none}' +
-        '#bpSync.off i{background:#8a97ab}#bpSync.wait i{background:#006fff;animation:bpSyncP 1.2s ease-in-out infinite}#bpSync.ok i{background:#16C79A}#bpSync.bad i{background:#0970F7}' +
+        '#bpSync i{width:9px;height:9px;border-radius:50%;background:#2355D1;flex:none}' +
+        '#bpSync.off i{background:#8a97ab}#bpSync.wait i{background:#2355D1;animation:bpSyncP 1.2s ease-in-out infinite}#bpSync.ok i{background:#13A27E}#bpSync.bad i{background:#2455D2}' +
         '#bpSync small{font-weight:500;color:#5b6b82}' +
         '@keyframes bpSyncP{50%{opacity:.35}}' +
         '#bpx.bp-m ~ #bpSync,body:has(#bpx.bp-m.open) #bpSync{bottom:calc(84px + env(safe-area-inset-bottom))}' +
-        'body:has(#bpx.bpx-dark) #bpSync{background:rgba(16,22,34,.96);color:#e8eef8;border-color:rgba(255,255,255,.1)}body:has(#bpx.bpx-dark) #bpSync small{color:#9fb0c6}' +
+        'body:has(#bpx.bpx-dark) #bpSync{background:rgba(16,22,34,.96);color:#F4F1EC;border-color:rgba(255,255,255,.1)}body:has(#bpx.bpx-dark) #bpSync small{color:#9fb0c6}' +
         '@media (prefers-reduced-motion:reduce){#bpSync,#bpSync i{animation:none;transition:none}}';
       document.head.appendChild(css);
     }
@@ -898,15 +898,15 @@
         '@media (min-width:700px){#bpSyncSh{align-items:center}#bpSyncSh .c{border-radius:20px}}' +
         '#bpSyncSh h3{margin:0 0 4px;font-size:18px;letter-spacing:-.01em}#bpSyncSh .st{margin:0 0 14px;color:#5b6b82}' +
         '#bpSyncSh h4{margin:16px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#5b6b82}' +
-        '#bpSyncSh ul{list-style:none;margin:0;padding:0}#bpSyncSh li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #e8edf4}' +
-        '#bpSyncSh li i{width:8px;height:8px;border-radius:50%;background:#006fff;margin-top:6px;flex:none}#bpSyncSh li.bad i{background:#0970F7}' +
+        '#bpSyncSh ul{list-style:none;margin:0;padding:0}#bpSyncSh li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #F2F0EA}' +
+        '#bpSyncSh li i{width:8px;height:8px;border-radius:50%;background:#2355D1;margin-top:6px;flex:none}#bpSyncSh li.bad i{background:#2455D2}' +
         '#bpSyncSh li div{flex:1;min-width:0}#bpSyncSh li b{font-weight:600}#bpSyncSh li small{display:block;color:#5b6b82}' +
-        '#bpSyncSh .acts{display:flex;gap:6px;margin-top:6px}#bpSyncSh .acts button,#bpSyncSh .foot button{border:1px solid #d9e2ee;background:#fff;color:#0b1a33;border-radius:9px;padding:6px 11px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}' +
-        '#bpSyncSh .foot{display:flex;gap:8px;margin-top:18px}#bpSyncSh .foot button{flex:1;padding:11px}#bpSyncSh .foot .pri{background:#006fff;border-color:#006fff;color:#fff}' +
+        '#bpSyncSh .acts{display:flex;gap:6px;margin-top:6px}#bpSyncSh .acts button,#bpSyncSh .foot button{border:1px solid #E8E5DF;background:#fff;color:#0b1a33;border-radius:9px;padding:6px 11px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}' +
+        '#bpSyncSh .foot{display:flex;gap:8px;margin-top:18px}#bpSyncSh .foot button{flex:1;padding:11px}#bpSyncSh .foot .pri{background:#2355D1;border-color:#2355D1;color:#fff}' +
         '#bpSyncSh .none{color:#5b6b82;padding:8px 0}' +
-        'body:has(#bpx.bpx-dark) #bpSyncSh .c{background:#101622;color:#e8eef8}body:has(#bpx.bpx-dark) #bpSyncSh li{border-color:#222b3a}' +
+        'body:has(#bpx.bpx-dark) #bpSyncSh .c{background:#101622;color:#F4F1EC}body:has(#bpx.bpx-dark) #bpSyncSh li{border-color:#222b3a}' +
         'body:has(#bpx.bpx-dark) #bpSyncSh .st,body:has(#bpx.bpx-dark) #bpSyncSh h4,body:has(#bpx.bpx-dark) #bpSyncSh li small,body:has(#bpx.bpx-dark) #bpSyncSh .none{color:#9fb0c6}' +
-        'body:has(#bpx.bpx-dark) #bpSyncSh .acts button,body:has(#bpx.bpx-dark) #bpSyncSh .foot button:not(.pri){background:#161d2b;border-color:#2a3446;color:#e8eef8}' +
+        'body:has(#bpx.bpx-dark) #bpSyncSh .acts button,body:has(#bpx.bpx-dark) #bpSyncSh .foot button:not(.pri){background:#161d2b;border-color:#2a3446;color:#F4F1EC}' +
         '@keyframes bpShF{from{opacity:0}}@keyframes bpShU{from{transform:translateY(24px);opacity:.6}}' +
         '@media (prefers-reduced-motion:reduce){#bpSyncSh,#bpSyncSh .c{animation:none}}';
       document.head.appendChild(css);

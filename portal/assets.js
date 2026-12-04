@@ -93,8 +93,8 @@
     var per = +a.service_months || 0, last = pd(a.last_service) || pd(a.installed_on) || (a.created_at ? new Date(a.created_at) : null);
     var next = per && last ? addMonths(last, per) : null;
     var ndays = next ? Math.round((next.getTime() - Date.now()) / DAY) : null;
-    var svc = !per ? { k: 'none', t: 'No plan', c: '#788493' } : ndays < 0 ? { k: 'over', t: 'Service overdue', c: '#0853B5' } : ndays <= 30 ? { k: 'soon', t: 'Service due soon', c: '#0953b4' } : { k: 'ok', t: 'On schedule', c: '#087F61' };
-    var eol = used >= 1 ? { k: 'past', t: 'Past expected life', c: '#0853B5' } : used >= 0.8 ? { k: 'near', t: 'Nearing end of life', c: '#0953b4' } : null;
+    var svc = !per ? { k: 'none', t: 'No plan', c: '#788493' } : ndays < 0 ? { k: 'over', t: 'Service overdue', c: '#1A3F9B' } : ndays <= 30 ? { k: 'soon', t: 'Service due soon', c: '#1A3F9B' } : { k: 'ok', t: 'On schedule', c: '#087F61' };
+    var eol = used >= 1 ? { k: 'past', t: 'Past expected life', c: '#1A3F9B' } : used >= 0.8 ? { k: 'near', t: 'Nearing end of life', c: '#1A3F9B' } : null;
     var wp = pd(a.warranty_until), wl = pd(a.labor_warranty_until);
     return { start: start, life: life, repl: repl, used: Math.max(0, used), next: next, svc: svc, eol: eol, wp: wp, wl: wl,
       warr: (wp && wp.getTime() > Date.now()) || (wl && wl.getTime() > Date.now()) };
@@ -322,8 +322,8 @@
         + (L.length ? '<div class="eq-acts"><button class="bpx-btn ghost" onclick="BPA.add()"><span class="ms">edit_note</span>Add by hand</button>'
         + '<button class="bpx-addbtn" onclick="BPA.add({scan:1})"><span class="ms">photo_camera</span>Scan a nameplate</button></div>' : '') + '</div>'
       + (!crew() && n('unassigned') ? '<button class="eq-need' + (A.filter === 'unassigned' ? ' on' : '') + '" onclick="BPA.setFilter(\'unassigned\')"><span class="eq-need-i"><span class="ms">person_add</span></span><span class="eq-need-t"><b>' + n('unassigned') + (n('unassigned') === 1 ? ' needs an employee' : ' need an employee') + '</b><small>Pick who looks after ' + (n('unassigned') === 1 ? 'it' : 'each one') + '. Only they will see it in their app.</small></span><span class="eq-need-go">Assign</span></button>' : '')
-      + (L.length ? '<div class="eq-tiles">' + tile('all', L.length, 'All equipment', 'var(--blue)', 'inventory_2') + tile('due', n('due'), 'Service due', '#0953b4', 'build_circle')
-          + tile('eol', n('eol'), 'Near end of life', '#0853B5', 'hourglass_bottom') + tile('warr', n('warr'), 'Under warranty', '#087F61', 'verified_user') + '</div>'
+      + (L.length ? '<div class="eq-tiles">' + tile('all', L.length, 'All equipment', 'var(--blue)', 'inventory_2') + tile('due', n('due'), 'Service due', '#1A3F9B', 'build_circle')
+          + tile('eol', n('eol'), 'Near end of life', '#1A3F9B', 'hourglass_bottom') + tile('warr', n('warr'), 'Under warranty', '#087F61', 'verified_user') + '</div>'
         + '<div class="eq-bar"><label class="eq-search"><span class="ms">search</span><input placeholder="Search customer, make, model or serial" value="' + esc(A.q) + '" oninput="BPA.search(this.value)"></label>'
           + '<div class="eq-chips">' + chip('all', 'All') + (crew() ? '' : chip('unassigned', 'Needs an employee')) + TAGS.map(function (t) { return chip(t[0], t[1]); }).join('') + '</div></div>'
         + '<div class="eq-list" id="eq-rows"></div>'
@@ -432,7 +432,7 @@
           ['Parts warranty', warr(x.wp)], ['Labor warranty', warr(x.wl)]])
         + (a.notes ? '<p class="eq-notes">' + esc(a.notes).replace(/\n/g, '<br>') + '</p>' : '') + '</section></div>';
   }
-  var CONDS = { good: ['Good', '#087F61'], fair: ['Fair', '#0953b4'], poor: ['Poor', '#0853B5'] };
+  var CONDS = { good: ['Good', '#087F61'], fair: ['Fair', '#1A3F9B'], poor: ['Poor', '#1A3F9B'] };
   var KINDS = { maintenance: 'Maintenance', repair: 'Repair', inspection: 'Inspection', install: 'Install' };
   function paneHistory(a) {
     var H = A.svc[a.id];
@@ -619,7 +619,7 @@
       D._read = true;
       var keep = { scan: D._plateUrl };
       dialog(false); D._plateUrl = keep.scan; $('eq-scan').innerHTML = scanBox();
-      if (p.note) { var m2 = $('eq-msg'); if (m2) { m2.style.color = '#0953b4'; m2.textContent = p.note; } }
+      if (p.note) { var m2 = $('eq-msg'); if (m2) { m2.style.color = '#1A3F9B'; m2.textContent = p.note; } }
     }, function () { D._reading = false; $('eq-scan').innerHTML = scanBox(); var m = $('eq-msg'); if (m) { m.style.color = '#b91c1c'; m.textContent = 'No connection. Fill it in by hand, or try again.'; } });
   };
   A.save = function () {

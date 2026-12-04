@@ -20,7 +20,7 @@
 
    The palette is not a taste call. It was run through the data-viz
    validator against this portal's own chart surfaces — the soft blue
-   panel (#f6f9ff) in light mode and #121826 in dark — and the
+   panel (#F8F9FD) in light mode and #121826 in dark — and the
    categorical set passes the lightness band, chroma floor, CVD
    separation and normal-vision floor in both. Two light slots sit under
    3:1, which obliges relief, so every chart carries direct labels and

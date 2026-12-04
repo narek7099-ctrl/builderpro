@@ -28,20 +28,20 @@
     (st && st.layers || []).forEach(function (l) {
       var id = String(l.id || '').toLowerCase(), t = l.type;
       var set = function (p, v) { try { gl.setPaintProperty(l.id, p, v); } catch (e) {} };
-      if (t === 'background') set('background-color', '#f1f3f6');
-      else if (t === 'fill' && /water|ocean|lake|river/.test(id)) set('fill-color', '#a9cdf3');
+      if (t === 'background') set('background-color', '#F6F5F1');
+      else if (t === 'fill' && /water|ocean|lake|river/.test(id)) set('fill-color', '#AEC0EE');
       else if (t === 'line' && /water|river|stream|canal/.test(id)) set('line-color', '#9cc3ee');
       else if (t === 'fill' && /park|wood|forest|grass|green|garden|cemetery|pitch|golf|landcover|scrub/.test(id)) { set('fill-color', '#cdebd6'); set('fill-opacity', 0.95); }
-      else if (t === 'fill' && /building/.test(id)) { set('fill-color', '#e8ebf0'); set('fill-outline-color', '#dde2e9'); set('fill-opacity', 0.75); }
-      else if (t === 'fill' && /residential|landuse|industrial|commercial|retail|school|hospital/.test(id)) set('fill-color', '#eceff3');
-      else if (t === 'fill' && /aeroway|airport/.test(id)) set('fill-color', '#e4e8ee');
+      else if (t === 'fill' && /building/.test(id)) { set('fill-color', '#EFEDE9'); set('fill-outline-color', '#E7E5DF'); set('fill-opacity', 0.75); }
+      else if (t === 'fill' && /residential|landuse|industrial|commercial|retail|school|hospital/.test(id)) set('fill-color', '#F3F1EC');
+      else if (t === 'fill' && /aeroway|airport/.test(id)) set('fill-color', '#ECEAE6');
       else if (t === 'line' && /(highway|road|street|tunnel|bridge|motorway|trunk|primary|secondary|tertiary|minor|service|path)/.test(id)) {
         var big = /motorway|trunk/.test(id), mid = /major|primary|secondary/.test(id);
-        if (/casing|outline/.test(id)) set('line-color', big ? '#e6b660' : mid ? '#c2ccd9' : '#d3dae4');
-        else if (/path|track|footway|cycle/.test(id)) set('line-color', '#dfe5ed');
+        if (/casing|outline/.test(id)) set('line-color', big ? '#e6b660' : mid ? '#D5D0C6' : '#E1DED6');
+        else if (/path|track|footway|cycle/.test(id)) set('line-color', '#EAE8E2');
         else set('line-color', big ? '#ffd98a' : '#ffffff');
       }
-      else if (t === 'line' && /rail/.test(id)) set('line-color', '#cfd6e0');
+      else if (t === 'line' && /rail/.test(id)) set('line-color', '#DDDAD2');
       else if (t === 'line' && /boundary|admin/.test(id)) set('line-color', '#bcc5d2');
       else if (t === 'symbol') {
         set('text-color', /place|city|town|village|state|country/.test(id) ? '#1d2939' : /water/.test(id) ? '#4a78b5' : '#5d6b80');
@@ -60,9 +60,9 @@
   function restyle(layer) {
     if (!window.L || !(layer instanceof L.Polyline) || layer._bpRs) return;
     var o = layer.options || {}; layer._bpRs = 1;
-    if (o.dashArray) { layer.setStyle({ color: '#006fff', weight: 3, opacity: 0.55, dashArray: '2 8', lineCap: 'round' }); return; }   /* straight-line placeholder */
+    if (o.dashArray) { layer.setStyle({ color: '#2355D1', weight: 3, opacity: 0.55, dashArray: '2 8', lineCap: 'round' }); return; }   /* straight-line placeholder */
     if (String(o.color).toLowerCase() === '#fff' || String(o.color).toLowerCase() === '#ffffff') layer.setStyle({ weight: 11, opacity: 1, lineCap: 'round', lineJoin: 'round' });
-    else if (/^#2f6bff$/i.test(String(o.color))) layer.setStyle({ color: '#006fff', weight: 6, opacity: 1, lineCap: 'round', lineJoin: 'round' });
+    else if (/^#436FDF$/i.test(String(o.color))) layer.setStyle({ color: '#2355D1', weight: 6, opacity: 1, lineCap: 'round', lineJoin: 'round' });
   }
 
   /* ---------- Map / Satellite ---------- */

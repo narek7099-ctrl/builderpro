@@ -388,7 +388,7 @@
     var j = byId(jid); if (!j) return;
     var rows = ED.rows.filter(function (r) { return String(r.name || '').trim(); });
     var msg = document.getElementById('bpp-msg');
-    if (!rows.length) { if (msg) { msg.style.color = '#dc2626'; msg.textContent = 'Add at least one phase with a name.'; } return; }
+    if (!rows.length) { if (msg) { msg.style.color = '#B54A3C'; msg.textContent = 'Add at least one phase with a name.'; } return; }
     var v = (document.getElementById('bpp-start') || {}).value || '';
     j.plan = P.buildFrom(rows, v || null, j.plan);
     if ((document.getElementById('bpp-mine') || {}).checked) P.saveMine(rows);

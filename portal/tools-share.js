@@ -18,9 +18,9 @@
   var NOUN={roofing:'roof',hvac:'HVAC',countertops:'countertop',trim:'trim carpentry',painting:'painting',pools:'pool',landscaping:'landscaping',
     plumbing:'plumbing',electrical:'electrical',general:'remodel',concrete:'driveway',flooring:'flooring'};
   var TOOLS=[
-    {id:'quote',l:'Instant quote calculator',s:'A real price range in about a minute',ico:'calculate',color:'#2563eb'},
-    {id:'health',l:'Health check',s:'Six questions, a score and next steps',ico:'monitor_heart',color:'#10a37f'},
-    {id:'damage',l:'Damage check',s:'Photo in, damage report out',ico:'photo_camera',color:'#0c6cea'}
+    {id:'quote',l:'Instant quote calculator',s:'A real price range in about a minute',ico:'calculate',color:'#2A5CDB'},
+    {id:'health',l:'Health check',s:'Six questions, a score and next steps',ico:'monitor_heart',color:'#0F8366'},
+    {id:'damage',l:'Damage check',s:'Photo in, damage report out',ico:'photo_camera',color:'#2252CA'}
   ];
   window.BP_CALC_TOOLS=TOOLS;
   function tool(id){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOLS[i];return TOOLS[0];}
@@ -130,7 +130,7 @@
     if(!cv)return false;var ctx=cv.getContext('2d');
     try{var q=bpQR(url),px=Math.max(2,Math.floor(cv.width/(q.size+8))),full=(q.size+8)*px;
       ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);bpQRDraw(ctx,url,Math.floor((cv.width-full)/2),Math.floor((cv.height-full)/2),px,'#0b1220','#fff');cv.setAttribute('data-qr',url);return true;}
-    catch(e){ctx.fillStyle='#f3f4f6';ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle='#6b7280';ctx.font='13px sans-serif';ctx.fillText('QR unavailable',60,cv.height/2);return false;}
+    catch(e){ctx.fillStyle='#F7F6F2';ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle='#6b7280';ctx.font='13px sans-serif';ctx.fillText('QR unavailable',60,cv.height/2);return false;}
   }
   function download(canvas,name){
     var go=function(href){var a=document.createElement('a');a.href=href;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);if(/^blob:/.test(href))URL.revokeObjectURL(href);},500);};

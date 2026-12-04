@@ -17,8 +17,8 @@
 @media (min-width:761px){#bpx#bpx#bpx#bpx :is(.bpx-btn,.bpx-addbtn,.hero-cta,.mh2-tile,.mh2-row,.wk-row,.ck-step,.ck-finish,.bp-tab,.hl-tab,.pjs-act,.dash-att-r){
   transition:transform .28s var(--sp-press),background-color .2s,box-shadow .25s,color .2s}}
 #bpx#bpx#bpx#bpx :is(.mh2-tile,.mh2-row,.wk-row,.dash-att-r):active{transform:scale(.97)}
-#bpx#bpx#bpx#bpx .bpx-btn:not(.ghost):not(:disabled){box-shadow:0 6px 16px -10px rgba(0,111,255,.85)}
-#bpx#bpx#bpx#bpx .bpx-btn:not(.ghost):not(:disabled):hover{box-shadow:0 10px 22px -10px rgba(0,111,255,.9)}
+#bpx#bpx#bpx#bpx .bpx-btn:not(.ghost):not(:disabled){box-shadow:0 6px 16px -10px rgba(36,86,211,.85)}
+#bpx#bpx#bpx#bpx .bpx-btn:not(.ghost):not(:disabled):hover{box-shadow:0 10px 22px -10px rgba(36,86,211,.9)}
 
 /* 4. the tab you tap bounces once */
 #bpx#bpx#bpx#bpx .bp-tab.mo-pop .bp-tab-i{animation:moTab .5s var(--sp-bounce)}
@@ -36,7 +36,7 @@
 #bpx-modal .ck-step.on.fresh .ck-box{animation:moTick .45s var(--sp-bounce)}
 @keyframes moTick{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:none}}
 #bpx-modal .ck-finish:not(:disabled){animation:moReady 2.4s ease-in-out infinite}
-@keyframes moReady{50%{box-shadow:0 14px 30px -10px rgba(22,199,154,.95),0 0 0 6px rgba(22,199,154,.12),inset 0 1px 0 rgba(255,255,255,.25)}}
+@keyframes moReady{50%{box-shadow:0 14px 30px -10px rgba(19,158,124,.95),0 0 0 6px rgba(19,158,124,.12),inset 0 1px 0 rgba(255,255,255,.25)}}
 #bpx-modal .mo-burst{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:2px;pointer-events:none;
   animation:moBurst .9s var(--sp-out) forwards}
 @keyframes moBurst{0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.6);opacity:0}}
@@ -60,9 +60,9 @@
 @media (any-hover:hover){
   #bpx#bpx#bpx#bpx .hl-w>.bpx-panel,#bpx#bpx#bpx#bpx .ceo-dash{position:relative;isolation:isolate}
   #bpx#bpx#bpx#bpx .hl-w>.bpx-panel::before,#bpx#bpx#bpx#bpx .ceo-dash::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;
-    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(0,111,255,.075),transparent 60%);transition:opacity .35s}
+    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(36,86,211,.075),transparent 60%);transition:opacity .35s}
   #bpx#bpx#bpx#bpx .hl-w>.bpx-panel::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;padding:1px;
-    background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(0,111,255,.45),transparent 65%);
+    background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(36,86,211,.45),transparent 65%);
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transition:opacity .35s}
   #bpx#bpx#bpx#bpx .hl-w>.bpx-panel:hover::before,#bpx#bpx#bpx#bpx .hl-w>.bpx-panel:hover::after,#bpx#bpx#bpx#bpx .ceo-dash:hover::before{opacity:1}
   #bpx#bpx#bpx#bpx .hl-w>.bpx-panel{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1) !important;will-change:transform}
@@ -72,10 +72,10 @@
 #bpx#bpx#bpx#bpx .mo-in{animation-duration:.7s !important;animation-timing-function:cubic-bezier(.16,1,.3,1) !important}
 
 /* ---------- AI in our colors, not purple ---------- */
-#bpx#bpx#bpx#bpx#bpx:not(.bp-m) .hl-rb.p{background:#eaf2ff !important;color:#0050c8 !important}
-#bpx#bpx#bpx#bpx#bpx:not(.bp-m) .hl-rb.p:hover{background:#dbe9ff !important}
-#bpx .cd-av,#bpx .ai-av,#bpx .aib-ceo .aib-i{background:linear-gradient(135deg,#006fff,#001530) !important;box-shadow:0 6px 14px -6px rgba(0,111,255,.7)}
-#bpx#bpx#bpx#bpx .ceo-dash{border:1px solid #e6eaf1 !important;border-radius:18px !important;background:linear-gradient(180deg,#fff,#f8fbff) !important;
+#bpx#bpx#bpx#bpx#bpx:not(.bp-m) .hl-rb.p{background:#EEF1FB !important;color:#1C42A4 !important}
+#bpx#bpx#bpx#bpx#bpx:not(.bp-m) .hl-rb.p:hover{background:#E1E8F9 !important}
+#bpx .cd-av,#bpx .ai-av,#bpx .aib-ceo .aib-i{background:linear-gradient(135deg,#2355D1,#0E1B2E) !important;box-shadow:0 6px 14px -6px rgba(36,86,211,.7)}
+#bpx#bpx#bpx#bpx .ceo-dash{border:1px solid #EEEDE9 !important;border-radius:18px !important;background:linear-gradient(180deg,#fff,#F9FAFE) !important;
   box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 24px -18px rgba(16,24,40,.25) !important}
 #bpx.bpx-dark#bpx#bpx#bpx .ceo-dash{background:#121826 !important;border-color:#233043 !important}
 
@@ -84,33 +84,33 @@
 
 /* ---------- every page wears the dashboard's cards (rounded white, soft shadow) ---------- */
 #bpx#bpx#bpx#bpx#bpx:not(.bpx-dark) #bpxViewArea :is(.bpx-panel,.bpx-stat,.bpx-mk-card,.rp-plat,.ls-pv){
-  border:1px solid #e6eaf1 !important;border-radius:18px !important;background:#fff !important;
+  border:1px solid #EEEDE9 !important;border-radius:18px !important;background:#fff !important;
   box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 24px -18px rgba(16,24,40,.25) !important}
 /* and they lift under the mouse: every card except big work areas (the calendar grid, chat, forms being typed in) */
 @media (any-hover:hover){
   #bpx#bpx#bpx#bpx#bpx #bpxViewArea :is(.bpx-panel,.bpx-stat,.bpx-mk-card,.rp-plat,.ls-pv,.pj-card,.cd-it,.conn-chip,.pjk-stat,.st-plan,.sp-pk-box){
     transition:translate .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1),border-color .3s !important}
   #bpx#bpx#bpx#bpx#bpx #bpxViewArea :is(.bpx-panel,.bpx-stat,.bpx-mk-card,.rp-plat,.ls-pv,.pj-card,.conn-chip,.pjk-stat,.st-plan,.sp-pk-box):not(.cal-panel):not(.tc):not(:has(input:focus,textarea:focus,select:focus)):hover{
-    translate:0 -5px;box-shadow:0 2px 4px rgba(16,24,40,.05),0 22px 40px -22px rgba(16,24,40,.38) !important;border-color:#d6deea !important}
+    translate:0 -5px;box-shadow:0 2px 4px rgba(16,24,40,.05),0 22px 40px -22px rgba(16,24,40,.38) !important;border-color:#E5E2DB !important}
   #bpx#bpx#bpx#bpx#bpx #bpxViewArea .cd-it:hover{translate:0 -2px}
   /* the cursor spotlight on every card */
   #bpx#bpx#bpx#bpx #bpxViewArea .bpx-panel:not(.cal-panel){position:relative;isolation:isolate}
   #bpx#bpx#bpx#bpx #bpxViewArea .bpx-panel:not(.cal-panel)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;
-    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(0,111,255,.07),transparent 60%);transition:opacity .35s}
+    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(36,86,211,.07),transparent 60%);transition:opacity .35s}
   #bpx#bpx#bpx#bpx #bpxViewArea .bpx-panel:not(.cal-panel):hover::before{opacity:1}
 }
 
 /* ---------- a connected box folded into a slim chip ---------- */
 #bpx .conn-min{padding:10px !important}
 #bpx .conn-wrap{min-width:0}
-#bpx .conn-chip{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1px solid #e6eaf1;border-radius:14px;background:#fff;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:0;margin:0}
+#bpx .conn-chip{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1px solid #EEEDE9;border-radius:14px;background:#fff;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:0;margin:0}
 #bpx .conn-min .conn-chip{border:0;padding:4px 6px;background:transparent}
 #bpx .conn-ok{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#E8F9F4;color:#087F61}
 #bpx .conn-ok svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 #bpx .conn-t{flex:1;min-width:0;display:flex;flex-direction:column}
 #bpx .conn-t b{font-size:14px;font-weight:600}
 #bpx .conn-t small{font-size:12.5px;color:#6b7a90;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#bpx .conn-m{flex:none;font-size:13px;font-weight:600;color:#006fff}
+#bpx .conn-m{flex:none;font-size:13px;font-weight:600;color:#2355D1}
 #bpx .conn-chip:hover .conn-m{text-decoration:underline}
 #bpx .conn-full{animation:moRise .45s cubic-bezier(.16,1,.3,1)}
 #bpx .conn-hide{margin-left:auto}

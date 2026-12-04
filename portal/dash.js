@@ -395,9 +395,9 @@
      thing that moves a contractor forward, each filling toward an ordinary
      week's worth. The centre is the average, counted up. ---------- */
   var WK_SEG = [
-    { k: 'leads', t: 'New leads', c: '#006fff', goal: 5, go: 'contacts' },
-    { k: 'est', t: 'Estimates sent', c: '#6aaeff', goal: 3, go: 'estimates' },
-    { k: 'signed', t: 'Signed', c: '#16C79A', goal: 1, go: 'closedeals' },
+    { k: 'leads', t: 'New leads', c: '#2355D1', goal: 5, go: 'contacts' },
+    { k: 'est', t: 'Estimates sent', c: '#7394E7', goal: 3, go: 'estimates' },
+    { k: 'signed', t: 'Signed', c: '#13A27E', goal: 1, go: 'closedeals' },
     { k: 'paid', t: 'Collected', c: '#0b2a55', goal: 0, go: 'finances', money: true }
   ];
   function weekPace() {
@@ -427,7 +427,7 @@
         + '<span class="wk-bar"><em style="background:' + g.c + ';--w:' + Math.round(fill[i] * 100) + '%"></em></span></button>';
     }).join('');
     return '<div class="bpx-panel wk' + (sample ? ' wk-sample' : '') + '"><div class="bpx-ptitle">Week pace<span class="lg2">' + (sample ? '<span class="wk-tag">Sample</span>' : 'last 7 days') + '</span></div>'
-      + '<div class="wk-body"><div class="wg"><svg viewBox="0 0 220 120" aria-hidden="true"><defs><linearGradient id="wgGrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#b9d4ff"/><stop offset="1" stop-color="#006fff"/></linearGradient></defs>'
+      + '<div class="wk-body"><div class="wg"><svg viewBox="0 0 220 120" aria-hidden="true"><defs><linearGradient id="wgGrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#C5D2F3"/><stop offset="1" stop-color="#2355D1"/></linearGradient></defs>'
       + ticks + '<path class="wg-trk" d="' + arc + '"/><path class="wg-arc" pathLength="100" d="' + arc + '" style="--s:' + score + '"/>'
       + '<g class="wg-knob" style="--deg:' + (score * 1.8) + 'deg;transform-origin:' + cx + 'px ' + cy + 'px"><circle cx="' + (cx - R) + '" cy="' + cy + '" r="10"/><circle class="in" cx="' + (cx - R) + '" cy="' + cy + '" r="4.5"/></g></svg>'
       + '<div class="wg-mid"><b class="wk-num" data-cu>' + score + '</b><small>' + word + ' &middot; of 100</small></div></div>'
