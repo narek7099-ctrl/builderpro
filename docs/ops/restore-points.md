@@ -604,3 +604,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-04 phone menu: Leads on the bar, Calendar first in More: restore to 488c8a6
 - 2026-12-04 undo cleaner-phone pass (ca0a184): restore to ca0a184
 - 2026-12-04 palette B (navy buttons, calm cobalt, warm greys, deeper mint): restore to 6138040
+- 2026-12-04 IBM Plex Sans + mint main buttons: restore to f761d64
