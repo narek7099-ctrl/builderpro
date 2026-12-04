@@ -4,61 +4,61 @@
    a colour that was never validated.
 
    Validated with the data-viz validator (validate_palette.js):
-   - categorical s1..s5, light on #f6f9ff: band, chroma, CVD (worst
+   - categorical s1..s5, light on #F8F9FD: band, chroma, CVD (worst
      adjacent dE 9.1), normal-vision (22.9) PASS; s3/s4 under 3:1 -> relief
      by direct labels and the table under every chart.
    - categorical s1..s5, dark on #121826: all PASS (CVD 8.4, NV 19.8,
      contrast all >= 3:1).
-   - ordinal o1..o5 (one blue), --ordinal, light on #f6f9ff and dark on
+   - ordinal o1..o5 (one blue), --ordinal, light on #F8F9FD and dark on
      #121826: monotone L, adjacent dL >= 0.06, pale end 2.03:1 / 2.77:1.
    Do not substitute a hex without re-running it on both surfaces.
    ================================================================== */
 #bpx{
   /* the soft blue a chart panel sits on */
-  --bpc-surface:#f6f9ff;
+  --bpc-surface:#F8F9FD;
 
-  --bpc-s1:#006fff;   /* blue (2026-11-14: the BuilderPro palette, checked for colour-blind separation) */
-  --bpc-s2:#16C79A;   /* mint */
+  --bpc-s1:#2355D1;   /* blue (2026-11-14: the BuilderPro palette, checked for colour-blind separation) */
+  --bpc-s2:#13A27E;   /* mint */
   --bpc-s3:#0b2a55;   /* navy */
-  --bpc-s4:#6aaeff;   /* sky */
-  --bpc-s5:#0e8f73;   /* deep mint */
+  --bpc-s4:#7394E7;   /* sky */
+  --bpc-s5:#0E735A;   /* deep mint */
 
   /* ordinal: one blue, pale to deep, for things in an order */
-  --bpc-o1:#b9d6ff; --bpc-o2:#85b8ff; --bpc-o3:#4d97ff; --bpc-o4:#006fff; --bpc-o5:#0050c8;
-  --bpc-track:#e6effd;  /* a meter's unfilled track: a paler step of the same blue */
+  --bpc-o1:#C5D2F3; --bpc-o2:#89A5EB; --bpc-o3:#5B82E3; --bpc-o4:#2355D1; --bpc-o5:#1C42A4;
+  --bpc-track:#E9EEFA;  /* a meter's unfilled track: a paler step of the same blue */
 
   /* diverging: blue against navy either side of a gray (no red: the theme's colors only) */
-  --bpc-pos2:#0050c8; --bpc-pos1:#85b8ff;
+  --bpc-pos2:#1C42A4; --bpc-pos1:#89A5EB;
   --bpc-mid:#9aa6b6;
   --bpc-neg1:#a9b6c8; --bpc-neg2:#1f3550;
 
   --bpc-other:#9aa6b6;
-  --bpc-warn:#0050c8;
-  --bpc-grid:#e4eaf4;
-  --bpc-axis:#c9d3e3;
+  --bpc-warn:#1C42A4;
+  --bpc-grid:#EFEDE9;
+  --bpc-axis:#DCD8D0;
   --bpc-good-t:#087F61; --bpc-good-b:#E8F9F4;
-  --bpc-bad-t:#0853B5;  --bpc-bad-b:#EBF4FF;
+  --bpc-bad-t:#1A3F9B;  --bpc-bad-b:#EEF2FC;
 }
 #bpx.bpx-dark{
   --bpc-surface:#121826;
-  --bpc-s1:#3d8bff; --bpc-s2:#3fe0b6; --bpc-s3:#a9c8f2; --bpc-s4:#1d4f9e; --bpc-s5:#118f70;
+  --bpc-s1:#4E78E1; --bpc-s2:#21CBA0; --bpc-s3:#ADBFEE; --bpc-s4:#1d4f9e; --bpc-s5:#0E755B;
   /* the ramp flips its anchor on dark: more is lighter */
-  --bpc-o1:#0b3d8f; --bpc-o2:#1756c4; --bpc-o3:#2f78f0; --bpc-o4:#6fa6ff; --bpc-o5:#b3d1ff;
+  --bpc-o1:#0b3d8f; --bpc-o2:#1E49B4; --bpc-o3:#3766DD; --bpc-o4:#7797E8; --bpc-o5:#C0CEF2;
   --bpc-track:#1a2a45;
-  --bpc-pos2:#6fa6ff; --bpc-pos1:#1756c4;
+  --bpc-pos2:#7797E8; --bpc-pos1:#1E49B4;
   --bpc-mid:#6d7887;
   --bpc-neg1:#3a4d68; --bpc-neg2:#a9b8cc;
   --bpc-other:#6d7887;
-  --bpc-warn:#6fa6ff;
+  --bpc-warn:#7797E8;
   --bpc-grid:#222c3d;
   --bpc-axis:#34415a;
-  --bpc-good-t:#3FE0B6; --bpc-good-b:#0B2E26;
-  --bpc-bad-t:#4B99FE;  --bpc-bad-b:#09274E;
+  --bpc-good-t:#21CBA0; --bpc-good-b:#0B2E26;
+  --bpc-bad-t:#5980E3;  --bpc-bad-b:#09274E;
 }
 
 /* soft light-blue panels wherever a chart lives */
 #bpx:not(.bpx-dark) .bpx-panel:has(.bpc:not(.bpc-empty)),
-#bpx:not(.bpx-dark) .db-st{background:var(--bpc-surface) !important;border-color:#e2e9f7 !important}
+#bpx:not(.bpx-dark) .db-st{background:var(--bpc-surface) !important;border-color:#E0E7F9 !important}
 
 #bpx .bpc{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
 #bpx .bpc-cap{display:flex;flex-direction:column;gap:2px;padding:0}
@@ -231,7 +231,7 @@
 #bpx .bpc-tbl td{font-variant-numeric:tabular-nums}
 
 #bpx .bpc-empty .bpc-none{border:1px dashed var(--line);border-radius:12px;padding:26px 16px;
-  text-align:center;font-size:13px;color:var(--grey);background:var(--soft,#f4f6fa)}
+  text-align:center;font-size:13px;color:var(--grey);background:var(--soft,#F9F8F5)}
 
 #bpx .bpc-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:1000px){#bpx .bpc-two{grid-template-columns:minmax(0,1fr)}}

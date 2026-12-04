@@ -188,7 +188,7 @@
     var html = '<!doctype html><html><head><meta charset="utf-8"><title>Permit packet · ' + esc(f['Job address (street)'] || j.name || 'Job') + '</title><style>'
       + '@page{size:letter;margin:.6in}body{font:12.5px/1.5 Georgia,"Times New Roman",serif;color:#111;margin:0}'
       + 'h1{font:700 20px/1.2 Arial,sans-serif;margin:0 0 2px;letter-spacing:-.01em}.sub{color:#555;margin:0 0 16px;font:12px Arial,sans-serif}'
-      + 'h2{font:700 12px Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 6px;color:#001530;border-bottom:2px solid #001530;padding-bottom:3px}'
+      + 'h2{font:700 12px Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 6px;color:#0E1B2E;border-bottom:2px solid #0E1B2E;padding-bottom:3px}'
       + 'table{width:100%;border-collapse:collapse}th{width:38%;text-align:left;font:600 11.5px Arial,sans-serif;color:#444;padding:5px 8px 5px 0;vertical-align:top;border-bottom:1px solid #ddd}td{padding:5px 0;border-bottom:1px solid #ddd}'
       + 'ul{list-style:none;padding:0;margin:0}li{padding:4px 0;border-bottom:1px solid #eee}li b{display:inline-block;width:18px}'
       + '.sig{display:flex;gap:40px;margin-top:28px}.sig div{flex:1;border-top:1px solid #111;padding-top:4px;font:11px Arial,sans-serif;color:#444}'

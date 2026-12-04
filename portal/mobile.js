@@ -561,7 +561,7 @@
   function pageBg() {
     var els = [document.querySelector('#bpx .bpx-main'), document.querySelector('#bpx .bpx-app'), $('bpx'), document.body];
     for (var i = 0; i < els.length; i++) { if (!els[i]) continue; var c = getComputedStyle(els[i]).backgroundColor; if (c && c !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(c)) return c; }
-    return '#eef1f5';
+    return '#F5F3EE';
   }
   function pinBg(pin, wrap) {
     var c = pageBg(); pin.style.setProperty('--bp-pagebg', c);

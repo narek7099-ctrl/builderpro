@@ -1,0 +1,9 @@
+/* Palette B (owner, 2026-12-04): main buttons in deep navy, blue kept for links and what's selected,
+   mint only for good news. The colors themselves were remapped by tools/recolor.py; this file only
+   moves the main buttons to navy. Light mode only: dark mode keeps its blue buttons. */
+@top:not(.bpx-dark) :is(.bpx-btn:not(.ghost):not(.danger):not(.sec):not(.alt):not(.light), .bp-cta, .bpx-addbtn, .bpx-rowbtn.primary, .cl-open, .cq-btn:not(.alt)){background:#0E1B2E !important;border-color:#0E1B2E !important;color:#fff !important;box-shadow:0 1px 2px rgba(14,27,46,.18) !important}
+@top:not(.bpx-dark) :is(.bpx-btn:not(.ghost):not(.danger):not(.sec):not(.alt):not(.light), .bp-cta, .bpx-addbtn, .bpx-rowbtn.primary, .cl-open, .cq-btn:not(.alt)):hover{background:#1D2D47 !important;border-color:#1D2D47 !important}
+@top:not(.bpx-dark) :is(.bpx-btn:not(.ghost):not(.danger):not(.sec):not(.alt):not(.light), .bp-cta, .bpx-addbtn, .bpx-rowbtn.primary, .cl-open, .cq-btn:not(.alt)) .ms{color:#fff !important}
+/* the phone's main quick action (Estimate) the same navy */
+@top:not(.bpx-dark).bp-m #bpxViewArea .h6-act.pri .h6-ai{background:#0E1B2E !important;border-color:#0E1B2E !important}
+@top:not(.bpx-dark).bp-m #bpxViewArea .h6-act.pri .h6-ai .ms{color:#fff !important}

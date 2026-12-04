@@ -23,7 +23,7 @@ function bpChkKind(c){var id=String(c.calc_id||'roofing'),m=id.match(/^(health|d
    forms, online booking), lead_events (Angi, Thumbtack and the rest, from email) and
    roof_checks (the self-checks). A contact none of them knows came in by a call, a
    text or by hand. Calls the receptionist answered come from the HighLevel dashboard. */
-var LS_SRC_COL={'Calculators':'#006fff','Website forms':'#8fbcff','Online booking':'#16C79A','Lead services':'#001530','Calls, texts & added by hand':'#c3d3ea'};
+var LS_SRC_COL={'Calculators':'#2355D1','Website forms':'#92ABEC','Online booking':'#13A27E','Lead services':'#0E1B2E','Calls, texts & added by hand':'#DDD9D0'};
 function bpLsSrcOf(src){ src=String(src||''); if(/book/i.test(src))return 'Online booking'; if(/calc|estimat|check|damage|health|quote/i.test(src))return 'Calculators'; return 'Website forms'; }
 function bpLsKey(r){ var p=String(r.phone||'').replace(/\D/g,'').slice(-10); return p||String(r.email||'').toLowerCase().trim(); }
 function bpChkLoad(){
@@ -89,7 +89,7 @@ function bpLsRender(D,demo){
   var detRows=Object.keys(det).map(function(k){ return [k,det[k]]; }).sort(function(a,b){ return b[1]-a[1]; });
   var recent=(D.feed||[]).slice().sort(function(a,b){ return t(b.when)-t(a.when); }).slice(0,8).map(function(f){
     var when=f.when?new Date(f.when).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
-    var col=LS_SRC_COL[f.src]||'#006fff', ic={'Calculators':'calculate','Website forms':'language','Online booking':'event_available','Lead services':'storefront'}[f.src]||'person';
+    var col=LS_SRC_COL[f.src]||'#2355D1', ic={'Calculators':'calculate','Website forms':'language','Online booking':'event_available','Lead services':'storefront'}[f.src]||'person';
     return '<div class="cl-lead"><span class="cl-score" style="background:'+col+'"><span class="ms" style="font-size:17px">'+ic+'</span></span><div><b>'+bpEsc(f.name||(f.phone?f.phone:'Anonymous'))+'</b><small>'+bpEsc(f.src)+(f.detail&&f.detail!==f.src&&!/^(website|booking)$/i.test(f.detail)?' · '+bpEsc(f.detail):'')+'</small></div><em>'+when+'</em></div>';
   }).join('');
   el.innerHTML=(demo?'<div class="cl-demo"><span class=ms>info</span> Sample numbers. Sign in to see your real leads.</div>':'')
@@ -103,7 +103,7 @@ function bpLsRender(D,demo){
       +'<section class="cl-card cl-chart">'+(window.bpChart?bpChart.area({title:'Leads per day',lead:'last 30 days, every source',x:{label:'Day',values:days.map(function(x){return x.d.toLocaleDateString('en-US',{month:'short',day:'numeric'});})},series:[{name:'Leads',values:days.map(function(x){return x.n;})}],fmt:cnt,fmtKind:'count',yFrom:0,yTo:Math.max(4,Math.ceil(mx/4)*4),height:190}):'')+'</section>'
       +'<div class="cl-3">'
         +'<section class="cl-card cl-chart">'+circle('Where leads come from','last 30 days',fold(srcRows),'No leads in the last 30 days.')+'</section>'
-        +'<section class="cl-card cl-chart">'+circle('Where they are now','every contact',stageRows,'No contacts yet.',['#c3d3ea','#8fbcff','#006fff','#16C79A'])+'</section>'
+        +'<section class="cl-card cl-chart">'+circle('Where they are now','every contact',stageRows,'No contacts yet.',['#DDD9D0','#92ABEC','#2355D1','#13A27E'])+'</section>'
         +'<section class="cl-card cl-chart">'+circle('Calculators and lead services','last 30 days',fold(detRows),'None in the last 30 days.')+'</section>'
       +'</div>'
       +'<section class="cl-card"><div class="cl-h"><b>Latest leads</b><span>every source</span></div>'+(recent||'<div class="bpx-mut" style="font-size:12.5px">Nothing yet.</div>')+'</section>'
@@ -143,16 +143,16 @@ function bpChkCss(){
   if(document.getElementById('cl-css'))return;var c=document.createElement('style');c.id='cl-css';
   c.textContent='#bpx .cl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:16px}#bpx .cl-top h2{margin:0;font-size:20px;color:var(--ink)}#bpx .cl-top p{margin:4px 0 0;font-size:13px;color:var(--mu);max-width:620px}'
    +'#bpx .cl-acts{display:flex;gap:8px;flex-wrap:wrap}#bpx .cl-acts .bpx-btn{width:auto;margin:0;gap:6px}#bpx .cl-acts .ms{font-size:17px}'
-   +'#bpx .cl-demo{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#0e4792;background:#edf5ff;border:1px solid #aacefe;border-radius:10px;padding:8px 12px;margin-bottom:12px}#bpx .cl-demo .ms{font-size:18px}'
+   +'#bpx .cl-demo{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#0e4792;background:#F0F3FC;border:1px solid #B8C8F0;border-radius:10px;padding:8px 12px;margin-bottom:12px}#bpx .cl-demo .ms{font-size:18px}'
    +'#bpx .cl-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}'
    +'#bpx .cl-grid2{display:flex;flex-direction:column;gap:12px}#bpx .cl-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#bpx .cl-chart{min-width:0}'
    +'@media(max-width:1100px){#bpx .cl-3{grid-template-columns:minmax(0,1fr)}}'
-   +'#bpx .cl-tile{background:var(--card,#fff);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative;min-width:0}#bpx .cl-tile .ms{position:absolute;right:14px;top:14px;font-size:20px;color:#2457d6;background:#eef3ff;border-radius:8px;padding:5px}'
+   +'#bpx .cl-tile{background:var(--card,#fff);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative;min-width:0}#bpx .cl-tile .ms{position:absolute;right:14px;top:14px;font-size:20px;color:#2457d6;background:#F1F4FC;border-radius:8px;padding:5px}'
    +'#bpx .cl-tile small{display:block;font-size:12px;color:var(--mu);font-weight:600}#bpx .cl-tile b{display:block;font-size:24px;margin-top:6px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:30px}#bpx .cl-tile em{display:block;font-style:normal;font-size:12px;color:var(--mu);margin-top:2px}'
    +'#bpx .cl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#bpx .cl-wide{grid-column:1/-1}'
    +'#bpx .cl-card{background:var(--card,#fff);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}#bpx .cl-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}#bpx .cl-h b{font-size:14.5px;color:var(--ink)}#bpx .cl-h span{font-size:12px;color:var(--mu)}'
    +'#bpx .cl-bars{display:flex;align-items:flex-end;gap:3px;height:120px}#bpx .cl-bars i{flex:1;background:#2457d6;border-radius:3px 3px 0 0;min-width:0}#bpx .cl-bars i.z{background:var(--line)}#bpx .cl-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin-top:6px}'
-   +'#bpx .cl-row{display:grid;grid-template-columns:minmax(0,140px) 1fr 34px;align-items:center;gap:10px;padding:5px 0;font-size:13px}#bpx .cl-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}#bpx .cl-row i{height:8px;background:var(--soft,#f2f4f7);border-radius:6px;overflow:hidden}#bpx .cl-row i b{display:block;height:100%;background:#2457d6;border-radius:6px}#bpx .cl-row em{font-style:normal;text-align:right;font-weight:600;color:var(--ink)}'
+   +'#bpx .cl-row{display:grid;grid-template-columns:minmax(0,140px) 1fr 34px;align-items:center;gap:10px;padding:5px 0;font-size:13px}#bpx .cl-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}#bpx .cl-row i{height:8px;background:var(--soft,#F7F6F2);border-radius:6px;overflow:hidden}#bpx .cl-row i b{display:block;height:100%;background:#2457d6;border-radius:6px}#bpx .cl-row em{font-style:normal;text-align:right;font-weight:600;color:var(--ink)}'
    +'#bpx .cl-stack{display:flex;height:14px;border-radius:8px;overflow:hidden;gap:2px}#bpx .cl-legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:12px;font-size:12.5px;color:var(--mu)}#bpx .cl-legend span{display:flex;align-items:center;gap:6px}#bpx .cl-legend i{width:9px;height:9px;border-radius:50%}#bpx .cl-legend b{color:var(--ink);margin-left:auto}'
    +'#bpx .cl-lead{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line-2,var(--line))}#bpx .cl-lead:first-of-type{border-top:0}#bpx .cl-score{flex:0 0 32px;height:32px;border-radius:8px;color:#fff;font-weight:700;font-size:12.5px;display:grid;place-items:center}#bpx .cl-lead div{flex:1;min-width:0}#bpx .cl-lead b{display:block;font-size:13px;color:var(--ink)}#bpx .cl-lead small{display:block;font-size:11.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bpx .cl-lead em{font-style:normal;font-size:12px;color:var(--mu)}'
    +'@media(max-width:900px){#bpx .cl-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#bpx .cl-grid{grid-template-columns:minmax(0,1fr)}}';

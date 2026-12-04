@@ -37,8 +37,8 @@
 @top .pjs-pill .ms{font-size:15px !important}
 @top .pjs-pill.live{background:var(--blue-l) !important;color:var(--blue) !important}
 @top .pjs-pill.live i{width:7px !important;height:7px !important;border-radius:50% !important;background:currentColor !important}
-@top .pjs-pill.done{background:rgba(22,199,154,.14) !important;color:#0d8f6e !important}
-@top.bpx-dark .pjs-pill.done{color:#4fe0b8 !important}
+@top .pjs-pill.done{background:rgba(19,158,124,.14) !important;color:#0D7259 !important}
+@top.bpx-dark .pjs-pill.done{color:#25D3A8 !important}
 @top .pjs-hero h2,@top .pjs-hero .pjs-title{margin:0 !important;font-size:28px !important;line-height:1.15 !important;font-weight:800 !important;letter-spacing:-.025em !important;color:var(--ink) !important;overflow-wrap:anywhere !important}
 @top .pjs-job{margin:4px 0 0 !important;font-size:16px !important;line-height:1.35 !important;font-weight:500 !important;color:var(--grey) !important}
 @top .pjs-addr{display:inline-flex !important;align-items:flex-start !important;gap:6px !important;margin:10px 0 0 !important;font-size:14.5px !important;line-height:1.35 !important;font-weight:500 !important;color:var(--ink) !important;text-decoration:none !important}
@@ -55,7 +55,7 @@
 @top .pjs-ring svg{width:100% !important;height:100% !important;transform:rotate(-90deg) !important}
 @top .pjs-ring circle{fill:none !important;stroke-width:6 !important}
 @top .pjs-ring .tr{stroke:var(--line-2) !important}
-@top .pjs-ring .fg{stroke:#16c79a !important;stroke-linecap:round !important;transition:stroke-dashoffset .6s ease !important}
+@top .pjs-ring .fg{stroke:#13A27E !important;stroke-linecap:round !important;transition:stroke-dashoffset .6s ease !important}
 @top .pjs-ring span{position:absolute !important;inset:0 !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;line-height:1 !important}
 @top .pjs-ring b{font-size:17px !important;font-weight:800 !important;color:var(--ink) !important;letter-spacing:-.02em !important}
 @top .pjs-ring small{margin-top:3px !important;font-size:10.5px !important;font-weight:600 !important;color:var(--grey) !important}
@@ -74,9 +74,9 @@
   color:var(--ink) !important;font-size:14px !important;font-weight:600 !important;font-family:inherit !important;text-decoration:none !important;cursor:pointer !important;white-space:nowrap !important;box-shadow:none !important;transition:background-color .15s ease,border-color .15s ease !important}
 @top .pjs-act .ms{font-size:19px !important;color:var(--blue) !important}
 @top .pjs-act:hover{background:var(--soft) !important}
-@top .pjs-act.primary{margin-left:auto !important;border-color:#16c79a !important;background:#16c79a !important;color:#001530 !important}
-@top .pjs-act.primary .ms{color:#001530 !important}
-@top .pjs-act.primary:hover{background:#12b38a !important;border-color:#12b38a !important}
+@top .pjs-act.primary{margin-left:auto !important;border-color:#13A27E !important;background:#13A27E !important;color:#0E1B2E !important}
+@top .pjs-act.primary .ms{color:#0E1B2E !important}
+@top .pjs-act.primary:hover{background:#119171 !important;border-color:#119171 !important}
 @top .pjs-act.dis{opacity:.45 !important;cursor:default !important}
 @top .pjs-act.dis:hover{background:var(--card) !important}
 
@@ -213,7 +213,7 @@
   @top .pjs-acts{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(0,1fr)) !important;gap:10px !important;margin-top:12px !important}
   @top .pjs-act{flex-direction:column !important;gap:4px !important;height:66px !important;padding:0 4px !important;border:1px solid var(--line) !important;border-radius:16px !important;font-size:12.5px !important;color:var(--blue) !important}
   @top .pjs-act .ms{font-size:22px !important}
-  @top .pjs-act.primary{margin:0 !important;color:#001530 !important}
+  @top .pjs-act.primary{margin:0 !important;color:#0E1B2E !important}
   @top .pjs-act .pjs-al{max-width:100% !important;overflow:hidden !important;text-overflow:ellipsis !important}
 
   /* icon tabs that stick under the bar */

@@ -5,7 +5,7 @@
    scale. Loaded after shell.css and before mobile.css, so the phone
    layer still has the last word on small screens.
    ================================================================== */
-#bpx#bpx#bpx#bpx:not(.bpx-dark){ --bg:#F4F5F8; --line:#E6E9EF; --line-2:#EEF0F4; --mu:#667085; --grey:#475467; }
+#bpx#bpx#bpx#bpx:not(.bpx-dark){ --bg:#F8F7F4; --line:#EEECE7; --line-2:#F4F2EE; --mu:#667085; --grey:#475467; }
 #bpx#bpx#bpx#bpx{ --rd-r:14px; --rd-sh:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.03); }
 
 /* ---------- page: centered, room around it ---------- */
@@ -15,7 +15,7 @@
 #bpx#bpx#bpx#bpx .bpx-side .hl-ni{height:40px;min-height:40px;border-radius:10px !important;font-size:14px !important;margin:1px 0 !important}
 #bpx#bpx#bpx#bpx .bpx-side .hl-ni .hl-i{width:19px;height:19px;flex-basis:19px}
 #bpx#bpx#bpx#bpx .bpx-side .hl-ni.on{background:rgba(82,139,255,.18) !important;color:#fff !important}
-#bpx#bpx#bpx#bpx .bpx-side .hl-ni.on .hl-i{color:#84ADFF}
+#bpx#bpx#bpx#bpx .bpx-side .hl-ni.on .hl-i{color:#89A4EB}
 
 /* ---------- section tabs under the top bar ---------- */
 #bpx#bpx#bpx#bpx:not(.bp-m) .hl-tab{font-size:14.5px !important;padding:0 14px !important}

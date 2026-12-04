@@ -8,22 +8,22 @@
 /* the bar that rides on a job row */
 #bpx .bpp-bar{display:flex;align-items:center;gap:8px}
 #bpx .bpp-track{flex:1;min-width:52px;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
-#bpx .bpp-track i{display:block;height:100%;border-radius:99px;background:var(--bpc-s1,#2f6bff);transition:width .35s ease}
+#bpx .bpp-track i{display:block;height:100%;border-radius:99px;background:var(--bpc-s1,#436FDF);transition:width .35s ease}
 #bpx .bpp-bar b{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);min-width:32px;text-align:right}
 #bpx .bpp-bar.done .bpp-track i{background:#087F61}
 /* late is striped as well as amber, so the state survives a colourblind
    reader and a black-and-white print */
-#bpx .bpp-bar.late .bpp-track i{background:repeating-linear-gradient(135deg,#0953b4 0 6px,#3f7ed0 6px 12px)}
+#bpx .bpp-bar.late .bpp-track i{background:repeating-linear-gradient(135deg,#1A3F9B 0 6px,#3f7ed0 6px 12px)}
 #bpx .bpp-sub{font-size:11.5px;color:var(--grey);margin-top:3px}
-#bpx .bpp-late{font-style:normal;font-weight:650;color:#0953b4}
+#bpx .bpp-late{font-style:normal;font-weight:650;color:#1A3F9B}
 #bpx.bpx-dark .bpp-late{color:#5591e0}
 @media(prefers-reduced-motion:reduce){#bpx .bpp-track i{transition:none}}
 
 /* ---------- the daily ask ---------- */
-#bpx .bpp-ask{border:1px solid #8ab6f0;background:#f2f8ff;border-radius:14px;padding:15px 16px;margin-bottom:16px}
+#bpx .bpp-ask{border:1px solid #819FEA;background:#F4F7FD;border-radius:14px;padding:15px 16px;margin-bottom:16px}
 #bpx.bpx-dark .bpp-ask{border-color:rgba(255,255,255,.09);background:rgba(255,255,255,.04)}
 #bpx .bpp-ask-h{display:flex;gap:12px;align-items:flex-start}
-#bpx .bpp-ask-h .ms{font-size:24px;color:#0953b4;flex:none}
+#bpx .bpp-ask-h .ms{font-size:24px;color:#1A3F9B;flex:none}
 #bpx.bpx-dark .bpp-ask-h .ms{color:#5591e0}
 #bpx .bpp-ask-h b{display:block;font-size:14.5px}
 #bpx .bpp-ask-h span{display:block;font-size:12.5px;line-height:1.55;color:var(--grey);margin-top:3px}
@@ -41,7 +41,7 @@
 #bpx .bpp-ph{display:flex;align-items:center;gap:11px;border:1px solid var(--line);
   border-radius:11px;padding:9px 12px;background:var(--card,#fff)}
 #bpx .bpp-ph.done{background:linear-gradient(0deg,rgba(8,127,97,.05),rgba(8,127,97,.05)),var(--card,#fff);border-color:#8EE5CC}
-#bpx .bpp-ph.late{border-color:#8ab6f0;background:linear-gradient(0deg,rgba(9,83,180,.05),rgba(9,83,180,.05)),var(--card,#fff)}
+#bpx .bpp-ph.late{border-color:#819FEA;background:linear-gradient(0deg,rgba(9,83,180,.05),rgba(9,83,180,.05)),var(--card,#fff)}
 #bpx .bpp-ph-t{flex:1;min-width:0}
 #bpx .bpp-ph-t b{display:block;font-size:13.5px}
 #bpx .bpp-ph.done .bpp-ph-t b{text-decoration:line-through;text-decoration-color:var(--grey-l,var(--grey));color:var(--grey)}
@@ -55,7 +55,7 @@
   border-top:1px solid var(--line);padding-top:10px}
 #bpx .bpp-foot .bpx-mut{margin-left:auto;font-size:12px}
 
-#bpx .bpp-none{border:1px dashed var(--line);border-radius:12px;padding:18px;background:var(--tint,#f4f6fa)}
+#bpx .bpp-none{border:1px dashed var(--line);border-radius:12px;padding:18px;background:var(--tint,#F9F8F5)}
 #bpx .bpp-none b{display:block;font-size:14px}
 #bpx .bpp-none span{display:block;font-size:12.5px;line-height:1.55;color:var(--grey);margin:4px 0 12px}
 
@@ -63,7 +63,7 @@
 #bpx .bpp-slip{display:flex;gap:9px;margin:12px 0 4px}
 #bpx .bpp-slipbtn{flex:1;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);
   padding:12px 8px;cursor:pointer;font:inherit;color:inherit;text-align:center}
-#bpx .bpp-slipbtn:hover{border-color:var(--blue);background:var(--blue-l,#eef4ff)}
+#bpx .bpp-slipbtn:hover{border-color:var(--blue);background:var(--blue-l,#F1F4FC)}
 #bpx .bpp-slipbtn b{display:block;font-size:21px;font-weight:750;letter-spacing:-.02em}
 #bpx .bpp-slipbtn span{display:block;font-size:11.5px;color:var(--grey);margin-top:2px}
 #bpx .bpp-after{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
