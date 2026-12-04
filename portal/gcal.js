@@ -65,15 +65,7 @@
     if (!s || !s.configured) { el.hidden = true; return; }
     el.hidden = false;
     var head = '<div class="cal-side-h"><b><span class="ms gc-ic">calendar_month</span> Google Calendar</b>' + (s.connected ? '<span class="bpx-badge gc-ok">Connected</span>' : '') + '</div>';
-    /* not connected: one slim row, so the calendar itself comes first (2026-12-04) */
     if (!s.connected) {
-      el.classList.add('gc-slimbox');
-      el.innerHTML = '<div class="gc-slim"><span class="ms gc-ic">calendar_month</span><span class="gc-slim-t"><b>Google Calendar</b><small>' + (s.reconnect ? 'Google signed BuilderPro out' : 'See your own events here too') + '</small></span>'
-        + '<button class="bpx-btn ghost gc-go" onclick="bpGcalConnect()"' + (G.busy ? ' disabled' : '') + '>' + (s.reconnect ? 'Reconnect' : 'Connect') + '</button></div>';
-      return;
-    }
-    el.classList.remove('gc-slimbox');
-    if (false) {
       el.innerHTML = head + '<div class="bpx-mut gc-p">' + (s.reconnect ? 'Google signed BuilderPro out. Connect again to keep your calendars in step.'
         : 'See your personal events here so ' + esc(window.BP_AI_NAME || 'Lisa') + ' never books over them, and get your BuilderPro schedule on your phone’s calendar.') + '</div>'
         + '<button class="bpx-btn gc-go" onclick="bpGcalConnect()"' + (G.busy ? ' disabled' : '') + '><span class="ms">link</span> ' + (s.reconnect ? 'Reconnect' : 'Connect Google Calendar') + '</button>';
