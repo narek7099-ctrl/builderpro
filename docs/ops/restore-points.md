@@ -602,4 +602,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-04 AI Team bar = team + chats; calendar Add something offers 3 choices: restore to fa3935e
 - 2026-12-04 phone menu by the day: restore to b0e67d7
 - 2026-12-04 phone menu: Leads on the bar, Calendar first in More: restore to 488c8a6
-- 2026-12-04 cleaner phone (soft corners, grey tab switch, slim Google row, no red avatars): restore to 18d3769
+- 2026-12-04 undo cleaner-phone pass (ca0a184): restore to ca0a184

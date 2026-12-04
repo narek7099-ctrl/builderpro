@@ -27,26 +27,6 @@
     });
     return changed ? parts.join(' ') : null;
   }
-  /* on a phone (#bpx.bp-m) the same rules again with soft corners instead of square (2026-12-04, tools/corners.py SOFT) */
-  var SOFT = 12;
-  function soften(v, half) {
-    v = String(v || '').trim(); if (!v || v === '0' || v === '0px' || /^(inherit|initial|unset)$/.test(v) || v.indexOf('/') > -1) return null;
-    return v.split(/\s+/).map(function (p) {
-      if (/%$/.test(p)) return parseFloat(p) >= 30 ? p : '0';
-      var n = (p === '0' || p === '0px') ? 0 : px(p);
-      if (n == null) return SOFT + 'px';
-      if (n <= 2 || (half != null && n >= half - 0.5)) return p;
-      return Math.min(n, SOFT) + 'px';
-    }).join(' ');
-  }
-  function phonePrefix(sel) {
-    var res = [], depth = 0, cur = '';
-    for (var i = 0; i < sel.length; i++) { var c = sel[i]; if (c === '(' || c === '[') depth++; else if (c === ')' || c === ']') depth--; if (c === ',' && !depth) { res.push(cur); cur = ''; } else cur += c; }
-    res.push(cur);
-    return res.map(function (s) { return s.trim(); }).filter(function (s) { return s && !EXEMPT.test(s) && !/^(html|:root|body)(?![\w-])/.test(s); }).map(function (s) {
-      return /^#bpx(?![\w-])/.test(s) ? NOT + ' #bpx.bp-m' + s.slice(4) : NOT + ' #bpx.bp-m ' + s;
-    }).join(',');
-  }
   function prefix(sel) {
     var res = [], depth = 0, cur = '';
     for (var i = 0; i < sel.length; i++) { var c = sel[i]; if (c === '(' || c === '[') depth++; else if (c === ')' || c === ']') depth--; if (c === ',' && !depth) { res.push(cur); cur = ''; } else cur += c; }
@@ -74,10 +54,6 @@
       });
       var pre = decl.length ? prefix(r.selectorText) : '';
       if (pre) txt += pre + '{' + decl.join(';') + '}';
-      var soft = [];
-      if (decl.length) PROPS.forEach(function (k) { var v = st.getPropertyValue(k); if (!v) return; var s2 = soften(v, half); if (s2 != null) soft.push(k + ':' + s2 + (st.getPropertyPriority(k) ? ' !important' : '')); });
-      var pp = soft.length ? phonePrefix(r.selectorText) : '';
-      if (pp) txt += pp + '{' + soft.join(';') + '}';
     }
     return txt;
   }
