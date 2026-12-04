@@ -122,6 +122,38 @@ def sharpen(val, half):
     return ' '.join(out) + (' !important' if imp else '')
 
 
+# On a phone (#bpx.bp-m) the corners are soft instead of square (owner, 2026-12-04: "the app
+# still feels off, make it cleaner"): the same rules again, with every radius capped at SOFT px
+# rather than 0, so cards, buttons and fields share one small rounding; circles stay circles.
+SOFT = 12
+
+
+def soften(val, half):
+    imp = '!important' in val
+    v = val.replace('!important', '').strip()
+    if v in ('0', 'inherit', 'initial', 'unset') or '/' in v: return None
+    out = []
+    for p in v.split():
+        if p.endswith('%'):
+            out.append(p if float(p[:-1] or 0) >= 30 else '0')
+            continue
+        n = 0.0 if p in ('0', '0px') else px(p)
+        if n is None: out.append('%dpx' % SOFT)
+        elif n <= 2 or (half is not None and n >= half - 0.5): out.append(p)
+        else: out.append('%gpx' % min(n, SOFT))
+    return ' '.join(out) + (' !important' if imp else '')
+
+
+def phone_prefix(sel):
+    out = []
+    for s in split_top(sel):
+        s = s.strip()
+        if not s or EXEMPT.search(s) or re.match(r'(html|:root|body)(?![\w-])', s): continue
+        if re.match(r'#bpx(?![\w-])', s): out.append(NOT + ' #bpx.bp-m' + s[4:])
+        else: out.append(NOT + ' #bpx.bp-m ' + s)
+    return ','.join(out)
+
+
 def prefix(sel):
     out = []
     for s in split_top(sel):
@@ -133,11 +165,11 @@ def prefix(sel):
     return ','.join(out)
 
 
-def copies(items):
+def copies(items, phone=False):
     res = []
     for it in items:
         if it[0] == 'at':
-            sub = copies(it[2])
+            sub = copies(it[2], phone)
             if sub: res.append(it[1] + '{' + ''.join(sub) + '}')
             continue
         _, sel, body = it
@@ -155,9 +187,9 @@ def copies(items):
         for d in decls:
             k, v = d.split(':', 1); k = k.strip().lower()
             if RAD.match(k):
-                s = sharpen(v, half)
+                s = soften(v, half) if phone else sharpen(v, half)
                 if s is not None: new.append(k + ':' + s)
-        pre = prefix(sel) if new else ''
+        pre = (phone_prefix(sel) if phone else prefix(sel)) if new else ''
         if pre: res.append(pre + '{' + ';'.join(new) + '}')
     return res
 
@@ -166,4 +198,5 @@ def build(bundle):
     # the bundle opens each file with a /* portal/x.css */ line: drop comments first
     bundle = re.sub(r'/\*.*?\*/', '', bundle, flags=re.S)
     items, _ = parse(bundle)
-    return '/* tools/corners.py: sharp corners unless Appearance says Rounded */\n' + ''.join(copies(items)) + '\n'
+    return ('/* tools/corners.py: sharp corners unless Appearance says Rounded */\n' + ''.join(copies(items)) + '\n'
+            + '/* the phone: soft corners (SOFT px) instead of square */\n' + ''.join(copies(items, True)) + '\n')
