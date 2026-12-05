@@ -175,3 +175,25 @@ html.bp-tab @al .bpx-modal.pjs .pjs-card { padding-left: max(0px, calc((100% - 7
 html.bp-tab @al .bpx-modal:not(.pjs) > .bpx-modalcard { width: min(640px, 100%) !important; max-width: 640px !important; margin-left: auto !important; margin-right: auto !important; left: auto !important; right: auto !important }
 /* pop-up cards: no frame line, a soft lift instead */
 @al:not(.bpx-dark) .bpx-modal:not(.pjs) > .bpx-modalcard { border: 0 !important; outline: 0 !important; border-radius: calc(var(--al-r) + 4px) !important; box-shadow: 0 24px 60px rgba(14,27,46,.22), 0 2px 8px rgba(14,27,46,.08) !important }
+
+/* ---------- round 3: native feel on the phone (2026-12-05) ---------- */
+/* forms slide up from the bottom as a sheet with a grab bar; drag it down to close (portal/appfeel.js) */
+html:not(.bp-tab) @al .bpx-modal:not(.pjs) { align-items: flex-end !important; justify-content: center !important; padding: 0 !important }
+html:not(.bp-tab) @al .bpx-modal:not(.pjs) > .bpx-modalcard { width: 100% !important; max-width: none !important; margin: 0 !important; border-radius: 22px 22px 0 0 !important; max-height: calc(100dvh - 44px) !important; overflow-y: auto !important; padding-top: 26px !important; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important; position: relative !important; animation: bpSheetUp .34s cubic-bezier(.2,.8,.2,1) both !important }
+html:not(.bp-tab) @al .bpx-modal:not(.pjs) > .bpx-modalcard::after { content: ''; position: absolute; top: 9px; left: 50%; width: 38px; height: 5px; margin-left: -19px; border-radius: 99px; background: #D9D6CF; pointer-events: none }
+@al.bpx-dark .bpx-modal:not(.pjs) > .bpx-modalcard::after { background: #3A4252 }
+@keyframes bpSheetUp { from { transform: translateY(100%) } to { transform: none } }
+@media (prefers-reduced-motion: reduce) { html:not(.bp-tab) @al .bpx-modal:not(.pjs) > .bpx-modalcard { animation: none !important } }
+
+/* a press you can see: cards and tiles dip a little under your finger */
+@al :is(.mj, .bpx-cm, .h6-act, .h6-tile, .h6-job, .h6-ev, .bp-app, .bp-create-big > button, .bp-create-list > button, .bp-sheet-row, .st-nav, #bpMNew, .ctp3-b, .ctp3-a, .pjs-act) { transition: transform .14s cubic-bezier(.2,.8,.2,1), box-shadow .14s ease !important; -webkit-tap-highlight-color: transparent }
+@al :is(.mj, .bpx-cm, .h6-tile, .h6-job, .bp-create-big > button):active { transform: scale(.975) !important }
+@al :is(.h6-act, .bp-app, #bpMNew, .ctp3-b, .ctp3-a, .pjs-act):active { transform: scale(.94) !important }
+@al :is(.h6-ev, .bp-create-list > button, .bp-sheet-row, .st-nav):active { background: rgba(14,27,46,.05) !important }
+
+/* the open tab's icon is filled in, in a soft mint (iOS style), the others stay as outlines */
+@al:not(.bpx-dark) #bpTabbar .bp-tab.on svg :is(path, rect, circle, polygon) { fill: rgba(22,199,154,.30) }
+@al.bpx-dark #bpTabbar .bp-tab.on svg :is(path, rect, circle, polygon) { fill: rgba(22,199,154,.35) }
+
+/* swiping back from the left edge: a soft shadow on the page's edge (portal/appnav.js) */
+.bp-swipe-shade { position: fixed; top: 0; bottom: 0; left: -28px; width: 28px; background: linear-gradient(to left, rgba(14,27,46,.14), rgba(14,27,46,0)); pointer-events: none; z-index: 70; opacity: 0 }
