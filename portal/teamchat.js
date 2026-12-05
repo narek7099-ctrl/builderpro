@@ -17,7 +17,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var esc = window.bpEsc || function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var live = function () { return !!(window.BP_LIVE && window.BP_SB); };
-  var phone = function () { return (window.innerWidth || 1200) <= 820; };
+  var phone = function () { return !!(window.bpAppLayout && bpAppLayout()) || (window.innerWidth || 1200) <= 820; };
   var BUCKET = 'project-files';
 
   var C = window.BP_TCHAT = { me: null, threads: [], people: null, cur: null, msgs: {}, ch: null, rt: false, poll: null, guard: null, busy: false, urls: {} };

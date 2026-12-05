@@ -1179,9 +1179,9 @@
 
   /* a rotation crosses the breakpoint: redraw so the chart is drawn for the
      size it is actually being shown at */
-  var wasNarrow = (window.innerWidth || 1200) < 760;
+  var wasNarrow = !!(window.bpAppLayout && bpAppLayout()) || (window.innerWidth || 1200) < 760;
   window.addEventListener('resize', function () {
-    var now = (window.innerWidth || 1200) < 760;
+    var now = !!(window.bpAppLayout && bpAppLayout()) || (window.innerWidth || 1200) < 760;
     if (now === wasNarrow) return;
     wasNarrow = now;
     if (window._bpCurView === 'dashboard') window.bpDashboard();

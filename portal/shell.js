@@ -21,7 +21,7 @@
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
   var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
-  var phone = function () { return (window.innerWidth || 1200) <= 820; };
+  var phone = function () { return !!(window.bpAppLayout && bpAppLayout()) || (window.innerWidth || 1200) <= 820; };
 
   /* ---------- icons: 24px line icons, drawn at 16-18px ---------- */
   var P = {

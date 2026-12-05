@@ -365,7 +365,7 @@
       return '<button type="button" class="bpx-jt pjs-tab' + (i === 0 ? ' on' : '') + '" role="tab" aria-selected="' + (i === 0) + '" data-pj-tab="' + k + '" onclick="bpProjTab(\'' + k + '\')">'
         + '<span class="ms">' + t[1] + '</span><span class="pjs-tl">' + t[0] + '</span><span class="pjs-n"></span></button>';
     };
-    var M = (window.innerWidth || 1000) <= 760 ? MAIN.filter(function (k) { return k !== 'materials'; }) : MAIN;
+    var M = (window.bpAppLayout ? bpAppLayout() : (window.innerWidth || 1000) <= 760) ? MAIN.filter(function (k) { return k !== 'materials'; }) : MAIN;
     var main = keys.filter(function (k) { return M.indexOf(k) >= 0; }), rest = keys.filter(function (k) { return M.indexOf(k) < 0; });
     if (rest.length < 2) { main = keys; rest = []; }
     bar.innerHTML = main.map(btn).join('')
@@ -381,7 +381,7 @@
     card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-labelledby', 'pjs-title');
     var h3 = card.querySelector(':scope > h3'), sub = card.querySelector(':scope > .bpx-sub');
     if (sub) sub.remove();
-    var phone = (window.innerWidth || 1000) <= 760;
+    var phone = (window.bpAppLayout ? bpAppLayout() : (window.innerWidth || 1000) <= 760);
     var hh = document.createElement('div'); hh.innerHTML = phone ? hero(j) : heroOld(j);
     if (h3) h3.replaceWith(hh.firstChild); else card.insertBefore(hh.firstChild, card.firstChild);
     buildTabs(card, j);
@@ -435,7 +435,7 @@
       if (!crewPane.hidden) bpCeoReco(j);
     }
     if (phone) tidyPanes(body); else viewMode(body);
-    if ((window.innerWidth || 1000) <= 760) appify(card, j);
+    if ((window.bpAppLayout ? bpAppLayout() : (window.innerWidth || 1000) <= 760)) appify(card, j);
     if (window.bpPermitsReset) bpPermitsReset();
     if (window.bpPermitsRender) bpPermitsRender(j);
     if (!isCrew() && window.bpSubsTabOpen) bpSubsTabOpen(j);
@@ -513,7 +513,7 @@
     b._menu = m;
     /* 2026-11-20: iPhone Safari clipped the menu because it lived inside the sideways-scrolling tab
        row; it now opens from the sheet itself (and on a phone, as a panel from the bottom) */
-    var phoneW = (window.innerWidth || 1000) <= 760;
+    var phoneW = (window.bpAppLayout ? bpAppLayout() : (window.innerWidth || 1000) <= 760);
     /* on a phone the sheet itself scrolls, so the panel hangs off the dark backdrop around it instead */
     var host = (phoneW ? b.closest('.bpx-modal') : null) || b.closest('.pjs-card') || b.closest('#bpx-modal') || document.body;
     if (m.parentNode !== host) host.appendChild(m);

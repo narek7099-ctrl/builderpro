@@ -12,7 +12,7 @@
   var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var cur = '';
   var iso = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
-  window.bpCalIsPhone = function () { return (window.innerWidth || 1000) <= 760; };
+  window.bpCalIsPhone = function () { return (window.bpAppLayout ? bpAppLayout() : (window.innerWidth || 1000) <= 760); };   /* phones and tablets: the app layout */
 
   function wrapPick() {
     var orig = window.bpDayPick;

@@ -607,3 +607,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-04 IBM Plex Sans + mint main buttons: restore to f761d64
 - 2026-12-04 Inter Tight + Google Calendar warning in notifications: restore to 69f070d
 - 2026-12-04 app look (Base44-style app layout, rounded, iPad gets the app layout): restore to 28b196e
+- 2026-12-05 app look round 2 (sheets, mint main buttons, floating + on main screens, iPad job page and forms): restore to eb2776a

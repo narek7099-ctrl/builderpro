@@ -780,7 +780,7 @@
       + '<div><b>' + money(paid) + '</b><span>paid, in Finances</span></div>'
       + '<div><b>' + list.length + '</b><span>' + (list.length === 1 ? 'person' : 'people') + '</span></div></div>'
       /* on a phone (2026-11-26): one card per person instead of a seven-column table */
-      + ((window.innerWidth || 1000) <= 760 ? '<div class="pp6-list">' + list.map(function (r) {
+      + ((window.bpAppLayout ? bpAppLayout() : (window.innerWidth || 1000) <= 760) ? '<div class="pp6-list">' + list.map(function (r) {
           var amt = r.paid ? +r.paid.amount || 0 : r.gross;
           return '<div class="pp6' + (r.disp.length ? ' disp' : '') + '"><div class="pp6-h"><div class="pp6-t"><b>' + esc(r.e.name) + (r.paid && r.paid.qb ? ' <span class="qbp-tag">QuickBooks</span>' : '') + '</b><small>' + (r.e.kind === '1099' ? '1099' : 'W-2')
             + ' \u00b7 ' + (r.e.pay_type === 'salary' && !r.h ? 'salary' : r.h + ' hrs' + (r.ot ? ' + ' + r.ot + ' OT' : '')) + '</small></div><div class="pp6-amt"><b>' + money(amt) + '</b><small>' + (r.paid ? 'paid' : 'due') + '</small></div></div>'

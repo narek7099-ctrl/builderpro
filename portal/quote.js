@@ -286,7 +286,7 @@
   function dock() {
     undock();
     var b = document.querySelector('#bpxViewArea .qs-bar'), x = $('bpx');
-    if (b && x && window.matchMedia && matchMedia('(max-width: 820px)').matches) x.appendChild(b);
+    if (b && x && ((window.bpAppLayout && bpAppLayout()) || (window.matchMedia && matchMedia('(max-width: 820px)').matches))) x.appendChild(b);
     var on = document.querySelector('.qs-steps .qs-st.on'), nav = on && on.parentNode;
     if (on && nav && nav.scrollTo) nav.scrollTo({ left: Math.max(0, on.offsetLeft - 40) });
   }

@@ -2,8 +2,8 @@
    Base44 try). The phone screens switch their layout with width rules, @media (max-width: 760px)
    and friends, which an iPad (1024-1366 wide) never meets. On a tablet this turns those rules on
    and the computer-only ones (min-width) off, in place, so every screen lays out the way it does
-   on a phone inside the centered app column. Only the app's own rules are touched (#bpx, .bpx-,
-   .bp-m, .hl-, .st-); the website and the homeowner pages (#bpSign) keep theirs.
+   on a phone inside the centered app column. The homeowner pages (#bpSign) keep theirs; the
+   website pages don't load this file.
    Width rules are read against the 720px app column: a rule for screens up to 760px applies,
    one for screens up to 600px (small phones) does not, one for 1000px and up does not. */
 (function () {
@@ -12,7 +12,7 @@
   var seen = typeof WeakSet === 'function' ? new WeakSet() : null;
   function ours(r) {
     var t = ''; try { t = r.cssText || ''; } catch (e) { return false; }
-    return /#bpx|\.bpx-|\.bp-m|\.hl-|\.st-/.test(t) && !/#bpSign|bp-home|bp-signing/.test(t);
+    return !/#bpSign|bp-home|bp-signing/.test(t);   /* app.html is the app; the website pages don't load this */
   }
   /* every width condition is read against the app column (W px), whatever the screen is */
   var W = 720;
@@ -37,7 +37,7 @@
       var r = rules[i];
       if (r.media && r.cssRules && typeof r.media.mediaText === 'string') {
         var n = ours(r) ? recast(r.media.mediaText) : null;
-        if (n != null) { try { r.media.mediaText = n; } catch (e) {} if (r.media.mediaText === n) continue; }
+        if (n != null) { try { r.media.mediaText = n; } catch (e) {} }
         try { flip(r.cssRules); } catch (e) {}
       } else if (r.cssRules && r.cssRules.length && r.type !== 7) {   /* @supports, @layer; not @keyframes */
         try { flip(r.cssRules); } catch (e) {}
