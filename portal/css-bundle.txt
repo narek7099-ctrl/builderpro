@@ -46,3 +46,4 @@ portal/fix9.css
 portal/topbar.css
 portal/palette.css
 portal/applook.css
+portal/deskapp.css

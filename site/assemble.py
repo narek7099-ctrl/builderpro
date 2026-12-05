@@ -101,6 +101,8 @@ for f in files:
     src = re.sub(r'@top(?=[\s.:#\[])', '#bpx' * 18, src)
     # '@al' (portal/applook.css): a longer chain in the app layout only; .al-x keeps tools/corners.py off it
     src = re.sub(r'@al(?=[\s.:#\[])', '#bpx' * 22 + '.bp-m:not(.al-x)', src)
+    # '@dk' (portal/deskapp.css): the same, for the computer layout only
+    src = re.sub(r'@dk(?=[\s.:#\[])', '#bpx' * 22 + ':not(.bp-m):not(.al-x)', src)
     parts.append('/* ' + f + ' */\n' + squeeze(src))
 bundle = '\n'.join(parts) + '\n'
 # sharp corners unless Settings -> Appearance says Rounded (tools/corners.py)

@@ -1,0 +1,56 @@
+/* The computer in the app look (owner, 2026-12-05: picked the light sidebar "A" and
+   "yes, match the app"). Same theme as the phone app (portal/applook.css): warm grey
+   page, white cards with a soft shadow and no frame line, chips that turn navy when
+   picked, mint for the main action, rounded corners. Computer layout only (#bpx without
+   .bp-m); @dk is a long #bpx chain plus :not(.bp-m):not(.al-x) (site/assemble.py), and
+   .al-x keeps tools/corners.py off these rules. Dark mode keeps its own look. */
+
+/* ---------- the sidebar: warm white, the open page as a white card with a mint icon ---------- */
+@dk:not(.bpx-dark) #bpxSide { background: #FBFAF7 !important; background-image: none !important; border-right: 1px solid #ECE9E3 !important; box-shadow: none !important; color: #0E1B2E !important }
+@dk:not(.bpx-dark) #bpxSide::before, @dk:not(.bpx-dark) #bpxSide::after { display: none !important }
+@dk:not(.bpx-dark) #bpxSide .hl-ni { color: #3F4756 !important; border-radius: 10px !important; font-weight: 550 !important; background: transparent !important }
+@dk:not(.bpx-dark) #bpxSide .hl-ni :is(.hl-i, svg) { color: #7A8190 !important }
+@dk:not(.bpx-dark) #bpxSide .hl-ni:hover { background: #F1EFEA !important; color: #0E1B2E !important }
+@dk:not(.bpx-dark) #bpxSide :is(.hl-ni.on, .bp-slide) { background: #FFFFFF !important; box-shadow: 0 1px 2px rgba(14,27,46,.06), 0 4px 12px rgba(14,27,46,.07) !important; color: #0E1B2E !important; font-weight: 650 !important; border: 0 !important; border-radius: 10px !important }
+@dk:not(.bpx-dark) #bpxSide .hl-ni.on :is(.hl-i, svg) { color: #13A27E !important }
+@dk:not(.bpx-dark) #bpxSide .hl-search { background: #FFFFFF !important; border: 1px solid #E7E4DE !important; color: #8A8F98 !important; border-radius: 10px !important }
+@dk:not(.bpx-dark) #bpxSide :is(.hl-search kbd, #hlKbd) { background: #F1EFEA !important; color: #6E7380 !important; border-radius: 5px !important }
+@dk:not(.bpx-dark) #bpxSide .hl-srow > :is(button, a):not(.hl-search) { background: #16C79A !important; color: #0E1B2E !important; border: 0 !important; border-radius: 10px !important }
+@dk:not(.bpx-dark) #bpxSide .hl-srow > :is(button, a):not(.hl-search) :is(svg, .hl-i) { color: #0E1B2E !important; stroke: #0E1B2E !important }
+@dk:not(.bpx-dark) #bpxSide .hl-gap { background: #ECE9E3 !important }
+@dk:not(.bpx-dark) #bpxSide :is(.hl-lockhd, .hl-plan, .hl-collapse) { color: #8A8F98 !important }
+@dk:not(.bpx-dark) #bpxSide .hl-acct { background: transparent !important; border-color: transparent !important }
+
+/* ---------- page and top bar: one warm grey surface ---------- */
+@dk:not(.bpx-dark) :is(.bpx-main, #bpxViewArea) { background: #F4F3F0 !important }
+@dk:not(.bpx-dark) #hlTop { background: #F4F3F0 !important; border-bottom: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important }
+@dk:not(.bpx-dark) #hlTop #bpxVtitle { font-size: 22px !important; font-weight: 700 !important; letter-spacing: -.02em !important; color: #0E1B2E !important }
+@dk:not(.bpx-dark) #hlTop #bpxVsub { color: #6E7380 !important }
+@dk:not(.bpx-dark) #hlTop .hl-rb:not(.p) { background: transparent !important; border: 0 !important; box-shadow: none !important }
+@dk:not(.bpx-dark) #hlTop .hl-rb.p { background: #FFFFFF !important; border: 1px solid #E7E4DE !important; color: #0E1B2E !important; border-radius: 999px !important; box-shadow: none !important }
+
+/* ---------- section tabs as chips, navy when picked ---------- */
+@dk:not(.bpx-dark) #hlTabs { background: transparent !important; border: 0 !important; box-shadow: none !important; gap: 8px !important }
+@dk:not(.bpx-dark) #hlTabs .bp-slide { display: none !important }
+@dk:not(.bpx-dark) #hlTabs .hl-tab { border-radius: 999px !important; background: #FFFFFF !important; color: #0E1B2E !important; border: 1px solid #E7E4DE !important; box-shadow: none !important; font-weight: 600 !important; padding: 0 16px !important }
+@dk:not(.bpx-dark) #hlTabs .hl-tab.on { background: #0E1B2E !important; color: #FFFFFF !important; border-color: #0E1B2E !important }
+
+/* ---------- cards: white, no frame line, a soft lift, rounded ---------- */
+@dk:not(.bpx-dark) #bpxViewArea :is(.bpx-panel, .bpx-stat, .bpx-cwrap, .pjk-stat, .pjl, .eq-tile, .eq-list, .cl-card, .cl-tile, .hl-mini, .hl-card, .hl-w, .dash-projs, .bpx-convlist, .bpx-thread, .bpx-grid, .pj-route, .db-card, .db4 .hl-card) { background: #FFFFFF !important; border: 0 !important; border-radius: 16px !important; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) !important }
+@dk:not(.bpx-dark) #bpxViewArea .sp-aisle { border-radius: 14px !important }
+
+/* switches (one choice out of a few): white track, navy pick */
+@dk:not(.bpx-dark) :is(.bpx-jobtabs, .bpx-seg, .db-per, .wl-seg, .eq-seg, .pjb-seg) { background: #FFFFFF !important; border: 1px solid #E7E4DE !important; box-shadow: none !important; border-radius: 999px !important; padding: 3px !important }
+@dk:not(.bpx-dark) :is(.bpx-jobtabs, .bpx-seg, .db-per, .wl-seg, .eq-seg, .pjb-seg) > :is(button, a) { border-radius: 999px !important; background: transparent !important; box-shadow: none !important; color: #4A5060 !important; font-weight: 600 !important }
+@dk:not(.bpx-dark) :is(.bpx-jobtabs, .bpx-seg, .db-per, .wl-seg, .eq-seg, .pjb-seg) > :is(button, a):is(.on, [aria-pressed=true], [aria-selected=true]) { background: #0E1B2E !important; color: #FFFFFF !important }
+@dk :is(.bpx-jobtabs, .bpx-seg, .db-per) .bp-slide { display: none !important }
+
+/* search boxes and inputs: white, rounded */
+@dk:not(.bpx-dark) #bpxViewArea :is(.bpx-csearch, .pjk-search, .bpx-searchwrap) { background: #FFFFFF !important; border: 1px solid #E7E4DE !important; border-radius: 12px !important; box-shadow: none !important }
+@dk:not(.bpx-dark) #bpxViewArea .bpx-searchwrap .bpx-csearch { border: 0 !important }
+
+/* buttons: rounded; the main one mint (portal/palette.css), the rest white */
+@dk:not(.bpx-dark) #bpxViewArea :is(.bpx-btn, .bpx-rowbtn, .bpx-addbtn, .bp-cta) { border-radius: 999px !important }
+@dk:not(.bpx-dark) #bpxViewArea :is(.bpx-btn.ghost, .bpx-btn.sec, .bpx-rowbtn:not(.primary)) { background: #FFFFFF !important; border-color: #E7E4DE !important; color: #0E1B2E !important }
+/* Settings: the open page sits in one white card next to the menu */
+@dk:not(.bpx-dark) #bpxViewArea .st:not(.st-menu) .st-body, @dk:not(.bpx-dark) #bpxViewArea .st .st-body { background: #FFFFFF !important; border: 0 !important; border-radius: 16px !important; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) !important; padding: 24px 28px !important }
