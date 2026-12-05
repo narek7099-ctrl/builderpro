@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#F5F3EE);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#E4E1DB);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261205-al2g">
-<link rel="stylesheet" href="site/present.css?v=20261205-al2g">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261205-al2g"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261205-n1b">
+<link rel="stylesheet" href="site/present.css?v=20261205-n1b">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261205-n1b"}}</script>
 
 
 <style id="bpi-icons">
@@ -15580,7 +15580,10 @@ window.bpRepCopy=function(text,btn){
 <script>/* text size and font chosen in Settings → Appearance (portal/type.css) */
 /* the app layout (bottom tabs, one centered column) runs on phones and tablets (owner, 2026-12-04, after Base44:
    "it feels more like an app"); it is always rounded. Settings -> Appearance -> Corners is for the computer. */
-(function(){var ua=navigator.userAgent||'';window.bpIsTablet=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)||(/Android/.test(ua)&&!/Mobile/.test(ua));
+/* 2026-12-05: the owner wants the iPad on the computer layout for now ("so I can see the desktop version");
+   set BP_TABLET_APP to true to give tablets the app layout again (portal/tablet.js does the rest). */
+window.BP_TABLET_APP=false;
+(function(){var ua=navigator.userAgent||'';window.bpIsTabletDevice=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)||(/Android/.test(ua)&&!/Mobile/.test(ua));window.bpIsTablet=!!(window.BP_TABLET_APP&&bpIsTabletDevice);
 window.bpAppLayout=function(){return !!window.bpIsTablet||!!(window.matchMedia&&matchMedia('(max-width: 760px)').matches);};
 window.bpCornersPaint=function(){var d=document.documentElement,r=false;try{r=localStorage.getItem('bpCorners')==='round';}catch(e){}if(r||bpAppLayout())d.setAttribute('data-bpcorner','round');else d.removeAttribute('data-bpcorner');};})();
 (function(){try{var d=document.documentElement,z=localStorage.getItem('bpTextSize'),f=localStorage.getItem('bpFont');if(z==='large')d.setAttribute('data-bptext','large');if(f==='inter'||f==='system')d.setAttribute('data-bpfont',f);}catch(e){}bpCornersPaint();})();
@@ -15590,7 +15593,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=52d922d533" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=1f4f882a20" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261202p1"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15656,11 +15659,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261205-al2g"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261205-al2g"></script>
-<script src="site/vendor/SplitText.min.js?v=20261205-al2g"></script>
-<script src="site/site.js?v=20261205-al2g"></script>
-<script src="site/present.js?v=20261205-al2g"></script>
+<script src="site/vendor/gsap.min.js?v=20261205-n1b"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261205-n1b"></script>
+<script src="site/vendor/SplitText.min.js?v=20261205-n1b"></script>
+<script src="site/site.js?v=20261205-n1b"></script>
+<script src="site/present.js?v=20261205-n1b"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
@@ -15669,6 +15672,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/shell.js?v=20261205al2"></script>
 <script src="portal/mobile.js?v=20261205al2"></script>
 <script src="portal/appfeel.js?v=20261126m6"></script>
+<script src="portal/appnav.js?v=20261205n1"></script>
 <script src="portal/calday.js?v=20261205al2"></script>
 <script src="portal/filming.js?v=20261201t1"></script>
 <script src="portal/notify.js?v=20261204w1"></script>
