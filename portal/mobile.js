@@ -106,6 +106,7 @@
   /* --------------------------------------------------------- top bar --- */
   function homeView(v) { return (v === 'dashboard' && role() === 'owner'); }
   function paintTop(v) {
+    var vx = $('bpx'), vv = v || window._bpCurView; if (vx && vv) vx.setAttribute('data-v', vv);   /* which screen is open (the floating + shows on the main ones) */
     var top = $('hlTop'); if (!top) return;
     var chip = $('bpMAcct');
     if (!chip) {

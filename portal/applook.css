@@ -135,3 +135,43 @@ html[data-bpcorner=round] #bpx { --al-r: 16px; --al-ri: 12px; --al-p: 999px; --a
 @al .hl-drawer .hl-scrim { display: block; position: fixed; inset: 0; z-index: 39; background: rgba(16,24,40,.5) }
 @al .hl-burger { display: grid !important }
 html.bp-tab @al :is(#hlTop, #bpLTitle, #hlTabs, #bpxViewArea, #bpTabbar) { padding-left: max(16px, calc((100% - 720px) / 2)) !important; padding-right: max(16px, calc((100% - 720px) / 2)) !important }
+
+/* ---------- round 2 (2026-12-05: "it looks way better, keep moving this direction") ---------- */
+/* the floating + only on the main screens; pages with their own add button or a form keep it out of the way */
+@al:not([data-v=dashboard]):not([data-v=messaging]):not([data-v=contacts]):not([data-v=activejobs]):not([data-v=finances]):not([data-v=ledger]):not([data-v=estimates]):not([data-v=invoices]):not([data-v=employees]):not([data-v=supply]) #bpMNew,
+@al.qs-focus #bpMNew { display: none !important }
+@al:is([data-v=dashboard], [data-v=messaging], [data-v=contacts], [data-v=activejobs], [data-v=finances], [data-v=ledger], [data-v=estimates], [data-v=invoices], [data-v=employees], [data-v=supply]):not(.bp-m-detail) #bpxViewArea { padding-bottom: 96px !important }
+
+/* main buttons in brand mint, navy text (palette B), where pages drew their own blue ones */
+@al:not(.bpx-dark) :is(.ctp3-a.pri, .ctp3-bs > .ctp3-b:first-child:not(.off), .qs-next) { background: #16C79A !important; border-color: #16C79A !important; color: #0E1B2E !important; box-shadow: none !important }
+@al:not(.bpx-dark) :is(.ctp3-a.pri, .ctp3-bs > .ctp3-b:first-child:not(.off), .qs-next) .ms { color: #0E1B2E !important }
+
+/* the + sheet: warm grey sheet, white tiles, mint icon squares */
+@al:not(.bpx-dark) .bp-create-sh, @al:not(.bpx-dark) #bpApps .bp-sheet-card { background: #F4F3F0 !important }
+@al:not(.bpx-dark) .bp-create-big > button { background: #FFFFFF !important; border: 0 !important; border-radius: var(--al-r) !important; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) !important; color: #0E1B2E !important }
+@al:not(.bpx-dark) .bp-create-big > button b { color: #0E1B2E !important; font-weight: 650 !important }
+@al:not(.bpx-dark) .bp-create-big > button > .ms:first-child { width: 40px !important; height: 40px !important; display: grid !important; place-items: center !important; border-radius: var(--al-ri) !important; background: #E4F6EF !important; color: #0F8A6C !important; font-size: 21px !important }
+@al:not(.bpx-dark) .bp-create-big > button.pri > .ms:first-child { background: #16C79A !important; color: #0E1B2E !important }
+@al:not(.bpx-dark) :is(.bp-create-list, .bp-create-here, #bpApps .bp-sheet-rows) { background: #FFFFFF !important; border: 0 !important; border-radius: var(--al-r) !important; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) !important; overflow: hidden }
+@al:not(.bpx-dark) :is(.bp-create-list, #bpApps .bp-sheet-rows) > button { background: transparent !important; color: #0E1B2E !important }
+@al:not(.bpx-dark) :is(.bp-create-list, #bpApps .bp-sheet-rows) > button :is(.ms, .hl-i) { color: #0F8A6C !important }
+@al:not(.bpx-dark) #bpApps .bp-sheet-rows > button.danger, @al:not(.bpx-dark) #bpApps .bp-sheet-rows > button.danger .hl-i { color: #B54A3C !important }
+@al:not(.bpx-dark) :is(.bp-create-x, #bpApps .bp-sheet-x) { background: #FFFFFF !important; border: 0 !important; box-shadow: 0 1px 2px rgba(14,27,46,.08) !important }
+
+/* More: the app icons as white rounded squares with a mint icon */
+@al:not(.bpx-dark) #bpApps .bp-app-c { width: 56px !important; height: 56px !important; border-radius: var(--al-r) !important; background: #FFFFFF !important; border: 0 !important; box-shadow: 0 1px 2px rgba(14,27,46,.06), 0 4px 14px rgba(14,27,46,.06) !important; color: #0F8A6C !important }
+@al:not(.bpx-dark) #bpApps .bp-app-c .hl-i { color: #0F8A6C !important; stroke: currentColor }
+@al:not(.bpx-dark) #bpApps .bp-app-l { color: #0E1B2E !important; font-weight: 600 !important; font-size: 12.5px !important }
+@al #bpApps .bp-sheet-h b, @al .bp-create-h b { font-size: 22px !important; font-weight: 700 !important; letter-spacing: -.02em !important }
+/* on a tablet the bottom sheets (More, +) sit in the middle at sheet width, not edge to edge */
+html.bp-tab @al #bpApps .bp-sheet-card { left: max(0px, calc((100% - 620px) / 2)) !important; right: max(0px, calc((100% - 620px) / 2)) !important; width: auto !important; max-width: 620px !important; margin-left: auto !important; margin-right: auto !important }
+html.bp-tab @al .bp-create-sh { left: auto !important; right: auto !important; width: min(620px, 100%) !important; max-width: 620px !important; margin-left: auto !important; margin-right: auto !important; align-self: center !important }
+/* the estimate builder's bottom bar lines up with the app column */
+html.bp-tab @al .qs-bar { padding-left: max(16px, calc((100% - 720px) / 2)) !important; padding-right: max(16px, calc((100% - 720px) / 2)) !important }
+html.bp-tab @al #bpApps .bp-sheet-card { left: auto !important; right: auto !important; width: min(620px, 100%) !important; align-self: center !important }
+/* the job page and other full-screen pages on a tablet: content in the app column */
+html.bp-tab @al .bpx-modal.pjs .pjs-card { padding-left: max(0px, calc((100% - 760px) / 2)) !important; padding-right: max(0px, calc((100% - 760px) / 2)) !important; background: var(--bg, #F4F3F0) !important }
+/* pop-up forms on a tablet: a sheet at form width, not edge to edge */
+html.bp-tab @al .bpx-modal:not(.pjs) > .bpx-modalcard { width: min(640px, 100%) !important; max-width: 640px !important; margin-left: auto !important; margin-right: auto !important; left: auto !important; right: auto !important }
+/* pop-up cards: no frame line, a soft lift instead */
+@al:not(.bpx-dark) .bpx-modal:not(.pjs) > .bpx-modalcard { border: 0 !important; outline: 0 !important; border-radius: calc(var(--al-r) + 4px) !important; box-shadow: 0 24px 60px rgba(14,27,46,.22), 0 2px 8px rgba(14,27,46,.08) !important }
