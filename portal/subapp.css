@@ -170,3 +170,69 @@
 #bpx#bpx .sa-job>.sa-chip{align-self:flex-start;justify-self:start;margin-top:2px}
 #bpx#bpx .sa-chip.warn{background:#FFF4DC;color:#8A5A00}
 #bpx#bpx.bpx-dark .sa-chip.warn{background:rgba(245,176,65,.14);color:#F5C46B}
+
+/* ==================================================================
+   The sub's screens as plain as the contractor's (2026-12-06, "do the same for the subcontractor app"):
+   the money in one strip, rows in white cards with hairlines, small grey list labels, a "needs you"
+   row in place of the banner, small action buttons. Scoped to .sa-plain (every sub page).
+   ================================================================== */
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-strip, #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-kpis { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0 !important; background: var(--card, #fff) !important; border-radius: 18px !important; margin: 0 0 16px !important; overflow: hidden; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-kpis > div { border: 0 !important; border-left: 1px solid var(--line, #ECE9E3) !important; border-radius: 0 !important; background: transparent !important; padding: 12px 14px !important; min-width: 0 !important; box-shadow: none !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-kpis > div:first-child { border-left: 0 !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-kpis small { font-size: 12.5px !important; font-weight: 500 !important; color: var(--mut, #6E7380) !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-kpis b { display: block; margin-top: 2px; font-size: 18px !important; font-weight: 700 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+/* the "needs you" row */
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-need { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 14px; margin: 0 0 14px; border-radius: 18px; background: var(--card, #fff); box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ni { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; flex: none; background: #FFF4DC; color: #8A5A00 }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-need.warn .sa-ni { background: #EEF2FC; color: #2456D3 }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ni .ms { font-size: 20px }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-nt { flex: 1; min-width: 0 }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-nt b { display: block; font-size: 15px; font-weight: 650; color: var(--ink, #0E1B2E) }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-nt small { display: block; margin-top: 1px; font-size: 13px; color: var(--mut, #6E7380) }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ngo { color: #B3B8C1; font-size: 20px; flex: none }
+/* list label, like "JOBS IN PROGRESS" */
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-lh { display: flex; align-items: center; gap: 8px; margin: 2px 2px 8px }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-lh b { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mut, #6E7380) }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-lh span { font-size: 13px; font-weight: 700; color: var(--mut, #6E7380) }
+/* jobs as rows */
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-rows { background: var(--card, #fff); border-radius: 18px; padding: 2px 14px; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jr { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 0; border-top: 1px solid var(--line, #F0EEE9) }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-rows > .sa-jr:first-child { border-top: 0 }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ji { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; background: #0E1B2E; color: #fff }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ji .ms { font-size: 21px }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jb { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jb > b { font-size: 15.5px; font-weight: 650; color: var(--ink, #0E1B2E); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jb > small { margin-top: 1px; font-size: 13px; color: var(--mut, #6E7380); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jbar { display: block; width: 100%; height: 4px; margin-top: 8px; border-radius: 999px; background: var(--soft, #EFEDE8); overflow: hidden }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jbar > i { display: block; height: 100%; border-radius: 999px; background: #16C79A }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jb .sa-chip { margin-top: 8px }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jr-r { flex: none; text-align: right }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jr-r b { display: block; font-size: 15px; font-weight: 700; color: var(--ink, #0E1B2E); font-variant-numeric: tabular-nums }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jr-r small { display: block; font-size: 12px; color: var(--mut, #6E7380) }
+/* panels: a bold title and a small pill for the action, not a big green bar */
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ph h4 { font-size: 16px !important; font-weight: 700 !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ph .pm-btn { width: auto !important; height: 34px !important; min-height: 0 !important; padding: 0 14px !important; border-radius: 999px !important; font-size: 13.5px !important; flex: none }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ph .pm-btn .ms { font-size: 18px !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-row { border-bottom-color: var(--line, #F0EEE9) }
+/* compliance: the three documents as rows, not three boxes */
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ccs { display: block !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-cc { flex-direction: row !important; align-items: center !important; gap: 12px !important; border: 0 !important; border-top: 1px solid var(--line, #F0EEE9) !important; border-radius: 0 !important; padding: 12px 0 !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-cc:first-child { border-top: 0 !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-cc > .ms { width: 36px; height: 36px; border-radius: 11px; display: grid !important; place-items: center; flex: none; background: var(--soft, #F4F3F0); color: var(--ink, #0E1B2E) !important; font-size: 20px !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-cc > div { flex: 1; min-width: 0 }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-cc b { font-size: 15px !important; font-weight: 600 !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-cc .sa-chip { align-self: center !important; flex: none }
+/* my company: a plain profile header and rows */
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-co .sa-coh { padding-bottom: 12px; margin-bottom: 4px !important; border-bottom: 1px solid var(--line, #F0EEE9) }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-logo { background: #0E1B2E !important; border-radius: 14px !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .cs-kv > div { padding: 11px 0 !important; border-bottom: 1px solid var(--line, #F0EEE9) !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .cs-kv > div:last-child { border-bottom: 0 !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .sa-plain :is(.sa-strip, .sa-kpis, .sa-need, .sa-rows) { background: #182030 !important; box-shadow: none !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .sa-plain .sa-kpis > div { border-left-color: rgba(255,255,255,.08) !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .sa-plain :is(.sa-jr, .sa-cc, .cs-kv > div) { border-color: rgba(255,255,255,.07) !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .sa-plain .sa-ji { background: #2A3550 }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .sa-plain .sa-ni { background: rgba(245,176,65,.14); color: #F5C46B }
+@media (min-width: 761px) { #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-strip, #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-kpis { max-width: 640px } }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-lh b { text-transform: uppercase !important; letter-spacing: .06em !important; font-size: 13px !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jbar { background: #EFEDE8 !important; min-height: 4px }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .sa-plain .sa-jbar { background: rgba(255,255,255,.08) !important }

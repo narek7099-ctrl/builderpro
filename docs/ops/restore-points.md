@@ -629,3 +629,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-06 Sweep 2: homeowner hero facts fit on small phones: restore to d36af41
 - 2026-12-06 Crew phone Today rebuilt like the contractor home, My ID badge restyled, client project home reorganized like the job page: restore to cd235b1
 - 2026-12-06 Plainer client home (header + rows), homeowner projects as rows, crew My ID as a profile with the badge on demand: restore to 332ba9e
+- 2026-12-06 Subcontractor app plain contractor-style screens: restore to b714c10

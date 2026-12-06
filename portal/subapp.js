@@ -120,9 +120,9 @@
     var c = (S.me && S.me.compliance) || {}, st = c.status || 'missing';
     if (st === 'valid') return '';
     var t = st === 'expired' ? 'Your insurance or license on file has expired.' : st === 'expiring' ? 'Your certificate of insurance expires ' + pretty(c.coi && c.coi.expires) + '.' : 'There is no certificate of insurance on file.';
-    return '<div class="sa-banner ' + (st === 'expiring' ? 'warn' : 'bad') + '"><span class="ms">' + (st === 'expiring' ? 'schedule' : 'gpp_maybe') + '</span><div><b>' + t + '</b>'
-      + '<span>Upload a current one so ' + esc((S.me.business && S.me.business.name) || 'the contractor') + ' can keep you on jobs.</span></div>'
-      + '<button class="pm-btn" onclick="bpNav(\'subcomply\')"><span class="ms">upload</span>Upload</button></div>';
+    /* 2026-12-06: one plain row that opens Compliance, like a "needs you" row on the contractor's home */
+    return '<button type="button" class="sa-need ' + (st === 'expiring' ? 'warn' : 'bad') + '" onclick="bpNav(\'subcomply\')"><span class="sa-ni"><span class="ms">' + (st === 'expiring' ? 'schedule' : 'gpp_maybe') + '</span></span>'
+      + '<span class="sa-nt"><b>' + t + '</b><small>Upload a current one so ' + esc((S.me.business && S.me.business.name) || 'the contractor') + ' can keep you on jobs.</small></span><span class="ms sa-ngo">chevron_right</span></button>';
   }
 
   /* --------------------------------------------------------------- jobs --- */
@@ -141,19 +141,22 @@
       if (unlinked()) return;
       var js = jobs(), b = S.me.business || {};
       var tot = js.reduce(function (t, j) { t.c += contract(j); t.p += +j.paid || 0; t.o += owedNow(j); return t; }, { c: 0, p: 0, o: 0 });
-      area().innerHTML = '<div class="ca-wrap sa">' + compBanner()
-        + '<div class="sa-hello"><div><small>' + esc(b.name || 'Your contractor') + '</small><h2>' + esc(sub().company || 'Your jobs') + '</h2></div>'
-        + '<div class="sa-kpis"><div><small>Contract</small><b>' + money0(tot.c) + '</b></div><div><small>Paid</small><b>' + money0(tot.p) + '</b></div><div><small>Owed to you</small><b>' + money0(tot.o) + '</b></div></div></div>'
-        + (js.length ? '<div class="sa-jobs">' + js.map(function (j) {
-            var pct = contract(j) > 0 ? Math.min(100, Math.round((+j.paid || 0) / contract(j) * 100)) : 0;
-            return '<button class="bpx-panel sa-job" onclick="bpSubJob(\'' + esc(j.id) + '\')">'
-              + '<div class="sa-jt"><b>' + esc(j.title || 'Project') + '</b>' + (j.status === 'done' ? '<span class="sa-chip ok"><span class="ms">task_alt</span>Done</span>' : '<span class="sa-chip live"><i></i>Active</span>') + '</div>'
-              + '<div class="sa-ja"><span class="ms">location_on</span>' + esc(j.addr || 'No address yet') + '</div>'
-              + (j.scope ? '<p class="sa-scope">' + esc(j.scope) + '</p>' : '')
-              + '<div class="sa-jm"><span><small>Agreed</small><b>' + money0(contract(j)) + '</b></span><span><small>Paid</small><b>' + money0(j.paid) + '</b></span>'
-                + '<span><small>Dates</small><b>' + (datesLine(j) || '—') + '</b></span></div>'
-              + '<div class="sa-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' + badgeOf(j) + '</button>';
-          }).join('') + '</div>'
+      /* 2026-12-06 (owner: "do the same for the subcontractor app"): the money in one strip, the jobs as
+         rows in one card, like the contractor's job list. No hello block, no job cards. */
+      var row = function (j) {
+        var pct = contract(j) > 0 ? Math.min(100, Math.round((+j.paid || 0) / contract(j) * 100)) : 0, ow = owedNow(j), dn = j.status === 'done';
+        var w = (j.invoices || []).filter(function (i) { return i.lienWaiver && i.lienWaiver.required && !i.lienWaiver.signedAt && (i.status === 'approved' || i.status === 'submitted'); }).length;
+        return '<button type="button" class="sa-jr" onclick="bpSubJob(\'' + esc(j.id) + '\')"><span class="sa-ji"><span class="ms">' + (dn ? 'task_alt' : 'handyman') + '</span></span>'
+          + '<span class="sa-jb"><b>' + esc(j.title || 'Project') + '</b><small>' + esc(j.addr || 'No address yet') + (datesLine(j) ? ' · ' + datesLine(j) : '') + '</small>'
+          + '<i class="sa-jbar"><i style="width:' + pct + '%"></i></i>'
+          + (w ? '<span class="sa-chip warn"><span class="ms">draw</span>Waiver to sign</span>' : '') + '</span>'
+          + '<span class="sa-jr-r">' + (dn ? '<b>Done</b><small>' + money0(contract(j)) + '</small>' : ow > 0 ? '<b>' + money0(ow) + '</b><small>owed</small>' : '<b>' + pct + '%</b><small>paid</small>') + '</span>'
+          + '<span class="ms sa-ngo">chevron_right</span></button>';
+      };
+      area().innerHTML = '<div class="ca-wrap sa sa-plain">' + compBanner()
+        + '<div class="sa-kpis sa-strip"><div><small>Contract</small><b>' + money0(tot.c) + '</b></div><div><small>Paid</small><b>' + money0(tot.p) + '</b></div><div><small>Owed to you</small><b>' + money0(tot.o) + '</b></div></div>'
+        + '<div class="sa-lh"><b>Jobs with ' + esc(b.name || 'your contractor') + '</b>' + (js.length ? '<span>' + js.length + '</span>' : '') + '</div>'
+        + (js.length ? '<div class="sa-rows">' + js.map(row).join('') + '</div>'
           : '<div class="bpx-panel ca-empty"><span class="ms">handyman</span><b>No jobs yet</b><p>When ' + esc(b.name || 'the contractor') + ' puts you on a job it shows up here with the address, scope and price.</p></div>')
         + '</div>';
       done();
@@ -325,7 +328,7 @@
       all.sort(function (a, b) { return (+b[1].at || 0) - (+a[1].at || 0); });
       var sum = function (st) { return all.filter(function (x) { return st.indexOf(x[1].status) >= 0; }).reduce(function (t, x) { return t + (+x[1].amount || 0); }, 0); };
       /* the insurance reminder lives on Jobs and Compliance, not here too */
-      area().innerHTML = '<div class="ca-wrap sa">'
+      area().innerHTML = '<div class="ca-wrap sa sa-plain">'
         + '<div class="sa-kpis wide"><div><small>In review</small><b>' + money0(sum(['submitted'])) + '</b></div><div><small>Approved</small><b>' + money0(sum(['approved'])) + '</b></div><div><small>Paid</small><b>' + money0(sum(['paid'])) + '</b></div></div>'
         + '<div class="bpx-panel"><div class="sa-ph sa-pg"><h4>Invoices</h4>' + (jobs().length ? '<button class="pm-btn" onclick="bpSubInvForm()"><span class="ms">add</span>Submit invoice</button>' : '') + '</div>'
         + '<div id="sa-invform"></div><div class="ca-msg" id="sa-imsg"></div>'
@@ -416,7 +419,7 @@
       if (unlinked()) return;
       var all = []; jobs().forEach(function (j) { (j.changeOrders || []).forEach(function (c) { all.push([j, c]); }); });
       all.sort(function (a, b) { return (+b[1].at || 0) - (+a[1].at || 0); });
-      area().innerHTML = '<div class="ca-wrap sa"><div class="bpx-panel"><div class="sa-ph sa-pg"><h4>Change orders</h4>' + (jobs().length ? '<button class="pm-btn" onclick="bpSubCoForm()"><span class="ms">add</span>Request change</button>' : '') + '</div>'
+      area().innerHTML = '<div class="ca-wrap sa sa-plain"><div class="bpx-panel"><div class="sa-ph sa-pg"><h4>Change orders</h4>' + (jobs().length ? '<button class="pm-btn" onclick="bpSubCoForm()"><span class="ms">add</span>Request change</button>' : '') + '</div>'
         + '<p class="bpx-mut" style="margin:0 0 10px;font-size:13px">Extra work, or less, than the agreed scope. Once approved it’s added to your contract total and you can invoice it.</p>'
         + '<div id="sa-coform"></div><div class="ca-msg" id="sa-cmsg"></div>'
         + (all.length ? '<div class="sa-list">' + all.map(function (x) { return coRow(x[0], x[1]); }).join('') + '</div>' : '<div class="bpx-mut">No change orders yet.</div>')
@@ -465,7 +468,7 @@
         return '<div class="sa-cc"><span class="ms">' + (k === 'coi' ? 'shield' : k === 'license' ? 'badge' : 'description') + '</span><div><b>' + KINDS[k] + '</b><span>' + d + (x && x.number ? ' · #' + esc(x.number) : '') + '</span></div>'
           + (x ? chip(x.status) : chip(k === 'coi' ? 'missing' : 'none', 'None')) + '</div>';
       };
-      area().innerHTML = '<div class="ca-wrap sa">'
+      area().innerHTML = '<div class="ca-wrap sa sa-plain">'
         + '<div class="bpx-panel sa-comp ' + esc(st) + '"><div class="sa-ph"><h4>Compliance</h4>' + chip(st, st === 'valid' ? 'All current' : null) + '</div>'
         + '<p class="bpx-mut" style="margin:0 0 12px;font-size:13px">Keep a current certificate of insurance on file. ' + esc((S.me.business && S.me.business.name) || 'The contractor') + ' sees these and gets a reminder before they expire.</p>'
         + '<div class="sa-ccs">' + card('coi', c.coi) + card('license', c.license) + card('w9', c.w9) + '</div></div>'
@@ -518,7 +521,7 @@
       if (unlinked()) return;
       var s = sub(), b = S.me.business || {}, st = S.me.stats || {}, revs = S.me.reviews || [], n = +st.reviews || 0, avg = +st.rating || 0;
       var stars = function (r, sz) { return window.bpStars ? bpStars(r, sz) : '★ ' + r.toFixed(1); };
-      area().innerHTML = '<div class="ca-wrap sa"><div class="bpx-panel sa-co">'
+      area().innerHTML = '<div class="ca-wrap sa sa-plain"><div class="bpx-panel sa-co">'
         + '<div class="sa-coh"><span class="sa-logo">' + esc(initials(s.company)) + '</span><div><h3>' + esc(s.company || 'My company') + '</h3><span>' + esc(s.trade || 'Subcontractor') + ' · working with ' + esc(b.name || 'your contractor') + ' since ' + pretty(s.since) + '</span></div></div>'
         + '<dl class="cs-kv"><div><dt>Contact</dt><dd>' + esc(s.contactName || '—') + '</dd></div><div><dt>Email</dt><dd>' + esc(s.email || '—') + '</dd></div><div><dt>Phone</dt><dd>' + esc(s.phone || '—') + '</dd></div>'
         + '<div><dt>Lien waivers</dt><dd>' + (s.lienWaiverRequired ? 'Required with invoices' : 'Only where a job asks') + '</dd></div></dl>'
