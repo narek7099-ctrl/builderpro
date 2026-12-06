@@ -198,7 +198,17 @@ Deno.serve(async (req) => {
     const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
     const u = await (await fetch(`${SB_URL}/auth/v1/user`, { headers: { Authorization: `Bearer ${token}`, apikey: Deno.env.get("SUPABASE_ANON_KEY") ?? "" } })).json().catch(() => ({}));
     if (!u?.id) return json({ ok: false, error: "Sign in first." }, 401);
-    const a = (await (await sb(`accounts?user_id=eq.${u.id}&select=*`)).json())[0];
+    /* the Command Center changes or cancels a plan for a customer (2026-12-06): an admin's token plus
+       as_user picks the account; everything after runs exactly as if they did it themselves */
+    let uid = u.id;
+    const as = clean(b.as_user, 60);
+    if (as) {
+      const admins = (Deno.env.get("ADMIN_EMAILS") ?? "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
+      if (b.op === "resume" || !admins.includes(String(u.email ?? "").toLowerCase()) || !/^[0-9a-f-]{36}$/i.test(as)) return json({ ok: false, error: "not authorized" }, 403);
+      uid = as;
+      await sb("audit_log", { method: "POST", body: JSON.stringify({ actor: String(u.email ?? ""), op: "cc_" + String(b.op), args: { user_id: as, plan: b.plan ?? null }, ok: true, status: 200 }) }).catch(() => {});
+    }
+    const a = (await (await sb(`accounts?user_id=eq.${uid}&select=*`)).json())[0];
     if (b.op === "change") return await change(a, clean(b.plan, 20), (b.addons ?? {}) as Addons);
     if (b.op === "cancel" || b.op === "uncancel") return await cancelPlan(a, b.op === "cancel", clean(b.reason, 200), clean(b.notes, 2000));
     if (!a || !SK || !PAID(a.plan)) return json({ ok: false, error: "Nothing to pay for." }, 400);
