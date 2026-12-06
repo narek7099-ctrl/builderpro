@@ -328,3 +328,38 @@ html:not(.bp-tab) @al .bpx-modal:not(.pjs) > .bpx-modalcard::after { content: ''
 @al .pjs-hero-row .pjs-stats > .pjs-stat.wide { grid-column: 1 / -1 !important }
 /* the crew's and sub's job sheets on a phone get "‹ Jobs" at the top (portal/appnav.js); the round × goes */
 @al .bpx-modal.cs-app .pjs-hero .pjs-x { display: none !important }
+
+/* ---------- the phone menu (☰) as the same light sidebar (2026-12-06, owner: "on the app the sidebar needs to be white also") ----------
+   The same rules as the computer sidebar in portal/deskapp.css, for the phone app look (@al). */
+@al:not(.bpx-dark) #bpxSide { background: #FBFAF7 !important; background-image: none !important; border-right: 1px solid #ECE9E3 !important; box-shadow: none !important; color: #0E1B2E !important }
+@al:not(.bpx-dark) #bpxSide::before, @al:not(.bpx-dark) #bpxSide::after { display: none !important }
+@al:not(.bpx-dark) #bpxSide .hl-ni { color: #3F4756 !important; border-radius: 10px !important; font-weight: 550 !important; background: transparent !important }
+@al:not(.bpx-dark) #bpxSide .hl-ni :is(.hl-i, svg) { color: #7A8190 !important }
+@al:not(.bpx-dark) #bpxSide .hl-ni:hover { background: #F1EFEA !important; color: #0E1B2E !important }
+@al:not(.bpx-dark) #bpxSide :is(.hl-ni.on, .bp-slide) { background: #FFFFFF !important; box-shadow: 0 1px 2px rgba(14,27,46,.06), 0 4px 12px rgba(14,27,46,.07) !important; color: #0E1B2E !important; font-weight: 650 !important; border: 0 !important; border-radius: 10px !important }
+@al:not(.bpx-dark) #bpxSide .hl-ni.on :is(.hl-i, svg) { color: #13A27E !important }
+@al:not(.bpx-dark) #bpxSide .hl-search { background: #FFFFFF !important; border: 1px solid #E7E4DE !important; color: #8A8F98 !important; border-radius: 10px !important }
+@al:not(.bpx-dark) #bpxSide :is(.hl-search kbd, #hlKbd) { background: #F1EFEA !important; color: #6E7380 !important; border-radius: 5px !important }
+@al:not(.bpx-dark) #bpxSide .hl-srow > :is(button, a):not(.hl-search) { background: #16C79A !important; color: #0E1B2E !important; border: 0 !important; border-radius: 10px !important }
+@al:not(.bpx-dark) #bpxSide .hl-srow > :is(button, a):not(.hl-search) :is(svg, .hl-i) { color: #0E1B2E !important; stroke: #0E1B2E !important }
+@al:not(.bpx-dark) #bpxSide .hl-gap { background: #ECE9E3 !important }
+@al:not(.bpx-dark) #bpxSide :is(.hl-lockhd, .hl-plan, .hl-collapse) { color: #8A8F98 !important }
+@al:not(.bpx-dark) #bpxSide .hl-acct { background: transparent !important; border-color: transparent !important }
+@al.bpx-dark #bpxSide { background: #121826 !important; background-image: none !important; border-right: 1px solid #1E2636 !important; box-shadow: none !important; color: #C9CED8 !important }
+@al.bpx-dark #bpxSide::before, @al.bpx-dark #bpxSide::after { display: none !important }
+@al.bpx-dark #bpxSide .hl-ni { color: #C9CED8 !important; border-radius: 10px !important; font-weight: 550 !important; background: transparent !important }
+@al.bpx-dark #bpxSide .hl-ni :is(.hl-i, svg) { color: #7D8697 !important }
+@al.bpx-dark #bpxSide .hl-ni:hover { background: #1A2232 !important; color: #FFFFFF !important }
+@al.bpx-dark #bpxSide :is(.hl-ni.on, .bp-slide) { background: #1E2738 !important; box-shadow: none !important; color: #FFFFFF !important; font-weight: 650 !important; border: 0 !important; border-radius: 10px !important }
+@al.bpx-dark #bpxSide .hl-ni.on :is(.hl-i, svg) { color: #3FD9B0 !important }
+@al.bpx-dark #bpxSide .hl-search { background: #182030 !important; border: 1px solid #273044 !important; color: #8E97A8 !important; border-radius: 10px !important }
+@al.bpx-dark #bpxSide :is(.hl-search kbd, #hlKbd) { background: rgba(255,255,255,.08) !important; color: #C9CED8 !important; border-radius: 5px !important }
+@al.bpx-dark #bpxSide .hl-srow > :is(button, a):not(.hl-search) { background: #16C79A !important; color: #0E1B2E !important; border: 0 !important; border-radius: 10px !important }
+@al.bpx-dark #bpxSide .hl-srow > :is(button, a):not(.hl-search) :is(svg, .hl-i) { color: #0E1B2E !important; stroke: #0E1B2E !important }
+@al.bpx-dark #bpxSide .hl-gap { background: #1E2636 !important }
+@al.bpx-dark #bpxSide .hl-acct { background: transparent !important; border-color: transparent !important }
+@al:not(.bpx-dark) #bpxSide .hl-acct-logo.ca-me { background: #0E1B2E !important; box-shadow: none !important }
+@al:not(.bpx-dark) #bpxSide .hl-acct-logo.ca-me .ca-mei { color: #FFFFFF !important }
+@al:not(.bpx-dark) #bpxSide .hl-acct-logo img, @al:not(.bpx-dark) #bpxSide img[src*="logo-mark"] { filter: none !important }
+@al:not(.bpx-dark) #bpxSide :is(.hl-acct-t b, #hlBiz) { color: #0E1B2E !important }
+@al:not(.bpx-dark) #bpxSide :is(.hl-acct-t small, .hl-acct-chev) { color: #6E7380 !important; stroke: #6E7380 !important }
