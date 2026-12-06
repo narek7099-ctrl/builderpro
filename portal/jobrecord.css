@@ -1,0 +1,23 @@
+/* The finished-job record (portal/jobrecord.js) in the job page's look, 2026-12-06. It reuses the
+   job page's frame (pjs); these rules only cover what the record adds. */
+#bpx#bpx#bpx .jr2 .jr-h{display:flex;align-items:center;gap:8px}
+#bpx#bpx#bpx .jr2 .jr-h small{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--mut,#6B7280);text-transform:none;letter-spacing:0}
+#bpx#bpx#bpx .jr2 .jr-profit.pos b{color:#0F8A6C !important}
+#bpx#bpx#bpx.bpx-dark .jr2 .jr-profit.pos b{color:#16C79A !important}
+#bpx#bpx#bpx .jr2 .jr-body2{display:block}
+#bpx#bpx#bpx .jr2 .jr-grid{margin-top:0}
+#bpx#bpx#bpx .jr2 .jr-grid .pjs-sec{margin:0}
+#bpx#bpx#bpx .jr2 .jr-body2>.pjs-sec{margin-top:14px}
+/* flat marks, no gradients */
+#bpx#bpx#bpx .jr2 .jr-bar i{background:#2456D3}
+#bpx#bpx#bpx .jr2 .jr-av{background:#2456D3}
+#bpx#bpx#bpx .jr2 .jr-person{background:transparent;border:0;border-top:1px solid var(--line,#E7E5E0);border-radius:0;padding:10px 0}
+#bpx#bpx#bpx .jr2 .jr-people .jr-person:first-child{border-top:0}
+#bpx#bpx#bpx.bpx-dark .jr2 .jr-person{border-color:rgba(255,255,255,.08)}
+#bpx#bpx#bpx.bpx-dark .jr2 :is(.jr-ic,.jr-bar>div,.jr-chips span){background:rgba(255,255,255,.06)}
+#bpx#bpx#bpx.bpx-dark .jr2 .jr-paid{background:rgba(22,199,154,.1)}
+#bpx#bpx#bpx.bpx-dark .jr2 .jr-tl li>i{box-shadow:0 0 0 4px var(--card)}
+@media (max-width:820px){#bpx#bpx#bpx .jr2 .jr-grid{grid-template-columns:1fr}}
+/* the phone app look colours every header number (24 ids to sit above its 22) */
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .jr2 .jr-profit.pos b{color:#0F8A6C !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .jr2 .jr-profit.pos b{color:#16C79A !important}
