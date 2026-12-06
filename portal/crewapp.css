@@ -557,3 +557,28 @@
 #bpx#bpx#bpx#bpx.bpx-dark .ca-badge { background: linear-gradient(180deg, #0A1220 0, #0A1220 100px, var(--crew, #2456D3) 100px, var(--crew, #2456D3) 104px, #182030 104px) !important; color: #E8ECF3 !important; box-shadow: none !important }
 #bpx#bpx#bpx#bpx.bpx-dark .ca-bf { border-top-color: rgba(255,255,255,.08) !important }
 #bpx#bpx#bpx#bpx.bpx-dark .ca-bc { background: rgba(255,255,255,.06) !important }
+
+/* ---------- My ID as a plain profile (2026-12-06, second pass): header, rows, the badge on demand ---------- */
+#bpx#bpx#bpx .cid-head { display: flex; align-items: center; gap: 14px; padding: 4px 2px 16px }
+#bpx#bpx#bpx .cid-av { all: unset; position: relative; cursor: pointer; flex: none; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: #0E1B2E; color: #fff; font-size: 24px; font-weight: 700 }
+#bpx#bpx#bpx .cid-av img { width: 100%; height: 100%; object-fit: cover }
+#bpx#bpx#bpx .cid-cam { position: absolute; right: 0; bottom: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #0E1B2E; box-shadow: 0 1px 4px rgba(14,27,46,.25) }
+#bpx#bpx#bpx .cid-cam .ms { font-size: 15px }
+#bpx#bpx#bpx .cid-ht h2 { margin: 0; font-size: 24px; font-weight: 750; letter-spacing: -.02em; color: var(--ink, #0E1B2E) }
+#bpx#bpx#bpx .cid-ht > span { display: block; margin-top: 2px; font-size: 15px; color: var(--mut, #6E7380) }
+#bpx#bpx#bpx .cid-ht small { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--ink, #0E1B2E) }
+#bpx#bpx#bpx .cid-sec { padding: 4px 16px !important; margin-bottom: 14px !important }
+#bpx#bpx#bpx .cid-h { padding: 12px 0 4px; font-size: 16px; font-weight: 700; color: var(--ink, #0E1B2E) }
+#bpx#bpx#bpx .cid-row { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 10px 0; border-top: 1px solid var(--line, #F0EEE9); font-size: 15px }
+#bpx#bpx#bpx .cid-sec > .cid-row:first-child, #bpx#bpx#bpx .cid-h + .cid-row { border-top: 0 }
+#bpx#bpx#bpx .cid-row > span:first-child { color: var(--mut, #6E7380) }
+#bpx#bpx#bpx .cid-row > b { font-weight: 600; color: var(--ink, #0E1B2E); text-align: right; min-width: 0; overflow-wrap: anywhere }
+#bpx#bpx#bpx .cid-go { cursor: pointer }
+#bpx#bpx#bpx .cid-go > span:first-child { color: #2456D3 !important; font-weight: 600 }
+#bpx#bpx#bpx .cid-go > .ms { color: var(--mut, #8A8F98); font-size: 20px }
+/* the badge in its own sheet */
+#bpx#bpx#bpx .cid-modal .bpx-modalcard { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; max-width: 380px !important }
+#bpx#bpx#bpx .cid-badge-wrap { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 12px }
+#bpx#bpx#bpx .cid-badge-wrap .ca-badge { margin: 0 !important; max-width: none !important }
+#bpx#bpx#bpx .cid-close { align-self: center; min-width: 140px }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .cid-close { background: #FFFFFF !important; color: #0E1B2E !important; border: 0 !important; box-shadow: 0 4px 14px rgba(14,27,46,.2) !important }

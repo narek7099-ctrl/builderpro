@@ -1169,21 +1169,38 @@
       if (unlinked()) return;
       var e = C.me.employee, c = C.me.crew, b = C.me.business || {};
       var code = String(e.id || '').replace(/-/g, '').slice(0, 8).toUpperCase();
-      area().innerHTML = '<div class="ca-wrap"><div class="ca-badge" style="--crew:' + esc((c && c.color) || '#436FDF') + '">'
+      var since = e.since ? new Date(e.since).toLocaleDateString([], { month: 'short', year: 'numeric' }) : '—';
+      /* the badge to show at a customer's door: kept, but opened on demand (bpCrewBadge) */
+      C.badge = '<div class="ca-badge" style="--crew:' + esc((c && c.color) || '#2456D3') + '">'
         + '<div class="ca-bt">' + (b.logo ? '<img src="' + esc(b.logo) + '" alt="">' : '<span class="ms">storefront</span>') + '<b>' + esc(b.name || 'BuilderPro') + '</b></div>'
-        + '<button type="button" class="ca-bav" onclick="bpCrewPhoto()" aria-label="Change your photo">' + AV.html(e.photo, e.name, 'ca-bavi') + '<span class="ca-bcam"><span class="ms">photo_camera</span></span></button>'
+        + '<div class="ca-bav">' + AV.html(e.photo, e.name, 'ca-bavi') + '</div>'
         + '<div class="ca-bn">' + esc(e.name) + '</div><div class="ca-br">' + esc(e.trade || 'Crew') + '</div>'
         + (c ? '<div class="ca-bc"><i></i>' + esc(c.name) + '</div>' : '')
-        + '<div class="ca-bf"><div><span>ID</span><b>' + code + '</b></div><div><span>Since</span><b>' + (e.since ? new Date(e.since).toLocaleDateString([], { month: 'short', year: 'numeric' }) : '—') + '</b></div>'
-          + '<div><span>Status</span><b>' + (C.me.open ? '<i class="ca-live"></i>On the clock' : 'Off the clock') + '</b></div></div>'
+        + '<div class="ca-bf"><div><span>ID</span><b>' + code + '</b></div><div><span>Since</span><b>' + since + '</b></div>'
+          + '<div><span>Status</span><b>' + (C.me.open ? '<i class="ca-live"></i>On the clock' : 'Off the clock') + '</b></div></div></div>';
+      /* 2026-12-06 (owner: "more pro and neat, like the contractor version, no fancy cards"): a plain
+         profile header and rows, like the contractor's account page */
+      var r = function (k, v) { return v ? '<div class="cid-row"><span>' + k + '</span><b>' + v + '</b></div>' : ''; };
+      area().innerHTML = '<div class="ca-wrap cid">'
+        + '<div class="cid-head"><button type="button" class="cid-av" onclick="bpCrewPhoto()" aria-label="Change your photo">' + AV.html(e.photo, e.name, 'cid-avi') + '<span class="cid-cam"><span class="ms">photo_camera</span></span></button>'
+          + '<div class="cid-ht"><h2>' + esc(e.name) + '</h2><span>' + esc(e.trade || 'Crew') + (c ? ' · ' + esc(c.name) : '') + '</span>'
+          + '<small>' + (C.me.open ? '<i class="ca-live"></i>On the clock' : 'Off the clock') + '</small></div></div>'
+        + '<div class="ca-msg" id="ca-phmsg"></div>'
+        + '<div class="bpx-panel cid-sec">'
+          + '<button type="button" class="cid-row cid-go" onclick="bpCrewBadge()"><span>Show my ID badge</span><span class="ms">badge</span></button>'
+          + '<button type="button" class="cid-row cid-go" onclick="bpCrewPhoto()"><span>' + (e.photo ? 'Change my photo' : 'Add my photo') + '</span><span class="ms">photo_camera</span></button>'
+          + (e.photo ? '<button type="button" class="cid-row cid-go" onclick="bpCrewPhotoRemove()"><span>Remove my photo</span><span class="ms">delete</span></button>' : '')
         + '</div>'
-        + '<div class="ca-phacts"><button class="pm-btn" onclick="bpCrewPhoto()"><span class="ms">photo_camera</span>' + (e.photo ? 'Change photo' : 'Add a photo') + '</button>'
-          + (e.photo ? '<button class="pm-btn ghost" onclick="bpCrewPhotoRemove()"><span class="ms">delete</span>Remove</button>' : '') + '</div><div class="ca-msg" id="ca-phmsg" style="text-align:center"></div>'
-        + '<div class="bpx-panel ca-idinfo">' + (e.phone ? '<div><span>Phone</span><b>' + esc(e.phone) + '</b></div>' : '') + (e.email ? '<div><span>Email</span><b>' + esc(e.email) + '</b></div>' : '')
-          + '<div><span>Employer</span><b>' + esc(b.name || '') + (b.phone ? ' · ' + esc(b.phone) : '') + '</b></div></div>'
+        + '<div class="bpx-panel cid-sec"><div class="cid-h">Details</div>' + r('ID', code) + r('With the company since', since) + r('Phone', esc(e.phone || '')) + r('Email', esc(e.email || ''))
+          + r('Employer', esc(b.name || '')) + r('Office phone', esc(b.phone || '')) + '</div>'
         + recordHtml(e, C.me.stats, C.me.reviews) + '</div>';
       AV.fill(area());
     }).catch(fail);
+  };
+  window.bpCrewBadge = function () {
+    if (!C.badge || !window.bpModal) return;
+    bpModal('<div class="cid-badge-wrap">' + C.badge + '<button type="button" class="pm-btn ghost cid-close" onclick="bpCloseModal()">Done</button></div>');
+    var m = document.getElementById('bpx-modal'); if (m) { m.classList.add('cid-modal'); AV.fill(m); }
   };
   /* My record: jobs completed, what customers said (first names only),
      experience. No money: crew_me() leaves job value out. */
