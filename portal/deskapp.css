@@ -107,3 +107,45 @@
 @dk.bpx-dark #hlTabs .bp-slide { display: none !important }
 @dk.bpx-dark #hlTabs .hl-tab { border-radius: 999px !important; background: transparent !important; border: 1px solid rgba(255,255,255,.12) !important; color: #C9CED8 !important; padding: 0 16px !important; box-shadow: none !important }
 @dk.bpx-dark #hlTabs .hl-tab.on { background: #E8ECF3 !important; color: #0E1B2E !important; border-color: #E8ECF3 !important }
+
+/* =====================================================================
+   Dark mode in the new style on the computer (2026-12-06): the light look's layout
+   in deep navy. Sidebar #121826 with the open page as a lighter card and a mint icon,
+   page #0F1420, cards #182030, chips light when picked, mint main buttons.
+   ===================================================================== */
+@dk.bpx-dark #bpxSide { background: #121826 !important; background-image: none !important; border-right: 1px solid #1E2636 !important; box-shadow: none !important; color: #C9CED8 !important }
+@dk.bpx-dark #bpxSide::before, @dk.bpx-dark #bpxSide::after { display: none !important }
+@dk.bpx-dark #bpxSide .hl-ni { color: #C9CED8 !important; border-radius: 10px !important; font-weight: 550 !important; background: transparent !important }
+@dk.bpx-dark #bpxSide .hl-ni :is(.hl-i, svg) { color: #7D8697 !important }
+@dk.bpx-dark #bpxSide .hl-ni:hover { background: #1A2232 !important; color: #FFFFFF !important }
+@dk.bpx-dark #bpxSide :is(.hl-ni.on, .bp-slide) { background: #1E2738 !important; box-shadow: none !important; color: #FFFFFF !important; font-weight: 650 !important; border: 0 !important; border-radius: 10px !important }
+@dk.bpx-dark #bpxSide .hl-ni.on :is(.hl-i, svg) { color: #3FD9B0 !important }
+@dk.bpx-dark #bpxSide .hl-search { background: #182030 !important; border: 1px solid #273044 !important; color: #8E97A8 !important; border-radius: 10px !important }
+@dk.bpx-dark #bpxSide :is(.hl-search kbd, #hlKbd) { background: rgba(255,255,255,.08) !important; color: #C9CED8 !important; border-radius: 5px !important }
+@dk.bpx-dark #bpxSide .hl-srow > :is(button, a):not(.hl-search) { background: #16C79A !important; color: #0E1B2E !important; border: 0 !important; border-radius: 10px !important }
+@dk.bpx-dark #bpxSide .hl-srow > :is(button, a):not(.hl-search) :is(svg, .hl-i) { color: #0E1B2E !important; stroke: #0E1B2E !important }
+@dk.bpx-dark #bpxSide .hl-gap { background: #1E2636 !important }
+@dk.bpx-dark #bpxSide .hl-acct { background: transparent !important; border-color: transparent !important }
+@dk.bpx-dark :is(.bpx-main, #bpxViewArea) { background: #0F1420 !important }
+@dk.bpx-dark #hlTop { background: #0F1420 !important; border-bottom: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important }
+@dk.bpx-dark #hlTop #bpxVtitle { font-size: 22px !important; font-weight: 700 !important; letter-spacing: -.02em !important; color: #EEF1F6 !important }
+@dk.bpx-dark #hlTop .hl-rb:not(.p) { background: transparent !important; border: 0 !important; box-shadow: none !important }
+@dk.bpx-dark #hlTop .hl-rb.p { background: #182030 !important; border: 1px solid #273044 !important; color: #EEF1F6 !important; border-radius: 999px !important; box-shadow: none !important }
+@dk.bpx-dark #hlTabs { background: transparent !important; border: 0 !important; box-shadow: none !important; gap: 8px !important }
+@dk.bpx-dark #bpxViewArea :is(.bpx-panel, .bpx-stat, .bpx-cwrap, .pjk-stat, .pjl, .eq-tile, .eq-list, .cl-card, .cl-tile, .hl-mini, .hl-card, .hl-w, .dash-projs, .bpx-convlist, .bpx-thread, .bpx-grid, .pj-route, .db-card) { background: #182030 !important; border: 0 !important; border-radius: 16px !important; box-shadow: none !important }
+@dk.bpx-dark :is(.bpx-jobtabs, .bpx-seg, .db-per, .wl-seg, .eq-seg, .pjb-seg) { background: #182030 !important; border: 1px solid #273044 !important; box-shadow: none !important; border-radius: 999px !important; padding: 3px !important }
+@dk.bpx-dark :is(.bpx-jobtabs, .bpx-seg, .db-per, .wl-seg, .eq-seg, .pjb-seg) > :is(button, a) { border-radius: 999px !important; background: transparent !important; box-shadow: none !important; color: #A9B1C0 !important; font-weight: 600 !important }
+@dk.bpx-dark :is(.bpx-jobtabs, .bpx-seg, .db-per, .wl-seg, .eq-seg, .pjb-seg) > :is(button, a):is(.on, [aria-pressed=true], [aria-selected=true]) { background: #E8ECF3 !important; color: #0E1B2E !important }
+@dk.bpx-dark #bpxViewArea :is(.bpx-csearch, .pjk-search, .bpx-searchwrap) { background: #182030 !important; border: 1px solid #273044 !important; border-radius: 12px !important; box-shadow: none !important; color: #EEF1F6 !important }
+@dk.bpx-dark #bpxViewArea .bpx-searchwrap .bpx-csearch { border: 0 !important }
+@dk.bpx-dark #bpxViewArea :is(.bpx-btn, .bpx-rowbtn, .bpx-addbtn, .bp-cta) { border-radius: 999px !important }
+@dk.bpx-dark #bpxViewArea :is(.bpx-btn.ghost, .bpx-btn.sec, .bpx-rowbtn:not(.primary)) { background: #182030 !important; border-color: #273044 !important; color: #EEF1F6 !important }
+@dk.bpx-dark #bpxViewArea .st .st-body { background: #182030 !important; border: 0 !important; border-radius: 16px !important; box-shadow: none !important; padding: 24px 28px !important }
+/* the job page */
+@dk.bpx-dark .bpx-modal.pjs :is(.pjs-card, .pjs-hero, .pjs-tabs, .pjs-foot) { background: #0F1420 !important; background-image: none !important; border-bottom-color: transparent !important }
+@dk.bpx-dark .pjs-tabs:not(.insp-ctabs) .pjs-tab:not(.pjs-menu .pjs-tab) { background: transparent !important; border: 1px solid rgba(255,255,255,.14) !important; color: #C9CED8 !important }
+@dk.bpx-dark .pjs-tabs:not(.insp-ctabs) .pjs-tab:not(.pjs-menu .pjs-tab):is(.on, [aria-selected=true]) { background: #E8ECF3 !important; border-color: #E8ECF3 !important; color: #0E1B2E !important }
+@dk.bpx-dark .pjs-tabs:not(.insp-ctabs) .pjs-tab:not(.pjs-menu .pjs-tab):is(.on, [aria-selected=true]) .ms { color: #0E1B2E !important }
+@dk.bpx-dark .pjs-form { background: #182030 !important; box-shadow: none !important }
+/* pop-up forms */
+@dk.bpx-dark .bpx-modal:not(.pjs) > .bpx-modalcard { background: #182030 !important; border: 0 !important; outline: 0 !important; border-radius: 20px !important; box-shadow: 0 24px 60px rgba(0,0,0,.5) !important }
