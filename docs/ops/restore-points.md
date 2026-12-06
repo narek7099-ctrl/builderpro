@@ -614,3 +614,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-06 phone close-up fixes (calendar buttons on edge, inbox chips, settings back link, lead tabs, picker text): restore to 0db2921
 - 2026-12-06 dark mode in the new style (phone + computer): restore to 73eaef8
 - 2026-12-06 dark-mode Do it button mint: restore to a1dc6be
+- 2026-12-06 Home job initials rounded: restore to f16a0d8
