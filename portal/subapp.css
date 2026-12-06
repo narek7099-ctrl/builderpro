@@ -236,3 +236,8 @@
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-lh b { text-transform: uppercase !important; letter-spacing: .06em !important; font-size: 13px !important }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jbar { background: #EFEDE8 !important; min-height: 4px }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .sa-plain .sa-jbar { background: rgba(255,255,255,.08) !important }
+/* phone too (owner: "make those small too"): the card keeps its title and the action is a small pill on the right */
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .sa-plain .sa-ph.sa-pg > h4 { display: block !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .sa-plain .sa-ph.sa-pg { justify-content: space-between !important; align-items: center !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .sa-plain .sa-ph.sa-pg .pm-btn, #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .sa-plain .sa-ph .pm-btn { flex: 0 0 auto !important; width: auto !important; height: 34px !important; padding: 0 14px !important; border-radius: 999px !important; background: #16C79A !important; color: #0E1B2E !important; font-size: 13.5px !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .sa-plain .sa-ph .pm-btn .ms { color: #0E1B2E !important; font-size: 18px !important }
