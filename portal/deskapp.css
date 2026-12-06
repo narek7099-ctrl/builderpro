@@ -149,3 +149,6 @@
 @dk.bpx-dark .pjs-form { background: #182030 !important; box-shadow: none !important }
 /* pop-up forms */
 @dk.bpx-dark .bpx-modal:not(.pjs) > .bpx-modalcard { background: #182030 !important; border: 0 !important; outline: 0 !important; border-radius: 20px !important; box-shadow: 0 24px 60px rgba(0,0,0,.5) !important }
+/* dark mode: the dashboard's "Do it" and other row buttons marked main are mint too (owner, 2026-12-06) */
+@dk.bpx-dark :is(.bpx-rowbtn.primary, .cl-open, .cq-btn:not(.alt)) { background: #16C79A !important; border-color: #16C79A !important; color: #0E1B2E !important; box-shadow: none !important }
+@dk.bpx-dark :is(.bpx-rowbtn.primary, .cl-open, .cq-btn:not(.alt)):hover { background: #14B88E !important; border-color: #14B88E !important }
