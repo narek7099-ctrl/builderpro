@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#F5F3EE);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#E4E1DB);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261206-pro1">
-<link rel="stylesheet" href="site/present.css?v=20261206-pro1">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261206-pro1"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261206-neat">
+<link rel="stylesheet" href="site/present.css?v=20261206-neat">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261206-neat"}}</script>
 
 
 <style id="bpi-icons">
@@ -9790,21 +9790,61 @@ function bpHpPane(t){
     feed.sort(function(a,z){return String(z.at).localeCompare(String(a.at));});
     var latest=feed.length?'<section class="hx-card"><div class="hx-h"><small>Latest</small></div>'+feed.slice(0,3).map(function(x){
         return '<div class="hx-feed"><span class="hx-dot '+x.k+'"><span class=ms>'+x.ico+'</span></span><div><b>'+x.t+'</b>'+(x.s?'<span>'+bpEsc(x.s)+'</span>':'')+'</div></div>';}).join('')+'</section>':'';
-    /* 2026-12-06 (owner: "make the clients app more professional like we did for the contractors"):
-       the home reads like the contractor's job page. Under the header: one row of round actions and
-       the money in one strip; then what needs the homeowner, the progress, the next visit and crew,
-       and on the right the payment detail and what happened lately. The four big tiles are gone. */
+    /* 2026-12-06, second pass (owner: "more pro and neat, more like the contractor version, we don't
+       need the fancy cards"): the home is laid out like the contractor's job page. A plain header on
+       the page (status, title, address, a small progress ring), the money in one strip and one row of
+       actions, then plain white sections of rows: Progress, Next visit, Payments, Crew, Photos and
+       Need something. No photo hero, no chips, no tiles, no promo cards. */
     var unread=bpHpUnread(), unsigned=(d.contracts||[]).filter(function(c){return c.status!=='signed';}).length;
     var qa=function(go,ico,label,n,pri){return '<button type="button" class="hx-act'+(pri?' pri':'')+'" onclick="bpHpTab(\''+go+'\')"><span class="ms">'+ico+'</span><span class="hx-al">'+label+'</span>'+(n?'<em>'+n+'</em>':'')+'</button>';};
     var acts='<div class="hx-acts">'+qa('msgs','chat_bubble','Message',unread,1)+qa('pay','payments','Pay',due?1:0)+qa('photos','photo_library','Photos',0)+qa('docs','description','Files',unsigned)+'</div>';
-    var strip='<div class="hx-mstrip"><div><small>Contract</small><b>'+mny(m.contract)+'</b></div><div><small>Paid</small><b>'+mny(m.paid)+'</b></div><div class="'+(m.due>0.009?'':'ok')+'"><small>Balance</small><b>'+mny(Math.max(0,m.due||0))+'</b></div>'
-+'</div>';
-    var ask='<button type="button" class="hx-askrow" onclick="bpHpTab(\'changes\')"><span class="ms">edit_note</span><span><b>'+(pend?'Review changes':'Want something different?')+'</b><small>'+(pend?(pend===1?'One change is':pend+' changes are')+' waiting for your OK':'Request a change to the work, price or schedule')+'</small></span><span class="ms">chevron_right</span></button>';
-    return (pend?'<button type="button" class="hp-note warn" onclick="bpHpTab(\'changes\')"><span class=ms>edit_document</span><span>Your contractor sent '+(pend===1?'a change':pend+' changes')+' for you to review</span><span class="ms hp-go">chevron_right</span></button>':'')
-      +bpHxHero(d,pct,done,cur,later,fin)
+    var strip='<div class="hx-mstrip"><div><small>Contract</small><b>'+mny(m.contract)+'</b></div><div><small>Paid</small><b>'+mny(m.paid)+'</b></div><div class="'+(m.due>0.009?'':'ok')+'"><small>Balance</small><b>'+mny(Math.max(0,m.due||0))+'</b></div></div>';
+    var p0=done?100:(pct!=null?pct:0), RC=2*Math.PI*16;
+    var head='<header class="hz-head"><div class="hz-ht">'
+      +'<span class="hz-pill'+(done?' done':'')+'">'+(done?'<span class=ms>task_alt</span>Complete':'<i></i>'+(later?'Starting soon':'In progress'))+'</span>'
+      +'<h1>'+bpEsc(j.title||'Your project')+'</h1>'
+      +'<div class="hz-by">'+bpEsc(b.name||'Your contractor')+(fin&&!done?' · finish '+bpEsc(fin):'')+'</div>'
+      +(j.addr?'<a class="hz-addr" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(j.addr)+'"><span class=ms>location_on</span>'+bpEsc(j.addr)+'</a>':'')
+      +'</div><div class="hz-ring" role="img" aria-label="'+p0+'% complete"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" class="t"/><circle cx="20" cy="20" r="16" class="a" stroke-dasharray="'+RC.toFixed(1)+'" stroke-dashoffset="'+(RC*(1-p0/100)).toFixed(1)+'"/></svg><b>'+p0+'%</b><small>done</small></div></header>';
+    var sec=function(title,body,link){return '<section class="hz-sec"><div class="hz-h"><b>'+title+'</b>'+(link||'')+'</div>'+body+'</section>';};
+    var lnk=function(go,t){return '<button type="button" class="hz-link" onclick="bpHpTab(\''+go+'\')">'+t+'</button>';};
+    var row=function(ico,t,s,right,go){return '<'+(go?'button type="button" onclick="'+go+'"':'div')+' class="hz-row"><span class="hz-ic"><span class=ms>'+ico+'</span></span><span class="hz-rt"><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</span>'+(right||'')+(go?'<span class="ms hz-go">chevron_right</span>':'')+'</'+(go?'button':'div')+'>';};
+    /* progress: one row per phase */
+    var prog=ph.length?ph.map(function(p,i){
+        var st=p.done?'done':i===nextIx?(p.due&&p.due<td?'late':later?'next':'now'):'up';
+        var when=p.start&&p.due&&p.start!==p.due?md(p.start)+' – '+md(p.due):md(p.due||p.start);
+        var tag=st==='done'?'<span class="hz-tag ok">Done</span>':st==='now'?'<span class="hz-tag now">Now</span>':st==='late'?'<span class="hz-tag">Behind</span>':st==='next'?'<span class="hz-tag">Next</span>':'';
+        return '<div class="hz-row hz-ph '+st+'"><span class="hz-dot">'+(st==='done'?'<span class=ms>check</span>':'')+'</span><span class="hz-rt"><b>'+bpEsc(p.name||'Phase')+'</b><small>'+(when?bpEsc(when):'Dates to be set')+'</small></span>'+tag+'</div>';
+      }).slice(0,6).join('')
+      :'<div class="hz-none">'+(done?'Project complete. Thank you for choosing '+bpEsc(b.name||'us')+'.':'The plan and dates are on the way.')+'</div>';
+    var progSec=sec('Progress',prog,ph.length?lnk('sched','Schedule'):'');
+    /* next visit */
+    var visitSec=(!done&&j.next_visit)?sec('Next visit',row('event',bpEsc(bpHpD(j.next_visit).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}))+(tm?', '+bpEsc(tm):''),
+        (crew0?bpEsc(crew0.name)+(crew0.trade?', '+bpEsc(crew0.trade):''):bpEsc(b.name||'Your contractor'))+(dd===0?' · today':dd===1?' · tomorrow':''),
+        '<button type="button" class="hz-btn" onclick="bpHpIcsOne(\''+j.next_visit+'\')">Add to calendar</button>')):'';
+    /* payments */
+    var payBody='<div class="hz-row"><span class="hz-rt"><b>'+mny(m.paid)+' paid</b><small>of '+mny(m.contract)+' · '+paidPct+'%</small></span></div>'
+      +'<div class="hz-barrow"><div class="hx-bar"><i style="width:'+paidPct+'%"></i></div></div>'
+      +(m.due<=0.009?row('check_circle','Paid in full','Thank you!')
+        :due?row('payments',mny(left(due))+' due','for '+bpEsc(due.name),d.canPay?'<button type="button" class="hz-btn pri" onclick="bpHpTab(\'pay\')">Pay</button>':(b.phone?'<a class="hz-btn" href="'+bpHpTel(b)+'">Call to pay</a>':''))
+        :nxt?row('schedule','Nothing due right now','Next: '+mny(left(nxt))+' for '+bpEsc(nxt.name))
+        :row('schedule',mny(m.due)+' left','on your project'));
+    var paySec=sec('Payments',payBody,lnk('pay','See all'));
+    /* crew */
+    var crew=(d.crew||[]), crewSec=crew.length&&!done?sec('Your crew',crew.slice(0,4).map(function(x){
+        return '<div class="hz-row"><span class="hz-av">'+bpEsc(bpHpInitials(x.name))+'</span><span class="hz-rt"><b>'+bpEsc(x.name||'')+'</b><small>'+bpEsc(x.trade||'Crew')+'</small></span></div>';}).join('')):'';
+    /* photos */
+    var phs=(d.photos||[]), photoSec=phs.length?sec('Photos','<div class="hz-shots">'+phs.map(function(p,i){return {p:p,i:i};}).reverse().slice(0,6).map(function(x){
+        return '<button type="button" onclick="bpHpView('+x.i+')"><img loading="lazy" src="'+bpHpEscA(x.p.url)+'" alt="'+bpHpEscA(x.p.caption||'Project photo')+'"></button>';}).join('')+'</div>',lnk('photos','All '+phs.length)):'';
+    /* need something */
+    var help=sec('Need something?',
+      row('edit_note',pend?'Review changes':'Request a change',pend?(pend===1?'One change is':pend+' changes are')+' waiting for your OK':'The work, price or schedule',pend?'<span class="hz-count">'+pend+'</span>':'',"bpHpTab('changes')")
+      +row('chat_bubble','Message '+bpEsc(b.name||'your contractor'),unread?unread+' unread':'Usually replies within a few hours',unread?'<span class="hz-count">'+unread+'</span>':'',"bpHpTab('msgs')")
+      +(unsigned?row('draw','Sign your contract',unsigned===1?'One document is waiting':unsigned+' documents are waiting','<span class="hz-count">'+unsigned+'</span>',"bpHpTab('docs')"):'')
+      +(_bpHp.me!==undefined&&!_bpHp.me?row('bookmark_add','Save this project','Free account: all your projects in one place','',"bpGo('#my?add="+_bpHp.token+"')"):''));
+    return '<div class="hz">'+head
       +'<div class="hx-hrow">'+strip+acts+'</div>'
-      +bpHxStrip(d)
-      +'<div class="hx-cols"><div class="hx-col">'+(window.bpHpRevCard?bpHpRevCard(d):'')+hero+visit+bpHxCrew(d,done)+ask+'</div><div class="hx-col">'+money+latest+bpHpAcctCard()+'</div></div>';
+      +'<div class="hx-cols"><div class="hx-col">'+(window.bpHpRevCard?bpHpRevCard(d):'')+progSec+visitSec+crewSec+'</div><div class="hx-col">'+paySec+help+photoSec+'</div></div></div>';
   }
   if(t==='sched')return bpHpSched();
   if(t==='photos'){
@@ -10580,6 +10620,20 @@ function bpHoGreet(){var h=new Date().getHours();return h<5?'Good evening':h<12?
 function bpHoUsd(n){n=Math.round(+n||0);return '$'+n.toLocaleString('en-US');}
 function bpHoToday(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);}
 /* what one project looks like on the home screen */
+/* a project as one row, like the contractor's job rows (2026-12-06: "more like the contractor version, we
+   don't need the fancy cards"): logo, title, who and where it stands, a progress bar, what's due */
+function bpHoRow(x){
+  var d=x.d;
+  if(!d||!d.ok)return '<button type="button" class="ho-row off" onclick="bpGo(\'#home='+bpHpEscA(x.token)+'\')"><span class="ho-rl">!</span><span class="ho-rb"><b>This link was turned off</b><small>Ask your contractor for a new one.</small></span><span class="ms ho-rgo">chevron_right</span></button>';
+  var b=d.business||{},j=d.job||{},m=d.money||{},pct=Math.max(0,Math.min(100,Math.round(+j.progress||0))),done=j.status==='done';
+  var logo=b.logo?'<span class="ho-rl has"><img src="'+bpHpEscA(b.logo)+'" alt="" onerror="this.parentNode.classList.remove(\'has\');this.parentNode.textContent=\''+bpHpEscA(bpHpInitials(b.name||'?'))+'\'"></span>':'<span class="ho-rl">'+bpEsc(bpHpInitials(b.name||'?'))+'</span>';
+  var now=(j.phases||[]).filter(function(p){return !p.done;})[0], today=bpHoToday(), starts=!done&&j.start&&j.start>today;
+  var due=((d.plan||{}).steps||[]).filter(function(s){return s.state==='due';})[0], dueAmt=due?Math.max(0,(+due.amount||0)-(+due.paid||0)):0;
+  var sub=bpEsc(b.name||'Your contractor')+' · '+(done?'Complete':starts?'Starts '+bpEsc(bpHpDay(j.start,{month:'short',day:'numeric'})):now?'Now: '+bpEsc(now.name):'In progress');
+  var right=dueAmt>0?'<span class="ho-rr due"><b>'+bpHoUsd(dueAmt)+'</b><small>due</small></span>':'<span class="ho-rr"><b>'+pct+'%</b><small>done</small></span>';
+  return '<button type="button" class="ho-row" onclick="bpGo(\'#home='+bpHpEscA(x.token)+'\')">'+logo
+    +'<span class="ho-rb"><b>'+bpEsc(j.title||'Your project')+'</b><small>'+sub+'</small><i class="ho-rbar"><i style="width:'+pct+'%"></i></i></span>'+right+'<span class="ms ho-rgo">chevron_right</span></button>';
+}
 function bpHoProj(x){
   var d=x.d;
   if(!d||!d.ok)return '<button type="button" class="ho-proj off" onclick="bpGo(\'#home='+bpHpEscA(x.token)+'\')"><div class="ho-proj-h"><span class="pr-logo">!</span><div class="ho-proj-who"><b>This link was turned off</b><span>Ask your contractor for a new one.</span></div></div></button>';
@@ -10632,7 +10686,7 @@ function bpMyEnter(s){
   document.title='Home · BuilderPro';
   var first=bpHoFirst(s);
   b.innerHTML='<div class="ho-hi"><span>'+bpEsc(bpHoGreet()+(first?', '+first:''))+'</span><h1 id="hoSum">Your home projects</h1></div>'
-    +'<div class="ho-grid"><div class="ho-col"><div id="hoGlance"></div><div id="hoActs"></div><div id="hoAtt"></div><div id="hoNext"></div>'+bpHoSec('Projects','<div id="myList" class="ho-projs"><div class="pr-card pr-skel"><i></i><i></i><i></i></div></div>')+'<div id="hoPhotos"></div><div id="hoPast"></div><div id="hoPros"></div></div>'
+    +'<div class="ho-grid"><div class="ho-col"><div id="hoGlance"></div><div id="hoActs"></div><div id="hoAtt"></div>'+bpHoSec('Projects','<div id="myList" class="ho-projs"><div class="pr-card pr-skel"><i></i><i></i><i></i></div></div>')+'<div id="hoNext"></div>'+'<div id="hoPhotos"></div><div id="hoPast"></div><div id="hoPros"></div></div>'
     +'<aside class="ho-col ho-side"><div id="hoCos"></div><div id="hoCare"></div><div id="myDocs"></div><div id="myReqs"></div><div id="hoUpd"></div></aside></div>'
     +(bpIsHomeowner(s)?'':'<p class="my-note"><span class=ms>info</span>This is a contractor login. <a href="/app.html?portal=1">Open the BuilderPro app</a></p>');
   save.then(function(){
@@ -10666,12 +10720,11 @@ function bpHoDraw(projs,reqs,docs,ups){
   var past=projs.filter(isDone), cur=projs.filter(function(x){return !isDone(x);});
   bpHoPast(past);
   /* the first project still going is the big card at the top (bpHoHero, portal/hodash.js); the list holds the others */
-  var hero=cur.filter(function(x){return x.d&&x.d.ok;})[0], rest=cur.filter(function(x){return x!==hero;});
-  window._bpHoHero=hero||null;
-  var LS=L.closest('.ho-sec'); if(LS)LS.hidden=!!hero&&!rest.length;
-  if(LS){var h2=LS.querySelector('.ho-sec-h h2');if(h2)h2.textContent=hero?'Other projects':'Projects';}
-  cur=rest.length||!hero?rest:cur;
-  L.innerHTML=cur.length?cur.map(bpHoProj).join('')
+  /* 2026-12-06: no big photo card at the top any more; every project still going is a row in one list */
+  window._bpHoHero=null;
+  var LS=L.closest('.ho-sec'); if(LS)LS.hidden=false;
+  if(LS){var h2=LS.querySelector('.ho-sec-h h2');if(h2)h2.textContent='Projects';}
+  L.innerHTML=cur.length?'<div class="ho-rows">'+cur.map(bpHoRow).join('')+'</div>'
     :past.length?'<div class="ho-empty sm"><span class=ms>task_alt</span><div><b>Nothing in progress</b><span>Your finished projects are under Past projects.</span></div></div>'
     :(docs.length?'<div class="ho-empty sm"><span class=ms>home_work</span><div><b>No project pages yet</b><span>Your estimates and agreements are listed '+(window.innerWidth>=980?'on the right':'below')+'. When a job starts, its project page shows up here.</span></div></div>'
     :'<div class="ho-empty"><span class="pr-empty-ic"><span class=ms>add_home_work</span></span><b>No projects yet</b><p>When your contractor sends you a project link, open it while you’re signed in and it’s saved here.</p><button type="button" class="hx-btn pri" onclick="bpGo(\'#pros\')"><span class=ms>person_search</span>Find a pro</button></div>');
@@ -15622,7 +15675,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=6bd81786e4" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=6c94b83671" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261202p1"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15654,7 +15707,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/custportal.js?v=20261201p1"></script>
 <script src="portal/payplan.js?v=20261126mo"></script>
 <script src="portal/bpedit.js?v=20261118f"></script>
-<script src="portal/crewapp.js?v=20261206p1"></script>
+<script src="portal/crewapp.js?v=20261206p2"></script>
 <script src="portal/live.js?v=20261120c"></script>
 <script src="portal/teamchat.js?v=20261206s1"></script>
 <script src="portal/subapp.js?v=20261206s1"></script>
@@ -15688,11 +15741,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261206-pro1"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261206-pro1"></script>
-<script src="site/vendor/SplitText.min.js?v=20261206-pro1"></script>
-<script src="site/site.js?v=20261206-pro1"></script>
-<script src="site/present.js?v=20261206-pro1"></script>
+<script src="site/vendor/gsap.min.js?v=20261206-neat"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261206-neat"></script>
+<script src="site/vendor/SplitText.min.js?v=20261206-neat"></script>
+<script src="site/site.js?v=20261206-neat"></script>
+<script src="site/present.js?v=20261206-neat"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
