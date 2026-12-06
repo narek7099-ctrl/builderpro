@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#F5F3EE);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#E4E1DB);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261206-lg2">
-<link rel="stylesheet" href="site/present.css?v=20261206-lg2">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261206-lg2"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261206-fid2">
+<link rel="stylesheet" href="site/present.css?v=20261206-fid2">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261206-fid2"}}</script>
 
 
 <style id="bpi-icons">
@@ -2473,7 +2473,8 @@ bpPlexus(document.getElementById('atlasNet'));
 var BP_URL="https://ttzwzouhiwdwamuimhpo.supabase.co";
 var BP_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0end6b3VoaXdkd2FtdWltaHBvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxMTc2NjgsImV4cCI6MjA5ODY5MzY2OH0.oVqdHZlZLWJd_8nkgPRA9VgAqY4ytg51N1mT3Hqekso";
 /* the stored sign-in goes through portal/offline.js, so an expired one doesn't hold up an offline start (round eleven) */
-var BP_SB_OPTS=(window.bpOffline&&bpOffline.authStorage)?{auth:{storage:bpOffline.authStorage}}:undefined;
+/* passkeys (portal/faceid.js): Supabase marks them experimental, so the client opts in */
+var BP_SB_OPTS=(window.bpOffline&&bpOffline.authStorage)?{auth:{storage:bpOffline.authStorage,experimental:{passkey:true}}}:{auth:{experimental:{passkey:true}}};
 var BP_SB=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(BP_URL,BP_ANON,BP_SB_OPTS):null;
 var BP_LIVE=!!BP_SB;
 var GHL_DASH_URL=BP_URL+'/functions/v1/ghl-dashboard';
@@ -15660,11 +15661,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261206-lg2"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261206-lg2"></script>
-<script src="site/vendor/SplitText.min.js?v=20261206-lg2"></script>
-<script src="site/site.js?v=20261206-lg2"></script>
-<script src="site/present.js?v=20261206-lg2"></script>
+<script src="site/vendor/gsap.min.js?v=20261206-fid2"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261206-fid2"></script>
+<script src="site/vendor/SplitText.min.js?v=20261206-fid2"></script>
+<script src="site/site.js?v=20261206-fid2"></script>
+<script src="site/present.js?v=20261206-fid2"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
@@ -15674,6 +15675,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/mobile.js?v=20261205al2"></script>
 <script src="portal/appfeel.js?v=20261126m6"></script>
 <script src="portal/appnav.js?v=20261205n1"></script>
+<script src="portal/faceid.js?v=20261206f2"></script>
 <script src="portal/calday.js?v=20261205al2"></script>
 <script src="portal/filming.js?v=20261201t1"></script>
 <script src="portal/notify.js?v=20261204w1"></script>
