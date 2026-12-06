@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#F5F3EE);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#E4E1DB);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261206-sweep2">
-<link rel="stylesheet" href="site/present.css?v=20261206-sweep2">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261206-sweep2"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261206-pro1">
+<link rel="stylesheet" href="site/present.css?v=20261206-pro1">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261206-pro1"}}</script>
 
 
 <style id="bpi-icons">
@@ -9774,8 +9774,7 @@ function bpHpPane(t){
       :nxt?'<b>Nothing due right now.</b> Next is '+mny(left(nxt))+' for '+bpEsc(nxt.name)+'.'
       :'<b>'+mny(m.due)+' left</b> on your project.';
     var money='<section class="hx-card"><div class="hx-h"><small>Payments</small><button type="button" class="hx-link" onclick="bpHpTab(\'pay\')">See all</button></div>'
-      +'<div class="hx-big"><b>'+bpHpMoney(m.paid).replace(/\.00$/,'')+'</b><span>paid of '+bpHpMoney(m.contract).replace(/\.00$/,'')+'</span></div>'
-      +'<div class="hx-bar"><i style="width:'+paidPct+'%"></i></div>'
+      +'<div class="hx-paypct"><span>'+paidPct+'% paid</span><div class="hx-bar"><i style="width:'+paidPct+'%"></i></div></div>'
       +'<div class="hx-next'+(due?' due':'')+'"><span class=ms>'+(due?'payments':'schedule')+'</span><div>'+payLine+'</div></div>'
       +(due?(d.canPay?'<button type="button" class="hx-btn pri" onclick="bpHpTab(\'pay\')"><span class=ms>credit_card</span>Pay '+bpHpMoney(left(due))+'</button>'
         :(b.phone?'<a class="hx-btn" href="'+bpHpTel(b)+'"><span class=ms>call</span>Call '+bpEsc(b.name||'your contractor')+' to pay</a>':'')):'')+'</section>';
@@ -9791,10 +9790,21 @@ function bpHpPane(t){
     feed.sort(function(a,z){return String(z.at).localeCompare(String(a.at));});
     var latest=feed.length?'<section class="hx-card"><div class="hx-h"><small>Latest</small></div>'+feed.slice(0,3).map(function(x){
         return '<div class="hx-feed"><span class="hx-dot '+x.k+'"><span class=ms>'+x.ico+'</span></span><div><b>'+x.t+'</b>'+(x.s?'<span>'+bpEsc(x.s)+'</span>':'')+'</div></div>';}).join('')+'</section>':'';
+    /* 2026-12-06 (owner: "make the clients app more professional like we did for the contractors"):
+       the home reads like the contractor's job page. Under the header: one row of round actions and
+       the money in one strip; then what needs the homeowner, the progress, the next visit and crew,
+       and on the right the payment detail and what happened lately. The four big tiles are gone. */
+    var unread=bpHpUnread(), unsigned=(d.contracts||[]).filter(function(c){return c.status!=='signed';}).length;
+    var qa=function(go,ico,label,n,pri){return '<button type="button" class="hx-act'+(pri?' pri':'')+'" onclick="bpHpTab(\''+go+'\')"><span class="ms">'+ico+'</span><span class="hx-al">'+label+'</span>'+(n?'<em>'+n+'</em>':'')+'</button>';};
+    var acts='<div class="hx-acts">'+qa('msgs','chat_bubble','Message',unread,1)+qa('pay','payments','Pay',due?1:0)+qa('photos','photo_library','Photos',0)+qa('docs','description','Files',unsigned)+'</div>';
+    var strip='<div class="hx-mstrip"><div><small>Contract</small><b>'+mny(m.contract)+'</b></div><div><small>Paid</small><b>'+mny(m.paid)+'</b></div><div class="'+(m.due>0.009?'':'ok')+'"><small>Balance</small><b>'+mny(Math.max(0,m.due||0))+'</b></div>'
++'</div>';
+    var ask='<button type="button" class="hx-askrow" onclick="bpHpTab(\'changes\')"><span class="ms">edit_note</span><span><b>'+(pend?'Review changes':'Want something different?')+'</b><small>'+(pend?(pend===1?'One change is':pend+' changes are')+' waiting for your OK':'Request a change to the work, price or schedule')+'</small></span><span class="ms">chevron_right</span></button>';
     return (pend?'<button type="button" class="hp-note warn" onclick="bpHpTab(\'changes\')"><span class=ms>edit_document</span><span>Your contractor sent '+(pend===1?'a change':pend+' changes')+' for you to review</span><span class="ms hp-go">chevron_right</span></button>':'')
       +bpHxHero(d,pct,done,cur,later,fin)
+      +'<div class="hx-hrow">'+strip+acts+'</div>'
       +bpHxStrip(d)
-      +'<div class="hx-cols"><div class="hx-col">'+(window.bpHpRevCard?bpHpRevCard(d):'')+hero+visit+bpHxCrew(d,done)+tiles+'</div><div class="hx-col">'+money+latest+bpHpAcctCard()+'</div></div>';
+      +'<div class="hx-cols"><div class="hx-col">'+(window.bpHpRevCard?bpHpRevCard(d):'')+hero+visit+bpHxCrew(d,done)+ask+'</div><div class="hx-col">'+money+latest+bpHpAcctCard()+'</div></div>';
   }
   if(t==='sched')return bpHpSched();
   if(t==='photos'){
@@ -15612,7 +15622,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=9010a8fa9b" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=6bd81786e4" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261202p1"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15644,7 +15654,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/custportal.js?v=20261201p1"></script>
 <script src="portal/payplan.js?v=20261126mo"></script>
 <script src="portal/bpedit.js?v=20261118f"></script>
-<script src="portal/crewapp.js?v=20261124b"></script>
+<script src="portal/crewapp.js?v=20261206p1"></script>
 <script src="portal/live.js?v=20261120c"></script>
 <script src="portal/teamchat.js?v=20261206s1"></script>
 <script src="portal/subapp.js?v=20261206s1"></script>
@@ -15678,11 +15688,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261206-sweep2"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261206-sweep2"></script>
-<script src="site/vendor/SplitText.min.js?v=20261206-sweep2"></script>
-<script src="site/site.js?v=20261206-sweep2"></script>
-<script src="site/present.js?v=20261206-sweep2"></script>
+<script src="site/vendor/gsap.min.js?v=20261206-pro1"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261206-pro1"></script>
+<script src="site/vendor/SplitText.min.js?v=20261206-pro1"></script>
+<script src="site/site.js?v=20261206-pro1"></script>
+<script src="site/present.js?v=20261206-pro1"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>

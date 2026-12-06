@@ -95,3 +95,47 @@ body.bp-home { background: #F4F3F0 !important }
   #bpSign#bpSign .hd-h-fact > .ms { display: none !important }
   #bpSign#bpSign .hd-h-fact b { font-size: 14px !important }
 }
+
+/* ---------- the project home, organized like the contractor's job page (2026-12-06) ---------- */
+/* one row of round actions under the header */
+#bpSign#bpSign .hx-acts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 12px }
+#bpSign#bpSign .hx-act { position: relative; all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 66px; border-radius: 16px; background: #FFFFFF; color: #2456D3;
+  box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05); -webkit-tap-highlight-color: transparent; transition: transform .12s ease }
+#bpSign#bpSign .hx-act { position: relative }
+#bpSign#bpSign .hx-act .ms { font-size: 22px }
+#bpSign#bpSign .hx-act .hx-al { font-size: 13px; font-weight: 600 }
+#bpSign#bpSign .hx-act.pri { background: var(--hp-blue, #16C79A); color: var(--hp-on, #0E1B2E) }
+#bpSign#bpSign .hx-act:active { transform: scale(.96) }
+#bpSign#bpSign .hx-act:focus-visible { outline: 2px solid var(--hp-blue2, #2456D3); outline-offset: 2px }
+#bpSign#bpSign .hx-act em { position: absolute; top: 7px; right: calc(50% - 22px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #2456D3; color: #fff; font-style: normal; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px #fff }
+#bpSign#bpSign .hx-act.pri em { background: #0E1B2E; box-shadow: 0 0 0 2px var(--hp-blue, #16C79A) }
+/* the money in one strip */
+#bpSign#bpSign .hx-mstrip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #FFFFFF; border-radius: 18px; margin: 0 0 14px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) }
+#bpSign#bpSign .hx-mstrip > div { padding: 12px 14px; border-left: 1px solid #ECE9E3; min-width: 0 }
+#bpSign#bpSign .hx-mstrip > div:first-child { border-left: 0 }
+#bpSign#bpSign .hx-mstrip small { display: block; font-size: 12.5px; font-weight: 500; color: #6E7380 }
+#bpSign#bpSign .hx-mstrip b { display: block; margin-top: 2px; font-size: 18px; font-weight: 700; color: #0E1B2E; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#bpSign#bpSign .hx-mstrip > div.ok b { color: #0F8A6C }
+/* "Want something different?" as one row, like a settings row */
+#bpSign#bpSign .hx-askrow { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border-radius: 18px; background: #FFFFFF; margin: 0 0 14px;
+  box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) }
+#bpSign#bpSign .hx-askrow > .ms:first-child { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: #EEF2FC; color: #2456D3; font-size: 20px; flex: none }
+#bpSign#bpSign .hx-askrow > span:nth-child(2) { flex: 1; min-width: 0 }
+#bpSign#bpSign .hx-askrow b { display: block; font-size: 15px; font-weight: 650; color: #0E1B2E }
+#bpSign#bpSign .hx-askrow small { display: block; margin-top: 1px; font-size: 13px; color: #6E7380 }
+#bpSign#bpSign .hx-askrow > .ms:last-child { color: #A3A9B4 }
+/* the payments card now gives the detail (the totals are in the strip) */
+#bpSign#bpSign .hx-paypct { display: flex; align-items: center; gap: 10px; margin: 2px 0 10px }
+#bpSign#bpSign .hx-paypct > span { font-size: 13px; font-weight: 650; color: #0F8A6C; white-space: nowrap }
+#bpSign#bpSign .hx-paypct .hx-bar { flex: 1; margin: 0 }
+@media (min-width:900px) {
+  /* the money and the actions in one row, like the contractor's job page on a computer */
+  #bpSign#bpSign .hx-hrow { display: flex; gap: 12px; align-items: stretch; margin: 0 0 14px }
+  #bpSign#bpSign .hx-hrow .hx-mstrip { flex: 1 1 auto; margin: 0 }
+  #bpSign#bpSign .hx-hrow .hx-acts { flex: 0 0 auto; grid-template-columns: repeat(4, 96px); margin: 0 }
+  #bpSign#bpSign .hx-act { height: auto; min-height: 64px }
+}
+#bpSign#bpSign .hx-hrow { margin-top: 12px }
+#bpSign#bpSign .hx-hrow .hx-mstrip { margin-bottom: 12px }
+@media (min-width:900px) { #bpSign#bpSign .hx-hrow .hx-mstrip { margin-bottom: 0 } }

@@ -517,3 +517,43 @@
 @media (max-width:420px){#bpx-modal .ck-top{flex-direction:column;align-items:stretch}#bpx-modal .ck-ring{margin:0 auto 6px}}
 @media (prefers-reduced-motion:reduce){#bpx-modal .ck-arc.pop,#bpx-modal .ck-ring.all .ck-mid .ms,#bpx-modal .ck-tick circle,#bpx-modal .ck-tick path{animation:none;stroke-dashoffset:0}#bpx-modal .ck-box svg{transition:none}}
 .bpx-dark #bpx-modal .ck-step{background:#121826;border-color:#233043;color:#F3F1EC}
+
+/* ---------- the crew's phone Today, built like the contractor's phone home (2026-12-06) ---------- */
+@al .ch6 .ch6-sub { display: block; margin-top: 4px; font-size: 14px; color: var(--mut, #6E7380); font-weight: 500 }
+@al .ch6-clock { background: var(--card, #fff); border-radius: var(--al-r, 20px); padding: 16px 16px 14px; margin: 0 0 14px; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) }
+@al .ch6-top { display: flex; align-items: center; gap: 8px }
+@al .ch6-top b { font-size: 15px; font-weight: 650; color: var(--ink, #0E1B2E) }
+@al .ch6-dot { width: 9px; height: 9px; border-radius: 50%; background: #A3A9B4; flex: none }
+@al .ch6-clock.st-on .ch6-dot { background: #16C79A; box-shadow: 0 0 0 4px rgba(22,199,154,.18) }
+@al .ch6-clock:is(.st-lunch, .st-break) .ch6-dot { background: #F5B041; box-shadow: 0 0 0 4px rgba(245,176,65,.18) }
+@al .ch6-run { margin-left: auto; font-size: 22px; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--ink, #0E1B2E) }
+@al .ch6-line { margin: 6px 0 12px; font-size: 14px; line-height: 1.4; color: var(--mut, #6E7380) }
+@al .ch6-go { width: 100%; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 16px; font-weight: 650; cursor: pointer; border: 0 }
+@al .ch6-go .ms { font-size: 20px }
+@al .ch6-go.alt { background: var(--soft, #F4F3F0) !important; color: var(--ink, #0E1B2E) !important; border: 1px solid var(--line, #E7E4DE) !important }
+@al .ch6-hours { background: var(--card, #fff); border-radius: var(--al-r, 20px); padding: 14px 16px; margin: 0 0 14px; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) }
+@al .ch6-hours .h6-sh { margin: 0 0 10px !important; padding: 0 !important }
+@al .ch6-hrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) }
+@al .ch6-hrow > div { padding: 0 10px; border-left: 1px solid var(--line, #ECE9E3) }
+@al .ch6-hrow > div:first-child { padding-left: 0; border-left: 0 }
+@al .ch6-hrow small { display: block; font-size: 12.5px; color: var(--mut, #6E7380); font-weight: 500 }
+@al .ch6-hrow b { display: block; margin-top: 2px; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink, #0E1B2E) }
+@al.bpx-dark :is(.ch6-clock, .ch6-hours) { background: #182030; box-shadow: none }
+@al.bpx-dark .ch6-hrow > div { border-left-color: rgba(255,255,255,.08) }
+@al.bpx-dark .ch6-go.alt { background: #222B3D !important; border-color: rgba(255,255,255,.08) !important; color: #E8ECF3 !important }
+
+/* ---------- My ID as a clean badge (2026-12-06): a straight navy band with the crew colour as a thin
+   line under it, in place of the slanted colour block; white card with the app's soft lift ---------- */
+#bpx#bpx#bpx#bpx .ca-badge { background: linear-gradient(180deg, #0E1B2E 0, #0E1B2E 100px, var(--crew, #2456D3) 100px, var(--crew, #2456D3) 104px, #FFFFFF 104px) !important; padding: 18px 20px 18px !important; border-radius: 22px !important; box-shadow: 0 1px 2px rgba(14,27,46,.06), 0 10px 28px rgba(14,27,46,.10) !important; color: #0E1B2E !important }
+#bpx#bpx#bpx#bpx .ca-bt { color: #FFFFFF !important; font-weight: 650 !important; font-size: 14.5px !important }
+#bpx#bpx#bpx#bpx .ca-bt img { background: #FFFFFF; padding: 2px }
+#bpx#bpx#bpx#bpx .ca-bav { margin: 14px auto 10px !important; color: #0E1B2E !important; box-shadow: 0 4px 14px rgba(14,27,46,.18) !important }
+#bpx#bpx#bpx#bpx .ca-bn { font-size: 21px !important; font-weight: 750 !important; letter-spacing: -.01em }
+#bpx#bpx#bpx#bpx .ca-bf { border-top: 1px solid #ECE9E3 !important }
+#bpx#bpx#bpx#bpx .ca-bf span { letter-spacing: .04em !important; opacity: .55 !important }
+/* the camera on the photo already changes it: the button under the badge is a quiet second choice */
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .ca-phacts .pm-btn { background: var(--card, #fff) !important; color: var(--ink, #0E1B2E) !important; border: 1px solid var(--line, #E7E4DE) !important; box-shadow: none !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .ca-phacts .pm-btn .ms { color: var(--ink, #0E1B2E) !important }
+#bpx#bpx#bpx#bpx.bpx-dark .ca-badge { background: linear-gradient(180deg, #0A1220 0, #0A1220 100px, var(--crew, #2456D3) 100px, var(--crew, #2456D3) 104px, #182030 104px) !important; color: #E8ECF3 !important; box-shadow: none !important }
+#bpx#bpx#bpx#bpx.bpx-dark .ca-bf { border-top-color: rgba(255,255,255,.08) !important }
+#bpx#bpx#bpx#bpx.bpx-dark .ca-bc { background: rgba(255,255,255,.06) !important }

@@ -308,6 +308,20 @@
           + (v.addr ? '<a class="chm-dir" href="' + esc(mapsUrl(v.addr)) + '" target="_blank" rel="noopener" aria-label="Directions to ' + esc(v.customer || 'the visit') + '"><span class="ms">directions</span></a>' : '') + '</div>';
       };
       var tile = function (v, ic, t, s) { return '<button type="button" class="chm-tile" onclick="bpNav(\'' + v + '\')"><span class="ms">' + ic + '</span><b>' + t + '</b><small>' + s + '</small></button>'; };
+      /* 2026-12-06 (owner: "make the employees app more professional like we did for the contractors"):
+         on a phone the crew's Today is built from the contractor's phone home: greeting, the clock as one
+         calm card, the week with what they're booked on, round shortcuts, hours, and their jobs as rows. */
+      if (window.bpAppLayout ? bpAppLayout() : (window.innerWidth || 1000) <= 760) {
+        C.h6 = { st: st, line: line, today: today, visits: visits, jobs: jobs };
+        home6(); AV.fill(area());
+        loadLog().then(paintTotals).catch(function () {});
+        C.tick = setInterval(function () {
+          var r = $('chm-run'); if (!r) return stopTick();
+          r.textContent = hms(state() === 'on' ? workedMs() : brkMs());
+          if (new Date().getSeconds() === 0 && C.log) paintTotals();
+        }, 1000);
+        return;
+      }
       area().innerHTML = '<div class="ca-wrap chm">'
         + '<div class="chm-hero">' + AV.html(e.photo, e.name, 'chm-av') + '<div><small>' + new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }) + '</small>'
           + '<h2>' + hello() + ', ' + esc((e.name || '').split(' ')[0]) + '</h2><span>' + esc((me.business && me.business.name) || '') + (me.crew ? ' · ' + esc(me.crew.name) : '') + '</span></div></div>'
@@ -335,6 +349,60 @@
       }, 1000);
     }).catch(fail);
   };
+
+  /* the phone Today (see bpCrewDash): redrawn in place when a day in the week is tapped */
+  function home6() {
+    var me = C.me, e = me.employee || {}, H = C.h6, st = H.st, day = iso(new Date()), sel = Math.max(0, Math.min(6, C.d6 || 0));
+    var days = []; for (var i = 0; i < 7; i++) { var d0 = new Date(); d0.setDate(d0.getDate() + i); days.push(d0); }
+    var onDay = function (d0) {
+      var k = iso(d0);
+      var js = H.jobs.filter(function (j) { return ((j.sched && j.sched.dates) || []).indexOf(k) > -1; }).map(function (j) {
+        return { t: slotLbl(j, k) || 'All day', w: j.name || 'Project', s: j.title || 'Job', go: "bpCrewOpen('" + esc(j.id) + "')" };
+      });
+      var vs = H.visits.filter(function (v) { return v.day === k; }).map(function (v) {
+        return { t: v.time ? t12(v.time) : 'All day', w: v.title || 'Visit', s: (v.customer || '') + (v.addr ? (v.customer ? ' · ' : '') + v.addr : ''), go: v.addr ? "window.open('" + esc(mapsUrl(v.addr)) + "','_blank')" : '' };
+      });
+      return js.concat(vs);
+    };
+    var week = '<div class="h6-days">' + days.map(function (d0, i) {
+      return '<button type="button" class="h6-day' + (i === sel ? ' on' : '') + (i === 0 ? ' today' : '') + '" onclick="bpCrewDay6(' + i + ')" aria-pressed="' + (i === sel) + '">'
+        + '<small>' + d0.toLocaleDateString('en-US', { weekday: 'short' }).slice(0, 3) + '</small><b>' + d0.getDate() + '</b><i class="' + (onDay(d0).length ? 'has' : '') + '"></i></button>';
+    }).join('') + '</div>';
+    var ag = onDay(days[sel]), selName = sel === 0 ? 'Today' : sel === 1 ? 'Tomorrow' : days[sel].toLocaleDateString('en-US', { weekday: 'long' });
+    var agHtml = ag.length ? ag.map(function (r) { return '<button type="button" class="h6-ev"' + (r.go ? ' onclick="' + r.go + '"' : '') + '><span class="h6-evt">' + esc(r.t) + '</span><span class="h6-evb"><b>' + esc(r.w) + '</b><small>' + esc(r.s) + '</small></span><span class="ms">chevron_right</span></button>'; }).join('')
+      : '<div class="h6-free"><span>Nothing booked for you ' + (sel === 0 ? 'today' : sel === 1 ? 'tomorrow' : 'on ' + selName) + '</span></div>';
+    var weekCard = '<section class="h6-week"><div class="h6-wh"><b>' + selName + '</b><span>' + days[sel].toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + '</span></div>' + week + '<div class="h6-agenda">' + agHtml + '</div></section>';
+    var on = st !== 'off';
+    var clock = '<section class="ch6-clock st-' + st + '"><div class="ch6-top"><span class="ch6-dot"></span><b>' + ST_LBL[st] + '</b>'
+      + (on ? '<span class="ch6-run" id="chm-run">' + hms(st === 'on' ? workedMs() : brkMs()) + '</span>' : '') + '</div>'
+      + '<p class="ch6-line">' + H.line + '</p>'
+      + (on ? '<button type="button" class="ch6-go alt" onclick="bpNav(\'crewclock\')"><span class="ms">schedule</span><span>Open time clock</span></button>'
+        : '<button type="button" class="ck-btn ch6-go" onclick="' + (H.today.length === 1 ? 'bpCrewQuickIn(\'' + esc(H.today[0].id) + '\')' : 'bpNav(\'crewclock\')') + '"><span class="ms">login</span><span>Clock in</span></button>')
+      + '</section>';
+    var act = function (v, ic, t, pri) { return '<button type="button" class="h6-act' + (pri ? ' pri' : '') + '" onclick="bpNav(\'' + v + '\')"><span class="h6-ai"><span class="ms">' + ic + '</span></span><span>' + t + '</span></button>'; };
+    var acts = '<section class="h6-acts">' + act('crewclock', 'schedule', 'Time clock', 1) + act('crewhome', 'groups', 'My crew') + act('assets', 'construction', 'Equipment') + act('crewid', 'badge', 'My ID') + '</section>';
+    var hours = '<section class="ch6-hours"><div class="h6-sh"><b>Your hours</b><button type="button" onclick="bpNav(\'crewclock\')">Time clock</button></div>'
+      + '<div class="ch6-hrow"><div><small>Today</small><b id="ck-day">—</b></div><div><small>This week</small><b id="ck-week">—</b></div><div><small>Shifts</small><b id="ck-n">—</b></div></div></section>';
+    var row = function (j) {
+      var ph = j.plan && j.plan.phases && j.plan.phases.length ? j.plan.phases : null, dn = ph ? ph.filter(function (x) { return x.doneAt; }).length : 0;
+      var wk = ph ? Math.round(dn / ph.length * 100) : 0, nxt = ph ? ph.filter(function (x) { return !x.doneAt; })[0] : null;
+      var nd = ((j.sched && j.sched.dates) || []).filter(function (x) { return x >= day; }).sort()[0];
+      var ini = String(j.name || 'P').replace(/\([^)]*\)/g, ' ').trim().split(/\s+/).filter(Boolean).map(function (w) { return w.charAt(0); });
+      ini = ((ini[0] || 'P') + (ini.length > 1 ? ini[ini.length - 1] : '')).toUpperCase();
+      return '<button type="button" class="h6-job h6-row" onclick="bpCrewOpen(\'' + esc(j.id) + '\')"><span class="h6-av">' + esc(ini) + '</span>'
+        + '<span class="h6-jb"><b>' + esc(j.name || 'Project') + '</b><small>' + esc(j.title || 'Job') + (j.addr ? ' · ' + esc(j.addr) : '') + '</small>'
+        + (ph ? '<span class="h6-bar"><i style="width:' + wk + '%"></i></span>' : '')
+        + '<span class="h6-jf"><span>' + (nxt ? 'Next: ' + esc(nxt.name) : ph ? 'All phases done' : '') + '</span><b>' + (nd ? dayLbl(nd) : '') + '</b></span></span></button>';
+    };
+    var jobs = '<section class="h6-jobs"><div class="h6-sh"><b>Your jobs</b>' + (H.jobs.length ? '<span>' + H.jobs.length + '</span>' : '') + '<button type="button" onclick="bpNav(\'crewprojects\')">See all</button></div>'
+      + (H.jobs.length ? H.jobs.slice(0, 4).map(row).join('') : '<div class="h6-free"><span>No jobs yet. Your boss adds you to jobs on the schedule.</span></div>') + '</section>';
+    area().innerHTML = '<div class="mh2 mh3 mh5 h6 ch6">'
+      + '<header class="h6-hi"><small>' + new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</small><h1>' + hello() + ', ' + esc((e.name || '').split(' ')[0]) + '</h1>'
+      + '<span class="ch6-sub">' + esc((me.business && me.business.name) || '') + (me.crew ? ' · ' + esc(me.crew.name) : '') + '</span></header>'
+      + clock + weekCard + acts + hours + jobs + '</div>';
+    if (C.log) paintTotals();
+  }
+  window.bpCrewDay6 = function (i) { C.d6 = i; if (C.h6 && C.me) home6(); };
 
   /* ====================================================== time clock === */
   window.bpCrewClock = function () {
