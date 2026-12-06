@@ -48,3 +48,4 @@ portal/palette.css
 portal/applook.css
 portal/deskapp.css
 portal/signin.css
+portal/jobrecord.css

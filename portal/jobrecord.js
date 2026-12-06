@@ -41,8 +41,9 @@
   };
 
   /* ---------- the record ---------- */
+  /* 2026-12-06: sections are the job page's white cards (pjs-sec), so a finished job looks like an open one */
   function sec(icon, title, body, extra) {
-    return '<section class="jr-sec"><div class="jr-sh"><span class="ms">' + icon + '</span><b>' + title + '</b>' + (extra || '') + '</div>' + body + '</section>';
+    return '<section class="pjs-sec jr-s"><div class="pjs-h jr-h"><span>' + title + '</span>' + (extra || '') + '</div>' + body + '</section>';
   }
   function stages(j) {
     var pl = j.plan && j.plan.phases && j.plan.phases.length ? j.plan : null;
@@ -151,39 +152,72 @@
     var tag = document.getElementById('jr-crew-n'); if (tag && tot) tag.textContent = hrs(tot) + ' total';
   }
 
+  /* The record in the job page's new look (2026-12-06, the owner: "the archive jobs page was still the old
+     look"): the same frame as an open job (pjs shell), a white header with a Completed badge, the money in
+     one strip, round buttons, and white section cards. On a phone it is a screen with "‹ Jobs" and swipe back. */
   window.bpJobRecord = function (id) {
     var j = jobOf(id); if (!j || !window.bpModal) return;
     var c = +j.collected || 0, e = (j.expenses || []).reduce(function (s, x) { return s + (+x.amt || 0); }, 0), p = c - e;
     var won = toDate(j.wonAt), done = toDate(j.doneAt);
     var span = won && done ? Math.max(1, Math.round((done - won) / 864e5)) : 0;
-    var img = (j.photos && j.photos[0]) ? (window.bpPF ? bpPF.img(j.photos[0], 'alt=""') : '<img src="' + esc(j.photos[0]) + '" alt="">') : (window.bpCover ? '<img src="' + bpCover(j) + '" alt="">' : '');
-    var addr = j.address || (j.sched && j.sched.address) || '';
+    var addr = (j.addr || j.address || (j.sched && j.sched.address) || '').trim();
+    var ph = (j.phone || '').replace(/[^\d+]/g, '');
     var notes = (j.sched && j.sched.notes) || j.notes || '';
-    bpModal('<div class="jr">'
-      + '<header class="jr-hero"><div class="jr-img">' + img + '</div><div class="jr-hero-in">'
-      + '<button class="jr-x" onclick="bpCloseModal()" aria-label="Close"><span class="ms">close</span></button>'
-      + '<span class="jr-done"><span class="ms">verified</span>Completed' + (done ? ' ' + esc(day(done, 1)) : '') + '</span>'
-      + '<h2>' + esc(j.name || 'Job') + '</h2><p>' + esc(j.title || 'Job') + (addr ? ' · ' + esc(addr) : '') + '</p>'
-      + '<div class="jr-acts"><button onclick="bpOpenPerson(\'' + j.id + '\')"><span class="ms">person</span>Customer profile</button>'
-      + '<button onclick="bpCloseModal();bpJobDoneOpen(\'' + j.id + '\')"><span class="ms">edit</span>Edit costs</button>'
-      + '<button onclick="bpCloseModal();bpProjOpen(\'' + j.id + '\',{full:1})"><span class="ms">open_in_new</span>Full project</button></div>'
-      + '</div></header>'
-      + '<div class="jr-body">'
-      + '<div class="jr-kpis"><div><small>Contract</small><b>' + money(j.estimate) + '</b></div><div><small>Collected</small><b>' + money(c) + '</b></div><div><small>Costs</small><b>' + money(e) + '</b></div>'
-      + '<div class="' + (p >= 0 ? 'pos' : 'neg') + '"><small>Profit</small><b>' + money(p) + '</b><em>' + (c > 0 ? Math.round(p / c * 100) + '% margin' : '') + '</em></div></div>'
-      + '<div class="jr-when"><div><small>Won</small><b>' + (won ? esc(day(won, 1)) : '—') + '</b></div><span class="ms">arrow_forward</span><div><small>Finished</small><b>' + (done ? esc(day(done, 1)) : '—') + '</b></div>' + (span ? '<em>' + span + (span === 1 ? ' day' : ' days') + ' start to finish</em>' : '') + '</div>'
-      + '<div class="jr-grid"><div class="jr-col">'
+    var phone = window.bpAppLayout ? bpAppLayout() : (window.innerWidth || 1000) <= 760;
+    var ini = String(j.name || 'J').split(/\s+/).map(function (w) { return w[0] || ''; }).slice(0, 2).join('').toUpperCase();
+    var pill = '<span class="pjs-pill done"><span class="ms">task_alt</span>Completed' + (done ? ' ' + esc(day(done, 1)) : '') + '</span>';
+    var stats = '<div class="pjs-stat"><small>Contract</small><b>' + money(j.estimate) + '</b></div>'
+      + '<div class="pjs-stat"><small>Collected</small><b>' + money(c) + '</b></div>'
+      + '<div class="pjs-stat jr-profit ' + (p >= 0 ? 'pos' : 'neg') + '"><small>Profit' + (c > 0 ? ' · ' + Math.round(p / c * 100) + '%' : '') + '</small><b>' + money(p) + '</b></div>'
+      + '<div class="pjs-stat wide jr-span"><small>' + (span ? span + (span === 1 ? ' day' : ' days') + ', start to finish' : 'Start to finish') + '</small><b>'
+        + (won ? esc(won.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })) : '—') + ' → ' + (done ? esc(day(done, 1)) : '—') + '</b></div>';
+    var act = function (on, ico, t, dis) {
+      return dis ? '<span class="pjs-act dis" aria-disabled="true"><span class="ms">' + ico + '</span><span class="pjs-al">' + t + '</span></span>'
+        : '<button type="button" class="pjs-act" onclick="' + on + '"><span class="ms">' + ico + '</span><span class="pjs-al">' + t + '</span></button>';
+    };
+    var acts = '<div class="pjs-acts">'
+      + (ph ? '<a class="pjs-act" href="tel:' + esc(ph) + '"><span class="ms">call</span><span class="pjs-al">Call</span></a>' : act('', 'call', 'Call', true))
+      + act("bpOpenPerson('" + j.id + "')", 'person', 'Customer')
+      + (isCrew() ? '' : act("bpCloseModal();bpJobDoneOpen('" + j.id + "')", 'edit', 'Edit costs'))
+      + act("bpCloseModal();bpProjOpen('" + j.id + "',{full:1})", 'open_in_new', phone ? 'Full job' : 'Full project')
+      + '</div>';
+    var title = '<div class="pjs-hero-t"><div class="pjs-tags">' + pill + '</div>'
+      + '<h2 id="pjs-title">' + esc(j.name || 'Job') + '</h2><div class="pjs-job">' + esc(j.title || 'Job') + '</div>'
+      + (addr ? '<a class="pjs-addr" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr) + '"><span class="ms">location_on</span><span>' + esc(addr) + '</span></a>' : '')
+      + '</div>';
+    var x = '<button class="pjs-x" type="button" aria-label="Close" onclick="bpCloseModal()"><span class="ms">close</span></button>';
+    var hero = phone
+      ? '<header class="pjs-hero jr-hero2"><div class="pjs-hero-top">' + title + x + '</div><div class="pjs-stats">' + stats + '</div>' + acts + '</header>'
+      : '<header class="pjs-hero jr-hero2"><div class="pjs-hero-top"><div class="pjs-av" aria-hidden="true">' + esc(ini) + '</div>' + title + x + '</div>'
+        + '<div class="pjs-hero-row"><div class="pjs-stats">' + stats + '</div>' + acts + '</div></header>';
+    var body = '<div class="pjs-body jr-body2"><div class="jr-grid"><div class="jr-col">'
       + sec('flag', 'Stages', stages(j))
       + sec('groups', 'Who worked on it', '<div id="jr-crew"><div class="jr-none">Loading hours…</div></div>', '<small id="jr-crew-n"></small>')
       + (notes ? sec('sticky_note_2', 'Notes', '<p class="jr-notes">' + esc(notes) + '</p>') : '')
       + '</div><div class="jr-col">'
-      + sec('receipt_long', 'Expenses', expenses(j))
+      + sec('receipt_long', 'Expenses', expenses(j), e ? '<small>' + money(e) + '</small>' : '')
       + materials(j)
       + sec('payments', 'Payments', payments(j))
       + '</div></div>'
       + media(j)
-      + '</div></div>');
-    var m = document.getElementById('bpx-modal'); if (m) m.classList.add('jr-modal');
+      + '</div>';
+    bpModal('');
+    var m = document.getElementById('bpx-modal'), card = m && m.querySelector('.bpx-modalcard'); if (!card) return;
+    m.classList.add('pjs', 'jr2'); card.removeAttribute('style'); card.classList.add('pjs-card');
+    card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-labelledby', 'pjs-title');
+    card.innerHTML = hero + body;
+    if (phone) {
+      /* a screen in the app: "‹ Jobs" goes back, the name slides into the bar as the header scrolls away */
+      m.classList.add('pjs-app');
+      window.bpPjsBack = function () { if (window.bpCloseModal) bpCloseModal(); };
+      var nav = document.createElement('div'); nav.className = 'pjs-nav';
+      nav.innerHTML = '<button type="button" class="pjs-nb" onclick="bpPjsBack()" aria-label="Back to jobs"><span class="ms">chevron_left</span>Jobs</button>'
+        + '<b class="pjs-nt">' + esc(j.name || 'Job') + '</b>'
+        + '<button type="button" class="pjs-ns" onclick="bpCloseModal();bpProjOpen(\'' + j.id + '\',{full:1})">Open</button>';
+      card.insertBefore(nav, card.firstChild);
+      var h2 = card.querySelector('#pjs-title');
+      card.addEventListener('scroll', function () { nav.classList.toggle('t', !!h2 && h2.getBoundingClientRect().bottom < nav.getBoundingClientRect().bottom); }, { passive: true });
+    }
     loadCrew(j);
   };
 
