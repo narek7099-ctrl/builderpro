@@ -60,6 +60,15 @@
   D.steps = steps;   /* the phone home (portal/mobile.js) shows the same setup steps */
   D.hide = function () { try { localStorage.setItem('bpSetupHidden', '1'); } catch (e) {} window.bpDashboard(); };
 
+  /* the greeting uses the person's first name, never the company's (owner, 2026-12-06: "let it say good
+     evening the person's name, not company's"): an office login gets their own name from the team list,
+     the owner theirs from Settings > Your account; with no name yet it just says Good evening */
+  window.bpFirstName = function () {
+    var t = window.BP_TEAM || {}, n = '';
+    if (t.role === 'office' || t.role === 'crew' || t.role === 'sub') n = t.name || '';
+    else { var o = ((window.bpSettingsGet && bpSettingsGet().owner) || {}); n = o.first || o.name || ''; }
+    return String(n).replace(/\s*\([^)]*\)\s*$/, '').trim().split(/\s+/)[0] || '';
+  };
   /* ---------- hero: one band, so the page opens with a statement ---------- */
   function hero(crew) {
     var co = ((window.bpSettingsGet && bpSettingsGet().company) || {});
@@ -94,7 +103,7 @@
         + k('This month', money(inM - outM), money(inM) + ' in · ' + money(outM) + ' out', 'finances', inM - outM < 0 ? 'neg' : 'pos')
         + k('Materials', String(waiting), waiting ? 'waiting on you' : 'nothing waiting', 'supplyorders', waiting ? 'warn' : '');
     return '<div class="dash-hero">'
-      + '<div class="hero-top"><div><div class="hero-greet">' + esc(greet) + (co.name ? ', ' + esc(String(co.name).split(' ')[0]) : '') + '</div><div class="hero-line">' + esc(line) + '</div></div>'
+      + '<div class="hero-top"><div><div class="hero-greet">' + esc(greet) + (bpFirstName() ? ', ' + esc(bpFirstName()) : '') + '</div><div class="hero-line">' + esc(line) + '</div></div>'
       + '<button class="hero-cta" onclick="bpNav(\'matlists\')"><span class="ms">add</span>Order lists</button></div>'
       + '<div class="hero-ks">' + nums + '</div></div>';
   }
@@ -545,7 +554,7 @@
     var co = ((window.bpSettingsGet && bpSettingsGet().company) || {});
     var h = new Date().getHours();
     var greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-    return '<div class="db-top"><div><div class="db-greet">' + esc(greet) + (co.name ? ', ' + esc(String(co.name).split(' ')[0]) : '') + '</div>'
+    return '<div class="db-top"><div><div class="db-greet">' + esc(greet) + (bpFirstName() ? ', ' + esc(bpFirstName()) : '') + '</div>'
       + '<div class="db-date">' + new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</div></div>'
       + '<div class="db-acts">' + periodSwitch(periodKey()) + '<button class="bpx-btn ghost" onclick="window.bpInvOpen&&bpInvOpen()">Send invoice</button>'
       + (locked('activejobs') ? '' : '<button class="bpx-btn ghost" onclick="bpNav(\'activejobs\')">Add job</button>')
