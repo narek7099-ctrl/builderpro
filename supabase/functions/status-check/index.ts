@@ -50,9 +50,9 @@ async function check(): Promise<Comp[]> {
   // scheduled jobs: every active one ran recently (texts, automations, calendar sync...)
   out.push(await timed("Scheduled jobs", "jobs", async () => {
     const db = await (await sb("rpc/bp_health_db", { method: "POST", body: "{}" })).json();
-    const late = (db?.jobs ?? []).filter((j: { active: boolean; last: string; schedule: string }) => j.active && j.last && Date.now() - Date.parse(j.last) > late(every(j.schedule)) * 6e4)
+    const lateJobs = (db?.jobs ?? []).filter((j: { active: boolean; last: string; schedule: string }) => j.active && j.last && Date.now() - Date.parse(j.last) > late(every(j.schedule)) * 6e4)
       .map((j: { name: string }) => j.name);
-    return late.length ? `${late.length} late: ${late.slice(0, 3).join(", ")}` : "";
+    return lateJobs.length ? `${lateJobs.length} late: ${lateJobs.slice(0, 3).join(", ")}` : "";
   }));
   // AI (Claude): Lisa and the AI team note each answer and each failure (ai_config ai_last_ok / ai_last_error).
   // Checking costs nothing: no AI call is made here. Down when the newest note is a failure from the last day.
