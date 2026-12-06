@@ -615,3 +615,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-06 dark mode in the new style (phone + computer): restore to 73eaef8
 - 2026-12-06 dark-mode Do it button mint: restore to a1dc6be
 - 2026-12-06 Home job initials rounded: restore to f16a0d8
+- 2026-12-06 sign-in in the app look: restore to 402f821
