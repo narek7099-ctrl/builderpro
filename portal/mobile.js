@@ -37,7 +37,7 @@
      (a menu button opens the same sidebar as the computer). Kept on this phone. */
   function look() { try { return localStorage.getItem('bpHomeLook') === 'list' ? 'list' : 'sidebar'; } catch (e) { return 'sidebar'; } }   /* sidebar is the default since 2026-11-22 */
   M.setLook = function (v) { try { localStorage.setItem('bpHomeLook', v); } catch (e) {} var x = $('bpx'); if (x) x.classList.toggle('bp-look-sb', v === 'sidebar'); lookPick(); if (window._bpCurView === 'dashboard' && window.bpDashboard) bpDashboard(); };
-  function ownerFirst() { var o = sets().owner || {}; return String(o.first || o.name || '').trim().split(/\s+/)[0] || ''; }
+  function ownerFirst() { if (window.bpFirstName) return bpFirstName(); var o = sets().owner || {}; return String(o.first || o.name || '').trim().split(/\s+/)[0] || ''; }   /* the signed-in person's own first name (portal/dash.js) */
   function initials(s) { var p = String(s || '').replace(/\([^)]*\)/g, ' ').replace(/[^\p{L}\p{N}\s]/gu, ' ').trim().split(/\s+/).filter(Boolean); return ((p[0] || '?').charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase(); }
   function money(n) { n = Math.round(+n || 0); return (n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString(); }
   function iso(d) { d = d || new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
