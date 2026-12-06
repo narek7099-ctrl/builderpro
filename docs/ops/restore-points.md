@@ -620,3 +620,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-06 Settings > Your account (name, phone, sign-in email change, password, Face ID, sign out, delete; Security folded in): restore to 97887a4
 - 2026-12-06 save buttons: clean spinner/check on mint buttons (Settings save no longer looks stuck): restore to efa7651
 - 2026-12-06 greeting uses the person's first name: restore to a80b477
+- 2026-12-06 Command Center app look + Status page (status-check every 5 min, bell alerts): restore to 60382d5

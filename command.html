@@ -13,7 +13,7 @@ if (window.top === window.self) { document.getElementById('antiframe').remove();
 <script src="portal/automations.js?v=20261201h1"></script>
 <title>Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap"><link rel="icon" href="assets/brand/logo-mark-64.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap"><link rel="icon" href="assets/brand/logo-mark-64.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
 /* Same theme as builderpro-os.com: light, #edf2f6 canvas, white 16px panels,
@@ -263,6 +263,57 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 .en{font:600 18px/1 var(--sans);font-variant-numeric:tabular-nums}
 .eacts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 @media (max-width:720px){.etab thead{display:none}.etab tr{display:block;padding:10px 0}.etab td{display:block;padding:4px 10px;border:0!important}.etab .eacts{justify-content:flex-start}}
+
+/* ===== The app look (owner, 2026-12-06: "make the command center feel the same"): the same theme
+   as the BuilderPro app. Warm grey page, light sidebar with the open page as a white card and a mint
+   icon, white cards with a soft lift and no frame line, chips that turn navy, mint main buttons with
+   navy words, Inter Tight. ===== */
+:root{--bg:#F4F3F0;--bg2:#F1EFEA;--card:#FFFFFF;--card2:#F4F3F0;--line:#ECE9E3;--line2:#E3DFD8;--ink:#0E1B2E;--mut:#6E7380;--dim:#8A8F98;
+  --pri:#2456D3;--pri-d:#1A3F9B;--pri-soft:rgba(36,86,211,.12);--ok:#16C79A;--ok-t:#0F8A6C;--danger:#B54A3C;--pill:#0E1B2E;
+  --sans:'Inter Tight','Geist',system-ui,sans-serif;--mono:'Inter Tight','Geist',ui-sans-serif,system-ui,sans-serif;--sh:0 1px 2px rgba(14,27,46,.05),0 4px 14px rgba(14,27,46,.05)}
+body{letter-spacing:-.01em}
+.top{background:var(--bg);border-bottom:0;backdrop-filter:none}
+.top b .bp b{color:var(--ink)}
+.btn{border-color:#E7E4DE}
+.btn.pri{background:#16C79A;border-color:#16C79A;color:#0E1B2E}
+.btn.pri:hover{background:#14B88E;border-color:#14B88E}
+.card{border:0;border-radius:16px;box-shadow:var(--sh)}
+.kpis{gap:12px;background:none;border:0;border-radius:0;overflow:visible}
+.kpis .kpi{border-radius:16px;box-shadow:var(--sh)}
+.kpi .v{font-weight:700}
+h2{font-weight:700;letter-spacing:-.025em}
+input,textarea,select{border-color:#E7E4DE;border-radius:12px}
+.side{background:#FBFAF7;border-right:1px solid #ECE9E3}
+.side h6{color:var(--dim)}
+.side button{color:#3F4756;font-weight:550}
+.side button i{color:#7A8190}
+.side button:hover{background:#F1EFEA;color:var(--ink)}
+.side button.on{background:#FFFFFF;color:var(--ink);font-weight:650;box-shadow:0 1px 2px rgba(14,27,46,.06),0 4px 12px rgba(14,27,46,.07)}
+.side button.on i{color:#13A27E}
+.side .n{background:#0E1B2E}
+.tabs button.on{background:#0E1B2E;color:#fff;border-color:#0E1B2E}
+tbody tr:hover td{background:#FBFAF7}
+@media (max-width:900px){.side{background:rgba(244,243,240,.94)}.side button.on{background:#0E1B2E;color:#fff;box-shadow:none}}
+/* ===== Status (2026-12-06): is anything down, and what's happening ===== */
+.ss-hero{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;margin-bottom:14px;box-shadow:var(--sh);background:#fff}
+.ss-hero .dot{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;flex:none}
+.ss-hero.ok .dot{background:#E4F6EF;color:#0F8A6C}.ss-hero.bad .dot{background:#F8E6E3;color:#B54A3C}.ss-hero.warn .dot{background:#FBF1DC;color:#9A6A00}
+.ss-hero b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em}.ss-hero small{color:var(--mut);font-size:13px}
+.ss-hero .btn{margin-left:auto}
+.ss-act{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px}
+.ss-act .card{padding:14px 16px}.ss-act .l{font-size:12.5px;color:var(--mut)}.ss-act .v{font:700 26px/1.2 var(--sans);letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums}
+.ss-row{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(0,2.6fr) 70px 64px;gap:14px;align-items:center;padding:11px 2px;border-top:1px solid var(--line)}
+.ss-row:first-of-type{border-top:0}
+.ss-n{display:flex;align-items:center;gap:9px;min-width:0}.ss-n b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss-n i{width:10px;height:10px;border-radius:50%;flex:none}.ss-n i.ok{background:#16C79A}.ss-n i.bad{background:#B54A3C}.ss-n i.warn{background:#E0A526}.ss-n i.none{background:#CFCAC1}
+.ss-bars{display:flex;gap:2px;height:26px;align-items:stretch}
+.ss-bars span{flex:1;border-radius:3px;background:#E7E4DE}.ss-bars span.ok{background:#16C79A}.ss-bars span.bad{background:#B54A3C}.ss-bars span.warn{background:#E0A526}
+.ss-up{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}.ss-ms{font-variant-numeric:tabular-nums;color:var(--mut);font-size:12.5px;text-align:right}
+.ss-note{grid-column:1/-1;margin:-4px 0 0 19px;font-size:12.5px;color:#B54A3C}
+.ss-axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin:6px 0 0}
+.ss-err{display:flex;gap:10px;padding:10px 2px;border-top:1px solid var(--line);font-size:13px}.ss-err:first-of-type{border-top:0}
+.ss-err b{font-weight:600;flex:1;min-width:0;overflow-wrap:anywhere}.ss-err small{color:var(--mut);white-space:nowrap}
+@media (max-width:720px){.ss-hero{flex-wrap:wrap}.ss-hero>div:nth-child(2){flex:1;min-width:0}.ss-hero b{font-size:17px}.ss-hero .btn{margin-left:0;width:100%;justify-content:center;display:flex;gap:6px}.ss-row{grid-template-columns:minmax(0,1fr) 60px;gap:8px}.ss-bars{grid-column:1/-1;order:3;height:20px}.ss-ms{display:none}}
 </style>
 </head>
 <body>
@@ -370,14 +421,14 @@ var NAV=[['Overview',[['home','Home','ti-layout-dashboard'],['money','Money','ti
   ['Customers',[['accounts','Accounts','ti-users'],['pipeline','Pipeline','ti-layout-kanban'],['reqs','Requests','ti-inbox'],['phones','Phone numbers','ti-phone']]],
   ['Automations',[['autos','Automations','ti-bolt']]],
   ['AI Team',[['team','Team','ti-sitemap'],['tasks','Tasks','ti-list-check'],['approvals','Approvals','ti-checks'],['memory','Memory','ti-brain'],['conn','Connections','ti-plug-connected']]],
-  ['System',[['system','Health','ti-heartbeat'],['errors','App errors','ti-bug']]]];
+  ['System',[['status','Status','ti-activity'],['system','Health','ti-heartbeat'],['errors','App errors','ti-bug']]]];
 function drawTabs(){
   var badge={approvals:PENDING,errors:ERRS};
   (el('tabs')||NOEL).innerHTML=NAV.map(function(g){ return '<h6>'+g[0]+'</h6>'+g[1].map(function(t){
     return '<button class="'+(t[0]===TAB?'on':'')+'" onclick="tab(\''+t[0]+'\')"><i class="ti '+t[2]+'"></i>'+t[1]+(badge[t[0]]?'<span class="n">'+badge[t[0]]+'</span>':'')+'</button>'; }).join(''); }).join('');
 }
 function tab(t){TAB=t;drawTabs();window.scrollTo(0,0);({home:viewHome,team:viewTeam,tasks:viewTasks,approvals:viewApprovals,accounts:viewAccounts,reqs:viewReqsPage,system:viewSystem,phones:viewPhones,
-  autos:function(){AUTO.view='wf';viewAutos();},pipeline:function(){AUTO.view='pipe';AUTO.who='own';viewAutos();},errors:viewErrors,memory:viewMemory,conn:viewConn,money:viewMoney})[t]()}
+  autos:function(){AUTO.view='wf';viewAutos();},pipeline:function(){AUTO.view='pipe';AUTO.who='own';viewAutos();},errors:viewErrors,status:viewStatus,memory:viewMemory,conn:viewConn,money:viewMoney})[t]()}
 
 /* ---------- Home: where BuilderPro stands, what needs you, what runs on its own ---------- */
 async function viewHome(){
@@ -874,6 +925,48 @@ async function countErrors(){ var r=await call('app-errors',{op:'count'}); if(r&
 function errDev(ua){ ua=String(ua||''); var d=/iPad/.test(ua)?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android':/Mac OS X/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'';
   var b=/Edg\//.test(ua)?'Edge':/CriOS|Chrome\//.test(ua)?'Chrome':/FxiOS|Firefox\//.test(ua)?'Firefox':/Version\/[\d.]+.*Safari/.test(ua)?'Safari':/AppleWebKit/.test(ua)&&/iPhone|iPad/.test(ua)?'app':''; return [d,b].filter(Boolean).join(' · ')||'-'; }
 function errSeg(key,opts){ return '<span class="seg">'+opts.map(function(o){return '<button class="'+(ERRF[key]===o[0]?'on':'')+'" onclick="ERRF.'+key+'=\''+o[0]+'\';viewErrors()">'+o[1]+'</button>'}).join('')+'</span>'; }
+/* ===== Status (2026-12-06): every part of BuilderPro checked every 5 minutes by status-check,
+   with the last 24 hours as bars, 7-day uptime, and what people are doing today. It refreshes
+   itself every minute while it's open; a part that goes down puts an alert in your bell. ===== */
+var SS={t:0,data:null,busy:false};
+var SS_ORDER=['site','auth','db','fn:lead-in','fn:book-public','fn:stripe-pay','fn:customer-portal','fn:account-signup','fn:lisa','fn:inbox','fn:push-send','jobs','errors'];
+function ssAgo(t){var m=Math.round((Date.now()-Date.parse(t))/6e4);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago';}
+function ssDraw(){
+  var d=SS.data, v=el('view'); if(!v||TAB!=='status') return;
+  if(!d){v.innerHTML='<h2>Status</h2><div class="card">Loading…</div>';return;}
+  var st=d.status||{}, last=st.latest, comps=(last&&last.comps)||[], act=st.activity||{};
+  var down=comps.filter(function(c){return !c.ok}), warn=comps.filter(function(c){return c.warn});
+  var cls=!last?'warn':down.length?'bad':warn.length?'warn':'ok';
+  var title=!last?'Waiting for the first check':down.length?(down.length===1?down[0].label+' is down':down.length+' parts are down'):warn.length?'Working, with more app errors than usual':'Everything is working';
+  var sub=last?'Checked '+ssAgo(last.at)+' · every 5 minutes · you get a bell alert if something goes down':'The first check runs within 5 minutes.';
+  // 48 half-hour slots for the last 24 hours, worst result in each
+  var now=Date.now(), slots=48, per=24*36e5/slots;
+  var bars=function(k){ var b=[]; for(var i=0;i<slots;i++) b.push(-1);
+    (st.checks||[]).forEach(function(r){ var idx=slots-1-Math.floor((now-Date.parse(r.at))/per); if(idx<0||idx>=slots) return;
+      (r.c||[]).forEach(function(x){ if(x[0]!==k) return; var s=x[1]===0?0:x[1]===2?2:1; b[idx]=b[idx]===-1?s:(s===0||b[idx]===0)?0:(s===2||b[idx]===2)?2:1; }); });
+    return b.map(function(s){return '<span class="'+(s===0?'bad':s===2?'warn':s===1?'ok':'')+'"></span>';}).join(''); };
+  var byK={}; comps.forEach(function(c){byK[c.k]=c});
+  var keys=SS_ORDER.filter(function(k){return byK[k]}).concat(comps.map(function(c){return c.k}).filter(function(k){return SS_ORDER.indexOf(k)<0}));
+  var rows=keys.map(function(k){ var c=byK[k], up=(st.uptime||{})[k];
+    return '<div class="ss-row"><div class="ss-n"><i class="'+(!c.ok?'bad':c.warn?'warn':'ok')+'"></i><b>'+esc(c.label)+'</b></div>'
+      +'<div class="ss-bars" title="Last 24 hours, every half hour">'+bars(k)+'</div>'
+      +'<div class="ss-up" title="Working, last 7 days">'+(up==null?'–':(up>=99.995?'100':up.toFixed(up>=99.9?2:1))+'%')+'</div>'
+      +'<div class="ss-ms">'+(c.ms!=null?c.ms+' ms':'')+'</div>'
+      +((!c.ok||c.warn)&&c.note?'<div class="ss-note">'+esc(c.note)+'</div>':'')+'</div>'; }).join('');
+  var tile=function(l,n,s){return '<div class="card"><div class="l">'+l+'</div><div class="v">'+(n==null?'–':n)+'</div>'+(s?'<div class="muted" style="font-size:12px">'+s+'</div>':'')+'</div>';};
+  var errs=(act.recent||[]).map(function(e){return '<div class="ss-err"><b>'+esc(String(e.message||'Error').slice(0,140))+'</b><small>'+esc((e.view||e.area||'')+'')+' · '+(e.count||1)+'× · '+ssAgo(e.last_at)+'</small></div>';}).join('');
+  v.innerHTML='<h2>Status</h2>'
+    +'<div class="ss-hero '+cls+'"><div class="dot"><i class="ti '+(cls==='ok'?'ti-circle-check':cls==='bad'?'ti-alert-octagon':'ti-alert-triangle')+'"></i></div><div><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></div>'
+    +'<button class="btn sm" id="ssRun" onclick="ssRun(this)"><i class="ti ti-refresh"></i> Check now</button></div>'
+    +'<div class="ss-act">'+tile('Using it now',act.now,'last 15 min')+tile('Used it today',act.today,'accounts, 24 h')+tile('New sign-ups',act.signups,'24 h')+tile('New leads',act.leads,'24 h')+tile('Emails sent',act.emails,'24 h')+tile('App errors',act.errors,'24 h')+'</div>'
+    +'<div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px"><b>Each part of BuilderPro</b><span class="muted" style="font-size:12px">7-day uptime · speed</span></div>'
+    +(rows||'<div class="muted">No checks yet.</div>')+'<div class="ss-axis"><span>24 h ago</span><span>now</span></div></div>'
+    +'<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px"><b>Latest app errors</b><button class="btn sm" onclick="tab(\'errors\')">All errors</button></div>'
+    +(errs||'<div class="muted" style="padding:8px 0">No app errors in the last 24 hours.</div>')+'</div>';
+}
+async function ssLoad(){ if(SS.busy) return; SS.busy=true; var r=await call('status-check',{op:'status'}); SS.busy=false; if(r&&r.ok){SS.data=r;} else if(!SS.data){ (el('view')||NOEL).innerHTML='<h2>Status</h2><div class="card">'+esc((r&&r.error)||'Could not load the status.')+'</div>'; return; } ssDraw(); }
+async function ssRun(b){ b.disabled=true; b.innerHTML='<i class="ti ti-loader-2"></i> Checking…'; var r=await call('status-check',{op:'run'}); if(r&&r.ok){SS.data={status:r.status};} ssDraw(); }
+function viewStatus(){ SS.data=null; ssDraw(); ssLoad(); clearInterval(SS.t); SS.t=setInterval(function(){ if(TAB!=='status'||document.hidden){ if(TAB!=='status') clearInterval(SS.t); return; } ssLoad(); },60000); }
 async function viewErrors(){
   (el('view')||NOEL).innerHTML='<h2>App errors</h2><div class="muted" style="margin:-6px 0 12px">Crashes people\'s phones and computers reported, the same error merged into one row. Emails, phone numbers, tokens and ids are removed before a report leaves the device. Mark one Fixed once the fix is live: if it shows up again from a newer version it opens again by itself.</div>'
     +'<div class="ef">'+errSeg('status',[['open','Open'],['fixed','Fixed'],['ignored','Ignored'],['all','All']])+errSeg('area',[['','App and site'],['app','App'],['site','Website']])+'<button class="btn sm" onclick="viewErrors()"><i class="ti ti-refresh"></i> Refresh</button></div>'
