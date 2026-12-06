@@ -617,3 +617,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-06 Home job initials rounded: restore to f16a0d8
 - 2026-12-06 sign-in in the app look: restore to 402f821
 - 2026-12-06 Face ID sign-in (passkeys; hidden until Supabase passkeys are switched on): restore to 9fa3761
+- 2026-12-06 Settings > Your account (name, phone, sign-in email change, password, Face ID, sign out, delete; Security folded in): restore to 97887a4
