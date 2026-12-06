@@ -626,3 +626,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-06 Completed-job record in the new job-page look: restore to af791ba
 - 2026-12-06 New app look for the client portal, homeowner pages, crew and sub computer views: restore to ae57384
 - 2026-12-06 Sweep: crew/sub job sheets (back bar on phone, tab chips on computer, sub money strip), sub dates and waiver badge, chat avatar colours, homeowner Message shortcut and Account highlight: restore to 7cae79f
+- 2026-12-06 Sweep 2: homeowner hero facts fit on small phones: restore to d36af41
