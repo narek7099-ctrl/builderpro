@@ -379,7 +379,7 @@
       var ini = String(j.name || 'P').replace(/\([^)]*\)/g, ' ').trim().split(/\s+/).filter(Boolean).map(function (w) { return w.charAt(0); });
       ini = ((ini[0] || 'P') + (ini.length > 1 ? ini[ini.length - 1] : '')).toUpperCase();
       return '<button type="button" class="h6-job' + (img ? '' : ' h6-row') + '" onclick="bpProjOpen&&bpProjOpen(\'' + esc(j.id) + '\')">'
-        + (img ? '<span class="h6-pic">' + pic + '<span class="h6-pct">' + wk + '%</span></span>' : '<span class="h6-av">' + esc(ini) + '</span>')
+        + (img ? '<span class="h6-pic">' + pic + '<span class="h6-pct">' + wk + '%</span></span>' : '')   /* 2026-12-06: no initials square on rows without a photo (owner: "take these out") */
         + '<span class="h6-jb"><b>' + esc(j.name || 'Project') + '</b><small>' + esc(j.title || 'Job') + '</small>'
         + '<span class="h6-bar"><i style="width:' + wk + '%"></i></span>'
         + '<span class="h6-jf"><span>' + (nxt ? 'Next: ' + esc(nxt.name) : ph ? 'All phases done' : (est ? Math.round(got1 / est * 100) + '% paid' : '')) + '</span><b>' + (left ? money(left) + ' left' : 'Paid') + '</b></span></span></button>';
@@ -392,6 +392,8 @@
       + weekCard + acts + setupCard() + tiles + jobs6
       + (look() === 'sidebar' ? '' : sectionsCard())
       + '</div>';
+    /* 2026-12-06: today's weather beside the greeting (portal/weather.js), for where the business is */
+    try { if (window.bpWeather) { var co0 = (window.bpSettingsGet && bpSettingsGet().company) || {}; bpWeather.mount(el.querySelector('.h6-hi'), co0.address || co0.serviceArea || ''); } } catch (e) {}
     if (allows('contacts') && !(window._bpContacts && _bpContacts.length) && window.bpEnsureContacts) {
       bpEnsureContacts().then(function () { var h = $('mh5Leads'); if (h && window._bpCurView === 'dashboard') h.innerHTML = leadCards(); });
     }
