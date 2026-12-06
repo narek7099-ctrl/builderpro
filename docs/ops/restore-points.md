@@ -624,3 +624,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-06 Command Center customer page (cc-accounts, account-signup v32 admin as_user): restore to 35f41f5
 - 2026-12-06 Command Center audit (AI health line, weekly-job alarm fix, retry + clear load errors): restore to 1cfda8f
 - 2026-12-06 Completed-job record in the new job-page look: restore to af791ba
+- 2026-12-06 New app look for the client portal, homeowner pages, crew and sub computer views: restore to ae57384
