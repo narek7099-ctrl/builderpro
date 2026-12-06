@@ -313,3 +313,11 @@ html:not(.bp-tab) @al .bpx-modal:not(.pjs) > .bpx-modalcard::after { content: ''
 @al.bpx-dark :is(.bpx-rowbtn.primary, .cl-open, .cq-btn:not(.alt)) { background: #16C79A !important; border-color: #16C79A !important; color: #0E1B2E !important; box-shadow: none !important }
 /* Home's job initials (DM, BL...): rounded corners, not a square (owner, 2026-12-06) */
 @al #bpxViewArea .h6-av { border-radius: 14px !important }
+/* Save buttons while saving (2026-12-06): portal/ui-kit.js hides the words and spins (fix9.css), but the
+   mint button color won over "hide the words", so the spinner drew on top of "Save changes" and the
+   button looked stuck. A longer chain makes hiding win again, for every button. */
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx :is(.bp-busy, .bp-done) { color: transparent !important; -webkit-text-fill-color: transparent !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx :is(.bp-busy, .bp-done) > * { visibility: hidden !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark :is(.bp-busy, .bp-done) { color: transparent !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx #bpx-setfoot .bpx-btn:active { transform: scale(.97) }
+#bpx #bpx-setmsg:empty { display: none !important }
