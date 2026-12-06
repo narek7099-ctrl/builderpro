@@ -47,3 +47,4 @@ portal/topbar.css
 portal/palette.css
 portal/applook.css
 portal/deskapp.css
+portal/signin.css
