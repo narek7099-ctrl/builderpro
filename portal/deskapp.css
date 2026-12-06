@@ -54,3 +54,56 @@
 @dk:not(.bpx-dark) #bpxViewArea :is(.bpx-btn.ghost, .bpx-btn.sec, .bpx-rowbtn:not(.primary)) { background: #FFFFFF !important; border-color: #E7E4DE !important; color: #0E1B2E !important }
 /* Settings: the open page sits in one white card next to the menu */
 @dk:not(.bpx-dark) #bpxViewArea .st:not(.st-menu) .st-body, @dk:not(.bpx-dark) #bpxViewArea .st .st-body { background: #FFFFFF !important; border: 0 !important; border-radius: 16px !important; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) !important; padding: 24px 28px !important }
+
+/* ---------- the job page's Customer and Job cards, as in the app (owner, 2026-12-06) ---------- */
+@dk .pjs-form { border: 0 !important; border-radius: 16px !important; padding: 20px 22px 22px !important }
+@dk:not(.bpx-dark) .pjs-form { background: #FFFFFF !important; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) !important }
+@dk .pjs-fh { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; margin: 0 0 2px !important }
+@dk .pjs-fh b { font-size: 16px !important; font-weight: 700 !important; color: var(--ink, #0E1B2E) !important }
+@dk .pjs-fl { display: inline-flex !important; align-items: center !important; gap: 2px !important; height: 32px !important; margin: 0 -8px 0 0 !important; padding: 0 8px !important; border: 0 !important; border-radius: 8px !important; background: none !important; color: var(--blue, #2456D3) !important; font: 600 14px/1 var(--sans) !important; cursor: pointer !important; box-shadow: none !important }
+@dk .pjs-fl:hover { background: var(--blue-l, #EEF2FC) !important }
+@dk .pjs-fl .ms { font-size: 20px !important }
+@dk .pjs-f { min-width: 0 !important }
+@dk .pjs-f > label { display: block !important; margin: 14px 0 6px !important; font-size: 13px !important; font-weight: 600 !important; color: var(--grey, #4A5060) !important; text-transform: none !important; letter-spacing: 0 !important }
+@dk .pjs-f2 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0 16px !important }
+@dk .pjs-fi { display: flex !important; align-items: center !important; gap: 8px !important }
+@dk .pjs-fi > :is(input, select, textarea) { flex: 1 !important; min-width: 0 !important; width: auto !important; height: 46px !important; padding: 0 14px !important; border: 1px solid transparent !important; border-radius: 12px !important; font-size: 15px !important; box-shadow: none !important; margin: 0 !important }
+@dk .pjs-fi > textarea { height: auto !important; min-height: 96px !important; padding: 12px 14px !important; resize: vertical !important }
+@dk:not(.bpx-dark) .pjs-fi > :is(input, select, textarea) { background: #F4F3F0 !important; color: #0E1B2E !important }
+@dk.bpx-dark .pjs-fi > :is(input, select, textarea) { background: var(--soft) !important; color: var(--ink) !important }
+@dk .pjs-fi > :is(input, select, textarea):focus { border-color: var(--blue, #2456D3) !important; outline: 0 !important; box-shadow: 0 0 0 3px rgba(36,86,211,.12) !important }
+@dk:not(.bpx-dark) .pjs-fi > :is(input, select, textarea):focus { background: #FFFFFF !important }
+@dk .pjs-fb { flex: none !important; display: grid !important; place-items: center !important; width: 46px !important; height: 46px !important; border-radius: 12px !important; background: var(--blue-l, #EEF2FC) !important; color: var(--blue, #2456D3) !important; text-decoration: none !important; cursor: pointer !important }
+@dk .pjs-fb .ms { font-size: 20px !important }
+@dk .pjs-fb:hover { filter: brightness(.96) !important }
+@dk .pjs-fb.off { opacity: .4 !important; pointer-events: none !important }
+@dk .pjs-cust-ap:empty { display: none !important }
+@dk .pjs-cust-ap { margin: 16px 0 0 !important }
+@dk .pjs-cust-ap > * { margin: 0 !important; border-radius: 12px !important; border: 0 !important }
+@dk:not(.bpx-dark) .pjs-cust-ap > * { background: #F4F3F0 !important }
+@dk .pjs-delrow { display: none !important }
+@dk [data-pj-pane="details"] { display: flex !important; flex-direction: column !important; gap: 14px !important }
+@dk [data-pj-pane="details"][hidden] { display: none !important }
+/* main buttons in mint on the computer too (send an invoice, permit and portal uploads) */
+@dk:not(.bpx-dark) :is(.pjl-b.pri, .pm-btn:not(.ghost):not(.danger):not(.sec)) { background: #16C79A !important; border-color: #16C79A !important; color: #0E1B2E !important; box-shadow: none !important }
+
+/* ---------- the rest of the computer in the app look (2026-12-06) ---------- */
+/* main buttons in mint (navy words), light and dark: lead Call and Book a visit, estimate and invoice Next, job Save */
+@dk :is(.ctp3-a.pri, .ctp3-bs > .ctp3-b:first-child:not(.off), .qs-next, .pjl-b.pri, .pjs-foot button:last-child) { background: #16C79A !important; border-color: #16C79A !important; color: #0E1B2E !important; box-shadow: none !important }
+@dk :is(.ctp3-a.pri, .ctp3-bs > .ctp3-b:first-child:not(.off), .qs-next, .pjl-b.pri, .pjs-foot button:last-child) :is(.ms, svg) { color: #0E1B2E !important }
+@dk :is(.ctp3-a.pri, .ctp3-bs > .ctp3-b:first-child:not(.off), .qs-next, .pjl-b.pri, .pjs-foot button:last-child):hover { background: #14B88E !important; border-color: #14B88E !important }
+
+/* the job page: one warm grey surface, no blue wash in the header, tabs as chips */
+@dk:not(.bpx-dark) .bpx-modal.pjs .pjs-card { background: #F4F3F0 !important }
+@dk:not(.bpx-dark) .bpx-modal.pjs .pjs-hero { background: #F4F3F0 !important; background-image: none !important; border-bottom: 0 !important }
+@dk:not(.bpx-dark) .bpx-modal.pjs :is(.pjs-tabs, .pjs-foot) { background: #F4F3F0 !important }
+@dk .pjs-tabs:not(.insp-ctabs) { background: transparent !important; border: 0 !important; padding: 0 !important; gap: 8px !important; box-shadow: none !important }
+@dk .pjs-tabs:not(.insp-ctabs) .pjs-tab:not(.pjs-menu .pjs-tab) { height: 36px !important; border-radius: 999px !important; padding: 0 14px !important; font-weight: 600 !important; box-shadow: none !important }
+@dk:not(.bpx-dark) .pjs-tabs:not(.insp-ctabs) .pjs-tab:not(.pjs-menu .pjs-tab) { background: #FFFFFF !important; border: 1px solid #E7E4DE !important; color: #0E1B2E !important }
+@dk:not(.bpx-dark) .pjs-tabs:not(.insp-ctabs) .pjs-tab:not(.pjs-menu .pjs-tab):is(.on, [aria-selected=true]) { background: #0E1B2E !important; border-color: #0E1B2E !important; color: #FFFFFF !important }
+@dk:not(.bpx-dark) .pjs-tabs:not(.insp-ctabs) .pjs-tab:not(.pjs-menu .pjs-tab):is(.on, [aria-selected=true]) .ms { color: #FFFFFF !important }
+
+/* dark mode: section tabs as chips too, the picked one light */
+@dk.bpx-dark #hlTabs .bp-slide { display: none !important }
+@dk.bpx-dark #hlTabs .hl-tab { border-radius: 999px !important; background: transparent !important; border: 1px solid rgba(255,255,255,.12) !important; color: #C9CED8 !important; padding: 0 16px !important; box-shadow: none !important }
+@dk.bpx-dark #hlTabs .hl-tab.on { background: #E8ECF3 !important; color: #0E1B2E !important; border-color: #E8ECF3 !important }
