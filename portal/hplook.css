@@ -1,0 +1,81 @@
+/* The homeowner side in the app look (owner, 2026-12-06: "apply the new theme and look for the
+   client portal, the employee and subcontractor"). The client project page (#home=…) and the
+   signed-in homeowner pages (#my) live in #bpSign, outside the contractor app (#bpx), so the app
+   look never reached them. Same theme as portal/applook.css + portal/deskapp.css: Inter Tight,
+   warm grey page, white cards with a soft lift and no frame line, the light sidebar ("A") on a
+   computer, a plain tab bar with a filled navy icon on a phone, mint for the main action.
+
+   A contractor who set a brand colour keeps it: bpBrandVars writes the accent tokens inline and
+   marks #bpSign .br, and these defaults only fill in when they did not. */
+
+/* ---------- tokens: palette B when the contractor has no brand colour ---------- */
+#bpSign#bpSign.hp:not(.br) { --hp-blue: #16C79A; --hp-on: #0E1B2E; --hp-blue2: #2456D3; --hp-hover: #13B48B; --hp-bluesoft: #EEF2FC; --hp-ring: rgba(22,199,154,.24) }
+#bpSign#bpSign.hp { --hp-bg: #F4F3F0 !important; --hp-line: #ECE9E3; --hp-ink: #0E1B2E; font-family: 'Inter Tight', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif !important }
+#bpSign#bpSign.hp :is(button, input, textarea, select, .hp-tabbar > button) { font-family: inherit !important }
+body.bp-home { background: #F4F3F0 !important }
+#bpSign#bpSign.hp, #bpSign#bpSign.hp .pr-page { background: #F4F3F0 !important }
+
+/* ---------- cards: white, no frame line, a soft lift, rounded ---------- */
+#bpSign#bpSign.hp :is(.ho-card, .ho-proj, .hx-card, .hp-card, .pr-card, .my-auth, .hd-next, .hrv-mine, .hrv-ask, .hx-hero:not(.has-ph), .hd-hero:not(.has-ph)) {
+  border: 0 !important; border-radius: 18px !important; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) !important }
+/* the project header: plain white, no tinted glow */
+#bpSign#bpSign.hp .hx-hero:not(.has-ph) { background: #FFFFFF !important; background-image: none !important }
+#bpSign#bpSign.hp .hx-hero:not(.has-ph) .hx-hero-ring .t { stroke: #EFEDE8 }
+#bpSign#bpSign.hp:not(.br) .hx-hero:not(.has-ph) .hx-hchip { color: #2456D3; background: #EEF2FC }
+#bpSign#bpSign.hp:not(.br) .hx-hero:not(.has-ph) .hx-hchip:nth-child(2) { color: #0F8A6C; background: #E7F8F2 }
+
+/* ---------- phone: warm top bar, plain tab bar like the contractor app ---------- */
+@media (max-width:899px) {
+  #bpSign#bpSign .hp-bar, #bpSign#bpSign .pr-pbar { background: rgba(244,243,240,.92) !important; border-bottom: 0 !important; box-shadow: none !important }
+  #bpSign#bpSign .hp-tabbar { background: rgba(255,255,255,.96) !important; border-top: 1px solid #ECE9E3 !important; box-shadow: none !important }
+  #bpSign#bpSign .hp-tabbar > button { color: #8A8F98 !important }
+  #bpSign#bpSign .hp-tabbar > button.on { color: #0E1B2E !important; font-weight: 650 !important }
+  #bpSign#bpSign .hp-tabbar > button.on .hp-ico { background: transparent !important }
+  #bpSign#bpSign .hp-tabbar > button.on .ms { font-variation-settings: 'FILL' 1 !important }
+  /* the homeowner pages' own bottom bar (#my) */
+  #bpSign#bpSign :is(.ho-tabs, .ho-tabbar) { background: rgba(255,255,255,.96) !important; border-top: 1px solid #ECE9E3 !important; box-shadow: none !important }
+  #bpSign#bpSign :is(.ho-tabs, .ho-tabbar) :is(button, a) { color: #8A8F98 !important }
+  #bpSign#bpSign :is(.ho-tabs, .ho-tabbar) :is(button, a).on { color: #0E1B2E !important }
+  #bpSign#bpSign :is(.ho-tabs, .ho-tabbar) :is(button, a).on :is(.ho-ti, .hp-ico, i, span:first-child) { background: transparent !important }
+  #bpSign#bpSign :is(.ho-tabs, .ho-tabbar) :is(button, a).on .ms { font-variation-settings: 'FILL' 1 !important }
+}
+
+/* ---------- computer: the light sidebar ("A"), the open page a white card with a mint icon ---------- */
+@media (min-width:900px) {
+  #bpSign#bpSign .hp-side, body.ho-has-tabs #bpSign#bpSign .pr-pbar {
+    background: #FBFAF7 !important; background-image: none !important; border-right: 1px solid #ECE9E3 !important; box-shadow: none !important; color: #0E1B2E !important }
+  #bpSign#bpSign :is(.hp-side .hp-brand, body.ho-has-tabs .pr-pbar .pr-brand) { border-bottom-color: #ECE9E3 !important }
+  body.ho-has-tabs #bpSign#bpSign .pr-pbar .pr-brand { border-bottom: 1px solid #ECE9E3 !important }
+  #bpSign#bpSign .hp-brand b { color: #0E1B2E !important }
+  #bpSign#bpSign .hp-brand span { color: #6E7380 !important }
+  #bpSign#bpSign :is(.hp-nav button, .ho-nav-a) { color: #3F4756 !important; font-weight: 550 !important; background: transparent !important; box-shadow: none !important }
+  #bpSign#bpSign :is(.hp-nav button, .ho-nav-a) .ms { color: #7A8190 !important }
+  #bpSign#bpSign :is(.hp-nav button, .ho-nav-a):hover { background: #F1EFEA !important; color: #0E1B2E !important }
+  #bpSign#bpSign :is(.hp-nav button, .ho-nav-a).on { background: #FFFFFF !important; color: #0E1B2E !important; font-weight: 650 !important;
+    box-shadow: 0 1px 2px rgba(14,27,46,.06), 0 4px 12px rgba(14,27,46,.07) !important }
+  #bpSign#bpSign :is(.hp-nav button, .ho-nav-a).on .ms { color: #13A27E !important; font-variation-settings: 'FILL' 1 }
+  #bpSign#bpSign .hp-side-foot { border-top-color: #ECE9E3 !important }
+  #bpSign#bpSign .hp-who b { color: #0E1B2E !important }
+  #bpSign#bpSign .hp-who span { color: #6E7380 !important }
+  #bpSign#bpSign .hp-who-acts .hp-btn { background: #FFFFFF !important; border: 1px solid #E7E4DE !important; color: #0E1B2E !important }
+  #bpSign#bpSign .hp-who-acts .hp-btn .ms { color: #0E1B2E !important }
+  #bpSign#bpSign .hp-who-acts .hp-btn:hover { background: #F1EFEA !important }
+  #bpSign#bpSign :is(.hp-priv, .hp-side .bp-pow) { color: #8A8F98 !important }
+  #bpSign#bpSign .hp-side .bp-pow b { color: #0E1B2E !important }
+  #bpSign#bpSign .hp-home-link { color: #3F4756 !important }
+  #bpSign#bpSign .hp-home-link:hover { background: #F1EFEA !important; color: #0E1B2E !important }
+  body.ho-has-tabs #bpSign#bpSign .ho-me { color: #0E1B2E !important; border-top: 1px solid #ECE9E3 !important }
+  body.ho-has-tabs #bpSign#bpSign .ho-me::after { color: #3F4756 !important }
+  body.ho-has-tabs #bpSign#bpSign .ho-me:hover { background: #F1EFEA !important }
+  /* the BuilderPro mark was brightened for the navy sidebar: back to its own colours */
+  body.ho-has-tabs #bpSign#bpSign .pr-pbar .pr-brand img, #bpSign#bpSign .hp-side .hp-brand .bp-mark, #bpSign#bpSign .hp-side .hp-avi img[src*="logo-mark"], #bpSign#bpSign .hp-side img[src*="assets/brand/logo-mark"] { filter: none !important }
+  /* top bar: the page's own warm grey, like the contractor computer */
+  #bpSign#bpSign .hp-bar { background: #F4F3F0 !important; border-bottom: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important }
+}
+
+/* ---------- "Get the app" bar on a phone ---------- */
+#bpSign#bpSign.hp:not(.br) ~ #bpclBar .bpcl-get, #bpclBar .bpcl-get { background: var(--hp-blue, #16C79A) !important; color: var(--hp-on, #0E1B2E) !important }
+#bpclBar { border-radius: 18px !important; box-shadow: 0 1px 2px rgba(14,27,46,.06), 0 8px 24px rgba(14,27,46,.10) !important; border: 0 !important }
+
+/* a turned-off project link: a neutral mark, not the accent */
+#bpSign#bpSign .ho-proj.off .pr-logo { background: #EFEDE8 !important; color: #6E7380 !important }

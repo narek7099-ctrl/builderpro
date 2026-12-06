@@ -152,3 +152,12 @@
 /* dark mode: the dashboard's "Do it" and other row buttons marked main are mint too (owner, 2026-12-06) */
 @dk.bpx-dark :is(.bpx-rowbtn.primary, .cl-open, .cq-btn:not(.alt)) { background: #16C79A !important; border-color: #16C79A !important; color: #0E1B2E !important; box-shadow: none !important }
 @dk.bpx-dark :is(.bpx-rowbtn.primary, .cl-open, .cq-btn:not(.alt)):hover { background: #14B88E !important; border-color: #14B88E !important }
+
+/* ---------- the crew and sub computer (2026-12-06, "apply the new look for the employee and subcontractor") ---------- */
+/* their sidebar shows their initials where the owner's shows the logo: it was white on the light sidebar */
+@dk:not(.bpx-dark) #bpxSide .hl-acct-logo.ca-me { background: #0E1B2E !important; box-shadow: none !important }
+@dk:not(.bpx-dark) #bpxSide .hl-acct-logo.ca-me .ca-mei { color: #FFFFFF !important }
+/* Clock in and the other main buttons in mint, like the phone app */
+@dk :is(.ck-btn:not(.out), .pm-btn:not(.ghost):not(.danger):not(.sec)) { background: #16C79A !important; background-image: none !important; border-color: #16C79A !important; color: #0E1B2E !important; box-shadow: none !important }
+@dk :is(.ck-btn:not(.out), .pm-btn:not(.ghost):not(.danger):not(.sec)) :is(.ms, svg) { color: #0E1B2E !important }
+@dk :is(.ck-btn:not(.out), .pm-btn:not(.ghost):not(.danger):not(.sec)):hover { background: #13B48B !important; border-color: #13B48B !important }
