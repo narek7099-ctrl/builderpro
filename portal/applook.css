@@ -228,3 +228,85 @@ html:not(.bp-tab) @al .bpx-modal:not(.pjs) > .bpx-modalcard::after { content: ''
 @al .pjs-tabs.insp-ctabs { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important }
 /* the "All · 3" picker: its words sit in the middle of the pill */
 @al .bp-chipsel select { height: 36px !important; line-height: 36px !important; padding-top: 0 !important; padding-bottom: 0 !important; -webkit-appearance: none !important; appearance: none !important }
+
+/* =====================================================================
+   Dark mode in the new style (owner, 2026-12-06: "now do dark mode in the new style").
+   The same layout as the light app look, in a deep navy: page #0F1420, cards #182030,
+   soft fields #222B3D, light chips when picked, mint main buttons, mint icons.
+   ===================================================================== */
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark:not(.al-x) {
+  --bg: #0F1420; --bg-2: #182030; --card: #182030; --soft: #222B3D; --line: #273044; --line-2: #1E2636; --line-in: #2E384C;
+  --ink: #EEF1F6; --ink-2: #C9CED8; --grey: #9AA2B1; --mu: #8E97A8; --grey-l: #6B7487;
+  --hl-hover: #1E2636; --hl-press: #252E40; --side-a: #121826; --side-b: #121826;
+  --hl-side: #121826; --hl-side-h: #1A2232; --hl-side-on: #1E2738; --hl-side-line: rgba(255,255,255,.07);
+  background: #0F1420 !important
+}
+/* page and top bar */
+@al.bpx-dark :is(.bpx-main, #bpxViewArea) { background: #0F1420 !important }
+@al.bpx-dark #hlTop { background: #0F1420 !important; border-bottom: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important }
+@al.bpx-dark #hlTop .hl-rb:not(.bp-mnew) { background: transparent !important; border: 0 !important; box-shadow: none !important }
+@al.bpx-dark #hlTop .hl-rb:not(.bp-mnew) .hl-i { color: #EEF1F6 !important }
+@al.bpx-dark #bpLTitle { background: transparent !important }
+@al.bpx-dark #bpLTitle h2, @al.bpx-dark .h6-hi h1 { color: #EEF1F6 !important }
+@al.bpx-dark .h6-hi small { color: #8E97A8 !important }
+/* chips and switches */
+@al.bpx-dark #hlTabs { background: #0F1420 !important; border: 0 !important; box-shadow: none !important }
+@al.bpx-dark #hlTabs .bp-slide { display: none !important }
+@al.bpx-dark #hlTabs .hl-tab { background: transparent !important; border: 1px solid rgba(255,255,255,.14) !important; color: #C9CED8 !important; box-shadow: none !important }
+@al.bpx-dark #hlTabs .hl-tab.on { background: #E8ECF3 !important; border-color: #E8ECF3 !important; color: #0E1B2E !important }
+@al.bpx-dark :is(.bpx-jobtabs, .bpx-seg, .wl-seg, .eq-seg, .pjb-seg) { background: #182030 !important; border: 1px solid #273044 !important; padding: 3px !important; box-shadow: none !important; border-radius: var(--al-sw) !important }
+@al.bpx-dark :is(.bpx-jobtabs, .bpx-seg, .wl-seg, .eq-seg, .pjb-seg) > :is(button, a) { background: transparent !important; color: #A9B1C0 !important; box-shadow: none !important; border-radius: var(--al-swi) !important; font-weight: 600 !important }
+@al.bpx-dark :is(.bpx-jobtabs, .bpx-seg, .wl-seg, .eq-seg, .pjb-seg) > :is(button, a):is(.on, [aria-pressed=true], [aria-selected=true]) { background: #E8ECF3 !important; color: #0E1B2E !important }
+@al.bpx-dark .bp-chipsel { display: inline-flex !important; width: auto !important; align-self: flex-start !important; height: 36px !important; min-height: 36px !important; background: #E8ECF3 !important; border: 0 !important; border-radius: var(--al-p) !important; padding: 0 12px 0 16px !important; margin: 4px 0 12px !important }
+@al.bpx-dark .bp-chipsel :is(select, .ms) { color: #0E1B2E !important; background: transparent !important; font-weight: 600 !important }
+@al.bpx-dark :is(.pjk-search, .bpx-searchwrap, .bpx-csearch, .bp-msearch) { background: #182030 !important; border: 1px solid #273044 !important; box-shadow: none !important; border-radius: var(--al-r) !important }
+@al.bpx-dark .bpx-searchwrap .bpx-csearch { border: 0 !important }
+@al.bpx-dark :is(.pjk-search input, .bpx-csearch) { background: transparent !important; color: #EEF1F6 !important }
+/* cards: a lighter navy, no shadow, no frame line */
+@al.bpx-dark :is(.pjl > .mj, .bpx-cm, .h6-agenda, .h6-tile, .h6-job, .h6-act, .bp-create-big > button, .bp-create-list, .bp-create-here, #bpApps .bp-sheet-rows, #bpApps .bp-app-c) { background: #182030 !important; border: 0 !important; box-shadow: none !important }
+@al.bpx-dark :is(.pjl, .bpx-cwrap, .bpx-ctable.bp-mcards, .bpx-ctable.bp-mcards tbody, .bpx-ctable.bp-mcards tr.bpx-crow-m) { background: transparent !important; border: 0 !important; box-shadow: none !important }
+@al.bpx-dark .bpx-ctable.bp-mcards tbody { display: flex !important; flex-direction: column !important; gap: 12px !important }
+@al.bpx-dark .pjl { display: flex !important; flex-direction: column !important; gap: 12px !important }
+@al.bpx-dark .pjl > .mj { border-radius: var(--al-r) !important; padding: 16px !important; margin: 0 !important }
+@al.bpx-dark .bpx-cm { border-radius: var(--al-r) !important; padding: 14px 14px 14px 16px !important }
+@al.bpx-dark :is(.mj .mj-r1 b, .bpx-cm-t b, .h6-jb b, .h6-act, .h6-evb b) { color: #EEF1F6 !important }
+@al.bpx-dark :is(.mj .mj-r2 small, .h6-evt, .h6-free span) { color: #8E97A8 !important }
+@al.bpx-dark :is(.mj .mj-bar, .h6-bar) { background: rgba(255,255,255,.08) !important }
+@al.bpx-dark .bpx-cm-b { width: 40px !important; height: 40px !important; border-radius: 999px !important; background: transparent !important; border: 1px solid rgba(255,255,255,.14) !important; color: #EEF1F6 !important }
+/* home */
+@al.bpx-dark .h6-week { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important }
+@al.bpx-dark :is(.h6-wh b, .h6-wh span, .h6-sh b, .h6-sh > span, .h6-day small) { color: #8E97A8 !important }
+@al.bpx-dark :is(.h6-wh button, .h6-sh button) { color: #8FAAF0 !important; background: transparent !important }
+@al.bpx-dark .h6-day { background: transparent !important; border: 0 !important; box-shadow: none !important }
+@al.bpx-dark .h6-day b { color: #EEF1F6 !important }
+@al.bpx-dark .h6-day.on b { background: #E8ECF3 !important; color: #0E1B2E !important }
+@al.bpx-dark .h6-agenda { border-radius: var(--al-r) !important; overflow: hidden }
+@al.bpx-dark .h6-ev { border-bottom: 1px solid #222B3D !important; background: transparent !important }
+@al.bpx-dark .h6-free button { background: #16C79A !important; color: #0E1B2E !important; border: 0 !important; border-radius: var(--al-p) !important }
+@al.bpx-dark .h6-free button .ms { color: #0E1B2E !important }
+@al.bpx-dark .h6-act { border-radius: var(--al-r) !important }
+@al.bpx-dark :is(.h6-act .h6-ai, .h6-act.pri .h6-ai) { width: 40px !important; height: 40px !important; border-radius: var(--al-ri) !important; background: rgba(22,199,154,.16) !important; border: 0 !important; box-shadow: none !important }
+@al.bpx-dark :is(.h6-act .h6-ai, .h6-act.pri .h6-ai) .ms { color: #3FD9B0 !important; font-size: 21px !important }
+@al.bpx-dark :is(.h6-tile, .h6-job) { border-radius: var(--al-r) !important }
+/* tab bar */
+@al.bpx-dark #bpTabbar { background: #121826 !important; border-top: 1px solid #1E2636 !important; box-shadow: none !important }
+@al.bpx-dark #bpTabbar .bp-tab { color: #7D8697 !important; background: transparent !important }
+@al.bpx-dark #bpTabbar .bp-tab.on { color: #EEF1F6 !important }
+/* the + and More sheets */
+@al.bpx-dark :is(.bp-create-sh, #bpApps .bp-sheet-card) { background: #0F1420 !important }
+@al.bpx-dark .bp-create-big > button { border-radius: var(--al-r) !important }
+@al.bpx-dark :is(.bp-create-big > button b, .bp-create-list > button, #bpApps .bp-sheet-rows > button, #bpApps .bp-app-l, .bp-create-h b, #bpApps .bp-sheet-h b) { color: #EEF1F6 !important }
+@al.bpx-dark .bp-create-big > button > .ms:first-child { width: 40px !important; height: 40px !important; display: grid !important; place-items: center !important; border-radius: var(--al-ri) !important; background: rgba(22,199,154,.16) !important; color: #3FD9B0 !important; font-size: 21px !important }
+@al.bpx-dark .bp-create-big > button.pri > .ms:first-child { background: #16C79A !important; color: #0E1B2E !important }
+@al.bpx-dark :is(.bp-create-list, #bpApps .bp-sheet-rows) { border-radius: var(--al-r) !important; overflow: hidden }
+@al.bpx-dark :is(.bp-create-list, #bpApps .bp-sheet-rows) > button { background: transparent !important }
+@al.bpx-dark :is(.bp-create-list, #bpApps .bp-sheet-rows) > button :is(.ms, .hl-i) { color: #3FD9B0 !important }
+@al.bpx-dark #bpApps .bp-sheet-rows > button.danger, @al.bpx-dark #bpApps .bp-sheet-rows > button.danger .hl-i { color: #E88B7E !important }
+@al.bpx-dark #bpApps .bp-app-c { width: 56px !important; height: 56px !important; border-radius: var(--al-r) !important; color: #3FD9B0 !important }
+@al.bpx-dark #bpApps .bp-app-c .hl-i { color: #3FD9B0 !important }
+@al.bpx-dark :is(.bp-create-x, #bpApps .bp-sheet-x) { background: #182030 !important; border: 0 !important; color: #EEF1F6 !important }
+/* forms as bottom sheets: the card color */
+@al.bpx-dark .bpx-modal:not(.pjs) > .bpx-modalcard { background: #182030 !important; border: 0 !important }
+@al.bpx-dark .cal-acts :is(.bp-iconadd, .cal-addbtn, summary.bp-iconadd) { background: #16C79A !important; border-color: #16C79A !important; color: #0E1B2E !important }
+@al.bpx-dark .cal-acts :is(.bp-iconadd, .cal-addbtn, summary.bp-iconadd) .ms { color: #0E1B2E !important }
+@al.bpx-dark :is(.bpx-msgbar-btns .bpx-ghostbtn, .cal-acts .cal-today, .cal-acts .bpx-btn.ghost) { background: transparent !important; border: 1px solid rgba(255,255,255,.14) !important; color: #EEF1F6 !important; border-radius: 999px !important; box-shadow: none !important }
