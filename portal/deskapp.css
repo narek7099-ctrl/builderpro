@@ -161,3 +161,10 @@
 @dk :is(.ck-btn:not(.out), .pm-btn:not(.ghost):not(.danger):not(.sec)) { background: #16C79A !important; background-image: none !important; border-color: #16C79A !important; color: #0E1B2E !important; box-shadow: none !important }
 @dk :is(.ck-btn:not(.out), .pm-btn:not(.ghost):not(.danger):not(.sec)) :is(.ms, svg) { color: #0E1B2E !important }
 @dk :is(.ck-btn:not(.out), .pm-btn:not(.ghost):not(.danger):not(.sec)):hover { background: #13B48B !important; border-color: #13B48B !important }
+/* the crew's and sub's job sheets carry an icon in each tab: on a computer it sat above the label in a
+   36px chip and cut the label off (2026-12-06 sweep). Icon beside the label, like a chip. */
+@dk .bpx-modal.cs-sheet .pjs-tabs:not(.insp-ctabs) .pjs-tab:not(.pjs-menu .pjs-tab) { display: inline-flex !important; flex-direction: row !important; align-items: center !important; justify-content: center !important; gap: 6px !important; min-width: 0 !important; width: auto !important }
+@dk .bpx-modal.cs-sheet .pjs-tabs:not(.insp-ctabs) .pjs-tab .ms { font-size: 18px !important; margin: 0 !important; line-height: 1 !important }
+@dk .bpx-modal.cs-sheet .pjs-tabs:not(.insp-ctabs) .pjs-tab .pjs-tl { line-height: 1 !important; margin: 0 !important }
+@dk .bpx-modal.cs-sheet .pjs-tabs:not(.insp-ctabs) .pjs-tab .pjs-n:empty { display: none !important }
+@dk .bpx-modal.cs-sheet .pjs-tabs:not(.insp-ctabs) .pjs-tab .pjs-n:not(:empty) { position: static !important; min-width: 18px !important; height: 18px !important; padding: 0 5px !important; border-radius: 999px !important; font-size: 11px !important; line-height: 18px !important; background: #2456D3 !important; color: #fff !important; text-align: center !important }

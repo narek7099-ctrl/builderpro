@@ -164,3 +164,9 @@
   #bpx .sj-money{grid-template-columns:repeat(2,minmax(0,1fr))}
   #bpx .sb-grid2{grid-template-columns:1fr}
 }
+
+/* 2026-12-06 sweep: the waiver badge sits at its own width (the card is a column and stretched it),
+   and reads as "needs you" in the same amber as the insurance banner */
+#bpx#bpx .sa-job>.sa-chip{align-self:flex-start;justify-self:start;margin-top:2px}
+#bpx#bpx .sa-chip.warn{background:#FFF4DC;color:#8A5A00}
+#bpx#bpx.bpx-dark .sa-chip.warn{background:rgba(245,176,65,.14);color:#F5C46B}

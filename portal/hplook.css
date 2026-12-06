@@ -79,3 +79,13 @@ body.bp-home { background: #F4F3F0 !important }
 
 /* a turned-off project link: a neutral mark, not the accent */
 #bpSign#bpSign .ho-proj.off .pr-logo { background: #EFEDE8 !important; color: #6E7380 !important }
+
+/* ---------- 2026-12-06 sweep ---------- */
+/* the homeowner home's main shortcut (Message): mint with a navy icon, like every main action */
+#bpSign#bpSign .hd-act.pri .hd-act-c { background: #16C79A !important; color: #0E1B2E !important; box-shadow: 0 6px 16px -8px rgba(22,199,154,.7) !important }
+#bpSign#bpSign .hd-act-c { color: #2456D3 }
+/* computer: Account at the foot of the sidebar shows as the open page when it is */
+@media (min-width:900px) {
+  body.ho-has-tabs #bpSign#bpSign .ho-me.on { background: #FFFFFF !important; box-shadow: 0 1px 2px rgba(14,27,46,.06), 0 4px 12px rgba(14,27,46,.07) !important; border-top-color: transparent !important }
+  body.ho-has-tabs #bpSign#bpSign .ho-me.on::after { color: #0E1B2E !important; font-weight: 650 }
+}
