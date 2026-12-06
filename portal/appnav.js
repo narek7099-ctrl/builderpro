@@ -106,4 +106,22 @@
   }
   document.addEventListener('touchend', end, { passive: true });
   document.addEventListener('touchcancel', end, { passive: true });
+
+  /* ------------------------------ the crew's and sub's job sheets as screens ---
+     2026-12-06 sweep: on a phone the owner's job page opens as a screen with "‹ Jobs" at the top;
+     the crew and sub job sheets (.cs-sheet) only had a round ×. Give them the same bar. The sheet
+     re-renders as a whole on every tab, so each new card gets its bar again. */
+  function navify() {
+    var m = $('bpx-modal'); if (!m || !on() || !m.classList.contains('cs-sheet')) return;
+    var card = m.querySelector('.bpx-modalcard'); if (!card || card.querySelector(':scope > .pjs-nav')) return;
+    var h2 = card.querySelector('#pjs-title'), t = h2 ? h2.textContent : 'Job';
+    m.classList.add('cs-app');
+    var nav = document.createElement('div'); nav.className = 'pjs-nav cs-nav';
+    nav.innerHTML = '<button type="button" class="pjs-nb" aria-label="Back to jobs"><span class="ms">chevron_left</span>Jobs</button><b class="pjs-nt"></b><span></span>';
+    nav.querySelector('.pjs-nt').textContent = t;
+    nav.querySelector('.pjs-nb').onclick = function () { if (window.bpCloseModal) bpCloseModal(); };
+    card.insertBefore(nav, card.firstChild);
+    card.addEventListener('scroll', function () { nav.classList.toggle('t', !!h2 && h2.getBoundingClientRect().bottom < nav.getBoundingClientRect().bottom); }, { passive: true });
+  }
+  try { new MutationObserver(function () { navify(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 })();

@@ -321,3 +321,10 @@ html:not(.bp-tab) @al .bpx-modal:not(.pjs) > .bpx-modalcard::after { content: ''
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark :is(.bp-busy, .bp-done) { color: transparent !important }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx #bpx-setfoot .bpx-btn:active { transform: scale(.97) }
 #bpx #bpx-setmsg:empty { display: none !important }
+
+/* 2026-12-06 sweep: the sub's job sheet keeps the computer header (stats inside .pjs-hero-row); on a
+   phone its money strip went one number per row. Three across, like the owner's job page. */
+@al .pjs-hero-row .pjs-stats { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; width: 100% !important }
+@al .pjs-hero-row .pjs-stats > .pjs-stat.wide { grid-column: 1 / -1 !important }
+/* the crew's and sub's job sheets on a phone get "‹ Jobs" at the top (portal/appnav.js); the round × goes */
+@al .bpx-modal.cs-app .pjs-hero .pjs-x { display: none !important }

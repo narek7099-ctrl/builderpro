@@ -51,6 +51,16 @@
   function money0(n) { n = +n || 0; var c = Math.round(n * 100) % 100 !== 0; return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: c ? 2 : 0, maximumFractionDigits: c ? 2 : 0 }); }
   function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function pretty(d) { if (!d) return ''; var x = typeof d === 'number' ? new Date(d) : new Date(String(d).length <= 10 ? d + 'T12:00:00' : d); return isNaN(x) ? esc(d) : x.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }); }
+  /* a date range said the short way: "Oct 15 – 17, 2026", "Oct 28 – Nov 3, 2026" (2026-12-06: the long form wrapped mid-range) */
+  function range(a, b) {
+    var d = function (v) { if (!v) return null; var x = typeof v === 'number' ? new Date(v) : new Date(String(v).length <= 10 ? v + 'T12:00:00' : v); return isNaN(x) ? null : x; };
+    var x = d(a), y = d(b);
+    if (!x || !y) return pretty(a || b);
+    if (x.getFullYear() !== y.getFullYear()) return pretty(a) + ' – ' + pretty(b);
+    var md = { month: 'short', day: 'numeric' };
+    if (x.getMonth() === y.getMonth()) return x.getDate() === y.getDate() ? pretty(a) : x.toLocaleDateString([], md) + ' – ' + y.getDate() + ', ' + y.getFullYear();
+    return x.toLocaleDateString([], md) + ' – ' + y.toLocaleDateString([], md) + ', ' + y.getFullYear();
+  }
   function telOf(p) { return String(p || '').replace(/[^\d+]/g, ''); }
   function msg(id, t, cls) { var m = $(id); if (m) { m.className = 'ca-msg ' + (cls || ''); m.textContent = t || ''; } }
   function contract(j) { return (+j.price || 0) + (+j.coApproved || 0); }
@@ -118,7 +128,7 @@
   /* --------------------------------------------------------------- jobs --- */
   function nextDate(j) { var t = iso(new Date()); return ((j.sched && j.sched.dates) || []).slice().sort().filter(function (d) { return d >= t; })[0] || ''; }
   function datesLine(j) {
-    if (j.startDate || j.endDate) return pretty(j.startDate) + (j.endDate ? ' – ' + pretty(j.endDate) : '');
+    if (j.startDate || j.endDate) return range(j.startDate, j.endDate);
     var n = nextDate(j); return n ? 'Next work day ' + pretty(n) : '';
   }
   function badgeOf(j) {
