@@ -197,3 +197,18 @@ html:not(.bp-tab) @al .bpx-modal:not(.pjs) > .bpx-modalcard::after { content: ''
 
 /* swiping back from the left edge: a soft shadow on the page's edge (portal/appnav.js) */
 .bp-swipe-shade { position: fixed; top: 0; bottom: 0; left: -28px; width: 28px; background: linear-gradient(to left, rgba(14,27,46,.14), rgba(14,27,46,0)); pointer-events: none; z-index: 70; opacity: 0 }
+
+/* ---------- phone sweep fixes (2026-12-06) ---------- */
+/* the section chips stick under the top bar while you scroll: give them the page color so the list doesn't show through */
+@al:not(.bpx-dark) #hlTabs { background: #F4F3F0 !important }
+@al.bpx-dark #hlTabs { background: var(--bg) !important }
+/* Calendar: To-dos and Upcoming stack in one column (a fixed 300px column ran past the edge on small phones) */
+@al .cal-below { grid-template-columns: minmax(0, 1fr) !important }
+/* the "All · 3" picker hugs its words */
+@al .bp-chipsel select { width: auto !important; min-width: 0 !important; flex: none !important }
+/* main buttons in mint everywhere in the app (crew clock-in, crew and sub uploads, send an invoice, call the next lead) */
+@al:not(.bpx-dark) :is(.h6-call, .pjl-b.pri, .ck-btn:not(.out), .pm-btn:not(.ghost):not(.danger):not(.sec)) { background: #16C79A !important; border-color: #16C79A !important; color: #0E1B2E !important; box-shadow: none !important }
+@al:not(.bpx-dark) :is(.h6-call, .pjl-b.pri, .ck-btn:not(.out), .pm-btn:not(.ghost):not(.danger):not(.sec)) :is(.ms, svg) { color: #0E1B2E !important }
+/* dark mode on the phone: main buttons in mint too */
+@al.bpx-dark :is(.ctp3-a.pri, .ctp3-bs > .ctp3-b:first-child:not(.off), .qs-next, .h6-call, .pjl-b.pri, .ck-btn:not(.out), .pm-btn:not(.ghost):not(.danger):not(.sec), #bpMNew) { background: #16C79A !important; border-color: #16C79A !important; color: #0E1B2E !important }
+@al.bpx-dark #hlTabs .hl-tab { border-radius: 999px !important }

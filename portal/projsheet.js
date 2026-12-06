@@ -421,7 +421,7 @@
     }
     Array.prototype.forEach.call(body.querySelectorAll('[data-pj-pane]'), function (p) {
       var k = p.getAttribute('data-pj-pane');
-      if (k === 'details' && phone) overview(body);
+      if (k === 'details') overview(body);   /* the computer uses the app's Customer and Job cards too (owner, 2026-12-06) */
       else if (k !== 'permits' && k !== 'contract' && k !== 'materials' && k !== 'subs' && k !== 'cust' && k !== 'inspect') cardify(p, k);
       else if (k !== 'permits' && k !== 'subs' && k !== 'cust' && k !== 'inspect') { var s = document.createElement('section'); s.className = 'pjs-sec'; while (p.firstChild) s.appendChild(p.firstChild); p.appendChild(s); }
       p.setAttribute('role', 'tabpanel');
@@ -434,7 +434,7 @@
       crewPane.insertBefore(rc, crewPane.firstChild);
       if (!crewPane.hidden) bpCeoReco(j);
     }
-    if (phone) tidyPanes(body); else viewMode(body);
+    if (phone) tidyPanes(body);
     if ((window.bpAppLayout ? bpAppLayout() : (window.innerWidth || 1000) <= 760)) appify(card, j);
     if (window.bpPermitsReset) bpPermitsReset();
     if (window.bpPermitsRender) bpPermitsRender(j);
