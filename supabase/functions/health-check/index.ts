@@ -41,8 +41,11 @@ const SECRETS: Record<string, string> = {
   ADMIN_EMAILS: "the Command Center login", ANTHROPIC_API_KEY: "the AI Team and AI chat", GEMINI_API_KEY: "photo tools",
   GHL_CLIENT_ID: "the BuilderPro Connect app", GHL_CLIENT_SECRET: "the BuilderPro Connect app", GHL_COMPANY_ID: "HighLevel setup",
 };
-// minutes between runs, from the cron schedule
-const every = (s: string) => { const m = s.match(/^\*\/(\d+) /); return m ? Number(m[1]) : /^\d+ \* \* \* \*$/.test(s) ? 60 : 1440; };
+// minutes between runs: weekly (day-of-week set) and monthly (day-of-month set) jobs get their own gap, so a
+// Sunday-only job isn't "late" on Saturday; "*/5" and "1-59/5" both mean every 5 minutes
+const every = (s: string) => { const f = s.trim().split(/\s+/); if (f[4] && f[4] !== "*") return 10080; if (f[2] && f[2] !== "*") return 44640; const m = s.match(/^\*\/(\d+) /) ?? s.match(/^\d+-\d+\/(\d+) /); return m ? Number(m[1]) : s === "* * * * *" ? 1 : /^\d+ \* \* \* \*$/.test(s) ? 60 : 1440; };
+// late: a daily or slower job missed its run by 2 hours; a frequent one missed 3 in a row
+const late = (gap: number) => gap >= 1440 ? gap + 120 : gap * 3 + 10;
 const ago = (t: number) => { const m = Math.round((Date.now() - t) / 6e4); return m < 120 ? `${m} min ago` : m < 2880 ? `${Math.round(m / 60)} hours ago` : `${Math.round(m / 1440)} days ago`; };
 
 type Item = { area: string; text: string };
@@ -69,7 +72,7 @@ async function check() {
     if (!j.active) { notes.push({ area: "Schedule", text: `${j.name} is switched off` }); continue; }
     const last = j.last ? Date.parse(j.last) : 0, gap = every(j.schedule);
     if (!last) notes.push({ area: "Schedule", text: `${j.name} hasn't had its first run yet` });
-    else if (Date.now() - last > (gap * 3 + 10) * 6e4) problems.push({ area: "Schedule", text: `${j.name} hasn't run since ${ago(last)} (it should run every ${gap >= 1440 ? "day" : gap >= 60 ? "hour" : gap + " min"})` });
+    else if (Date.now() - last > late(gap) * 6e4) problems.push({ area: "Schedule", text: `${j.name} hasn't run since ${ago(last)} (it should run every ${gap >= 44640 ? "month" : gap >= 10080 ? "week" : gap >= 1440 ? "day" : gap >= 60 ? "hour" : gap + " min"})` });
     if (j.failed > 0) problems.push({ area: "Schedule", text: `${j.name} failed ${j.failed}× in the last day${j.why ? ": " + j.why : ""}` });
   }
   const c = db?.calls ?? { total: 0, failed: 0 };

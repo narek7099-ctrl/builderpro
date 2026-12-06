@@ -111,12 +111,19 @@ async function claude(system: string, user: string, maxTokens = 1200, ms = 45000
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json", ...(ws ? { "anthropic-workspace-id": ws } : {}) },
       body: JSON.stringify({ model: MODEL(), max_tokens: maxTokens, system, messages: [{ role: "user", content: user }] }),
     });
-    if (!r.ok) { console.error("claude", r.status, (await r.text()).slice(0, 300)); return null; }
+    if (!r.ok) { const t = (await r.text()).slice(0, 300); console.error("claude", r.status, t); aiMark(false, `${r.status} ${t}`); return null; }
+    aiMark(true);
     const d = await r.json();
     if (d?.stop_reason === "refusal") return null;
     const t = (Array.isArray(d?.content) ? d.content : []).filter((b: { type: string }) => b.type === "text").map((b: { text: string }) => b.text).join("\n").trim();
     return t || null;
   } catch (e) { console.error("claude", String(e).replace(/sk-ant-[\w-]+/g, "[key]").slice(0, 200)); return null; }
+}
+// AI health for the Command Center's Status page (status-check reads these two ai_config rows)
+function aiMark(ok: boolean, msg = "") {
+  let m = msg; try { m = JSON.parse(msg.replace(/^\d+ /, ""))?.error?.message ?? msg; } catch { /* plain text */ }
+  const value = ok ? new Date().toISOString() : JSON.stringify({ at: new Date().toISOString(), from: "ai-ceo", msg: String(m).replace(/sk-ant-[\w-]+/g, "[key]").slice(0, 200) });
+  fetch(`${SB_URL}/rest/v1/ai_config?on_conflict=key`, { method: "POST", headers: { ...sbH(), Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ key: ok ? "ai_last_ok" : "ai_last_error", value }) }).catch(() => {});
 }
 // the report is shown as plain text: strip any markdown Claude slipped in
 const plain = (t: string) => t.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/^#{1,6}\s*/gm, "").replace(/^\s*[*•]\s+/gm, "- ").replace(/`/g, "").trim();

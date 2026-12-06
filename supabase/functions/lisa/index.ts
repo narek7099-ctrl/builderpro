@@ -353,7 +353,20 @@ function cents(model: string, u: Row): number {
   const [ri, ro, rc] = RATES[model] ?? RATES["claude-opus-5-5"];
   return ((u.input_tokens ?? 0) * ri + (u.cache_creation_input_tokens ?? 0) * ri * 1.25 + (u.cache_read_input_tokens ?? 0) * rc + (u.output_tokens ?? 0) * ro) / 1e6 * 100;
 }
+// AI health for the Command Center's Status page: the last time Claude answered, and the last time it
+// didn't (out of credit, a bad key, overloaded). status-check turns these into the "AI (Claude)" line.
+let aiOkAt = 0;
+function aiMark(ok: boolean, msg = "") {
+  if (ok && Date.now() - aiOkAt < 10 * 6e4) return;   // one "still working" note per 10 minutes is plenty
+  if (ok) aiOkAt = Date.now();
+  const value = ok ? new Date().toISOString() : JSON.stringify({ at: new Date().toISOString(), from: "lisa", msg: msg.replace(/sk-ant-[\w-]+/g, "[key]").slice(0, 200) });
+  fetch(`${SB_URL}/rest/v1/ai_config?on_conflict=key`, { method: "POST", headers: { ...sbH, Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ key: ok ? "ai_last_ok" : "ai_last_error", value }) }).catch(() => {});
+}
 async function think(ctx: Ctx, history: { role: string; content: string }[], extra: string): Promise<{ reply: string; cents: number; usage: Row; model: string }> {
+  try { const r = await thinkOnce(ctx, history, extra); aiMark(true); return r; }
+  catch (e) { if (String(e).indexOf("no customer text") < 0) aiMark(false, String((e as Error)?.message ?? e)); throw e; }
+}
+async function thinkOnce(ctx: Ctx, history: { role: string; content: string }[], extra: string): Promise<{ reply: string; cents: number; usage: Row; model: string }> {
   const voice = !!ctx.voice;
   const apiKey = (Deno.env.get("ANTHROPIC_API_KEY") ?? "").replace(/\s+/g, ""), ws = await workspaceId(apiKey);
   const client = new Anthropic({ apiKey, defaultHeaders: ws ? { "anthropic-workspace-id": ws } : undefined });
