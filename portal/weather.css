@@ -1,0 +1,26 @@
+/* Today's weather beside the greeting (portal/weather.js), 2026-12-06. A small white pill on the date line:
+   an icon, the temperature, then the high and low (or "Rain likely 2 PM"). */
+#bpx .bp-wx-host { position: relative }
+#bpx .bp-wx { all: unset; box-sizing: border-box; position: absolute; right: 0; top: -6px; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 6px; border-radius: 999px;
+  background: var(--card, #fff); box-shadow: 0 1px 2px rgba(14,27,46,.06), 0 4px 12px rgba(14,27,46,.06); color: var(--ink, #0E1B2E); font: inherit; cursor: default; max-width: 62%; opacity: 0; transition: opacity .25s ease }
+#bpx .bp-wx.on, #bpx .bp-wx.ask { opacity: 1 }
+#bpx .bp-wx.ask { cursor: pointer }
+#bpx .bp-wx.busy { opacity: .6 }
+#bpx .bp-wx-i { width: 22px; height: 22px; display: grid; place-items: center; flex: none }
+#bpx .bp-wx-i .ms { font-size: 20px; color: #E59A1A; font-variation-settings: 'FILL' 1 }
+#bpx .bp-wx.wet .bp-wx-i .ms, #bpx .bp-wx-i .ms:is([data-k]) { color: #2456D3 }
+#bpx .bp-wx-t { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums }
+#bpx .bp-wx-s { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 12.5px; color: var(--mut, #6E7380); white-space: nowrap; overflow: hidden }
+#bpx .bp-wx-s > span { font-weight: 600; color: var(--ink, #0E1B2E); overflow: hidden; text-overflow: ellipsis }
+#bpx .bp-wx-s small { font-size: 12.5px }
+#bpx .bp-wx.wet .bp-wx-s small { color: #2456D3; font-weight: 600 }
+#bpx .bp-wx.ask .bp-wx-s small { color: #2456D3 }
+/* a phone: the icon says the sky, so the word goes and the pill stays small */
+#bpx.bp-m .bp-wx:not(.ask) .bp-wx-s > span { display: none }
+#bpx.bpx-dark .bp-wx { background: #182030; box-shadow: none }
+#bpx .bp-wx small, #bpx .bp-wx .bp-wx-s { text-transform: none !important; letter-spacing: 0 !important }
+/* on the computer's dashboard it sits in line under the greeting, beside the date */
+#bpx .bp-wx-inline { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px }
+#bpx .bp-wx-inline > .db-greet { flex-basis: 100% }
+#bpx .bp-wx-inline .bp-wx { position: static; order: 2; height: 30px; max-width: none }
+#bpx .bp-wx-inline.crew > :is(small, h2) { flex-basis: 100% }

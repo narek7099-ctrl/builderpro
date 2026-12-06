@@ -389,7 +389,7 @@
       var nd = ((j.sched && j.sched.dates) || []).filter(function (x) { return x >= day; }).sort()[0];
       var ini = String(j.name || 'P').replace(/\([^)]*\)/g, ' ').trim().split(/\s+/).filter(Boolean).map(function (w) { return w.charAt(0); });
       ini = ((ini[0] || 'P') + (ini.length > 1 ? ini[ini.length - 1] : '')).toUpperCase();
-      return '<button type="button" class="h6-job h6-row" onclick="bpCrewOpen(\'' + esc(j.id) + '\')"><span class="h6-av">' + esc(ini) + '</span>'
+      return '<button type="button" class="h6-job h6-row" onclick="bpCrewOpen(\'' + esc(j.id) + '\')">'
         + '<span class="h6-jb"><b>' + esc(j.name || 'Project') + '</b><small>' + esc(j.title || 'Job') + (j.addr ? ' · ' + esc(j.addr) : '') + '</small>'
         + (ph ? '<span class="h6-bar"><i style="width:' + wk + '%"></i></span>' : '')
         + '<span class="h6-jf"><span>' + (nxt ? 'Next: ' + esc(nxt.name) : ph ? 'All phases done' : '') + '</span><b>' + (nd ? dayLbl(nd) : '') + '</b></span></span></button>';
@@ -400,6 +400,8 @@
       + '<header class="h6-hi"><small>' + new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</small><h1>' + hello() + ', ' + esc((e.name || '').split(' ')[0]) + '</h1>'
       + '<span class="ch6-sub">' + esc((me.business && me.business.name) || '') + (me.crew ? ' · ' + esc(me.crew.name) : '') + '</span></header>'
       + clock + weekCard + acts + hours + jobs + '</div>';
+    /* today's weather beside the greeting: where today's job is, else the company (portal/weather.js) */
+    try { if (window.bpWeather) { var tj = H.today[0] || H.jobs[0] || {}; bpWeather.mount(area().querySelector('.h6-hi'), tj.addr || (me.business && me.business.address) || ''); } } catch (e) {}
     if (C.log) paintTotals();
   }
   window.bpCrewDay6 = function (i) { C.d6 = i; if (C.h6 && C.me) home6(); };
