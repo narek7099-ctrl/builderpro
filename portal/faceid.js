@@ -8,7 +8,7 @@
    /auth/v1/settings says so ("passkeys_enabled"), so a button never leads to an error.
      - Sign-in screen: "Sign in with Face ID" once this device has turned it on.
      - Right after signing in with email: one prompt, "Sign in with Face ID next time?"
-     - Settings > Security: turn it on, see which devices have it, remove one. */
+     - Settings > Your account: turn it on, see which devices have it, remove one. */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -146,11 +146,10 @@
 
   /* ------------------------------------------- Settings > Security row --- */
   function secRow() {
-    var host = $('set-sec-security'); if (!host || host.querySelector('#bpFidRow')) return;
-    var first = host.querySelector('.st-row'); if (!first) return;
+    var slot = $('bpFidSlot'); if (!slot || slot.querySelector('#bpFidRow')) return;   /* Settings > Your account */
     var row = document.createElement('div'); row.className = 'st-row'; row.id = 'bpFidRow';
     row.innerHTML = '<div class="st-row-t"><b>Sign in with ' + esc(F.name) + '</b><p id="bpFidSub">Checking…</p></div><div class="st-row-c" id="bpFidCtl"></div>';
-    first.parentNode.insertBefore(row, first);
+    slot.appendChild(row);
     F.enabled().then(function (on) {
       var sub = $('bpFidSub'), ctl = $('bpFidCtl'); if (!sub || !ctl) return;
       if (!on) { sub.textContent = 'Coming soon: sign in with ' + F.name + ' instead of your password.'; return; }

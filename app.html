@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#F5F3EE);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#E4E1DB);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261206-fid2">
-<link rel="stylesheet" href="site/present.css?v=20261206-fid2">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261206-fid2"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261206-acct3">
+<link rel="stylesheet" href="site/present.css?v=20261206-acct3">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261206-acct3"}}</script>
 
 
 <style id="bpi-icons">
@@ -13427,7 +13427,7 @@ function bpSettings(){
     ['listing','Find a Pro listing','travel_explore','How homeowners see you on BuilderPro\'s Find a Pro.'],
     ['licenses','Licenses & insurance','badge','Your license, insurance and bonds. We warn you 30 days before one expires.'],
     ['hours','Hours & replies','schedule','When you\'re open, and what a missed call gets back.'],
-    ['owner','Your profile','person','Your name and contact details. Personalizes your dashboard, messages and estimates.'],
+    ['owner','Your account','account_circle','Your name, sign-in email, password and the devices you use BuilderPro on.'],
     ['phone','Business number','call','Get the number your customers already text into BuilderPro, so every text shows up here and '+BP_AI_NAME+' can answer it.'],
     ['ridge',''+BP_AI_NAME+' (receptionist)','smart_toy','Answers your calls and texts 24/7. Set how she sounds and what she offers.'],
     ['signature','Your signature','draw','Signed on every contract you send, so it goes out already signed by you.'],
@@ -13439,11 +13439,11 @@ function bpSettings(){
     ['team','Team','group','Who else can sign in, and what they can see.'],
     ['plan','Plan & billing','credit_card','Your BuilderPro membership.']].filter(function(t){ return !window.bpTeamIsOwner||bpTeamIsOwner()||(t[0]!=='team'&&t[0]!=='plan'); });
   /* the rail in groups, with a search (2026-11-27): thirteen items in one list was hard to scan */
-  var SGROUPS=[['Your business',['business','hours','phone','listing','licenses']],[BP_AI_NAME+' & automations',['ridge','autos','calcs']],['You',['owner','signature','notify','appearance','security']],['Account',['team','plan']]];
+  var SGROUPS=[['Your business',['business','hours','phone','listing','licenses']],[BP_AI_NAME+' & automations',['ridge','autos','calcs']],['You',['owner','signature','notify','appearance']],['Account',['team','plan']]];
   var SKW={business:'name trade license number phone email website address service area company',hours:'hours open closed schedule missed call auto reply text after hours',
     phone:'business number phone number port texting text enable sms',listing:'find a pro listing services about photos yelp homeowners search',licenses:'license insurance bond policy expire permit',
     ridge:'lisa receptionist ai calls answer voice greeting knows prices faq questions',autos:'automations follow up texts reminders reviews workflows',calcs:'calculators instant quote website calculator widget',
-    owner:'owner my name my phone my email profile',signature:'signature sign contract e-sign esign',notify:'notifications bell alerts push email sound',appearance:'theme dark mode light colors dashboard layout look',
+    owner:'account owner my name my phone my email profile sign in email change email password change password face id touch id passkey sign out log out devices delete account security',signature:'signature sign contract e-sign esign',notify:'notifications bell alerts push email sound',appearance:'theme dark mode light colors dashboard layout look',
     security:'password sign out log out devices delete account',team:'team members invite crew office logins roles access',plan:'plan billing subscription cancel invoice price upgrade card payment'};
   var navBtn=function(t){return t[4]?'<button class="st-nav st-go" onclick="bpNav(\''+t[4]+'\')"><span class="ms">'+t[2]+'</span><span>'+t[1]+'</span><span class="ms st-go-i">chevron_right</span></button>'
     :'<button class="st-nav'+(_bpSetSec===t[0]?' on':'')+'" data-set-tab="'+t[0]+'" onclick="bpSetTab(\''+t[0]+'\')"><span class="ms">'+t[2]+'</span><span>'+t[1]+'</span></button>';};
@@ -13510,26 +13510,38 @@ function bpSettings(){
         +grp('Missed-call auto-reply')
         +row('Text sent on a missed call or after hours','Goes out within seconds. Leave blank to use BuilderPro\'s default recovery text.',
           '<textarea id="set-autoreply" placeholder="Thanks for reaching '+(c.name?bpEsc(c.name):'us')+'. Sorry we missed you. What can we help with?">'+bpEsc(s.autoReply||'')+'</textarea>','set-autoreply'))
+      /* Your account (owner, 2026-12-06: "add your account to settings with stuff regarding their own account,
+         email, password changes, names"): who you are, how you sign in, and the devices you use, in one place.
+         Security's rows live here now; bpSetTab sends old links to 'security' to this page. */
       +sec('owner',
-        f('set-oname','Owner name',o.name,'Full name')
-        +f('set-ophone','Owner phone',o.phone,'(555) 555-5555','tel')
-        +f('set-oemail','Owner email',o.email,'owner@company.com','email','Saved to your account.'))
+        '<div class="ac-card"><span id="ac-av"></span><div class="ac-who"><b id="ac-name"></b><small id="ac-mail"></small><i id="ac-role"></i></div></div>'
+        +'<div class="ac-h">Profile</div>'
+        +f('set-oname','Your name',o.name,'First and last name','text','Shown on your dashboard, messages and estimates.')
+        +f('set-ophone','Your phone',o.phone,'(555) 555-5555','tel','Your own number, for alerts. Customers see the business number.')
+        +'<input type="hidden" id="set-oemail" value="'+bpEsc(o.email||'')+'">'
+        +'<div class="ac-h">Sign-in</div>'
+        +'<div class="st-row" id="ac-email-row"><div class="st-row-t"><b>Sign-in email</b><p>You sign in with <span class="ac-strong" id="ac-mail2"></span>. To change it, type the new one: we email a link there, and it switches once you tap it.</p></div>'
+        +'<div class="st-row-c"><div class="ac-stack"><input type="email" id="ac-newmail" autocomplete="email" placeholder="New email" onkeydown="if(event.key===\'Enter\')bpAcctEmail()">'
+        +'<div class="bpx-msg" id="ac-mail-msg"></div><div><button class="bpx-btn ghost" id="ac-mail-btn" style="width:auto;padding:10px 18px" onclick="bpAcctEmail()">Change email</button></div></div></div></div>'
+        +'<div id="bpFidSlot"></div>'
+        +'<div class="st-row"><div class="st-row-t"><b>Change password</b><p>Pick at least 8 characters. Signed in as <span id="bpx-sec-who"></span>.</p></div>'
+        +'<div class="st-row-c"><div class="ac-stack"><input type="password" id="bpx-sec-p1" autocomplete="new-password" placeholder="New password">'
+        +'<input type="password" id="bpx-sec-p2" autocomplete="new-password" placeholder="Type it again" onkeydown="if(event.key===\'Enter\')bpSecPw()">'
+        +'<div class="bpx-msg" id="bpx-sec-msg"></div>'
+        +'<div><button class="bpx-btn ghost" id="bpx-sec-btn" style="width:auto;padding:10px 18px" onclick="bpSecPw()">Change password</button></div></div></div></div>'
+        +'<div class="ac-h">Devices</div>'
+        +'<div class="st-row"><div class="st-row-t"><b>Sign out</b><p>Sign out of BuilderPro on this device.</p></div><div class="st-row-c"><button class="bpx-btn ghost" style="width:auto;padding:10px 18px" onclick="bpLogout()">Sign out</button></div></div>'
+        +'<div class="st-row"><div class="st-row-t"><b>Sign out everywhere</b><p>Lost a phone, or signed in on a shared computer? This signs every device out, including this one.</p></div>'
+        +'<div class="st-row-c"><button class="bpx-btn ghost" style="width:auto;padding:10px 18px" onclick="bpSecOut()">Sign out of all devices</button></div></div>'
+        +'<div class="ac-h">Danger zone</div>'
+        +'<div class="st-row"><div class="st-row-t"><b>Delete account</b><p>Close your BuilderPro account and delete your data. We confirm within 2 business days, cancel billing, and finish within 30 days.</p></div>'
+        +'<div class="st-row-c"><button class="bpx-btn ghost" style="width:auto;padding:10px 18px;color:#b42318;border-color:#fecdca" onclick="bpDeleteAccount()">Delete my account</button></div></div>')
       +sec('phone','<div id="bpx-ph-host"></div>')
       /* her page in two tabs (2026-11-27): her setup, and the knowledge and rules she works from */
       /* her page (2026-12-03): one status card and one row of tabs, "Learns from your work" included */
       +sec('ridge','<div id="bpx-rg-host"></div>')
       +sec('signature','<div id="bpx-us-host"></div>')
-      +sec('security',
-        '<div class="st-row"><div class="st-row-t"><b>Change password</b><p>Signed in as <span id="bpx-sec-who"></span>. Pick at least 8 characters.</p></div>'
-        +'<div class="st-row-c"><div style="display:flex;flex-direction:column;gap:6px;max-width:360px;width:100%"><label style="margin:0">New password</label><input type="password" id="bpx-sec-p1" autocomplete="new-password" placeholder="At least 8 characters">'
-        +'<label style="margin:8px 0 0">Confirm</label><input type="password" id="bpx-sec-p2" autocomplete="new-password" placeholder="Type it again" onkeydown="if(event.key===\'Enter\')bpSecPw()">'
-        +'<div class="bpx-msg" id="bpx-sec-msg" style="margin:8px 0 0"></div>'
-        +'<div><button class="bpx-btn" id="bpx-sec-btn" style="width:auto;margin-top:10px;padding:10px 18px" onclick="bpSecPw()">Change password</button></div></div></div></div>'
-        +'<div class="st-row"><div class="st-row-t"><b>Signed-in devices</b><p>Lost a phone, or signed in on a shared computer? This signs every device out, including this one. Sign back in with your password.</p></div>'
-        +'<div class="st-row-c"><button class="bpx-btn ghost" style="width:auto;padding:10px 18px" onclick="bpSecOut()">Sign out of all devices</button></div></div>'
-        +'<div class="st-row"><div class="st-row-t"><b>Forgot password</b><p>From the sign-in screen, enter your email and tap Forgot password. The link in the email opens a screen to set a new one.</p></div><div class="st-row-c"></div></div>'
-        +'<div class="st-row"><div class="st-row-t"><b>Delete account</b><p>Close your BuilderPro account and delete your data. We confirm within 2 business days, cancel billing, and finish within 30 days.</p></div>'
-        +'<div class="st-row-c"><button class="bpx-btn ghost" style="width:auto;padding:10px 18px;color:#b42318;border-color:#fecdca" onclick="bpDeleteAccount()">Delete my account</button></div></div>')
+      +sec('security','')   /* moved into Your account (2026-12-06) */
       +sec('notify','<div id="bpx-nt-host"></div>')
       +sec('appearance',
         row('Theme','Light and dark are both designed, not one dimmed. System follows your device.',themeSeg)
@@ -13570,6 +13582,7 @@ function bpSettings(){
   bpSettingsPull();
   if(_bpSetSec==='ridge'){ var rh=q('bpx-rg-host'); if(rh)bpAtlasView('bpx-rg-host'); if(window.bpBrainRender) bpBrainRender(); }
   var sw=q('bpx-sec-who'); if(sw)sw.textContent=window._bpEmail||'';
+  if(window.bpAcctPaint) bpAcctPaint();
   if(_bpSetSec==='phone') bpPhoneRender();
   if(_bpSetSec==='brain'&&window.bpBrainRender) bpBrainRender();
   if(_bpSetSec==='signature') bpUsSettings();
@@ -13589,6 +13602,7 @@ window.bpSetSub=function(k){ if(window.bpRgTab) bpRgTab(k==='brain'?'learn':'kno
 window.bpSetFindGo=function(){ var b=document.querySelector('#bpxViewArea .st-navg [data-kw]:not([hidden])'); if(b) b.click(); };
 window.bpAiView=function(){ _bpSetSec='ridge'; bpSettings(); };
 window.bpSetTab=function(t){
+  if(t==='security') t='owner';   /* Security is part of Your account now */
   var toBrain=t==='brain'; if(toBrain) t='ridge';   /* "What Lisa knows" is part of Lisa's page */
   _bpSetSec=t;
   ['business','listing','licenses','hours','owner','phone','ridge','brain','signature','notify','appearance','team','plan','security'].forEach(function(k){ var el=q('set-sec-'+k); if(el)el.style.display=(k===t?'':'none'); });
@@ -15661,11 +15675,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261206-fid2"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261206-fid2"></script>
-<script src="site/vendor/SplitText.min.js?v=20261206-fid2"></script>
-<script src="site/site.js?v=20261206-fid2"></script>
-<script src="site/present.js?v=20261206-fid2"></script>
+<script src="site/vendor/gsap.min.js?v=20261206-acct3"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261206-acct3"></script>
+<script src="site/vendor/SplitText.min.js?v=20261206-acct3"></script>
+<script src="site/site.js?v=20261206-acct3"></script>
+<script src="site/present.js?v=20261206-acct3"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
@@ -15675,7 +15689,8 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/mobile.js?v=20261205al2"></script>
 <script src="portal/appfeel.js?v=20261126m6"></script>
 <script src="portal/appnav.js?v=20261205n1"></script>
-<script src="portal/faceid.js?v=20261206f2"></script>
+<script src="portal/faceid.js?v=20261206f3"></script>
+<script src="portal/account.js?v=20261206a3"></script>
 <script src="portal/calday.js?v=20261205al2"></script>
 <script src="portal/filming.js?v=20261201t1"></script>
 <script src="portal/notify.js?v=20261204w1"></script>
