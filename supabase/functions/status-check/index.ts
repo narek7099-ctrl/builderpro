@@ -30,6 +30,7 @@ const FUNCS: Record<string, string> = {
 };
 type Comp = { k: string; label: string; ok: boolean; ms: number; note?: string; warn?: boolean };
 const every = (s: string) => { const f = s.trim().split(/\s+/); if (f[4] && f[4] !== "*") return 10080; if (f[2] && f[2] !== "*") return 44640; const m = s.match(/^\*\/(\d+) /) ?? s.match(/^\d+-\d+\/(\d+) /); return m ? Number(m[1]) : s === "* * * * *" ? 1 : /^\d+ \* \* \* \*$/.test(s) ? 60 : 1440; };   // weekly and monthly jobs get their own gap
+const late = (gap: number) => gap >= 1440 ? gap + 120 : gap * 3 + 10;   // a daily or slower job 2 hours past due; a frequent one 3 runs missed
 
 async function timed(label: string, k: string, fn: () => Promise<string>): Promise<Comp> {
   const t0 = Date.now();
@@ -49,9 +50,22 @@ async function check(): Promise<Comp[]> {
   // scheduled jobs: every active one ran recently (texts, automations, calendar sync...)
   out.push(await timed("Scheduled jobs", "jobs", async () => {
     const db = await (await sb("rpc/bp_health_db", { method: "POST", body: "{}" })).json();
-    const late = (db?.jobs ?? []).filter((j: { active: boolean; last: string; schedule: string }) => j.active && j.last && Date.now() - Date.parse(j.last) > (every(j.schedule) * 3 + 10) * 6e4)
+    const late = (db?.jobs ?? []).filter((j: { active: boolean; last: string; schedule: string }) => j.active && j.last && Date.now() - Date.parse(j.last) > late(every(j.schedule)) * 6e4)
       .map((j: { name: string }) => j.name);
     return late.length ? `${late.length} late: ${late.slice(0, 3).join(", ")}` : "";
+  }));
+  // AI (Claude): Lisa and the AI team note each answer and each failure (ai_config ai_last_ok / ai_last_error).
+  // Checking costs nothing: no AI call is made here. Down when the newest note is a failure from the last day.
+  out.push(await timed("AI (Claude)", "ai", async () => {
+    const r = await (await sb("ai_config?key=in.(ai_last_ok,ai_last_error)&select=key,value")).json().catch(() => []);
+    const v = (k: string) => (Array.isArray(r) ? r : []).find((x: { key: string }) => x.key === k)?.value ?? "";
+    let err: { at?: string; msg?: string } = {}; try { err = JSON.parse(v("ai_last_error") || "{}"); } catch { /* none */ }
+    const errAt = Date.parse(err.at ?? "") || 0, okAt = Date.parse(v("ai_last_ok")) || 0;
+    if (!errAt || errAt < okAt || Date.now() - errAt > 864e5) return "";
+    const m = String(err.msg ?? "");
+    return /credit balance/i.test(m) ? "out of credit: add credit in the Anthropic console (Plans & Billing)"
+      : /api[-_ ]?key|authentication|401/i.test(m) ? "the Anthropic key isn't working"
+      : /overloaded|529|rate/i.test(m) ? "Claude was busy on the last try" : "the last AI answer failed: " + m.slice(0, 80);
   }));
   // app errors in the last 15 minutes: lots of new ones means something broke for people
   const errs = await timed("App errors", "errors", async () => {
