@@ -24,3 +24,13 @@
 #bpx .bp-wx-inline > .db-greet { flex-basis: 100% }
 #bpx .bp-wx-inline .bp-wx { position: static; order: 2; height: 30px; max-width: none }
 #bpx .bp-wx-inline.crew > :is(small, h2) { flex-basis: 100% }
+
+/* 2026-12-07: plain text next to the date, no pill */
+#bpx .bp-wx-line { display: flex; align-items: center; flex-wrap: wrap; column-gap: 10px; row-gap: 2px }
+#bpx .bp-wx { position: static !important; height: auto !important; padding: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; gap: 4px !important; max-width: none !important }
+#bpx .bp-wx-i { width: auto; height: auto }
+#bpx .bp-wx-i .ms { font-size: 17px }
+#bpx .bp-wx-t { font-size: 13.5px; font-weight: 700 }
+#bpx .bp-wx-s, #bpx .bp-wx-s small { font-size: 13px }
+#bpx .bp-wx-line .bp-wx-t { font-size: 13px }
+#bpx.bpx-dark .bp-wx { background: none !important }
