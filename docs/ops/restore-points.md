@@ -636,3 +636,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-07 Weather as plain text beside the date: restore to 0b48f1d
 - 2026-12-07 weather beside the week card's date: restore to d01f597
 - 2026-12-07 jobs map under the home greeting: restore to d33939e
+- 2026-12-07 borderless Driving routes map: restore to 4812b90

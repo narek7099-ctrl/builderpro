@@ -32,3 +32,22 @@
 @al .bp-hmap.ph .bp-hmap-go { bottom: auto !important; top: 46% !important }
 /* the app's dark maps are an inverted day map (app.html: .leaflet-gl-layer); this one has its own night colors */
 #bpx#bpx.bpx-dark .bp-hmap-m .leaflet-gl-layer { filter: none !important }
+
+/* Jobs → Driving routes (2026-12-07, owner: "on the driving route page make it borderless too"):
+   no frame, no shadow, no corners; the map's edges fade into the page under the buttons
+   (a fade layer above the map, below the pins and controls, so panning stays smooth) */
+#bpx#bpx .pj-mapwrap .pj-map { border: 0 !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important }
+#bpx#bpx .pj-mapwrap .pj-map::after { content: ''; position: absolute; inset: 0; z-index: 450; pointer-events: none;
+  background: linear-gradient(to bottom, #F4F3F0 0, rgba(244,243,240,0) 14%, rgba(244,243,240,0) 86%, #F4F3F0 100%),
+              linear-gradient(to right, #F4F3F0 0, rgba(244,243,240,0) 9%, rgba(244,243,240,0) 91%, #F4F3F0 100%) }
+#bpx#bpx.bpx-dark .pj-mapwrap .pj-map::after {
+  background: linear-gradient(to bottom, #0F1420 0, rgba(15,20,32,0) 14%, rgba(15,20,32,0) 86%, #0F1420 100%),
+              linear-gradient(to right, #0F1420 0, rgba(15,20,32,0) 9%, rgba(15,20,32,0) 91%, #0F1420 100%) }
+#bpx#bpx .pj-mapwrap .pj-map .leaflet-control-attribution { background: transparent !important }
+/* phone: edge to edge, fading only at the top and bottom */
+@al .pj-mapwrap .pj-map { margin-left: -16px !important; margin-right: -16px !important; width: calc(100% + 32px) !important; max-width: none !important }
+@al .pj-mapwrap .pj-map::after { background: linear-gradient(to bottom, #F4F3F0 0, rgba(244,243,240,0) 10%, rgba(244,243,240,0) 90%, #F4F3F0 100%) !important }
+@al.bpx-dark .pj-mapwrap .pj-map::after { background: linear-gradient(to bottom, #0F1420 0, rgba(15,20,32,0) 10%, rgba(15,20,32,0) 90%, #0F1420 100%) !important }
+@al .pj-mapwrap .pj-map .leaflet-top { top: 18px !important }
+@al .pj-mapwrap .pj-map .leaflet-left { left: 16px !important }
+@al .pj-mapwrap .pj-map .leaflet-right { right: 16px !important }
