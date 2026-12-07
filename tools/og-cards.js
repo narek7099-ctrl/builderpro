@@ -28,15 +28,15 @@ const page = ([a, b, c, pill = '14 days free']) => `<!doctype html><html><head><
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;font-family:Inter,sans-serif;background:#f4f7fc;position:relative;overflow:hidden;color:#001530}
-.glow{position:absolute;right:-180px;top:-220px;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,#cfe0ff 0%,rgba(207,224,255,0) 68%)}
-.card{position:absolute;inset:44px;border-radius:36px;background:#fff;border:1px solid #e3e9f3;box-shadow:0 30px 80px rgba(0,21,48,.08);padding:64px 72px;display:flex;flex-direction:column}
+body{width:1200px;height:630px;font-family:Inter,sans-serif;background:#F4F3F0;position:relative;overflow:hidden;color:#0E1B2E}
+.glow{position:absolute;right:-180px;top:-220px;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,#CDEFE4 0%,rgba(205,239,228,0) 68%)}
+.card{position:absolute;inset:44px;border-radius:36px;background:#fff;border:1px solid #E8E6E0;box-shadow:0 30px 80px rgba(14,27,46,.08);padding:64px 72px;display:flex;flex-direction:column}
 .logo{display:flex;align-items:center;gap:14px;font-weight:700;font-size:34px;letter-spacing:-.03em}
-.logo img{width:46px;height:46px}.logo b{color:#006fff}
+.logo img{width:46px;height:46px}.logo b{color:#2456D3}
 h1{margin-top:auto;font-size:76px;line-height:1.02;letter-spacing:-.045em;font-weight:800}
-h1 span{color:#006fff}
+h1 span{color:#2456D3}
 p{margin-top:26px;font-size:27px;color:#4c5b70;font-weight:500}
-.pill{position:absolute;right:72px;top:64px;background:#001530;color:#fff;font-weight:600;font-size:22px;padding:14px 26px;border-radius:999px}
+.pill{position:absolute;right:72px;top:64px;background:#0E1B2E;color:#fff;font-weight:600;font-size:22px;padding:14px 26px;border-radius:999px}
 </style></head><body><div class="glow"></div><div class="card">
 <div class="logo"><img src="${LOGO}"><span>Builder<b>Pro</b></span></div>
 <div class="pill">${pill}</div>
