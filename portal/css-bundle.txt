@@ -52,4 +52,3 @@ portal/jobrecord.css
 portal/hplook.css
 portal/weather.css
 portal/homemap.css
-portal/brandmark.css
