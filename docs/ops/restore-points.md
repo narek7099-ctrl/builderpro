@@ -638,5 +638,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-07 jobs map under the home greeting: restore to d33939e
 - 2026-12-07 borderless Driving routes map: restore to 4812b90
 - 2026-12-07 jobs map on Active jobs, Driving routes pop-up: restore to 4f01251
-- 2026-12-07 blue-to-green logo + black app icons: restore to cfbd216
-- 2026-12-07 new logo on email animation + link previews: restore to 416e06d
+- 2026-12-07 back to the old logo + white app icon: restore to 7805fbc
