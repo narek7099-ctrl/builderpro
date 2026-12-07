@@ -1,0 +1,5 @@
+/* The blue-to-green mark (2026-12-07) is solid and bright on its own: the old brighten/glow filters that
+   made the previous dark, see-through mark readable on dark surfaces are switched off everywhere. */
+@top :is(.hl-acct-logo img, .bp-mlogo img, .bpx-brand2 .bpmark, .bpmark, img[src*="logo-mark"]) { filter: none !important }
+#bpSign#bpSign#bpSign :is(.pr-brand img, .hp-brand .bp-mark, .hp-avi img[src*="logo-mark"], img[src*="logo-mark"]) { filter: none !important }
+body img[src*="logo-mark"], body img[src*="logo-256"] { filter: none !important }
