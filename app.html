@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#F5F3EE);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#E4E1DB);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261207-rt2">
-<link rel="stylesheet" href="site/present.css?v=20261207-rt2">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261207-rt2"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261207-rp3">
+<link rel="stylesheet" href="site/present.css?v=20261207-rp3">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261207-rp3"}}</script>
 
 
 <style id="bpi-icons">
@@ -2986,7 +2986,7 @@ var BP_NAV=[
   {id:'convos',l:'Conversations',ico:'convos',kids:[['messaging','Texts'],['email','Email'],['teamchat','Team chat']]},
   {id:'calendar',l:'Calendar',ico:'calendar'},
   {id:'leads',l:'Leads',ico:'leads',kids:[['contacts','Contacts'],['checks','Lead stats'],['reviews','Reviews']] /* 2026-11-25: Calculators and Automations live in Settings now */ /* 'leadsources' still opens if called, just out of the menu */},
-  {id:'projects',l:'Jobs',ico:'projects',kids:[['activejobs','Active'],['assets','Equipment'],['routing','Driving routes']]},
+  {id:'projects',l:'Jobs',ico:'projects',kids:[['activejobs','Active'],['assets','Equipment']]},
   {id:'people',l:'Employees',ico:'hardhat',kids:[['employees','Employees'],['subs','Subcontractors']]} /* its own branch since 2026-11-20 (was under Jobs) */,
   {id:'finances',l:'Finances',ico:'finances',kids:[['finances','Overview'],['finincome','Income'],['finexpenses','Expenses'],['invoices','Invoices'],['estimates','Estimates'],['finarchive','Tax years'],['payouts','Card payments'],['quickbooks','QuickBooks']]},
   {id:'supply',l:'Supply',ico:'supply',g:2,kids:[['matlists','Order lists'],['receipts','Receipts']]} /* 'prices', 'supply' and 'supplyorders' still work if called (portal/supply.js), just out of the sidebar */,
@@ -3044,7 +3044,7 @@ function bpNav(v){
   else document.getElementById('bpxVtitle').textContent=BPVIEWS[v].t;
   if(!again){ bpSpin(true); area.classList.remove('bpx-in');void area.offsetWidth; }
   if(bpLocked(v)){ area.innerHTML=bpUpgradeCard(v); bpSpin(false); area.classList.add('bpx-in'); if(!again)bpScrollTop(); return; }
-  ({assets:function(){window.bpAssetsPage?bpAssetsPage():bpSpin(false);},crewdash:function(){window.bpCrewDash?bpCrewDash():bpSpin(false);},crewclock:window.bpCrewClock,crewhome:window.bpCrewHome,crewprojects:window.bpCrewProjects,crewid:window.bpCrewId,crewmsgs:function(){window.bpCrewMsgs?bpCrewMsgs():bpSpin(false);},subjobs:function(){window.bpSubJobs?bpSubJobs():bpSpin(false);},subinvoices:function(){window.bpSubInvoices?bpSubInvoices():bpSpin(false);},subchanges:function(){window.bpSubChanges?bpSubChanges():bpSpin(false);},subcomply:function(){window.bpSubComply?bpSubComply():bpSpin(false);},subcompany:function(){window.bpSubCompany?bpSubCompany():bpSpin(false);},subs:function(){window.bpSubsPage?bpSubsPage():bpSpin(false);},quote:function(){window.bpQuotePage?bpQuotePage():bpSpin(false);},invoicebuilder:function(){window.bpInvoicePage?bpInvoicePage():bpSpin(false);},routing:function(){var j=bpJobsGet();bpJobMapView(j.filter(function(x){return x.status==='active';}),j.filter(function(x){return x.status==='done';}));},teamchat:function(){window.bpTeamChat?bpTeamChat():bpSpin(false);},dashboard:bpDashboard,messaging:bpMessaging,email:bpEmailPage,contacts:bpContacts,calendar:bpCalendar,closedeals:bpCloseDeals,activejobs:bpActiveJobs,employees:bpEmployees,installations:function(){window.bpInstalls?bpInstalls():bpSpin(false);},finances:bpFinOverview,invoices:bpFinInvoices,estimates:bpFinEstimates,ledger:bpFinLedger,finincome:bpFinIncome,finexpenses:bpFinExpenses,finarchive:function(){window.bpFinArchive?bpFinArchive():bpSpin(false);},payouts:bpPayouts,quickbooks:function(){window.bpQuickBooks?bpQuickBooks():bpSpin(false);},checks:function(){window.bpChecks?bpChecks():bpSpin(false);},reviews:function(){window.bpReviewsPage?bpReviewsPage():bpSpin(false);},website:function(){window.bpWebsite?bpWebsite():bpSpin(false);},connections:function(){window.bpWebConnections?bpWebConnections():bpSpin(false);},leadsources:bpLeadSources,automations:function(){window.bpAutomations?bpAutomations():bpSpin(false);},marketing:bpMarketing,social:bpSocial,competitors:bpCompetitors,supply:bpSupply,supplyorders:bpSupplyOrders,suppliers:bpSuppliers,matlists:function(){window.bpMatLists?bpMatLists():bpSpin(false);},receipts:function(){window.bpReceiptsPage?bpReceiptsPage():bpSpin(false);},prices:function(){window.bpPrices?bpPrices():bpSpin(false);},mattemplates:function(){window.bpMatTemplates?bpMatTemplates():bpSpin(false);},reputation:bpReputation,calculator:bpCalculator,customize:bpCustomizeView,ai:bpAiView,settings:bpSettings,aiteam:function(){window.bpAiTeam?bpAiTeam():bpSpin(false);}}[v])();
+  ({assets:function(){window.bpAssetsPage?bpAssetsPage():bpSpin(false);},crewdash:function(){window.bpCrewDash?bpCrewDash():bpSpin(false);},crewclock:window.bpCrewClock,crewhome:window.bpCrewHome,crewprojects:window.bpCrewProjects,crewid:window.bpCrewId,crewmsgs:function(){window.bpCrewMsgs?bpCrewMsgs():bpSpin(false);},subjobs:function(){window.bpSubJobs?bpSubJobs():bpSpin(false);},subinvoices:function(){window.bpSubInvoices?bpSubInvoices():bpSpin(false);},subchanges:function(){window.bpSubChanges?bpSubChanges():bpSpin(false);},subcomply:function(){window.bpSubComply?bpSubComply():bpSpin(false);},subcompany:function(){window.bpSubCompany?bpSubCompany():bpSpin(false);},subs:function(){window.bpSubsPage?bpSubsPage():bpSpin(false);},quote:function(){window.bpQuotePage?bpQuotePage():bpSpin(false);},invoicebuilder:function(){window.bpInvoicePage?bpInvoicePage():bpSpin(false);},routing:function(){/* 2026-12-07: Driving routes is a pop-up on Active jobs now */setTimeout(function(){bpNav('activejobs');setTimeout(function(){if(window.bpRoutesOpen)bpRoutesOpen();},400);},0);},teamchat:function(){window.bpTeamChat?bpTeamChat():bpSpin(false);},dashboard:bpDashboard,messaging:bpMessaging,email:bpEmailPage,contacts:bpContacts,calendar:bpCalendar,closedeals:bpCloseDeals,activejobs:bpActiveJobs,employees:bpEmployees,installations:function(){window.bpInstalls?bpInstalls():bpSpin(false);},finances:bpFinOverview,invoices:bpFinInvoices,estimates:bpFinEstimates,ledger:bpFinLedger,finincome:bpFinIncome,finexpenses:bpFinExpenses,finarchive:function(){window.bpFinArchive?bpFinArchive():bpSpin(false);},payouts:bpPayouts,quickbooks:function(){window.bpQuickBooks?bpQuickBooks():bpSpin(false);},checks:function(){window.bpChecks?bpChecks():bpSpin(false);},reviews:function(){window.bpReviewsPage?bpReviewsPage():bpSpin(false);},website:function(){window.bpWebsite?bpWebsite():bpSpin(false);},connections:function(){window.bpWebConnections?bpWebConnections():bpSpin(false);},leadsources:bpLeadSources,automations:function(){window.bpAutomations?bpAutomations():bpSpin(false);},marketing:bpMarketing,social:bpSocial,competitors:bpCompetitors,supply:bpSupply,supplyorders:bpSupplyOrders,suppliers:bpSuppliers,matlists:function(){window.bpMatLists?bpMatLists():bpSpin(false);},receipts:function(){window.bpReceiptsPage?bpReceiptsPage():bpSpin(false);},prices:function(){window.bpPrices?bpPrices():bpSpin(false);},mattemplates:function(){window.bpMatTemplates?bpMatTemplates():bpSpin(false);},reputation:bpReputation,calculator:bpCalculator,customize:bpCustomizeView,ai:bpAiView,settings:bpSettings,aiteam:function(){window.bpAiTeam?bpAiTeam():bpSpin(false);}}[v])();
   area.classList.add('bpx-in');
   if(!again)bpScrollTop();
 }
@@ -7248,22 +7248,15 @@ function bpPjCardsView(active,done){
       +stat('Collected',bpMoneyFmt(col),tot>0?Math.round(col/tot*100)+'% of value':'','good')
       +stat('Still owed',bpMoneyFmt(due),'','owe')
     +'</div>'
-    /* the jobs first (2026-11-19): search, filters and every active job, marked ones on top;
-       the map folds away underneath (it pushed the list off the first screen) */
+    /* 2026-12-07 (owner): the jobs map sits here, no frame (portal/homemap.js fills #pjkMapHost);
+       a tap on it opens Driving routes as a pop-up (bpRoutesOpen) */
+    +'<div id="pjkMapHost"></div>'
     +'<div class="ml-sec" style="margin-top:22px"><b>Your jobs</b></div>'
     +'<div class="pjk-bar"><div class="pjk-search"><span class="ms">search</span><input id="pjkQ" placeholder="Search customer, job or address" value="'+bpEsc(_pjQ)+'" oninput="_pjQ=this.value;_pjP=1;bpPjGrid()"></div>'
       +'<div class="pjk-chips">'+chip('all','All',active.length)+(late?chip('late','Behind',late):'')+chip('noplan','No plan',noplan)+chip('nocrew','Nobody assigned',nocrew)+'</div></div>'
     +'<div id="pjkGrid"></div>'
-    +'<details class="pjk-live pjk-fold" id="pjMapBox" style="margin:22px 0 0"'+(bpPjMapOpen()?' open':'')+'><summary><span class="ms">map</span><b>Map of your jobs and crew</b><span class="bpx-mut">where each job is and who’s clocked in, every minute</span><span class="ms pjk-chev">expand_more</span></summary><div class="pjk-lh"><div></div>'
-      +'<button class="pjk-lgo" onclick="bpNav(\'routing\')"><span class="ms">route</span>Plan routes</button></div>'
-      +'<div class="pj-map pjk-map" id="pjMap"><div class="bpx-tempty" style="padding:40px">Loading map…</div></div>'
-      +'<div class="pjr-legend"><span><i style="background:#2457d6"></i>Project</span><span><i style="background:#13A27E"></i>Crew on site</span><span><i style="background:#1F4AB7"></i>Clocked in off site</span></div></details>';
+    +'';
   bpPjGrid();
-  var withA=active.filter(function(j){return (j.addr||'').trim();});
-  window._bpPjWithA=withA;
-  var box=q('pjMapBox');
-  if(box){ box.addEventListener('toggle',function(){ try{localStorage.setItem('bpPjMap',box.open?'1':'0');}catch(e){} if(box.open) bpEnsureLeaflet(function(){ bpPjDraw(window._bpPjWithA||[]); }); }); }
-  if(bpPjMapOpen()) bpEnsureLeaflet(function(){ bpPjDraw(withA); });
 }
 function bpPjMapOpen(){ try{ return localStorage.getItem('bpPjMap')==='1'; }catch(e){ return false; } }
 /* customers who said yes but whose job hasn't started (no card deposit yet): one tap starts it */
@@ -7688,11 +7681,12 @@ window.bpCrewSave=function(){
 window.bpCrewDelId=function(id){ var l=pjCrews().slice(), i=l.map(function(c){return c.id;}).indexOf(id); if(i<0||!confirm('Delete '+l[i].name+'? Its jobs stay, just without a crew.'))return;
   var nm=l[i].name; l.splice(i,1); Promise.resolve(pjCrewsSave(l)).then(function(ok){ ok=!(ok===false&&window.BP_LIVE); if(window.bpToast) bpToast(!ok?'Couldn’t remove '+nm+' from your account. Try again.':nm+' deleted.', !ok?'error':'success'); }); bpCrewsRefresh(); };
 window.bpCrewDel=function(i){ var c=pjCrews()[i]; if(c) bpCrewDelId(c.id); };
-function bpJobMapView(active,done){
+function bpJobMapView(active,done,host){
   var today=pjIso(new Date()); if(!_pjRoute.date) _pjRoute.date=today;
   var withA=active.filter(function(j){return (j.addr||'').trim();}), noA=active.filter(function(j){return !(j.addr||'').trim();});
-  q('bpxViewArea').innerHTML=
-    '<div class="pjr-head"><div><h2>Driving routes</h2><p>Pick a day and a crew. BuilderPro orders the stops by the shortest drive from your shop, then hands it to Google Maps for turn-by-turn.</p></div>'
+  (host||q('bpxViewArea')).innerHTML=
+    (host?'<button type="button" class="pjr-x" onclick="bpCloseModal()" aria-label="Close"><span class="ms">close</span></button>':'')
+    +'<div class="pjr-head"><div><h2>Driving routes</h2><p>Pick a day and a crew. BuilderPro orders the stops by the shortest drive from your shop, then hands it to Google Maps for turn-by-turn.</p></div>'
       +'<div class="pjr-legend"><span><i style="background:#13A27E"></i>Crew on site</span><span><i style="background:#1F4AB7"></i>Clocked in off site</span></div></div>'
     +'<div id="pjCeoBar" class="pjm-bar"></div>'
     +'<div class="pj-mapwrap"><div class="pjm-col"><div class="pj-map" id="pjMap"><div class="bpx-tempty" style="padding:40px">Loading map…</div></div><div id="pjCeoPanel" class="pjm-panel" hidden></div></div>'
@@ -7711,6 +7705,15 @@ function bpJobMapView(active,done){
   bpEnsureLeaflet(function(){ bpPjDraw(withA); });
   if(window.bpCrewLoad) try{ Promise.resolve(bpCrewLoad()).then(function(){}); }catch(e){}
 }
+/* Driving routes as a pop-up over Active jobs (2026-12-07): the same planner, map and AI day plan */
+window.bpRoutesOpen=function(){
+  if(window.bpTeamAllows&&!bpTeamAllows('routing')) return;
+  var j=bpJobsGet();
+  bpModal('<div class="pjr-pop-in" id="pjrPop"></div>');
+  var m=q('bpx-modal'); if(m) m.classList.add('pjr-pop');
+  bpJobMapView(j.filter(function(x){return x.status==='active';}),j.filter(function(x){return x.status==='done';}),q('pjrPop'));
+  setTimeout(function(){ try{ if(_pjMap) _pjMap.invalidateSize(); }catch(e){} },350);
+};
 function bpPjStops(){
   var el=q('pj-stops'); if(!el)return;
   var act=bpJobsGet().filter(function(j){return j.status==='active'&&(j.addr||'').trim();});
@@ -15675,7 +15678,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=cd99cf7fb8" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=0a6e55e704" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261202p1"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15741,11 +15744,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261207-rt2"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261207-rt2"></script>
-<script src="site/vendor/SplitText.min.js?v=20261207-rt2"></script>
-<script src="site/site.js?v=20261207-rt2"></script>
-<script src="site/present.js?v=20261207-rt2"></script>
+<script src="site/vendor/gsap.min.js?v=20261207-rp3"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261207-rp3"></script>
+<script src="site/vendor/SplitText.min.js?v=20261207-rp3"></script>
+<script src="site/site.js?v=20261207-rp3"></script>
+<script src="site/present.js?v=20261207-rp3"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
@@ -15756,7 +15759,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/appfeel.js?v=20261126m6"></script>
 <script src="portal/appnav.js?v=20261206s1"></script>
 <script src="portal/weather.js?v=20261207w6"></script>
-<script src="portal/homemap.js?v=20261207m1"></script>
+<script src="portal/homemap.js?v=20261207m2"></script>
 <script src="portal/faceid.js?v=20261206f3"></script>
 <script src="portal/account.js?v=20261206a3"></script>
 <script src="portal/calday.js?v=20261205al2"></script>
