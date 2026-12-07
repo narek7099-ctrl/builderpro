@@ -633,3 +633,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-06 Sub phone: Submit invoice / Request change as small pills: restore to 80875ac
 - 2026-12-06 Phone menu sidebar light like the computer: restore to 02f4d80
 - 2026-12-06 Weather beside the greeting (weather function v1), job rows without initials: restore to 0749a14
+- 2026-12-07 Weather as plain text beside the date: restore to 0b48f1d

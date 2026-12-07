@@ -60,7 +60,14 @@
       if (!host || host.querySelector('.bp-wx')) return;
       var el = document.createElement('button'); el.type = 'button'; el.className = 'bp-wx';
       el.setAttribute('aria-label', 'Today’s weather');
-      host.classList.add('bp-wx-host'); host.appendChild(el);
+      /* next to the date, in the same line (owner, 2026-12-07: "just put the weather next to the date
+         without any background holder"): the phone greeting's date is its first <small> */
+      var dt = host.querySelector(':scope > small');
+      if (dt && !host.classList.contains('bp-wx-inline')) {
+        var line = document.createElement('div'); line.className = 'bp-wx-line';
+        host.insertBefore(line, dt); line.appendChild(dt); line.appendChild(el);
+      } else host.appendChild(el);
+      host.classList.add('bp-wx-host');
       var here = LS.get('bpWxHere'), a = String(address || '').trim();
       if (a.length >= 3) return paint(el, { address: a });
       if (here) return paint(el, here);
