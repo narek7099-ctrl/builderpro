@@ -2,9 +2,12 @@
    The jobs map on the home screen (owner, 2026-12-07: "get our driving routes map with all active
    jobs ... make it under our dashboard"). Every active job with an address is a pin on the same
    map Jobs → Driving routes uses (the app's keyless map kit + portal/mapstyle.js colors). It has
-   no frame: the edges fade into the page. "View all" (or a tap anywhere on it) opens Driving routes.
+   no frame: the edges fade into the page.
      - phone: under the week card, edge to edge (portal/mobile.js home, .h6-week)
      - computer: under the greeting on the dashboard (portal/dash.js topline, .db-top)
+     - Active jobs: above the list (#pjkMapHost in app.html)
+   A tap on the dashboard's map goes to the map on Active jobs; a tap there opens Driving routes,
+   which is a pop-up now (2026-12-07), not a page.
    Pins come from the points the jobs already have (job.geo, kept fresh by bpGeoFresh in app.html);
    nothing is looked up here except, with no pinned job yet, the business address once (cached).
    Not for the crew: they see their own day.
@@ -16,7 +19,7 @@
   var T = 0, cur = null;
 
   function crew() { try { return !!(window.bpTeamIsCrew && bpTeamIsCrew()); } catch (e) { return false; } }
-  function allowed() { try { return !window.bpTeamAllows || bpTeamAllows('routing'); } catch (e) { return true; } }
+  function allowed() { try { return !window.bpTeamAllows || bpTeamAllows('activejobs'); } catch (e) { return true; } }
   function jobs() {
     var all = []; try { all = (window.bpJobsGet && bpJobsGet()) || []; } catch (e) {}
     return all.filter(function (j) { return j && j.status === 'active'; });
@@ -52,10 +55,16 @@
     try { if (gl.isStyleLoaded && gl.isStyleLoaded()) setTimeout(paint, 0); } catch (e) {}
   }
 
-  function html(n) {
+  /* the dashboard's map is just the map (2026-12-07: no "View all"); the one on Active jobs says what a tap does */
+  function html(aj) {
     return '<div class="bp-hmap-m" aria-hidden="true"></div>'
-      + '<button type="button" class="bp-hmap-go" onclick="bpNav(\'routing\')" aria-label="Open Driving routes' + (n ? ', ' + n + ' active job' + (n === 1 ? '' : 's') : '') + '">View all<span class="ms" aria-hidden="true">chevron_right</span></button>'
+      + (aj ? '<button type="button" class="bp-hmap-go" aria-label="Open Driving routes"><span class="ms" aria-hidden="true">route</span>Driving routes</button>' : '')
       + '<span class="bp-hmap-c">&copy; OpenStreetMap</span>';
+  }
+  /* dashboard → the map on Active jobs */
+  function toJobs() {
+    bpNav('activejobs');
+    var n = 0, t = setInterval(function () { var h = document.getElementById('pjkMapHost'); if (h || ++n > 30) { clearInterval(t); if (h) try { h.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} } }, 100);
   }
 
   function draw(box) {
@@ -87,11 +96,11 @@
     }
     /* jobs with an address but no point yet get one in the background (app.html) */
     if (list.length > P.length && window.bpGeoFreshSoon) bpGeoFreshSoon();
-    el.parentNode.addEventListener('click', function (e) { if (!e.target.closest('.bp-hmap-go')) bpNav('routing'); });
+    box.addEventListener('click', function () { if (box.classList.contains('aj')) { if (window.bpRoutesOpen) bpRoutesOpen(); } else toJobs(); });
   }
 
-  function place(box, after) {
-    after.insertAdjacentElement('afterend', box);
+  function place(box, after, inside) {
+    if (inside) after.appendChild(box); else after.insertAdjacentElement('afterend', box);
     var go = function () { if (document.contains(box)) draw(box); };
     if (window.L) return go();
     if (typeof bpEnsureLeaflet !== 'function' || navigator.onLine === false) { box.remove(); return; }
@@ -102,16 +111,22 @@
   function mount() {
     if (crew() || !allowed()) return;
     var area = document.getElementById('bpxViewArea'); if (!area) return;
+    /* Active jobs: the map above the list; a tap opens Driving routes (app.html bpRoutesOpen) */
+    var aj = document.getElementById('pjkMapHost');
+    if (aj && !aj.firstChild) {
+      var a = document.createElement('section'); a.className = 'bp-hmap aj'; a.innerHTML = html(true);
+      return place(a, aj, true);
+    }
     /* phone: under the week card on the home screen */
     var wk = area.querySelector('.h6:not(.ch6) > .h6-week');
     if (wk && !area.querySelector('.bp-hmap') && !area.querySelector('.ch6-clock')) {
-      var b = document.createElement('section'); b.className = 'bp-hmap ph'; b.innerHTML = html(pts(jobs()).length);
+      var b = document.createElement('section'); b.className = 'bp-hmap ph'; b.innerHTML = html(false);
       return place(b, wk);
     }
     /* computer: under the greeting on the dashboard */
     var top = area.querySelector('.db4 > .db-top');
     if (top && !area.querySelector('.bp-hmap')) {
-      var d = document.createElement('section'); d.className = 'bp-hmap dk'; d.innerHTML = html(pts(jobs()).length);
+      var d = document.createElement('section'); d.className = 'bp-hmap dk'; d.innerHTML = html(false);
       place(d, top);
     }
   }

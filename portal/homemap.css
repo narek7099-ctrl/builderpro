@@ -15,13 +15,15 @@
 #bpx .bp-hmap.ph .bp-hmap-c { left: 16px }
 /* computer: a band under the greeting, faded on every side */
 #bpx .bp-hmap.dk { height: 260px; margin: 4px 0 8px }
-#bpx .bp-hmap.dk .bp-hmap-m {
+#bpx .bp-hmap.aj { height: 300px; margin: 14px 0 0 }
+#bpx :is(.bp-hmap.dk, .bp-hmap.aj) .bp-hmap-m {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 80%, transparent 100%), linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
   -webkit-mask-composite: source-in;
           mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 80%, transparent 100%), linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
           mask-composite: intersect }
-#bpx .bp-hmap.dk .bp-hmap-go { right: 4%; bottom: 24% }
-#bpx .bp-hmap.dk .bp-hmap-c { left: 4% }
+#bpx .bp-hmap.aj .bp-hmap-go { right: 4%; bottom: 22%; gap: 6px; padding: 0 16px 0 14px }
+#bpx :is(.bp-hmap.dk, .bp-hmap.aj) .bp-hmap-c { left: 4% }
+#bpx .bp-hmap.aj:hover .bp-hmap-go { background: #0E1B2E; color: #fff }
 /* dark: the same map, turned down */
 /* (the map itself is recolored for dark in portal/homemap.js) */
 #bpx.bpx-dark .bp-hmap-pin span { border-color: #0E1B2E; background: #5B82E6 }
@@ -51,3 +53,37 @@
 @al .pj-mapwrap .pj-map .leaflet-top { top: 18px !important }
 @al .pj-mapwrap .pj-map .leaflet-left { left: 16px !important }
 @al .pj-mapwrap .pj-map .leaflet-right { right: 16px !important }
+
+/* Active jobs on the phone: edge to edge, fading top and bottom only */
+@al #bpxViewArea .bp-hmap.aj { margin: 10px -16px 0 !important; width: calc(100% + 32px) !important; height: 260px !important }
+@al .bp-hmap.aj .bp-hmap-m { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 80%, transparent 100%) !important; mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 80%, transparent 100%) !important }
+@al .bp-hmap.aj .bp-hmap-go { right: 16px !important }
+@al .bp-hmap.aj .bp-hmap-c { left: 16px !important }
+
+/* Driving routes as a pop-up (app.html bpRoutesOpen), 2026-12-07: the planner over Active jobs, on the
+   page's own grey so the map's faded edges still melt in */
+#bpx#bpx .bpx-modal.pjr-pop .bpx-modalcard { width: min(1240px, 96vw) !important; max-width: none !important; max-height: 92vh !important; overflow: auto !important; background: #F4F3F0 !important; padding: 22px 24px 24px !important; position: relative; border-radius: 22px !important }
+#bpx#bpx.bpx-dark .bpx-modal.pjr-pop .bpx-modalcard { background: #0F1420 !important }
+#bpx .pjr-pop .pjr-head { padding-right: 48px }
+#bpx .pjr-pop .pjr-x { all: unset; box-sizing: border-box; position: absolute; top: 16px; right: 16px; z-index: 5; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #0E1B2E; cursor: pointer; box-shadow: 0 1px 2px rgba(14,27,46,.08), 0 4px 12px rgba(14,27,46,.08) }
+#bpx .pjr-pop .pjr-x .ms { font-size: 20px }
+#bpx.bpx-dark .pjr-pop .pjr-x { background: #1B2432; color: #E8ECF3 }
+#bpx .pjr-pop .pj-map { height: min(560px, 62vh) !important }
+#bpx .pjr-pop .pj-route { max-height: min(560px, 62vh) !important }
+/* phone: the whole screen */
+@al .bpx-modal.pjr-pop { align-items: stretch !important; padding: 0 !important }
+@al .bpx-modal.pjr-pop .bpx-modalcard { width: 100vw !important; max-width: none !important; height: 100% !important; max-height: none !important; border-radius: 0 !important; padding: calc(env(safe-area-inset-top, 0px) + 18px) 16px 28px !important; overflow-x: hidden !important }
+@al .pjr-pop .pjr-x { top: calc(env(safe-area-inset-top, 0px) + 14px) !important }
+@al .pjr-pop .pj-map { height: 52vh !important }
+@al .pjr-pop .pj-route { max-height: none !important }
+/* the pop-up's form rules (labels as blocks, inputs full width) don't apply to the planner's own rows */
+#bpx#bpx .pjr-pop .pj-stop { display: flex !important; align-items: flex-start !important; gap: 8px !important; margin: 0 !important; font-size: inherit !important; color: inherit !important }
+#bpx#bpx .pjr-pop .pj-stop input[type=checkbox] { width: 18px !important; height: 18px !important; flex: none !important; margin: 2px 0 0 !important; padding: 0 !important }
+#bpx#bpx .pjr-pop .pj-stop > div { flex: 1 !important; min-width: 0 !important; text-align: left !important }
+#bpx#bpx .pjr-pop .pj-stops { max-height: 230px }
+#bpx#bpx .bpx-modal.pjr-pop .bpx-modalcard { border: 0 !important; outline: 0 !important }
+/* the card is the page's grey (light) or night (dark), everywhere, so the faded map edges match it */
+@top .bpx-modal.pjr-pop .bpx-modalcard { background: #F4F3F0 !important }
+@top.bpx-dark .bpx-modal.pjr-pop .bpx-modalcard { background: #0F1420 !important }
+@al .bpx-modal.pjr-pop .bpx-modalcard { background: #F4F3F0 !important }
+@al.bpx-dark .bpx-modal.pjr-pop .bpx-modalcard { background: #0F1420 !important }
