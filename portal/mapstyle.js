@@ -20,7 +20,9 @@
 
   function pref() { try { return localStorage.getItem(KEY) === 'satellite' ? 'satellite' : 'street'; } catch (e) { return 'street'; } }
   function save(k) { try { localStorage.setItem(KEY, k); } catch (e) {} }
-  function mine(map) { try { var c = map.getContainer(); return c && c.id === 'pjMap'; } catch (e) { return false; } }
+  function mine(map) { try { var c = map.getContainer(); return c && (c.id === 'pjMap' || c.classList.contains('bp-hmap-m')); } catch (e) { return false; } }
+  /* the home screen's map (portal/homemap.js): same colors, always the street map, no switch */
+  function home(map) { try { return map.getContainer().classList.contains('bp-hmap-m'); } catch (e) { return false; } }
 
   /* ---------- the palette, applied to whatever layers the style has ---------- */
   function tint(gl) {
@@ -104,9 +106,9 @@
         else restyle(l);
       });
     }
-    var k = pref(); map._bpKind = k;
+    var k = home(map) ? 'street' : pref(); map._bpKind = k;
     map._bpBase = k === 'satellite' ? [kit(map, 'satellite', onSwap), kit(map, 'labels')] : [kit(map, 'street', onSwap)];
-    switcher(map);
+    if (!home(map)) switcher(map);
     return { remove: function () { (map._bpBase || []).forEach(function (h) { try { h.remove(); } catch (e) {} }); } };
   };
   window.bpTileLayer._bpStyled = 1;
