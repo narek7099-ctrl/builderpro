@@ -1,7 +1,7 @@
 /* ==================================================================
    Today's weather next to the greeting (owner, 2026-12-06: "add the weather next to the good morning").
    bpWeather.mount(hostEl, address) puts a small chip in the greeting: an icon, the temperature, the
-   conditions and today's high and low, or "Rain likely 2 PM" when rain is coming. It asks the weather
+   conditions, or "Rain likely 2 PM" when rain is coming. It asks the weather
    function (supabase/functions/weather: Census geocoder + National Weather Service, both free) and keeps
    the answer for 20 minutes on the device. With no address it offers "Show weather", which uses the
    device's location once (and remembers it).
@@ -29,7 +29,8 @@
     var cold = /rain|thunder|snow|fog|cloud|wind|moon|night/.test(v.kind);
     return '<span class="bp-wx-i"><span class="ms"' + (cold ? ' data-k="1"' : '') + '>' + (ICON[v.kind] || 'partly_cloudy_day') + '</span></span>'
       + '<b class="bp-wx-t">' + esc(v.temp) + '°</b>'
-      + '<span class="bp-wx-s"><span>' + esc(v.text) + '</span><small>' + (wet ? 'Rain likely ' + esc(hour(v.rainAt)) : (v.hi != null ? 'H ' + esc(v.hi) + '° · L ' + esc(v.lo) + '°' : esc(v.place || ''))) + '</small></span>';
+      /* 2026-12-07 (owner: "don't show high and low"): the sky and the temperature; rain only when it's coming */
+      + '<span class="bp-wx-s"><span>' + esc(v.text) + '</span>' + (wet ? '<small>Rain <i>likely </i>' + esc(hour(v.rainAt)) + '</small>' : '') + '</span>';
   }
   function paint(el, body) {
     el.classList.add('busy');
@@ -62,11 +63,13 @@
       el.setAttribute('aria-label', 'Today’s weather');
       /* next to the date, in the same line (owner, 2026-12-07: "just put the weather next to the date
          without any background holder"): the phone greeting's date is its first <small> */
-      var dt = host.querySelector(':scope > small');
+      var wh = host.classList.contains('h6-wh') ? host.querySelector(':scope > span') : null;
+      if (wh) { wh.insertAdjacentElement('afterend', el); host.classList.add('bp-wx-host'); }
+      var dt = wh ? null : host.querySelector(':scope > small');
       if (dt && !host.classList.contains('bp-wx-inline')) {
         var line = document.createElement('div'); line.className = 'bp-wx-line';
         host.insertBefore(line, dt); line.appendChild(dt); line.appendChild(el);
-      } else host.appendChild(el);
+      } else if (!wh) host.appendChild(el);
       host.classList.add('bp-wx-host');
       var here = LS.get('bpWxHere'), a = String(address || '').trim();
       if (a.length >= 3) return paint(el, { address: a });

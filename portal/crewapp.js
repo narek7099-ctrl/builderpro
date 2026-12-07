@@ -397,11 +397,11 @@
     var jobs = '<section class="h6-jobs"><div class="h6-sh"><b>Your jobs</b>' + (H.jobs.length ? '<span>' + H.jobs.length + '</span>' : '') + '<button type="button" onclick="bpNav(\'crewprojects\')">See all</button></div>'
       + (H.jobs.length ? H.jobs.slice(0, 4).map(row).join('') : '<div class="h6-free"><span>No jobs yet. Your boss adds you to jobs on the schedule.</span></div>') + '</section>';
     area().innerHTML = '<div class="mh2 mh3 mh5 h6 ch6">'
-      + '<header class="h6-hi"><small>' + new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</small><h1>' + hello() + ', ' + esc((e.name || '').split(' ')[0]) + '</h1>'
+      + '<header class="h6-hi"><h1>' + hello() + ', ' + esc((e.name || '').split(' ')[0]) + '</h1>'
       + '<span class="ch6-sub">' + esc((me.business && me.business.name) || '') + (me.crew ? ' · ' + esc(me.crew.name) : '') + '</span></header>'
       + clock + weekCard + acts + hours + jobs + '</div>';
     /* today's weather beside the greeting: where today's job is, else the company (portal/weather.js) */
-    try { if (window.bpWeather) { var tj = H.today[0] || H.jobs[0] || {}; bpWeather.mount(area().querySelector('.h6-hi'), tj.addr || (me.business && me.business.address) || ''); } } catch (e) {}
+    try { if (window.bpWeather && !sel) { var tj = H.today[0] || H.jobs[0] || {}; bpWeather.mount(area().querySelector('.h6-wh'), tj.addr || (me.business && me.business.address) || ''); } } catch (e) {}
     if (C.log) paintTotals();
   }
   window.bpCrewDay6 = function (i) { C.d6 = i; if (C.h6 && C.me) home6(); };

@@ -388,12 +388,12 @@
     var jobs6 = !allows('activejobs') ? '' : '<section class="h6-jobs"><div class="h6-sh"><b>Jobs in progress</b>' + (act.length ? '<span>' + act.length + '</span>' : '') + '<button type="button" onclick="bpNav(\'activejobs\')">See all</button></div>'
       + (jobList.length ? jobList.map(pc).join('') : '<div class="h6-free"><span>No jobs in progress</span><button type="button" onclick="bpMobile.quick(\'activejobs\',\'bpAddJobOpen\')"><span class="ms">add</span>Add a job</button></div>') + '</section>';
     el.innerHTML = '<div class="mh2 mh3 mh5 h6">'
-      + '<header class="h6-hi"><small>' + new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</small><h1>' + (hiH < 12 ? 'Good morning' : hiH < 17 ? 'Good afternoon' : 'Good evening') + (name ? ', ' + esc(name) : '') + '</h1></header>'
+      + '<header class="h6-hi"><h1>' + (hiH < 12 ? 'Good morning' : hiH < 17 ? 'Good afternoon' : 'Good evening') + (name ? ', ' + esc(name) : '') + '</h1></header>'
       + weekCard + acts + setupCard() + tiles + jobs6
       + (look() === 'sidebar' ? '' : sectionsCard())
       + '</div>';
     /* 2026-12-06: today's weather beside the greeting (portal/weather.js), for where the business is */
-    try { if (window.bpWeather) { var co0 = (window.bpSettingsGet && bpSettingsGet().company) || {}; bpWeather.mount(el.querySelector('.h6-hi'), co0.address || co0.serviceArea || ''); } } catch (e) {}
+    try { if (window.bpWeather && !sel) { var co0 = (window.bpSettingsGet && bpSettingsGet().company) || {}; bpWeather.mount(el.querySelector('.h6-wh'), co0.address || co0.serviceArea || ''); } } catch (e) {}
     if (allows('contacts') && !(window._bpContacts && _bpContacts.length) && window.bpEnsureContacts) {
       bpEnsureContacts().then(function () { var h = $('mh5Leads'); if (h && window._bpCurView === 'dashboard') h.innerHTML = leadCards(); });
     }
