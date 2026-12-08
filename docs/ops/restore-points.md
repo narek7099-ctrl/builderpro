@@ -644,3 +644,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-08 Supply section removed, Order lists under Finances: restore to 34379ff
 - 2026-12-08 AI Team / AI CEO chats themed: restore to 12beb89
 - 2026-12-08 pay by bank (Stripe ACH) + wording: restore to 20eed9b; functions before: invoices v3, stripe-pay v21, stripe-webhook v23
+- 2026-12-08 settings list/pages, mint calendar +, rounded automations: restore to 3d552b0

@@ -54,3 +54,4 @@ portal/weather.css
 portal/homemap.css
 portal/expenses.css
 portal/aichat.css
+portal/stpage.css
