@@ -38,9 +38,9 @@
     if (window.bpUpgradeCard && !window.bpUpgradeCard._native) {
       window.bpUpgradeCard = function (v) {
         var name = (window.BP_WHY && BP_WHY[v]) || 'This page';
-        return '<div style="max-width:520px;margin:40px auto;background:#fff;border:1px solid #E8E5DF;border-radius:22px;padding:30px;text-align:center">'
+        return '<div style="max-width:520px;margin:40px auto;background:#fff;border:1px solid #DDE3EA;border-radius:22px;padding:30px;text-align:center">'
           + '<div style="width:52px;height:52px;border-radius:50%;background:#EEF1FB;color:#2355D1;display:grid;place-items:center;margin:0 auto 16px"><span class="ms">lock</span></div>'
-          + '<h2 style="margin:0 0 8px;font-size:21px;color:#0E1B2E">' + name + ' isn’t on your plan</h2>'
+          + '<h2 style="margin:0 0 8px;font-size:21px;color:#1F2125">' + name + ' isn’t on your plan</h2>'
           + '<p style="color:#5b6b7f;margin:0;line-height:1.5">Plans are managed on the BuilderPro website, builderpro-os.com.</p></div>';
       };
       window.bpUpgradeCard._native = 1;
@@ -69,12 +69,12 @@
   var css = document.createElement('style');
   css.textContent = '.bp-native .st-plan-row,.bp-native .my-inst,.bp-native #bpxBill,.bp-native a[href*="signup.html"]{display:none !important}'
     + '.bp-native-sheet{position:fixed;inset:0;z-index:9500;display:flex;align-items:flex-end;justify-content:center;font-family:system-ui,-apple-system,sans-serif}'
-    + '.bp-native-sheet>i{position:absolute;inset:0;background:rgba(10,16,30,.5)}'
-    + '.bp-native-sheet>div{position:relative;width:100%;max-width:440px;margin:12px;margin-bottom:calc(12px + env(safe-area-inset-bottom));background:#fff;color:#0E1B2E;border-radius:20px;padding:22px 20px 16px}'
+    + '.bp-native-sheet>i{position:absolute;inset:0;background:rgba(22,24,26,.5)}'
+    + '.bp-native-sheet>div{position:relative;width:100%;max-width:440px;margin:12px;margin-bottom:calc(12px + env(safe-area-inset-bottom));background:#fff;color:#1F2125;border-radius:20px;padding:22px 20px 16px}'
     + '.bp-native-sheet h2{margin:0 0 8px;font-size:19px}.bp-native-sheet p{margin:0 0 16px;font-size:15px;line-height:1.5;color:#475467}'
     + '.bp-native-sheet button{width:100%;height:48px;border:0;border-radius:12px;background:#436FDF;color:#fff;font:inherit;font-size:15px;font-weight:700}'
     + '#bpLock{position:fixed;inset:0;z-index:9800;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;font-family:system-ui,-apple-system,sans-serif}'
-    + '#bpLock img{width:84px;height:84px;border-radius:20px}#bpLock b{font-size:20px;color:#0E1B2E}'
+    + '#bpLock img{width:84px;height:84px;border-radius:20px}#bpLock b{font-size:20px;color:#1F2125}'
     + '#bpLock button{height:50px;padding:0 28px;border:0;border-radius:14px;background:#436FDF;color:#fff;font:inherit;font-size:16px;font-weight:700}'
     + '.bp-lock-row{display:flex;align-items:center;justify-content:space-between;gap:12px}';
   document.head.appendChild(css);

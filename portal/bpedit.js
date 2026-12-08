@@ -35,8 +35,8 @@
 (function () {
   'use strict';
   var esc = function (s) { return window.bpEsc ? bpEsc(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
-  var COLORS = [['#e5484d', 'Red'], ['#2150C5', 'Orange'], ['#13A27E', 'Green'], ['#527AE2', 'Blue'], ['#6086E4', 'Violet'], ['#111827', 'Black']];
-  var NOTE_BG = { '#e5484d': '#ffe1e1', '#2150C5': '#CCD8F5', '#13A27E': '#E8F9F4', '#527AE2': '#E5EBFA', '#6086E4': '#E8EDFA', '#111827': '#F4F2ED' };
+  var COLORS = [['#e5484d', 'Red'], ['#2150C5', 'Orange'], ['#13A27E', 'Green'], ['#527AE2', 'Blue'], ['#6086E4', 'Violet'], ['#1D1F23', 'Black']];
+  var NOTE_BG = { '#e5484d': '#ffe1e1', '#2150C5': '#CCD8F5', '#13A27E': '#E8F9F4', '#527AE2': '#E5EBFA', '#6086E4': '#E8EDFA', '#1D1F23': '#ECF0F5' };
   var WIDTHS = [['S', 1], ['M', 2.2], ['L', 4.5]];
   var TOOLS = [
     ['select', 'arrow_selector_tool', 'Select & move', 'V'], ['pen', 'draw', 'Pen', 'P'], ['line', 'horizontal_rule', 'Line', 'L'],
@@ -86,7 +86,7 @@
   function unit() { return Math.max(1, Math.max(S.W, S.H) / 1000); }
   function strokeW() { return WIDTHS[S.wi][1] * unit(); }
   function fontPx() { return [16, 22, 34][S.wi] * unit(); }
-  function noteText(c) { return '#1f2937'; }
+  function noteText(c) { return '#2b2e33'; }
 
   /* ---------------------------------------------------------- measuring --- */
   function ppf() { return S && S.scale && S.scale.ppf > 0 ? S.scale.ppf : 0; }
@@ -240,7 +240,7 @@
       });
     } else if (t === 'note') {
       var r = Math.min(o.w, o.h) * 0.06;
-      ctx.shadowColor = 'rgba(15,23,42,.18)'; ctx.shadowBlur = o.w * 0.05; ctx.shadowOffsetY = o.w * 0.015;
+      ctx.shadowColor = 'rgba(29,32,35,.18)'; ctx.shadowBlur = o.w * 0.05; ctx.shadowOffsetY = o.w * 0.015;
       ctx.fillStyle = NOTE_BG[o.c] || '#CCD8F5'; rr(ctx, o.x, o.y, o.w, o.h, r); ctx.fill();
       ctx.shadowColor = 'transparent';
       ctx.fillStyle = o.c; rr(ctx, o.x, o.y, o.w, Math.max(4, o.h * 0.06), r); ctx.fill();
@@ -302,7 +302,7 @@
     ctx.clearRect(0, 0, c.width / d, c.height / d);
     if (!S.bg) return;
     ctx.save(); ctx.translate(v.tx, v.ty); ctx.scale(v.s, v.s);
-    ctx.shadowColor = 'rgba(15,23,42,.25)'; ctx.shadowBlur = 24 / v.s * 0 + 18; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, S.W, S.H); ctx.shadowColor = 'transparent';
+    ctx.shadowColor = 'rgba(29,32,35,.25)'; ctx.shadowBlur = 24 / v.s * 0 + 18; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, S.W, S.H); ctx.shadowColor = 'transparent';
     ctx.drawImage(S.bg, 0, 0, S.W, S.H);
     number();
     S.objs.forEach(function (o, i) { if (S.editing && S.editing.o === o && o.t !== 'measure') return; drawObj(ctx, o, unit()); });
@@ -367,7 +367,7 @@
     if (o.t === 'note') {
       var nfs = Math.max(10, o.w * 0.085) * v.s, pad = o.w * 0.07 * v.s;
       st.left = (v.tx + o.x * v.s) + 'px'; st.top = (v.ty + o.y * v.s) + 'px'; st.width = o.w * v.s + 'px'; st.height = o.h * v.s + 'px';
-      st.fontSize = nfs + 'px'; st.padding = (pad + o.h * 0.06 * v.s) + 'px ' + pad + 'px ' + pad + 'px'; st.background = NOTE_BG[o.c] || '#CCD8F5'; st.color = '#1f2937';
+      st.fontSize = nfs + 'px'; st.padding = (pad + o.h * 0.06 * v.s) + 'px ' + pad + 'px ' + pad + 'px'; st.background = NOTE_BG[o.c] || '#CCD8F5'; st.color = '#2b2e33';
     } else if (o.t === 'text') {
       var fs = o.fs * v.s; st.left = (v.tx + o.x * v.s - 4) + 'px'; st.top = (v.ty + o.y * v.s - 4) + 'px';
       st.width = Math.max(160, (bbox(o).w + o.fs * 4) * v.s) + 'px'; st.height = Math.max(fs * 1.6, (String(ta.value).split('\n').length) * fs * 1.25 + 12) + 'px';
@@ -375,7 +375,7 @@
     } else {
       var mx = v.tx + (o.x1 + o.x2) / 2 * v.s, my = v.ty + (o.y1 + o.y2) / 2 * v.s;
       st.left = (mx - 90) + 'px'; st.top = (my - 44) + 'px'; st.width = '180px'; st.height = '38px'; st.fontSize = '15px';
-      st.padding = '8px 10px'; st.background = '#fff'; st.color = '#111827';
+      st.padding = '8px 10px'; st.background = '#fff'; st.color = '#1D1F23';
     }
   }
   function commitEdit(cancel) {

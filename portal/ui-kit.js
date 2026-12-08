@@ -134,16 +134,16 @@
     if (document.getElementById('bpCfCss')) return;
     var s = document.createElement('style'); s.id = 'bpCfCss';
     s.textContent = '.bp-cf{position:fixed;inset:0;z-index:99990;display:flex;align-items:flex-end;justify-content:center;font-family:Inter,system-ui,sans-serif}'
-      + '.bp-cf-bg{position:absolute;inset:0;background:rgba(16,24,40,.55)}'
-      + '.bp-cf-box{position:relative;width:100%;max-width:440px;margin:0 12px 16px;background:#fff;border-radius:22px;padding:22px 20px 18px;box-shadow:0 20px 50px rgba(16,24,40,.3);animation:bpCfIn .16s ease-out}'
+      + '.bp-cf-bg{position:absolute;inset:0;background:rgba(29,31,35,.55)}'
+      + '.bp-cf-box{position:relative;width:100%;max-width:440px;margin:0 12px 16px;background:#fff;border-radius:22px;padding:22px 20px 18px;box-shadow:0 20px 50px rgba(29,31,35,.3);animation:bpCfIn .16s ease-out}'
       + '@media(min-width:760px){.bp-cf{align-items:center}.bp-cf-box{margin:0 16px}}'
       + '@keyframes bpCfIn{from{transform:translateY(16px);opacity:.5}to{transform:none;opacity:1}}'
-      + '.bp-cf-box p{margin:0 0 18px;font-size:16px;line-height:1.45;color:#0E1B2E;white-space:pre-line}'
+      + '.bp-cf-box p{margin:0 0 18px;font-size:16px;line-height:1.45;color:#1F2125;white-space:pre-line}'
       + '.bp-cf-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}'
       + '.bp-cf-row button{min-height:52px;border-radius:14px;font:600 16px/1 Inter,system-ui,sans-serif;cursor:pointer}'
-      + '.bp-cf-no{background:#fff;border:1px solid #DDD9D0;color:#0E1B2E}'
+      + '.bp-cf-no{background:#fff;border:1px solid #CDD5E0;color:#1F2125}'
       + '.bp-cf-yes{background:#2457D6;border:0;color:#fff}.bp-cf-yes.bad{background:#2455D2}'
-      + '.bpx-dark .bp-cf-box{background:#161B26}.bpx-dark .bp-cf-box p{color:#F7F6F2}.bpx-dark .bp-cf-no{background:#1A202C;border-color:#344054;color:#F7F6F2}';
+      + '.bpx-dark .bp-cf-box{background:#1F2125}.bpx-dark .bp-cf-box p{color:#F1F4F8}.bpx-dark .bp-cf-no{background:#23262A;border-color:#41474E;color:#F1F4F8}';
     document.head.appendChild(s);
   }
   window.confirm = function (msg) {

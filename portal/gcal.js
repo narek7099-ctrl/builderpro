@@ -196,12 +196,12 @@
     '#bpx .gc-ask-b{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}#bpx .gc-ask-b .bpx-rowbtn{margin:0}' +
     '#bpx .gc-yes{border-color:var(--blue,#2B5DDB);color:var(--blue,#2B5DDB)}' +
     '#bpx .gc-foot{display:flex;justify-content:space-between;margin-top:6px}#bpx .gc-off{color:var(--err-t,#1A3F9B)}' +
-    '#bpx .bpx-appt.gcal,#bpx .cd-ev.gcal,#bpx .cw-ev.gcal{background:repeating-linear-gradient(135deg,var(--soft,#F7F6F2) 0 6px,transparent 6px 12px),var(--card,#fff);border-left:3px solid #94a3b8;color:var(--ink)}' +
+    '#bpx .bpx-appt.gcal,#bpx .cd-ev.gcal,#bpx .cw-ev.gcal{background:repeating-linear-gradient(135deg,var(--soft,#F1F4F8) 0 6px,transparent 6px 12px),var(--card,#fff);border-left:3px solid #94a3b8;color:var(--ink)}' +
     '#bpx .bpx-appt.gcal.ask,#bpx .cd-ev.gcal.ask{border-left-color:var(--blue,#2B5DDB)}' +
-    '#bpx .bpx-day .bpx-appt.gcal{background:repeating-linear-gradient(135deg,var(--soft,#F7F6F2) 0 6px,transparent 6px 12px),var(--card,#fff) !important;border-color:var(--line,#EAE8E3) !important;border-left:3px solid #94a3b8 !important;color:var(--ink) !important}' +
+    '#bpx .bpx-day .bpx-appt.gcal{background:repeating-linear-gradient(135deg,var(--soft,#F1F4F8) 0 6px,transparent 6px 12px),var(--card,#fff) !important;border-color:var(--line,#DFE6EE) !important;border-left:3px solid #94a3b8 !important;color:var(--ink) !important}' +
     '#bpx .bpx-day .bpx-appt.gcal.ask{border-left-color:var(--blue,#2B5DDB) !important}#bpx .bpx-day .bpx-appt.gcal .t{color:var(--grey,#5a6b82) !important}' +
     '.gc-q{width:100%;margin:10px 0 8px}.gc-list{max-height:320px;overflow:auto;display:grid;gap:6px}' +
-    '.gc-pick{display:block;width:100%;text-align:left;border:1px solid var(--line,#EAE8E3);border-radius:10px;padding:9px 12px;background:var(--card,#fff);cursor:pointer;font:inherit;color:inherit}' +
+    '.gc-pick{display:block;width:100%;text-align:left;border:1px solid var(--line,#DFE6EE);border-radius:10px;padding:9px 12px;background:var(--card,#fff);cursor:pointer;font:inherit;color:inherit}' +
     '.gc-pick:hover{border-color:var(--blue,#2B5DDB)}.gc-pick b{display:block;font-size:14px}.gc-pick span{font-size:12px;color:var(--grey,#5a6b82)}';
   document.head.appendChild(css);
 })();

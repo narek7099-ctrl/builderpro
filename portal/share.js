@@ -90,7 +90,7 @@
     if (!box.hidden) { box.hidden = true; return; }
     if (!window.bpQRDraw) { toast('The QR code isn’t ready yet. Try again in a moment.'); return; }
     var px = 6, n = (window.bpQR(o.link).size + 8) * px, c = document.createElement('canvas');
-    c.width = c.height = n; bpQRDraw(c.getContext('2d'), o.link, 0, 0, px, '#0E1B2E', '#FFFFFF');
+    c.width = c.height = n; bpQRDraw(c.getContext('2d'), o.link, 0, 0, px, '#1F2125', '#FFFFFF');
     box.innerHTML = ''; box.appendChild(c);
     var p = document.createElement('p'); p.textContent = 'Point a phone camera at it to open the link.'; box.appendChild(p);
     var a = document.createElement('a'); a.className = 'bpx-btn ghost'; a.textContent = 'Save the QR code'; a.download = (String(o.title || 'link').replace(/[^\w\- ]+/g, '').trim() || 'link') + ' QR.png'; a.href = c.toDataURL('image/png');

@@ -23,9 +23,9 @@
 #bpx .tm-form .bpx-btn{margin:0;white-space:nowrap}
 @media(max-width:700px){#bpx .tm-form{grid-template-columns:1fr}#bpx .tm-row{grid-template-columns:1fr;gap:6px}}
 /* plan limit on BuilderPro OS: you plus 5 crew logins */
-#bpx .tm-limit{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px;padding:12px 14px;border:1px solid #D9E1F7;background:#F7F9FD;border-radius:12px;font-size:13px;line-height:1.45;color:#344054}
+#bpx .tm-limit{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px;padding:12px 14px;border:1px solid #D9E1F7;background:#F7F9FD;border-radius:12px;font-size:13px;line-height:1.45;color:#41474E}
 #bpx .tm-limit .ms{color:#2456D5;font-size:20px}
-#bpx .tm-limit b{display:block;font-size:14px;color:#0E1B2E;margin-bottom:2px}
+#bpx .tm-limit b{display:block;font-size:14px;color:#1F2125;margin-bottom:2px}
 #bpx .tm-limit a{color:#2456D5;font-weight:600}
 #bpx .tm-limit.full{border-color:#8CA7EB;background:#F7F9FD}
 #bpx .tm-limit.full .ms{color:#1A3F9B}

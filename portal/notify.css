@@ -33,10 +33,10 @@
 #bpx#bpx#bpx#bpx .nt-ic.k5{background:#F3F5FC;color:#173787}   /* subs */
 #bpx#bpx#bpx#bpx .nt-ic.k6{background:#EEF2FC;color:#1A3F9B}   /* deadlines */
 #bpx#bpx#bpx#bpx .nt-ic.kn{background:var(--warn-l);color:var(--warn-t)}
-#bpx#bpx#bpx#bpx.bpx-dark .nt-ic.k0{background:#102A56;color:#89A4EB}
-#bpx#bpx#bpx#bpx.bpx-dark .nt-ic.k1{background:#112b5f;color:#C0CEF2}
+#bpx#bpx#bpx#bpx.bpx-dark .nt-ic.k0{background:#32363C;color:#89A4EB}
+#bpx#bpx#bpx#bpx.bpx-dark .nt-ic.k1{background:#363b41;color:#C0CEF2}
 #bpx#bpx#bpx#bpx.bpx-dark .nt-ic.k2{background:#0B2E26;color:#8EE5CC}
-#bpx#bpx#bpx#bpx.bpx-dark .nt-ic.k3{background:#0d294e;color:#B2C3EF}
+#bpx#bpx#bpx#bpx.bpx-dark .nt-ic.k3{background:#2d3136;color:#B2C3EF}
 #bpx#bpx#bpx#bpx.bpx-dark .nt-ic.k4{background:#511C10;color:#3766DD}
 #bpx#bpx#bpx#bpx.bpx-dark .nt-ic.k5{background:#0B4A6F;color:#7CD4FD}
 #bpx#bpx#bpx#bpx.bpx-dark .nt-ic.k6{background:#55160C;color:#5980E3}
@@ -75,7 +75,7 @@
 #bpx#bpx#bpx#bpx .nt-soon{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font:600 10.5px/1.3 var(--sans);color:var(--grey);vertical-align:1px}
 #bpx#bpx#bpx#bpx .nt-sw input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 #bpx#bpx#bpx#bpx .nt-sw i{position:relative;flex:0 0 36px;width:36px;height:20px;border-radius:999px;background:var(--line);transition:background-color 140ms ease}
-#bpx#bpx#bpx#bpx .nt-sw i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.2);transition:transform 140ms ease}
+#bpx#bpx#bpx#bpx .nt-sw i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(29,31,35,.2);transition:transform 140ms ease}
 #bpx#bpx#bpx#bpx .nt-sw input:checked + i{background:var(--blue)}
 #bpx#bpx#bpx#bpx .nt-sw input:checked + i::after{transform:translateX(16px)}
 #bpx#bpx#bpx#bpx .nt-sw input:focus-visible + i{box-shadow:0 0 0 3px var(--hl-ring-c,rgba(21,94,239,.25))}

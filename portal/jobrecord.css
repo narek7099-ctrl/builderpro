@@ -11,7 +11,7 @@
 /* flat marks, no gradients */
 #bpx#bpx#bpx .jr2 .jr-bar i{background:#2456D3}
 #bpx#bpx#bpx .jr2 .jr-av{background:#2456D3}
-#bpx#bpx#bpx .jr2 .jr-person{background:transparent;border:0;border-top:1px solid var(--line,#E7E5E0);border-radius:0;padding:10px 0}
+#bpx#bpx#bpx .jr2 .jr-person{background:transparent;border:0;border-top:1px solid var(--line,#DDE3EA);border-radius:0;padding:10px 0}
 #bpx#bpx#bpx .jr2 .jr-people .jr-person:first-child{border-top:0}
 #bpx#bpx#bpx.bpx-dark .jr2 .jr-person{border-color:rgba(255,255,255,.08)}
 #bpx#bpx#bpx.bpx-dark .jr2 :is(.jr-ic,.jr-bar>div,.jr-chips span){background:rgba(255,255,255,.06)}

@@ -29,7 +29,7 @@
    them. A band of page color the full width of the page, painted as a clipped
    shadow so it never makes the page scroll sideways. */
 @media (min-width:761px){
-  @top:not(.bp-m) .hl-tabs.has-slide{box-shadow:0 0 0 100vw var(--bg,#F9F7F4) !important;clip-path:inset(-10px -100vw -10px -100vw) !important}
+  @top:not(.bp-m) .hl-tabs.has-slide{box-shadow:0 0 0 100vw var(--bg,#F4F6F9) !important;clip-path:inset(-10px -100vw -10px -100vw) !important}
 }
 /* "Choose payment plan" never pokes out of its row */
 @top .qb-ivr .qb-pchip{max-width:100% !important;overflow:hidden !important;white-space:nowrap !important;text-overflow:ellipsis !important}
@@ -57,7 +57,7 @@
 /* Phone: date and time boxes (Schedule → Start time / End time, and every other
    one). iPhone drew them taller than the other boxes, with the time stuck at the
    top and a second shade behind it. Same height and look as the text boxes. */
-@top.bp-m :is(input[type=time],input[type=date],input[type=datetime-local],input[type=month]){-webkit-appearance:none !important;appearance:none !important;display:block !important;width:100% !important;height:48px !important;min-height:48px !important;margin:0 !important;padding:0 14px !important;line-height:46px !important;box-sizing:border-box !important;border:1px solid var(--line) !important;background:var(--soft,#F9F7F4) !important;background-image:none !important;color:var(--ink) !important;font-size:16px !important;text-align:left !important}
+@top.bp-m :is(input[type=time],input[type=date],input[type=datetime-local],input[type=month]){-webkit-appearance:none !important;appearance:none !important;display:block !important;width:100% !important;height:48px !important;min-height:48px !important;margin:0 !important;padding:0 14px !important;line-height:46px !important;box-sizing:border-box !important;border:1px solid var(--line) !important;background:var(--soft,#F4F6F9) !important;background-image:none !important;color:var(--ink) !important;font-size:16px !important;text-align:left !important}
 @top.bp-m :is(input[type=time],input[type=date],input[type=datetime-local],input[type=month])::-webkit-date-and-time-value{margin:0 !important;text-align:left !important;line-height:46px !important;min-height:46px !important}
 @top.bp-m :is(input[type=time],input[type=date])::-webkit-datetime-edit{padding:0 !important;line-height:46px !important}
 @top.bp-m label+:is(input[type=time],input[type=date]){margin-top:6px !important}
@@ -122,7 +122,7 @@
 @top .pk-f{display:block !important;margin:0 !important}
 @top .pk-f>span{display:block !important;font-size:12px !important;font-weight:600 !important;color:var(--grey) !important;margin-bottom:4px !important}
 @top .pk-f input,@top .pk-f select{width:100% !important;height:40px !important;box-sizing:border-box !important}
-@top .pk-bar{height:6px !important;background:var(--line-2,#F5F3EE) !important;margin:0 0 10px !important;overflow:hidden !important}
+@top .pk-bar{height:6px !important;background:var(--line-2,#EDF1F6) !important;margin:0 0 10px !important;overflow:hidden !important}
 @top .pk-bar i{display:block !important;height:100% !important;background:#13A27E !important;transition:width .3s ease}
 @top .pk-list{list-style:none !important;margin:0 !important;padding:0 !important;border:1px solid var(--line) !important}
 @top .pk-list li{margin:0 !important;padding:0 !important;border-bottom:1px solid var(--line) !important}
@@ -162,7 +162,7 @@
 @top .pkf-gap b{color:inherit !important;font-weight:650 !important}
 @top.bpx-dark .pkf-busy{background:rgba(36,86,211,.1) !important;border-color:rgba(36,86,211,.3) !important}
 @top.bpx-dark .pkf-gap{background:rgba(183,121,31,.12) !important;border-color:rgba(183,121,31,.35) !important;color:#f0d89a !important}
-@top .pkf-look{display:flex !important;align-items:center !important;gap:10px !important;padding:14px !important;border:1px solid var(--line) !important;background:var(--bg-2,#FAF9F7) !important;font-size:13.5px !important;color:var(--grey) !important}
+@top .pkf-look{display:flex !important;align-items:center !important;gap:10px !important;padding:14px !important;border:1px solid var(--line) !important;background:var(--bg-2,#F7F8FA) !important;font-size:13.5px !important;color:var(--grey) !important}
 @top .pkf-spin{flex:none !important;width:16px !important;height:16px !important;border-radius:50% !important;border:2px solid #DDE5F8 !important;border-top-color:#2355D1 !important;animation:cqSpin .7s linear infinite}
 @top .pkf-card{display:flex !important;align-items:flex-start !important;gap:12px !important;padding:14px !important;border:1px solid var(--line) !important;background:var(--card,#fff) !important}
 @top .pkf-card>.ms{flex:none !important;font-size:24px !important;color:#2355D1 !important}
@@ -227,8 +227,8 @@ html:has(#bpx),html:has(#bpSign){touch-action:manipulation}
 @top :is(button,a,[role=button],[onclick],label,select,input,textarea){touch-action:manipulation}
 
 /* one calendar (2026-12-01): "Something else" in the Add chooser, and the options (⋯) button */
-@top .xc-ic.oth{background:#F5F3EF !important;color:#0E1B2E !important}
-@top.bpx-dark .xc-ic.oth{background:rgba(255,255,255,.08) !important;color:#F3F1EC !important}
+@top .xc-ic.oth{background:#EEF1F6 !important;color:#1F2125 !important}
+@top.bpx-dark .xc-ic.oth{background:rgba(255,255,255,.08) !important;color:#EBEFF4 !important}
 @top .cal-opts>summary{width:40px !important;min-width:40px !important;padding:0 !important;justify-content:center !important;list-style:none !important}
 @top .cal-opts>summary::-webkit-details-marker{display:none}
 @top .cal-opts>summary .ms{margin:0 !important;font-size:20px !important}
@@ -236,10 +236,10 @@ html:has(#bpx),html:has(#bpSign){touch-action:manipulation}
 @top .cal-top:has(.cal-left:empty){justify-content:flex-end !important}
 
 /* ===== Invoices list (portal/invlist.js, 2026-12-01) ===== */
-@top .ivl{display:flex;flex-direction:column;border:1px solid var(--line,#ECEAE6);background:var(--card,#fff)}
-@top .ivl-r{display:grid;grid-template-columns:64px minmax(0,1fr) 92px 96px 120px 20px;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-top:1px solid var(--line,#ECEAE6);background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer}
+@top .ivl{display:flex;flex-direction:column;border:1px solid var(--line,#E2E8F0);background:var(--card,#fff)}
+@top .ivl-r{display:grid;grid-template-columns:64px minmax(0,1fr) 92px 96px 120px 20px;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-top:1px solid var(--line,#E2E8F0);background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer}
 @top .ivl-r:first-child{border-top:0}
-@top .ivl-r:active{background:var(--soft,#F9F7F4)}
+@top .ivl-r:active{background:var(--soft,#F4F6F9)}
 @top .ivl-n{font-variant-numeric:tabular-nums;color:var(--mu,#6b7280);font-size:13px}
 @top .ivl-id{display:flex;flex-direction:column;min-width:0}
 @top .ivl-id b,@top .ivl-id small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -248,9 +248,9 @@ html:has(#bpx),html:has(#bpSign){touch-action:manipulation}
 @top .ivl-amt{display:flex;flex-direction:column;align-items:flex-end;font-variant-numeric:tabular-nums}
 @top .ivl-go{color:var(--mu,#9aa3b2);font-size:20px}
 @top .ivl-st{justify-self:start;font-size:12px;font-weight:600;padding:3px 8px;border:1px solid currentColor;line-height:1.2;white-space:nowrap}
-@top .ivl-st.ok{color:#087F61}@top .ivl-st.part{color:#1F4AB7}@top .ivl-st.sent{color:#2355D1}@top .ivl-st.late{color:#0E1B2E}@top .ivl-st.off{color:#8a93a3}
+@top .ivl-st.ok{color:#087F61}@top .ivl-st.part{color:#1F4AB7}@top .ivl-st.sent{color:#2355D1}@top .ivl-st.late{color:#1F2125}@top .ivl-st.off{color:#8a93a3}
 @top .ivl-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}
-@top .ivl-sum>div{border:1px solid var(--line,#ECEAE6);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+@top .ivl-sum>div{border:1px solid var(--line,#E2E8F0);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 @top .ivl-sum small{color:var(--mu,#6b7280);font-size:12px}
 @top .ivl-sum .ivl-st{border:0;padding:0;font-size:15px}
 @top .xc-opt.ivl-off .xc-ic{color:#8a93a3}
@@ -263,10 +263,10 @@ html:has(#bpx),html:has(#bpSign){touch-action:manipulation}
 
 /* ===== Customer invoice page #inv= (portal/invpage.js) ===== */
 #bpSign .iv-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 16px}
-#bpSign .iv-meta>div{background:#F9F8F6;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+#bpSign .iv-meta>div{background:#F5F7FA;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
 #bpSign .iv-meta span{font-size:12px;color:#5b6778}
-#bpSign .iv-meta b{font-size:14px;color:#0E1B2E;font-variant-numeric:tabular-nums}
-#bpSign .iv-meta b.late{color:#0E1B2E;text-decoration:underline;text-decoration-color:#2355D1;text-underline-offset:3px}
+#bpSign .iv-meta b{font-size:14px;color:#1F2125;font-variant-numeric:tabular-nums}
+#bpSign .iv-meta b.late{color:#1F2125;text-decoration:underline;text-decoration-color:#2355D1;text-underline-offset:3px}
 #bpSign .iv-paid{display:flex;gap:12px;align-items:center;background:#e9f8f3;border-radius:12px;padding:14px 16px;margin:6px 0 14px;color:#065f46}
 #bpSign .iv-paid.wait{background:#EEF1FB;color:#003b8a}
 #bpSign .iv-paid .ms{font-size:28px}
@@ -282,9 +282,9 @@ html:has(#bpx),html:has(#bpSign){touch-action:manipulation}
 @media (max-width:420px){#bpSign .iv-meta{grid-template-columns:1fr 1fr}#bpSign .iv-meta>div:last-child{grid-column:1/-1}}
 @media print{#bpSign .iv-acts,#bpSign .iv-card .sg-btn,#bpSign .iv-fine,#bpSign .sg-msg{display:none!important}#bpSign .iv-meta>div{background:none;border:1px solid #ccd}}
 #bpSign .iv-card{max-width:640px}
-#bpSign .iv-card .ep-opt{display:flex;flex-direction:column;border:1.5px solid #EDEBE7;border-radius:18px;padding:16px 18px;background:#fff;text-align:left}
+#bpSign .iv-card .ep-opt{display:flex;flex-direction:column;border:1.5px solid #E4E9F0;border-radius:18px;padding:16px 18px;background:#fff;text-align:left}
 #bpSign .iv-card .ep-lines{margin:0 0 4px}
-#bpSign .iv-card .ep-l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px dashed #EDEBE7;font-size:14.5px;color:#26262a}
+#bpSign .iv-card .ep-l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px dashed #E4E9F0;font-size:14.5px;color:#26262a}
 #bpSign .iv-card .ep-l span{min-width:0}
 #bpSign .iv-card .ep-l b{white-space:nowrap;font-variant-numeric:tabular-nums}
 #bpSign .iv-card .ep-l small{color:#8b93a1}
@@ -292,6 +292,6 @@ html:has(#bpx),html:has(#bpSign){touch-action:manipulation}
 #bpSign .iv-card .ep-tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 0 4px;font-weight:700;color:#0c0c0d}
 #bpSign .iv-card .ep-tot span{font-size:15px}
 #bpSign .iv-card .ep-tot b{font-size:28px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-#bpSign .iv-card .ep-scope{background:#FAF9F7;border:1px solid #EDEBE7;border-radius:12px;padding:12px 14px;margin:14px 0 0}
+#bpSign .iv-card .ep-scope{background:#F7F8FA;border:1px solid #E4E9F0;border-radius:12px;padding:12px 14px;margin:14px 0 0}
 #bpSign .iv-card .ep-scope b{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#6b7280}
 #bpSign .iv-card .ep-scope p{margin:4px 0 0;font-size:14px;line-height:1.6;white-space:pre-line}

@@ -129,8 +129,8 @@
   function drawQR(cv,url){
     if(!cv)return false;var ctx=cv.getContext('2d');
     try{var q=bpQR(url),px=Math.max(2,Math.floor(cv.width/(q.size+8))),full=(q.size+8)*px;
-      ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);bpQRDraw(ctx,url,Math.floor((cv.width-full)/2),Math.floor((cv.height-full)/2),px,'#0b1220','#fff');cv.setAttribute('data-qr',url);return true;}
-    catch(e){ctx.fillStyle='#F7F6F2';ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle='#6b7280';ctx.font='13px sans-serif';ctx.fillText('QR unavailable',60,cv.height/2);return false;}
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);bpQRDraw(ctx,url,Math.floor((cv.width-full)/2),Math.floor((cv.height-full)/2),px,'#17191c','#fff');cv.setAttribute('data-qr',url);return true;}
+    catch(e){ctx.fillStyle='#F1F4F8';ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle='#6b7280';ctx.font='13px sans-serif';ctx.fillText('QR unavailable',60,cv.height/2);return false;}
   }
   function download(canvas,name){
     var go=function(href){var a=document.createElement('a');a.href=href;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);if(/^blob:/.test(href))URL.revokeObjectURL(href);},500);};

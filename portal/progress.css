@@ -55,7 +55,7 @@
   border-top:1px solid var(--line);padding-top:10px}
 #bpx .bpp-foot .bpx-mut{margin-left:auto;font-size:12px}
 
-#bpx .bpp-none{border:1px dashed var(--line);border-radius:12px;padding:18px;background:var(--tint,#F9F8F5)}
+#bpx .bpp-none{border:1px dashed var(--line);border-radius:12px;padding:18px;background:var(--tint,#F5F7F9)}
 #bpx .bpp-none b{display:block;font-size:14px}
 #bpx .bpp-none span{display:block;font-size:12.5px;line-height:1.55;color:var(--grey);margin:4px 0 12px}
 

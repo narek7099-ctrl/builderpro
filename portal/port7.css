@@ -16,7 +16,7 @@
 @top.bp-m .chm-hero span{font-size:15px !important;color:var(--grey) !important}
 
 /* crew Jobs: one grouped list, like the owner's Jobs */
-@top.bp-m .ca-wrap:has(>.ca-proj){gap:0 !important;filter:drop-shadow(0 1px 1px rgba(15,23,42,.06)) !important}
+@top.bp-m .ca-wrap:has(>.ca-proj){gap:0 !important;filter:drop-shadow(0 1px 1px rgba(29,32,35,.06)) !important}
 @top.bp-m .ca-wrap>.ca-proj{margin:0 !important;border-radius:0 !important;box-shadow:none !important;border:0 !important;border-bottom:.5px solid var(--line) !important;background:var(--card) !important}
 @top.bp-m .ca-wrap>.ca-proj:first-of-type{border-radius:18px 18px 0 0 !important}
 @top.bp-m .ca-wrap>.ca-proj:last-of-type{border-radius:0 0 18px 18px !important;border-bottom:0 !important}
@@ -26,7 +26,7 @@
 @top.bp-m .tc-sh:not(:has(button)){display:none !important}
 
 /* sub Jobs: a white summary card instead of the dark navy block */
-@top.bp-m .sa-hello{background:var(--card) !important;color:var(--ink) !important;margin:0 0 12px !important;padding:16px !important;border-radius:18px !important;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(15,23,42,.07) !important}
+@top.bp-m .sa-hello{background:var(--card) !important;color:var(--ink) !important;margin:0 0 12px !important;padding:16px !important;border-radius:18px !important;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(29,32,35,.07) !important}
 @top.bp-m .sa-hello :is(h1,h2,h3,b,strong){color:var(--ink) !important}
 @top.bp-m .sa-hello h2{font-size:20px !important;font-weight:700 !important}
 @top.bp-m .sa-hello :is(small,span,p,label){color:var(--grey) !important}

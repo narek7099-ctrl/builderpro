@@ -2,103 +2,103 @@
    Ask Lisa (the assistant panel, .oaw-*: app.html + portal/shell.css) and Settings → Lisa → Test Lisa
    (.bpx-rg-*): flat, no gradients or glow. Navy for what you say, warm grey for Lisa, the mint button
    to send, a navy badge with a mint spark for Lisa herself. */
-@top .oaw-panel { background: #FFFFFF !important; border: 1px solid #E8E6E0 !important; box-shadow: 0 2px 6px rgba(14,27,46,.06), 0 24px 48px -20px rgba(14,27,46,.28) !important }
-@top .oaw-head { background: #FFFFFF !important; border-bottom: 1px solid #EFEDE8 !important; color: #0E1B2E !important }
-@top .oaw-orb { background: #0E1B2E !important; color: #16C79A !important; box-shadow: none !important }
-@top .oaw-ht b, @top .oaw-hi b { color: #0E1B2E !important }
+@top .oaw-panel { background: #FFFFFF !important; border: 1px solid #DEE3EA !important; box-shadow: 0 2px 6px rgba(31,33,37,.06), 0 24px 48px -20px rgba(31,33,37,.28) !important }
+@top .oaw-head { background: #FFFFFF !important; border-bottom: 1px solid #E6EBF1 !important; color: #1F2125 !important }
+@top .oaw-orb { background: #1F2125 !important; color: #16C79A !important; box-shadow: none !important }
+@top .oaw-ht b, @top .oaw-hi b { color: #1F2125 !important }
 @top .oaw-ht small, @top .oaw-hi p { color: #6E7380 !important }
 @top .oaw-dot { background: #16C79A !important }
 @top .oaw-log { background: #FFFFFF !important }
-@top .oaw-sug { background: #F4F3F0 !important; border: 1px solid transparent !important; color: #0E1B2E !important; font-weight: 600 !important }
+@top .oaw-sug { background: #EEF1F6 !important; border: 1px solid transparent !important; color: #1F2125 !important; font-weight: 600 !important }
 @top .oaw-sug::after { color: #0F8A6C !important; opacity: 1 !important }
-@top .oaw-sug:hover { background: #ECEAE5 !important; border-color: transparent !important }
-@top .oaw-m.u { background: #0E1B2E !important; color: #FFFFFF !important; box-shadow: none !important }
-@top .oaw-m.b { background: #F4F3F0 !important; color: #0E1B2E !important; border: 0 !important }
+@top .oaw-sug:hover { background: #E2E8EF !important; border-color: transparent !important }
+@top .oaw-m.u { background: #1F2125 !important; color: #FFFFFF !important; box-shadow: none !important }
+@top .oaw-m.b { background: #EEF1F6 !important; color: #1F2125 !important; border: 0 !important }
 @top .oaw-typing i { background: #8A8F98 !important }
-@top .oaw-in { background: #FFFFFF !important; border-top: 1px solid #EFEDE8 !important }
-@top .oaw-in input { background: #F4F3F0 !important; border: 1px solid transparent !important; color: #0E1B2E !important; box-shadow: none !important }
+@top .oaw-in { background: #FFFFFF !important; border-top: 1px solid #E6EBF1 !important }
+@top .oaw-in input { background: #EEF1F6 !important; border: 1px solid transparent !important; color: #1F2125 !important; box-shadow: none !important }
 @top .oaw-in input:focus { background: #FFFFFF !important; border-color: #2456D3 !important; box-shadow: none !important }
 @top .oaw-in button:not(.oaw-mic) { background: #16C79A !important; box-shadow: none !important }
-@top .oaw-in button:not(.oaw-mic) svg { stroke: #0E1B2E !important }
-@top .oaw-in .oaw-mic { width: 44px !important; height: 44px !important; border-radius: 50% !important; display: grid !important; place-items: center !important; background: #F4F3F0 !important; color: #0E1B2E !important; box-shadow: none !important; opacity: 1 !important; animation: none }
-@top .oaw-in .oaw-mic svg { stroke: #0E1B2E !important; fill: none !important }
-@top .oaw-in .oaw-mic.on { background: #0E1B2E !important; color: #16C79A !important; animation: oawMic 1.2s ease-out infinite }
+@top .oaw-in button:not(.oaw-mic) svg { stroke: #1F2125 !important }
+@top .oaw-in .oaw-mic { width: 44px !important; height: 44px !important; border-radius: 50% !important; display: grid !important; place-items: center !important; background: #EEF1F6 !important; color: #1F2125 !important; box-shadow: none !important; opacity: 1 !important; animation: none }
+@top .oaw-in .oaw-mic svg { stroke: #1F2125 !important; fill: none !important }
+@top .oaw-in .oaw-mic.on { background: #1F2125 !important; color: #16C79A !important; animation: oawMic 1.2s ease-out infinite }
 @top .oaw-in .oaw-mic.on svg { stroke: #16C79A !important }
 @top .oaw-redo { color: #2456D3 !important }
-@top.bp-m .hl-rb.p { background: #0E1B2E !important; color: #16C79A !important; box-shadow: none !important }
+@top.bp-m .hl-rb.p { background: #1F2125 !important; color: #16C79A !important; box-shadow: none !important }
 /* dark */
-@top.bpx-dark .oaw-panel { background: #121A28 !important; border-color: #263044 !important }
-@top.bpx-dark :is(.oaw-head, .oaw-log, .oaw-in) { background: #121A28 !important; border-color: #263044 !important }
-@top.bpx-dark .oaw-orb { background: #1C2738 !important }
+@top.bpx-dark .oaw-panel { background: #1E2024 !important; border-color: #34383E !important }
+@top.bpx-dark :is(.oaw-head, .oaw-log, .oaw-in) { background: #1E2024 !important; border-color: #34383E !important }
+@top.bpx-dark .oaw-orb { background: #2A2D32 !important }
 @top.bpx-dark :is(.oaw-ht b, .oaw-hi b) { color: #E8ECF3 !important }
 @top.bpx-dark :is(.oaw-ht small, .oaw-hi p) { color: #98A2B3 !important }
-@top.bpx-dark .oaw-sug { background: #1B2432 !important; color: #E8ECF3 !important }
-@top.bpx-dark .oaw-sug:hover { background: #222C3C !important }
+@top.bpx-dark .oaw-sug { background: #272A2E !important; color: #E8ECF3 !important }
+@top.bpx-dark .oaw-sug:hover { background: #2E3237 !important }
 @top.bpx-dark .oaw-sug::after { color: #16C79A !important }
 @top.bpx-dark .oaw-m.u { background: #2456D3 !important }
-@top.bpx-dark .oaw-m.b { background: #1B2432 !important; color: #E8ECF3 !important }
-@top.bpx-dark .oaw-in input { background: #1B2432 !important; color: #E8ECF3 !important }
+@top.bpx-dark .oaw-m.b { background: #272A2E !important; color: #E8ECF3 !important }
+@top.bpx-dark .oaw-in input { background: #272A2E !important; color: #E8ECF3 !important }
 @top.bpx-dark .oaw-in input:focus { border-color: #5B82E6 !important }
-@top.bpx-dark .oaw-in .oaw-mic { background: #1B2432 !important; color: #E8ECF3 !important }
+@top.bpx-dark .oaw-in .oaw-mic { background: #272A2E !important; color: #E8ECF3 !important }
 @top.bpx-dark .oaw-in .oaw-mic svg { stroke: #E8ECF3 !important }
-@top.bp-m.bpx-dark .oaw-head::before { background: #2E394D !important }
+@top.bp-m.bpx-dark .oaw-head::before { background: #3B4147 !important }
 
 /* Settings → Lisa → Test Lisa: the same bubbles; the title sits over its note */
 @top .bpx-panel:has(> .bpx-rg-chat) > .bpx-ptitle { display: block !important }
 @top .bpx-panel:has(> .bpx-rg-chat) > .bpx-ptitle .lg2 { display: block !important; margin: 4px 0 0 !important; font-weight: 500 !important }
 @top .bpx-rg-chat { gap: 10px !important; padding: 10px 2px !important }
 @top .bpx-rg-msg { border-radius: 18px !important; padding: 10px 14px !important; font-size: 14px !important; border: 0 !important; box-shadow: none !important }
-@top .bpx-rg-msg.ai { background: #F4F3F0 !important; color: #0E1B2E !important; border-bottom-left-radius: 6px !important; align-self: flex-start }
-@top .bpx-rg-msg.me { background: #0E1B2E !important; color: #FFFFFF !important; border-bottom-right-radius: 6px !important; align-self: flex-end }
-@top .bpx-rg-input { display: flex !important; gap: 8px !important; align-items: center !important; padding-top: 12px !important; border-top: 1px solid #EFEDE8 !important }
-@top .bpx-rg-input input { flex: 1 !important; height: 44px !important; border-radius: 999px !important; padding: 0 18px !important; background: #F4F3F0 !important; border: 1px solid transparent !important; color: #0E1B2E !important; box-shadow: none !important }
+@top .bpx-rg-msg.ai { background: #EEF1F6 !important; color: #1F2125 !important; border-bottom-left-radius: 6px !important; align-self: flex-start }
+@top .bpx-rg-msg.me { background: #1F2125 !important; color: #FFFFFF !important; border-bottom-right-radius: 6px !important; align-self: flex-end }
+@top .bpx-rg-input { display: flex !important; gap: 8px !important; align-items: center !important; padding-top: 12px !important; border-top: 1px solid #E6EBF1 !important }
+@top .bpx-rg-input input { flex: 1 !important; height: 44px !important; border-radius: 999px !important; padding: 0 18px !important; background: #EEF1F6 !important; border: 1px solid transparent !important; color: #1F2125 !important; box-shadow: none !important }
 @top .bpx-rg-input input:focus { background: #FFFFFF !important; border-color: #2456D3 !important; outline: none !important }
-@top .bpx-rg-input .bpx-btn { height: 44px !important; border-radius: 999px !important; background: #16C79A !important; color: #0E1B2E !important; font-weight: 700 !important; box-shadow: none !important }
-@top.bpx-dark .bpx-rg-msg.ai { background: #1B2432 !important; color: #E8ECF3 !important }
+@top .bpx-rg-input .bpx-btn { height: 44px !important; border-radius: 999px !important; background: #16C79A !important; color: #1F2125 !important; font-weight: 700 !important; box-shadow: none !important }
+@top.bpx-dark .bpx-rg-msg.ai { background: #272A2E !important; color: #E8ECF3 !important }
 @top.bpx-dark .bpx-rg-msg.me { background: #2456D3 !important }
-@top.bpx-dark .bpx-rg-input { border-top-color: #263044 !important }
-@top.bpx-dark .bpx-rg-input input { background: #1B2432 !important; color: #E8ECF3 !important }
+@top.bpx-dark .bpx-rg-input { border-top-color: #34383E !important }
+@top.bpx-dark .bpx-rg-input input { background: #272A2E !important; color: #E8ECF3 !important }
 
 /* The AI Team chats (your AI CEO and each assistant: bpChatShell in portal/aiteam.js) and the AI CEO's
    quick-ask box (portal/aiceo.js), in the same look as Ask Lisa */
-@top .ai-wrap { background: #FFFFFF !important; border: 1px solid #E8E6E0 !important; border-radius: 20px !important; box-shadow: none !important }
-@top .ai-side { background: #F4F3F0 !important; border-color: #E8E6E0 !important }
-@top .ai-side button { color: #3A4556 !important; border-radius: 10px !important }
-@top .ai-side button.on { background: #FFFFFF !important; color: #0E1B2E !important }
-@top .ai-side button:hover { background: #FFFFFF !important; color: #0E1B2E !important }
-@top .ai-side :is(.ai-new, .ai-new.on) { background: #16C79A !important; border: 0 !important; box-shadow: none !important; color: #0E1B2E !important; font-weight: 700 !important; border-radius: 999px !important; justify-content: center }
-@top .ai-side .ai-new .ms { color: #0E1B2E !important }
-@top .ai-av { background: #0E1B2E !important; box-shadow: none !important }
+@top .ai-wrap { background: #FFFFFF !important; border: 1px solid #DEE3EA !important; border-radius: 20px !important; box-shadow: none !important }
+@top .ai-side { background: #EEF1F6 !important; border-color: #DEE3EA !important }
+@top .ai-side button { color: #454B53 !important; border-radius: 10px !important }
+@top .ai-side button.on { background: #FFFFFF !important; color: #1F2125 !important }
+@top .ai-side button:hover { background: #FFFFFF !important; color: #1F2125 !important }
+@top .ai-side :is(.ai-new, .ai-new.on) { background: #16C79A !important; border: 0 !important; box-shadow: none !important; color: #1F2125 !important; font-weight: 700 !important; border-radius: 999px !important; justify-content: center }
+@top .ai-side .ai-new .ms { color: #1F2125 !important }
+@top .ai-av { background: #1F2125 !important; box-shadow: none !important }
 @top .ai-av .ms { color: #16C79A !important }
-@top .ai-hello h2 { color: #0E1B2E !important }
-@top .ai-m { color: #0E1B2E !important }
-@top .ai-m.u { background: #0E1B2E !important; color: #FFFFFF !important; border-radius: 18px 18px 6px 18px !important; box-shadow: none !important; border: 0 !important }
-@top .ai-tools span { background: #F4F3F0 !important; color: #6E7380 !important }
+@top .ai-hello h2 { color: #1F2125 !important }
+@top .ai-m { color: #1F2125 !important }
+@top .ai-m.u { background: #1F2125 !important; color: #FFFFFF !important; border-radius: 18px 18px 6px 18px !important; box-shadow: none !important; border: 0 !important }
+@top .ai-tools span { background: #EEF1F6 !important; color: #6E7380 !important }
 @top .ai-deep { background: #E6F8F2 !important; color: #0F8A6C !important }
-@top .ai-hint button { background: #F4F3F0 !important; border: 1px solid transparent !important; color: #0E1B2E !important; font-weight: 600 !important; border-radius: 14px !important }
-@top .ai-hint button:hover { background: #ECEAE5 !important }
-@top .ai-box { background: #F4F3F0 !important; border: 1px solid transparent !important; box-shadow: none !important; border-radius: 999px !important }
+@top .ai-hint button { background: #EEF1F6 !important; border: 1px solid transparent !important; color: #1F2125 !important; font-weight: 600 !important; border-radius: 14px !important }
+@top .ai-hint button:hover { background: #E2E8EF !important }
+@top .ai-box { background: #EEF1F6 !important; border: 1px solid transparent !important; box-shadow: none !important; border-radius: 999px !important }
 @top .ai-box:focus-within { background: #FFFFFF !important; border-color: #2456D3 !important }
-@top .ai-box textarea { color: #0E1B2E !important }
+@top .ai-box textarea { color: #1F2125 !important }
 @top .ai-send { background: #16C79A !important; box-shadow: none !important; width: 40px !important; height: 40px !important; min-width: 40px !important; border-radius: 50% !important; padding: 0 !important }
-@top .ai-send .ms { color: #0E1B2E !important }
+@top .ai-send .ms { color: #1F2125 !important }
 @top .ai-send:disabled { background: #DCEFE8 !important; opacity: 1 !important }
 @top .ai-send:disabled .ms { color: #7FA99A !important }
-@top .ai-ap { background: #FFFFFF !important; border-color: #E8E6E0 !important }
-@top .cd-ask { background: #F4F3F0 !important; border: 1px solid transparent !important }
+@top .ai-ap { background: #FFFFFF !important; border-color: #DEE3EA !important }
+@top .cd-ask { background: #EEF1F6 !important; border: 1px solid transparent !important }
 @top .cd-ask:focus-within { background: #FFFFFF !important; border-color: #2456D3 !important }
-@top .cd-ask button { background: #16C79A !important; color: #0E1B2E !important }
-@top .cd-ask button .ms { color: #0E1B2E !important }
-@top.bpx-dark .ai-wrap { background: #121A28 !important; border-color: #263044 !important }
-@top.bpx-dark .ai-side { background: #0F1420 !important; border-color: #263044 !important }
+@top .cd-ask button { background: #16C79A !important; color: #1F2125 !important }
+@top .cd-ask button .ms { color: #1F2125 !important }
+@top.bpx-dark .ai-wrap { background: #1E2024 !important; border-color: #34383E !important }
+@top.bpx-dark .ai-side { background: #191B1E !important; border-color: #34383E !important }
 @top.bpx-dark .ai-side button { color: #AEB9C9 !important }
-@top.bpx-dark .ai-side button.on { background: #1B2432 !important; color: #E8ECF3 !important }
-@top.bpx-dark .ai-side button:hover { background: #1B2432 !important; color: #E8ECF3 !important }
-@top.bpx-dark .ai-side :is(.ai-new, .ai-new.on) { background: #16C79A !important; color: #0E1B2E !important }
-@top.bpx-dark .ai-av { background: #1C2738 !important }
+@top.bpx-dark .ai-side button.on { background: #272A2E !important; color: #E8ECF3 !important }
+@top.bpx-dark .ai-side button:hover { background: #272A2E !important; color: #E8ECF3 !important }
+@top.bpx-dark .ai-side :is(.ai-new, .ai-new.on) { background: #16C79A !important; color: #1F2125 !important }
+@top.bpx-dark .ai-av { background: #2A2D32 !important }
 @top.bpx-dark :is(.ai-m, .ai-hello h2, .ai-box textarea) { color: #E8ECF3 !important }
 @top.bpx-dark .ai-m.u { background: #2456D3 !important; color: #FFFFFF !important }
-@top.bpx-dark :is(.ai-hint button, .ai-box, .ai-tools span, .cd-ask) { background: #1B2432 !important; color: #E8ECF3 !important }
+@top.bpx-dark :is(.ai-hint button, .ai-box, .ai-tools span, .cd-ask) { background: #272A2E !important; color: #E8ECF3 !important }
 @top.bpx-dark .ai-send:disabled { background: #1F3A33 !important }
-@al .ai-side :is(.ai-new, .ai-new.on) { background: #16C79A !important; border: 0 !important; box-shadow: none !important; color: #0E1B2E !important; font-weight: 700 !important; border-radius: 999px !important }
-@al .ai-side :is(.ai-new, .ai-new.on) .ms { color: #0E1B2E !important }
+@al .ai-side :is(.ai-new, .ai-new.on) { background: #16C79A !important; border: 0 !important; box-shadow: none !important; color: #1F2125 !important; font-weight: 700 !important; border-radius: 999px !important }
+@al .ai-side :is(.ai-new, .ai-new.on) .ms { color: #1F2125 !important }

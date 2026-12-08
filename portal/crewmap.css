@@ -3,24 +3,24 @@
    and load this file and its partner (crewmap.js / crewmap.css) in app.html. */
 /* Crew map (portal/crewmap.js): a full map, Google Maps style, with a floating
    search-and-list panel on a computer and a sheet under the map on a phone.
-   Theme: blue #2355D1, navy #0E1B2E, mint #13A27E for "on site". */
-#bpx .cmx{position:relative;margin:4px 0 0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#F5F3EF;
+   Theme: blue #2355D1, navy #1F2125, mint #13A27E for "on site". */
+#bpx .cmx{position:relative;margin:4px 0 0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#EEF1F6;
   height:calc(100vh - 230px);min-height:540px;box-shadow:0 10px 30px -18px rgba(0,21,48,.35)}
-#bpx .cmx-map{position:absolute;inset:0;z-index:0;background:#F5F3EF}
-#bpx .cmx-map .leaflet-container,#bpx .cmx-map.leaflet-container{font-family:inherit;background:#F5F3EF}
+#bpx .cmx-map{position:absolute;inset:0;z-index:0;background:#EEF1F6}
+#bpx .cmx-map .leaflet-container,#bpx .cmx-map.leaflet-container{font-family:inherit;background:#EEF1F6}
 #bpx .cmx-loading{display:grid;place-items:center;height:100%;color:var(--grey,#667085);font-size:14px}
 
 /* the floating panel */
 #bpx .cmx-side{position:absolute;z-index:500;top:14px;left:14px;bottom:14px;width:340px;display:flex;flex-direction:column;gap:10px;padding:12px;
   border-radius:16px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
   border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 32px -14px rgba(0,21,48,.4),0 2px 6px rgba(0,21,48,.06)}
-#bpx .cmx-search{display:flex;align-items:center;gap:8px;margin:0;padding:0 12px;height:44px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.05)}
+#bpx .cmx-search{display:flex;align-items:center;gap:8px;margin:0;padding:0 12px;height:44px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(29,31,35,.05)}
 #bpx .cmx-search .ms{font-size:20px;color:var(--grey,#667085)}
 /* beats the app's general field styling (portal/shell.css, #bpx×4) */
 #bpx#bpx#bpx#bpx#bpx .cmx-search input{flex:1;min-width:0;border:0 !important;box-shadow:none !important;background:transparent !important;min-height:0 !important;height:40px;padding:0 !important;font-size:14px !important;outline:none;border-radius:0 !important}
 #bpx .cmx-chips{display:flex;gap:6px;flex-wrap:wrap}
 #bpx .cmx-chips button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;font:600 12.5px/1 inherit;cursor:pointer;min-height:0 !important}
-#bpx .cmx-chips button.on{background:#0E1B2E;border-color:#0E1B2E;color:#fff}
+#bpx .cmx-chips button.on{background:#1F2125;border-color:#1F2125;color:#fff}
 #bpx .cmx-list{flex:1;min-height:0;overflow:auto;margin:0 -4px;padding:0 4px;display:flex;flex-direction:column;gap:2px}
 #bpx .cmx-row{display:flex;align-items:center;gap:10px;width:100%;padding:9px 8px !important;border:0 !important;border-radius:12px !important;background:transparent !important;text-align:left;cursor:pointer;min-height:0 !important;color:var(--ink) !important;box-shadow:none !important}
 #bpx .cmx-row:hover{background:rgba(36,86,211,.06) !important}
@@ -28,7 +28,7 @@
 #bpx .cmx-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 #bpx .cmx-rt b{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bpx .cmx-rt small{font-size:12px;color:var(--grey,#667085);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#bpx .cmx-tag{flex:none;font:700 11px/1 inherit;padding:5px 8px;border-radius:999px;background:#F5F3EF;color:#475467}
+#bpx .cmx-tag{flex:none;font:700 11px/1 inherit;padding:5px 8px;border-radius:999px;background:#EEF1F6;color:#475467}
 #bpx .cmx-tag.s-on{background:rgba(19,158,124,.14);color:#0b8a69}
 #bpx .cmx-tag.s-away,#bpx .cmx-tag.s-in{background:rgba(36,86,211,.1);color:#1C44A7}
 #bpx .cmx-empty{font-size:13px;line-height:1.5;color:var(--grey,#667085);padding:10px 8px}
@@ -39,10 +39,10 @@
 #bpx .cmx-note .ms{font-size:16px}
 
 /* avatars: in the list, the cards and on the map */
-#bpx .cmx-av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 inherit;color:#fff;background:#8a97ab;box-shadow:0 0 0 2px #fff,0 0 0 4px #DAD6CD}
+#bpx .cmx-av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 inherit;color:#fff;background:#8a97ab;box-shadow:0 0 0 2px #fff,0 0 0 4px #CAD2DD}
 #bpx .cmx-av.s-on{background:#13A27E;box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(19,158,124,.45)}
 #bpx .cmx-av.s-away,#bpx .cmx-av.s-in{background:#2355D1;box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(36,86,211,.35)}
-#bpx .cmx-av.job{background:#0E1B2E;box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(0,21,48,.2)}
+#bpx .cmx-av.job{background:#1F2125;box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(0,21,48,.2)}
 #bpx .cmx-av .ms{font-size:18px}
 
 /* map pins */
@@ -59,7 +59,7 @@
 #bpx .cmx-pin.s-on::after{color:#13A27E}#bpx .cmx-pin.s-away::after,#bpx .cmx-pin.s-in::after{color:#2355D1}
 @keyframes cmPulse{0%{transform:scale(.6);opacity:.35}100%{transform:scale(1.35);opacity:0}}
 #bpx .leaflet-marker-icon:hover .cmx-pin{transform:scale(1.08)}
-#bpx .cmx-job{position:relative;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#0E1B2E;border:3px solid #fff;box-shadow:0 6px 14px -4px rgba(0,21,48,.55);display:grid;place-items:center}
+#bpx .cmx-job{position:relative;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#1F2125;border:3px solid #fff;box-shadow:0 6px 14px -4px rgba(0,21,48,.55);display:grid;place-items:center}
 #bpx .cmx-job .ms{transform:rotate(45deg);color:#fff;font-size:17px}
 #bpx .cmx-job.busy{background:#2355D1}
 #bpx .cmx-job b{position:absolute;top:-10px;right:-10px;transform:rotate(45deg);min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#13A27E;color:#fff;font:700 11px/20px Inter,system-ui,sans-serif;text-align:center;border:2px solid #fff}
@@ -68,15 +68,15 @@
 #bpx .cmx-ctrl{position:absolute;z-index:500;top:14px;right:14px;display:flex;gap:8px;align-items:center}
 #bpx .cmx-seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 6px 18px -8px rgba(0,21,48,.4);border:1px solid rgba(255,255,255,.8)}
 #bpx .cmx-seg button{border:0 !important;background:transparent !important;color:#475467 !important;font:600 13px/1 inherit;padding:8px 14px !important;border-radius:999px !important;cursor:pointer;min-height:0 !important;box-shadow:none !important}
-#bpx .cmx-seg button.on{background:#0E1B2E !important;color:#fff !important}
-#bpx .cmx-btn{width:40px;height:40px;min-height:0 !important;padding:0 !important;border-radius:50% !important;border:1px solid rgba(255,255,255,.8) !important;background:rgba(255,255,255,.94) !important;color:#0E1B2E !important;display:grid !important;place-items:center;cursor:pointer;box-shadow:0 6px 18px -8px rgba(0,21,48,.4) !important}
+#bpx .cmx-seg button.on{background:#1F2125 !important;color:#fff !important}
+#bpx .cmx-btn{width:40px;height:40px;min-height:0 !important;padding:0 !important;border-radius:50% !important;border:1px solid rgba(255,255,255,.8) !important;background:rgba(255,255,255,.94) !important;color:#1F2125 !important;display:grid !important;place-items:center;cursor:pointer;box-shadow:0 6px 18px -8px rgba(0,21,48,.4) !important}
 #bpx .cmx .leaflet-bottom.leaflet-right{margin:0 6px 6px 0}
 #bpx .cmx .leaflet-control-zoom{border:0;box-shadow:0 6px 18px -8px rgba(0,21,48,.4);border-radius:12px;overflow:hidden}
-#bpx .cmx .leaflet-control-zoom a{width:40px;height:40px;line-height:40px;color:#0E1B2E;font-size:20px}
+#bpx .cmx .leaflet-control-zoom a{width:40px;height:40px;line-height:40px;color:#1F2125;font-size:20px}
 
 /* the card that opens from a pin */
 #bpx .cmx-pop .leaflet-popup-content-wrapper{border-radius:16px;box-shadow:0 16px 36px -14px rgba(0,21,48,.45);padding:0}
-#bpx .cmx-pop .leaflet-popup-content{margin:14px 16px;min-width:220px;font:13px/1.45 Inter,system-ui,sans-serif;color:#0b1a33}
+#bpx .cmx-pop .leaflet-popup-content{margin:14px 16px;min-width:220px;font:13px/1.45 Inter,system-ui,sans-serif;color:#202226}
 #bpx .cmx-card .cmx-ch{display:flex;gap:10px;align-items:center;margin-bottom:8px}
 #bpx .cmx-card .cmx-ch b{display:block;font-size:15px;font-weight:700}
 #bpx .cmx-card .cmx-ch small{display:block;color:#667085;font-size:12px}
@@ -103,21 +103,21 @@
 }
 
 /* dark mode */
-#bpx.bpx-dark .cmx,#bpx.bpx-dark .cmx-map{background:#0b1220}
+#bpx.bpx-dark .cmx,#bpx.bpx-dark .cmx-map{background:#17191c}
 #bpx.bpx-dark .cmx-map .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.82) contrast(.88) saturate(.55)}
 #bpx.bpx-dark .cmx.sat .cmx-map .leaflet-tile-pane{filter:brightness(.92) saturate(.9)}
-#bpx.bpx-dark .cmx-side,#bpx.bpx-dark .cmx-seg,#bpx.bpx-dark .cmx-btn{background:rgba(16,22,34,.94) !important;border-color:rgba(255,255,255,.08) !important}
-#bpx.bpx-dark .cmx-search,#bpx.bpx-dark .cmx-chips button{background:#161d2b;border-color:#2a3446;color:#F4F1EC}
+#bpx.bpx-dark .cmx-side,#bpx.bpx-dark .cmx-seg,#bpx.bpx-dark .cmx-btn{background:rgba(26,28,31,.94) !important;border-color:rgba(255,255,255,.08) !important}
+#bpx.bpx-dark .cmx-search,#bpx.bpx-dark .cmx-chips button{background:#212428;border-color:#363b41;color:#EBEFF4}
 #bpx.bpx-dark .cmx-chips button.on,#bpx.bpx-dark .cmx-seg button.on{background:#2355D1 !important;border-color:#2355D1;color:#fff !important}
-#bpx.bpx-dark .cmx-seg button{color:#D8D4CA !important}
-#bpx.bpx-dark .cmx-btn{color:#F4F1EC !important}
-#bpx.bpx-dark .cmx-rt b,#bpx.bpx-dark .cmx-row{color:#F4F1EC !important}
-#bpx.bpx-dark .cmx-tag{background:#222b3c;color:#D8D4CA}
-#bpx.bpx-dark .cmx-pop .leaflet-popup-content-wrapper,#bpx.bpx-dark .cmx-pop .leaflet-popup-tip{background:#101622}
-#bpx.bpx-dark .cmx-pop .leaflet-popup-content{color:#F4F1EC}
-#bpx.bpx-dark .cmx-acts a{background:#162544;color:#92ABEC}
+#bpx.bpx-dark .cmx-seg button{color:#C7D0DB !important}
+#bpx.bpx-dark .cmx-btn{color:#EBEFF4 !important}
+#bpx.bpx-dark .cmx-rt b,#bpx.bpx-dark .cmx-row{color:#EBEFF4 !important}
+#bpx.bpx-dark .cmx-tag{background:#2e3237;color:#C7D0DB}
+#bpx.bpx-dark .cmx-pop .leaflet-popup-content-wrapper,#bpx.bpx-dark .cmx-pop .leaflet-popup-tip{background:#1A1C1F}
+#bpx.bpx-dark .cmx-pop .leaflet-popup-content{color:#EBEFF4}
+#bpx.bpx-dark .cmx-acts a{background:#2C3035;color:#92ABEC}
 #bpx.bpx-dark .cmx-sample{background:rgba(36,86,211,.16);color:#D7E0F7}
 #bpx.bpx-dark .cmx-sample a{color:#92ABEC}
-#bpx.bpx-dark .cmx .leaflet-control-zoom a{background:#101622;color:#F4F1EC;border-color:#222b3a}
-#bpx.bpx-dark .cmx-note{border-color:#222b3a}
+#bpx.bpx-dark .cmx .leaflet-control-zoom a{background:#1A1C1F;color:#EBEFF4;border-color:#2d3136}
+#bpx.bpx-dark .cmx-note{border-color:#2d3136}
 @media (prefers-reduced-motion:reduce){#bpx .cmx-pin::after{animation:none}}
