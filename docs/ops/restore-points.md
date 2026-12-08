@@ -642,3 +642,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-08 map tile guard: restore to 9519d9d
 - 2026-12-08 AI chats themed, receipts & bills under Expenses, custom order lists: restore to 6965986
 - 2026-12-08 Supply section removed, Order lists under Finances: restore to 34379ff
+- 2026-12-08 AI Team / AI CEO chats themed: restore to 12beb89
