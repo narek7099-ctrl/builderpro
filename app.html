@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#F5F3EE);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#E4E1DB);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261208-ac5">
-<link rel="stylesheet" href="site/present.css?v=20261208-ac5">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261208-ac5"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261208-bk1">
+<link rel="stylesheet" href="site/present.css?v=20261208-bk1">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261208-bk1"}}</script>
 
 
 <style id="bpi-icons">
@@ -10974,10 +10974,10 @@ function bpPayRender(){
   var a=_bpPay.acct, ready=!!(a&&a.charges_enabled), due=(a&&a.requirements_due)||[];
   var stateTxt=!a?'Not connected yet':ready?('Connected'+(a.business_name?' · '+a.business_name:'')+(a.livemode===false?' · test mode':'')):'Almost there: Stripe needs a few more details';
   var head='<div class="bpx-stripe-head">'+BP_STRIPE_MARK+'<div><b>Payments by Stripe</b><span>'+bpEsc(stateTxt)+'</span></div><span class="bpx-stripe-dot'+(ready?' on':'')+'"></span></div>';
-  var flow='<div class="bpx-pay-flow"><div><b>Customer pays</b><span>card, from your invoice text</span></div><i>→</i>'
+  var flow='<div class="bpx-pay-flow"><div><b>Customer pays</b><span>card or any US bank</span></div><i>→</i>'
     +'<div class="on"><b>Your Stripe</b><span>your account, your name</span></div><i>→</i>'
     +'<div><b>Your bank</b><span>about 2 business days</span></div></div>'
-    +'<div class="bpx-mut" style="font-size:12.5px;margin:10px 0 18px">BuilderPro never holds or touches your money. We send the invoice and mark it paid; the payment goes straight from your customer to your own Stripe account. Stripe’s standard fee (2.9% + 30¢) applies; we add nothing on top.</div>';
+    +'<div class="bpx-mut" style="font-size:12.5px;margin:10px 0 18px">BuilderPro never holds or touches your money. We send the invoice and mark it paid; the payment goes straight from your customer to your own Stripe account. Stripe’s standard fees apply: 2.9% + 30¢ by card, or 0.8% (never more than $5) when your customer pays straight from their bank. Bank payments take about 4 business days to clear. We add nothing on top.</div>';
   var flash=_bpPay.flash?'<div class="bpx-pay-band '+(_bpPay.flashOk?'ok':'warn')+'">'+bpEsc(_bpPay.flash)+'</div>':'';
   var note=_bpPay.note?'<div class="bpx-pay-band warn">'+bpEsc(_bpPay.note)+' <button class="bpx-linkbtn" onclick="bpPayRetry()">Retry</button></div>':'';
   var step=function(n,t,d){return '<div class="bpx-pay-step"><span class="n">'+n+'</span><div><b>'+t+'</b><div class="bpx-mut" style="font-size:13px;line-height:1.55;margin-top:3px">'+d+'</div></div></div>';};
@@ -10987,7 +10987,7 @@ function bpPayRender(){
     body='<div class="bpx-panel"><div class="bpx-ptitle">Connect your Stripe<span class="lg2">one time, about two minutes</span></div>'
       +step(1,'Tap Connect with Stripe','Stripe opens. Sign in if you already have a Stripe account, or make one in a couple of minutes.')
       +step(2,'Enter your business and bank','Your business details and the bank account you want paid into. Only you and Stripe ever see your bank details.')
-      +step(3,'You’re back here, connected','Every invoice and deposit you send can be paid by card from then on.')
+      +step(3,'You’re back here, connected','Every invoice and deposit you send can be paid by card or straight from the customer’s bank from then on.')
       +btn+'<div class="bpx-pay-ticks"><span>Your account, in your business’s name</span><span>Change the bank account any time</span><span>No cut of your jobs, ever</span></div></div>';
   }else if(!ready){
     body='<div class="bpx-panel"><div class="bpx-ptitle">Stripe needs a few more details</div>'
@@ -15735,7 +15735,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/hodash.js?v=20261130h5"></script>
 <script src="portal/hnav.js?v=20261128n5"></script>
 <script src="portal/estpick.js?v=20261201i1"></script>
-<script src="portal/invpage.js?v=20261201i1"></script>
+<script src="portal/invpage.js?v=20261208b1"></script>
 <script src="portal/invlist.js?v=20261201i1"></script>
 <script src="portal/reviews.js?v=20261004a"></script>
 <script src="portal/autoflows.js?v=20261201h1"></script>
@@ -15750,11 +15750,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261208-ac5"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261208-ac5"></script>
-<script src="site/vendor/SplitText.min.js?v=20261208-ac5"></script>
-<script src="site/site.js?v=20261208-ac5"></script>
-<script src="site/present.js?v=20261208-ac5"></script>
+<script src="site/vendor/gsap.min.js?v=20261208-bk1"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261208-bk1"></script>
+<script src="site/vendor/SplitText.min.js?v=20261208-bk1"></script>
+<script src="site/site.js?v=20261208-bk1"></script>
+<script src="site/present.js?v=20261208-bk1"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>

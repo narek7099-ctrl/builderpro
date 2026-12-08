@@ -252,6 +252,18 @@ async function get(b: Row, ip: string) {
   }
   return json({ ok: true, invoice: forCustomer(inv, co, !!(SK && st?.account_id && st?.charges_enabled)) });
 }
+/* Card, or straight from the customer's bank (2026-12-08): Stripe's US bank payments let the customer
+   log in to any US bank (0.8%, capped at $5, on the contractor's own Stripe). If the contractor's Stripe
+   can't take bank payments yet, the page opens with whatever it can take (cards). */
+async function bankOrCard(body: Record<string, string>, account: string): Promise<Record<string, any> | null> {
+  const go = async (b: Record<string, string>) => {
+    const r = await fetch("https://api.stripe.com/v1/checkout/sessions", { method: "POST",
+      headers: { Authorization: `Bearer ${SK}`, "Content-Type": "application/x-www-form-urlencoded", "Stripe-Account": account }, body: new URLSearchParams(b).toString() });
+    const o = await r.json().catch(() => ({}));
+    return r.ok && o?.url ? o : null;
+  };
+  return (await go({ ...body, "payment_method_types[0]": "card", "payment_method_types[1]": "us_bank_account" })) ?? (await go(body));
+}
 async function pay(b: Row, ip: string) {
   if (!allow("pay:" + ip, 20)) return json({ ok: false, error: "Too many attempts. Try again in a few minutes." }, 429);
   const inv = await byToken(b.token);
@@ -260,8 +272,8 @@ async function pay(b: Row, ip: string) {
   const due = r2(Number(inv.total) - Number(inv.paid));
   if (inv.status === "paid" || due <= 0) return json({ ok: false, paid: true, error: "This invoice is already paid. Thank you!" });
   const st = await stripeRow(inv.owner);
-  if (!SK || !st?.account_id || !st?.charges_enabled) return json({ ok: false, error: "Card payment isn't set up for this contractor yet. Contact them to pay another way." });
-  if (due < 0.5) return json({ ok: false, error: "The amount left is too small to pay by card. Contact your contractor." });
+  if (!SK || !st?.account_id || !st?.charges_enabled) return json({ ok: false, error: "Online payment isn't set up for this contractor yet. Contact them to pay another way." });
+  if (due < 0.5) return json({ ok: false, error: "The amount left is too small to pay online. Contact your contractor." });
   const label = `Invoice #${inv.number}${inv.title ? " · " + inv.title : ""}`.slice(0, 250);
   const md: Record<string, string> = { bp_owner: inv.owner, bp_inv: inv.id, bp_invoice: String(inv.number), bp_job: String(inv.job_id ?? "").slice(0, 80) };
   const body: Record<string, string> = {
@@ -274,10 +286,8 @@ async function pay(b: Row, ip: string) {
   Object.entries(md).forEach(([k, x]) => { body[`metadata[${k}]`] = x; body[`payment_intent_data[metadata][${k}]`] = x; });
   if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(inv.email || "")) body.customer_email = inv.email;
   body["payment_intent_data[description]"] = `${label}${inv.customer ? " — " + inv.customer : ""}`.slice(0, 200);
-  const res = await fetch("https://api.stripe.com/v1/checkout/sessions", { method: "POST",
-    headers: { Authorization: `Bearer ${SK}`, "Content-Type": "application/x-www-form-urlencoded", "Stripe-Account": st.account_id }, body: new URLSearchParams(body).toString() });
-  const out = await res.json().catch(() => ({}));
-  if (!res.ok || !out?.url) return json({ ok: false, error: "Payment couldn't start. Try again in a minute." });
+  const out = await bankOrCard(body, st.account_id);
+  if (!out?.url) return json({ ok: false, error: "Payment couldn't start. Try again in a minute." });
   return json({ ok: true, url: out.url, amount: money(due) });
 }
 

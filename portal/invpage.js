@@ -80,13 +80,13 @@
     var top;
     if (voided) top = '<h1 class="sg-h">This invoice was cancelled</h1><p class="sg-p">There’s nothing to pay on it. Questions? Contact ' + esc((v.business || {}).name || 'your contractor') + (contact() ? ': ' + contact() : '') + '.</p>';
     else if (paid) top = '<div class="iv-paid"><span class="ms">check_circle</span><div><b>Paid in full</b><small>' + money(v.total) + (v.paidAt ? ' · ' + esc(date(v.paidAt)) : '') + '. Thank you!</small></div></div><h1 class="sg-h">' + esc(v.title || 'Invoice') + '</h1>';
-    else if (BACK) top = '<div class="iv-paid wait"><span class="ms">hourglass_top</span><div><b>Thank you, your payment is going through</b><small>A receipt is on its way to your email. This page updates once it clears.</small></div></div><h1 class="sg-h">' + esc(v.title || 'Invoice') + '</h1>';
+    else if (BACK) top = '<div class="iv-paid wait"><span class="ms">hourglass_top</span><div><b>Thank you, your payment is going through</b><small>A receipt is on its way to your email. Card payments clear right away; bank payments take about 4 business days. This page updates once it clears.</small></div></div><h1 class="sg-h">' + esc(v.title || 'Invoice') + '</h1>';
     else top = '<h1 class="sg-h">' + esc(v.title || 'Invoice') + '</h1><p class="sg-p">' + (first ? 'For ' + esc(first) + '. ' : '') + (late ? 'This was due ' + esc(date(v.dueDate)) + '.' : v.dueDate ? 'Due ' + esc(date(v.dueDate)) + '.' : 'Due when you receive it.') + '</p>';
     var pay = '';
     if (!paid && !voided && !BACK) {
       pay = v.canPay
-        ? '<div class="sg-msg" id="ivMsg"></div><button class="sg-btn" id="ivPay" onclick="bpIvPay()"><span class="ms">credit_card</span>Pay ' + money(v.due) + '</button>'
-          + '<div class="iv-fine"><span class="ms">lock</span>Secure card payment, straight to ' + esc((v.business || {}).name || 'your contractor') + '. Your card details never reach this site.</div>'
+        ? '<div class="sg-msg" id="ivMsg"></div><button class="sg-btn" id="ivPay" onclick="bpIvPay()"><span class="ms">lock</span>Pay ' + money(v.due) + '</button>'
+          + '<div class="iv-fine"><span class="ms">lock</span>Pay by card, or straight from your bank (log in to any US bank). It goes directly to ' + esc((v.business || {}).name || 'your contractor') + '; your card and bank details never reach this site.</div>'
         : '<div class="iv-fine">To pay, contact ' + esc((v.business || {}).name || 'your contractor') + (contact() ? ': ' + contact() : '') + '.</div>';
     }
     h.innerHTML = '<div class="sg-wrap"><div class="sg-card ep-card iv-card">' + head() + top + meta
@@ -106,11 +106,11 @@
       if (d && d.ok && d.url) { location.href = d.url; return; }
       S.busy = false;
       if (d && d.paid) { S.v.status = 'paid'; S.v.due = 0; draw(); return; }
-      if (b) { b.disabled = false; b.innerHTML = '<span class="ms">credit_card</span>Pay ' + money(S.v.due); }
+      if (b) { b.disabled = false; b.innerHTML = '<span class="ms">lock</span>Pay ' + money(S.v.due); }
       if (e) e.textContent = (d && d.error) || 'Payment couldn’t start. Try again in a minute.';
     }, function () {
       S.busy = false;
-      if (b) { b.disabled = false; b.innerHTML = '<span class="ms">credit_card</span>Pay ' + money(S.v.due); }
+      if (b) { b.disabled = false; b.innerHTML = '<span class="ms">lock</span>Pay ' + money(S.v.due); }
       if (e) e.textContent = 'Couldn’t reach the payment page. Check your connection and try again.';
     });
   };

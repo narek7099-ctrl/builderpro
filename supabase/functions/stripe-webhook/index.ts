@@ -88,6 +88,18 @@ async function ownsLoc(owner: string, loc: string): Promise<boolean> {
 
 /* what Stripe kept, so the contractor sees the real net. Best effort: the
    payment is already recorded whether or not this lookup works. */
+/* the charge behind a payment intent: how it was paid (card or bank) and who paid */
+async function chargeOf(paymentIntent: string, accountId: string): Promise<Record<string, any> | null> {
+  if (!paymentIntent) return null;
+  try {
+    const r = await fetch(`https://api.stripe.com/v1/payment_intents/${encodeURIComponent(paymentIntent)}?expand[]=latest_charge`, {
+      headers: { Authorization: `Bearer ${SK}`, ...(accountId ? { "Stripe-Account": accountId } : {}) },
+    });
+    if (!r.ok) return null;
+    const pi = await r.json();
+    return pi?.latest_charge && typeof pi.latest_charge === "object" ? pi.latest_charge : null;
+  } catch { return null; }
+}
 async function feeFor(paymentIntent: string, accountId: string): Promise<{ fee: number; net: number }> {
   try {
     const r = await fetch(`https://api.stripe.com/v1/payment_intents/${encodeURIComponent(paymentIntent)}?expand[]=latest_charge.balance_transaction`, {
@@ -228,7 +240,17 @@ Deno.serve(async (req) => {
       const isSession = type === "checkout.session.completed";
       /* invoice pay links always go through Checkout: act on the session only, so the
          two events Stripe sends for one payment can't both mark the invoice paid */
-      if (!isSession && (meta.bp_ghl_invoice || meta.bp_inv)) return json({ ok: true, skipped: "handled by checkout.session.completed" });
+      /* ...except a bank payment (2026-12-08): its Checkout session completes before the money has
+         cleared (payment_status "unpaid", skipped below), and the money arriving days later only shows
+         up here, as payment_intent.succeeded. So for an invoice, this event counts when the payment was
+         made from a bank account, and is left to the session for a card. */
+      let viaBank = false, piWho: Record<string, string> = {};
+      if (!isSession && (meta.bp_ghl_invoice || meta.bp_inv)) {
+        const ch = await chargeOf(String(obj?.id ?? ""), accountId);
+        viaBank = ch?.payment_method_details?.type === "us_bank_account";
+        if (!viaBank) return json({ ok: true, skipped: "handled by checkout.session.completed" });
+        piWho = { name: String(ch?.billing_details?.name ?? ""), email: String(ch?.billing_details?.email ?? "") };
+      }
       const intent = String(isSession ? (obj?.payment_intent ?? "") : (obj?.id ?? ""));
       if (!intent) return json({ ok: true, skipped: "no payment intent" });
       // a Checkout session that has not actually been paid is not money
@@ -244,7 +266,7 @@ Deno.serve(async (req) => {
 
       const amount = Number(isSession ? (obj?.amount_total ?? 0) : (obj?.amount_received ?? obj?.amount ?? 0)) || 0;
       const { fee, net } = await feeFor(intent, accountId);
-      const who = isSession ? (obj?.customer_details ?? {}) : {};
+      const who = isSession ? (obj?.customer_details ?? {}) : piWho;
       const name = String(who?.name ?? "");
 
       /* a HighLevel invoice paid through BuilderPro: show it paid there too.
