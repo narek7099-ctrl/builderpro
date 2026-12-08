@@ -160,11 +160,24 @@ async function invoiceCheckout(b: Record<string, string>): Promise<Response> {
   Object.entries(md).forEach(([k, x]) => { body[`metadata[${k}]`] = x; body[`payment_intent_data[metadata][${k}]`] = x; });
   if (cd.email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cd.email)) body.customer_email = cd.email;
   body["payment_intent_data[description]"] = `${label}${cd.name ? " — " + cd.name : ""}`.slice(0, 200);
-  const res = await fetch("https://api.stripe.com/v1/checkout/sessions", { method: "POST",
-    headers: { Authorization: `Bearer ${SK}`, "Content-Type": "application/x-www-form-urlencoded", "Stripe-Account": row.account_id }, body: new URLSearchParams(body).toString() });
-  const out = await res.json().catch(() => ({}));
-  if (!res.ok) return json({ ok: false, error: "Payment couldn't start. Try again in a minute." });
+  const got = await bankOrCard(body, row.account_id);
+  if (!got.ok) return json({ ok: false, error: "Payment couldn't start. Try again in a minute." });
+  const out = got.out;
   return json({ ok: true, url: out.url, amount: money(due), label, business: String((v.businessDetails ?? {}).name ?? "") });
+}
+
+/* Card, or straight from the customer's bank (2026-12-08): Stripe's US bank payments let the customer
+   log in to any US bank (0.8%, capped at $5). A contractor's Stripe that can't take bank payments yet
+   gets the page it can make (cards), so nobody is left without a way to pay. */
+async function bankOrCard(body: Record<string, string>, account: string): Promise<{ ok: boolean; out: Record<string, any> }> {
+  const go = async (b: Record<string, string>) => {
+    const r = await fetch("https://api.stripe.com/v1/checkout/sessions", { method: "POST",
+      headers: { Authorization: `Bearer ${SK}`, "Content-Type": "application/x-www-form-urlencoded", "Stripe-Account": account }, body: new URLSearchParams(b).toString() });
+    const o = await r.json().catch(() => ({}));
+    return { ok: r.ok && !!o?.url, out: o };
+  };
+  const both = await go({ ...body, "payment_method_types[0]": "card", "payment_method_types[1]": "us_bank_account" });
+  return both.ok ? both : await go(body);
 }
 
 Deno.serve(async (req) => {
@@ -220,18 +233,10 @@ Deno.serve(async (req) => {
   if (b.customerEmail && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.customerEmail)) body.customer_email = b.customerEmail;
   if (b.customerName) body["payment_intent_data[description]"] = `${label} — ${b.customerName}`.slice(0, 200);
 
-  const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${SK}`,
-      "Content-Type": "application/x-www-form-urlencoded",
-      // the charge belongs to the contractor's account, not ours
-      "Stripe-Account": accountId,
-    },
-    body: new URLSearchParams(body).toString(),
-  });
-  const out = await res.json().catch(() => ({}));
-  if (!res.ok) return json({ ok: false, reason: "stripe", detail: out?.error?.message ?? `stripe ${res.status}` });
+  // the charge belongs to the contractor's account, not ours
+  const got = await bankOrCard(body, accountId);
+  const out = got.out;
+  if (!got.ok) return json({ ok: false, reason: "stripe", detail: out?.error?.message ?? "stripe" });
 
   return json({ ok: true, url: out?.url ?? "", id: out?.id ?? "", amount: cents });
 });
