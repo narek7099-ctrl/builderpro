@@ -186,7 +186,7 @@
       };
       group('calendar');
       if (allows('estimates')) grid += tile('inv', 'Estimates & invoices', "bpMobile.nav('estimates')", { lock: locked('estimates') });
-      group('supply'); group('people', 'Employees'); group('finances'); group('aiteam');
+      group('people', 'Employees'); group('finances'); group('aiteam');
       if (window.BP_MARKETING_ON !== false) group('marketing');
       if (allows('settings')) grid += tile('settings', 'Settings', "bpMobile.nav('settings')");
       more = '<button type="button" class="bp-sheet-row" onclick="bpMobile.appsClose();bpShell.ai()">' + ico('spark') + '<span>Ask ' + esc(window.BP_AI_NAME || 'Lisa') + ', your assistant</span></button>'

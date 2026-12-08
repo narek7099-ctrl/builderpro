@@ -17,3 +17,7 @@
   #bpx .ml-own .ml-vh { display: none !important }
   #bpx .ml-own .pjl-r { grid-template-columns: minmax(0, 1fr) auto auto 16px !important; gap: 10px !important; align-items: center }
 }
+/* phone: Add expense across, then Scan and Order lists side by side */
+@al .fin-xacts { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px !important }
+@al .fin-xacts > .bpx-btn { width: 100% !important; margin: 0 !important; justify-content: center !important; padding: 12px 10px !important; font-size: 15px !important; white-space: nowrap }
+@al .fin-xacts > .bpx-btn:first-child { grid-column: 1 / -1 }
