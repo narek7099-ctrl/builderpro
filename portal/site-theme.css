@@ -6,8 +6,8 @@
    The system, from site/site.css:
      type     General Sans (Geist behind it). Headlines 600 at -0.03em,
               uppercase 12px 600 captions for labels
-     colour   canvas #F5F3EE, cards white, ink #0E1B2E, muted #788493,
-              ONE accent #2355D1, hairlines rgba(14,27,46,.10)
+     colour   canvas #EDF1F6, cards white, ink #1F2125, muted #788493,
+              ONE accent #2355D1, hairlines rgba(31,33,37,.10)
      shape    16px cards, flat (no drop shadows), every button a fully
               rounded uppercase pill; ink by default, blue on hover
      motion   ease-settle for things arriving, ease-pill for fills,
@@ -26,21 +26,21 @@
   font-family:var(--sans);
 }
 #bpx#bpx:not(.bpx-dark){
-  --bg:#F5F3EE; --bg-2:#E8E6E0; --card:#ffffff; --soft:#F9F8F5;
-  --line:rgba(14,27,46,.10); --line-2:#EEEDE9;
-  --ink:#0E1B2E; --ink-2:#0E1B2E; --grey:#788493; --grey-l:#9aa3b1; --mu:#788493;
+  --bg:#EDF1F6; --bg-2:#DEE3EA; --card:#ffffff; --soft:#F5F7F9;
+  --line:rgba(31,33,37,.10); --line-2:#E6EBF1;
+  --ink:#1F2125; --ink-2:#1F2125; --grey:#788493; --grey-l:#9aa3b1; --mu:#788493;
   --blue:#2355D1; --blue-d:#1A3D97; --blue-l:#EAEFFB; --blue-glow:transparent;
   --edge:transparent;
   --side-a:#ffffff; --side-b:#ffffff;
-  --bpc-grid:#EEEDE9;
+  --bpc-grid:#E6EBF1;
 }
 #bpx#bpx.bpx-dark{
-  --bg:#000c1c; --bg-2:#0a1628; --card:#0c1a2e; --soft:#11213a;
+  --bg:#000c1c; --bg-2:#1a1c1f; --card:#1e2024; --soft:#26292d;
   --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.07);
-  --ink:#F5F3EE; --grey:#93a0b2; --grey-l:#6c7a8e; --mu:#93a0b2;
-  --blue:#4E78E1; --blue-d:#90AAEC; --blue-l:#0f2a52; --blue-glow:transparent;
+  --ink:#EDF1F6; --grey:#93a0b2; --grey-l:#6c7a8e; --mu:#93a0b2;
+  --blue:#4E78E1; --blue-d:#90AAEC; --blue-l:#303439; --blue-glow:transparent;
   --edge:transparent;
-  --side-a:#0c1a2e; --side-b:#0c1a2e;
+  --side-a:#1e2024; --side-b:#1e2024;
 }
 #bpx#bpx, #bpx#bpx *:not(.ms):not(svg):not(path):not(canvas):not(code):not(pre):not(.material-symbols-rounded){font-family:var(--sans)}
 #bpx#bpx ::selection{background:var(--blue);color:#fff}
@@ -109,7 +109,7 @@
   background:var(--blue) !important;border-color:var(--blue) !important;box-shadow:none !important;transform:none !important;filter:none !important;
 }
 #bpx#bpx.bpx-dark .bpx-btn:not(.ghost),#bpx#bpx.bpx-dark .bpx-addbtn,#bpx#bpx.bpx-dark .bpx-rowbtn.primary,#bpx#bpx.bpx-dark .bpx-donebtn,#bpx#bpx.bpx-dark .bpx-savebtn{background:var(--blue) !important;border-color:var(--blue) !important}
-#bpx#bpx.bpx-dark .bpx-btn:not(.ghost):hover,#bpx#bpx.bpx-dark .bpx-addbtn:hover{background:#fff !important;border-color:#fff !important;color:#0E1B2E !important}
+#bpx#bpx.bpx-dark .bpx-btn:not(.ghost):hover,#bpx#bpx.bpx-dark .bpx-addbtn:hover{background:#fff !important;border-color:#fff !important;color:#1F2125 !important}
 #bpx#bpx .bg-call:not(.off){background:#13A27E !important;background-image:none !important;border-radius:40px !important;box-shadow:none !important}
 
 #bpx#bpx .bpx-btn.ghost,#bpx#bpx .bpx-rowbtn:not(.primary),#bpx#bpx .bpx-ghostbtn,#bpx#bpx .bpx-logo-up,#bpx#bpx .bpx-logo-rm,#bpx#bpx .sg-decline,#bpx#bpx .bpx-mtab{
@@ -121,7 +121,7 @@
 #bpx#bpx .bpx-btn.ghost:hover,#bpx#bpx .bpx-rowbtn:not(.primary):hover,#bpx#bpx .bpx-ghostbtn:hover,#bpx#bpx .bpx-mtab:hover{
   background:var(--ink) !important;border-color:var(--ink) !important;color:#fff !important;box-shadow:none !important;transform:none !important;
 }
-#bpx#bpx.bpx-dark .bpx-btn.ghost:hover,#bpx#bpx.bpx-dark .bpx-rowbtn:not(.primary):hover,#bpx#bpx.bpx-dark .bpx-ghostbtn:hover{background:#fff !important;border-color:#fff !important;color:#0E1B2E !important}
+#bpx#bpx.bpx-dark .bpx-btn.ghost:hover,#bpx#bpx.bpx-dark .bpx-rowbtn:not(.primary):hover,#bpx#bpx.bpx-dark .bpx-ghostbtn:hover{background:#fff !important;border-color:#fff !important;color:#1F2125 !important}
 #bpx#bpx .bpx-iconbtn,#bpx#bpx .bpx-calnav button{
   background:transparent !important;border:1px solid var(--line) !important;border-radius:100px !important;box-shadow:none !important;transform:none !important;color:var(--ink) !important;
   transition:background-color .2s ease,border-color .2s ease !important;
@@ -169,7 +169,7 @@
 
 /* ---------- modals: a white card over a soft ink veil ---------- */
 #bpx#bpx .bpx-modal{background:rgba(0,21,48,.45) !important;backdrop-filter:blur(8px)}
-#bpx#bpx .bpx-modalcard{border:0 !important;border-radius:var(--r-lg) !important;box-shadow:0 0 5px rgba(14,27,46,.10) !important;animation:bpxThemeIn .45s cubic-bezier(.39,.575,.565,1) both}
+#bpx#bpx .bpx-modalcard{border:0 !important;border-radius:var(--r-lg) !important;box-shadow:0 0 5px rgba(31,33,37,.10) !important;animation:bpxThemeIn .45s cubic-bezier(.39,.575,.565,1) both}
 #bpx#bpx .bpx-modalcard h3{font-weight:600 !important;letter-spacing:-.03em !important;font-size:22px !important}
 @keyframes bpxThemeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
@@ -211,6 +211,6 @@
 #bpx#bpx .sp-pk-box{border-radius:40px !important}
 
 /* ---------- charts: the site's blue leads, tooltips are flat cards ---------- */
-#bpx#bpx .bpc-tip{box-shadow:0 0 5px rgba(14,27,46,.10) !important;border-radius:var(--r-md) !important;border:0 !important}
+#bpx#bpx .bpc-tip{box-shadow:0 0 5px rgba(31,33,37,.10) !important;border-radius:var(--r-md) !important;border:0 !important}
 #bpx#bpx .bpc-t{font-weight:600 !important;font-size:16px !important;letter-spacing:-.02em !important}
 #bpx#bpx .bpc-empty .bpc-none{background:var(--soft) !important;color:var(--grey) !important;border-color:var(--line) !important}

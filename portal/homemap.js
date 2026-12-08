@@ -37,18 +37,18 @@
       (st && st.layers || []).forEach(function (l) {
         var id = String(l.id || '').toLowerCase(), t = l.type;
         var set = function (p, v) { try { gl.setPaintProperty(l.id, p, v); } catch (e) {} };
-        if (t === 'background') set('background-color', '#131C2A');
-        else if (t === 'fill' && /water|ocean|lake|river/.test(id)) set('fill-color', '#1C2E4D');
-        else if (t === 'line' && /water|river|stream|canal/.test(id)) set('line-color', '#22385C');
+        if (t === 'background') set('background-color', '#1F2225');
+        else if (t === 'fill' && /water|ocean|lake|river/.test(id)) set('fill-color', '#33383D');
+        else if (t === 'line' && /water|river|stream|canal/.test(id)) set('line-color', '#3D4249');
         else if (t === 'fill' && /park|wood|forest|grass|green|garden|cemetery|pitch|golf|landcover|scrub/.test(id)) set('fill-color', '#172A2A');
-        else if (t === 'fill' && /building/.test(id)) { set('fill-color', '#1A2433'); set('fill-outline-color', '#1E293A'); }
-        else if (t === 'fill') set('fill-color', '#151F2D');
+        else if (t === 'fill' && /building/.test(id)) { set('fill-color', '#272A2E'); set('fill-outline-color', '#2C2F34'); }
+        else if (t === 'fill') set('fill-color', '#222428');
         else if (t === 'line' && /(highway|road|street|tunnel|bridge|motorway|trunk|primary|secondary|tertiary|minor|service|path)/.test(id)) {
           var big = /motorway|trunk/.test(id);
-          set('line-color', /casing|outline/.test(id) ? '#141D2B' : big ? '#4C5A73' : '#273347');
+          set('line-color', /casing|outline/.test(id) ? '#202327' : big ? '#4C5A73' : '#363A40');
         }
-        else if (t === 'line') set('line-color', '#253045');
-        else if (t === 'symbol') { set('text-color', /place|city|town|village|state|country/.test(id) ? '#C9D1DE' : '#7F8BA0'); set('text-halo-color', 'rgba(14,27,46,.9)'); }
+        else if (t === 'line') set('line-color', '#34383E');
+        else if (t === 'symbol') { set('text-color', /place|city|town|village|state|country/.test(id) ? '#C9D1DE' : '#7F8BA0'); set('text-halo-color', 'rgba(31,33,37,.9)'); }
       });
     };
     gl.on('load', function () { setTimeout(paint, 0); }); gl.on('styledata', function () { setTimeout(paint, 0); });

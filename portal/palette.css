@@ -1,9 +1,9 @@
 /* Palette B (owner, 2026-12-04): main buttons in the brand mint with navy text (was navy for an hour), blue kept for links and what's selected,
    mint only for good news. The colors themselves were remapped by tools/recolor.py; this file only
    sets the main buttons. Light mode only: dark mode keeps its own buttons. */
-@top:not(.bpx-dark) :is(.bpx-btn:not(.ghost):not(.danger):not(.sec):not(.alt):not(.light), .bp-cta, .bpx-addbtn, .bpx-rowbtn.primary, .cl-open, .cq-btn:not(.alt)){background:#16C79A !important;border-color:#16C79A !important;color:#0E1B2E !important;box-shadow:0 1px 2px rgba(14,27,46,.14) !important}
+@top:not(.bpx-dark) :is(.bpx-btn:not(.ghost):not(.danger):not(.sec):not(.alt):not(.light), .bp-cta, .bpx-addbtn, .bpx-rowbtn.primary, .cl-open, .cq-btn:not(.alt)){background:#16C79A !important;border-color:#16C79A !important;color:#1F2125 !important;box-shadow:0 1px 2px rgba(31,33,37,.14) !important}
 @top:not(.bpx-dark) :is(.bpx-btn:not(.ghost):not(.danger):not(.sec):not(.alt):not(.light), .bp-cta, .bpx-addbtn, .bpx-rowbtn.primary, .cl-open, .cq-btn:not(.alt)):hover{background:#14B88E !important;border-color:#14B88E !important}
-@top:not(.bpx-dark) :is(.bpx-btn:not(.ghost):not(.danger):not(.sec):not(.alt):not(.light), .bp-cta, .bpx-addbtn, .bpx-rowbtn.primary, .cl-open, .cq-btn:not(.alt)) .ms{color:#0E1B2E !important}
+@top:not(.bpx-dark) :is(.bpx-btn:not(.ghost):not(.danger):not(.sec):not(.alt):not(.light), .bp-cta, .bpx-addbtn, .bpx-rowbtn.primary, .cl-open, .cq-btn:not(.alt)) .ms{color:#1F2125 !important}
 /* the phone main quick action (Estimate) in the same mint */
 @top:not(.bpx-dark).bp-m #bpxViewArea .h6-act.pri .h6-ai{background:#16C79A !important;border-color:#16C79A !important}
-@top:not(.bpx-dark).bp-m #bpxViewArea .h6-act.pri .h6-ai .ms{color:#0E1B2E !important}
+@top:not(.bpx-dark).bp-m #bpxViewArea .h6-act.pri .h6-ai .ms{color:#1F2125 !important}

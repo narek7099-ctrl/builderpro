@@ -192,7 +192,7 @@
   var CHAIN_TINT = {
     abc: '#0a4d8c', srs: '#0d5c3f', beacon: '#b03a2e', carter: '#2b548a',
     ferguson: '#0b3d91', winsupply: '#1f5f8b', johnstone: '#0f6e4f',
-    ced: '#c0392b', graybar: '#1a5276', sherwin: '#0b5394', benmoore: '#1b4f72',
+    ced: '#c0392b', graybar: '#454b53', sherwin: '#0b5394', benmoore: '#444951',
     siteone: '#2e7d68', whitecap: '#c62828', lw: '#5d4037', fbm: '#37474f',
     bfs: '#1E47AF', e84: '#2e7d68', fastenal: '#1b5e4c',
     homedepot_pro: '#1e6cd2', lowes_pro: '#00518f', menards: '#1f5c4c',
@@ -200,7 +200,7 @@
     grainger: '#b71c1c', zoro: '#c62828', amazonbiz: '#00357b', northerntool: '#b71c1c',
     poolcorp: '#01579b', heritagepool: '#1B3F9D', leslies: '#1E47AF',
     floordecor: '#2166c0', msi: '#37474f', tileshop: '#5d4037',
-    cosentino: '#212121', richelieu: '#1a3b7e', metrie: '#4e342e',
+    cosentino: '#212121', richelieu: '#494f57', metrie: '#4e342e',
   };
   function initials(name) {
     var w = String(name || '?').replace(/[^A-Za-z0-9 ]/g, ' ').trim().split(/\s+/).filter(Boolean);
@@ -1818,7 +1818,7 @@
     var units = 0; for (var k = 0; k < pattern.length; k++) units += +pattern[k];
     var quiet = 10, scale = w / (units + quiet * 2), x = quiet * scale, bars = '';
     for (var m = 0; m < pattern.length; m++) { var wd = +pattern[m] * scale; if (m % 2 === 0) bars += '<rect x="' + x.toFixed(2) + '" y="0" width="' + wd.toFixed(2) + '" height="' + h + '"/>'; x += wd; }
-    return '<svg class="sp-bc" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="Barcode ' + esc(text) + '" shape-rendering="crispEdges"><rect width="' + w + '" height="' + h + '" fill="#fff"/><g fill="#0b1021">' + bars + '</g></svg>';
+    return '<svg class="sp-bc" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="Barcode ' + esc(text) + '" shape-rendering="crispEdges"><rect width="' + w + '" height="' + h + '" fill="#fff"/><g fill="#181a1c">' + bars + '</g></svg>';
   }
   /* ---------- the Materials tab on a project ----------
      Everything bought for this job, and the way to buy more, without leaving

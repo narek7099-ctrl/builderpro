@@ -1,9 +1,9 @@
 /* My Calculators: segmented tool switcher, preview + "Get it" panel (portal/tools-share.js) */
 #bpx .bpt-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}
-#bpx .bpt-seg{display:inline-flex;padding:3px;gap:2px;border-radius:10px;background:var(--bg-2,#F7F6F2);border:1px solid var(--line);max-width:100%}
+#bpx .bpt-seg{display:inline-flex;padding:3px;gap:2px;border-radius:10px;background:var(--bg-2,#F1F4F8);border:1px solid var(--line);max-width:100%}
 #bpx .bpt-seg-b{appearance:none;border:0;background:transparent;color:var(--grey);font-family:inherit;font-size:13px;font-weight:600;line-height:1;padding:9px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
 #bpx .bpt-seg-b:hover{color:var(--ink)}
-#bpx .bpt-seg-b.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(15,30,60,.10),0 0 0 1px var(--line)}
+#bpx .bpt-seg-b.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(38,41,45,.10),0 0 0 1px var(--line)}
 #bpx .bpt-acts{display:flex;gap:8px}
 #bpx .bpt-layout{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:18px;align-items:start}
 #bpx .bpt-get{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px;display:flex;flex-direction:column;gap:16px;position:sticky;top:12px}

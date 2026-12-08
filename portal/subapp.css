@@ -39,7 +39,7 @@
 #bpx .sa-jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 #bpx button.sa-job{display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;font:inherit;color:inherit;margin:0;width:100%;
   border:1px solid var(--line);transition:border-color .2s,box-shadow .2s,transform .2s}
-#bpx button.sa-job:hover{border-color:var(--blue,#436FDF);box-shadow:0 6px 20px rgba(16,24,40,.07)}
+#bpx button.sa-job:hover{border-color:var(--blue,#436FDF);box-shadow:0 6px 20px rgba(29,31,35,.07)}
 #bpx button.sa-job:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 #bpx .sa-jt{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #bpx .sa-jt b{font-size:16px;color:var(--ink)}
@@ -84,7 +84,7 @@
 #bpx .sa-coh{display:flex;align-items:center;gap:14px;margin-bottom:8px}
 #bpx .sa-coh h3{margin:0;font-size:20px}
 #bpx .sa-coh span{font-size:13px;color:var(--grey)}
-#bpx .sa-logo{flex:none;width:52px;height:52px;border-radius:14px;background:#0b1220;color:#fff;display:flex!important;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+#bpx .sa-logo{flex:none;width:52px;height:52px;border-radius:14px;background:#17191c;color:#fff;display:flex!important;align-items:center;justify-content:center;font-weight:800;font-size:18px}
 
 /* ---------- owner: Subcontractors page ---------- */
 #bpx .sb-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
@@ -130,7 +130,7 @@
 #bpx .sj-it .sj-im .cm-st{margin-left:4px}
 #bpx .sj-it .sj-acts{display:flex;gap:6px;flex-wrap:wrap}
 #bpx .sj-it .sj-acts button{padding:5px 10px;font-size:12.5px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;font-size:12.5px;width:auto;margin:0}
-#bpx .sj-it .sj-acts button.ok{background:#087F61;border-color:#087F61;color:#0E1B2E}
+#bpx .sj-it .sj-acts button.ok{background:#087F61;border-color:#087F61;color:#1F2125}
 #bpx .sj-it .sj-acts button.no{color:#b42318}
 #bpx .sj-it .sj-acts button:disabled{opacity:.5;cursor:not-allowed}
 #bpx .sj-warn{display:flex;gap:8px;align-items:center;font-size:12.5px;border-radius:10px;padding:8px 10px;margin:8px 0 0;background:#fff7e8;color:#5c3a00;border:1px solid #f3d79c}
@@ -144,7 +144,7 @@
 #bpx.bpx-dark .sa-banner.warn,#bpx.bpx-dark .sj-warn.amber{background:rgba(15,106,225,.12);border-color:rgba(15,106,225,.35);color:#7898E8}
 #bpx.bpx-dark .sa-chip.warn{background:rgba(15,106,225,.16);color:#7898E8}
 #bpx.bpx-dark .sa-chip.bad{background:rgba(9,112,247,.16);color:#5980E3}
-#bpx.bpx-dark .sa-logo{background:#fff;color:#0b1220}
+#bpx.bpx-dark .sa-logo{background:#fff;color:#17191c}
 
 /* ---------- phones ---------- */
 @media (max-width:640px){
@@ -176,18 +176,18 @@
    the money in one strip, rows in white cards with hairlines, small grey list labels, a "needs you"
    row in place of the banner, small action buttons. Scoped to .sa-plain (every sub page).
    ================================================================== */
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-strip, #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-kpis { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0 !important; background: var(--card, #fff) !important; border-radius: 18px !important; margin: 0 0 16px !important; overflow: hidden; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) !important }
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-kpis > div { border: 0 !important; border-left: 1px solid var(--line, #ECE9E3) !important; border-radius: 0 !important; background: transparent !important; padding: 12px 14px !important; min-width: 0 !important; box-shadow: none !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-strip, #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-kpis { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0 !important; background: var(--card, #fff) !important; border-radius: 18px !important; margin: 0 0 16px !important; overflow: hidden; box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05) !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-kpis > div { border: 0 !important; border-left: 1px solid var(--line, #E0E7EF) !important; border-radius: 0 !important; background: transparent !important; padding: 12px 14px !important; min-width: 0 !important; box-shadow: none !important }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-kpis > div:first-child { border-left: 0 !important }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-kpis small { font-size: 12.5px !important; font-weight: 500 !important; color: var(--mut, #6E7380) !important }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-kpis b { display: block; margin-top: 2px; font-size: 18px !important; font-weight: 700 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 /* the "needs you" row */
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-need { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 14px; margin: 0 0 14px; border-radius: 18px; background: var(--card, #fff); box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-need { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 14px; margin: 0 0 14px; border-radius: 18px; background: var(--card, #fff); box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05) }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ni { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; flex: none; background: #FFF4DC; color: #8A5A00 }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-need.warn .sa-ni { background: #EEF2FC; color: #2456D3 }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ni .ms { font-size: 20px }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-nt { flex: 1; min-width: 0 }
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-nt b { display: block; font-size: 15px; font-weight: 650; color: var(--ink, #0E1B2E) }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-nt b { display: block; font-size: 15px; font-weight: 650; color: var(--ink, #1F2125) }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-nt small { display: block; margin-top: 1px; font-size: 13px; color: var(--mut, #6E7380) }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ngo { color: #B3B8C1; font-size: 20px; flex: none }
 /* list label, like "JOBS IN PROGRESS" */
@@ -195,49 +195,49 @@
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-lh b { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mut, #6E7380) }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-lh span { font-size: 13px; font-weight: 700; color: var(--mut, #6E7380) }
 /* jobs as rows */
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-rows { background: var(--card, #fff); border-radius: 18px; padding: 2px 14px; box-shadow: 0 1px 2px rgba(14,27,46,.05), 0 4px 14px rgba(14,27,46,.05) }
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jr { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 0; border-top: 1px solid var(--line, #F0EEE9) }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-rows { background: var(--card, #fff); border-radius: 18px; padding: 2px 14px; box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05) }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jr { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 0; border-top: 1px solid var(--line, #E7ECF2) }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-rows > .sa-jr:first-child { border-top: 0 }
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ji { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; background: #0E1B2E; color: #fff }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ji { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; background: #1F2125; color: #fff }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ji .ms { font-size: 21px }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jb { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start }
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jb > b { font-size: 15.5px; font-weight: 650; color: var(--ink, #0E1B2E); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jb > b { font-size: 15.5px; font-weight: 650; color: var(--ink, #1F2125); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jb > small { margin-top: 1px; font-size: 13px; color: var(--mut, #6E7380); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jbar { display: block; width: 100%; height: 4px; margin-top: 8px; border-radius: 999px; background: var(--soft, #EFEDE8); overflow: hidden }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jbar { display: block; width: 100%; height: 4px; margin-top: 8px; border-radius: 999px; background: var(--soft, #E6EBF1); overflow: hidden }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jbar > i { display: block; height: 100%; border-radius: 999px; background: #16C79A }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jb .sa-chip { margin-top: 8px }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jr-r { flex: none; text-align: right }
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jr-r b { display: block; font-size: 15px; font-weight: 700; color: var(--ink, #0E1B2E); font-variant-numeric: tabular-nums }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jr-r b { display: block; font-size: 15px; font-weight: 700; color: var(--ink, #1F2125); font-variant-numeric: tabular-nums }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jr-r small { display: block; font-size: 12px; color: var(--mut, #6E7380) }
 /* panels: a bold title and a small pill for the action, not a big green bar */
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ph h4 { font-size: 16px !important; font-weight: 700 !important }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ph .pm-btn { width: auto !important; height: 34px !important; min-height: 0 !important; padding: 0 14px !important; border-radius: 999px !important; font-size: 13.5px !important; flex: none }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ph .pm-btn .ms { font-size: 18px !important }
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-row { border-bottom-color: var(--line, #F0EEE9) }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-row { border-bottom-color: var(--line, #E7ECF2) }
 /* compliance: the three documents as rows, not three boxes */
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-ccs { display: block !important }
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-cc { flex-direction: row !important; align-items: center !important; gap: 12px !important; border: 0 !important; border-top: 1px solid var(--line, #F0EEE9) !important; border-radius: 0 !important; padding: 12px 0 !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-cc { flex-direction: row !important; align-items: center !important; gap: 12px !important; border: 0 !important; border-top: 1px solid var(--line, #E7ECF2) !important; border-radius: 0 !important; padding: 12px 0 !important }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-cc:first-child { border-top: 0 !important }
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-cc > .ms { width: 36px; height: 36px; border-radius: 11px; display: grid !important; place-items: center; flex: none; background: var(--soft, #F4F3F0); color: var(--ink, #0E1B2E) !important; font-size: 20px !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-cc > .ms { width: 36px; height: 36px; border-radius: 11px; display: grid !important; place-items: center; flex: none; background: var(--soft, #EEF1F6); color: var(--ink, #1F2125) !important; font-size: 20px !important }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-cc > div { flex: 1; min-width: 0 }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-cc b { font-size: 15px !important; font-weight: 600 !important }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-cc .sa-chip { align-self: center !important; flex: none }
 /* my company: a plain profile header and rows */
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-co .sa-coh { padding-bottom: 12px; margin-bottom: 4px !important; border-bottom: 1px solid var(--line, #F0EEE9) }
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-logo { background: #0E1B2E !important; border-radius: 14px !important }
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .cs-kv > div { padding: 11px 0 !important; border-bottom: 1px solid var(--line, #F0EEE9) !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-co .sa-coh { padding-bottom: 12px; margin-bottom: 4px !important; border-bottom: 1px solid var(--line, #E7ECF2) }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-logo { background: #1F2125 !important; border-radius: 14px !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .cs-kv > div { padding: 11px 0 !important; border-bottom: 1px solid var(--line, #E7ECF2) !important }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .cs-kv > div:last-child { border-bottom: 0 !important }
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .sa-plain :is(.sa-strip, .sa-kpis, .sa-need, .sa-rows) { background: #182030 !important; box-shadow: none !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .sa-plain :is(.sa-strip, .sa-kpis, .sa-need, .sa-rows) { background: #24272B !important; box-shadow: none !important }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .sa-plain .sa-kpis > div { border-left-color: rgba(255,255,255,.08) !important }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .sa-plain :is(.sa-jr, .sa-cc, .cs-kv > div) { border-color: rgba(255,255,255,.07) !important }
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .sa-plain .sa-ji { background: #2A3550 }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .sa-plain .sa-ji { background: #3B4047 }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .sa-plain .sa-ni { background: rgba(245,176,65,.14); color: #F5C46B }
 @media (min-width: 761px) { #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-strip, #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-kpis { max-width: 640px } }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-lh b { text-transform: uppercase !important; letter-spacing: .06em !important; font-size: 13px !important }
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jbar { background: #EFEDE8 !important; min-height: 4px }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .sa-plain .sa-jbar { background: #E6EBF1 !important; min-height: 4px }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .sa-plain .sa-jbar { background: rgba(255,255,255,.08) !important }
 /* phone too (owner: "make those small too"): the card keeps its title and the action is a small pill on the right */
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .sa-plain .sa-ph.sa-pg > h4 { display: block !important }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .sa-plain .sa-ph.sa-pg { justify-content: space-between !important; align-items: center !important }
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .sa-plain .sa-ph.sa-pg .pm-btn, #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .sa-plain .sa-ph .pm-btn { flex: 0 0 auto !important; width: auto !important; height: 34px !important; padding: 0 14px !important; border-radius: 999px !important; background: #16C79A !important; color: #0E1B2E !important; font-size: 13.5px !important }
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .sa-plain .sa-ph .pm-btn .ms { color: #0E1B2E !important; font-size: 18px !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .sa-plain .sa-ph.sa-pg .pm-btn, #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .sa-plain .sa-ph .pm-btn { flex: 0 0 auto !important; width: auto !important; height: 34px !important; padding: 0 14px !important; border-radius: 999px !important; background: #16C79A !important; color: #1F2125 !important; font-size: 13.5px !important }
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .sa-plain .sa-ph .pm-btn .ms { color: #1F2125 !important; font-size: 18px !important }

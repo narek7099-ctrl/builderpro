@@ -564,7 +564,7 @@
   function pageBg() {
     var els = [document.querySelector('#bpx .bpx-main'), document.querySelector('#bpx .bpx-app'), $('bpx'), document.body];
     for (var i = 0; i < els.length; i++) { if (!els[i]) continue; var c = getComputedStyle(els[i]).backgroundColor; if (c && c !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(c)) return c; }
-    return '#F5F3EE';
+    return '#EDF1F6';
   }
   function pinBg(pin, wrap) {
     var c = pageBg(); pin.style.setProperty('--bp-pagebg', c);
@@ -819,7 +819,7 @@
     if (mv && M.on() && !/viewport-fit/.test(mv.content)) mv.content = mv.content + ', viewport-fit=cover';
     var dark = !!($('bpx') && $('bpx').classList.contains('bpx-dark'));
     var tc = document.querySelector('meta[name="theme-color"]');
-    if (tc && M.on()) tc.content = dark ? '#101216' : '#F4F3F0';
+    if (tc && M.on()) tc.content = dark ? '#101216' : '#EEF1F6';
   }
   if (window.visualViewport) {
     var kbT = 0;

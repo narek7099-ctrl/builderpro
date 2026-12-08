@@ -134,8 +134,8 @@
       + shown.map(function (k) { var f = FIELDS.filter(function (x) { return x[0] === k; })[0]; return '<span>' + f[1] + '</span><select style="margin:0" onchange="bpImport.set(\'' + k + '\',this.value)">' + opts(k) + '</select>'; }).join('')
       + '</div>'
       + '<div style="margin:12px 0 4px;font-size:13px;color:var(--mu,#5b6678)">City, state, ZIP, company and tags are picked up too when the file has them.</div>'
-      + (ex.length ? '<div style="margin-top:10px;border:1px solid var(--line,#EDEBE7);border-radius:10px;font-size:13px">' + ex.map(function (c) {
-          return '<div style="padding:8px 12px;border-bottom:1px solid var(--line,#EDEBE7)"><b>' + esc(c.name) + '</b><div style="color:var(--mu,#5b6678)">' + esc([c.phone, c.email].filter(Boolean).join(' · ') || 'No phone or email') + '</div></div>';
+      + (ex.length ? '<div style="margin-top:10px;border:1px solid var(--line,#E4E9F0);border-radius:10px;font-size:13px">' + ex.map(function (c) {
+          return '<div style="padding:8px 12px;border-bottom:1px solid var(--line,#E4E9F0)"><b>' + esc(c.name) + '</b><div style="color:var(--mu,#5b6678)">' + esc([c.phone, c.email].filter(Boolean).join(' · ') || 'No phone or email') + '</div></div>';
         }).join('') + '</div>' : '')
       + '<p style="font-size:13.5px;margin:12px 0 0"><b>' + p.add.length + ' new ' + (p.add.length === 1 ? 'contact' : 'contacts') + '</b> to import'
       + (p.dupe ? ' &middot; ' + p.dupe + ' already in Contacts' : '') + (p.empty ? ' &middot; ' + p.empty + ' empty rows' : '') + ' (skipped).</p>'

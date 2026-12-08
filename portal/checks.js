@@ -23,7 +23,7 @@ function bpChkKind(c){var id=String(c.calc_id||'roofing'),m=id.match(/^(health|d
    forms, online booking), lead_events (Angi, Thumbtack and the rest, from email) and
    roof_checks (the self-checks). A contact none of them knows came in by a call, a
    text or by hand. Calls the receptionist answered come from the HighLevel dashboard. */
-var LS_SRC_COL={'Calculators':'#2355D1','Website forms':'#92ABEC','Online booking':'#13A27E','Lead services':'#0E1B2E','Calls, texts & added by hand':'#DDD9D0'};
+var LS_SRC_COL={'Calculators':'#2355D1','Website forms':'#92ABEC','Online booking':'#13A27E','Lead services':'#1F2125','Calls, texts & added by hand':'#CDD5E0'};
 function bpLsSrcOf(src){ src=String(src||''); if(/book/i.test(src))return 'Online booking'; if(/calc|estimat|check|damage|health|quote/i.test(src))return 'Calculators'; return 'Website forms'; }
 function bpLsKey(r){ var p=String(r.phone||'').replace(/\D/g,'').slice(-10); return p||String(r.email||'').toLowerCase().trim(); }
 function bpChkLoad(){
@@ -103,7 +103,7 @@ function bpLsRender(D,demo){
       +'<section class="cl-card cl-chart">'+(window.bpChart?bpChart.area({title:'Leads per day',lead:'last 30 days, every source',x:{label:'Day',values:days.map(function(x){return x.d.toLocaleDateString('en-US',{month:'short',day:'numeric'});})},series:[{name:'Leads',values:days.map(function(x){return x.n;})}],fmt:cnt,fmtKind:'count',yFrom:0,yTo:Math.max(4,Math.ceil(mx/4)*4),height:190}):'')+'</section>'
       +'<div class="cl-3">'
         +'<section class="cl-card cl-chart">'+circle('Where leads come from','last 30 days',fold(srcRows),'No leads in the last 30 days.')+'</section>'
-        +'<section class="cl-card cl-chart">'+circle('Where they are now','every contact',stageRows,'No contacts yet.',['#DDD9D0','#92ABEC','#2355D1','#13A27E'])+'</section>'
+        +'<section class="cl-card cl-chart">'+circle('Where they are now','every contact',stageRows,'No contacts yet.',['#CDD5E0','#92ABEC','#2355D1','#13A27E'])+'</section>'
         +'<section class="cl-card cl-chart">'+circle('Calculators and lead services','last 30 days',fold(detRows),'None in the last 30 days.')+'</section>'
       +'</div>'
       +'<section class="cl-card"><div class="cl-h"><b>Latest leads</b><span>every source</span></div>'+(recent||'<div class="bpx-mut" style="font-size:12.5px">Nothing yet.</div>')+'</section>'
@@ -152,7 +152,7 @@ function bpChkCss(){
    +'#bpx .cl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#bpx .cl-wide{grid-column:1/-1}'
    +'#bpx .cl-card{background:var(--card,#fff);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}#bpx .cl-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}#bpx .cl-h b{font-size:14.5px;color:var(--ink)}#bpx .cl-h span{font-size:12px;color:var(--mu)}'
    +'#bpx .cl-bars{display:flex;align-items:flex-end;gap:3px;height:120px}#bpx .cl-bars i{flex:1;background:#2457d6;border-radius:3px 3px 0 0;min-width:0}#bpx .cl-bars i.z{background:var(--line)}#bpx .cl-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin-top:6px}'
-   +'#bpx .cl-row{display:grid;grid-template-columns:minmax(0,140px) 1fr 34px;align-items:center;gap:10px;padding:5px 0;font-size:13px}#bpx .cl-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}#bpx .cl-row i{height:8px;background:var(--soft,#F7F6F2);border-radius:6px;overflow:hidden}#bpx .cl-row i b{display:block;height:100%;background:#2457d6;border-radius:6px}#bpx .cl-row em{font-style:normal;text-align:right;font-weight:600;color:var(--ink)}'
+   +'#bpx .cl-row{display:grid;grid-template-columns:minmax(0,140px) 1fr 34px;align-items:center;gap:10px;padding:5px 0;font-size:13px}#bpx .cl-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}#bpx .cl-row i{height:8px;background:var(--soft,#F1F4F8);border-radius:6px;overflow:hidden}#bpx .cl-row i b{display:block;height:100%;background:#2457d6;border-radius:6px}#bpx .cl-row em{font-style:normal;text-align:right;font-weight:600;color:var(--ink)}'
    +'#bpx .cl-stack{display:flex;height:14px;border-radius:8px;overflow:hidden;gap:2px}#bpx .cl-legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:12px;font-size:12.5px;color:var(--mu)}#bpx .cl-legend span{display:flex;align-items:center;gap:6px}#bpx .cl-legend i{width:9px;height:9px;border-radius:50%}#bpx .cl-legend b{color:var(--ink);margin-left:auto}'
    +'#bpx .cl-lead{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line-2,var(--line))}#bpx .cl-lead:first-of-type{border-top:0}#bpx .cl-score{flex:0 0 32px;height:32px;border-radius:8px;color:#fff;font-weight:700;font-size:12.5px;display:grid;place-items:center}#bpx .cl-lead div{flex:1;min-width:0}#bpx .cl-lead b{display:block;font-size:13px;color:var(--ink)}#bpx .cl-lead small{display:block;font-size:11.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bpx .cl-lead em{font-style:normal;font-size:12px;color:var(--mu)}'
    +'@media(max-width:900px){#bpx .cl-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#bpx .cl-grid{grid-template-columns:minmax(0,1fr)}}';

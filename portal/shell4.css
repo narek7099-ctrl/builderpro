@@ -12,23 +12,23 @@
 #bpx .hl-s4trig{display:none}
 
 /* ---- the page behind: plain, no ribbons ---- */
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4{background:#F9F8F6 !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4{background:#F5F7FA !important}
 #bpx.bp-s4 #bpxRib{display:none !important}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .bpx-app{background:#F9F8F6 !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .bpx-app{background:#F5F7FA !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .bpx-app.on{--hl-sw:264px}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .bpx-app.on.hl-min{--hl-sw:76px}
 
 /* ---- the sidebar: a floating white card ---- */
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide{margin:10px 0 10px 10px !important;height:calc(100vh - 20px);height:calc(100dvh - 20px);border-radius:14px !important;
-  background:#fff !important;border:1px solid #ECEAE6 !important;box-shadow:0 1px 3px rgba(16,24,40,.06) !important;color:#0E1B2E;padding:12px 10px 10px !important;
-  scrollbar-color:#E3E0D9 transparent}
+  background:#fff !important;border:1px solid #E2E8F0 !important;box-shadow:0 1px 3px rgba(29,31,35,.06) !important;color:#1F2125;padding:12px 10px 10px !important;
+  scrollbar-color:#D7DDE5 transparent}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-i{stroke-width:1.9}
 /* the account at the top */
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-acct{background:transparent !important;border:0 !important;color:#0E1B2E;min-height:44px;padding:6px}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-acct:hover{background:#F7F6F2 !important}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-acct-t b{color:#0E1B2E}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-acct{background:transparent !important;border:0 !important;color:#1F2125;min-height:44px;padding:6px}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-acct:hover{background:#F1F4F8 !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-acct-t b{color:#1F2125}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-acct-t small{color:#64748b}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-acct-t small .hl-plan{background:#F7F6F2 !important;color:#475569 !important;border-color:#ECEAE6 !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-acct-t small .hl-plan{background:#F1F4F8 !important;color:#475569 !important;border-color:#E2E8F0 !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-acct-chev{stroke:#94a3b8}
 /* New (wide, blue) and search (square) */
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-srow{margin:10px 0 14px;gap:8px}
@@ -36,8 +36,8 @@
   background:#2355D1 !important;color:#fff !important;font:600 13.5px/1 var(--sans);box-shadow:0 1px 2px rgba(0,40,120,.25)}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-quick:hover{background:#204CBD !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-search{order:2;flex:0 0 36px;width:36px;height:36px;padding:0;justify-content:center;border-radius:9px;
-  background:#fff !important;border:1px solid #ECEAE6 !important;color:#475569 !important;box-shadow:0 1px 2px rgba(16,24,40,.05)}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-search:hover{background:#FBFAF8 !important}
+  background:#fff !important;border:1px solid #E2E8F0 !important;color:#475569 !important;box-shadow:0 1px 2px rgba(29,31,35,.05)}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-search:hover{background:#F8F9FB !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-search span,#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-search kbd{display:none}
 #bpx .hl-quick .hl-qt{display:none}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-quick .hl-qt{display:inline}
@@ -45,26 +45,26 @@
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-glabel{padding:12px 10px 6px;font-size:11.5px;font-weight:600;color:#94a3b8;letter-spacing:.02em}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-glabel:first-child{padding-top:2px}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .bpx-nav{gap:2px !important}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-ni{height:36px;min-height:36px;border-radius:9px !important;color:#334155 !important;font-weight:500 !important;font-size:14px !important;background:transparent !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-ni{height:36px;min-height:36px;border-radius:9px !important;color:#41474E !important;font-weight:500 !important;font-size:14px !important;background:transparent !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-ni .hl-i{color:#64748b !important}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-ni:hover{background:#F7F6F2 !important;color:#0E1B2E !important}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-ni.on:not(.hl-par){background:#F1F4FC !important;color:#0E1B2E !important;font-weight:600 !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-ni:hover{background:#F1F4F8 !important;color:#1F2125 !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-ni.on:not(.hl-par){background:#F1F4FC !important;color:#1F2125 !important;font-weight:600 !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-ni.on .hl-i{color:#2355D1 !important}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-par.on{color:#0E1B2E !important;font-weight:600 !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-par.on{color:#1F2125 !important;font-weight:600 !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-chev4{width:15px;height:15px;flex:0 0 15px;margin-left:auto;color:#94a3b8 !important;transition:transform .2s}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-g4.open .hl-chev4{transform:rotate(90deg)}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-subs{display:none;margin:2px 0 6px 19px;padding-left:10px;border-left:1px solid #ECEAE6}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-subs{display:none;margin:2px 0 6px 19px;padding-left:10px;border-left:1px solid #E2E8F0}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-g4.open .hl-subs{display:flex;flex-direction:column;gap:1px}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-si{display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:8px;font-size:13.5px;color:#475569;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-si:hover{background:#F7F6F2;color:#0E1B2E}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-si.on{background:#F1F4FC;color:#0E1B2E;font-weight:600}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-si:hover{background:#F1F4F8;color:#1F2125}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-si.on{background:#F1F4FC;color:#1F2125;font-weight:600}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-si .hl-lock{width:12px;height:12px;opacity:.6}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .hl-si:focus-visible{outline:2px solid #2355D1;outline-offset:-2px}
 /* the bottom: a small "new" card, then quiet links */
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-sfoot{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:2px;border-top:0 !important}
-#bpx .hl-s4note{position:relative;display:flex;flex-direction:column;gap:2px;margin:0 0 8px;padding:11px 12px 9px;border:1px solid #ECEAE6;border-radius:10px;background:#FBFCFE}
+#bpx .hl-s4note{position:relative;display:flex;flex-direction:column;gap:2px;margin:0 0 8px;padding:11px 12px 9px;border:1px solid #E2E8F0;border-radius:10px;background:#FBFCFE}
 #bpx .hl-s4note small{font:500 10px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:#2355D1}
-#bpx .hl-s4note b{font-size:12.5px;font-weight:600;color:#0E1B2E}
+#bpx .hl-s4note b{font-size:12.5px;font-weight:600;color:#1F2125}
 #bpx .hl-s4note span{font-size:11.5px;color:#64748b}
 #bpx .hl-s4note a{margin-top:4px;font-size:12px;font-weight:600;color:#2355D1;text-decoration:none}
 #bpx .hl-s4note button{position:absolute;top:6px;right:6px;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:transparent;color:#94a3b8;cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .15s}
@@ -81,10 +81,10 @@
 /* ---- the header: tuck button, a line, then the page as a breadcrumb ---- */
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #hlTop{background:transparent !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-s4trig{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;margin-right:12px;padding:0;border:0;border-radius:8px;background:transparent;color:#475569;cursor:pointer;position:relative}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-s4trig:hover{background:#F4F1EC;color:#0E1B2E}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-s4trig::after{content:"";position:absolute;right:-7px;top:9px;bottom:9px;width:1px;background:#E5E2DC}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-s4trig:hover{background:#EBEFF4;color:#1F2125}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 .hl-s4trig::after{content:"";position:absolute;right:-7px;top:9px;bottom:9px;width:1px;background:#DAE0E7}
 #bpx .hl-s4trig svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxVtitle{display:flex;align-items:center;gap:6px;font-size:15px !important;font-weight:600 !important;color:#0E1B2E}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxVtitle{display:flex;align-items:center;gap:6px;font-size:15px !important;font-weight:600 !important;color:#1F2125}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxVtitle .hl-bc{font-weight:500;color:#64748b}
 #bpx .hl-bcs{width:14px;height:14px;fill:none;stroke:#94a3b8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxVsub{display:none !important}
@@ -92,21 +92,21 @@
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #hlTabs{display:none !important}
 
 /* ---- dark ---- */
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark,#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark .bpx-app{background:#0a0f17 !important}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark #bpxSide{background:#0f1520 !important;border-color:#1c2533 !important;box-shadow:none !important;color:#F3F1EC}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark :is(.hl-acct-t b,#bpxVtitle){color:#F3F1EC !important}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark .hl-acct:hover{background:#17202d !important}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark .hl-search{background:#111824 !important;border-color:#222d3d !important;color:#DCD8D0 !important}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark #bpxSide .hl-ni{color:#DCD8D0 !important}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark #bpxSide .hl-ni:hover,#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark #bpxSide .hl-si:hover{background:#17202d !important;color:#fff !important}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark #bpxSide :is(.hl-ni.on:not(.hl-par),.hl-si.on){background:#0f2340 !important;color:#fff !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark,#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark .bpx-app{background:#121416 !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark #bpxSide{background:#191b1e !important;border-color:#272b2f !important;box-shadow:none !important;color:#EBEFF4}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark :is(.hl-acct-t b,#bpxVtitle){color:#EBEFF4 !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark .hl-acct:hover{background:#222529 !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark .hl-search{background:#1C1E21 !important;border-color:#2f3338 !important;color:#CDD5DF !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark #bpxSide .hl-ni{color:#CDD5DF !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark #bpxSide .hl-ni:hover,#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark #bpxSide .hl-si:hover{background:#222529 !important;color:#fff !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark #bpxSide :is(.hl-ni.on:not(.hl-par),.hl-si.on){background:#272b2f !important;color:#fff !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark #bpxSide .hl-par.on{color:#fff !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark #bpxSide .hl-si{color:#9fb0c8}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark #bpxSide .hl-subs{border-left-color:#222d3d}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark .hl-s4note{background:#111824;border-color:#222d3d}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark .hl-s4note b{color:#F3F1EC}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark .hl-s4trig{color:#DCD8D0}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark .hl-s4trig:hover{background:#17202d;color:#fff}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark .hl-s4trig::after{background:#222d3d}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark #bpxSide .hl-subs{border-left-color:#2f3338}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark .hl-s4note{background:#1C1E21;border-color:#2f3338}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark .hl-s4note b{color:#EBEFF4}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark .hl-s4trig{color:#CDD5DF}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark .hl-s4trig:hover{background:#222529;color:#fff}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4.bpx-dark .hl-s4trig::after{background:#2f3338}
 /* the classic sidebar's sliding highlight has no place here */
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-s4 #bpxSide .bp-slide{display:none !important}

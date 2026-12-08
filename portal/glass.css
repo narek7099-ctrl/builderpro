@@ -7,7 +7,7 @@
    ===================================================================== */
 
 /* ---- white behind everything ---- */
-#bpx#bpx#bpx#bpx#bpx#bpx .bpx-app{background:linear-gradient(180deg,#ffffff 0%,#FBFAF8 100%) fixed}
+#bpx#bpx#bpx#bpx#bpx#bpx .bpx-app{background:linear-gradient(180deg,#ffffff 0%,#F8F9FB 100%) fixed}
 #bpx#bpx#bpx#bpx#bpx#bpx .bpx-main{background:transparent !important}
 
 /* ---- clear glass cards with a blue shine ---- */
@@ -28,7 +28,7 @@
     inset 0 1px 0 rgba(255,255,255,1),
     inset 0 -1px 0 rgba(36,86,211,.06),
     inset 0 0 24px -12px rgba(36,86,211,.18),
-    0 1px 2px rgba(16,24,40,.04),
+    0 1px 2px rgba(29,31,35,.04),
     0 18px 38px -26px rgba(0,70,180,.38) !important;
   transition:translate .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1),border-color .3s,background-position 1.1s cubic-bezier(.22,1,.36,1) !important}
 @media (any-hover:hover){
@@ -58,7 +58,7 @@
 /* ---- deep navy sidebar with a sheen ---- */
 #bpx#bpx#bpx#bpx#bpx#bpx #bpxSide{background:
   radial-gradient(420px 260px at 0% 0%,rgba(36,86,211,.28),transparent 70%),
-  linear-gradient(180deg,#0b2246 0%,#061a37 45%,#031127 100%) !important;
+  linear-gradient(180deg,#282c30 0%,#061a37 45%,#031127 100%) !important;
   box-shadow:inset -1px 0 0 rgba(255,255,255,.06) !important}
 
 /* ---- glossy buttons ---- */
@@ -67,27 +67,27 @@
 #bpx#bpx#bpx#bpx#bpx#bpx #bpxViewArea[data-fin="estimates"] .fin-new-est{
   background:linear-gradient(180deg,#4873E0 0%,#2558DA 48%,#2355D1 52%,#204CBD 100%) !important;color:#fff !important;border:0 !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,40,120,.25),0 8px 18px -10px rgba(36,86,211,.9) !important}
-#bpx#bpx#bpx#bpx#bpx#bpx:not(.bpx-dark) #bpxViewArea .bpx-btn.ghost:not(.fin-new-est){color:#0b1a33 !important;
+#bpx#bpx#bpx#bpx#bpx#bpx:not(.bpx-dark) #bpxViewArea .bpx-btn.ghost:not(.fin-new-est){color:#202226 !important;
   background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(240,246,255,.8)) !important;border:1px solid rgba(36,86,211,.14) !important;
-  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,24,40,.05) !important}
+  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(29,31,35,.05) !important}
 
 /* ---- phone: the same glass; no blur so scrolling stays smooth ---- */
 #bpx#bpx#bpx#bpx#bpx#bpx.bp-m:not(.bpx-dark) #bpxViewArea :is(.bpx-panel,.bpx-stat,.bpx-mk-card,.pjk-stat,.pj-card,.mh2-owed,.mh2-tiles,.mh2-card,.ws-step,.bpx-convlist,.bpx-thread,.st-plan,.bpx-rg-hero,.brn-card,.pj-route,.dash-projs,.bpx-cd-card,.bpp-ask-row,.pjk-live,.pjl,.qb-step,.cl-tile,.cl-card,.wa-list,.wa-dh,.wa-tcard,.wa-node,.rcp-hero,.rcp-stat,.rcp-card,.bpt-get,.cz-sec,.cz-prev,.sp-pk-box,.tc,.sp-aisle,.sp-chain,.bpx-pay-flow>div){-webkit-backdrop-filter:none;backdrop-filter:none}
-#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .bpx-app{background:linear-gradient(180deg,#ffffff,#FBFAF8)}
+#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .bpx-app{background:linear-gradient(180deg,#ffffff,#F8F9FB)}
 #bpx#bpx#bpx#bpx#bpx#bpx.bp-m:not(.bpx-dark) .mh2-tile:not(.pri){background:rgba(240,246,255,.7);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(36,86,211,.08)}
 
 /* ---- dark: navy glass ---- */
 #bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .bpx-app{background:
   radial-gradient(1100px 700px at 88% -12%,rgba(36,86,211,.22),transparent 62%),
   radial-gradient(800px 600px at 15% 25%,rgba(40,90,200,.14),transparent 60%),
-  linear-gradient(180deg,#081120,#050b16) fixed}
+  linear-gradient(180deg,#16181A,#101113) fixed}
 #bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark #bpxViewArea :is(.bpx-panel,.bpx-stat,.bpx-mk-card,.rp-plat,.ls-pv,.pjk-stat,.mh2-owed,.mh2-tiles,.mh2-card){
-  background:linear-gradient(180deg,rgba(28,36,54,.82) 0%,rgba(18,24,38,.7) 100%) !important;
+  background:linear-gradient(180deg,rgba(41,44,49,.82) 0%,rgba(29,31,35,.7) 100%) !important;
   -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
   border:1px solid rgba(255,255,255,.07) !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px -22px rgba(14,27,46,.7) !important}
-#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark #hlTop{background:rgba(8,14,26,.6) !important;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.06) !important}
-#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .cal-one>.cal-rail{background:rgba(10,16,30,.4)}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px -22px rgba(31,33,37,.7) !important}
+#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark #hlTop{background:rgba(19,21,23,.6) !important;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.06) !important}
+#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .cal-one>.cal-rail{background:rgba(22,24,26,.4)}
 
 @media (prefers-reduced-transparency:reduce){
   #bpx#bpx#bpx#bpx#bpx#bpx #bpxViewArea :is(.bpx-panel,.bpx-stat,.bpx-mk-card,.pjk-stat){-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -125,7 +125,7 @@
 #bpx#bpx#bpx#bpx#bpx#bpx #bpxViewArea :is(.bpx-jobtabs,.bpt-seg,.bpx-mailtabs)::-webkit-scrollbar{display:none}
 #bpx#bpx#bpx#bpx#bpx#bpx #bpxViewArea :is(.bpx-jobtabs,.bpt-seg,.bpx-mailtabs)>:is(button,a){flex:0 0 auto;border:0 !important;border-radius:999px !important;margin:0 !important;padding:7px 15px !important;min-height:0;
   background:transparent !important;color:#5b6b82 !important;box-shadow:none !important;white-space:nowrap;font-weight:500 !important;transition:background .25s,color .2s,box-shadow .25s !important}
-#bpx#bpx#bpx#bpx#bpx#bpx #bpxViewArea :is(.bpx-jobtabs,.bpt-seg,.bpx-mailtabs)>:is(button,a):hover{color:#0b1a33 !important;background:rgba(255,255,255,.55) !important}
+#bpx#bpx#bpx#bpx#bpx#bpx #bpxViewArea :is(.bpx-jobtabs,.bpt-seg,.bpx-mailtabs)>:is(button,a):hover{color:#202226 !important;background:rgba(255,255,255,.55) !important}
 #bpx#bpx#bpx#bpx#bpx#bpx #bpxViewArea :is(.bpx-jobtabs,.bpt-seg,.bpx-mailtabs)>:is(button,a):is(.on,.active,[aria-selected=true]){
   background:linear-gradient(180deg,#ffffff,#F4F7FD) !important;color:#1C42A4 !important;font-weight:600 !important;
   box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(36,86,211,.13),0 4px 10px -4px rgba(36,86,211,.38) !important}
@@ -141,7 +141,7 @@
 #bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark #bpxViewArea :is(.bpx-jobtabs,.bpt-seg,.bpx-mailtabs)>:is(button,a){color:#9fb0c8 !important}
 #bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark #bpxViewArea :is(.bpx-jobtabs,.bpt-seg,.bpx-mailtabs)>:is(button,a):is(.on,.active,[aria-selected=true]){background:rgba(255,255,255,.13) !important;color:#fff !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12) !important}
 #bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark #bpxViewArea :is(.ws-step,.bpx-convlist,.bpx-thread,.st-plan,.bpx-rg-hero,.brn-card,.pj-route,.dash-projs,.bpx-cd-card,.bpp-ask-row,.pjk-live,.pjl,.qb-step,.cl-tile,.cl-card,.wa-list,.wa-dh,.wa-tcard,.wa-node,.rcp-hero,.rcp-stat,.rcp-card,.bpt-get,.cz-sec,.cz-prev,.sp-pk-box,.tc,.sp-aisle,.sp-chain,.bpx-pay-flow>div){
-  background:linear-gradient(180deg,rgba(28,36,54,.82) 0%,rgba(18,24,38,.7) 100%) !important;border:1px solid rgba(255,255,255,.07) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px -22px rgba(14,27,46,.7) !important}
+  background:linear-gradient(180deg,rgba(41,44,49,.82) 0%,rgba(29,31,35,.7) 100%) !important;border:1px solid rgba(255,255,255,.07) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px -22px rgba(31,33,37,.7) !important}
 
 /* =====================================================================
    AI Team (2026-11): the team map as a living network. A glowing blue orb
@@ -158,7 +158,7 @@
 /* tabs: glass pills */
 #bpx#bpx#bpx#bpx#bpx .ai-top{gap:8px;padding:4px 2px 6px}
 #bpx#bpx#bpx#bpx#bpx .ai-tab{border:1px solid rgba(36,86,211,.13);background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(240,246,255,.7));color:#3c4c63;
-  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,24,40,.04);transition:background .25s,border-color .25s,box-shadow .25s,color .2s,translate .3s cubic-bezier(.22,1,.36,1)}
+  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(29,31,35,.04);transition:background .25s,border-color .25s,box-shadow .25s,color .2s,translate .3s cubic-bezier(.22,1,.36,1)}
 #bpx#bpx#bpx#bpx#bpx .ai-tab:hover{border-color:rgba(36,86,211,.3);translate:0 -1px}
 #bpx#bpx#bpx#bpx#bpx .ai-tab.on{background:linear-gradient(180deg,#4873E0,#2355D1 55%,#204CBD);border-color:transparent;color:#fff;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -10px rgba(36,86,211,.9)}
@@ -172,7 +172,7 @@
     linear-gradient(145deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 30%),
     radial-gradient(120% 85% at 100% 0%,rgba(36,86,211,.08),rgba(36,86,211,0) 56%),
     linear-gradient(180deg,#fff,#F7F9FD);
-  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,24,40,.04),0 22px 44px -28px rgba(0,70,180,.35)}
+  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(29,31,35,.04),0 22px 44px -28px rgba(0,70,180,.35)}
 #bpx#bpx#bpx#bpx#bpx .aib:before{background-image:radial-gradient(rgba(36,86,211,.16) 1px,transparent 1px);background-size:22px 22px}
 /* orbit rings behind the team */
 #bpx#bpx#bpx#bpx#bpx .aib-in::before,#bpx#bpx#bpx#bpx#bpx .aib-in::after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
@@ -184,7 +184,7 @@
 /* assistants: glass cards */
 #bpx#bpx#bpx#bpx#bpx .aib-box{position:relative;width:212px;border-radius:16px;border:1px solid rgba(36,86,211,.14);padding:11px 13px;
   background:linear-gradient(145deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,0) 34%),radial-gradient(120% 85% at 100% 0%,rgba(36,86,211,.10),rgba(36,86,211,0) 58%),linear-gradient(180deg,rgba(255,255,255,.92),rgba(244,248,255,.85));
-  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,24,40,.04),0 14px 30px -20px rgba(0,70,180,.4);
+  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(29,31,35,.04),0 14px 30px -20px rgba(0,70,180,.4);
   transition:translate .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1),border-color .3s}
 #bpx#bpx#bpx#bpx#bpx .aib-box::after{content:"";position:absolute;top:10px;right:10px;width:7px;height:7px;border-radius:50%;background:#13A27E;box-shadow:0 0 0 3px rgba(19,158,124,.16)}
 #bpx#bpx#bpx#bpx#bpx .aib-n:hover .aib-box{transform:none;translate:0 -4px;border-color:rgba(36,86,211,.35);box-shadow:inset 0 1px 0 #fff,0 0 0 4px rgba(36,86,211,.07),0 26px 44px -22px rgba(0,80,200,.55)}
@@ -196,7 +196,7 @@
 /* the AI CEO: a glowing orb with a turning ring of light */
 #bpx#bpx#bpx#bpx#bpx .aib-ceo .aib-box{width:236px;padding:14px 15px;border-color:rgba(36,86,211,.3);box-shadow:inset 0 1px 0 #fff,0 0 0 4px rgba(36,86,211,.07),0 22px 44px -20px rgba(0,80,200,.55);
   background:linear-gradient(145deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,0) 36%),radial-gradient(130% 95% at 100% 0%,rgba(36,86,211,.18),rgba(36,86,211,0) 60%),linear-gradient(180deg,#fff,#F1F4FC)}
-#bpx#bpx#bpx#bpx#bpx .aib-ceo .aib-i{width:46px;height:46px;border-radius:50%;color:#fff;background:radial-gradient(circle at 30% 25%,#809EEA 0,#2355D1 48%,#0E1B2E 100%);
+#bpx#bpx#bpx#bpx#bpx .aib-ceo .aib-i{width:46px;height:46px;border-radius:50%;color:#fff;background:radial-gradient(circle at 30% 25%,#809EEA 0,#2355D1 48%,#1F2125 100%);
   box-shadow:0 10px 22px -8px rgba(36,86,211,.8),inset 0 1px 0 rgba(255,255,255,.4)}
 #bpx#bpx#bpx#bpx#bpx .aib-ceo .aib-i::before{content:"";position:absolute;inset:-5px;border-radius:50%;padding:2px;
   background:conic-gradient(from 0deg,rgba(36,86,211,0),rgba(90,162,255,.9),rgba(36,86,211,0) 40%);
@@ -220,15 +220,15 @@
 #bpx#bpx#bpx#bpx#bpx .ai-side{background:rgba(240,246,255,.55);border-right-color:rgba(36,86,211,.1)}
 #bpx#bpx#bpx#bpx#bpx .ai-side button.on,#bpx#bpx#bpx#bpx#bpx .ai-side button:hover{background:#fff;color:#1C42A4;box-shadow:0 0 0 1px rgba(36,86,211,.12),0 4px 10px -6px rgba(36,86,211,.35)}
 #bpx#bpx#bpx#bpx#bpx .ai-side .ai-new{border-color:rgba(36,86,211,.16);background:linear-gradient(180deg,#fff,#F4F7FD);box-shadow:inset 0 1px 0 #fff}
-#bpx#bpx#bpx#bpx#bpx .ai-av{background:radial-gradient(circle at 30% 25%,#809EEA 0,#2355D1 50%,#0E1B2E 100%);box-shadow:0 6px 14px -6px rgba(36,86,211,.8),inset 0 1px 0 rgba(255,255,255,.35)}
+#bpx#bpx#bpx#bpx#bpx .ai-av{background:radial-gradient(circle at 30% 25%,#809EEA 0,#2355D1 50%,#1F2125 100%);box-shadow:0 6px 14px -6px rgba(36,86,211,.8),inset 0 1px 0 rgba(255,255,255,.35)}
 #bpx#bpx#bpx#bpx#bpx .ai-hello .ai-av{width:62px;height:62px;box-shadow:0 0 0 8px rgba(36,86,211,.08),0 14px 30px -12px rgba(36,86,211,.7)}
 #bpx#bpx#bpx#bpx#bpx .ai-hello .ai-av .ms{font-size:28px}
-#bpx#bpx#bpx#bpx#bpx .ai-hello h2{font-size:26px;letter-spacing:-.02em;color:#0b1a33}
+#bpx#bpx#bpx#bpx#bpx .ai-hello h2{font-size:26px;letter-spacing:-.02em;color:#202226}
 #bpx#bpx#bpx#bpx#bpx .ai-m.u{background:linear-gradient(180deg,#3262DC,#2355D1);color:#fff;border-bottom-right-radius:6px;box-shadow:0 8px 18px -10px rgba(36,86,211,.85)}
 #bpx#bpx#bpx#bpx#bpx .ai-m.u a{color:#fff}
 #bpx#bpx#bpx#bpx#bpx .ai-hint button{border:1px solid rgba(36,86,211,.13);border-radius:16px;
   background:linear-gradient(145deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,0) 40%),linear-gradient(180deg,#fff,#F6F8FD);box-shadow:inset 0 1px 0 #fff,0 8px 18px -14px rgba(0,70,180,.4);
-  transition:translate .35s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .3s;color:#24344d}
+  transition:translate .35s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .3s;color:#373c42}
 #bpx#bpx#bpx#bpx#bpx .ai-hint button:hover{translate:0 -3px;border-color:rgba(36,86,211,.32);background:#fff;box-shadow:0 0 0 4px rgba(36,86,211,.06),0 16px 30px -18px rgba(0,80,200,.5)}
 #bpx#bpx#bpx#bpx#bpx .ai-box{border:1px solid rgba(36,86,211,.16);border-radius:26px;background:rgba(255,255,255,.92);box-shadow:inset 0 1px 0 #fff,0 10px 28px -14px rgba(0,70,180,.35);transition:border-color .2s,box-shadow .2s}
 #bpx#bpx#bpx#bpx#bpx .ai-box:focus-within{border-color:#ADBFEE;box-shadow:0 0 0 4px rgba(36,86,211,.12),0 10px 28px -14px rgba(0,70,180,.4)}
@@ -242,12 +242,12 @@
   box-shadow:inset 0 1px 0 #fff,0 14px 30px -22px rgba(0,70,180,.38)}
 #bpx#bpx#bpx#bpx#bpx .ai-tk-r{background:rgba(240,246,255,.7);border:1px solid rgba(36,86,211,.08)}
 /* dark */
-#bpx.bpx-dark#bpx#bpx#bpx#bpx .aib,#bpx.bpx-dark#bpx#bpx#bpx#bpx .ai-wrap,#bpx.bpx-dark#bpx#bpx#bpx#bpx :is(.ai-tk,.ai-ap,.ai-card,.ai-hint button,.ai-box){background:linear-gradient(180deg,rgba(28,36,54,.85),rgba(18,24,38,.75));border-color:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-#bpx.bpx-dark#bpx#bpx#bpx#bpx .aib-box{background:linear-gradient(180deg,rgba(30,40,60,.92),rgba(20,27,42,.9));border-color:rgba(255,255,255,.09)}
+#bpx.bpx-dark#bpx#bpx#bpx#bpx .aib,#bpx.bpx-dark#bpx#bpx#bpx#bpx .ai-wrap,#bpx.bpx-dark#bpx#bpx#bpx#bpx :is(.ai-tk,.ai-ap,.ai-card,.ai-hint button,.ai-box){background:linear-gradient(180deg,rgba(41,44,49,.85),rgba(29,31,35,.75));border-color:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+#bpx.bpx-dark#bpx#bpx#bpx#bpx .aib-box{background:linear-gradient(180deg,rgba(44,48,53,.92),rgba(32,34,38,.9));border-color:rgba(255,255,255,.09)}
 #bpx.bpx-dark#bpx#bpx#bpx#bpx .aib-i{background:rgba(36,86,211,.16);box-shadow:none}
-#bpx.bpx-dark#bpx#bpx#bpx#bpx .aib-foot,#bpx.bpx-dark#bpx#bpx#bpx#bpx .ai-side{background:rgba(10,16,30,.4)}
+#bpx.bpx-dark#bpx#bpx#bpx#bpx .aib-foot,#bpx.bpx-dark#bpx#bpx#bpx#bpx .ai-side{background:rgba(22,24,26,.4)}
 #bpx.bpx-dark#bpx#bpx#bpx#bpx .aib-foot>span{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08);color:#b8c4d6}
-#bpx.bpx-dark#bpx#bpx#bpx#bpx .ai-tab:not(.on){background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08);color:#DBD7CE}
+#bpx.bpx-dark#bpx#bpx#bpx#bpx .ai-tab:not(.on){background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08);color:#CBD3DE}
 @media (prefers-reduced-motion:reduce){#bpx .aib-ceo .aib-box::before,#bpx .aib-ceo .aib-i::before{animation:none !important}}
 
 /* the homepage sits under the app on the same page: while the app is open its
@@ -268,7 +268,7 @@ html:has(#bpx.open) :is(.marquee_track,.flow_dash){animation-play-state:paused !
 #bpx .pj-img{overflow:hidden}
 #bpx .pj-img img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 @media (any-hover:hover){#bpx .pj-card:hover .pj-img img{transform:scale(1.05)}}
-#bpx .pj-st{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:5px 10px 5px 8px;border-radius:999px;background:rgba(255,255,255,.88);color:#0b1b33;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 16px -10px rgba(14,27,46,.6)}
+#bpx .pj-st{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:5px 10px 5px 8px;border-radius:999px;background:rgba(255,255,255,.88);color:#202226;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 16px -10px rgba(31,33,37,.6)}
 #bpx .pj-st i{width:7px;height:7px;border-radius:50%;background:#2355D1;box-shadow:0 0 0 3px rgba(36,86,211,.18)}
 #bpx .pj-st.late i{background:#2455D2;box-shadow:0 0 0 3px rgba(9,112,247,.2)}
 #bpx .pj-st.ok i{background:#13A27E;box-shadow:0 0 0 3px rgba(19,158,124,.2)}
@@ -290,7 +290,7 @@ html:has(#bpx.open) :is(.marquee_track,.flow_dash){animation-play-state:paused !
 @media (min-width:761px){#bpx#bpx#bpx#bpx#bpx#bpx .pjs-menu .pjs-tab:hover{background:rgba(36,86,211,.07) !important}}
 @media (min-width:761px){#bpx#bpx#bpx#bpx#bpx#bpx .pjs-menu .pjs-tab.on{background:rgba(36,86,211,.1) !important;color:#2355D1 !important}}
 @media (min-width:761px){#bpx#bpx#bpx#bpx#bpx#bpx .pjs-menu .pjs-tab .pjs-n{margin-left:auto}}
-@media (min-width:761px){#bpx.bpx-dark .pjs-menu{background:rgba(16,24,40,.96);border-color:rgba(255,255,255,.1)}}
+@media (min-width:761px){#bpx.bpx-dark .pjs-menu{background:rgba(29,31,35,.96);border-color:rgba(255,255,255,.1)}}
 
 @media (min-width:761px){#bpx .pjs-vg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}}
 @media (min-width:761px){#bpx#bpx#bpx .pjs-vg .pjs-vr{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid rgba(36,86,211,.12);border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(240,246,255,.75));box-shadow:inset 0 1px 0 #fff}}
@@ -306,11 +306,11 @@ html:has(#bpx.open) :is(.marquee_track,.flow_dash){animation-play-state:paused !
 @media (max-width:640px){}
 
 @media (min-width:761px){#bpx#bpx#bpx#bpx#bpx.bp-m:not(.bpx-dark) .pjs-hero{background:radial-gradient(120% 120% at 100% 0,rgba(36,86,211,.12),transparent 60%),linear-gradient(180deg,#fff,#F6F8FD) !important;color:var(--ink) !important;border-bottom:1px solid rgba(36,86,211,.12) !important}}
-@media (min-width:761px){#bpx#bpx#bpx#bpx#bpx.bp-m:not(.bpx-dark) .pjs-hero :is(h1,h2,h3,b,strong,.pjs-name,.pjs-t){color:#0b1b33 !important}}
+@media (min-width:761px){#bpx#bpx#bpx#bpx#bpx.bp-m:not(.bpx-dark) .pjs-hero :is(h1,h2,h3,b,strong,.pjs-name,.pjs-t){color:#202226 !important}}
 @media (min-width:761px){#bpx#bpx#bpx#bpx#bpx.bp-m:not(.bpx-dark) .pjs-hero :is(small,span:not(.ms),p,label,.pjs-sub,.pjs-addr,.pjs-job){color:#5b6b82 !important}}
 @media (min-width:761px){#bpx#bpx#bpx#bpx#bpx.bp-m:not(.bpx-dark) .pjs-hero svg circle.tr{stroke:rgba(36,86,211,.12)}}
-@media (min-width:761px){#bpx#bpx#bpx#bpx#bpx.bp-m:not(.bpx-dark) .pjs-hero :is(.pjs-x,[aria-label=Close]){background:rgba(36,86,211,.08) !important;color:#0b1b33 !important}}
-@media (min-width:761px){#bpx#bpx#bpx#bpx#bpx.bp-m:not(.bpx-dark) .pjs-hero :is(button,a.pjl-b,.pjl-b,.pjs-act,a):not(.pjs-x):not([aria-label=Close]){background:#fff !important;border:1px solid rgba(36,86,211,.16) !important;color:#0b1b33 !important;box-shadow:0 6px 16px -12px rgba(0,60,160,.5) !important}}
+@media (min-width:761px){#bpx#bpx#bpx#bpx#bpx.bp-m:not(.bpx-dark) .pjs-hero :is(.pjs-x,[aria-label=Close]){background:rgba(36,86,211,.08) !important;color:#202226 !important}}
+@media (min-width:761px){#bpx#bpx#bpx#bpx#bpx.bp-m:not(.bpx-dark) .pjs-hero :is(button,a.pjl-b,.pjl-b,.pjs-act,a):not(.pjs-x):not([aria-label=Close]){background:#fff !important;border:1px solid rgba(36,86,211,.16) !important;color:#202226 !important;box-shadow:0 6px 16px -12px rgba(0,60,160,.5) !important}}
 @media (min-width:761px){#bpx#bpx#bpx#bpx#bpx.bp-m:not(.bpx-dark) .pjs-hero :is(button,a,.pjl-b,.pjs-act) *{color:inherit !important}}
 @media (min-width:761px){#bpx#bpx#bpx#bpx#bpx.bp-m:not(.bpx-dark) .pjs-hero :is(button,.pjl-b,.pjs-act).pri,#bpx#bpx#bpx#bpx#bpx.bp-m:not(.bpx-dark) .pjs-hero .pjs-act.primary{background:linear-gradient(160deg,#4E78E1,#2355D1) !important;border-color:transparent !important;color:#fff !important}}
 @media (min-width:761px){#bpx#bpx#bpx#bpx#bpx.bp-m:not(.bpx-dark) .pjs-hero .pjs-act .ms{color:#2355D1 !important}}
@@ -330,7 +330,7 @@ html:has(#bpx.open) :is(.marquee_track,.flow_dash){animation-play-state:paused !
 @media (min-width:761px){#bpx#bpx#bpx#bpx#bpx#bpx .pjs-tabs .pjs-tab:not(.pjs-menu .pjs-tab){flex:0 0 auto;height:36px !important;padding:0 14px !important;gap:6px !important;border:0 !important;border-radius:999px !important;margin:0 !important;
   background:transparent !important;color:#5b6b82 !important;box-shadow:none !important;font-weight:500 !important;font-size:13.5px !important;white-space:nowrap;transition:background .25s,color .2s,box-shadow .25s !important}}
 @media (min-width:761px){#bpx#bpx#bpx#bpx#bpx#bpx .pjs-tabs .pjs-tab:not(.pjs-menu .pjs-tab) .ms{font-size:18px !important;color:inherit !important}}
-@media (min-width:761px){#bpx#bpx#bpx#bpx#bpx#bpx .pjs-tabs .pjs-tab:not(.pjs-menu .pjs-tab):hover{color:#0b1a33 !important;background:rgba(255,255,255,.6) !important}}
+@media (min-width:761px){#bpx#bpx#bpx#bpx#bpx#bpx .pjs-tabs .pjs-tab:not(.pjs-menu .pjs-tab):hover{color:#202226 !important;background:rgba(255,255,255,.6) !important}}
 @media (min-width:761px){#bpx#bpx#bpx#bpx#bpx#bpx .pjs-tabs .pjs-tab.on:not(.pjs-menu .pjs-tab),#bpx#bpx#bpx#bpx#bpx#bpx .pjs-tabs .pjs-more-b[aria-expanded=true]{
   background:linear-gradient(180deg,#fff,#F4F7FD) !important;color:#1C42A4 !important;font-weight:600 !important;
   box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(36,86,211,.13),0 4px 10px -4px rgba(36,86,211,.38) !important}}
@@ -391,7 +391,7 @@ html:has(#bpx.open) :is(.marquee_track,.flow_dash){animation-play-state:paused !
 #bpx#bpx#bpx#bpx .ap-t{flex:1;min-width:0}
 #bpx#bpx#bpx#bpx .ap-t b{display:block;font-size:13.5px;font-weight:600}
 #bpx#bpx#bpx#bpx .ap-t span{display:block;font-size:12px;color:#7b8aa3;margin-top:1px}
-#bpx .ap-sw{flex:none;width:44px;height:26px;border-radius:999px;border:0;padding:0;cursor:pointer;position:relative;background:#E0DDD5;transition:background .2s}
+#bpx .ap-sw{flex:none;width:44px;height:26px;border-radius:999px;border:0;padding:0;cursor:pointer;position:relative;background:#D2D9E3;transition:background .2s}
 #bpx .ap-sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,20,60,.3);transition:transform .2s}
 #bpx .ap-sw[aria-checked=true]{background:linear-gradient(160deg,#4E78E1,#2355D1)}
 #bpx .ap-sw[aria-checked=true] i{transform:translateX(18px)}
@@ -415,8 +415,8 @@ html:has(#bpx.open) :is(.marquee_track,.flow_dash){animation-play-state:paused !
 #bpx.bp-m .ap-sw[aria-checked=true] i{transform:translateX(22px)}
 
 /* default trade photo on a project with no photos yet: a small "Add photo" to swap in the real one */
-#bpx .pj-addp{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;border:0;cursor:pointer;font:inherit;font-size:11.5px;font-weight:700;color:#0b1b33;
-  padding:6px 11px 6px 9px;border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 16px -10px rgba(14,27,46,.6);opacity:.92;transition:opacity .2s,background .2s,color .2s}
+#bpx .pj-addp{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;border:0;cursor:pointer;font:inherit;font-size:11.5px;font-weight:700;color:#202226;
+  padding:6px 11px 6px 9px;border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 16px -10px rgba(31,33,37,.6);opacity:.92;transition:opacity .2s,background .2s,color .2s}
 #bpx .pj-addp .ms{font-size:15px;color:#2355D1}
 #bpx .pj-addp:hover{background:#2355D1;color:#fff;opacity:1}
 #bpx .pj-addp:hover .ms{color:#fff}
@@ -446,7 +446,7 @@ html:has(#bpx.open) :is(.marquee_track,.flow_dash){animation-play-state:paused !
 #bpx .jr-hero-in{position:relative;padding:22px 26px 20px;width:100%}
 #bpx .jr-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;color:#fff;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 #bpx .jr-x:hover{background:rgba(255,255,255,.3)}
-#bpx .jr-done{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:5px 11px 5px 8px;border-radius:999px;background:rgba(19,158,124,.9);color:#0E1B2E}
+#bpx .jr-done{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:5px 11px 5px 8px;border-radius:999px;background:rgba(19,158,124,.9);color:#1F2125}
 #bpx .jr-done .ms{font-size:16px}
 #bpx#bpx#bpx#bpx#bpx .jr-modal .jr-hero h2{margin:10px 0 2px;font-size:28px !important;line-height:1.15;font-weight:650;letter-spacing:-.02em;color:#fff}
 #bpx .jr-hero p{margin:0;font-size:14.5px;color:rgba(255,255,255,.82)}
@@ -481,7 +481,7 @@ html:has(#bpx.open) :is(.marquee_track,.flow_dash){animation-play-state:paused !
 #bpx .jr-chips span{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(36,86,211,.08);color:#1C42A4}
 #bpx .jr-tl{list-style:none;margin:0;padding:0;position:relative}
 #bpx .jr-tl li{display:flex;align-items:flex-start;gap:12px;padding:8px 0;position:relative}
-#bpx .jr-tl li>i{width:12px;height:12px;border-radius:50%;flex:none;margin-top:4px;background:#E0DDD5;box-shadow:0 0 0 4px #fff;position:relative;z-index:1}
+#bpx .jr-tl li>i{width:12px;height:12px;border-radius:50%;flex:none;margin-top:4px;background:#D2D9E3;box-shadow:0 0 0 4px #fff;position:relative;z-index:1}
 #bpx .jr-tl li.ok>i{background:#13A27E}
 #bpx .jr-tl li:not(:last-child)::before{content:"";position:absolute;left:5px;top:20px;bottom:-6px;width:2px;background:rgba(36,86,211,.12)}
 #bpx .jr-tl li>div{flex:1;min-width:0}
@@ -546,15 +546,15 @@ html:has(#bpx.open) :is(.marquee_track,.flow_dash){animation-play-state:paused !
 @media (min-width:761px){#bpx#bpx#bpx#bpx#bpx#bpx#bpx :is(.bp-cta,.bpx-addbtn,.bpx-donebtn,.pjs-act.primary,[data-fin="estimates"] .fin-new-est,
   .bpx-modal .row>.bpx-btn:last-child:not(.ghost):not(.danger):not(.tc-danger),.bpx-modal .row>span>.bpx-btn:last-child:not(.ghost):not(.danger)){
   background:#13A27E!important;background-image:none!important;
-  color:#0E1B2E!important;border:1px solid transparent!important;
+  color:#1F2125!important;border:1px solid transparent!important;
   box-shadow:0 1px 2px rgba(0,60,40,.22)!important}}
 @media (min-width:761px){#bpx#bpx#bpx#bpx#bpx#bpx#bpx :is(.bp-cta,.bpx-addbtn,.bpx-donebtn,.pjs-act.primary,[data-fin="estimates"] .fin-new-est,
   .bpx-modal .row>.bpx-btn:last-child:not(.ghost):not(.danger):not(.tc-danger),.bpx-modal .row>span>.bpx-btn:last-child:not(.ghost):not(.danger)):hover{
-  background:#119171!important;background-image:none!important;color:#0E1B2E!important}}
-@media (min-width:761px){#bpx#bpx#bpx#bpx#bpx#bpx#bpx :is(.bp-cta,.bpx-addbtn,.bpx-donebtn,.pjs-act.primary,.fin-new-est) :is(.ms,svg){color:#0E1B2E!important}}
+  background:#119171!important;background-image:none!important;color:#1F2125!important}}
+@media (min-width:761px){#bpx#bpx#bpx#bpx#bpx#bpx#bpx :is(.bp-cta,.bpx-addbtn,.bpx-donebtn,.pjs-act.primary,.fin-new-est) :is(.ms,svg){color:#1F2125!important}}
 /* done / paid / ready, in the mint family */
 #bpx#bpx#bpx#bpx#bpx#bpx:not(.bpx-dark) .pj-st.ok i{background:#13A27E;box-shadow:0 0 0 3px rgba(19,158,124,.22)}
-#bpx#bpx#bpx#bpx#bpx#bpx:not(.bpx-dark) .jr-done{background:#13A27E;color:#0E1B2E}
+#bpx#bpx#bpx#bpx#bpx#bpx:not(.bpx-dark) .jr-done{background:#13A27E;color:#1F2125}
 #bpx#bpx#bpx#bpx#bpx#bpx:not(.bpx-dark) :is(.jr-tl li.ok>i){background:#13A27E}
 #bpx#bpx#bpx#bpx#bpx#bpx:not(.bpx-dark) :is(.jr-tl em:not(.late),.jr-tag.ok){background:rgba(19,158,124,.13);color:#08775d}
 #bpx#bpx#bpx#bpx#bpx#bpx:not(.bpx-dark) .ap-sw[aria-checked=true]{background:linear-gradient(160deg,#21CBA0,#13A27E)}
@@ -569,12 +569,12 @@ html:has(#bpx.open) :is(.marquee_track,.flow_dash){animation-play-state:paused !
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-rib.bpx-dark{background:
   radial-gradient(1100px 700px at 88% -12%,rgba(36,86,211,.22),transparent 62%),
   radial-gradient(800px 600px at 15% 25%,rgba(40,90,200,.14),transparent 60%),
-  linear-gradient(180deg,#081120,#050b16)}
+  linear-gradient(180deg,#16181A,#101113)}
 #bpx.bp-rib.bpx-dark #bpxRib{opacity:.55}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-rib :is(#bpxViewArea *,#hlTop){-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-rib:not(.bpx-dark) #bpxViewArea :is(.bpx-panel,.bpx-stat,.bpx-mk-card,.rp-plat,.ls-pv,.pjk-stat,.pj-card,.bpx-cwrap,.mh2-owed,.mh2-tiles,.mh2-card,.ws-step,.bpx-convlist,.bpx-thread,.st-plan,.bpx-rg-hero,.brn-card,.pj-route,.dash-projs){background-color:rgba(255,255,255,.5) !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-rib:not(.bpx-dark) #hlTop{background:rgba(255,255,255,.9) !important}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-rib.bpx-dark #hlTop{background:rgba(8,14,26,.9) !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-rib.bpx-dark #hlTop{background:rgba(19,21,23,.9) !important}
 
 /* ---- the AI Team board, alive (portal/aiboard.js, 2026-11-14) ---- */
 #bpx .aib-live>.aib-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
@@ -601,7 +601,7 @@ html:has(#bpx.open) :is(.marquee_track,.flow_dash){animation-play-state:paused !
 @media (prefers-reduced-motion:reduce){#bpx .aib-live>.aib-glow{animation:none}}
 
 /* dark mode: a black sidebar, not navy (2026-11-14) */
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark #bpxSide{background:linear-gradient(180deg,#0b0e13 0%,#07090d 55%,#040507 100%) !important;box-shadow:inset -1px 0 0 rgba(255,255,255,.06) !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark #bpxSide{background:linear-gradient(180deg,#111315 0%,#0d0e0f 55%,#08090A 100%) !important;box-shadow:inset -1px 0 0 rgba(255,255,255,.06) !important}
 
 /* sidebar on short windows (2026-11-14): it needs about 620px; below that it
    scrolled, and on Windows the scrollbar ate into the menu and cut the last

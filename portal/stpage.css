@@ -3,10 +3,10 @@
    with rounded corners like the rest of the app. */
 
 /* the picked section: plain, no blue glow, no blue bar */
-@top .st-nav.on { background: #FFFFFF !important; color: #0E1B2E !important; box-shadow: none !important; border-color: transparent !important; font-weight: 700 !important }
+@top .st-nav.on { background: #FFFFFF !important; color: #1F2125 !important; box-shadow: none !important; border-color: transparent !important; font-weight: 700 !important }
 @top .st-nav.on::before { display: none !important; content: none !important }
-@top .st-nav.on .ms { color: #0E1B2E !important }
-@top.bpx-dark .st-nav.on { background: #1B2432 !important; color: #E8ECF3 !important }
+@top .st-nav.on .ms { color: #1F2125 !important }
+@top.bpx-dark .st-nav.on { background: #272A2E !important; color: #E8ECF3 !important }
 @top.bpx-dark .st-nav.on .ms { color: #E8ECF3 !important }
 
 /* the list */
@@ -16,10 +16,10 @@
 @dk #bpxViewArea .st.st-dk.st-menu .st-navs { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; gap: 0 !important; overflow: visible !important }
 @dk #bpxViewArea .st.st-dk.st-menu .st-find input { height: 46px !important; border-radius: 14px !important; font-size: 15px !important; padding-left: 42px !important; background: #FFFFFF !important }
 @dk #bpxViewArea .st.st-dk.st-menu .st-gh { margin: 22px 0 8px !important; padding: 0 6px !important; font-size: 12px !important; letter-spacing: .07em !important }
-@dk #bpxViewArea .st.st-dk.st-menu .st-navg { gap: 0 !important; background: #FFFFFF !important; border: 1px solid #E8E6E0 !important; border-radius: 18px !important; overflow: hidden !important; box-shadow: none !important }
-@dk #bpxViewArea .st.st-dk.st-menu .st-nav { min-height: 54px !important; padding: 0 18px !important; font-size: 15px !important; font-weight: 600 !important; color: #0E1B2E !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; border-bottom: 1px solid #EFEDE8 !important }
+@dk #bpxViewArea .st.st-dk.st-menu .st-navg { gap: 0 !important; background: #FFFFFF !important; border: 1px solid #DEE3EA !important; border-radius: 18px !important; overflow: hidden !important; box-shadow: none !important }
+@dk #bpxViewArea .st.st-dk.st-menu .st-nav { min-height: 54px !important; padding: 0 18px !important; font-size: 15px !important; font-weight: 600 !important; color: #1F2125 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; border-bottom: 1px solid #E6EBF1 !important }
 @dk #bpxViewArea .st.st-dk.st-menu .st-navg .st-nav:last-child { border-bottom: 0 !important }
-@dk #bpxViewArea .st.st-dk.st-menu .st-nav:hover { background: #F7F6F3 !important }
+@dk #bpxViewArea .st.st-dk.st-menu .st-nav:hover { background: #F2F5F8 !important }
 @dk #bpxViewArea .st.st-dk.st-menu .st-nav .ms { color: #2456D3 !important; font-size: 20px !important }
 @dk #bpxViewArea .st.st-dk.st-menu .st-nav::after { content: "chevron_right"; font-family: 'Material Symbols Rounded'; font-size: 22px; margin-left: auto; color: #A0A6B0 }
 @dk #bpxViewArea .st.st-dk.st-menu .st-plan { margin-top: 16px !important; border-radius: 14px !important }
@@ -27,18 +27,18 @@
 @dk #bpxViewArea .st.st-dk:not(.st-menu) .st-rail { display: none !important }
 @dk #bpxViewArea .st.st-dk:not(.st-menu) .st-back { display: inline-flex !important; align-items: center; gap: 2px; margin: 0 0 14px !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; color: #6E7380 !important; font: inherit; font-size: 14px !important; cursor: pointer; min-height: 0 !important; width: auto !important }
 @dk #bpxViewArea .st.st-dk:not(.st-menu) .st-back .ms { font-size: 18px }
-@dk #bpxViewArea .st.st-dk:not(.st-menu) .st-back:hover { color: #0E1B2E !important }
+@dk #bpxViewArea .st.st-dk:not(.st-menu) .st-back:hover { color: #1F2125 !important }
 @dk #bpxViewArea .st.st-dk .st-body { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; max-width: none !important; width: auto !important }
 @dk #bpxViewArea .st.st-dk .st-sec { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important }
 @dk #bpxViewArea .st.st-dk .st-head h2 { font-size: 24px !important; letter-spacing: -.02em }
-@dk #bpxViewArea .st.st-dk .st-row { border-color: #E8E6E0 !important }
+@dk #bpxViewArea .st.st-dk .st-row { border-color: #DEE3EA !important }
 @dk #bpxViewArea .st.st-dk :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) { background: #FFFFFF !important }
 @dk #bpxViewArea .st.st-dk ~ #bpx-setfoot, @dk #bpxViewArea .st.st-dk #bpx-setfoot { background: none !important; border: 0 !important; box-shadow: none !important; max-width: 760px; margin-left: auto !important; margin-right: auto !important }
-@dk.bpx-dark #bpxViewArea .st.st-dk.st-menu .st-navg { background: #121A28 !important; border-color: #263044 !important }
-@dk.bpx-dark #bpxViewArea .st.st-dk.st-menu .st-nav { color: #E8ECF3 !important; border-color: #263044 !important }
-@dk.bpx-dark #bpxViewArea .st.st-dk.st-menu .st-find input { background: #121A28 !important }
-@dk.bpx-dark #bpxViewArea .st.st-dk .st-row { border-color: #263044 !important }
-@dk.bpx-dark #bpxViewArea .st.st-dk :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) { background: #121A28 !important }
+@dk.bpx-dark #bpxViewArea .st.st-dk.st-menu .st-navg { background: #1E2024 !important; border-color: #34383E !important }
+@dk.bpx-dark #bpxViewArea .st.st-dk.st-menu .st-nav { color: #E8ECF3 !important; border-color: #34383E !important }
+@dk.bpx-dark #bpxViewArea .st.st-dk.st-menu .st-find input { background: #1E2024 !important }
+@dk.bpx-dark #bpxViewArea .st.st-dk .st-row { border-color: #34383E !important }
+@dk.bpx-dark #bpxViewArea .st.st-dk :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) { background: #1E2024 !important }
 
 /* Automations: rounded, like the rest */
 @top .wl-k { border-radius: 18px !important }
@@ -51,5 +51,5 @@
 @dk #bpxViewArea .st.st-dk { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important }
 /* beats deskapp.css's white card (:not(.bpx-dark) + .st:not(.st-menu) outranked the plain rule) */
 @dk #bpxViewArea#bpxViewArea .st.st-dk .st-body { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important }
-/* Automations folder rows in dark mode (were the light #F9F8F6) */
-@top.bpx-dark .wl-fold { background: #182030 !important; border-color: #263044 !important; color: #E8ECF3 !important }
+/* Automations folder rows in dark mode (were the light #F5F7FA) */
+@top.bpx-dark .wl-fold { background: #24272B !important; border-color: #34383E !important; color: #E8ECF3 !important }

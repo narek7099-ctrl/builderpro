@@ -728,7 +728,7 @@
         + (c ? '<div class="bpx-panel"><div class="ca-crewh"><i style="background:' + esc(c.color) + '"></i><div><b>' + esc(c.name) + '</b><span>' + (c.members || []).length + ' in this crew</span></div></div>'
             + '<div class="ca-mates">' + (c.members || []).map(function (m) { return personRow(m, c.color, m.name === C.me.employee.name); }).join('') + '</div></div>'
           : '<div class="bpx-panel ca-empty"><span class="ms">groups</span><b>You’re not in a crew yet</b><p>Your boss puts you in one under Employees → Crews.</p></div>')
-        + '<div class="bpx-panel"><div class="bpx-ptitle">The office</div><div class="ca-mate"><div class="ca-av" style="background:#0b1220"><span class="ms" style="font-size:18px">storefront</span></div><div><b>' + esc(b.name || 'Your company') + '</b><span>' + esc(b.phone || '') + '</span></div>'
+        + '<div class="bpx-panel"><div class="bpx-ptitle">The office</div><div class="ca-mate"><div class="ca-av" style="background:#17191c"><span class="ms" style="font-size:18px">storefront</span></div><div><b>' + esc(b.name || 'Your company') + '</b><span>' + esc(b.phone || '') + '</span></div>'
           + (b.phone ? '<a class="ca-call" href="tel:' + esc(telOf(b.phone)) + '"><span class="ms">call</span></a>' : '') + '</div></div></div>';
       AV.fill(area());
     }).catch(fail);
@@ -1003,7 +1003,7 @@
      the steps off; "Finish job" lights up when they are all done and rings
      the office (crew_check / crew_finish / crew_checklist). A job with no
      list yet starts from sensible steps for its trade. */
-  var CK_COL = ['#436FDF', '#3262DC', '#13A27E', '#0E1B2E', '#6086E4', '#087F61', '#5591e0', '#64748b'];
+  var CK_COL = ['#436FDF', '#3262DC', '#13A27E', '#1F2125', '#6086E4', '#087F61', '#5591e0', '#64748b'];
   C.ck = {};
   function ckDefaults(j) {
     var t = String((j.title || '') + ' ' + (j.trade || '')).toLowerCase();

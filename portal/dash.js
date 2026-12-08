@@ -407,7 +407,7 @@
     { k: 'leads', t: 'New leads', c: '#2355D1', goal: 5, go: 'contacts' },
     { k: 'est', t: 'Estimates sent', c: '#7394E7', goal: 3, go: 'estimates' },
     { k: 'signed', t: 'Signed', c: '#13A27E', goal: 1, go: 'closedeals' },
-    { k: 'paid', t: 'Collected', c: '#0b2a55', goal: 0, go: 'finances', money: true }
+    { k: 'paid', t: 'Collected', c: '#2f3338', goal: 0, go: 'finances', money: true }
   ];
   function weekPace() {
     var fin = (window.bpFinData && bpFinData()) || { inc: [] }, now = Date.now(), wk = 7 * 864e5;

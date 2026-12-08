@@ -11,7 +11,7 @@
 @dk #bpxViewArea .emp-pg .hr6-bar { margin: 0 0 16px !important }
 /* buttons in the heading row: all 40px pills */
 @dk #bpxViewArea .emp-pg :is(.bpx-chead, .hr6-ba) :is(.bpx-addbtn, .bpx-btn) { display: inline-flex !important; align-items: center !important; gap: 6px !important; height: 40px !important; min-height: 40px !important; padding: 0 18px !important; margin: 0 !important; border-radius: 999px !important; font-size: 14.5px !important; font-weight: 650 !important; line-height: 1 !important; width: auto !important }
-@dk #bpxViewArea .emp-pg .bpx-chead .bpx-addbtn { background: #16C79A !important; color: #0E1B2E !important; border: 0 !important }
+@dk #bpxViewArea .emp-pg .bpx-chead .bpx-addbtn { background: #16C79A !important; color: #1F2125 !important; border: 0 !important }
 @dk #bpxViewArea .emp-pg .emp-sort select { height: 40px !important; border-radius: 12px !important }
 /* People: the table fits without scrolling sideways; Reviews drops first when it's narrow */
 @media (max-width: 1240px) { @dk #bpxViewArea .emp-pg .bpx-ctable :is(th, td):nth-child(3) { display: none !important } }

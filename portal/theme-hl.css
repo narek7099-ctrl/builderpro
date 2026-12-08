@@ -9,8 +9,8 @@
    System
      type    Inter 400/500/600/700. 14px base, 13px secondary,
              headings 20-24px semibold. Sentence case everywhere.
-     colour  white surfaces on a #FAF9F7 page, #EBE9E5 borders,
-             text #0E1B2E / #475467 / #667085, one blue #2456D5.
+     colour  white surfaces on a #F7F8FA page, #E1E7EF borders,
+             text #1F2125 / #475467 / #667085, one blue #2456D5.
      shape   8px controls, 12px cards and modals, 1px borders,
              a 1px shadow at most.
      motion  120ms colour changes, :active .98, modals 180ms ease-out.
@@ -24,40 +24,40 @@
   --r-lg:12px; --r-md:8px; --r-sm:6px;
   --hl-t:120ms;
   --hl-ring:0 0 0 4px var(--hl-ring-c);
-  --hl-sh:0 1px 2px rgba(16,24,40,.05);
-  --hl-sh-md:0 4px 8px -2px rgba(16,24,40,.10),0 2px 4px -2px rgba(16,24,40,.06);
-  --hl-sh-lg:0 20px 24px -4px rgba(16,24,40,.08),0 8px 8px -4px rgba(16,24,40,.03);
+  --hl-sh:0 1px 2px rgba(29,31,35,.05);
+  --hl-sh-md:0 4px 8px -2px rgba(29,31,35,.10),0 2px 4px -2px rgba(29,31,35,.06);
+  --hl-sh-lg:0 20px 24px -4px rgba(29,31,35,.08),0 8px 8px -4px rgba(29,31,35,.03);
   font-family:var(--sans) !important;font-size:14px;line-height:1.45;
   font-feature-settings:'cv11','ss01';font-variant-numeric:normal;
   -webkit-font-smoothing:antialiased;
 }
 #bpx#bpx#bpx:not(.bpx-dark){
-  --bg:#FAF9F7; --bg-2:#F7F6F2; --card:#FFFFFF; --soft:#FBFAF9;
-  --line:#EBE9E5; --line-2:#F0EEEA; --line-in:#DDD9D0;
-  --ink:#0E1B2E; --ink-2:#344054; --grey:#475467; --mu:#667085; --grey-l:#98A2B3;
+  --bg:#F7F8FA; --bg-2:#F1F4F8; --card:#FFFFFF; --soft:#F8FAFB;
+  --line:#E1E7EF; --line-2:#E8ECF2; --line-in:#CDD5E0;
+  --ink:#1F2125; --ink-2:#41474E; --grey:#475467; --mu:#667085; --grey-l:#98A2B3;
   --blue:#2456D5; --blue-d:#214EC1; --blue-l:#F2F5FC; --blue-t:#214EC1; --blue-glow:transparent;
-  --hl-ring-c:#D9E1F7; --hl-hover:#FBFAF9; --hl-press:#F7F6F2;
+  --hl-ring-c:#D9E1F7; --hl-hover:#F8FAFB; --hl-press:#F1F4F8;
   --ok:#13A27E; --ok-l:#E8F9F4; --ok-t:#087F61;
   --warn:#2455D2; --warn-l:#EEF2FC; --warn-t:#1A3F9B;
   --err:#F04438; --err-l:#FEF3F2; --err-t:#B42318;
   --edge:transparent; --side-a:#FFFFFF; --side-b:#FFFFFF;
-  --bpc-grid:#F0EEEA;
-  --hl-veil:rgba(16,24,40,.6);
+  --bpc-grid:#E8ECF2;
+  --hl-veil:rgba(29,31,35,.6);
   background:var(--bg) !important;color:var(--ink);
 }
 #bpx#bpx#bpx.bpx-dark{
-  --bg:#0C111D; --bg-2:#161B26; --card:#161B26; --soft:#1F242F;
-  --line:#2A303C; --line-2:#222833; --line-in:#333741;
-  --ink:#F8F6F3; --ink-2:#D7D3C9; --grey:#94969C; --mu:#85888E; --grey-l:#61646C;
-  --blue:#3A68DE; --blue-d:#6085E4; --blue-l:#172748; --blue-t:#89A4EB; --blue-glow:transparent;
-  --hl-ring-c:rgba(46,112,245,.35); --hl-hover:#1F242F; --hl-press:#262B36;
+  --bg:#16181B; --bg-2:#1F2125; --card:#1F2125; --soft:#272A2F;
+  --line:#2A303C; --line-2:#2A2E32; --line-in:#333741;
+  --ink:#F3F5F8; --ink-2:#C5CFDB; --grey:#94969C; --mu:#85888E; --grey-l:#61646C;
+  --blue:#3A68DE; --blue-d:#6085E4; --blue-l:#2F3338; --blue-t:#89A4EB; --blue-glow:transparent;
+  --hl-ring-c:rgba(46,112,245,.35); --hl-hover:#272A2F; --hl-press:#262B36;
   --ok:#13A27E; --ok-l:#0B2E26; --ok-t:#8EE5CC;
-  --warn:#2455D2; --warn-l:#09274e; --warn-t:#5980E3;
+  --warn:#2455D2; --warn-l:#2b2f34; --warn-t:#5980E3;
   --err:#F04438; --err-l:#55160C; --err-t:#FDA29B;
-  --edge:transparent; --side-a:#161B26; --side-b:#161B26;
+  --edge:transparent; --side-a:#1F2125; --side-b:#1F2125;
   --bpc-grid:#2A303C;
-  --hl-veil:rgba(14,27,46,.7);
-  --hl-sh:0 1px 2px rgba(14,27,46,.3);
+  --hl-veil:rgba(31,33,37,.7);
+  --hl-sh:0 1px 2px rgba(31,33,37,.3);
   background:var(--bg) !important;color:var(--ink);
 }
 #bpx#bpx#bpx, #bpx#bpx#bpx *:not(.ms):not(svg):not(path):not(canvas):not(code):not(pre):not(.material-symbols-rounded):not(.mi):not([class*="icon"]){font-family:var(--sans) !important}
@@ -261,7 +261,7 @@
   border:0 !important;border-radius:6px !important;background:transparent !important;color:var(--grey) !important;box-shadow:none !important;
   min-height:28px;padding:0 12px !important;font-size:13px !important;font-weight:600 !important;
 }
-#bpx#bpx#bpx .bpt-seg-b.on,#bpx#bpx#bpx .bpx-seg button.on,#bpx#bpx#bpx .dash-range button.on{background:var(--card) !important;color:var(--ink) !important;box-shadow:0 1px 3px rgba(16,24,40,.1),0 1px 2px rgba(16,24,40,.06) !important}
+#bpx#bpx#bpx .bpt-seg-b.on,#bpx#bpx#bpx .bpx-seg button.on,#bpx#bpx#bpx .dash-range button.on{background:var(--card) !important;color:var(--ink) !important;box-shadow:0 1px 3px rgba(29,31,35,.1),0 1px 2px rgba(29,31,35,.06) !important}
 
 #bpx#bpx#bpx .bpx-badge,#bpx#bpx#bpx .bpx-pill,#bpx#bpx#bpx .pm-chip,#bpx#bpx#bpx .cd-chip,#bpx#bpx#bpx .pjb-chip{
   display:inline-flex;align-items:center;gap:4px;border-radius:16px !important;padding:2px 8px !important;
@@ -360,7 +360,7 @@
 #hlBar.on{opacity:1}
 #hlToasts{position:fixed;right:16px;bottom:16px;z-index:100000;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none;max-width:calc(100vw - 32px)}
 .hl-toast{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;min-width:260px;max-width:400px;padding:12px 14px;
-  background:#fff;color:#0E1B2E;border:1px solid #EBE9E5;border-radius:8px;box-shadow:0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03);
+  background:#fff;color:#1F2125;border:1px solid #E1E7EF;border-radius:8px;box-shadow:0 12px 16px -4px rgba(29,31,35,.08),0 4px 6px -2px rgba(29,31,35,.03);
   font:500 14px/20px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;animation:hlToastIn 180ms cubic-bezier(.2,0,0,1) both}
 .hl-toast.out{animation:hlToastOut 150ms ease-in both}
 .hl-toast i{flex:0 0 8px;width:8px;height:8px;border-radius:50%;margin-top:6px;background:#2456D5}
@@ -368,7 +368,7 @@
 .hl-toast span{flex:1;min-width:0;overflow-wrap:anywhere}
 .hl-toast button{flex:0 0 auto;background:none;border:0;color:#98A2B3;font-size:18px;line-height:20px;cursor:pointer;padding:0 0 0 4px}
 .hl-toast button:hover{color:#475467}
-#hlToasts.dark .hl-toast{background:#161B26;color:#F8F6F3;border-color:#2A303C}
+#hlToasts.dark .hl-toast{background:#1F2125;color:#F3F5F8;border-color:#2A303C}
 @keyframes hlToastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes hlToastOut{to{opacity:0;transform:translateX(12px)}}
 
@@ -393,7 +393,7 @@
 #bpx#bpx#bpx .cal-top .cal-left{padding:0 !important;border:0 !important;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 #bpx#bpx#bpx .cal-view{border:1px solid var(--line) !important;background:var(--bg-2) !important;border-radius:8px !important;padding:2px !important;gap:2px !important}
 #bpx#bpx#bpx .cal-view .bpx-jt{border:0 !important;margin:0 !important;border-radius:6px !important;padding:0 10px !important;min-height:28px;font-size:13px !important;color:var(--grey) !important}
-#bpx#bpx#bpx .cal-view .bpx-jt.on{background:var(--card) !important;color:var(--ink) !important;box-shadow:0 1px 3px rgba(16,24,40,.1),0 1px 2px rgba(16,24,40,.06) !important}
+#bpx#bpx#bpx .cal-view .bpx-jt.on{background:var(--card) !important;color:var(--ink) !important;box-shadow:0 1px 3px rgba(29,31,35,.1),0 1px 2px rgba(29,31,35,.06) !important}
 
 /* ---------- charts: series 1 is the portal blue ---------- */
 #bpx#bpx#bpx:not(.bpx-dark){--bpc-s1:#2456D5}
@@ -463,7 +463,7 @@ body:has(#bpx-modal) .oaw-btn,body:has(#bpx-mc) .oaw-btn{display:none !important
 /* Automations draws its own light canvas and list (portal/automations.js) but
    leaves node titles to inherit the page colour, so in dark mode they came out
    near-white on white. Pin the text colour to the widget's own light surfaces. */
-#bpx .wa-lay{color:#0E1B2E}
+#bpx .wa-lay{color:#1F2125}
 /* "of 589" / "+3 example" notes in the Suppliers stats: amber-900 on the dark
    stat card was 2.4:1 */
 #bpx.bpx-dark .sp-ex{color:#3766DD}
