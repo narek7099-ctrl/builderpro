@@ -1,0 +1,172 @@
+/* ==================================================================
+   Settings > Find a Pro listing: a live preview of the listing
+   (owner, 2026-12-08: "show the actual listing preview so they can see
+   what to edit and what to change").
+
+   Two views, the same as homeowners get on builderpro-os.com/#pros:
+     In search    the card in the results (app.html bpPrCard)
+     Full listing the page that opens when they tap it (bpPrDetHtml)
+   Built from what is typed in Settings right now, so it changes as you
+   type. Tap any part (name, photos, about, services...) to jump to the
+   box that changes it; parts that are missing show what to add.
+   Ratings and the listing id come from bp_my_listing (the server knows
+   those); everything else is the form.
+   ================================================================== */
+(function () {
+  'use strict';
+  var esc = window.bpEsc || function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var $ = function (id) { return document.getElementById(id); };
+  var V = { tab: 'card', srv: null, asked: false, t: 0 };
+  var FIELDS = ['set-cname', 'set-ctrade', 'set-caddr', 'set-carea', 'set-cphone', 'set-cweb', 'set-csvc', 'set-cabout', 'set-cyelp', 'set-clic', 'set-clisted'];
+
+  function val(id) { var e = $(id); return e ? String(e.value || '').trim() : ''; }
+  function co() { return (window.bpSettingsGet && bpSettingsGet().company) || {}; }
+  function data() {
+    var c = co(), addr = val('set-caddr') || c.address || '';
+    var m = /([^,]+),\s*([A-Za-z]{2})\.?\s*(\d{5})?(?:-\d{4})?\s*$/.exec(addr);
+    var name = val('set-cname') || c.name || '', trade = val('set-ctrade') || c.trade || '';
+    var svcs = (val('set-csvc') || c.services || '').split(/[,;\n]+/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 8);
+    var photos = (window.BPPHOTOS || []).slice(0, 10);
+    var logo = window.BPLOGO || c.logo || c.logoUrl || '';
+    var lst = $('set-clisted');
+    return {
+      name: name, trade: trade ? trade.charAt(0).toUpperCase() + trade.slice(1) : '', city: m ? m[1].trim().replace(/^.*\s{2,}/, '') : '', state: m ? m[2].toUpperCase() : '',
+      area: val('set-carea') || c.serviceArea || '', phone: val('set-cphone') || c.phone || '', web: val('set-cweb') || c.website || '',
+      services: svcs, about: val('set-cabout') || c.about || '', photos: photos, logo: /^(https:|data:image\/)/.test(logo) ? logo : '',
+      color: /^#[0-9a-f]{6}$/i.test(c.brandColor || '') ? c.brandColor : '', yelp: val('set-cyelp') || c.yelp || '', lic: val('set-clic') || c.license || '',
+      listed: lst ? lst.checked : c.listed !== false
+    };
+  }
+  function initials(n) { var p = String(n || '').replace(/[^\p{L}\p{N}\s]/gu, ' ').trim().split(/\s+/).filter(Boolean); return ((p[0] || '?').charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase(); }
+  function icon(trade) {
+    var tr = String(trade || '').toLowerCase(), cats = window.BP_PR_CATS || [];
+    var c = cats.filter(function (x) { return tr.indexOf(x[0].toLowerCase().split(' ')[0].replace(/ing$/, '')) >= 0; })[0];
+    return c ? c[1] : 'handyman';
+  }
+  function stars(r) { r = Math.max(0, Math.min(5, +r || 0)); return '<span class="lp-stars" style="--p:' + (r / 5 * 100).toFixed(0) + '%" aria-hidden="true">★★★★★</span>'; }
+  /* a part of the preview that opens the box that changes it */
+  function ed(field, inner, cls, label) {
+    return '<span class="lp-ed' + (cls ? ' ' + cls : '') + '" role="button" tabindex="0" data-edit="' + field + '" title="Edit ' + esc(label || '') + '" aria-label="Edit ' + esc(label || '') + '">' + inner + '<i class="ms lp-pen" aria-hidden="true">edit</i></span>';
+  }
+  function missing(field, text, label) { return ed(field, '<span class="lp-miss"><span class="ms" aria-hidden="true">add</span>' + esc(text) + '</span>', 'lp-ed-miss', label); }
+  function rates(d, full) {
+    var s = V.srv || {}, out = '';
+    if (s.bp_count > 0) out += '<span class="lp-rate">' + stars(s.bp_rating) + '<b>' + (+s.bp_rating).toFixed(1) + '</b><span>(' + s.bp_count + ')</span><em><span class="ms">verified</span>BuilderPro</em></span>';
+    if (s.yelp_count > 0) out += '<span class="lp-rate y">' + stars(s.yelp_rating) + '<b>' + (+s.yelp_rating).toFixed(1) + '</b><span>(' + s.yelp_count + ')</span><em>Yelp</em></span>';
+    if (!out) out = d.yelp ? '<span class="lp-rate none">Your Yelp rating shows here once you save</span>' : (full ? '<span class="lp-rate none">No reviews yet</span>' : '');
+    return out ? ed('set-cyelp', '<span class="lp-rates">' + out + '</span>', 'lp-ed-block', 'reviews (Yelp page)') : '';
+  }
+  function logoHtml(d) {
+    var inner = d.logo ? '<span class="lp-logo has"><img src="' + esc(d.logo) + '" alt=""></span>'
+      : '<span class="lp-logo"' + (d.color ? ' style="background:' + d.color + '"' : '') + '>' + esc(initials(d.name || 'Your business')) + '</span>';
+    return ed('set-logopv', inner, 'lp-ed-logo', 'logo');
+  }
+  function cover(d, big) {
+    if (d.photos.length) return ed('st-photos', '<span class="lp-cover' + (big ? ' big' : '') + '"><img src="' + esc(d.photos[0]) + '" alt="">' + (d.photos.length > 1 ? '<span class="lp-pc"><span class="ms">photo_library</span>' + d.photos.length + '</span>' : '') + '</span>', 'lp-ed-block', 'listing photos');
+    return ed('st-photos', '<span class="lp-cover lp-blank' + (big ? ' big' : '') + '"' + (d.color ? ' style="--c:' + d.color + '"' : '') + '><span class="ms">' + icon(d.trade) + '</span><span class="lp-cover-add"><span class="ms">add_photo_alternate</span>Add photos of your work</span></span>', 'lp-ed-block', 'listing photos');
+  }
+  function who(d) {
+    var loc = [d.city, d.state].filter(Boolean).join(', ');
+    return '<span class="lp-who">' + (d.name ? ed('set-cname', '<b>' + esc(d.name) + '</b>', '', 'business name') : missing('set-cname', 'Add your business name', 'business name'))
+      + '<span class="lp-sub">' + (d.trade ? ed('set-ctrade', esc(d.trade), '', 'trade') : missing('set-ctrade', 'Trade', 'trade'))
+      + (loc ? ' · ' + ed('set-caddr', esc(loc), '', 'address') : ' · ' + missing('set-caddr', 'City, ST', 'address (city and state)')) + '</span></span>';
+  }
+  function chips(d, n) {
+    if (!d.services.length) return missing('set-csvc', 'Add the services you offer', 'services');
+    var a = d.services.slice(0, n).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + (d.services.length > n ? '<span class="more">+' + (d.services.length - n) + '</span>' : '');
+    return ed('set-csvc', '<span class="lp-svcs">' + a + '</span>', 'lp-ed-block', 'services');
+  }
+  function btns(d) {
+    return '<span class="lp-acts">' + (d.phone ? ed('set-cphone', '<span class="lp-btn"><span class="ms">call</span>Call</span>', '', 'business phone') : missing('set-cphone', 'Add a phone so they can call', 'business phone'))
+      + '<span class="lp-btn pri"><span class="ms">request_quote</span>Get a quote</span></span>';
+  }
+  function card(d) {
+    return '<div class="lp-card">' + cover(d) + '<div class="lp-body"><div class="lp-top">' + logoHtml(d) + who(d) + '</div>' + rates(d) + '<div class="lp-meta"><span class="lp-tag"><span class="ms">check_circle</span>Serves your area</span>' + chips(d, 3) + '</div>' + btns(d) + '</div></div>';
+  }
+  function full(d) {
+    var gal = d.photos.length > 1 ? ed('st-photos', '<span class="lp-gal">' + d.photos.slice(0, 6).map(function (u) { return '<img src="' + esc(u) + '" alt="">'; }).join('') + '</span>', 'lp-ed-block', 'listing photos') : cover(d, true);
+    return '<div class="lp-full">' + gal + '<div class="lp-body"><div class="lp-top">' + logoHtml(d) + who(d) + '</div>' + rates(d, true)
+      + btns(d)
+      + '<h4>About</h4>' + (d.about ? ed('set-cabout', '<p class="lp-about">' + esc(d.about) + '</p>', 'lp-ed-block', 'about') : missing('set-cabout', 'Add a sentence or two about your business', 'about'))
+      + '<h4>Services</h4>' + chips(d, 8)
+      + '<h4>Where they work</h4>' + (d.area ? ed('set-carea', '<p class="lp-about">' + esc(d.area) + '</p>', 'lp-ed-block', 'service area') : missing('set-carea', 'Add the towns or ZIP codes you serve', 'service area'))
+      + (d.web || d.lic ? '<p class="lp-small">' + (d.web ? ed('set-cweb', '<span class="ms">language</span>' + esc(d.web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')), '', 'website') : '') + (d.lic ? ed('set-clic', '<span class="ms">verified_user</span>Lic. ' + esc(d.lic), '', 'license') : '') + '</p>' : '')
+      + '</div></div>';
+  }
+  /* what would make it stronger, most useful first */
+  function tips(d) {
+    var t = [];
+    if (!d.photos.length) t.push(['st-photos', 'Add photos of finished jobs. Listings with photos get picked first.']);
+    else if (d.photos.length < 4) t.push(['st-photos', 'Add a few more photos (' + d.photos.length + ' of 10).']);
+    if (!d.about) t.push(['set-cabout', 'Write a line about your business.']);
+    if (d.services.length < 3) t.push(['set-csvc', 'List at least 3 services: it’s what homeowners search for.']);
+    if (!d.area) t.push(['set-carea', 'Add your service area so nearby homeowners find you.']);
+    if (!d.logo) t.push(['set-logopv', 'Add your logo.']);
+    if (!d.yelp && !((V.srv || {}).bp_count > 0)) t.push(['set-cyelp', 'Link your Yelp page to show your reviews.']);
+    return t;
+  }
+  function html() {
+    var d = data(), s = V.srv || {}, t = tips(d);
+    var link = s.id && s.listed ? '<a class="lp-open" href="/#pros?pro=' + encodeURIComponent(s.id) + '" target="_blank" rel="noopener"><span class="ms">open_in_new</span>Open my real listing</a>' : '';
+    return '<div class="lp-head"><div><b>Preview</b><span>What homeowners see. Tap any part to change it.</span></div>'
+      + '<div class="lp-seg" role="group" aria-label="Preview">' + [['card', 'In search'], ['full', 'Full listing']].map(function (x) { return '<button type="button" data-lp-tab="' + x[0] + '" class="' + (V.tab === x[0] ? 'on' : '') + '" aria-pressed="' + (V.tab === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>'
+      + (d.listed ? '' : '<div class="lp-off"><span class="ms">visibility_off</span>Turned off: homeowners can’t see this right now. Switch on “Show my business in Find a Pro” below.</div>')
+      + '<div class="lp-stage' + (d.listed ? '' : ' off') + '">' + (V.tab === 'card' ? card(d) : full(d)) + '</div>'
+      + (t.length ? '<div class="lp-tips"><b>Make it stronger</b>' + t.slice(0, 4).map(function (x) { return '<button type="button" data-edit="' + x[0] + '"><span class="ms">arrow_forward</span>' + esc(x[1]) + '</button>'; }).join('') + '</div>' : '<div class="lp-tips ok"><span class="ms">check_circle</span>Looks complete. Save to update your listing.</div>')
+      + (link ? '<div class="lp-foot">' + link + '<span>Changes show there after you save.</span></div>' : '<div class="lp-foot"><span>Changes show on your listing after you save.</span></div>');
+  }
+  function draw() {
+    var host = $('lp-prev'); if (!host) return;
+    host.innerHTML = html();
+  }
+  function soon() { clearTimeout(V.t); V.t = setTimeout(draw, 120); }
+
+  /* the box behind a part: this section's own, or the Business profile one */
+  function go(field) {
+    var el = $(field);
+    if (!el) return;
+    var sec = el.closest && el.closest('.st-sec');
+    var here = $('set-sec-listing');
+    if (sec && sec !== here && window.bpSetTab) {
+      bpSetTab(sec.id.replace('set-sec-', ''));
+      if (window.bpToast) bpToast('That’s set under ' + ((sec.querySelector('.st-head h2') || {}).textContent || 'Business profile') + '. It shows on your listing too.');
+    }
+    setTimeout(function () {
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      var f = el.matches && el.matches('input,textarea,select') ? el : el.querySelector && el.querySelector('input:not([type=file]),textarea,label');
+      if (f && f.focus) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 350);
+      var row = el.closest ? (el.closest('.st-row') || el) : el;
+      row.classList.add('lp-flash'); setTimeout(function () { row.classList.remove('lp-flash'); }, 1600);
+    }, sec && sec !== here ? 80 : 0);
+  }
+
+  function mount() {
+    var sec = $('set-sec-listing'); if (!sec || $('lp-prev')) return;
+    var head = sec.querySelector('.st-head');
+    var box = document.createElement('div'); box.id = 'lp-prev'; box.className = 'lp';
+    if (head && head.nextSibling) sec.insertBefore(box, head.nextSibling); else sec.appendChild(box);
+    draw();
+    if (!V.asked && window.BP_SB && BP_SB.rpc) {
+      V.asked = true;
+      Promise.resolve(BP_SB.rpc('bp_my_listing')).then(function (r) { V.srv = (r && r.data) || null; setTimeout(function () { V.asked = false; }, 60000); draw(); }, function () { V.asked = false; });
+    }
+  }
+  document.addEventListener('input', function (e) { if (e.target && FIELDS.indexOf(e.target.id) >= 0) soon(); }, true);
+  document.addEventListener('change', function (e) { if (e.target && (FIELDS.indexOf(e.target.id) >= 0 || /logo|photo/i.test(e.target.id || e.target.getAttribute('onchange') || ''))) soon(); }, true);
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('#lp-prev [data-edit], #lp-prev [data-lp-tab]'); if (!t) return;
+    e.preventDefault();
+    if (t.hasAttribute('data-lp-tab')) { V.tab = t.getAttribute('data-lp-tab'); draw(); return; }
+    go(t.getAttribute('data-edit'));
+  });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('#lp-prev .lp-ed')) { e.preventDefault(); go(e.target.closest('.lp-ed').getAttribute('data-edit')); } });
+  /* photos change through their own buttons (app.html bpListPhotosDraw) */
+  var hookPhotos = function () {
+    if (typeof window.bpListPhotoDel === 'function' && !window.bpListPhotoDel._lp) {
+      ['bpListPhotoDel', 'bpListPhotoMove'].forEach(function (n) { var f = window[n]; if (typeof f !== 'function') return; window[n] = function () { var r = f.apply(this, arguments); soon(); return r; }; window[n]._lp = 1; });
+    }
+  };
+  var T = 0;
+  try { new MutationObserver(function () { if (!T) T = requestAnimationFrame(function () { T = 0; hookPhotos(); mount(); var ph = $('st-photos'), k = (window.BPPHOTOS || []).join('|') + '#' + String(window.BPLOGO || '').slice(-40); if ($('lp-prev') && V.k !== k) { V.k = k; soon(); } }); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  window.bpListPreview = { draw: draw };
+})();
