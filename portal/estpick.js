@@ -110,6 +110,7 @@
         + '<button class="sg-btn" id="epGo" disabled onclick="bpEpSubmit()">Approve ' + (t ? (solo(o) ? '' : esc(t.name) + ' · ') + money(t.total) : '') + '</button>'
       + '</div>'
       + '<button class="sg-decline" onclick="bpEpDecline()">' + (solo(o) ? 'This doesn’t work for me' : 'None of these work for me') + '</button>'
+      + '<button class="sg-decline ep-keep" onclick="bpEpKeep()">' + (navigator.share ? 'Share or save a copy' : 'Print or save a copy') + '</button>'
       + '<div class="sg-foot">Your name, the time you signed and your IP address are recorded with your approval, as required for electronic signatures in the US. Questions? Reply to the message this link came in.</div>'
       + '</div>' + pow() + '</div>';
     if (t) pad();
@@ -167,6 +168,12 @@
       doneView(); window.scrollTo(0, 0);
       if (window.bpCustLink) bpCustLink.after('est');
     }, function () { S.busy = false; b.disabled = false; b.textContent = 'Try again'; if (msg) msg.textContent = 'Couldn’t reach the server. Check your connection and try again.'; });
+  };
+  /* (2026-12-08) keep or pass on the estimate before deciding: the phone's share sheet (send it to a
+     partner, save it to Files) or the printer / PDF on a computer */
+  window.bpEpKeep = function () {
+    if (navigator.share) { navigator.share({ title: document.title || 'Estimate', url: location.href }).catch(function () {}); return; }
+    window.print();
   };
   window.bpEpDecline = function () {
     var note = prompt((solo(S.o) ? 'Sorry it doesn’t fit.' : 'Sorry these don’t fit.') + ' What would work better? (Optional, your contractor will see this.)', '');

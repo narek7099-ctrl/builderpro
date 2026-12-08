@@ -189,7 +189,7 @@
      tapped on a phone with the app installed opens here, on the same page,
      already signed in, so it's saved to the homeowner's account. Needs the
      domain verified for the app (.well-known files, see docs/APP-STORES.md). */
-  function custHash(h) { return /^#(home|est|sign|pay)=[A-Za-z0-9._-]+$|^#my\b/.test(String(h || '')); }
+  function custHash(h) { return /^#(home|est|sign|pay|inv)=[A-Za-z0-9._-]+$|^#my\b/.test(String(h || '')); }
   function openCust(h) {
     /* the customer pages build once on load, so a hash change alone must reload */
     if (location.pathname === '/' && !location.search) { location.hash = h; location.reload(); }

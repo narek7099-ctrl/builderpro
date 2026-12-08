@@ -266,6 +266,26 @@
     if (window.bpCtCopy) { bpCtCopy(u, null); } else try { navigator.clipboard.writeText(u); } catch (e) {}
     if (btn) { var t = btn.innerHTML; btn.innerHTML = '<span class="ms">check</span>Copied'; setTimeout(function () { btn.innerHTML = t; }, 1600); }
   };
+  /* a shared link (inspection report, order list: portal/share.js) onto the job's Documents and
+     the homeowner's page. A job with no homeowner page yet keeps it in Documents only. */
+  window.bpCustDocAdd = function (jobId, name, url) {
+    var j = jobById(jobId); if (!j) return Promise.reject(new Error('That job isn’t here any more.'));
+    j.docs = arr(j.docs);
+    if (!j.docs.some(function (d) { return d && d.d === url; })) {
+      if (j.docs.length >= 32) return Promise.reject(new Error('This job already has 32 documents. Remove one first.'));
+      j.docs.push({ n: String(name || 'Shared document').slice(0, 120), t: 'link', d: url });
+      if (window.bpJobsSet) bpJobsSet(bpJobsGet());
+    }
+    return DB.sel('customer_portal_links', { job_id: jobId }).then(function (rows) {
+      var L = rows[0];
+      if (!L) return 'Saved in the job’s Documents. Make their homeowner page on the job to show it there.';
+      var sd = arr(L.share_docs).slice(); if (sd.indexOf(url) < 0) sd.push(url);
+      return DB.upd('customer_portal_links', { job_id: jobId }, { share_docs: sd }).then(function (r) {
+        if (C.job === jobId) { C.link = r[0] || Object.assign(C.link || {}, { share_docs: sd }); draw(); }
+        return L.enabled ? 'Shows under Documents on their project page' : 'Added. Their homeowner link is turned off right now.';
+      });
+    });
+  };
   window.bpCustShare = function (kind, i) {
     var j = jobById(C.job); if (!j || !C.link) return;
     var key = kind === 'photo' ? 'share_photos' : 'share_docs';

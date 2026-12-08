@@ -252,7 +252,7 @@
       + '<a class="qx-back" onclick="bpNav(\'estimates\')">&larr; Estimates</a>'
       + '<div class="bpx-chead"><div class="qx-h"><h2>' + esc(j.title === 'New estimate' ? 'Estimate' : j.title) + '</h2>' + badge + '</div>'
         + '<div class="qx-acts"><button class="bpx-btn ghost" onclick="BPQ.edit(1)">Edit estimate</button>'
-        + (o && o.link && o.status === 'sent' ? '<button class="bpx-btn ghost" onclick="BPQ.optLink()">Copy link</button>' : '')
+        + (o && o.link && o.status !== 'void' && o.status !== 'cancelled' ? '<button class="bpx-btn ghost" onclick="BPQ.optLink()"><span class="ms" aria-hidden="true">ios_share</span>Share</button>' : '')
         + (q.estId && !(o && o.status === 'sent' && (o.sent || []).length > 1) ? '<button class="bpx-btn ghost" onclick="bpInvoiceFrom(\'' + j.id + '\')">Make invoice</button>' : '')
         + (o && o.status === 'chosen' ? '' : '<button class="bpx-addbtn" id="qb-send" onclick="BPQ.send()">' + (q.estId ? (multi ? 'Send options again' : 'Send again') : G.on && G.tiers ? sendLabel(j) : 'Send to ' + esc(String(j.contactId ? j.name : 'customer').split(' ')[0])) + '</button>') + '</div></div>'
       + (q.pendingSend ? '<div class="qb-msg ok" id="qb-msg"><span class="ms" style="font-size:16px;vertical-align:-3px">outbox</span> In your outbox. It sends to ' + esc(j.name || 'the customer') + ' by itself when you’re back online.</div>' : q.pendingErr ? '<div class="qb-msg err" id="qb-msg">Couldn’t send from your outbox: ' + esc(q.pendingErr) + '. Check it and send again.</div>' : '<div class="qb-msg" id="qb-msg"></div>')
@@ -903,13 +903,19 @@
   var WHY = { no_highlevel: 'Your texting number isn’t connected yet', no_contact: 'This customer isn’t in your texting inbox yet', no_token: 'Your texting number isn’t connected yet' };
   /* the same reasons, said for email when the estimate went by email */
   var WHY_EMAIL = { no_highlevel: 'Your business email isn’t connected yet', no_contact: 'This customer isn’t in your inbox yet', no_token: 'Your business email isn’t connected yet', no_email: 'There’s no email on file for this customer' };
+  /* (2026-12-08) the share sheet (portal/share.js): copy, text, email, QR, team chat, print */
   Q.optLink = function (failed) {
     var j = job(Q.id), o = j && j.quote.opt; if (!o || !o.link) return;
-    bpModal('<h3>' + (failed ? 'Send them this link' : 'The options link') + '</h3>'
-      + (failed ? '<p class="bpx-sub">' + esc((j.quote.via === 'email' ? WHY_EMAIL[o.reason] : WHY[o.reason]) || (window.bpSendWhy ? bpSendWhy(o.reason) : 'We couldn’t send it automatically')) + ', so send this link to ' + esc(j.name.split(' ')[0]) + ' yourself. When they ' + ((o.sent || []).length > 1 ? 'pick an option' : 'approve it') + ' it shows up here.</p>' : '<p class="bpx-sub">The link ' + esc(j.name.split(' ')[0]) + ' got. Anyone with it can see the estimate.</p>')
-      + '<div class="qg-link"><input readonly value="' + esc(o.link) + '" onclick="this.select()"><button class="bpx-btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + esc(o.link) + '\');this.textContent=\'Copied\'">Copy</button></div>'
-      + '<div class="row"><a class="bpx-btn ghost" href="' + esc(o.link) + '" target="_blank" rel="noopener">Open it</a><button class="bpx-btn" onclick="bpCloseModal()">Done</button></div>');
+    var first = String(j.name || '').split(' ')[0];
+    var why = failed ? ((j.quote.via === 'email' ? WHY_EMAIL[o.reason] : WHY[o.reason]) || (window.bpSendWhy ? bpSendWhy(o.reason) : 'We couldn’t send it automatically')) + ', so send this link to ' + first + ' yourself.' : null;
+    var multi = (o.sent || []).length > 1, co = ((window.bpSettingsGet && bpSettingsGet().company) || {}).name || '';
+    var ct = (Array.isArray(window._bpContacts) ? _bpContacts : []).filter(function (c) { return c && c.id === j.contactId; })[0] || {};
+    if (!window.bpShare) { window.open(o.link, '_blank', 'noopener'); return; }
+    bpShare({ title: failed ? 'Send them this link' : (multi ? 'The options link' : 'The estimate link'), sub: why, link: o.link, name: j.name, phone: j.phone || ct.phone || '', email: j.email || ct.email || '',
+      text: multi ? 'Here are your options to choose from: ' : 'Here’s your estimate: ', subject: (multi ? 'Your options' : 'Your estimate') + (co ? ' from ' + co : ''),
+      print: function () { window.open(o.link, '_blank', 'noopener'); }, printLabel: 'Open to print' });
   };
+
   /* a customer approving on their phone shows up here without a reload:
      when the app comes back to the front, and every 30 seconds while an
      estimates page or one estimate is open */
@@ -1216,7 +1222,7 @@
         if (d.sent) toast('Invoice sent to ' + (ct.name || 'the customer') + '.', 'success');
         Q.inv = null; if (quick) { if ($('qb-qsend') && window.bpCloseModal) bpCloseModal(); if (window.bpQbInvs) bpQbInvs(); if (window.bpInvLoad) setTimeout(bpInvLoad, 1500); } else bpNav('invoices');
         /* saved, but BuilderPro couldn't email it (or texting isn't on yet): hand over the link */
-        if (!d.sent && d.link && window.bpLinkBox) setTimeout(function () { bpLinkBox({ title: 'Invoice #' + (d.number || '') + ' is ready', link: d.link, reason: d.reason, name: ct.name, phone: ct.phone, text: 'Here\u2019s your invoice: ', after: 'It shows as sent in Invoices.' }); }, 350);
+        if (!d.sent && d.link && window.bpLinkBox) setTimeout(function () { bpLinkBox({ title: 'Invoice #' + (d.number || '') + ' is ready', link: d.link, reason: d.reason, name: ct.name, phone: ct.phone, email: ct.email, text: 'Here\u2019s your invoice: ', after: 'It shows as sent in Invoices.' }); }, 350);
       } else { say('Couldn’t send: ' + String((d && d.error) || 'unknown error')); btn.disabled = false; }
     } catch (e) { if (offlineErr(e)) return queueInv(); say('Network error. Try again.'); btn.disabled = false; }
   };
