@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#F5F3EE);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#E4E1DB);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#0b1a33;border-color:#0b1a33;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261207-lgr">
-<link rel="stylesheet" href="site/present.css?v=20261207-lgr">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261207-lgr"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261208-tg1">
+<link rel="stylesheet" href="site/present.css?v=20261208-tg1">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261208-tg1"}}</script>
 
 
 <style id="bpi-icons">
@@ -13911,14 +13911,16 @@ function bpTileLayer(map,kind,onSwap){
   var chain=BP_TILES[kind]||BP_TILES.street, i=0, layer=null;
   var over=null, dead=false;
   var drop=function(){ try{if(layer)map.removeLayer(layer);}catch(e){} if(over){try{map.removeLayer(over);}catch(e){}over=null;} };
+  /* a map that was thrown away (the page redrew) before its tiles arrived: nothing to attach to */
+  var gone=function(){ try{ return !map.getPane||!map.getPane('tilePane'); }catch(e){ return true; } };
   var mount=function(){
-    if(dead) return;
+    if(dead||gone()) return;
     var c=chain[i];
     if(c.gl){
       /* vector style: try it, and quietly step down the chain if it can't load */
       var next=function(){ if(dead)return; drop(); i++; mount(); if(onSwap)onSwap(chain[i]); };
       bpEnsureGL().then(function(){
-        if(dead) return;
+        if(dead||gone()) return;
         try{
           layer=L.maplibreGL({style:c.gl,attribution:c.attribution||'',interactive:false});
           var errs=0, settled=false;
@@ -15744,11 +15746,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261125ls"></script>
 <script src="portal/website.js?v=20261129bp"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261207-lgr"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261207-lgr"></script>
-<script src="site/vendor/SplitText.min.js?v=20261207-lgr"></script>
-<script src="site/site.js?v=20261207-lgr"></script>
-<script src="site/present.js?v=20261207-lgr"></script>
+<script src="site/vendor/gsap.min.js?v=20261208-tg1"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261208-tg1"></script>
+<script src="site/vendor/SplitText.min.js?v=20261208-tg1"></script>
+<script src="site/site.js?v=20261208-tg1"></script>
+<script src="site/present.js?v=20261208-tg1"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261129u1"></script>
