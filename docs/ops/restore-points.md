@@ -648,3 +648,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-08 employees page spacing: restore to 54e7761
 - 2026-12-08 share sheet + doc links (shared_docs, doc-view v1): restore to 561b3b7
 - 2026-12-08 **WARM THEME (palette B: navy #0E1B2E, warm grey #F4F3F0) saved before the cold theme**: restore to 22acf07
+- 2026-12-08 kept home map: restore to 982697d

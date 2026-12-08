@@ -16,7 +16,11 @@
   'use strict';
   var LS = { get: function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   var US = [39.5, -98.35];
-  var T = 0, cur = null;
+  var T = 0;
+  /* one map per place, kept between redraws (2026-12-08: "make the map stay and not reappear every time").
+     The dashboard rebuilds itself when you come back to it or it refreshes; the same map is put back
+     instead of a new one loading its tiles again. */
+  var KEPT = {};
 
   function crew() { try { return !!(window.bpTeamIsCrew && bpTeamIsCrew()); } catch (e) { return false; } }
   function allowed() { try { return !window.bpTeamAllows || bpTeamAllows('activejobs'); } catch (e) { return true; } }
@@ -67,23 +71,21 @@
     var n = 0, t = setInterval(function () { var h = document.getElementById('pjkMapHost'); if (h || ++n > 30) { clearInterval(t); if (h) try { h.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} } }, 100);
   }
 
-  function draw(box) {
-    var el = box.querySelector('.bp-hmap-m'); if (!el || !window.L || el._map) return;
-    var list = jobs(), P = pts(list);
-    var map = L.map(el, { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false, tap: false, zoomSnap: 0.25 }).setView(US, 3);
-    el._map = map;
-    /* the dashboard redraws itself: the map it replaced goes */
-    if (cur && cur !== map) { try { cur.remove(); } catch (e) {} } cur = map;
-    try { bpTileLayer(map, 'street'); } catch (e) {}
-    if (dark()) map.on('layeradd', function (e) { var gl = e.layer && e.layer.getMaplibreMap && e.layer.getMaplibreMap(); if (gl) night(gl); });
+  function sig(P) { return P.map(function (p) { return p.id + ':' + p.lat.toFixed(5) + ',' + p.lng.toFixed(5); }).join('|'); }
+  function pins(box) {
+    var map = box._map; if (!map) return;
+    var list = jobs(), P = pts(list), k = sig(P);
+    if (box._sig === k) return;
+    box._sig = k;
+    if (box._pins) box._pins.clearLayers(); else box._pins = L.layerGroup().addTo(map);
     P.forEach(function (p) {
-      L.marker([p.lat, p.lng], { icon: L.divIcon({ className: 'bp-hmap-pin', html: '<span></span>', iconSize: [18, 18], iconAnchor: [9, 9] }), title: p.name, keyboard: false, interactive: false }).addTo(map);
+      L.marker([p.lat, p.lng], { icon: L.divIcon({ className: 'bp-hmap-pin', html: '<span></span>', iconSize: [18, 18], iconAnchor: [9, 9] }), title: p.name, keyboard: false, interactive: false }).addTo(box._pins);
     });
     var fit = function () {
       try {
         map.invalidateSize();
-        if (P.length > 1) map.fitBounds(L.latLngBounds(P.map(function (p) { return [p.lat, p.lng]; })), { padding: [48, 48], maxZoom: 12 });
-        else if (P.length === 1) map.setView([P[0].lat, P[0].lng], 11);
+        if (P.length > 1) map.fitBounds(L.latLngBounds(P.map(function (p) { return [p.lat, p.lng]; })), { padding: [48, 48], maxZoom: 12, animate: false });
+        else if (P.length === 1) map.setView([P[0].lat, P[0].lng], 11, { animate: false });
       } catch (e) {}
     };
     fit(); setTimeout(fit, 250);
@@ -91,21 +93,48 @@
     if (!P.length) {
       var co = (window.bpSettingsGet && bpSettingsGet().company) || {}, a = String(co.address || '').trim();
       var c = LS.get('bpHmShop');
-      if (c && c.a === a && isFinite(c.lat)) map.setView([c.lat, c.lng], 10);
-      else if (a && window.pjGeocode) pjGeocode(a).then(function (g) { if (!g) return; LS.set('bpHmShop', { a: a, lat: g.lat, lng: g.lng }); if (el._map) el._map.setView([g.lat, g.lng], 10); });
+      if (c && c.a === a && isFinite(c.lat)) map.setView([c.lat, c.lng], 10, { animate: false });
+      else if (a && window.pjGeocode) pjGeocode(a).then(function (g) { if (!g) return; LS.set('bpHmShop', { a: a, lat: g.lat, lng: g.lng }); if (box._map) box._map.setView([g.lat, g.lng], 10); });
     }
     /* jobs with an address but no point yet get one in the background (app.html) */
     if (list.length > P.length && window.bpGeoFreshSoon) bpGeoFreshSoon();
-    box.addEventListener('click', function () { if (box.classList.contains('aj')) { if (window.bpRoutesOpen) bpRoutesOpen(); } else toJobs(); });
   }
 
-  function place(box, after, inside) {
+  function draw(box) {
+    var el = box.querySelector('.bp-hmap-m'); if (!el || !window.L || box._map) return;
+    var map = L.map(el, { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false, tap: false, zoomSnap: 0.25, fadeAnimation: false, zoomAnimation: false }).setView(US, 3);
+    box._map = el._map = map; box._dark = dark();
+    try { bpTileLayer(map, 'street'); } catch (e) {}
+    if (box._dark) map.on('layeradd', function (e) { var gl = e.layer && e.layer.getMaplibreMap && e.layer.getMaplibreMap(); if (gl) night(gl); });
+    pins(box);
+    box.addEventListener('click', function () { if (box.classList.contains('aj')) { if (window.bpRoutesOpen) bpRoutesOpen(); } else toJobs(); });
+  }
+  /* the kept map, back on the page: same tiles, only the pins catch up */
+  function back(box) {
+    var map = box._map; if (!map) return;
+    try { map.invalidateSize(false); } catch (e) {}
+    requestAnimationFrame(function () { try { map.invalidateSize(false); } catch (e) {} pins(box); });
+  }
+  /* reuse the kept map for this place, or make it the first time (or after a light/dark switch) */
+  function get(kind) {
+    var b = KEPT[kind];
+    if (b && b._map && b._dark !== dark()) { try { b._map.remove(); } catch (e) {} b = KEPT[kind] = null; }
+    if (b && b._map) return { box: b, kept: true };
+    b = document.createElement('section'); b.className = 'bp-hmap ' + kind; b.innerHTML = html(kind === 'aj');
+    KEPT[kind] = b;
+    return { box: b, kept: false };
+  }
+
+  function place(g, after, inside) {
+    var box = g.box;
     if (inside) after.appendChild(box); else after.insertAdjacentElement('afterend', box);
+    if (g.kept) return back(box);
     var go = function () { if (document.contains(box)) draw(box); };
     if (window.L) return go();
-    if (typeof bpEnsureLeaflet !== 'function' || navigator.onLine === false) { box.remove(); return; }
+    var drop = function () { box.remove(); if (!box._map) for (var k in KEPT) if (KEPT[k] === box) KEPT[k] = null; };
+    if (typeof bpEnsureLeaflet !== 'function' || navigator.onLine === false) { drop(); return; }
     bpEnsureLeaflet(go);
-    setTimeout(function () { if (!window.L) box.remove(); }, 9000);
+    setTimeout(function () { if (!window.L) drop(); }, 9000);
   }
 
   function mount() {
@@ -113,23 +142,15 @@
     var area = document.getElementById('bpxViewArea'); if (!area) return;
     /* Active jobs: the map above the list; a tap opens Driving routes (app.html bpRoutesOpen) */
     var aj = document.getElementById('pjkMapHost');
-    if (aj && !aj.firstChild) {
-      var a = document.createElement('section'); a.className = 'bp-hmap aj'; a.innerHTML = html(true);
-      return place(a, aj, true);
-    }
+    if (aj && !aj.firstChild) return place(get('aj'), aj, true);
     /* phone: under the week card on the home screen */
     var wk = area.querySelector('.h6:not(.ch6) > .h6-week');
-    if (wk && !area.querySelector('.bp-hmap') && !area.querySelector('.ch6-clock')) {
-      var b = document.createElement('section'); b.className = 'bp-hmap ph'; b.innerHTML = html(false);
-      return place(b, wk);
-    }
+    if (wk && !area.querySelector('.bp-hmap') && !area.querySelector('.ch6-clock')) return place(get('ph'), wk);
     /* computer: under the greeting on the dashboard */
     var top = area.querySelector('.db4 > .db-top');
-    if (top && !area.querySelector('.bp-hmap')) {
-      var d = document.createElement('section'); d.className = 'bp-hmap dk'; d.innerHTML = html(false);
-      place(d, top);
-    }
+    if (top && !area.querySelector('.bp-hmap')) place(get('dk'), top);
   }
-  try { new MutationObserver(function () { clearTimeout(T); T = setTimeout(mount, 60); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  /* before the next paint, so a redrawn screen never shows without its map */
+  try { new MutationObserver(function () { if (!T) T = requestAnimationFrame(function () { T = 0; mount(); }); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
   window.bpHomeMap = { mount: mount };
 })();
