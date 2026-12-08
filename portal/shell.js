@@ -279,7 +279,7 @@
   };
 
   /* views that are not in the sidebar still belong to a section */
-  var EXTRA = { quote: 'finances', invoicebuilder: 'finances', ledger: 'finances', leadsources: 'leads', mattemplates: 'supply', suppliers: 'supply', closedeals: 'leads', connections: 'marketing', supply: 'supply', supplyorders: 'supply', prices: 'supply', customize: 'leads' };
+  var EXTRA = { quote: 'finances', invoicebuilder: 'finances', ledger: 'finances', leadsources: 'leads', mattemplates: 'finances', suppliers: 'finances', closedeals: 'leads', connections: 'marketing', supply: 'finances', supplyorders: 'finances', prices: 'finances', receipts: 'finances', customize: 'leads' };
   function secOf(v) {
     if (crew()) return v;
     if (v === 'settings' || v === 'calculator' || v === 'automations') return 'settings';   /* both live in Settings since 2026-11-25 */
