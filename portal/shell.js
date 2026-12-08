@@ -265,7 +265,7 @@
     finarchive: 'Finished years, closed and ready for taxes',
     payouts: 'Let customers pay by card, straight to your bank',
     quickbooks: 'Send your invoices and payments to QuickBooks',
-    matlists: 'Material lists for each job, ready to order',
+    matlists: 'What to order: lists for jobs, and your own lists',
     receipts: 'Receipts from the job, matched to the project they’re for',
     supplyorders: 'Material orders and where they are',
     prices: 'What your suppliers charge for materials',

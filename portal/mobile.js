@@ -238,7 +238,7 @@
     M.createClose(); M.appsClose();
     var big = [['estimates', "bpMobile.quick('estimates','bpEstOpen')", 'request_quote', 'Estimate', 1], ['invoices', "bpMobile.quick('invoices','bpInvOpen')", 'receipt_long', 'Invoice'],
       ['activejobs', "bpMobile.quick('activejobs','bpAddJobOpen')", 'add_business', 'Job'], ['contacts', "bpMobile.quick('contacts','bpOpenAdd')", 'person_add', 'Customer']].filter(function (q) { return allows(q[0]); });
-    var small = [['calendar', "bpMobile.quick('calendar','bpOpenBook','inspection')", 'roofing', 'Book an inspection'], ['receipts', "bpMobile.createClose();bpNav('receipts');setTimeout(function(){if(window.SP&&SP.rcOpen)SP.rcOpen()},250)", 'photo_camera', 'Snap a receipt'],
+    var small = [['calendar', "bpMobile.quick('calendar','bpOpenBook','inspection')", 'roofing', 'Book an inspection'], ['receipts', "bpMobile.createClose();if(window.bpRcOpen)bpRcOpen()", 'photo_camera', 'Snap a receipt or bill'],
       ['calendar', "bpMobile.quick('calendar','bpNoteOpen')", 'sticky_note_2', 'Note or to-do']].filter(function (q) { return allows(q[0]); });
     var here = pageAddNow(), cur = window._bpCurView, same = big.filter(function (q) { return q[0] === cur; })[0];
     if (same) { here = null; big.forEach(function (q) { q[4] = q === same ? 1 : 0; }); big.splice(big.indexOf(same), 1); big.unshift(same); }   /* this page's tile leads */

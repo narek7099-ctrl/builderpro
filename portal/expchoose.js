@@ -22,6 +22,9 @@
       + '<span class="xc-ic"><span class="ms">construction</span></span><span class="xc-t"><b>For a job</b><small>' + (open ? 'Materials, permits, crew or a sub for one job. Counts toward that job\'s profit.' : 'No jobs yet. Add a job first.') + '</small></span><span class="ms xc-go">chevron_right</span></button>'
       + '<button type="button" class="xc-opt" onclick="bpFinAddOpen(\'expense\',\'general\')">'
       + '<span class="xc-ic biz"><span class="ms">storefront</span></span><span class="xc-t"><b>Business expense</b><small>Not tied to one job: rent, fuel, software, insurance, ads. Can repeat every month.</small></span><span class="ms xc-go">chevron_right</span></button>'
+      /* 2026-12-08: or straight from the paper: a receipt, an invoice, a bill (portal/receipts.js) */
+      + (window.bpRcOpen ? '<button type="button" class="xc-opt" onclick="bpCloseModal();bpRcOpen()">'
+        + '<span class="xc-ic"><span class="ms">document_scanner</span></span><span class="xc-t"><b>Scan a receipt or bill</b><small>A photo or PDF of a receipt, an invoice or any bill. We read it, you pick the job.</small></span><span class="ms xc-go">chevron_right</span></button>' : '')
       + '<div class="row"><button class="bpx-btn ghost" onclick="bpCloseModal()">Cancel</button></div></div>');
   }
 
