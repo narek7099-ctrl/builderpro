@@ -1,0 +1,32 @@
+/* Employees page sizing and spacing (owner, 2026-12-08: "fix sizing and spacing for all of this").
+   One look for all four tabs: no white box around the tab content (it changed padding from tab to tab),
+   a short, even gap under Employees / Subcontractors, the same heading and button size on every tab,
+   and Pay period's fields one height with their labels lined up. Computer and iPad; the phone keeps its own. */
+@dk #bpxViewArea#bpxViewArea > .bpx-panel.emp-pg { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: -8px 0 0 !important; border-radius: 0 !important; max-width: 1180px !important }
+@dk #bpxViewArea#bpxViewArea > .bpx-panel.emp-pg > .bpx-jobtabs { margin: 0 0 20px !important }
+/* headings: People and Pay period match Crews and Hours */
+@dk #bpxViewArea .emp-pg .bpx-chead { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; flex-wrap: wrap !important; margin: 0 0 16px !important }
+@dk #bpxViewArea .emp-pg .bpx-ptitle { font-size: 20px !important; font-weight: 750 !important; letter-spacing: -.015em !important; color: var(--ink) !important; line-height: 1.25 !important }
+@dk #bpxViewArea .emp-pg .bpx-ptitle .lg2 { margin-left: 10px !important; font-size: 13.5px !important; font-weight: 400 !important; letter-spacing: 0 !important; color: var(--grey) !important }
+@dk #bpxViewArea .emp-pg .hr6-bar { margin: 0 0 16px !important }
+/* buttons in the heading row: all 40px pills */
+@dk #bpxViewArea .emp-pg :is(.bpx-chead, .hr6-ba) :is(.bpx-addbtn, .bpx-btn) { display: inline-flex !important; align-items: center !important; gap: 6px !important; height: 40px !important; min-height: 40px !important; padding: 0 18px !important; margin: 0 !important; border-radius: 999px !important; font-size: 14.5px !important; font-weight: 650 !important; line-height: 1 !important; width: auto !important }
+@dk #bpxViewArea .emp-pg .bpx-chead .bpx-addbtn { background: #16C79A !important; color: #0E1B2E !important; border: 0 !important }
+@dk #bpxViewArea .emp-pg .emp-sort select { height: 40px !important; border-radius: 12px !important }
+/* People: the table fits without scrolling sideways; Reviews drops first when it's narrow */
+@media (max-width: 1240px) { @dk #bpxViewArea .emp-pg .bpx-ctable :is(th, td):nth-child(3) { display: none !important } }
+@dk #bpxViewArea .emp-pg .bpx-cwrap { border-radius: 16px !important }
+/* Pay period: the three fields one height, labels on one line */
+@dk #bpxViewArea .emp-pg .pp7-f { gap: 12px !important; align-items: flex-end !important; margin: 0 0 18px !important }
+@dk #bpxViewArea .emp-pg .pp7-f > div { display: flex !important; flex-direction: column !important; gap: 6px !important; margin: 0 !important }
+@dk #bpxViewArea .emp-pg .pp7-f label { margin: 0 !important; padding: 0 !important; font-size: 12.5px !important; font-weight: 650 !important; line-height: 16px !important; color: var(--grey) !important }
+@dk #bpxViewArea .emp-pg .pp7-f :is(select, input) { box-sizing: border-box !important; height: 42px !important; min-height: 42px !important; margin: 0 !important; padding: 0 14px !important; border: 1px solid var(--line) !important; border-radius: 12px !important; background-color: var(--card) !important; font-size: 14.5px !important; line-height: 40px !important; color: var(--ink) !important; width: auto !important; min-width: 150px !important; box-shadow: none !important }
+@dk #bpxViewArea .emp-pg .pp7-f select { padding-right: 34px !important }
+@dk #bpxViewArea .emp-pg .pp7-f input[type=date] { -webkit-appearance: none !important; appearance: none !important; display: flex !important; align-items: center !important }
+@dk #bpxViewArea .emp-pg .pp7-f input[type=date]::-webkit-date-and-time-value { text-align: left !important; margin: 0 !important }
+/* Pay period: nothing owed sits in a card like Hours' list; the note is plain, not blue */
+@dk #bpxViewArea .emp-pg #bpCrewPane > .bpx-empty2 { margin: 0 !important; padding: 40px 24px !important; border: 1px solid var(--line) !important; border-radius: 16px !important; background: var(--card) !important; text-align: center !important }
+@dk #bpxViewArea .emp-pg #bpCrewPane > .bg-warn { margin: 14px 0 0 !important; padding: 14px 16px !important; border: 1px solid var(--line) !important; border-radius: 16px !important; background: var(--card) !important; color: var(--grey) !important; font-size: 13.5px !important; line-height: 1.5 !important; gap: 10px !important }
+@dk #bpxViewArea .emp-pg #bpCrewPane > .bg-warn b { color: var(--ink) !important }
+@dk #bpxViewArea .emp-pg #bpCrewPane > .bg-warn .ms { color: #0F8A6C !important }
+@dk #bpxViewArea .emp-pg .bg-top { margin: 0 0 14px !important }
