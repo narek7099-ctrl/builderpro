@@ -141,7 +141,7 @@
 
     var tabs = [['people', 'People'], ['crews', 'Crews'], ['hours', 'Hours'], ['pay', 'Pay period']];
     /* Hours and Crews draw their own cards (2026-11-26), so the page panel goes flat for them */
-    area.innerHTML = '<div class="bpx-panel' + (S.tab === 'hours' || S.tab === 'crews' ? ' emp-flat' : '') + '">'
+    area.innerHTML = '<div class="bpx-panel emp-pg' + (S.tab === 'hours' || S.tab === 'crews' ? ' emp-flat' : '') + '">'
       + '<div class="bpx-jobtabs bpx-mtabs">'
       + tabs.map(function (t) {
           return '<button class="bpx-jt' + (S.tab === t[0] ? ' on' : '') + '" onclick="bpCrewTab(\'' + t[0] + '\')">' + t[1] + '</button>';
@@ -744,7 +744,7 @@
       + '<div class="bpx-ptitle" style="margin:0">Pay period'
       + '<span class="lg2" style="margin-left:8px">' + ({ weekly: 'every week', biweekly: 'every two weeks', monthly: 'every month' })[freq()] + ', what each person is owed</span></div>'
       + (window.bpCsvBtn ? bpCsvBtn('bpCsvPay()', 'Export') : '') + '</div>'
-      + '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px">'
+      + '<div class="pp7-f" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px">'
       + '<div><label class="st-lab" style="display:block;font-size:12px;font-weight:600">Period</label>'
         + '<select onchange="bpPayPick(this.value)">' + opts.join('') + '</select></div>'
       + '<div><label class="st-lab" style="display:block;font-size:12px;font-weight:600">You pay</label>'
