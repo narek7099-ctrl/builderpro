@@ -167,6 +167,22 @@
   }
   var tplById = function (id) { return tpls().filter(function (t) { return t.id === id; })[0]; };
 
+  /* ---------- lists not tied to a job (2026-12-08, owner: "it may not be tied to a specific job") ----------
+     Shop stock, a truck restock, a list for later: { id, name, items[], at }. Kept like the templates:
+     localStorage 'bpMatOwn', mirrored into settings (matOwn) so they follow the account. */
+  function owns() {
+    try { var a = JSON.parse(localStorage.getItem('bpMatOwn') || 'null'); if (Array.isArray(a)) return a; } catch (e) {}
+    var st = window.bpSettingsGet ? bpSettingsGet() : {};
+    return Array.isArray(st.matOwn) ? st.matOwn : [];
+  }
+  function ownsSet(a) {
+    try { localStorage.setItem('bpMatOwn', JSON.stringify(a)); } catch (e) {}
+    if (window.bpSettingsGet && window.bpSettingsSet) {
+      try { var st = bpSettingsGet(); st.matOwn = a; bpSettingsSet(st); if (window.bpSettingsPush) bpSettingsPush(st); } catch (e) {}
+    }
+  }
+  var ownById = function (id) { return owns().filter(function (o) { return o.id === id; })[0]; };
+
   /* ---------- the list on a job ---------- */
   function listOf(j, make) {
     if (!j) return null;
@@ -188,12 +204,13 @@
   /* where an editor is looking: a job's list or a template */
   function doc(t) {
     if (t.kind === 'tpl') { var all = tpls(), tp = all.filter(function (x) { return x.id === t.id; })[0]; return tp ? { items: tp.items, save: function () { tplsSet(all); }, tpl: tp } : null; }
+    if (t.kind === 'own') { var ao = owns(), ow = ao.filter(function (x) { return x.id === t.id; })[0]; if (ow) ow.items = ow.items || []; return ow ? { items: ow.items, save: function () { ow.at = Date.now(); ownsSet(ao); }, own: ow } : null; }
     var j = jobById(t.id), m = listOf(j, true); if (!m) return null;
     return { items: m.items, save: saveJobs, job: j, m: m };
   }
   function redraw(t) {
     var el = $('ml-ed-' + t.kind + '-' + t.id); if (el) el.outerHTML = editor(t);
-    if (window._bpCurView === 'matlists' && !ML.open) window.bpMatLists();
+    if (window._bpCurView === 'matlists' && !ML.open && !ML.ownOpen) window.bpMatLists();
     if (t.kind === 'job' && $('bpx-pj-budget') && window.bpProjBudgetRender) bpProjBudgetRender();
     if (t.kind === 'job' && window.bpQbMat) bpQbMat(t.id);
   }
@@ -576,7 +593,7 @@
       var gs2 = bySupplier(items);
       h += '<div class="ml-foot">'
         + '<div class="ml-fr ml-grand"><span>' + (lite ? 'Materials cost' : 'List total') + '</span><span>' + money(total(items)) + '</span></div>'
-        + (lite ? '' : '<div class="ml-fr ml-small bpx-mut"><span>What you plan to buy. What you actually pay is on Receipts.</span></div>') + '</div>';
+        + (lite ? '' : '<div class="ml-fr ml-small bpx-mut"><span>What you plan to buy. What you actually pay is under Finances &rarr; Expenses.</span></div>') + '</div>';
     }
     /* change orders */
     if (m && !lite) {
@@ -661,6 +678,17 @@
     var area = $('bpxViewArea'); if (!area) return;
     ensureSP(function () { if (window._bpCurView === 'matlists' && !document.activeElement.classList.contains('ml-q')) window.bpMatLists(); });
     var all = jobs();
+    if (ML.ownOpen) {
+      var ow = ownById(ML.ownOpen);
+      if (ow) {
+        area.innerHTML = tabs('matlists') + '<div class="bpx-panel ml-panel"><div class="ml-head"><button class="bpx-rowbtn" onclick="ML.ownOpen=null;bpMatLists()">&larr; All lists</button>'
+          + '<div class="ml-head-t"><b>' + esc(ow.name) + '</b><span class="bpx-mut">Not tied to a job &middot; ' + (ow.items || []).length + ' item' + ((ow.items || []).length === 1 ? '' : 's') + '</span></div>'
+          + '<span class="ml-hacts"><button class="bpx-rowbtn" onclick="ML.ownPrint(\'' + ow.id + '\')">Print</button><button class="bpx-rowbtn" onclick="ML.ownRename(\'' + ow.id + '\')">Rename</button><button class="bpx-rowbtn" onclick="ML.ownDel(\'' + ow.id + '\')">Delete</button></span></div>'
+          + editor(T('own', ow.id)) + '</div>';
+        done(); return;
+      }
+      ML.ownOpen = null;
+    }
     if (ML.open) {
       var j = jobById(ML.open);
       if (j) {
@@ -684,14 +712,21 @@
     var over = lists.filter(function (j) { return bought(j) > ML.total(j) + 0.005 && ML.total(j) > 0; }).length;
     var stat = function (l, v, n, cls) { return '<div class="pjk-stat' + (cls ? ' ' + cls : '') + '"><span>' + l + '</span><b>' + v + '</b>' + (n ? '<small>' + n + '</small>' : '') + '</div>'; };
     var diff = spent - grand;
+    var ol = owns().slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+    var ownSec = '<div class="ml-ownh"><b>Your own lists</b><span class="bpx-mut">not tied to a job: shop stock, a truck restock, anything</span></div>'
+      + (ol.length ? '<div class="pjl ml-vs ml-own"><div class="pjl-r ml-vh"><span>List</span><span>Items</span><span class="r">Total</span><span></span></div>'
+        + ol.map(function (o) { var it = o.items || []; return '<div class="pjl-r" onclick="ML.ownOpen=\'' + o.id + '\';bpMatLists()"><div class="pjl-id"><b>' + esc(o.name) + '</b><span>' + (o.at ? 'Changed ' + new Date(o.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '') + '</span></div>'
+          + '<div>' + it.length + ' item' + (it.length === 1 ? '' : 's') + '</div><div class="r"><b>' + money(total(it)) + '</b></div><span class="ml-chev">&rsaquo;</span></div>'; }).join('') + '</div>'
+        : '<div class="pjk-empty ml-own-e">None yet. <a onclick="ML.newList()">Make a list</a> for anything you need to order that isn&rsquo;t for one job.</div>');
     var h = tabs('matlists')
+      + '<div class="ml-top2"><button class="bpx-btn bp-cta ml-newlist" onclick="ML.newList()"><span class="ms">add</span>New order list</button></div>'
       + '<div class="pjk-stats">'
         + stat('Lists', lists.length, lists.filter(function (j) { return j.status === 'quote'; }).length + ' for jobs not won yet')
         + stat('Planned', money(grand), 'what the lists add up to')
         + stat('Spent', money(spent), 'from receipts on these jobs')
         + stat(diff > 0 ? 'Over plan' : 'Under plan', money(Math.abs(diff)), over ? over + ' job' + (over === 1 ? '' : 's') + ' over' : 'across all lists', diff > 0 ? 'owe' : 'good')
       + '</div>'
-      + '<p class="ml-note">Lists come from your estimates. What you actually pay comes from <a onclick="bpNav(\'receipts\')">Receipts</a>.</p>';
+      + '<p class="ml-note">Job lists come from your estimates. What you actually pay is under <a onclick="bpNav(\'finexpenses\')">Expenses</a>.</p>';
     var kindOf = function (j) { return j.status === 'quote' ? 'est' : j.status === 'done' ? 'done' : 'proj'; };
     var F = ML.f || 'all', cnt = { all: lists.length, proj: 0, est: 0, done: 0 }; lists.forEach(function (j) { cnt[kindOf(j)]++; });
     var shown = F === 'all' ? lists : lists.filter(function (j) { return kindOf(j) === F; });
@@ -700,7 +735,7 @@
       if (j.status === 'done') return '<span class="ml-s done">Finished</span>';
       var s = (j.materials || {}).status; return s === 'received' ? '<span class="ml-s ok">Received</span>' : s === 'sent' ? '<span class="ml-s sent">Sent to supplier</span>' : '<span class="ml-s">Not ordered</span>';
     };
-    if (!lists.length) h += '<div class="pjk-empty"><b>No order lists yet</b>The materials you price on an estimate show up here, ready to order. <a onclick="bpQuoteNew()">Build an estimate</a></div>';
+    if (!lists.length) h += '<div class="pjk-empty"><b>No job lists yet</b>The materials you price on an estimate show up here, ready to order. <a onclick="bpQuoteNew()">Build an estimate</a></div>';
     else {
       h += '<div class="bpx-chead" style="margin:4px 0 10px"><div class="bpx-jobtabs">' + [['all', 'All'], ['proj', 'Projects'], ['est', 'Estimates'], ['done', 'Finished']].map(function (t) {
           return '<button class="bpx-jt' + (F === t[0] ? ' on' : '') + '" onclick="ML.f=\'' + t[0] + '\';ML.pg=1;bpMatLists()">' + t[1] + ' · ' + cnt[t[0]] + '</button>'; }).join('') + '</div></div>';
@@ -720,9 +755,51 @@
         + '<div class="pjl-ft"><span class="bpx-mut">' + ((ML.pg - 1) * 10 + 1) + '–' + Math.min(ML.pg * 10, shown.length) + ' of ' + shown.length + '</span>' + (window.bpPager10 ? bpPager10(pages, ML.pg, 'ML.page') : '') + '</div>'
         : '<div class="pjk-empty">Nothing here.</div>';
     }
+    h += ownSec;
     area.innerHTML = h; done(); ML.sync();
   };
   ML.page = function (n) { ML.pg = n; window.bpMatLists(); };
+  /* a new order list: for a job, or just a list */
+  ML.newList = function () {
+    var js = jobs().filter(function (j) { return j.status !== 'done' && j.status !== 'lost' && j.status !== 'archived' && !j.sample; });
+    window.bpModal('<h3>New order list</h3><div class="bpx-sub">Give it a name. Pick a job only if it&rsquo;s for one; a list doesn&rsquo;t need a job.</div>'
+      + '<label>Name</label><input id="ml-nl-name" placeholder="e.g. Shop stock, Truck 2 restock" maxlength="80">'
+      + '<label>For a job? <span class="bpx-mut" style="font-weight:500">(optional)</span></label><select id="ml-nl-job"><option value="">No job, just a list</option>'
+      + js.map(function (j) { return '<option value="' + esc(j.id) + '">' + esc(j.name || 'Job') + (j.title ? ' \u2014 ' + esc(j.title) : '') + '</option>'; }).join('') + '</select>'
+      + '<div class="bpx-mmsg" id="ml-nl-msg"></div>'
+      + '<div class="row"><button class="bpx-btn ghost" onclick="bpCloseModal()">Cancel</button><button class="bpx-btn" onclick="ML.newGo()">Make the list</button></div>');
+    setTimeout(function () { var n = $('ml-nl-name'); if (n) try { n.focus({ preventScroll: true }); } catch (e) {} }, 60);
+  };
+  ML.newGo = function () {
+    var name = String(($('ml-nl-name') || {}).value || '').trim(), jid = ($('ml-nl-job') || {}).value;
+    if (jid) { window.bpCloseModal && bpCloseModal(); ML.editing = jid; ML.startFor(jid); return; }
+    if (!name) { var m = $('ml-nl-msg'); if (m) { m.style.color = '#b3392f'; m.textContent = 'Give the list a name.'; } var n = $('ml-nl-name'); if (n) n.focus(); return; }
+    var a = owns(), o = { id: uid('mo'), name: name, items: [], at: Date.now() };
+    a.unshift(o); ownsSet(a);
+    window.bpCloseModal && bpCloseModal();
+    ML.open = null; ML.ownOpen = o.id; window.bpMatLists();
+    setTimeout(function () { var q = $('ml-q-own-' + o.id); if (q) q.focus(); }, 40);
+  };
+  ML.ownRename = function (id) {
+    var a = owns(), o = a.filter(function (x) { return x.id === id; })[0]; if (!o) return;
+    var n = prompt('List name', o.name); if (n == null) return; o.name = String(n).trim() || o.name; ownsSet(a); window.bpMatLists();
+  };
+  ML.ownDel = function (id) {
+    var o = ownById(id); if (!o || !confirm('Delete the list "' + o.name + '"?')) return;
+    ownsSet(owns().filter(function (x) { return x.id !== id; })); ML.ownOpen = null; window.bpMatLists();
+  };
+  ML.ownPrint = function (id) {
+    var o = ownById(id); if (!o) return;
+    var items = (o.items || []).slice().sort(function (a, b) { return String(a.supplierName || '~').localeCompare(String(b.supplierName || '~')); });
+    var rows = items.map(function (it) { return '<tr><td>' + esc(it.name) + (it.sku ? '<div class="s">' + esc(it.sku) + '</div>' : '') + '</td><td>' + esc(it.supplierName || '') + '</td><td class="n">' + esc(it.qty === '' || it.qty == null ? '' : +it.qty || 0) + '</td><td>' + esc(it.unit || '') + '</td><td>' + esc(it.note || '') + '</td><td class="n">' + (it.price === '' || it.price == null ? '' : money(it.price)) + '</td><td class="n">' + (it.price === '' || it.qty === '' ? '' : money(line(it))) + '</td></tr>'; }).join('');
+    var html = '<!doctype html><html><head><meta charset="utf-8"><title>Order list - ' + esc(o.name) + '</title>'
+      + '<style>body{font:14px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0b1021;margin:32px}h1{font-size:20px;margin:0 0 2px}.m{color:#5b6475;font-size:13px;margin-bottom:18px}table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#5b6475;border-bottom:2px solid #0b1021;padding:6px 8px}td{border-bottom:1px solid #E8E5DF;padding:8px;vertical-align:top}.n{text-align:right;white-space:nowrap}.s{font-size:11px;color:#5b6475}tfoot td{font-weight:700;border:0}.pb{margin-top:22px}@media print{.pb{display:none}body{margin:12mm}}</style></head><body>'
+      + '<h1>' + esc(biz()) + '</h1><div class="m">Order list: <b>' + esc(o.name) + '</b> &middot; ' + new Date().toLocaleDateString() + '</div>'
+      + '<table><thead><tr><th>Item</th><th>Supplier</th><th class="n">Qty</th><th>Unit</th><th>Notes</th><th class="n">Est. price</th><th class="n">Est. total</th></tr></thead><tbody>' + rows + '</tbody>'
+      + '<tfoot><tr><td colspan="6" class="n">Estimated total</td><td class="n">' + money(total(items)) + '</td></tr></tfoot></table><button class="pb" onclick="window.print()">Print</button></body></html>';
+    var w = window.open('', '_blank'); if (!w) { alert('Allow pop-ups to print the list.'); return; }
+    w.document.open(); w.document.write(html); w.document.close();
+  };
   ML.startFor = function (jid, tid) {
     var j = jobById(jid); if (!j) return;
     var m = listOf(j, true);

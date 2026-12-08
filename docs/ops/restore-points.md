@@ -640,3 +640,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-07 jobs map on Active jobs, Driving routes pop-up: restore to 4f01251
 - 2026-12-07 back to the old logo + white app icon: restore to 7805fbc
 - 2026-12-08 map tile guard: restore to 9519d9d
+- 2026-12-08 AI chats themed, receipts & bills under Expenses, custom order lists: restore to 6965986

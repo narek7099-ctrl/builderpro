@@ -1,0 +1,19 @@
+/* 2026-12-08: Finances → Expenses gets its own buttons and the receipts & bills; Supply → Order lists gets
+   "New order list" and the lists that aren't tied to a job (portal/receipts.js, portal/matlists.js) */
+#bpx .fin-xacts { display: flex; gap: 10px; flex-wrap: wrap; margin: 2px 0 16px }
+#bpx .fin-xacts .bpx-btn { width: auto; margin: 0; display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 999px; font-weight: 700 }
+#bpx .fin-xacts .bpx-btn .ms { font-size: 19px }
+#bpx .fin-xacts .bpx-btn.ghost { background: var(--card, #fff); border: 1px solid var(--line, #E8E6E0); color: var(--ink, #0E1B2E) }
+#bpx .fin-rcp > .bpx-chead:first-child { margin-top: 6px !important }
+#bpx .ml-top2 { display: flex; justify-content: flex-end; margin: 0 0 12px }
+#bpx .ml-top2 .bpx-btn { width: auto; margin: 0; display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 999px; font-weight: 700 }
+#bpx .ml-ownh { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 26px 0 10px }
+#bpx .ml-ownh b { font-size: 16px; font-weight: 700; color: var(--ink, #0E1B2E) }
+#bpx .ml-ownh span { font-size: 13px }
+#bpx .ml-own .pjl-r { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, 1fr) 20px !important }
+@media (max-width: 760px) {
+  #bpx .fin-xacts .bpx-btn { flex: 1 1 auto; justify-content: center }
+  #bpx .ml-top2 .bpx-btn { width: 100% !important; justify-content: center }
+  #bpx .ml-own .ml-vh { display: none !important }
+  #bpx .ml-own .pjl-r { grid-template-columns: minmax(0, 1fr) auto auto 16px !important; gap: 10px !important; align-items: center }
+}

@@ -142,13 +142,13 @@
     if (SP.rcFilter) rs = rs.filter(function (r) { return (r.supplierId || 'n:' + r.supplierName) === SP.rcFilter; });
     var sups = {}; all().forEach(function (r) { sups[r.supplierId || 'n:' + r.supplierName] = r.supplierName; });
     SP.rcCrewAll().forEach(function (x) { var su = crewSup(x.r); if (su) sups[su.id] = su.name; });
-    var h = '<div class="bpx-chead" style="margin:22px 0 10px"><div class="bpx-ptitle" style="margin:0">Receipts'
-      + '<span class="lg2">What you actually bought. Each one is a Materials expense on its job.</span></div>'
-      + (Object.keys(sups).length > 1 ? '<select class="rc-filter" onchange="SP.rcFilter=this.value;(window._bpCurView===\'receipts\'?bpReceiptsPage:bpSuppliers)()"><option value="">All suppliers</option>'
+    var h = '<div class="bpx-chead" style="margin:22px 0 10px"><div class="bpx-ptitle" style="margin:0">Receipts &amp; bills'
+      + '<span class="lg2">The paper behind your costs. Each one is an expense on its job or the business.</span></div>'
+      + (Object.keys(sups).length > 1 ? '<select class="rc-filter" onchange="SP.rcFilter=this.value;(window._bpCurView===\'finexpenses\'?bpReceiptsPanel:window._bpCurView===\'receipts\'?bpReceiptsPage:bpSuppliers)()"><option value="">All suppliers</option>'
         + Object.keys(sups).map(function (k) { return '<option value="' + esc(k) + '"' + (SP.rcFilter === k ? ' selected' : '') + '>' + esc(sups[k]) + '</option>'; }).join('') + '</select>' : '') + '</div>';
     var cr = SP.rcCrewAll();
     if (SP.rcFilter) cr = cr.filter(function (x) { var s = crewSup(x.r); return s && s.id === SP.rcFilter; });
-    if (!rs.length && !cr.length) return h + '<div class="bpx-panel"><div class="bpx-empty2"><b>No receipts yet</b>Snap one after you buy something and it lands on the job as a materials cost. <a onclick="SP.rcOpen()">Upload receipt</a></div></div>';
+    if (!rs.length && !cr.length) return h + '<div class="bpx-panel"><div class="bpx-empty2"><b>No receipts or bills yet</b>Snap one after you pay for something and it lands on the job (or the business) as a cost. <a onclick="SP.rcOpen()">Scan a receipt or bill</a></div></div>';
     var rows = rs.map(function (r) { return { d: String(r.date || ''), at: +r.at || 0, h: rowHtml(r) }; })
       .concat(cr.map(function (x) { return { d: ymd(x.r.at), at: +x.r.at || 0, h: crewRow(x.j, x.r) }; }))
       .sort(function (a, b) { return b.d.localeCompare(a.d) || b.at - a.at; });
@@ -166,6 +166,17 @@
     var r = all().filter(function (x) { return x.id === id; })[0]; if (!r || !r.image) return;
     if (window.bpPF && bpPF.open) { bpPF.open(r.image, r.mime || 'image/jpeg'); return; }
     var w = window.open('', '_blank'); if (w) w.document.write('<img src="' + r.image + '" style="max-width:100%">');
+  };
+
+  /* ---------- Finances → Expenses (2026-12-08): receipts & bills live with the costs they back up ---------- */
+  window.bpReceiptsPanel = function (host) {
+    host = host && host.nodeType ? host : $('finRcpHost'); if (!host) return;
+    if (!SP.loaded) { host.innerHTML = '<div class="bpx-panel"><div class="bpx-skel" style="width:40%"></div><div class="bpx-skel"></div></div>'; if (SP.load) SP.load().then(function () { var h2 = $('finRcpHost'); if (h2 && SP.loaded) window.bpReceiptsPanel(h2); }); return; }
+    host.innerHTML = '<div class="fin-rcp">' + SP.rcSection() + '</div>';
+  };
+  window.bpRcOpen = function (jobId) {
+    var go = function () { SP.rcOpen('', jobId || ''); if (jobId == null) R.jobId = null; };
+    if (SP.loaded || !SP.load) go(); else SP.load().then(go, go);
   };
 
   /* ---------- on the project Materials tab ---------- */
@@ -255,18 +266,18 @@
   };
 
   /* ---------- expense ---------- */
-  function expenseNote(r) { return (r.supplierName || 'Receipt') + ' receipt' + (r.number ? ' #' + r.number : '') + (r.addedBy && r.addedBy.name ? ' (from ' + first(r.addedBy.name) + ')' : ''); }
+  function expenseNote(r) { return (r.supplierName || 'Receipt') + ((r.cat || 'Materials') === 'Materials' ? ' receipt' : ' bill') + (r.number ? ' #' + r.number : '') + (r.addedBy && r.addedBy.name ? ' (from ' + first(r.addedBy.name) + ')' : ''); }
   function writeExpense(r) {
     var key = 'rc' + r.id, when = dateTs(r.date);
     if (r.jobId) {
       var js = jobsAll(), j = js.filter(function (x) { return x.id === r.jobId; })[0];
       if (!j) throw new Error('That job is gone.');
       j.expenses = (j.expenses || []).filter(function (e) { return e.key !== key; });
-      j.expenses.push(Object.assign({ cat: 'Materials', amt: r2(r.total), note: expenseNote(r), key: key, when: when, receiptId: r.id }, r.crewReceiptId ? { crewReceiptId: r.crewReceiptId, by: r.addedBy && r.addedBy.name || '' } : {}));
+      j.expenses.push(Object.assign({ cat: r.cat || 'Materials', amt: r2(r.total), note: expenseNote(r), key: key, when: when, receiptId: r.id }, r.crewReceiptId ? { crewReceiptId: r.crewReceiptId, by: r.addedBy && r.addedBy.name || '' } : {}));
       bpJobsSet(js);
     } else {
       var fin = (window.bpFinGet ? bpFinGet() : []).filter(function (e) { return e.id !== key; });
-      fin.unshift({ id: key, kind: 'expense', amount: r2(r.total), category: 'Materials', note: expenseNote(r), when: when, receiptId: r.id });
+      fin.unshift({ id: key, kind: 'expense', amount: r2(r.total), category: r.cat || 'Materials', note: expenseNote(r), when: when, receiptId: r.id });
       bpFinSet(fin);
     }
     return key;
@@ -288,6 +299,7 @@
   };
   function refresh(jobId) {
     if (window._bpCurView === 'suppliers') window.bpSuppliers();
+    if (window._bpCurView === 'finexpenses' && window.bpFinExpenses) window.bpFinExpenses();
     var m = $('bpx-pj-mat');
     if (m && window.bpProjMaterials && window._bpProjId) {
       bpProjMaterials(window._bpProjId);
@@ -308,15 +320,15 @@
   function blank(supId, jobId) {
     var s = (supId && SP.supById(supId)) || {};
     return { supplierId: s.id || '', supplierName: s.name || '', jobId: jobId == null ? null : jobId, date: today(), number: '', lines: [], tax: '', total: '', totalTouched: false,
-      image: '', mime: '', file: '', read: '', learn: true };
+      image: '', mime: '', file: '', read: '', learn: true, cat: 'Materials' };
   }
   SP.rcOpen = function (supId, jobId) {
     R = SP.rc = blank(supId, jobId);
     var s = (supId && SP.supById(supId)) || {};
-    window.bpModal('<h3>Upload a receipt</h3>'
-      + '<div class="bpx-sub">' + (s.name ? '<span style="display:inline;font-weight:700">From ' + esc(s.name) + (s.branch ? ', ' + esc(s.branch) : '') + '.</span> ' : '') + 'We read the store, the date, the lines and the total, then you pick the job it was for.</div>'
+    window.bpModal('<h3>Add a receipt or bill</h3>'
+      + '<div class="bpx-sub">' + (s.name ? '<span style="display:inline;font-weight:700">From ' + esc(s.name) + (s.branch ? ', ' + esc(s.branch) : '') + '.</span> ' : '') + 'A store receipt, a supplier or sub&rsquo;s invoice, a permit fee: any paper or PDF that shows money you paid. We read who it&rsquo;s from, the date, the lines and the total, then you pick the job it was for.</div>'
       + '<div class="rc-drop" id="rc-drop"><span class="ms">receipt_long</span><b>Take a photo or choose a file</b>'
-      + '<span class="bpx-mut">Photo or PDF, flat and in good light.</span>'
+      + '<span class="bpx-mut">A photo or a PDF (receipt, invoice or bill), flat and in good light.</span>'
       + '<div class="rc-drop-b"><label class="bpx-btn" for="rc-cam"><span class="ms">photo_camera</span>Take a photo</label>'
       + '<label class="bpx-btn ghost" for="rc-file">Choose a file</label></div>'
       + '<input type="file" id="rc-cam" accept="image/*" capture="environment" hidden>'
@@ -371,13 +383,14 @@
     h += '<div class="rc-grid">'
       + (R.image && R.mime !== 'application/pdf' ? '<img class="rc-thumb" src="' + R.image + '" alt="Receipt photo">' : R.image ? '<div class="rc-thumb rc-pdf"><span class="ms">picture_as_pdf</span>' + esc(R.file) + '</div>' : '')
       + '<div class="rc-f">'
-      + '<label>Store<input id="rc-sup" list="rc-sups" value="' + esc(R.supplierName) + '" placeholder="e.g. Home Depot, ABC Supply" onchange="SP.rcSet(\'supplierName\',this.value)"></label>'
+      + '<label>From<input id="rc-sup" list="rc-sups" value="' + esc(R.supplierName) + '" placeholder="Store, supplier, sub or company" onchange="SP.rcSet(\'supplierName\',this.value)"></label>'
       + '<datalist id="rc-sups">' + storeNames().map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist>'
       + '<label class="rc-req">Which job is this for?<select id="rc-job" onchange="SP.rcSet(\'jobId\',this.value)"><option value=""' + (R.jobId == null ? ' selected' : '') + ' disabled>Choose a job&hellip;</option>'
       + js.map(function (j) { return '<option value="' + j.id + '"' + (R.jobId === j.id ? ' selected' : '') + '>' + esc(j.name || 'Job') + (j.title ? ' — ' + esc(j.title) : '') + '</option>'; }).join('')
-      + '<option value="__overhead"' + (R.jobId === '' ? ' selected' : '') + '>Overhead / no job</option></select></label>'
+      + '<option value="__overhead"' + (R.jobId === '' ? ' selected' : '') + '>Business expense (no job)</option></select></label>'
+      + '<label>What kind of cost<select id="rc-cat" onchange="SP.rcSet(\'cat\',this.value)">' + (window.bpCatOpts ? bpCatOpts(R.cat || 'Materials') : '<option>Materials</option>') + '</select></label>'
       + '<div class="rc-2"><label>Date<input type="date" id="rc-date" value="' + esc(R.date) + '" onchange="SP.rcSet(\'date\',this.value)"></label>'
-      + '<label>Receipt #<input id="rc-num" value="' + esc(R.number) + '" placeholder="optional" onchange="SP.rcSet(\'number\',this.value)"></label></div>'
+      + '<label>Receipt or invoice #<input id="rc-num" value="' + esc(R.number) + '" placeholder="optional" onchange="SP.rcSet(\'number\',this.value)"></label></div>'
       + '</div></div>';
     h += '<div class="rc-lines"><div class="rc-lh"><span>Item</span><span>SKU</span><span class="n">Qty</span><span class="n">Each</span><span class="n">Line total</span><span></span></div>'
       + R.lines.map(function (l, i) {
@@ -393,9 +406,9 @@
     var priced = R.lines.filter(function (l) { return l.name && +l.price > 0; }).length, sname = (SP.supById(R.supplierId) || {}).name || 'this supplier';
     if (R.supplierId) h += '<label class="sp-check rc-learn"><input type="checkbox" id="rc-learn"' + (priced && R.learn ? ' checked' : '') + (priced ? '' : ' disabled') + ' onchange="SP.rc.learn=this.checked"> '
       + (priced ? 'Update ' + esc(sname) + '&rsquo;s price book with ' + (priced === 1 ? 'this real price' : 'these ' + priced + ' real prices') : 'No line prices to add to the price book') + '</label>'
-      + '<div class="bpx-mut rc-foot-n">Saving adds one ' + money(R.total) + ' Materials expense to the job you pick, so it counts toward that job&rsquo;s cost and your Finances.</div>';
+      + '<div class="bpx-mut rc-foot-n">Saving adds one ' + money(R.total) + ' ' + esc(R.cat || 'Materials') + ' expense to the job you pick (or to the business), so it counts toward that job&rsquo;s cost and your Finances.</div>';
     $('rc-out').innerHTML = h; var mm = $('rc-msg'); if (mm) mm.textContent = '';
-    $('rc-foot').innerHTML = '<button class="bpx-btn ghost" onclick="bpCloseModal()">Cancel</button><button class="bpx-btn" id="rc-save" onclick="SP.rcSave()">Save receipt</button>';
+    $('rc-foot').innerHTML = '<button class="bpx-btn ghost" onclick="bpCloseModal()">Cancel</button><button class="bpx-btn" id="rc-save" onclick="SP.rcSave()">Save</button>';
   }
   SP.rcSet = function (k, v) {
     if (!R) return;
@@ -436,16 +449,16 @@
   SP.rcSave = function () {
     if (!R) return;
     var msg = function (t) { var e = $('rc-msg'); if (e) { e.textContent = t; e.style.color = '#b3392f'; } };
-    if (R.jobId == null) { msg('Pick the job this receipt is for (or Overhead / no job).'); var js = $('rc-job'); if (js) js.focus(); return; }
+    if (R.jobId == null) { msg('Pick the job this is for (or Business expense).'); var js = $('rc-job'); if (js) js.focus(); return; }
     var tot = r2(num(R.total));
-    if (!(tot > 0)) { msg('Enter the receipt total.'); var t = $('rc-total'); if (t) t.focus(); return; }
+    if (!(tot > 0)) { msg('Enter the total.'); var t = $('rc-total'); if (t) t.focus(); return; }
     var sup = (R.supplierId && SP.supById(R.supplierId)) || storeMatch(R.supplierName);
     var store = sup ? sup.name : String(R.supplierName || '').trim();
-    if (!store) { msg('Type the store it came from.'); var si = $('rc-sup'); if (si) si.focus(); return; }
+    if (!store) { msg('Type who it\u2019s from.'); var si = $('rc-sup'); if (si) si.focus(); return; }
     var job = R.jobId ? jobsAll().filter(function (x) { return x.id === R.jobId; })[0] : null;
     var rec = { id: uid('rc'), supplierId: sup ? sup.id : '', supplierName: store, jobId: R.jobId, jobName: job ? job.name || 'Job' : '', date: R.date || today(), number: String(R.number || '').trim(),
       lines: R.lines.filter(function (l) { return String(l.name).trim() || +l.total; }).map(function (l) { return { name: String(l.name).trim(), sku: l.sku || '', qty: l.qty === '' ? null : +l.qty, unit: l.unit || 'ea', price: l.price === '' ? null : r2(l.price), total: l.total === '' ? null : r2(l.total) }; }),
-      tax: R.tax === '' ? 0 : r2(R.tax), total: tot, image: R.image || '', mime: R.mime || '', file: R.file || '', read: R.read || 'hand', at: Date.now() };
+      tax: R.tax === '' ? 0 : r2(R.tax), total: tot, cat: R.cat || 'Materials', image: R.image || '', mime: R.mime || '', file: R.file || '', read: R.read || 'hand', at: Date.now() };
     try { rec.expKey = writeExpense(rec); } catch (e) { msg('Could not add the expense. ' + (e.message || '')); return; }
     var a = all(); a.unshift(rec); setAll(a);
     closeOrder(rec);
@@ -456,14 +469,15 @@
       }).catch(function () {});
     }
     /* the price book: real prices at this supplier ("yours") */
-    var learn = !!sup && R.learn && !!($('rc-learn') || {}).checked;
+    var learn = !!sup && (R.cat || 'Materials') === 'Materials' && R.learn && !!($('rc-learn') || {}).checked;
     var rows = learn ? rec.lines.filter(function (l) { return l.name && l.price > 0; }).map(function (l) {
       return { supplier_id: sup.id, sku: l.sku || slug(l.name), name: l.name, unit: l.unit || 'ea', price: l.price, source: 'receipt', source_at: new Date().toISOString(), source_ref: rec.number || '' };
     }) : [];
     var done = function () {
       R = SP.rc = null; window.bpCloseModal();
-      window.bpToast && bpToast(money(tot) + ' added to ' + (job ? (job.name || 'the job') : 'overhead') + ' as a Materials expense.');
+      window.bpToast && bpToast(money(tot) + ' added to ' + (job ? (job.name || 'the job') : 'business expenses') + ' as ' + (rec.cat === 'Materials' ? 'a Materials' : (/^[aeiou]/i.test(rec.cat) ? 'an ' : 'a ') + rec.cat) + ' expense.');
       if (window._bpCurView === 'suppliers') window.bpSuppliers();
+      if (window._bpCurView === 'finexpenses' && window.bpFinExpenses) window.bpFinExpenses();
       if (window._bpCurView === 'receipts') window.bpReceiptsPage();
     };
     if (!rows.length) { done(); return; }
