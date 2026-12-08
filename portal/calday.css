@@ -13,7 +13,7 @@
 @top .cds-sp{flex:1 !important}
 @top .cds-today{height:36px !important;min-height:36px !important;margin:0 !important;padding:0 14px !important;border:0 !important;border-radius:999px !important;background:var(--soft,#F7F6F2) !important;color:var(--ink,#0E1B2E) !important;font:600 15px/1 var(--sans,inherit) !important;box-shadow:none !important;cursor:pointer !important}
 @top .cds-today:disabled{opacity:.45 !important}
-@top .cds-add{display:grid !important;place-items:center !important;width:36px !important;height:36px !important;min-width:36px !important;min-height:36px !important;margin:0 !important;padding:0 !important;border:0 !important;border-radius:50% !important;background:var(--blue,#2355D1) !important;color:#fff !important;box-shadow:none !important;cursor:pointer !important}
+@top .cds-add{display:grid !important;place-items:center !important;width:36px !important;height:36px !important;min-width:36px !important;min-height:36px !important;margin:0 !important;padding:0 !important;border:0 !important;border-radius:50% !important;background:#16C79A !important;color:#0E1B2E !important;box-shadow:none !important;cursor:pointer !important}
 @top .cds-add .ms{font-size:24px !important}
 @top .cds-body{flex:1 !important;min-height:0 !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch !important;overscroll-behavior:contain !important;padding:0 16px calc(28px + env(safe-area-inset-bottom)) !important}
 @top .cds-body.cds-l{animation:cdsL .22s ease both !important}
