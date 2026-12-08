@@ -56,3 +56,4 @@ portal/expenses.css
 portal/aichat.css
 portal/stpage.css
 portal/emp7.css
+portal/share.css

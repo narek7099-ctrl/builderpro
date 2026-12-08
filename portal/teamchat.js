@@ -217,7 +217,7 @@
       var att = m.attachment && m.attachment.path ? '<a class="tc-img" href="#" onclick="bpTcView(\'' + esc(m.attachment.path) + '\');return false"><img data-p="' + esc(m.attachment.path) + '" alt="' + esc(m.attachment.name || 'Photo') + '"></a>' : '';
       h += '<div class="tc-m' + (mine ? ' me' : '') + (grouped ? ' gr' : '') + (m.pending ? ' pend' : '') + '">'
         + (!mine && !grouped && t && t.kind === 'group' ? '<span class="tc-who">' + esc(nameOf(m.sender, t)) + '</span>' : '')
-        + '<div class="tc-b">' + att + (m.body ? '<span class="tc-tx">' + esc(m.body).replace(/\n/g, '<br>') + '</span>' : '') + '</div>'
+        + '<div class="tc-b">' + att + (m.body ? '<span class="tc-tx">' + linkify(esc(m.body)).replace(/\n/g, '<br>') + '</span>' : '') + '</div>'
         + '<time title="' + esc(new Date(m.created_at).toLocaleString()) + '">' + esc(new Date(m.created_at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) + (m.pending ? ' · Sending' : '') + '</time></div>';
       prev = m;
     });
@@ -266,6 +266,33 @@
       return { path: path, name: file.name || 'Photo', type: file.type || 'image/jpeg', size: file.size || 0 };
     });
   }
+
+  /* links in a message open (shared estimates, invoices, lists and reports: portal/share.js) */
+  function linkify(h) {
+    return String(h).replace(/\bhttps:\/\/[^\s<>"']+[^\s<>"'.,;:!?)\]]/g, function (u) {
+      var raw = u.replace(/&amp;/g, '&');
+      if (!/^https:\/\/[\w.-]+(\/|$)/.test(raw)) return u;
+      return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + '</a>';
+    });
+  }
+  /* the share sheet (portal/share.js): which chats can take it, and posting into one */
+  window.bpTcThreads = function () {
+    if (!live()) return Promise.resolve([]);
+    return loadThreads().then(function () {
+      return listed().filter(function (t) { return !t.virtual; }).map(function (t) { return { id: t.id, name: title(t), sub: sub(t), group: t.kind === 'group' }; });
+    });
+  };
+  window.bpTcPost = function (tid, body) {
+    if (!live() || !tid) return Promise.reject(new Error('not signed in'));
+    return Promise.resolve(BP_SB.from('team_messages').insert({ thread_id: tid, sender: me(), body: String(body || '').slice(0, 4000), attachment: null }).select('id,thread_id,sender,body,attachment,created_at').single())
+      .then(function (r) {
+        if (r && r.error) throw r.error;
+        var row = r && r.data; if (!row) return;
+        if (C.msgs[tid] && !C.msgs[tid].some(function (m) { return m.id === row.id; })) C.msgs[tid].push(row);
+        var t = byId(tid); if (t) { t.last_body = row.body; t.last_sender = row.sender; t.last_message_at = row.created_at; C.threads.sort(sortT); }
+        return row;
+      });
+  };
 
   window.bpTcSend = function () {
     var ta = $('tcText'), tid = C.cur; if (!ta || !tid || C.sending) return;

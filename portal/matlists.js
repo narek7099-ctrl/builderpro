@@ -436,6 +436,53 @@
       + items.map(function (it) { return (it.qty === '' || it.qty == null ? '' : (+it.qty || 0) + ' ') + (it.unit || 'ea') + '  ' + it.name + (it.sku ? ' (' + it.sku + ')' : '') + (it.note ? ' - ' + it.note : '') + (np || !+it.price ? '' : '  @ ' + money(it.price) + ' = ' + money(line(it))); }).join('\n')
       + (np ? '' : '\n\nEstimated total: ' + money(total(items)));
   };
+  /* share a list (2026-12-08): a private link a supplier, the customer or the crew can open
+     (builderpro-os.com/doc.html, portal/share.js), plus text, email, QR, PDF and team chat.
+     Crew, and the app with no sign-in, share the list as text instead. */
+  function docOf(title, items, meta, withSup) {
+    var np = ML.noPrices, cols = ['Item'].concat(withSup ? ['Supplier'] : [], ['Qty', 'Unit', 'Notes'], np ? [] : ['Est. price', 'Est. total']);
+    var numc = cols.map(function (c) { return /^(Qty|Est\.)/.test(c); });
+    var rows = items.map(function (it) {
+      return [it.name + (it.sku ? ' (' + it.sku + ')' : '')].concat(withSup ? [it.supplierName || ''] : [],
+        [it.qty === '' || it.qty == null ? '' : String(+it.qty || 0), it.unit || '', it.note || ''], np ? [] : [+it.price ? money(it.price) : '', +it.price ? money(line(it)) : '']);
+    });
+    return { company: window.bpDocCompany ? bpDocCompany() : { name: biz() }, meta: meta, table: { cols: cols, num: numc, rows: rows, foot: np ? [] : ['Estimated total', money(total(items))] },
+      note: np ? '' : 'Prices are estimates. The supplier’s quote is what counts.' };
+  }
+  function shareIt(o) {
+    var canLink = window.bpDocLink && window.BP_LIVE && window.BP_SB && !(window.bpTeamIsCrew && bpTeamIsCrew());
+    if (!canLink) { bpShare({ title: o.title, text: o.text, subject: o.title, print: o.print, sub: 'Send the list as text, or print it.' }); return; }
+    if (window.bpToast) bpToast('Making the link…');
+    bpDocLink('order_list', o.ref, o.title, o.payload).then(function (link) {
+      bpShare({ title: o.title, link: link, text: 'Here’s the order list from ' + biz() + ': ', subject: o.title + ' from ' + biz(), print: o.print,
+        sub: 'Anyone with the link can see this list, no app needed. Change the list and share again: the same link updates.' });
+    }, function (e) {
+      bpShare({ title: o.title, text: o.text, subject: o.title, print: o.print, sub: ((e && e.message) || 'Couldn’t make a link') + '. You can still send it as text.' });
+    });
+  }
+  ML.shareLink = function (jid, gi) {
+    var j = jobById(jid); if (!j) return;
+    var all = gi < 0, g = all ? { name: 'All suppliers', items: ((listOf(j) || {}).items || []).slice().sort(function (a, b) { return String(a.supplierName || '~').localeCompare(String(b.supplierName || '~')); }) } : groupAt(jid, gi);
+    if (!g.items.length) { if (window.bpToast) bpToast('Nothing on the list yet.'); return; }
+    var title = 'Order list: ' + (j.name || 'Job') + (all ? '' : ' (' + g.name + ')');
+    shareIt({ ref: 'job:' + jid + ':' + (all ? 'all' : g.name), title: title,
+      text: all ? ML.textAll(jid) : ML.text(jid, gi), print: function () { ML.print(jid, gi); },
+      payload: Object.assign(docOf(title, g.items, [['Job', (j.name || '') + (j.title ? ' · ' + j.title : '')], ['Job site', j.addr || ''], ['Supplier', g.name], ['Date', new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })]].filter(function (m) { return m[1]; }), all), { sub: biz() }) });
+  };
+  ML.textAll = function (jid) {
+    var j = jobById(jid) || {}, gs = bySupplier(((listOf(j) || {}).items) || []);
+    return gs.map(function (g, gi) { return ML.text(jid, gi); }).join('\n\n') || '';
+  };
+  ML.ownShare = function (id) {
+    var o = ownById(id); if (!o) return;
+    var items = (o.items || []).slice().sort(function (a, b) { return String(a.supplierName || '~').localeCompare(String(b.supplierName || '~')); });
+    if (!items.length) { if (window.bpToast) bpToast('Nothing on the list yet.'); return; }
+    var title = 'Order list: ' + o.name, np = ML.noPrices;
+    var text = biz() + '\n' + title + '\n\n' + items.map(function (it) { return (it.qty === '' || it.qty == null ? '' : (+it.qty || 0) + ' ') + (it.unit || 'ea') + '  ' + it.name + (it.sku ? ' (' + it.sku + ')' : '') + (it.supplierName ? ' [' + it.supplierName + ']' : '') + (it.note ? ' - ' + it.note : ''); }).join('\n')
+      + (np ? '' : '\n\nEstimated total: ' + money(total(items)));
+    shareIt({ ref: 'own:' + id, title: title, text: text, print: function () { ML.ownPrint(id); },
+      payload: Object.assign(docOf(title, items, [['List', o.name], ['Date', new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })]], true), { sub: biz() }) });
+  };
   ML.copy = function (jid, gi, btn) {
     var txt = ML.text(jid, gi);
     var shown = function () {
@@ -547,13 +594,14 @@
       }
       if (ML.share === jid) {
         var gs = bySupplier(items);
-        h += '<div class="ml-sub"><div class="ml-sub-h">One list per supplier. Print it, or copy it into a text or email.'
+        h += '<div class="ml-sub"><div class="ml-sub-h">One list per supplier. Share a link (text, email, QR or team chat), print it, or copy it as text.'
           + '<label class="ml-chk"><input type="checkbox" ' + (ML.noPrices ? 'checked' : '') + ' onchange="ML.noPricesSet(\'' + jid + '\',this.checked)"> Leave prices off</label></div>'
           + (gs.length ? gs.map(function (g, gi) {
             return '<div class="ml-srow"><span><b>' + esc(g.name) + '</b> <span class="bpx-mut">' + g.items.length + (g.items.length === 1 ? ' item' : ' items') + ' &middot; ' + money(total(g.items)) + ' estimated</span></span><span class="ml-srow-a">'
+              + '<button class="bpx-rowbtn ml-shr" onclick="ML.shareLink(\'' + jid + '\',' + gi + ')">Share</button>'
               + '<button class="bpx-rowbtn" onclick="ML.print(\'' + jid + '\',' + gi + ')">Print list</button>'
               + '<button class="bpx-rowbtn" onclick="ML.copy(\'' + jid + '\',' + gi + ',this)">Copy as text</button></span></div>';
-          }).join('') : '<div class="bpx-mut">Nothing on the list yet.</div>')
+          }).join('') + (gs.length > 1 ? '<div class="ml-srow"><span><b>Whole list</b> <span class="bpx-mut">every supplier on one page</span></span><span class="ml-srow-a"><button class="bpx-rowbtn ml-shr" onclick="ML.shareLink(\'' + jid + '\',-1)">Share</button><button class="bpx-rowbtn" onclick="ML.print(\'' + jid + '\',-1)">Print list</button></span></div>' : '') : '<div class="bpx-mut">Nothing on the list yet.</div>')
           + '<textarea id="ml-copytxt" class="ml-copytxt" hidden readonly></textarea></div>';
       }
     }
@@ -683,7 +731,7 @@
       if (ow) {
         area.innerHTML = tabs('matlists') + '<div class="bpx-panel ml-panel"><div class="ml-head"><button class="bpx-rowbtn" onclick="ML.ownOpen=null;bpMatLists()">&larr; All lists</button>'
           + '<div class="ml-head-t"><b>' + esc(ow.name) + '</b><span class="bpx-mut">Not tied to a job &middot; ' + (ow.items || []).length + ' item' + ((ow.items || []).length === 1 ? '' : 's') + '</span></div>'
-          + '<span class="ml-hacts"><button class="bpx-rowbtn" onclick="ML.ownPrint(\'' + ow.id + '\')">Print</button><button class="bpx-rowbtn" onclick="ML.ownRename(\'' + ow.id + '\')">Rename</button><button class="bpx-rowbtn" onclick="ML.ownDel(\'' + ow.id + '\')">Delete</button></span></div>'
+          + '<span class="ml-hacts"><button class="bpx-rowbtn ml-shr" onclick="ML.ownShare(\'' + ow.id + '\')">Share</button><button class="bpx-rowbtn" onclick="ML.ownPrint(\'' + ow.id + '\')">Print</button><button class="bpx-rowbtn" onclick="ML.ownRename(\'' + ow.id + '\')">Rename</button><button class="bpx-rowbtn" onclick="ML.ownDel(\'' + ow.id + '\')">Delete</button></span></div>'
           + editor(T('own', ow.id)) + '</div>';
         done(); return;
       }

@@ -1,0 +1,38 @@
+/* The share sheet (portal/share.js), 2026-12-08: one look for estimates, invoices, order lists and reports */
+@top .shs h3 { margin: 0 0 4px !important }
+@top .shs .bpx-sub { margin: 0 0 14px !important }
+@top .shs-link { display: flex !important; gap: 8px !important; align-items: stretch !important; margin: 0 0 6px !important }
+@top .shs-link :is(input, textarea) { flex: 1 !important; min-width: 0 !important; height: 44px !important; margin: 0 !important; padding: 0 14px !important; border: 1px solid var(--line, #E5E2DC) !important; border-radius: 12px !important; background: #F7F6F3 !important; font-size: 14px !important; color: #0E1B2E !important }
+@top .shs-link textarea { height: auto !important; min-height: 88px !important; padding: 10px 14px !important; resize: vertical !important; font: 13.5px/1.45 inherit !important }
+@top .shs-link .bpx-btn { flex: none !important; height: 44px !important; margin: 0 !important; padding: 0 18px !important; border-radius: 999px !important; background: #16C79A !important; color: #0E1B2E !important; border: 0 !important; font-weight: 700 !important }
+@top .shs-h { margin: 16px 0 8px !important; font-size: 12px !important; font-weight: 700 !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: #5B6B82 !important }
+@top .shs-grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)) !important; gap: 8px !important }
+@top .shs-t { all: unset; box-sizing: border-box !important; cursor: pointer !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 6px !important; min-height: 76px !important; padding: 10px 6px !important; border-radius: 16px !important; background: #F4F3F0 !important; color: #0E1B2E !important; font-size: 13px !important; font-weight: 600 !important; text-align: center !important; text-decoration: none !important }
+@top .shs-t .ms { display: grid !important; place-items: center !important; width: 36px !important; height: 36px !important; border-radius: 50% !important; background: #FFFFFF !important; color: #0F8A6C !important; font-size: 20px !important }
+@top .shs-t:active { transform: scale(.97) }
+@top .shs-t:focus-visible, @top .shs-row:focus-visible { outline: 2px solid #2456D3 !important; outline-offset: 2px !important }
+@top .shs-qr { margin: 12px 0 0 !important; padding: 16px !important; border-radius: 16px !important; background: #F4F3F0 !important; text-align: center !important }
+@top .shs-qr canvas { display: block !important; width: 200px !important; height: 200px !important; margin: 0 auto !important; border-radius: 12px !important; image-rendering: pixelated }
+@top .shs-qr p { margin: 10px 0 !important; font-size: 13px !important; color: #5B6B82 !important }
+@top .shs-qr .bpx-btn { display: inline-flex !important; height: 40px !important; align-items: center !important; padding: 0 16px !important; border-radius: 999px !important }
+@top .shs-in, @top .shs-pick { display: flex !important; flex-direction: column !important; gap: 6px !important }
+@top .shs-pick[hidden], @top .shs-qr[hidden] { display: none !important }
+@top .shs-pick { margin-top: 8px !important }
+@top .shs-pick .shs-h { margin-top: 4px !important }
+@top .shs-row { all: unset; box-sizing: border-box !important; cursor: pointer !important; display: flex !important; align-items: center !important; gap: 12px !important; width: 100% !important; min-height: 56px !important; padding: 8px 14px !important; border-radius: 16px !important; background: #F4F3F0 !important; color: #0E1B2E !important }
+@top .shs-row > .ms:first-child { flex: none !important; display: grid !important; place-items: center !important; width: 36px !important; height: 36px !important; border-radius: 50% !important; background: #FFFFFF !important; color: #0F8A6C !important; font-size: 20px !important }
+@top .shs-row > span:nth-child(2) { flex: 1 !important; min-width: 0 !important; display: flex !important; flex-direction: column !important }
+@top .shs-row b { font-size: 14.5px !important; font-weight: 650 !important }
+@top .shs-row small { font-size: 12.5px !important; color: #5B6B82 !important }
+@top .shs-row .shs-go { color: #98A2B3 !important; font-size: 20px !important }
+@top .shs-row.on > .ms:first-child { background: #16C79A !important; color: #0E1B2E !important }
+@top .shs-row[disabled] { cursor: default !important }
+@top .shs .row { margin-top: 16px !important }
+@top.bpx-dark :is(.shs-t, .shs-row, .shs-qr) { background: #1B2432 !important; color: #E8ECF3 !important }
+@top.bpx-dark :is(.shs-t, .shs-row) .ms:first-child, @top.bpx-dark .shs-t .ms { background: #121A28 !important; color: #3FD9B0 !important }
+@top.bpx-dark .shs-link :is(input, textarea) { background: #121A28 !important; color: #E8ECF3 !important; border-color: #263044 !important }
+/* links in team chat messages */
+@top .tc-tx a { color: inherit !important; text-decoration: underline !important; text-underline-offset: 2px !important; word-break: break-all !important }
+/* Share buttons on order lists and the inspection editor */
+@top .ml-shr { background: #16C79A !important; color: #0E1B2E !important; border-color: transparent !important; font-weight: 700 !important }
+@top .ep-keep { margin-top: 6px !important }

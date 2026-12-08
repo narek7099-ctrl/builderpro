@@ -646,3 +646,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-08 pay by bank (Stripe ACH) + wording: restore to 20eed9b; functions before: invoices v3, stripe-pay v21, stripe-webhook v23
 - 2026-12-08 settings list/pages, mint calendar +, rounded automations: restore to 3d552b0
 - 2026-12-08 employees page spacing: restore to 54e7761
+- 2026-12-08 share sheet + doc links (shared_docs, doc-view v1): restore to 561b3b7

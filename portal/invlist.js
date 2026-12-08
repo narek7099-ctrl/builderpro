@@ -67,7 +67,7 @@
       + '<div class="bpx-sub">' + esc(v.contact || 'Customer') + ' · ' + esc(v.name || 'Invoice') + '</div>'
       + '<div class="ivl-sum"><div><small>Total</small><b>' + money(v.total) + '</b></div><div><small>Paid</small><b>' + money(v.paid) + '</b></div><div><small>Status</small><b class="ivl-st ' + s[1] + '">' + esc(s[0]) + '</b></div></div>'
       + (v.viewedAt && o ? '<div class="bpx-sub" style="margin:-4px 0 10px">Opened ' + esc(new Date(v.viewedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</div>' : '')
-      + row('link', 'Copy the customer’s link', 'To text or email it yourself', 'bpInvLink(\'' + esc(id) + '\')')
+      + row('ios_share', 'Share the invoice', 'Text, email, QR code or team chat', 'bpInvLink(\'' + esc(id) + '\')')
       + (o ? row('notifications', 'Send a reminder', v.email ? 'Emails ' + esc(v.email) + ' the link again' : 'Gives you the link to send', 'bpInvRemind(\'' + esc(id) + '\')') : '')
       + (o ? row('payments', 'Mark paid', 'Cash, check or bank transfer', 'bpInvPaid(\'' + esc(id) + '\')') : '')
       + (o && !(v.paid > 0) ? row('block', 'Cancel this invoice', 'The link stops taking payments', 'bpInvVoid(\'' + esc(id) + '\')', 'ivl-off') : '')
@@ -75,14 +75,14 @@
   };
   window.bpInvLink = function (id) {
     var v = byId(id); if (!v) return;
-    bpLinkBox({ title: 'Invoice #' + v.number + ' link', link: v.link, name: v.contact, phone: v.phone, text: 'Here’s your invoice: ' });
+    bpLinkBox({ title: 'Invoice #' + v.number, link: v.link, name: v.contact, phone: v.phone, email: v.email, text: 'Here’s your invoice: ' });
   };
   window.bpInvRemind = function (id) {
     var v = byId(id); if (!v) return;
     bpModal('<h3>Sending a reminder…</h3><div class="bpx-sub">One moment.</div>');
     api({ op: 'resend', id: id }).then(function (d) {
       if (d && d.ok && d.sent) { bpCloseModal(); if (window.bpToast) bpToast('Reminder emailed to ' + (v.contact || 'the customer') + '.', 'success'); setTimeout(bpInvReload, 800); return; }
-      if (d && d.ok) { bpLinkBox({ title: 'Send the reminder yourself', link: d.link || v.link, reason: d.reason, name: v.contact, phone: v.phone, text: 'A reminder about your invoice: ' }); return; }
+      if (d && d.ok) { bpLinkBox({ title: 'Send the reminder yourself', link: d.link || v.link, reason: d.reason, name: v.contact, phone: v.phone, email: v.email, text: 'A reminder about your invoice: ' }); return; }
       bpCloseModal(); if (window.bpToast) bpToast((d && d.error) || 'The reminder didn’t go. Try again.', 'error');
     }, function () { bpCloseModal(); if (window.bpToast) bpToast('Couldn’t reach the server. Try again.', 'error'); });
   };

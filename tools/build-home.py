@@ -31,8 +31,8 @@ FORWARD = r"""<script>
 (function(){try{
   var q=location.search,h=location.hash;
   if(/[?&](portal|app|aiteam|connected|mail|mailstart|google|add|found|pro|bpframe)=|[?&]source=(app|pwa)\b/i.test(q)
-    ||/^#(home|est|sign|pay|my|pros|find-a-pro|payouts|qb)\b/i.test(h)
-    ||/[#&](sign|est|home|pay|access_token|error|error_code)=|[#&]type=(recovery|invite|signup|magiclink)/i.test(h))
+    ||/^#(home|est|sign|pay|inv|my|pros|find-a-pro|payouts|qb)\b/i.test(h)
+    ||/[#&](sign|est|home|pay|inv|access_token|error|error_code)=|[#&]type=(recovery|invite|signup|magiclink)/i.test(h))
     location.replace('/app.html'+q+h);
 }catch(e){}})();
 </script>

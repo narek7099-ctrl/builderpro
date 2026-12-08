@@ -221,6 +221,7 @@
       + '<input class="insp-title" id="insp-title" value="' + esc(r.title) + '" aria-label="Report title"' + (ro ? ' readonly' : '') + '>'
       + '<span class="insp-saved" id="insp-saved">' + (r._new ? 'Not saved yet' : 'Saved') + '</span>'
       + (ro ? '' : '<div class="insp-seg" role="group" aria-label="Status"><button type="button" data-st="draft" class="' + (r.status !== 'final' ? 'on' : '') + '" onclick="bpInspStatus(\'draft\')">Draft</button><button type="button" data-st="final" class="' + (r.status === 'final' ? 'on' : '') + '" onclick="bpInspStatus(\'final\')">Final</button></div>')
+      + '<button type="button" class="insp-ib insp-shr" onclick="bpInspShare()" title="Share" aria-label="Share the report"><span class="ms">ios_share</span></button>'
       + '<button type="button" class="insp-ib" onclick="bpInspPrint()" title="Print or save as PDF" aria-label="Print or save as PDF"><span class="ms">picture_as_pdf</span></button>'
       + (ro || r._new ? '' : '<button type="button" class="insp-ib del" onclick="bpInspDelete()" title="Delete report" aria-label="Delete report"><span class="ms">delete</span></button>')
       + '</div>'
@@ -383,6 +384,42 @@
     });
   }
   window.bpInspPhotos = function (inp) { if (inp.files && inp.files.length) addFiles(inp.files); inp.value = ''; };
+
+  /* ------------------------------------------------------------ share --- */
+  /* (2026-12-08) a private link to the report (builderpro-os.com/doc.html, portal/share.js):
+     text, email, QR, the phone's share sheet, team chat, and the homeowner's page. Crew and
+     the signed-out sample print it or post a note to team chat instead. */
+  window.bpInspShare = function () {
+    var r = collect(); if (!r) return;
+    /* a new or changed report saves first, so the link shows what's on screen */
+    if ((r._new || I.dirty) && live() && canEdit(r)) {
+      return Promise.resolve(save()).then(function () { if (r._new || I.dirty) { if (window.bpToast) bpToast('Couldn’t save the report yet. Try again in a moment.', 'error'); return; } bpInspShare(); },
+        function () { if (window.bpToast) bpToast('Couldn’t save the report yet. Try again in a moment.', 'error'); });
+    }
+    var title = r.title || 'Inspection report', cust = r.contact_name || '';
+    var canLink = window.bpDocLink && live() && !(window.bpTeamIsCrew && bpTeamIsCrew());
+    var plain = function (sub) {
+      bpShare({ title: title, sub: sub, text: title + (cust ? ' for ' + cust : '') + (r.address ? ', ' + r.address : '') + (r.inspected_on ? ' (' + day(r.inspected_on) + ')' : ''), print: bpInspPrint });
+    };
+    if (!canLink) return plain(window.bpTeamIsCrew && bpTeamIsCrew() ? 'Print it, or let the office know it’s ready. The owner or office can send the customer a link.' : 'Sign in to send a link. You can print it now.');
+    if (r.status !== 'final' && !confirm('This report is still a draft. Share it anyway?\n\nTip: mark it Final first so the customer sees a finished report.')) return;
+    if (window.bpToast) bpToast('Making the link…');
+    var payload = {
+      company: bpDocCompany(), sub: r.status === 'final' ? 'Final report' : 'Draft',
+      meta: [['Customer', cust], ['Property', r.address || ''], ['Inspected', day(r.inspected_on) || ''], ['Inspector', r.author_name || '']].filter(function (m) { return m[1]; }),
+      html: r.body || '', photos: (r.photos || []).filter(function (p) { return p && p.ref; }).map(function (p) { return { ref: p.ref, cap: p.cap || '' }; })
+    };
+    bpDocLink('inspection', r.id, title, payload).then(function (link) {
+      var c = (Array.isArray(window._bpContacts) ? _bpContacts : []).filter(function (x) { return x && x.id === r.contact_id; })[0] || {};
+      var j = r.job_id && window.bpJobsGet ? bpJobsGet().filter(function (x) { return x.id === r.job_id; })[0] : null;
+      var onPage = j && (j.docs || []).some(function (d) { return d && d.d === link; });
+      bpShare({ title: title, link: link, name: cust, phone: c.phone || (j && j.phone) || '', email: c.email || (j && j.email) || '',
+        text: 'Here’s your ' + (/report/i.test(title) ? title : title + ' report') + ': ', subject: title + (bpDocCompany().name ? ' from ' + bpDocCompany().name : ''),
+        sub: 'Photos and all, no app or password needed. Edit the report and share again: the same link updates.',
+        print: bpInspPrint,
+        portal: j && window.bpCustDocAdd ? { done: onPage, fn: function () { return bpCustDocAdd(j.id, title + (r.inspected_on ? ' (' + day(r.inspected_on) + ')' : ''), link); } } : null });
+    }, function (e) { plain(((e && e.message) || 'Couldn’t make a link') + '. You can still print it.'); });
+  };
 
   /* ------------------------------------------------------------ print --- */
   window.bpInspPrint = function () {
