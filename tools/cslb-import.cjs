@@ -48,8 +48,8 @@ const day = (s) => { // "01/31/2027" or "2027-01-31" -> "2027-01-31"
   if ((m = /^(\d{4})-(\d{2})-(\d{2})/.exec(t))) return m[0];
   return null;
 };
-// "C-36 | C-61/D28" or "B, C10" -> ["C36","C61/D28"]
-const classes = (s) => [...new Set(String(s || '').toUpperCase().split(/[|,;]+/).map((x) => x.trim().replace(/^([A-Z]+)-?(\d*)/, '$1$2').replace(/\s+/g, '')).filter((x) => /^(A|B\d?|C\d{1,2}(\/D\d{1,2})?|ASB|HAZ)$/.test(x)))];
+// "C-4| C16| C36| HAZ" or "C10| D63" -> ["C4","C16","C36","HAZ"], ["C10","D63"] (D = a limited specialty, e.g. D49 tree service)
+const classes = (s) => [...new Set(String(s || '').toUpperCase().split(/[|,;]+/).map((x) => x.replace(/[\s-]+/g, '')).filter((x) => /^(A|B\d?|C\d{1,2}|D\d{1,2}|ASB|HAZ)$/.test(x)))];
 
 const text = fs.readFileSync(FILE, 'utf8').replace(/^﻿/, '');
 const it = records(text);
@@ -58,7 +58,7 @@ const col = (...names) => { for (const n of names) { const i = head.findIndex((h
 const C = {
   lic: col('LicenseNo', 'LicenseNumber', 'License Number'),
   name: col('BusinessName', 'Business Name'),
-  full: col('FullBusinessName', 'Full Business Name'),
+  legal: col('BUS-NAME-2', 'BusName2'), full: col('FullBusinessName', 'Full Business Name'),
   city: col('City'), zip: col('ZIPCode', 'Zip', 'ZipCode'), county: col('County'),
   phone: col('BusinessPhone', 'Phone', 'Business Phone'),
   status: col('PrimaryStatus', 'Primary Status', 'Status'),
@@ -67,7 +67,7 @@ const C = {
   wc: col('WorkersCompCoverageType', 'WCCoverageType', 'Workers Comp Coverage Type'),
   bond: col('CBSuretyCompany', 'CBNumber', 'ContractorBondSuretyCompany'),
 };
-const missing = Object.entries(C).filter(([k, v]) => v < 0 && !['full', 'county', 'wc', 'bond'].includes(k)).map(([k]) => k);
+const missing = Object.entries(C).filter(([k, v]) => v < 0 && !['legal', 'full', 'county', 'wc', 'bond'].includes(k)).map(([k]) => k);
 if (missing.length) { console.error('columns not found:', missing.join(', '), '\nheader:', head.join(' | ')); process.exit(1); }
 
 const today = new Date().toISOString().slice(0, 10);
@@ -79,17 +79,19 @@ for (const r of it) {
   const g = (k) => (C[k] >= 0 ? String(r[C[k]] || '').trim() : '');
   const status = g('status').toUpperCase(), exp = day(g('expires'));
   if (!/^(CLEAR|ACTIVE)/.test(status) || !exp || exp < today) { skipped++; continue; }
-  const name = g('name'), full = g('full');
-  // "SMITH JOHN DBA SMITH ROOFING": the board's full name carries the dba
-  const dbaM = /\bDBA\b\s*(.+)$/i.exec(full) || /\bDBA\b\s*(.+)$/i.exec(name);
-  const dba = dbaM ? dbaM[1].trim() : '';
-  const base = dbaM && dbaM.index > 0 ? (full || name).slice(0, dbaM.index).trim() : name;
-  const norms = [...new Set([norm(base), norm(dba), norm(name)].filter((x) => x.length >= 3))];
+  // BusinessName is the name they trade under ("ARENA CONSTRUCTION CLEANUP"); BUS-NAME-2 the company's legal
+  // name ("ARENA CONSTRUCTION SERVICES INC"); FullBusinessName a sole owner's name in reading order
+  // ("RANDALL MARK DOCKERY" for "DOCKERY RANDALL MARK"). All of them match; the shown name is the trade
+  // name, or the owner's name read normally.
+  const name = g('name'), legal = g('legal'), full = g('full');
+  const shown = full || name;
+  const norms = [...new Set([norm(name), norm(legal), norm(full)].filter((x) => x.length >= 3))];
+  const wcType = g('wc');
   rows.push({
-    lic: g('lic').replace(/\D/g, ''), name: base.slice(0, 160), dba: dba.slice(0, 160), norms,
+    lic: g('lic').replace(/\D/g, ''), name: shown.slice(0, 160), dba: '', norms,
     city: g('city').slice(0, 80), zip: g('zip').slice(0, 5), county: g('county').slice(0, 60),
     phone: g('phone').replace(/\D/g, '').slice(-10), classes: classes(g('cls')), status: status.slice(0, 30),
-    issued: day(g('issued')), expires: exp, wc: g('wc').slice(0, 60), bonded: !!g('bond'), loaded_at: now,
+    issued: day(g('issued')), expires: exp, wc: !wcType ? '' : /exempt/i.test(wcType) ? 'exempt' : 'insured', bonded: !!g('bond'), loaded_at: now,
   });
 }
 const good = rows.filter((x) => x.lic);
