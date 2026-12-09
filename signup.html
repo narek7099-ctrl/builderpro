@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap">
 <style>
-:root{--bg:#eef2f7;--card:#fff;--line:#dce3ec;--line2:#cbd5e1;--ink:#001530;--mut:#5f6c7d;--dim:#9aa3b1;--blue:#0062e0;--blue-d:#003db8;--blue-l:#e8f1ff;--navy:#001530;--navy2:#0b2547;--ok:#087F61;--bad:#d64541;
+:root{--bg:#EEF1F6;--card:#fff;--line:#DEE3EA;--line2:#CDD5DF;--ink:#1F2125;--mut:#5B6B82;--dim:#98A2B3;--blue:#0F8A6C;--blue-d:#0B6E56;--blue-l:#E8F9F4;--navy:#1F2125;--navy2:#2A2D32;--ok:#087F61;--bad:#d64541;
   --sans:'General Sans','Geist',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -33,7 +33,7 @@ a{color:var(--blue)}
 .prog{display:flex;gap:6px}
 .prog i{flex:1;height:5px;border-radius:5px;background:var(--line);transition:background .4s var(--ease)}
 .prog i.on{background:var(--blue)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;animation:in .4s var(--ease);box-shadow:0 1px 2px rgba(0,21,48,.04),0 8px 24px -12px rgba(0,21,48,.08)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;animation:in .4s var(--ease);box-shadow:0 1px 2px rgba(31,33,37,.04),0 8px 24px -12px rgba(31,33,37,.08)}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 h1{font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
 h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
@@ -42,7 +42,7 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
 .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .plan{position:relative;border:1.5px solid var(--line);border-radius:18px;padding:22px 20px 20px;text-align:left;background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s var(--ease);display:flex;flex-direction:column;gap:4px;min-height:100%}
 .plan:hover{border-color:var(--line2);transform:translateY(-2px)}
-.plan.on{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,111,255,.12)}
+.plan.on{border-color:var(--blue);box-shadow:0 0 0 4px rgba(22,199,154,.16)}
 .plan .chk{position:absolute;top:18px;right:18px;width:24px;height:24px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;transition:.2s}
 .plan.on .chk{background:var(--blue);border-color:var(--blue)}
 .plan.on .chk:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
@@ -55,7 +55,7 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
 .plan ul{list-style:none;font-size:14px;color:#34435a;display:flex;flex-direction:column;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .plan li{position:relative;padding-left:22px;line-height:1.4}
 .plan li:before{content:"";position:absolute;left:2px;top:.32em;width:5px;height:9px;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.plan.pop{background:linear-gradient(180deg,#f3f8ff,#fff 60%)}
+.plan.pop{background:linear-gradient(180deg,#F4F6F9,#fff 60%)}
 .trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:var(--mut)}
 .trust span{display:flex;align-items:center;gap:8px}
 .trust span:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
@@ -69,7 +69,7 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
 .f input,.f select,.f textarea{width:100%;min-height:50px;background:#fff;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;outline:none;font-size:16px;transition:border-color .15s,box-shadow .15s}
 .f select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235f6c7d' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:40px}
 .f textarea{min-height:100px;resize:vertical}
-.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,111,255,.12)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(22,199,154,.16)}
 .f input::placeholder,.f textarea::placeholder{color:var(--dim)}
 .f.err input,.f.err select,.f.err textarea{border-color:var(--bad);box-shadow:0 0 0 4px rgba(214,69,65,.1)}
 .pw{position:relative}.pw input{padding-right:76px}
@@ -91,7 +91,7 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
 .nav{display:flex;align-items:center;gap:10px;margin-top:30px}
 .btn{border:0;border-radius:999px;min-height:52px;padding:0 26px;font-weight:600;font-size:16px;cursor:pointer;transition:background .2s,transform .1s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn:active{transform:translateY(1px)}
-.btn.pri{background:var(--blue);color:#fff;margin-left:auto;box-shadow:0 6px 16px -6px rgba(0,111,255,.55)}
+.btn.pri{background:var(--blue);color:#fff;margin-left:auto;box-shadow:0 6px 16px -6px rgba(15,138,108,.45)}
 .btn.pri:hover{background:var(--blue-d)}
 .btn.pri:after{content:"→";font-weight:500}
 .btn.ghost{background:none;color:var(--mut);padding:0 14px}
@@ -114,7 +114,7 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
 .addon input{margin-top:3px;width:20px;height:20px;accent-color:var(--blue);flex:none}
 .addon b{color:var(--ink)}.addon em{font-style:normal;color:var(--blue);font-weight:600;margin-left:6px}
 .addon small{display:block;color:var(--mut);margin-top:3px;font-size:13.5px}
-.addon.inc{background:#f3f8ff;border-color:#b9d6ff;cursor:default}
+.addon.inc{background:#F4F6F9;border-color:#BCEBDD;cursor:default}
 .total{display:flex;align-items:baseline;justify-content:space-between;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--mut)}
 .total b{color:var(--ink);font-size:20px;white-space:nowrap;margin-left:12px}
 /* done */
@@ -128,7 +128,7 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* summary rail */
 .side{position:sticky;top:20px;background:var(--navy);color:#fff;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
-.side .k{font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#8fa6c4}
+.side .k{font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#9AA3B2}
 .side .pn{font-size:22px;font-weight:600;letter-spacing:-.02em}
 .side .pp{font-size:15px;color:#c9d6e8}
 .side .pp b{color:#fff;font-size:28px;font-weight:600;letter-spacing:-.02em;margin-right:4px}
@@ -137,8 +137,8 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
 .side li{position:relative;padding-left:22px}
 .side li:before{content:"";position:absolute;left:2px;top:.3em;width:5px;height:9px;border:solid #5ea2ff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .side .chg{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:999px;min-height:40px;padding:0 16px;font-weight:600;font-size:14px;cursor:pointer;align-self:flex-start}
-.side .help{font-size:13.5px;color:#8fa6c4;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
-.side .help a{color:#9cc5ff}
+.side .help{font-size:13.5px;color:#9AA3B2;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+.side .help a{color:#3FD9B0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media(max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){
@@ -164,14 +164,14 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* the website's look (Nov 2026): light ribbons behind (site/ribbons.js), the
    panels frosted glass, mint for the button that moves you forward */
-body{background:#e8f0fa radial-gradient(70% 55% at 85% 10%,rgba(0,111,255,.10),transparent 60%) fixed}
+body{background:#EEF1F6}
 #dlRibbons{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block;will-change:transform;transform:translateZ(0)}
-.panel,.side,aside{background:radial-gradient(120% 90% at 100% 0%,rgba(0,111,255,.08),transparent 55%),linear-gradient(155deg,rgba(255,255,255,.9),rgba(255,255,255,.72) 50%,rgba(246,250,255,.8));
-  border:1px solid rgba(255,255,255,.8)!important;box-shadow:inset 0 1px 0 #fff,0 24px 60px -42px rgba(0,40,120,.45)!important}
+.panel,.side,aside{background:#FFFFFF;
+  border:1px solid rgba(255,255,255,.8)!important;box-shadow:inset 0 1px 0 #fff,0 24px 60px -42px rgba(31,33,37,.18)!important}
 .plan{background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.8))}
-.btn.pri{background:radial-gradient(120% 120% at 30% 0%,rgba(255,255,255,.45),transparent 55%),linear-gradient(180deg,#3fe0b6,#16c79a 55%,#0fa880);color:#001530;
+.btn.pri{background:radial-gradient(120% 120% at 30% 0%,rgba(255,255,255,.45),transparent 55%),linear-gradient(180deg,#3fe0b6,#16c79a 55%,#0fa880);color:#1F2125;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(0,90,60,.18),0 10px 26px -12px rgba(22,199,154,.85)}
-.btn.pri:hover{background:linear-gradient(180deg,#5cebc4,#3fe0b6 50%,#16c79a);color:#001530}
+.btn.pri:hover{background:linear-gradient(180deg,#5cebc4,#3fe0b6 50%,#16c79a);color:#1F2125}
 @media (hover:none),(max-width:767px){.panel,.side,aside{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(155deg,rgba(255,255,255,.94),rgba(255,255,255,.84))}}
 </style>
 <script async src="https://builderpro-os.com/embed/bp.js?u=0909842f-f8b2-4651-950a-a772aef42b1d"></script>
@@ -198,7 +198,7 @@ body{background:#e8f0fa radial-gradient(70% 55% at 85% 10%,rgba(0,111,255,.10),t
   </section>
   <aside class="side" id="side" aria-label="Your plan"></aside>
 </main>
-<script src="/site/ribbons.js?v=20261115" defer></script>
+<!-- no ribbons here: the sign-up is app-style and plain (2026-12-09) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js"></script>
 <script>
 var SB_URL="https://ttzwzouhiwdwamuimhpo.supabase.co";

@@ -1,56 +1,75 @@
-/* Sign-in in the app look (owner, 2026-12-06: "make the sign in page match the app vibe").
-   Warm grey page like the app, the logo as an app icon, main buttons in mint with navy
-   words, a white card for the form, soft grey boxes. No moving silk (that's the website).
-   Phone: logo in the middle, buttons at the bottom within thumb reach, like an app's
-   welcome screen. Computer: everything centered. Dark mode follows the app's dark navy. */
+/* Sign-in, app style (owner, 2026-12-09: "the log in page needs to look more like an actual app,
+   make the components smaller and make sure there is no blue").
+   Like a phone app's welcome screen: a small app icon, the name and one line, then 48px buttons
+   at the bottom within thumb reach. "Continue with email" opens a full screen form (no floating
+   card) with a large "Sign in" title. Accents are dark gray and mint, never blue: the focus ring is
+   dark gray, the links are dark mint. Computer: the same column, centered. Dark mode: cold dark gray. */
 @top #bpxLogin.lg { background: #EEF1F6 !important }
-@top #bpxLogin.lg .lg-sky { display: none !important }
-@top #bpxLogin.lg .lg-wrap { max-width: 420px !important }
+@top #bpxLogin.lg .lg-sky { display: none !important; background: none !important }
+@top #bpxLogin.lg .lg-wrap { max-width: 400px !important; padding-left: 20px !important; padding-right: 20px !important }
 
-/* the logo as an app icon, the name and one line under it */
-@top #bpxLogin.lg .lg-brand { flex-direction: column !important; gap: 14px !important; margin: auto 0 !important; padding: 24px 0 !important; text-align: center !important }
-@top #bpxLogin.lg .lg-brand .bpmark { width: 44px !important; height: 44px !important; box-sizing: content-box !important; padding: 18px !important; border-radius: 24px !important; background: #FFFFFF !important; box-shadow: 0 1px 2px rgba(31,33,37,.06), 0 10px 30px rgba(31,33,37,.10) !important }
-@top #bpxLogin.lg .lg-brand b { font-size: 32px !important; font-weight: 700 !important; letter-spacing: -.03em !important; color: #1F2125 !important }
-@top #bpxLogin.lg .lg-brand::after { content: 'Jobs, leads and money in one app'; font-size: 15px; font-weight: 500; color: #6E7380; margin-top: -6px }
-@top #bpxLogin.lg:has(#lgForm:not([hidden])) .lg-brand, @top #bpxLogin.lg:has(#bpxSetPw[style*="block"]) .lg-brand { padding: 8px 0 !important }
-@top #bpxLogin.lg:has(#lgForm:not([hidden])) .lg-brand::after { display: none }
+/* the icon, the name and one line */
+@top #bpxLogin.lg .lg-brand { flex-direction: column !important; gap: 10px !important; margin: auto 0 !important; padding: 20px 0 !important; text-align: center !important }
+@top #bpxLogin.lg .lg-brand .bpmark { width: 38px !important; height: 38px !important; box-sizing: content-box !important; padding: 15px !important; border-radius: 18px !important; background: #1F2125 !important; box-shadow: 0 1px 2px rgba(31,33,37,.08), 0 8px 20px -8px rgba(31,33,37,.35) !important }
+@top #bpxLogin.lg .lg-brand b { font-size: 25px !important; font-weight: 750 !important; letter-spacing: -.025em !important; color: #1F2125 !important; margin-top: 4px !important }
+@top #bpxLogin.lg .lg-brand::after { content: 'Jobs, leads and money in one app'; font-size: 14.5px; font-weight: 500; color: #5B6B82; margin-top: -4px }
 
-/* buttons: mint main, white second */
-@top #bpxLogin.lg .lg-pill { min-height: 54px !important; border-radius: 999px !important; font-weight: 650 !important }
+/* buttons: 48px, app corners; mint main, white second */
+@top #bpxLogin.lg .lg-step { gap: 10px !important }
+@top #bpxLogin.lg .lg-pill { min-height: 48px !important; height: 48px !important; border-radius: 14px !important; font-size: 16px !important; font-weight: 650 !important; letter-spacing: -.005em !important; gap: 8px !important }
+@top #bpxLogin.lg .lg-pill svg { width: 19px !important; height: 19px !important }
 @top #bpxLogin.lg .lg-light { background: #16C79A !important; color: #1F2125 !important; box-shadow: none !important }
-@top #bpxLogin.lg .lg-light:hover { background: #14B88E !important }
 @top #bpxLogin.lg .lg-light svg { stroke: #1F2125 !important }
-@top #bpxLogin.lg .lg-dark { background: #FFFFFF !important; color: #1F2125 !important; box-shadow: inset 0 0 0 1px #DCE2E9 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important }
-@top #bpxLogin.lg .lg-dark:hover { background: #F8F9FB !important }
-@top #bpxLogin.lg .lg-google { box-shadow: inset 0 0 0 1px #DCE2E9 !important }
-@top #bpxLogin.lg .lg-ho { color: #4A5060 !important; font-weight: 500 !important; margin-top: 6px !important }
+@top #bpxLogin.lg .lg-dark { background: #FFFFFF !important; color: #1F2125 !important; box-shadow: inset 0 0 0 1px #DEE3EA !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important }
+@top #bpxLogin.lg .lg-google { box-shadow: inset 0 0 0 1px #DEE3EA !important; min-height: 48px !important; height: 48px !important; border-radius: 14px !important }
+@top #bpxLogin.lg .lg-ho { color: #41474E !important; font-size: 14px !important; font-weight: 600 !important; margin-top: 4px !important }
 @top #bpxLogin.lg .lg-av { background: #1F2125 !important }
+@top #bpxLogin.lg .lg-pill:active { transform: scale(.985) }
 
-/* the form: one white card, soft grey boxes */
-@top #bpxLogin.lg .lg-form { background: #FFFFFF !important; border-radius: 22px !important; padding: 20px !important; box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 10px 30px rgba(31,33,37,.08) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important }
-@top #bpxLogin.lg h1 { font-size: 26px !important; letter-spacing: -.025em !important }
-@top #bpxLogin.lg .lg-back { background: #EEF1F6 !important }
-@top #bpxLogin.lg label { color: #4A5060 !important; font-size: 13px !important }
-@top #bpxLogin.lg input { height: 52px !important; border-radius: 14px !important; background: #EEF1F6 !important; box-shadow: none !important; border: 1px solid transparent !important }
-@top #bpxLogin.lg input:focus { background: #FFFFFF !important; border-color: #2456D3 !important; box-shadow: 0 0 0 4px rgba(36,86,211,.12) !important }
-@top #bpxLogin.lg :is(.bpx-eye, .bpx-forgot) { color: #2456D3 !important }
-@top #bpxLogin.lg .lg-foot a { color: #8A8F98 !important }
-
-/* computer: centered, logo above the buttons */
+/* the form: a full screen, not a card */
+@top #bpxLogin.lg .lg-form { background: transparent !important; border-radius: 0 !important; padding: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important }
+@top #bpxLogin.lg .lg-fh { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 14px !important; margin: 0 !important }
+@top #bpxLogin.lg h1 { margin: 0 !important; font-size: 30px !important; font-weight: 800 !important; letter-spacing: -.03em !important; color: #1F2125 !important; line-height: 1.1 !important }
+@top #bpxLogin.lg .lg-fsub { margin: 6px 0 18px !important; font-size: 15px !important; color: #5B6B82 !important; line-height: 1.4 !important }
+@top #bpxLogin.lg .lg-back { width: 36px !important; height: 36px !important; border-radius: 50% !important; background: #FFFFFF !important; box-shadow: inset 0 0 0 1px #DEE3EA !important; color: #1F2125 !important }
+@top #bpxLogin.lg .lg-back svg { stroke: #1F2125 !important }
+@top #bpxLogin.lg label { color: #41474E !important; font-size: 13px !important; font-weight: 600 !important; margin: 12px 0 6px !important }
+@top #bpxLogin.lg input { height: 48px !important; min-height: 48px !important; border-radius: 12px !important; background: #FFFFFF !important; box-shadow: none !important; border: 1px solid #DEE3EA !important; font-size: 16px !important; color: #1F2125 !important; padding: 0 14px !important }
+@top #bpxLogin.lg input::placeholder { color: #98A2B3 !important }
+@top #bpxLogin.lg input:focus { background: #FFFFFF !important; border-color: #1F2125 !important; box-shadow: 0 0 0 1px #1F2125 !important; outline: none !important }
+@top #bpxLogin.lg :is(.bpx-eye, .bpx-forgot) { color: #0F8A6C !important; font-weight: 650 !important; font-size: 14px !important }
+@top #bpxLogin.lg .bpx-forgot { margin: 10px 0 4px !important }
+@top #bpxLogin.lg .lg-submit { margin-top: 14px !important }
+@top #bpxLogin.lg .bpx-msg, @top #bpxLogin.lg #bpxAuthMsg, @top #bpxLogin.lg #bpxSetPwMsg { color: #41474E !important; font-size: 14px !important }
+@top #bpxLogin.lg .lg-sub { color: #5B6B82 !important; font-size: 14.5px !important }
+@top #bpxLogin.lg .lg-sub b { color: #1F2125 !important }
+@top #bpxLogin.lg .lg-foot { gap: 18px !important }
+@top #bpxLogin.lg .lg-foot a { color: #8A919C !important; font-size: 12.5px !important }
+/* phone: the form is its own screen, so the big name above it steps aside */
+@media (max-width: 699px) {
+  @top #bpxLogin.lg:has(#lgForm:not([hidden])) .lg-brand, @top #bpxLogin.lg:has(#bpxSetPw[style*="block"]) .lg-brand { display: none !important }
+  @top #bpxLogin.lg:has(#lgForm:not([hidden])) .lg-wrap, @top #bpxLogin.lg:has(#bpxSetPw[style*="block"]) .lg-wrap { justify-content: flex-start !important; padding-top: calc(18px + env(safe-area-inset-top)) !important }
+}
+/* computer: one centered column, the icon smaller above the form */
 @media (min-width: 700px) {
-  @top #bpxLogin.lg .lg-brand { margin: 0 0 22px !important; padding: 0 !important }
+  @top #bpxLogin.lg .lg-brand { margin: 0 0 26px !important; padding: 0 !important }
+  @top #bpxLogin.lg:has(#lgForm:not([hidden])) .lg-brand::after { display: none }
+  @top #bpxLogin.lg:has(#lgForm:not([hidden])) .lg-brand .bpmark { width: 30px !important; height: 30px !important; padding: 12px !important; border-radius: 15px !important }
+  @top #bpxLogin.lg:has(#lgForm:not([hidden])) .lg-brand b { font-size: 21px !important }
+  @top #bpxLogin.lg .lg-wrap { max-width: 380px !important }
 }
 
 /* dark mode */
-@top.bpx-dark #bpxLogin.lg { background: #191B1E !important }
-@top.bpx-dark #bpxLogin.lg .lg-brand .bpmark { background: #FFFFFF !important; box-shadow: none !important }
+@top.bpx-dark #bpxLogin.lg { background: #17191C !important }
+@top.bpx-dark #bpxLogin.lg .lg-brand .bpmark { background: #24272B !important; box-shadow: inset 0 0 0 1px #34383E !important }
 @top.bpx-dark #bpxLogin.lg :is(.lg-brand b, h1, .lg-sub b) { color: #EEF1F6 !important }
-@top.bpx-dark #bpxLogin.lg .lg-brand::after { color: #8E97A8 }
-@top.bpx-dark #bpxLogin.lg .lg-dark { background: #24272B !important; color: #EEF1F6 !important; box-shadow: inset 0 0 0 1px #34393E !important }
-@top.bpx-dark #bpxLogin.lg .lg-ho { color: #A9B1C0 !important }
-@top.bpx-dark #bpxLogin.lg .lg-form { background: #24272B !important; box-shadow: none !important }
-@top.bpx-dark #bpxLogin.lg .lg-back { background: #2F3338 !important; color: #EEF1F6 !important }
-@top.bpx-dark #bpxLogin.lg label { color: #A9B1C0 !important }
-@top.bpx-dark #bpxLogin.lg input { background: #2F3338 !important; color: #EEF1F6 !important }
-@top.bpx-dark #bpxLogin.lg input:focus { background: #24272B !important }
-@top.bpx-dark #bpxLogin.lg :is(.bpx-eye, .bpx-forgot) { color: #8FAAF0 !important }
+@top.bpx-dark #bpxLogin.lg .lg-brand::after, @top.bpx-dark #bpxLogin.lg .lg-fsub { color: #9AA3B2 !important }
+@top.bpx-dark #bpxLogin.lg .lg-dark { background: #24272B !important; color: #EEF1F6 !important; box-shadow: inset 0 0 0 1px #34383E !important }
+@top.bpx-dark #bpxLogin.lg .lg-ho { color: #C9D1DE !important }
+@top.bpx-dark #bpxLogin.lg .lg-back { background: #24272B !important; box-shadow: inset 0 0 0 1px #34383E !important; color: #EEF1F6 !important }
+@top.bpx-dark #bpxLogin.lg .lg-back svg { stroke: #EEF1F6 !important }
+@top.bpx-dark #bpxLogin.lg label { color: #C9D1DE !important }
+@top.bpx-dark #bpxLogin.lg input { background: #24272B !important; border-color: #34383E !important; color: #EEF1F6 !important }
+@top.bpx-dark #bpxLogin.lg input:focus { border-color: #EEF1F6 !important; box-shadow: 0 0 0 1px #EEF1F6 !important }
+@top.bpx-dark #bpxLogin.lg :is(.bpx-eye, .bpx-forgot) { color: #3FD9B0 !important }
+@top.bpx-dark #bpxLogin.lg :is(.bpx-msg, #bpxAuthMsg, #bpxSetPwMsg, .lg-sub) { color: #C9D1DE !important }
