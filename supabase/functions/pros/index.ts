@@ -157,15 +157,15 @@ const CA_LABEL: Record<string, string> = {
   C51: "Structural steel", C53: "Swimming pools", C54: "Tile", C55: "Water treatment", C57: "Well drilling", C60: "Welding",
   C61: "Specialty",
 };
-// what homeowners search for -> license classes
+// what homeowners search for -> license classes (D codes are limited specialties, e.g. D49 tree service)
 const CA_WANT: [RegExp, string[]][] = [
   [/roof|shingle|gutter/, ["C39"]], [/plumb|pipe|drain|toilet|water heater|repip|sewer/, ["C36"]],
   [/electric|wiring|outlet|panel|ev charger/, ["C10"]], [/hvac|heat|air cond|\bac\b|furnace|cooling/, ["C20"]],
   [/remodel|renovat|kitchen|bath|addition|adu|general|handyman|build/, ["B", "B2"]], [/paint/, ["C33"]],
-  [/floor|hardwood|carpet/, ["C15"]], [/tile/, ["C54", "C15"]], [/window|glass|door/, ["C17"]],
+  [/floor|hardwood|carpet/, ["C15"]], [/tile/, ["C54", "C15"]], [/window|glass|door|gate/, ["C17", "D28"]],
   [/landscap|yard|lawn|irrigation|sprinkler/, ["C27"]], [/concrete|driveway|patio|foundation/, ["C8"]],
-  [/solar/, ["C46"]], [/pool|spa/, ["C53"]], [/fenc/, ["C13"]], [/drywall/, ["C9"]], [/insulat/, ["C2"]],
-  [/cabinet|countertop|millwork/, ["C6"]], [/mason|brick|stone|block wall/, ["C29"]], [/tree/, ["C61/D49", "C49"]],
+  [/solar/, ["C46"]], [/pool|spa/, ["C53", "D35"]], [/fenc/, ["C13"]], [/drywall/, ["C9"]], [/insulat/, ["C2"]],
+  [/cabinet|countertop|millwork/, ["C6"]], [/mason|brick|stone|block wall/, ["C29"]], [/tree/, ["D49", "C49"]],
   [/demoli/, ["C21"]], [/fram/, ["C5"]], [/plaster|stucco/, ["C35"]], [/security|lock|alarm|camera/, ["C7", "C28"]],
   [/weld|iron|gate|railing/, ["C23", "C60"]], [/grading|paving|asphalt|excavat/, ["C12"]],
 ];
@@ -177,7 +177,8 @@ function caWant(q: string): string[] {
 const caTitle = (s: string) => String(s || "").toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase())
   .replace(/\b(Llc|Inc|Hvac|Dba|Ii|Iii|Usa|Ca)\b/g, (m) => m.toUpperCase()).replace(/\bDBA\b/g, "dba");
 const caPhone = (d: string) => /^\d{10}$/.test(d) ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : "";
-const caTrade = (cls: string[]) => [...new Set((cls ?? []).map((c) => CA_LABEL[c.split("/")[0]] ?? "").filter((x) => x && x !== "Specialty"))];
+const CA_D: Record<string, string> = { D28: "Doors & gates", D35: "Pool & spa service", D49: "Tree service", D52: "Window coverings", D12: "Synthetic products", D06: "Concrete work", D63: "Construction clean-up" };
+const caTrade = (cls: string[]) => [...new Set((cls ?? []).map((c) => CA_LABEL[c] ?? CA_D[c] ?? "").filter(Boolean))];
 const CA_LIVE = "status=in.(CLEAR,ACTIVE)";   // the board's word for a license in good standing
 async function caSearch(q: string, loc: string): Promise<Pro[]> {
   const want = caWant(q);
@@ -199,10 +200,10 @@ async function caSearch(q: string, loc: string): Promise<Pro[]> {
     rows = await get(`city=ilike.${encodeURIComponent(city)}`);
   }
   return rows.map((r) => ({
-    id: "ca:" + r.lic, name: caTitle(r.dba || r.name), trade: caTrade(r.classes).slice(0, 2).join(" · ") || "Licensed contractor",
+    id: "ca:" + r.lic, name: caTitle(r.name), trade: caTrade(r.classes).slice(0, 2).join(" · ") || "Licensed contractor",
     city: caTitle(r.city), state: "CA", phone: caPhone(String(r.phone || "")), match: r.m ?? m, unclaimed: true,
     license: String(r.lic), since: r.issued ? String(r.issued).slice(0, 4) : "", expires: r.expires ?? "",
-    workers: r.wc ? !/exempt/i.test(String(r.wc)) : false, bonded: !!r.bonded,
+    workers: r.wc === "insured", bonded: !!r.bonded,
     check: `https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=${encodeURIComponent(r.lic)}`,
   }));
 }
