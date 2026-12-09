@@ -282,7 +282,7 @@
   var EXTRA = { quote: 'finances', invoicebuilder: 'finances', ledger: 'finances', leadsources: 'leads', mattemplates: 'finances', suppliers: 'finances', closedeals: 'leads', connections: 'marketing', supply: 'finances', supplyorders: 'finances', prices: 'finances', receipts: 'finances', customize: 'leads' };
   function secOf(v) {
     if (crew()) return v;
-    if (v === 'settings' || v === 'calculator' || v === 'automations') return 'settings';   /* both live in Settings since 2026-11-25 */
+    if (v === 'settings' || v === 'calculator' || v === 'automations' || v === 'payouts' || v === 'quickbooks' || v === 'finarchive') return 'settings';   /* the money pages moved into Settings 2026-12-09 */   /* both live in Settings since 2026-11-25 */
     if (v === 'customize') return (window._bpCust && _bpCust.kind === 'calendar') ? 'calendar' : 'settings';
     var g = window.bpNavGroupOf ? bpNavGroupOf(v) : null;
     return g || EXTRA[v] || null;
@@ -827,8 +827,10 @@
   }
   function deco(area) {
     [].forEach.call(area.querySelectorAll('.bpx-empty2,.pjk-empty,.bpx-tempty'), function (el) {
-      if (el._bpe || el.querySelector('.big,.ms') || el.closest('.bpx-modal,.pjs-app,.ctp,.mh5,.db4,.d4,.bpx-sheet')) return;
-      if (el.offsetWidth < 260 || /^\s*(Loading|Checking)/i.test(el.textContent)) return;
+      if (el._bpe || el._bpeNo || el.querySelector('.big,.ms') || el.closest('.bpx-modal,.pjs-app,.ctp,.mh5,.db4,.d4,.bpx-sheet')) return;
+      if (/^\s*(Loading|Checking)/i.test(el.textContent)) return;
+      /* measured once: re-reading the width on every change forced a layout each time */
+      if (el.offsetWidth < 260) { el._bpeNo = 1; return; }
       el._bpe = 1; el.classList.add('bp-emptyx');
       if (!el.parentNode.closest('.bpx-panel,.bpx-cwrap,.bpx-convlist,.bpx-thread,.bpx-card,.pjk')) el.classList.add('bp-emptyx-card');
       var i = document.createElement('span'); i.className = 'bp-emptyx-ic'; i.innerHTML = '<span class="ms">' + icon(area) + '</span>';

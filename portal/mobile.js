@@ -111,15 +111,19 @@
     var chip = $('bpMAcct');
     if (!chip) {
       chip = document.createElement('button'); chip.type = 'button'; chip.id = 'bpMAcct'; chip.className = 'bp-macct';
-      chip.setAttribute('aria-haspopup', 'menu');
-      chip.onclick = function () { if (S().acctMenu) S().acctMenu(chip); };
+      /* 2026-12-09 (owner: "make the ask ai button on top and take out our logo to make the page cleaner,
+         add the logo on top of the side bar instead"): Ask AI sits here now; the logo heads the side menu */
+      chip.onclick = function () { if (S().aiToggle) S().aiToggle(); };
       var ttl = top.querySelector('.hl-ttl'); top.insertBefore(chip, ttl);
     }
     var logo = (sets().company || {}).logoUrl;
     /* 2026-11-21: the BuilderPro logo in the corner (the business name and its logo looked odd up here) */
     /* 2026-11-24: the logo on its own, no name next to it */
-    chip.innerHTML = '<span class="bp-mlogo"><img src="assets/brand/logo-mark-64.png" alt="BuilderPro" width="34" height="34"></span>';
-    chip.setAttribute('aria-label', 'BuilderPro: account menu');
+    if (!chip._ai) {
+      var sp = top.querySelector('.hl-rb.p svg');
+      chip.innerHTML = (sp ? sp.outerHTML : '<span class="ms" aria-hidden="true">auto_awesome</span>') + '<span>Ask AI</span>';
+      chip.className = 'bp-macct bp-mask'; chip.setAttribute('aria-label', 'Ask AI'); chip._ai = 1;
+    }
     var xx = $('bpx'); if (xx) xx.classList.toggle('bp-look-sb', look() === 'sidebar');
     var x = $('bpx'); if (x) x.classList.toggle('bp-m-home', homeView(v || window._bpCurView)); if (x) x.classList.toggle('bp-m-crewhome', role() === 'crew' && (v || window._bpCurView) === 'crewdash');
     /* the bottom tab says Jobs, so the page does too */
@@ -519,6 +523,7 @@
   }
   /* The section tabs never scroll sideways on a phone: the tabs that fit stay in one fixed row
      (the open one always among them) and the rest sit behind a "More" button that opens a list. */
+  var TABW = {};
   function tabsFade() {
     var t = document.querySelector('#bpx .hl-tabs'); if (!t) return;
     var mb = t.querySelector('.bp-tabmore');
@@ -532,12 +537,18 @@
     t.classList.remove('bp-more', 'bp-less');
     if (!M.on()) { mb.hidden = true; return; }
     mb.hidden = true;
-    var cs = getComputedStyle(t), room = t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var gap = parseFloat(cs.columnGap) || 0, w = tabs.map(function (x) { return x.offsetWidth + gap; });
+    /* sizes are remembered per screen width and tab label: reading them right after a page change
+       forced an extra layout every time you switched tabs (2026-12-09) */
+    var key = (window.innerWidth || 0) + '|', C = TABW[key] || (TABW[key] = {});
+    if (!(C.room > 0)) { var cs = getComputedStyle(t); C.room = t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); C.gap = parseFloat(cs.columnGap) || 0; }
+    if (!(C.room > 0)) return;   /* the bar isn't on screen: nothing to fold */
+    var room = C.room, gap = C.gap;
+    var w = tabs.map(function (x) { var k = 't:' + (x.textContent || '').trim() + (x.classList.contains('on') ? '*' : ''); if (!(C[k] > 0)) C[k] = x.offsetWidth; return C[k] + gap; });
     var total = w.reduce(function (a, b) { return a + b; }, 0);
     if (total <= room + 2) return;
     mb.hidden = false;
-    room -= mb.offsetWidth + gap;
+    if (!(C.mb > 0)) C.mb = mb.offsetWidth;
+    room -= C.mb + gap;
     var on = tabs.filter(function (x) { return x.classList.contains('on'); })[0], oi = tabs.indexOf(on);
     var keep = [], used = on ? w[oi] : 0;
     tabs.forEach(function (x, i) { if (x === on) return; if (used + w[i] <= room) { keep.push(x); used += w[i]; } });
@@ -557,6 +568,14 @@
     ($('bpx') || document.body).appendChild(el);
   }
   window.addEventListener('resize', function () { if (M.on()) tabsFade(); });
+  /* a tapped tab lights up the moment the finger lands; the page draws after (2026-12-09: "the top bar in finances is laggy") */
+  document.addEventListener('pointerdown', function (e) {
+    if (!M.on()) return;
+    var b = e.target.closest && e.target.closest('#hlTabs .hl-tab:not(.bp-tabmore)'); if (!b || b.classList.contains('on')) return;
+    Array.prototype.forEach.call(b.parentNode.querySelectorAll('.hl-tab.on'), function (x) { x.classList.remove('on'); x.removeAttribute('aria-selected'); });
+    b.classList.add('on'); b.setAttribute('aria-selected', 'true');
+    if (window.bpSlideTabs) bpSlideTabs();
+  }, true);
   /* the page's own switch (the first segmented control near the top) stays pinned under the tabs
      while the list scrolls. It is lifted out of any card it sits in, since a pinned row only stays
      pinned inside its own box. */
@@ -746,9 +765,10 @@
   /* Calculators and Automations open from Settings (2026-11-25): the phone's back arrow goes there */
   function setBack() {
     var v = window._bpCurView, a = $('bpxViewArea');
-    if (!a || (v !== 'calculator' && v !== 'automations') || a.querySelector('.set-back')) return;
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'eq-back set-back'; b.hidden = !M.on();
-    b.innerHTML = '<span class="ms">chevron_left</span>Settings'; b.onclick = function () { window._bpBackAt = Date.now(); bpNav('settings'); };
+    var money = v === 'payouts' || v === 'quickbooks' || v === 'finarchive';   /* in Settings since 2026-12-09: back to Settings on the computer too */
+    if (!a || (v !== 'calculator' && v !== 'automations' && !money) || a.querySelector('.set-back')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'eq-back set-back'; b.hidden = !M.on() && !money;
+    b.innerHTML = '<span class="ms">chevron_left</span>Settings'; b.setAttribute('onclick', "window._bpBackAt=Date.now();bpNav('settings')");   /* an attribute, so Settings opens on its list (portal/stpage.js) */
     a.insertBefore(b, a.firstChild);
   }
   function backHook() {
@@ -846,7 +866,7 @@
     var sh = window.bpShell; if (!sh || sh._mob) return !!(sh && sh._mob);
     sh._mob = true;
     var sync = sh.sync;
-    sh.sync = function (v, quiet) { var r = sync.apply(this, arguments); if (!quiet) M.appsClose(); paintTabs(v); paintTop(v); watch(); tidy(); deviceFit(); if (!quiet) enter(v); return r; };
+    sh.sync = function (v, quiet) { var r = sync.apply(this, arguments); if (!quiet) M.appsClose(); if (M.on()) tabsFade(); /* fold the extra tabs into More before the bar paints, not 80ms later (2026-12-09: the bar jumped) */ paintTabs(v); paintTop(v); watch(); tidy(); deviceFit(); if (!quiet) enter(v); return r; };
     var build = sh.buildNav;
     sh.buildNav = function () { var r = build.apply(this, arguments); apply(); return r; };
     var dash = window.bpDashboard;

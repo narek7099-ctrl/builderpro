@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261208-lp1">
-<link rel="stylesheet" href="site/present.css?v=20261208-lp1">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261208-lp1"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261209-m72">
+<link rel="stylesheet" href="site/present.css?v=20261209-m72">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261209-m72"}}</script>
 
 
 <style id="bpi-icons">
@@ -2988,7 +2988,7 @@ var BP_NAV=[
   {id:'leads',l:'Leads',ico:'leads',kids:[['contacts','Contacts'],['checks','Lead stats'],['reviews','Reviews']] /* 2026-11-25: Calculators and Automations live in Settings now */ /* 'leadsources' still opens if called, just out of the menu */},
   {id:'projects',l:'Jobs',ico:'projects',kids:[['activejobs','Active'],['assets','Equipment']]},
   {id:'people',l:'Employees',ico:'hardhat',kids:[['employees','Employees'],['subs','Subcontractors']]} /* its own branch since 2026-11-20 (was under Jobs) */,
-  {id:'finances',l:'Finances',ico:'finances',kids:[['finances','Overview'],['finincome','Income'],['finexpenses','Expenses'],['matlists','Order lists'],['invoices','Invoices'],['estimates','Estimates'],['finarchive','Tax years'],['payouts','Card payments'],['quickbooks','QuickBooks']]},
+  {id:'finances',l:'Finances',ico:'finances',kids:[['finances','Overview'],['finincome','Income'],['finexpenses','Expenses'],['matlists','Order lists'],['invoices','Invoices'],['estimates','Estimates']]} /* Tax years, Card payments and QuickBooks live in Settings since 2026-12-09 */,
   /* 2026-12-08: no Supply section. Order lists sit under Finances next to Expenses; receipts & bills are on the
      Expenses tab. 'prices', 'supply', 'supplyorders' and 'suppliers' still open if called (portal/supply.js). */
   {id:'aiteam',l:'AI Team',ico:'aiteam'},
@@ -11221,7 +11221,7 @@ window.bpEstSend=async function(){
     else { msg.style.color='#B54A3C'; msg.textContent='Could not create: '+bpEsc(String((d&&d.error)||'unknown error')); btn.disabled=false; }
   }catch(e){ msg.style.color='#B54A3C'; msg.textContent='Network error — try again.'; btn.disabled=false; }
 };
-var BPINV_NOTE='<div class="bpx-when-note">Connect card payments in <b>Finances → Card payments</b> and every invoice gets a Pay button.</div>';
+var BPINV_NOTE='<div class="bpx-when-note">Connect card payments in <b>Settings → Card payments</b> and every invoice gets a Pay button.</div>';
 function bpInvLoad(){
   var el=q('bpxInvList'); if(!el) return;
   if(!window.BP_LIVE){ el.innerHTML='<span class="bpx-mut">Invoices are available on live accounts.</span>'; return; }
@@ -13503,13 +13503,17 @@ function bpSettings(){
     ['signature','Your signature','draw','Signed on every contract you send, so it goes out already signed by you.'],
     ['calcs','Calculators','calculate','The instant-quote calculators on your website.','calculator'],
     ['autos','Automations','bolt','The texts and follow-ups that run on their own.','automations'],
+    /* (owner, 2026-12-09: "for finances make tax years, card payments and quickbooks in settings") */
+    ['cardpay','Card payments','credit_card','Let customers pay by card or bank, straight to your bank.','payouts'],
+    ['qbooks','QuickBooks','sync_alt','Send your invoices, payments and hours to QuickBooks.','quickbooks'],
+    ['taxyears','Tax years','inventory_2','Finished years, closed and ready for taxes.','finarchive'],
     ['notify','Notifications','notifications','What lands in your bell, and how you hear about it.'],
     ['appearance','Appearance','palette','How the software looks to you.'],
     ['security','Security','lock','Your password, and the devices you are signed in on.'],
     ['team','Team','group','Who else can sign in, and what they can see.'],
     ['plan','Plan & billing','credit_card','Your BuilderPro membership.']].filter(function(t){ return !window.bpTeamIsOwner||bpTeamIsOwner()||(t[0]!=='team'&&t[0]!=='plan'); });
   /* the rail in groups, with a search (2026-11-27): thirteen items in one list was hard to scan */
-  var SGROUPS=[['Your business',['business','hours','phone','listing','licenses']],[BP_AI_NAME+' & automations',['ridge','autos','calcs']],['You',['owner','signature','notify','appearance']],['Account',['team','plan']]];
+  var SGROUPS=[['Your business',['business','hours','phone','listing','licenses']],['Money',['cardpay','qbooks','taxyears']],[BP_AI_NAME+' & automations',['ridge','autos','calcs']],['You',['owner','signature','notify','appearance']],['Account',['team','plan']]];
   var SKW={business:'name trade license number phone email website address service area company',hours:'hours open closed schedule missed call auto reply text after hours',
     phone:'business number phone number port texting text enable sms',listing:'find a pro listing services about photos yelp homeowners search',licenses:'license insurance bond policy expire permit',
     ridge:'lisa receptionist ai calls answer voice greeting knows prices faq questions',autos:'automations follow up texts reminders reviews workflows',calcs:'calculators instant quote website calculator widget',
@@ -15684,7 +15688,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=16ec2b787a" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=c45b0034eb" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261202p1"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15750,21 +15754,21 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261208c1"></script>
 <script src="portal/website.js?v=20261208c1"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261208-lp1"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261208-lp1"></script>
-<script src="site/vendor/SplitText.min.js?v=20261208-lp1"></script>
-<script src="site/site.js?v=20261208-lp1"></script>
-<script src="site/present.js?v=20261208-lp1"></script>
+<script src="site/vendor/gsap.min.js?v=20261209-m72"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261209-m72"></script>
+<script src="site/vendor/SplitText.min.js?v=20261209-m72"></script>
+<script src="site/site.js?v=20261209-m72"></script>
+<script src="site/present.js?v=20261209-m72"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261208c1"></script>
-<script src="portal/slidetabs.js?v=20261117a"></script>
+<script src="portal/slidetabs.js?v=20261209a2"></script>
 <script src="portal/motion.js?v=20261208c1"></script>
-<script src="portal/shell.js?v=20261208x2"></script>
-<script src="portal/mobile.js?v=20261208c1"></script>
+<script src="portal/shell.js?v=20261209a1"></script>
+<script src="portal/mobile.js?v=20261209a3"></script>
 <script src="portal/stpage.js?v=20261208s1"></script>
 <script src="portal/share.js?v=20261208c1"></script>
-<script src="portal/lstprev.js?v=20261208p1"></script>
+<script src="portal/lstprev.js?v=20261209a1"></script>
 <script src="portal/appfeel.js?v=20261126m6"></script>
 <script src="portal/appnav.js?v=20261206s1"></script>
 <script src="portal/weather.js?v=20261207w6"></script>

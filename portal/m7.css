@@ -1,0 +1,6 @@
+/* Phone top bar (2026-12-09): Ask AI where the logo was; the logo heads the side menu (portal/mobile.js paintTop) */
+@top.bp-m .hl-top .bp-macct.bp-mask { flex: 0 0 auto !important; gap: 7px !important; height: 38px !important; min-height: 38px !important; padding: 0 15px 0 12px !important; margin: 0 0 0 4px !important; border: 1px solid #DEE3EA !important; border-radius: 999px !important; background: #FFFFFF !important; color: #1F2125 !important; font: 650 15px/1 var(--sans, "Inter Tight", system-ui, sans-serif) !important; box-shadow: 0 1px 2px rgba(31,33,37,.05) !important }
+@top.bp-m .hl-top .bp-macct.bp-mask svg, @top.bp-m .hl-top .bp-macct.bp-mask .ms { width: 18px !important; height: 18px !important; font-size: 18px !important; flex: none !important; color: #0F8A6C !important; stroke: currentColor }
+@top.bp-m .hl-top .bp-macct.bp-mask:active { transform: scale(.97) }
+@top.bp-m.bpx-dark .hl-top .bp-macct.bp-mask { background: #24272B !important; border-color: #34383E !important; color: #E8ECF3 !important }
+@top.bp-m.bpx-dark .hl-top .bp-macct.bp-mask svg { color: #3FD9B0 !important }
