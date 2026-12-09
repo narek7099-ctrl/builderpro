@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261209-g2">
-<link rel="stylesheet" href="site/present.css?v=20261209-g2">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261209-g2"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261209-l1">
+<link rel="stylesheet" href="site/present.css?v=20261209-l1">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261209-l1"}}</script>
 
 
 <style id="bpi-icons">
@@ -14007,7 +14007,7 @@ function bpEnsureLeaflet(cb){
   /* the look: an orb, the name and a live dot up top; a welcome with tap-to-ask
      ideas until the first question; a typing pulse while the answer comes */
   var ORB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" opacity=".75"/></svg>';
-  var SUGS=['Make an estimate for a roof repair','Add a new lead','Book an inspection Thursday at 9','What needs me today?'];
+  var SUGS=['Add a $45 Home Depot expense to my last job','Make an estimate for a roof repair','Remind me to call the inspector tomorrow','What needs me today?'];
   pan.innerHTML='<div class="oaw-head"><span class="oaw-orb">'+ORB+'</span><span class="oaw-ht"><b>'+A_NAME+'</b><small><i class="oaw-dot"></i>Your '+A_BRAND+' assistant</small></span></div>'
     +'<div class="oaw-log" id="oawLog"></div>'
     +'<div class="oaw-in"><input id="oawIn" placeholder="Ask '+A_NAME+' anything" autocomplete="off" enterkeyhint="send"><button id="oawGo" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button></div>';
@@ -14017,7 +14017,7 @@ function bpEnsureLeaflet(cb){
   function add(role,text){var l=document.getElementById('oawLog');var w=l.querySelector('.oaw-hi');if(w)w.remove();var d=document.createElement('div');d.className='oaw-m '+(role==='user'?'u':'b');d.innerHTML=esc(text);l.appendChild(d);l.scrollTop=l.scrollHeight;return d;}
   function typing(){var d=add('bot','');d.classList.add('oaw-typing');d.innerHTML='<i></i><i></i><i></i>';return d;}
   function hello(){var l=document.getElementById('oawLog');if(!l||l.children.length)return;
-    l.innerHTML='<div class="oaw-hi"><span class="oaw-orb lg">'+ORB+'</span><b>Hi, I\'m '+esc(A_NAME)+'</b><p>Ask me anything, or tell me what to make: an estimate, an invoice, a new lead, a visit, an expense. I fill it in and you tap Send. Tap the mic to talk.</p>'
+    l.innerHTML='<div class="oaw-hi"><span class="oaw-orb lg">'+ORB+'</span><b>Hi, I\'m '+esc(A_NAME)+'</b><p>Ask me anything, or tell me what to do: add an expense, make an estimate or invoice, add a lead or a job, log hours, add a to-do. I do it and you can undo it. Anything that goes to a customer waits for your tap, and I never spend money. Tap the mic to talk.</p>'
       +'<div class="oaw-sugs">'+SUGS.map(function(t){return '<button type="button" class="oaw-sug">'+esc(t)+'</button>';}).join('')+'</div></div>';
     l.querySelectorAll('.oaw-sug').forEach(function(b){b.onclick=function(){var i=document.getElementById('oawIn');i.value=b.textContent;send();};});}
   btn.onclick=function(){open=!open;pan.style.display=open?'flex':'none';
@@ -14040,7 +14040,7 @@ function bpEnsureLeaflet(cb){
         var r=await fetch(base+'/functions/v1/'+names[i],{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify(body)});
         if(r.status===404){continue;}
         var d=await r.json();
-        if(d&&(d.reply||d.navigate||d.task))return d;
+        if(d&&(d.reply||d.navigate||d.task||(d.tasks&&d.tasks.length)))return d;
         last=d&&d.error;
       }catch(e){last=String(e);}
     }
@@ -14057,8 +14057,9 @@ function bpEnsureLeaflet(cb){
       var d=await callAi({mode:'owner',message:t,history:HIST.slice(-10),assistant:A_NAME,brand:A_BRAND,nav:A_NAV,ctx:window.bpLisaCtx?bpLisaCtx():undefined},tok);
       var reply=d.reply||d.error||'Sorry, something went wrong.';
       done(reply);HIST.push({role:'assistant',content:reply});
-      /* a task: the app opens it filled in for the owner to check (portal/lisa-do.js); Lisa never sends */
-      if(d.task&&window.bpLisaDo){try{bpLisaDo(d.task,node);}catch(e){}}
+      /* tasks: Lisa does them and says so with Undo; what reaches a customer is one tap for the owner (portal/lisa-do.js, 2026-12-09) */
+      var tk=(d.tasks&&d.tasks.length)?d.tasks:(d.task?[d.task]:[]);
+      if(tk.length&&window.bpLisaDo){try{bpLisaDo(tk,node);}catch(e){}}
       else if(d.navigate&&typeof window.bpNav==='function'){try{bpNav(d.navigate);}catch(e){}}
     }catch(e){done('Connection issue — please try again.');}
   }
@@ -15754,11 +15755,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261208c1"></script>
 <script src="portal/website.js?v=20261208c1"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261209-g2"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261209-g2"></script>
-<script src="site/vendor/SplitText.min.js?v=20261209-g2"></script>
-<script src="site/site.js?v=20261209-g2"></script>
-<script src="site/present.js?v=20261209-g2"></script>
+<script src="site/vendor/gsap.min.js?v=20261209-l1"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261209-l1"></script>
+<script src="site/vendor/SplitText.min.js?v=20261209-l1"></script>
+<script src="site/site.js?v=20261209-l1"></script>
+<script src="site/present.js?v=20261209-l1"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261208c1"></script>
@@ -15787,6 +15788,6 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <!-- site/silk.js: moving background lines, off since 2026-11-24 (portal/appbg.js) -->
 <script src="portal/appbg.js?v=20261124fc"></script>
 <script src="portal/celebrate.js?v=20261209g1"></script>
-<script src="portal/lisa-do.js?v=20261122bLc1"></script>
+<script src="portal/lisa-do.js?v=20261209l2"></script>
 <!--/app-only-->
 </html>
