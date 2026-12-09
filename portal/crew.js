@@ -200,14 +200,14 @@
           + (e.trade ? '<div class="bpx-mut" style="font-size:11.5px">' + esc(e.trade) + '</div>' : '')
           + (function () { var c = window.bpCrewOfEmp ? bpCrewOfEmp(e.id) : null;
               return c ? '<div style="font-size:11.5px;margin-top:2px;color:' + c.color + ';font-weight:600">\u25CF ' + esc(c.name) + '</div>' : ''; })() + '</div></div></td>'
-        + '<td>' + (e.phone ? '<a href="tel:' + esc(e.phone) + '" style="color:#436FDF;text-decoration:none">' + esc(e.phone) + '</a>' : '—')
+        + '<td>' + (e.phone ? '<a href="tel:' + esc(e.phone) + '" style="color:#0F8A6C;text-decoration:none">' + esc(e.phone) + '</a>' : '—')
           + (e.email ? '<div class="bpx-mut" style="font-size:11.5px">' + esc(e.email) + '</div>' : '') + '</td>'
         + '<td>' + (window.bpEmpRecordHtml ? bpEmpRecordHtml(e) : '') + '</td>'
         + '<td><span class="bpx-badge' + (e.kind === '1099' ? '' : ' ok') + '">' + (e.kind === '1099' ? '1099' : 'W-2') + '</span></td>'
         + '<td>' + rateTxt + '</td>'
         + '<td>' + (b > 0 ? '<b>' + money(b) + '</b>/hr' : '—')
           + (e.burden_pct > 0 ? '<div class="bpx-mut" style="font-size:11.5px">+' + e.burden_pct + '% payroll tax &amp; insurance</div>'
-            : (e.kind === 'w2' ? '<div class="bpx-mut" style="font-size:11.5px;color:#1A3F9B">payroll tax &amp; insurance not set</div>' : '')) + '</td>'
+            : (e.kind === 'w2' ? '<div class="bpx-mut" style="font-size:11.5px;color:#0F8A6C">payroll tax &amp; insurance not set</div>' : '')) + '</td>'
         + '<td class="bpx-r" style="white-space:nowrap">'
           + (window.bpEmpProfile ? '<button class="bpx-rowbtn" onclick="bpEmpProfile(\'' + e.id + '\')">Profile</button>' : '')
           + '<button class="bpx-rowbtn" onclick="bpEmpOpen(\'' + e.id + '\')">Edit</button>'
@@ -335,7 +335,7 @@
     hint.innerHTML = bur > 0
       ? 'An hour of this person costs you <b>' + rate(real) + '</b>, not ' + rate(per) + '. That is the number jobs are costed at.'
         + (pt === 'salary' ? ' (Salary is spread over a nominal 2,080-hour year.)' : '')
-      : '<span style="color:#1A3F9B">Payroll tax and workers’ comp usually add 25–50% on top of the wage, and roofing comp rates '
+      : '<span style="color:#0F8A6C">Payroll tax and workers’ comp usually add 25–50% on top of the wage, and roofing comp rates '
         + 'are among the highest of any trade. At 0% this person is costed at ' + rate(per) + '/hr and every job using them will look '
         + 'more profitable than it is. Your comp policy or accountant has the real number.</span>';
   };

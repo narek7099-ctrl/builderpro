@@ -111,6 +111,10 @@ bundle += _corners.build(bundle + '\n'.join(re.findall(r'<style[^>]*>(.*?)</styl
 # a few things stay rounded in the sharp look (portal/corners-keep.css): the dashboard's buttons and the switches
 _keep = (ROOT / 'portal' / 'corners-keep.css').read_text(encoding='utf-8')
 bundle += '/* portal/corners-keep.css */\n' + squeeze(_keep.replace('@keep', _corners.NOT + ' ' + '#bpx' * 20)) + '\n'
+# no blue anywhere: the old blue theme's leftovers become mint and cold neutrals (tools/coldcolors.py)
+import coldcolors as _cold
+bundle = _cold.recolor(bundle)
+html = _cold.recolor_page(html)
 (ROOT / 'portal' / 'app.css').write_text(bundle, encoding='utf-8')
 h = hashlib.sha1(bundle.encode('utf-8')).hexdigest()[:10]
 html, n = re.subn(r'<link rel="stylesheet" href="portal/app\.css(\?v=[^"]*)?" data-bundle>', '<link rel="stylesheet" href="portal/app.css?v=%s" data-bundle>' % h, html)

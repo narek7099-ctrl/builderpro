@@ -61,3 +61,4 @@ portal/lstprev.css
 portal/m7.css
 portal/ml7.css
 portal/guide.css
+portal/edges.css

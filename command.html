@@ -18,8 +18,8 @@ if (window.top === window.self) { document.getElementById('antiframe').remove();
 <style>
 /* Same theme as builderpro-os.com: light, #edf2f6 canvas, white 16px panels,
    navy ink, one blue accent, pill buttons, General Sans + Geist. */
-:root{--bg:#edf2f6;--bg2:#f6f8fb;--card:#ffffff;--card2:#f4f7fa;--line:#dce3ec;--line2:#cfd8e3;--ink:#001530;--mut:#788493;--dim:#9aa3b1;
-  --pri:#006fff;--pri-d:#003db8;--pri-ink:#ffffff;--pri-soft:rgba(0,111,255,.14);--ok:#16C79A;--ok-t:#087F61;--warn:#c98a0b;--danger:#e0574e;--pill:#181a1c;
+:root{--bg:#edf2f6;--bg2:#F7F8FA;--card:#ffffff;--card2:#F5F7F9;--line:#dce3ec;--line2:#cfd8e3;--ink:#1F2125;--mut:#788493;--dim:#9aa3b1;
+  --pri:#16C79A;--pri-d:#0F8A6C;--pri-ink:#ffffff;--pri-soft:rgba(22,199,154,.14);--ok:#16C79A;--ok-t:#087F61;--warn:#c98a0b;--danger:#e0574e;--pill:#181a1c;
   --r1:10px;--r2:16px;--sans:'General Sans','Geist',system-ui,sans-serif;--mono:'Geist',ui-sans-serif,system-ui,sans-serif;--ease:cubic-bezier(.39,.575,.565,1)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{color-scheme:light}
@@ -64,7 +64,7 @@ main{padding:14px 20px 32px;max-width:1240px;margin:0 auto;animation:enter .45s 
 .side button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:10px;padding:8px 10px;color:var(--mut);font-weight:500;text-align:left;transition:background .15s,color .15s}
 .side button i{font-size:18px;width:20px;text-align:center}
 .side button:hover{background:var(--bg2);color:var(--ink)}
-.side button.on{background:#e6f0ff;color:var(--pri)}
+.side button.on{background:#F0F2F5;color:var(--pri)}
 .side .n{margin-left:auto;background:var(--pri);color:#fff;border-radius:9px;padding:0 7px;font-size:11px;font-weight:600;line-height:18px}
 @media (max-width:900px){
   .shell{grid-template-columns:minmax(0,1fr)}
@@ -122,18 +122,18 @@ th{font-size:12px;color:var(--mut);font-weight:500;border-bottom:1px solid var(-
 .nd{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:0;color:var(--ink);opacity:0;animation:pop .6s var(--ease) forwards;animation-delay:var(--dl,0s)}
 @keyframes pop{from{opacity:0;transform:translate(-50%,-44%)}to{opacity:1;transform:translate(-50%,-50%)}}
 .nd .box{background:var(--card);border:1px solid var(--line2);border-radius:var(--r2);padding:11px 12px;display:flex;align-items:center;gap:11px;width:196px;position:relative;text-align:left;transition:border-color .2s,transform .2s var(--ease),background .2s}
-.nd:hover .box{border-color:var(--pri);box-shadow:0 8px 24px -12px rgba(0,21,48,.25);transform:translateY(-2px);background:var(--card2)}
+.nd:hover .box{border-color:var(--pri);box-shadow:0 8px 24px -12px rgba(29,31,35,.25);transform:translateY(-2px);background:var(--card2)}
 .nd.on .box{border-color:var(--pri)}
 .nd.lead .box{width:216px;padding:13px 14px}
-.nd .ico{width:36px;height:36px;border-radius:var(--r1);display:grid;place-items:center;flex:none;background:#e6f0ff;border:0;color:var(--pri);color:var(--ink);font-size:18px}
+.nd .ico{width:36px;height:36px;border-radius:var(--r1);display:grid;place-items:center;flex:none;background:#F0F2F5;border:0;color:var(--pri);color:var(--ink);font-size:18px}
 .nd.lead .ico{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
 .nd .t{font-weight:600;font-size:13.5px;white-space:nowrap;letter-spacing:-.01em}
 .nd .s{font-size:12px;color:var(--mut);max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nd .box{width:214px}.nd .tx{min-width:0}
 .nd .chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.nd .chips span{font:500 10.5px/1.5 var(--sans);border:1px solid var(--line2);border-radius:999px;padding:0 6px;color:var(--mut);white-space:nowrap}
-.nd .tks{display:flex;gap:4px;margin-top:5px}.nd .tk{font:600 10.5px/1.6 var(--sans);background:#eef4ff;color:var(--pri);border-radius:999px;padding:0 7px}.nd .tk.on{background:var(--pri);color:#fff}.nd .tk.bl{background:#fdecea;color:#c0392b}
-.ln.talk{stroke:#7a5af8;stroke-width:1.6;stroke-dasharray:5 6;animation:flow 1s linear infinite}
-.nd.work .box{border-color:rgba(0,111,255,.5)}
+.nd .tks{display:flex;gap:4px;margin-top:5px}.nd .tk{font:600 10.5px/1.6 var(--sans);background:#F5F6F8;color:var(--pri);border-radius:999px;padding:0 7px}.nd .tk.on{background:var(--pri);color:#fff}.nd .tk.bl{background:#fdecea;color:#c0392b}
+.ln.talk{stroke:#74DEC2;stroke-width:1.6;stroke-dasharray:5 6;animation:flow 1s linear infinite}
+.nd.work .box{border-color:rgba(22,199,154,.5)}
 .nd.work .box:after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid var(--pri);animation:ring 1.6s var(--ease) infinite;pointer-events:none}
 @keyframes ring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.06,1.18)}}
 .nd.work .s{color:var(--pri)}
@@ -151,10 +151,10 @@ th{font-size:12px;color:var(--mut);font-weight:500;border-bottom:1px solid var(-
 .bstat b{color:var(--mut);font-weight:500}
 .bstat .on{color:var(--ok-t)}
 /* ---- chat drawer ---- */
-.scrim{position:fixed;inset:0;background:rgba(0,21,48,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:19}
+.scrim{position:fixed;inset:0;background:rgba(29,31,35,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:19}
 .scrim.open{opacity:1;pointer-events:auto}
 html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; phones panned sideways to it */
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,100vw);background:#fff;box-shadow:-20px 0 60px -20px rgba(0,21,48,.25);border-left:1px solid var(--line);z-index:20;display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,100vw);background:#fff;box-shadow:-20px 0 60px -20px rgba(29,31,35,.25);border-left:1px solid var(--line);z-index:20;display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
 .drawer.open{transform:none;visibility:visible;transition:transform .45s var(--ease)}
 .drawer .hd{display:flex;align-items:center;gap:10px;height:56px;padding:0 14px;border-bottom:1px solid var(--line)}
 .drawer .hd b{display:flex;align-items:center;gap:9px;font-weight:600}
@@ -196,7 +196,7 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 .warnbar b{color:#3d2a00}
 @media (max-width:760px){.grid2{grid-template-columns:1fr}main{padding:16px}.top{padding:0 16px}.top .sub,#who{display:none}.btn{white-space:nowrap}.nd.work .box:after{display:none}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}.pk{display:none}}
-.newacct summary{cursor:pointer;list-style:none;color:var(--blue,#006fff)}.newacct summary::-webkit-details-marker{display:none}.newacct[open] summary{margin-bottom:8px}.newacct .muted{margin-top:2px}
+.newacct summary{cursor:pointer;list-style:none;color:var(--blue,#0F8A6C)}.newacct summary::-webkit-details-marker{display:none}.newacct[open] summary{margin-bottom:8px}.newacct .muted{margin-top:2px}
 /* ---- App errors ---- */
 .ef{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 12px}
 /* Automations tab: laid out like HighLevel's Workflows list (folders, Published / Draft, enrolled counts) */
@@ -208,7 +208,7 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 .pl-auto{font-size:11.5px;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:3px 9px;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:4px;text-align:left}.pl-auto i{color:var(--pri);font-size:13px}.pl-auto:hover{border-color:var(--pri)}
 .pl-cards{overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
 .pl-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;font-size:13px}.pl-card b{font-weight:600}.pl-card span{color:var(--mut);font-size:12.5px}.pl-card small{color:var(--dim);font-size:11.5px}
-.pl-tags{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}.pl-tag{font-style:normal;font-size:11px;font-weight:600;background:#e6f0ff;color:#0058cc;border-radius:999px;padding:1px 8px}.pl-tag.warn{background:#fdf3dc;color:#8a5d00}.pl-tag.mut{background:#eef1f5;color:#5b6778}
+.pl-tags{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}.pl-tag{font-style:normal;font-size:11px;font-weight:600;background:#F0F2F5;color:#0F8A6C;border-radius:999px;padding:1px 8px}.pl-tag.warn{background:#fdf3dc;color:#8a5d00}.pl-tag.mut{background:#eef1f5;color:#5b6778}
 .pl-empty{color:var(--dim);font-size:12.5px;text-align:center;padding:14px 0}.pl-more{font-size:12px;text-align:center;padding:4px}
 .pl-sel{max-width:260px;padding:7px 10px;border-radius:999px}.pl-chk{display:inline-flex;align-items:center;gap:6px;font-size:13px}.pl-chk input{width:auto}
 @media (max-width:760px){.pl-col{flex-basis:78vw;max-height:none}}
@@ -216,15 +216,15 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 .wf-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.wf-bar input{max-width:280px;border-radius:999px;padding:8px 14px}
 .wf{width:100%;border-collapse:collapse;font-size:13.5px}.wf th{white-space:nowrap;background:var(--card2);position:sticky;top:0}
 .wf td{border-bottom:1px solid var(--line);vertical-align:middle}.wf tr.r{cursor:pointer}.wf tr.r:hover td{background:var(--bg2)}
-.wf tr.fd td{background:#f8fafc;font-weight:600;cursor:pointer;color:var(--ink)}.wf tr.fd i{color:var(--pri);margin-right:6px;font-size:16px;vertical-align:-2px}
+.wf tr.fd td{background:#F9FAFB;font-weight:600;cursor:pointer;color:var(--ink)}.wf tr.fd i{color:var(--pri);margin-right:6px;font-size:16px;vertical-align:-2px}
 .wf tr.fd .c{color:var(--mut);font-weight:500;margin-left:6px}.wf tr.fd .chev{float:right;color:var(--mut);transition:transform .2s}.wf tr.fd.shut .chev{transform:rotate(-90deg)}
 .wf .nm b{font-weight:600}.wf .nm small{display:block;color:var(--mut);font-size:12px;margin-top:1px;max-width:460px}
 .wf .num{text-align:right;white-space:nowrap}.wf .mut{color:var(--mut)}
 .wfs{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
 .wfs:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.wfs.pub{background:#e8f9f4;color:#087F61}.wfs.blt{background:#e6f0ff;color:#0058cc}.wfs.drf{background:#eef1f5;color:#5b6778}.wfs.rdy{background:#fdf3dc;color:#8a5d00}.wfs.off{background:#eef1f5;color:#5b6778}
+.wfs.pub{background:#e8f9f4;color:#087F61}.wfs.blt{background:#F0F2F5;color:#0F8A6C}.wfs.drf{background:#eef1f5;color:#5b6778}.wfs.rdy{background:#fdf3dc;color:#8a5d00}.wfs.off{background:#eef1f5;color:#5b6778}
 .wft{font-size:12.5px;white-space:nowrap}.wft i{margin-right:4px;color:var(--mut)}
-.wf tr.dx td{background:#fbfcfe;font-size:13px}.wf tr.dx .rr{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.wf tr.dx td{background:#FCFCFD;font-size:13px}.wf tr.dx .rr{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
 .wf .warnn{color:#c98a0b;font-weight:600}
 /* one workflow, like HighLevel's builder */
 .wfb-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:10px 14px}
@@ -232,7 +232,7 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 .wfb-ttl{min-width:0;flex:1 1 260px}.wfb-crumb{font-size:12px;color:var(--mut)}.wfb-nm{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.wfb-nm b{font-size:17px;font-weight:600}
 .wfb-tabs{display:flex;gap:2px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px}
 .wfb-tabs button{background:none;border:0;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;color:var(--mut);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.wfb-tabs button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,21,48,.1)}
+.wfb-tabs button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(29,31,35,.1)}
 .wfb-tabs button span{font-size:11px;background:var(--line);color:var(--ink);border-radius:999px;padding:0 7px;line-height:17px}
 .wfb-nav{display:flex;gap:6px}
 .wfb-sum{display:flex;justify-content:space-between;align-items:baseline;gap:8px 18px;flex-wrap:wrap;margin:14px 2px 10px;font-size:13.5px}.wfb-say{color:var(--ink);max-width:70ch}.wfb-k{color:var(--mut);white-space:nowrap}.wfb-k b{color:var(--ink)}
@@ -241,7 +241,7 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 .wfb-cv{position:relative;height:calc(100vh - 320px);min-height:440px;overflow:auto;border:1px solid var(--line);border-radius:var(--r2);background:#eef1f5;background-image:radial-gradient(#cdd4de 1px,transparent 1px);background-size:18px 18px;cursor:grab;touch-action:pan-x pan-y}
 .wfb-cv.drag{cursor:grabbing;user-select:none}
 .wfb-zs{width:max-content;min-width:100%;padding-bottom:80px}
-.wfb-zoom{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;box-shadow:0 2px 8px rgba(0,21,48,.08)}
+.wfb-zoom{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;box-shadow:0 2px 8px rgba(29,31,35,.08)}
 .wfb-zoom button{width:30px;height:30px;border:0;background:none;border-radius:7px;color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:16px}.wfb-zoom button:hover{background:var(--bg2)}.wfb-zoom span{font-size:12px;min-width:40px;text-align:center;color:var(--mut);font-variant-numeric:tabular-nums}
 .wfb-leg{position:absolute;right:12px;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;gap:6px 12px;white-space:nowrap;max-width:calc(100% - 200px)}
 .wfb-set{display:flex;flex-direction:column;margin-top:14px;padding:4px 18px}
@@ -251,7 +251,7 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 
 .ef .seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px}
 .ef .seg button{background:none;border:0;border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--mut);font-weight:500}
-.ef .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,21,48,.08)}
+.ef .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(29,31,35,.08)}
 .em{font-weight:600;word-break:break-word}
 .em small{display:block;font-weight:400;color:var(--mut);font-size:12px;margin-top:2px;word-break:break-all}
 .ek{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:1px 7px;margin-right:6px;background:var(--card2);color:var(--mut);border:1px solid var(--line)}
@@ -269,7 +269,7 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
    icon, white cards with a soft lift and no frame line, chips that turn navy, mint main buttons with
    navy words, Inter Tight. ===== */
 :root{--bg:#EEF1F6;--bg2:#E8EDF3;--card:#FFFFFF;--card2:#EEF1F6;--line:#E0E7EF;--line2:#D6DCE5;--ink:#1F2125;--mut:#6E7380;--dim:#8A8F98;
-  --pri:#2456D3;--pri-d:#1A3F9B;--pri-soft:rgba(36,86,211,.12);--ok:#16C79A;--ok-t:#0F8A6C;--danger:#B54A3C;--pill:#1F2125;
+  --pri:#16C79A;--pri-d:#0F8A6C;--pri-soft:rgba(22,199,154,.12);--ok:#16C79A;--ok-t:#0F8A6C;--danger:#B54A3C;--pill:#1F2125;
   --sans:'Inter Tight','Geist',system-ui,sans-serif;--mono:'Inter Tight','Geist',ui-sans-serif,system-ui,sans-serif;--sh:0 1px 2px rgba(31,33,37,.05),0 4px 14px rgba(31,33,37,.05)}
 body{letter-spacing:-.01em}
 .top{background:var(--bg);border-bottom:0;backdrop-filter:none}
@@ -369,12 +369,12 @@ var ME=null, TAB='home', AGENT='ceo', THREAD=null, BUSY=false, PENDING=0, ERRS=0
 var AG={ceo:{c:'#e8612c',d:'Runs the company, delegates to the teams',h:['What should we focus on this week?','Get every team to report on where we stand','Which trials should we save before they end?']},
   sales:{c:'#16C79A',d:'Trials into customers',h:['Which trials end in the next 3 days?','Write a follow-up for trials that went quiet','Draft a call script for a roofer on day 10 of the trial']},
   marketing:{c:'#0a8fa8',d:'Ads, copy and SEO',h:['Write 3 Facebook ads for plumbers','Plan a 30-day content calendar','How do competitors position themselves?']},
-  support:{c:'#2f80ed',d:'Keeps the software working, with a specialist for each feature',h:['Is any client having trouble with the software?','Have every specialist check their feature for problems','Any open support or cancellation requests?']},
+  support:{c:'#16C79A',d:'Keeps the software working, with a specialist for each feature',h:['Is any client having trouble with the software?','Have every specialist check their feature for problems','Any open support or cancellation requests?']},
   builder:{c:'#c98a0b',d:'Sets up new accounts and Lisa',h:['Did every sign-up this week finish setting up?','Whose Lisa knowledge is missing services or prices?','Fill in a client\'s AI receptionist knowledge']},
   research:{c:'#8a8f98',d:'Markets and competitors',h:['Top 5 lead sources for HVAC contractors in 2026','Compare our pricing with Jobber and ServiceTitan','Which trades grow fastest in Texas?']},
   finance:{c:'#087F61',d:'Revenue, costs and payments',h:['What is our MRR and what did AI cost this month?','Is any client costing more than they pay?','Any failed payments or chargebacks?']},
   success:{c:'#dd2590',d:'Keeps every client set up and staying',h:['Which new clients are stuck in setup?','Who looks likely to cancel, and why?','Draft check-ins for clients who went quiet']},
-  reliability:{c:'#126be0',d:'Watches errors, health and timers',h:['Is anything broken right now?','What are the most common app errors this week?','Did any texts, emails or automations fail today?']},
+  reliability:{c:'#16C79A',d:'Watches errors, health and timers',h:['Is anything broken right now?','What are the most common app errors this week?','Did any texts, emails or automations fail today?']},
   automations:{c:'#16C79A',d:'Runs point on every automation',h:['Which automations skipped the most this week, and why?','Which of our own automations should I switch on?','Are leads getting stuck in one stage?']}};
 AG.builder={c:'#c98a0b',d:'Sets up new accounts and Lisa',h:['Check the accounts made this week','Whose Lisa is missing services or prices?','Fill in Lisa for the newest account from their sign-up answers']};
 var ICON={ceo:'ti-briefcase',sales:'ti-trending-up',marketing:'ti-speakerphone',support:'ti-apps',builder:'ti-tool',research:'ti-telescope',finance:'ti-coin',success:'ti-heart-handshake',reliability:'ti-heartbeat',automations:'ti-bolt'};
@@ -502,7 +502,7 @@ async function viewHome(){
 }
 
 /* ---------- the task board: what the CEO (or you) assigned, and what came back ---------- */
-var TSTAT={open:['Waiting','#475467'],doing:['Working','#006fff'],done:['Done','#087F61'],blocked:['Blocked','#c0392b'],cancelled:['Cancelled','#98a2b3']};
+var TSTAT={open:['Waiting','#475467'],doing:['Working','#16C79A'],done:['Done','#087F61'],blocked:['Blocked','#c0392b'],cancelled:['Cancelled','#98a2b3']};
 async function viewTasks(){
   (el('view')||NOEL).innerHTML='<div class="bhead"><div><h2>Task board</h2><p>The CEO assigns work here and checks the results. Teams pick up open tasks within minutes, within your monthly AI limit.</p></div></div>'
     +'<div class="card tw" style="display:block;margin-bottom:14px"><b style="display:block;margin-bottom:8px">Give a team a task</b><div style="display:grid;grid-template-columns:180px 1fr 120px;gap:8px">'
@@ -832,7 +832,7 @@ async function retrySetup(uid,b){
 function ghlKey(uid,loc,biz){
   var old=el('gkM'); if(old) old.remove();
   var m=document.createElement('div'); m.id='gkM';
-  m.style.cssText='position:fixed;inset:0;z-index:999;background:rgba(0,21,48,.45);display:flex;align-items:center;justify-content:center;padding:16px';
+  m.style.cssText='position:fixed;inset:0;z-index:999;background:rgba(29,31,35,.45);display:flex;align-items:center;justify-content:center;padding:16px';
   m.innerHTML='<div class="card" style="width:min(520px,100%);max-height:90vh;overflow:auto;padding:22px">'
     +'<h3 style="margin:0 0 4px">HighLevel for '+esc(biz)+'</h3>'
     +'<div class="muted" style="font-size:13px;margin-bottom:14px">Make the sub-account in HighLevel first (with the plan’s snapshot), then paste these two from inside it.</div>'
@@ -1345,7 +1345,7 @@ async function viewConn(){
   var byName={}; rows.forEach(function(x){byName[x.name]=x;});
   var cards=SERVICES.map(function(sv){return {sv:sv,x:byName[sv.k]}}).concat(rows.filter(function(x){return !SERVICES.some(function(sv){return sv.k===x.name})}).map(function(x){return {sv:{k:x.name,n:x.label||x.name,u:x.url,t:x.agents,i:'ti-plug-connected',d:x.url,token:!x.signin},x:x}}));
   var mt=r.meta||{};
-  var metaCard='<div class="card" style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:10px;align-items:center"><span style="width:38px;height:38px;border-radius:10px;background:#e6f0ff;color:var(--pri);display:grid;place-items:center;font-size:20px"><i class="ti ti-brand-facebook"></i></span><div style="flex:1"><b>Facebook &amp; Instagram</b><div>'
+  var metaCard='<div class="card" style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:10px;align-items:center"><span style="width:38px;height:38px;border-radius:10px;background:#F0F2F5;color:var(--pri);display:grid;place-items:center;font-size:20px"><i class="ti ti-brand-facebook"></i></span><div style="flex:1"><b>Facebook &amp; Instagram</b><div>'
     +(mt.connected?'<span class="st ok"><i class="ti ti-circle-check"></i>Connected</span>':!mt.ready?'<span class="st warn"><i class="ti ti-settings"></i>One-time setup</span>':'<span class="st off">Not connected</span>')+'</div></div></div>'
     +'<div class="muted" style="font-size:13px;min-height:2.6em">'+(mt.connected?esc((mt.pages||[]).join(', ')):'Post to your Page and Instagram, and see how posts do. Posts wait for your approval.')+'</div><div class="muted" style="font-size:12px">For: Marketing Team, CEO</div><div>'
     +(mt.connected?'<button class="btn sm" onclick="metaGo(this)">Sign in again</button> <button class="btn sm" onclick="metaOff()">Disconnect</button>'
@@ -1357,7 +1357,7 @@ async function viewConn(){
     var btn=on?'<button class="btn sm" onclick="svcTeams(\''+sv.k+'\')">Teams</button> <button class="btn sm" onclick="svcOff(\''+sv.k+'\')">Disconnect</button>'
       :sv.token?'<button class="btn sm pri" onclick="svcToken(\''+sv.k+'\')">Add token</button>'
       :'<button class="btn sm pri" onclick="svcSignIn(\''+sv.k+'\',this)">Sign in with '+esc(sv.n)+'</button>';
-    return '<div class="card" style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:10px;align-items:center"><span style="width:38px;height:38px;border-radius:10px;background:#e6f0ff;color:var(--pri);display:grid;place-items:center;font-size:20px"><i class="ti '+sv.i+'"></i></span><div style="flex:1"><b>'+esc(sv.n)+'</b><div>'+st+'</div></div></div>'
+    return '<div class="card" style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:10px;align-items:center"><span style="width:38px;height:38px;border-radius:10px;background:#F0F2F5;color:var(--pri);display:grid;place-items:center;font-size:20px"><i class="ti '+sv.i+'"></i></span><div style="flex:1"><b>'+esc(sv.n)+'</b><div>'+st+'</div></div></div>'
       +'<div class="muted" style="font-size:13px;min-height:2.6em">'+esc(sv.d)+'</div><div class="muted" style="font-size:12px">For: '+esc(teams||'no team yet')+'</div><div>'+btn+'</div></div>';
   }).join('');
 }
