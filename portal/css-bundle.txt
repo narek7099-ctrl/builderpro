@@ -58,3 +58,4 @@ portal/stpage.css
 portal/emp7.css
 portal/share.css
 portal/lstprev.css
+portal/m7.css

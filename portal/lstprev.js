@@ -76,8 +76,10 @@
     var a = d.services.slice(0, n).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + (d.services.length > n ? '<span class="more">+' + (d.services.length - n) + '</span>' : '');
     return ed('set-csvc', '<span class="lp-svcs">' + a + '</span>', 'lp-ed-block', 'services');
   }
+  /* (2026-12-09) with no phone, the "add a phone" prompt sits on its own line and Get a quote keeps the full row */
   function btns(d) {
-    return '<span class="lp-acts">' + (d.phone ? ed('set-cphone', '<span class="lp-btn"><span class="ms">call</span>Call</span>', '', 'business phone') : missing('set-cphone', 'Add a phone so they can call', 'business phone'))
+    return (d.phone ? '' : '<span class="lp-need">' + missing('set-cphone', 'Add a phone so they can call', 'business phone') + '</span>')
+      + '<span class="lp-acts">' + (d.phone ? ed('set-cphone', '<span class="lp-btn"><span class="ms">call</span>Call</span>', '', 'business phone') : '')
       + '<span class="lp-btn pri"><span class="ms">request_quote</span>Get a quote</span></span>';
   }
   function card(d) {

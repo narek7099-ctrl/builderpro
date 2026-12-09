@@ -31,7 +31,7 @@
 @top .lp-logo img { width: 100% !important; height: 100% !important; object-fit: contain !important }
 @top .lp-who { display: flex !important; flex-direction: column !important; min-width: 0 !important; gap: 2px !important }
 @top .lp-who b { font-size: 17px !important; font-weight: 750 !important; color: #1F2125 !important; letter-spacing: -.01em !important }
-@top .lp-sub { font-size: 13.5px !important; color: #5B6B82 !important }
+@top .lp-sub { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 2px 6px !important; font-size: 13.5px !important; color: #5B6B82 !important }
 @top .lp-rates { display: flex !important; flex-wrap: wrap !important; gap: 6px 14px !important }
 @top .lp-rate { display: inline-flex !important; align-items: center !important; gap: 5px !important; font-size: 13px !important; color: #5B6B82 !important }
 @top .lp-rate b { color: #1F2125 !important }
@@ -47,9 +47,11 @@
 @top .lp-svcs { display: flex !important; flex-wrap: wrap !important; gap: 6px !important }
 @top .lp-svcs span { padding: 4px 10px !important; border-radius: 999px !important; background: #EEF1F6 !important; font-size: 12.5px !important; font-weight: 600 !important; color: #41474E !important }
 @top .lp-svcs .more { background: transparent !important; color: #5B6B82 !important }
-@top .lp-acts { display: flex !important; gap: 8px !important; flex-wrap: wrap !important }
-@top .lp-btn { display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important; height: 40px !important; padding: 0 16px !important; border-radius: 999px !important; border: 1px solid #DEE3EA !important; background: #FFFFFF !important; font-size: 14px !important; font-weight: 700 !important; color: #1F2125 !important }
-@top .lp-btn.pri { border-color: transparent !important; background: #16C79A !important; color: #1F2125 !important; flex: 1 !important }
+@top .lp-acts { display: flex !important; gap: 8px !important; flex-wrap: nowrap !important; align-items: center !important }
+@top .lp-need { display: block !important }
+@top .lp-acts > .lp-ed { flex: none !important }
+@top .lp-btn { white-space: nowrap !important; flex: none !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important; height: 40px !important; padding: 0 16px !important; border-radius: 999px !important; border: 1px solid #DEE3EA !important; background: #FFFFFF !important; font-size: 14px !important; font-weight: 700 !important; color: #1F2125 !important }
+@top .lp-btn.pri { border-color: transparent !important; background: #16C79A !important; color: #1F2125 !important; flex: 1 1 auto !important; min-width: 0 !important }
 @top .lp-btn .ms { font-size: 18px !important }
 @top .lp-full h4 { margin: 8px 0 0 !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: .05em !important; text-transform: uppercase !important; color: #5B6B82 !important }
 @top .lp-about { margin: 0 !important; font-size: 14.5px !important; line-height: 1.5 !important; color: #1F2125 !important }
