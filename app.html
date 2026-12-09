@@ -105,9 +105,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261209-ca1">
-<link rel="stylesheet" href="site/present.css?v=20261209-ca1">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261209-ca1"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261209-calic">
+<link rel="stylesheet" href="site/present.css?v=20261209-calic">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261209-calic"}}</script>
 
 
 <style id="bpi-icons">
@@ -13820,7 +13820,7 @@ window.bpListingStatus=async function(){
    verified" in Find a Pro, and the license's "not on BuilderPro yet" listing goes away. */
 var BP_CA_LBL={A:'General engineering',B:'General building',B2:'Residential remodeling',C2:'Insulation',C5:'Framing',C6:'Cabinets',C7:'Low voltage',C8:'Concrete',C9:'Drywall',C10:'Electrical',C12:'Grading & paving',C13:'Fencing',C15:'Flooring',C16:'Fire protection',C17:'Glass & windows',C20:'HVAC',C21:'Demolition',C27:'Landscaping',C28:'Locks & security',C29:'Masonry',C33:'Painting',C35:'Plastering',C36:'Plumbing',C38:'Refrigeration',C39:'Roofing',C43:'Sheet metal',C46:'Solar',C53:'Swimming pools',C54:'Tile',C60:'Welding'};
 function bpCaTrades(cls){var o=[];(cls||[]).forEach(function(c){var l=BP_CA_LBL[String(c).split('/')[0]];if(l&&o.indexOf(l)<0)o.push(l);});return o.slice(0,3).join(', ');}
-function bpCaTitle(t){return String(t||'').toLowerCase().replace(/\b([a-z])/g,function(m){return m.toUpperCase();}).replace(/\b(Llc|Inc|Hvac)\b/g,function(m){return m.toUpperCase();});}
+function bpCaTitle(t){return String(t||'').toLowerCase().replace(/\b([a-z])/g,function(m){return m.toUpperCase();}).replace(/\b(Llc|Inc|Hvac|Dba|Ii|Iii|Usa|Ca)\b/g,function(m){return m.toUpperCase();}).replace(/\bDBA\b/g,'dba');}
 window.bpCaLicStatus=async function(){
   var el=document.getElementById('set-calic'); if(!el||!window.BP_SB)return;
   var r=await BP_SB.rpc('bp_my_license').then(function(x){return x;},function(){return {};});
@@ -15839,11 +15839,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261208c1"></script>
 <script src="portal/website.js?v=20261208c1"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261209-ca1"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261209-ca1"></script>
-<script src="site/vendor/SplitText.min.js?v=20261209-ca1"></script>
-<script src="site/site.js?v=20261209-ca1"></script>
-<script src="site/present.js?v=20261209-ca1"></script>
+<script src="site/vendor/gsap.min.js?v=20261209-calic"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261209-calic"></script>
+<script src="site/vendor/SplitText.min.js?v=20261209-calic"></script>
+<script src="site/site.js?v=20261209-calic"></script>
+<script src="site/present.js?v=20261209-calic"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261208c1"></script>
