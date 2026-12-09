@@ -19,7 +19,7 @@
    - Nothing else from Supabase, HighLevel, Stripe or any other API is ever
      kept here: the app keeps its own data and queues its own changes
      (portal/offline.js). */
-const VERSION = 'bp-sw-6';
+const VERSION = 'bp-sw-7';
 const PAGE = '/app.html';
 const SHELL = ['/offline.html', '/assets/app/logo-256.png', '/assets/app/icon-192.png', '/assets/app/icon-512.png'];
 const PHOTOS = 'bp-photos';

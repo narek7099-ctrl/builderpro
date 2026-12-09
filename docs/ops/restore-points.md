@@ -656,3 +656,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-09 order lists by stage on computer: restore to c89984d
 - 2026-12-09 project guide + checks on computer too: restore to 6e50243
 - 2026-12-09 Lisa does the work (ai-chat v19): restore to b092d4d
+- 2026-12-09 **OLD BLUE LOGO saved before the two-tone (mint/gray) logo**: restore to 108f2d4

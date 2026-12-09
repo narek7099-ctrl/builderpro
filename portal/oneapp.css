@@ -145,7 +145,7 @@
 }
 @media (min-width:900px){
   /* the BuilderPro mark on navy: brightened, like the contractor sidebar's */
-  body.ho-has-tabs #bpSign .pr-pbar .pr-brand img,#bpSign .hp-side .hp-brand .bp-mark,#bpSign .hp-side .hp-avi img[src*="logo-mark"],#bpSign .hp-side img[src*="assets/brand/logo-mark"]{filter:brightness(2.1) saturate(1.15) drop-shadow(0 0 6px rgba(120,170,255,.35))}
+  body.ho-has-tabs #bpSign .pr-pbar .pr-brand img,#bpSign .hp-side .hp-brand .bp-mark,#bpSign .hp-side .hp-avi img[src*="logo-mark"],#bpSign .hp-side img[src*="assets/brand/logo-mark"]{filter:none /* the two-tone mark needs no brightening (2026-12-09) */}
   body.ho-has-tabs #bpSign .pr-pbar .pr-brand img{width:44px !important;height:44px !important}
 }
 

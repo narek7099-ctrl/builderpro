@@ -450,7 +450,7 @@ html.bp-appmode body>.pnav,html.bp-appmode #pnavSheet,html.bp-appmode #menuOverl
 #bpx#bpx#bpx#bpx .hl-acct{justify-content:center !important;width:100%}
 #bpx#bpx#bpx#bpx .hl-acct-logo,#bpx#bpx#bpx#bpx .hl-acct-logo img{width:40px !important;height:40px !important}
 #bpx#bpx#bpx#bpx .hl-acct-logo{flex:0 0 44px !important;width:44px !important;height:44px !important;overflow:visible !important}
-#bpx#bpx#bpx#bpx .hl-acct-logo img{width:44px !important;height:44px !important;object-fit:contain;filter:brightness(2.1) saturate(1.15) drop-shadow(0 0 6px rgba(120,170,255,.35))}
+#bpx#bpx#bpx#bpx .hl-acct-logo img{width:44px !important;height:44px !important;object-fit:contain;filter:none /* the two-tone mark needs no brightening (2026-12-09) */}
 /* iPad/Safari: no rubber-band bounce in the app (it dragged the white top bar
    and flashed white in the corner), and keep the sticky bar on its own layer */
 html:has(#bpx .bpx-app),body:has(#bpx .bpx-app){overscroll-behavior:none;background:#F3F6F9}
