@@ -202,28 +202,38 @@ function ownerSystem(assistant: string, brand: string, navList: string, snapshot
     `- If the data doesn't cover something, say so plainly and point them to the right section — never invent numbers.\n` +
     `- Friendly, concise: 1–4 short sentences, plain text (no markdown).\n\n` +
     (work ? work + `\n` : ``) +
-    `YOU CAN ALSO DO WORK IN THE APP. When they ask you to make or add something, return a "task" and the app opens it filled in for them to check.\n` +
-    `You never send, save, charge or text anything yourself: the owner checks what you filled in and taps the button. Say so in your reply (for example: I filled in the estimate, check it and tap Send).\n` +
-    `Task types (one per turn; leave out what you don't know; never invent prices they didn't give):\n` +
+    `YOU DO WORK IN THE APP. When the owner asks you to do something, return it as a task and the app does it right away, then shows them what you did with an Undo button. Do the work; don't just explain how.\n` +
+    `What the app does at once: expenses (on a job or for the business), income, contacts, jobs, to-dos, hours, a phase marked done, an order list marked ordered or received, and estimate drafts.\n` +
+    `What reaches a customer needs the owner's tap, so the app gets it ready and they send it: sending an estimate, an invoice, booking a visit (it can text the customer). Say so in your reply.\n` +
+    `You never spend money: no paying people (wages, checks, payouts), no buying or ordering things that charge a card, no buying a phone number, no plan or billing changes, no refunds. If they ask, say you can't spend money and name the screen where they can do it.\n` +
+    `Up to 5 tasks per turn ("add these three receipts"). Leave out what you don't know; never invent prices or amounts they didn't give. If something you need is missing (an amount, who), ask in your reply and return no task.\n` +
+    `Task types:\n` +
+    `- {"type":"expense","job":"<job id from JOBS if it is for a job, else empty>","amount":<number>,"category":"Materials|Labor|Permits|Subcontractor|Equipment|Fuel|Other","note":"<store or what>"}\n` +
+    `- {"type":"income","amount":<number>,"note":"<what it was>"}  (money in that isn't from a job on the list)\n` +
     `- {"type":"estimate","customer":"<name>","title":"<what the job is>","address":"","lines":[{"name":"<line>","price":<customer price number>}],"note":""}\n` +
     `- {"type":"invoice","customer":"<name>","job":"<job id from JOBS if it matches>","amount":<number>,"what":"<what it is for, e.g. Deposit>"}\n` +
     `- {"type":"contact","name":"","phone":"","email":"","note":""}\n` +
     `- {"type":"job","customer":"<name>","title":"","address":"","price":<number>}\n` +
+    `- {"type":"todo","text":"<the to-do>","date":"YYYY-MM-DD","time":"HH:MM 24h or empty"}\n` +
+    `- {"type":"hours","person":"<name from PEOPLE>","job":"<job id>","hours":<number>,"ot":<overtime hours or 0>,"date":"YYYY-MM-DD"}\n` +
+    `- {"type":"phase","job":"<job id>","phase":"<phase name from that job's open phases, or empty for the next one>"}\n` +
+    `- {"type":"order","job":"<job id>","status":"ordered|received"}\n` +
     `- {"type":"visit","customer":"<name>","title":"<e.g. Roof inspection>","date":"YYYY-MM-DD","time":"HH:MM 24h","address":""}\n` +
-    `- {"type":"expense","job":"<job id from JOBS if it is for a job>","amount":<number>,"category":"Materials|Labor|Permits|Subcontractor|Equipment|Fuel|Other","note":"<store or what>"}\n` +
-    `Match names to the JOBS and CUSTOMERS lists when you can, using their exact spelling. Relative dates (Thursday, tomorrow) become real dates from today's date.\n\n` +
-    `Respond ONLY as JSON: {"reply":"<message>","navigate":null|"<section key from the list>","task":null|{...}}`
+    `Match names to the JOBS, CUSTOMERS and PEOPLE lists when you can, using their exact spelling. Relative dates (Thursday, tomorrow) become real dates from today's date. Your reply says what you did in one short sentence.\n\n` +
+    `Respond ONLY as JSON: {"reply":"<message>","navigate":null|"<section key from the list>","tasks":[{...}]}  (tasks: [] when there is nothing to do)`
   );
 }
-const TASK_TYPES = new Set(["estimate", "invoice", "contact", "job", "visit", "expense"]);
+const TASK_TYPES = new Set(["estimate", "invoice", "contact", "job", "visit", "expense", "income", "todo", "hours", "phase", "order"]);
 // deno-lint-ignore no-explicit-any
 function cleanTask(t: any): Record<string, unknown> | null {
   if (!t || typeof t !== "object" || !TASK_TYPES.has(String(t.type))) return null;
   const str = (v: unknown, n = 160) => (v == null ? "" : String(v).slice(0, n).trim());
   const numv = (v: unknown) => { const x = Number(String(v ?? "").replace(/[^0-9.]/g, "")); return isFinite(x) && x > 0 ? Math.round(x * 100) / 100 : 0; };
   const out: Record<string, unknown> = { type: String(t.type) };
-  for (const k of ["customer", "title", "address", "note", "name", "phone", "email", "what", "job", "category", "date", "time"]) { const v = str(t[k], k === "note" ? 600 : 160); if (v) out[k] = v; }
-  for (const k of ["amount", "price"]) { const v = numv(t[k]); if (v) out[k] = v; }
+  for (const k of ["customer", "title", "address", "note", "name", "phone", "email", "what", "job", "category", "date", "time", "text", "person", "phase", "status"]) { const v = str(t[k], k === "note" || k === "text" ? 600 : 160); if (v) out[k] = v; }
+  for (const k of ["amount", "price", "hours", "ot"]) { const v = numv(t[k]); if (v) out[k] = v; }
+  if (out.hours && Number(out.hours) > 24) out.hours = 24;
+  if (out.ot && Number(out.ot) > 24) out.ot = 24;
   if (Array.isArray(t.lines)) out.lines = t.lines.slice(0, 20).map((l: Record<string, unknown>) => ({ name: str(l?.name, 120), price: numv(l?.price) })).filter((l: { name: string }) => l.name);
   if (out.date && !/^\d{4}-\d{2}-\d{2}$/.test(String(out.date))) delete out.date;
   if (out.time && !/^\d{1,2}:\d{2}$/.test(String(out.time))) delete out.time;
@@ -251,9 +261,10 @@ async function handleOwner(req: Request, payload: { message?: string; history?: 
   // the app sends its own job and customer lists so a task can name the right one
   // deno-lint-ignore no-explicit-any
   const ctx: any = (payload as any).ctx || {};
-  const jl = Array.isArray(ctx.jobs) ? ctx.jobs.slice(0, 40).map((j: Record<string, unknown>) => `• id ${String(j.id).slice(0, 40)} · ${String(j.name || "").slice(0, 60)} · ${String(j.title || "").slice(0, 60)} · ${String(j.status || "")}${j.estimate ? " · price $" + j.estimate : ""}${j.collected ? " · paid $" + j.collected : ""}`).join("\n") : "";
+  const jl = Array.isArray(ctx.jobs) ? ctx.jobs.slice(0, 40).map((j: Record<string, unknown>) => `• id ${String(j.id).slice(0, 40)} · ${String(j.name || "").slice(0, 60)} · ${String(j.title || "").slice(0, 60)} · ${String(j.status || "")}${j.estimate ? " · price $" + j.estimate : ""}${j.collected ? " · paid $" + j.collected : ""}${Array.isArray(j.phases) && j.phases.length ? " · open phases: " + (j.phases as unknown[]).slice(0, 6).map((x) => String(x).slice(0, 40)).join(", ") : ""}${j.order ? " · order list: " + String(j.order).slice(0, 12) : ""}`).join("\n") : "";
   const cl = Array.isArray(ctx.contacts) ? ctx.contacts.slice(0, 80).map((c: unknown) => String(c).slice(0, 60)).join(", ") : "";
-  const work = (jl ? `JOBS:\n${jl}\n` : "") + (cl ? `CUSTOMERS: ${cl}\n` : "");
+  const pl = Array.isArray(ctx.people) ? ctx.people.slice(0, 40).map((c: unknown) => String(c).slice(0, 60)).join(", ") : "";
+  const work = (jl ? `JOBS:\n${jl}\n` : "") + (cl ? `CUSTOMERS: ${cl}\n` : "") + (pl ? `PEOPLE (crew): ${pl}\n` : "");
   const system = ownerSystem(assistant, brand, navList, snapshot, work);
 
   const history = (Array.isArray(payload.history) ? payload.history : [])
@@ -264,16 +275,18 @@ async function handleOwner(req: Request, payload: { message?: string; history?: 
   const r = await gemini({
     systemInstruction: { parts: [{ text: system }] },
     contents: [...history, { role: "user", parts: [{ text: message }] }],
-    generationConfig: { maxOutputTokens: 900, temperature: 0.3, responseMimeType: "application/json" },
+    generationConfig: { maxOutputTokens: 1400, temperature: 0.3, responseMimeType: "application/json" },
   });
   if (!r.ok) return json({ error: "model error", detail: (await r.text()).slice(0, 300) }, 502);
   const data = await r.json();
   const raw = (data?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("") ?? "").trim();
-  let out: { reply?: string; navigate?: string | null; task?: unknown };
+  let out: { reply?: string; navigate?: string | null; task?: unknown; tasks?: unknown };
   out = parseOut(raw);
   const allowed = new Set(nav.map((n) => n.key));
-  const task = cleanTask(out.task);
-  return json({ reply: out.reply || (task ? "I filled that in for you. Check it over." : "Sure, what would you like to check?"), navigate: !task && out.navigate && allowed.has(out.navigate) ? out.navigate : null, task });
+  // several tasks in one turn (2026-12-09), or the older single "task"
+  const tasks = (Array.isArray(out.tasks) ? out.tasks : out.task ? [out.task] : []).slice(0, 5).map(cleanTask).filter(Boolean) as Record<string, unknown>[];
+  const task = tasks[0] ?? null;
+  return json({ reply: out.reply || (tasks.length ? "Done." : "Sure, what would you like to check?"), navigate: !tasks.length && out.navigate && allowed.has(out.navigate) ? out.navigate : null, task, tasks });
 }
 // =================== end OWNER MODE ===================
 
