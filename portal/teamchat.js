@@ -32,7 +32,7 @@
     var w = s.split(/\s+/).filter(Boolean);
     return ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : (w[0] || '')[1] || '')).toUpperCase();
   }
-  var HUES = ['#16C79A', '#1F2125', '#13A27E', '#3BA98C', '#0F8A6C', '#475467', '#0F8A6C', '#5B6B82'];   /* palette B only (2026-12-06: the sky blue was off-theme) */
+  var HUES = ['#2456D3', '#1F2125', '#13A27E', '#3B5BA9', '#0F8A6C', '#475467', '#1C42A4', '#5B6B82'];   /* palette B only (2026-12-06: the sky blue was off-theme) */
   function hue(s) { s = String(s || ''); var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return HUES[Math.abs(h) % HUES.length]; }
   function when(t) {
     if (!t) return '';

@@ -81,7 +81,7 @@
       for (var i = 0; i < motes.length; i++) {
         var mo = motes[i]; mo.a += mo.s * dt;
         var rr = mo.r * M * (1 + Math.sin(t * 0.0004 + i) * 0.04);
-        ctx.globalAlpha = mo.o * (dk ? 0.7 : 0.45); ctx.fillStyle = i % 3 ? (dk ? '#8AE4CC' : '#63DBBB') : (dk ? '#21CBA0' : '#13A27E');
+        ctx.globalAlpha = mo.o * (dk ? 0.7 : 0.45); ctx.fillStyle = i % 3 ? (dk ? '#84A1EA' : '#5B82E3') : (dk ? '#21CBA0' : '#13A27E');
         ctx.fillRect(cx + Math.cos(mo.a) * rr * 1.15 - mo.z / 2, cy + Math.sin(mo.a) * rr * 0.95 - mo.z / 2, mo.z * 1.4, mo.z * 1.4);
       }
       /* the links */
@@ -93,7 +93,7 @@
         var c = ctl(l, t);
         if (!grads || gDark !== dk) {   /* a link's ends never move, so its colour ramp is made once */
           gDark = dk; grads = L.map(function (ll) { var cc = ctl(ll, 0), g = ctx.createLinearGradient(cc[0], cc[1], cc[4], cc[5]);
-            g.addColorStop(0, dk ? '#63DBBB' : '#16C79A'); g.addColorStop(1, dk ? '#21CBA0' : '#13A27E'); return g; });
+            g.addColorStop(0, dk ? '#5B82E3' : '#2355D1'); g.addColorStop(1, dk ? '#21CBA0' : '#13A27E'); return g; });
         }
         ctx.strokeStyle = grads[k]; ctx.lineCap = 'round';
         /* soft glow under the line, then the line */
