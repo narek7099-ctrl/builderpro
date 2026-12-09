@@ -847,7 +847,7 @@
     if (t === 'crew') {
       var cr = j.crew && typeof j.crew === 'object' ? j.crew : null, ppl = j.assignees || [], myName = (C.me.employee || {}).name;
       if (!cr && !ppl.length && C.me.crew) cr = null;
-      return (cr ? sec('<i class="cs-dot" style="background:' + esc(cr.color || '#527AE2') + '"></i>' + esc(cr.name || 'Crew'), (cr.members || []).length ? (cr.members || []).map(function (m) { return personRow(m, cr.color, m.name === myName); }).join('') : '<div class="bpx-mut">Nobody in this crew yet.</div>') : '')
+      return (cr ? sec('<i class="cs-dot" style="background:' + esc(cr.color || '#5BD9B7') + '"></i>' + esc(cr.name || 'Crew'), (cr.members || []).length ? (cr.members || []).map(function (m) { return personRow(m, cr.color, m.name === myName); }).join('') : '<div class="bpx-mut">Nobody in this crew yet.</div>') : '')
         + (ppl.length ? sec('Assigned to this job', ppl.map(function (m) { return personRow(m, '#475467', m.name === myName); }).join('')) : '')
         + (!cr && !ppl.length ? none('groups', 'Nobody listed', 'The office hasn’t put a crew or people on this job yet.') : '');
     }
@@ -1003,7 +1003,7 @@
      the steps off; "Finish job" lights up when they are all done and rings
      the office (crew_check / crew_finish / crew_checklist). A job with no
      list yet starts from sensible steps for its trade. */
-  var CK_COL = ['#436FDF', '#3262DC', '#13A27E', '#1F2125', '#6086E4', '#087F61', '#5591e0', '#64748b'];
+  var CK_COL = ['#16C79A', '#16C79A', '#13A27E', '#1F2125', '#68DCBD', '#087F61', '#5CD9B8', '#64748b'];
   C.ck = {};
   function ckDefaults(j) {
     var t = String((j.title || '') + ' ' + (j.trade || '')).toLowerCase();
@@ -1173,7 +1173,7 @@
       var code = String(e.id || '').replace(/-/g, '').slice(0, 8).toUpperCase();
       var since = e.since ? new Date(e.since).toLocaleDateString([], { month: 'short', year: 'numeric' }) : '—';
       /* the badge to show at a customer's door: kept, but opened on demand (bpCrewBadge) */
-      C.badge = '<div class="ca-badge" style="--crew:' + esc((c && c.color) || '#2456D3') + '">'
+      C.badge = '<div class="ca-badge" style="--crew:' + esc((c && c.color) || '#5B6472') + '">'
         + '<div class="ca-bt">' + (b.logo ? '<img src="' + esc(b.logo) + '" alt="">' : '<span class="ms">storefront</span>') + '<b>' + esc(b.name || 'BuilderPro') + '</b></div>'
         + '<div class="ca-bav">' + AV.html(e.photo, e.name, 'ca-bavi') + '</div>'
         + '<div class="ca-bn">' + esc(e.name) + '</div><div class="ca-br">' + esc(e.trade || 'Crew') + '</div>'

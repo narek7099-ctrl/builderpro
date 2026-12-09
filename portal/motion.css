@@ -60,9 +60,9 @@
 @media (any-hover:hover){
   #bpx#bpx#bpx#bpx .hl-w>.bpx-panel,#bpx#bpx#bpx#bpx .ceo-dash{position:relative;isolation:isolate}
   #bpx#bpx#bpx#bpx .hl-w>.bpx-panel::before,#bpx#bpx#bpx#bpx .ceo-dash::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;
-    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(36,86,211,.075),transparent 60%);transition:opacity .35s}
+    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(22,199,154,.06),transparent 60%);transition:opacity .35s}
   #bpx#bpx#bpx#bpx .hl-w>.bpx-panel::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;padding:1px;
-    background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(36,86,211,.45),transparent 65%);
+    background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(22,199,154,.5),transparent 65%);
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transition:opacity .35s}
   #bpx#bpx#bpx#bpx .hl-w>.bpx-panel:hover::before,#bpx#bpx#bpx#bpx .hl-w>.bpx-panel:hover::after,#bpx#bpx#bpx#bpx .ceo-dash:hover::before{opacity:1}
   #bpx#bpx#bpx#bpx .hl-w>.bpx-panel{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1) !important;will-change:transform}
@@ -96,7 +96,7 @@
   /* the cursor spotlight on every card */
   #bpx#bpx#bpx#bpx #bpxViewArea .bpx-panel:not(.cal-panel){position:relative;isolation:isolate}
   #bpx#bpx#bpx#bpx #bpxViewArea .bpx-panel:not(.cal-panel)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;
-    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(36,86,211,.07),transparent 60%);transition:opacity .35s}
+    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(22,199,154,.06),transparent 60%);transition:opacity .35s}
   #bpx#bpx#bpx#bpx #bpxViewArea .bpx-panel:not(.cal-panel):hover::before{opacity:1}
 }
 

@@ -35,8 +35,8 @@
 (function () {
   'use strict';
   var esc = function (s) { return window.bpEsc ? bpEsc(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
-  var COLORS = [['#e5484d', 'Red'], ['#2150C5', 'Orange'], ['#13A27E', 'Green'], ['#527AE2', 'Blue'], ['#6086E4', 'Violet'], ['#1D1F23', 'Black']];
-  var NOTE_BG = { '#e5484d': '#ffe1e1', '#2150C5': '#CCD8F5', '#13A27E': '#E8F9F4', '#527AE2': '#E5EBFA', '#6086E4': '#E8EDFA', '#1D1F23': '#ECF0F5' };
+  var COLORS = [['#e5484d', 'Red'], ['#16C79A', 'Orange'], ['#13A27E', 'Green'], ['#5BD9B7', 'Blue'], ['#68DCBD', 'Violet'], ['#1D1F23', 'Black']];
+  var NOTE_BG = { '#e5484d': '#ffe1e1', '#16C79A': '#DADFE7', '#13A27E': '#E8F9F4', '#5BD9B7': '#ECEFF3', '#68DCBD': '#EEF0F4', '#1D1F23': '#ECF0F5' };
   var WIDTHS = [['S', 1], ['M', 2.2], ['L', 4.5]];
   var TOOLS = [
     ['select', 'arrow_selector_tool', 'Select & move', 'V'], ['pen', 'draw', 'Pen', 'P'], ['line', 'horizontal_rule', 'Line', 'L'],
@@ -241,7 +241,7 @@
     } else if (t === 'note') {
       var r = Math.min(o.w, o.h) * 0.06;
       ctx.shadowColor = 'rgba(29,32,35,.18)'; ctx.shadowBlur = o.w * 0.05; ctx.shadowOffsetY = o.w * 0.015;
-      ctx.fillStyle = NOTE_BG[o.c] || '#CCD8F5'; rr(ctx, o.x, o.y, o.w, o.h, r); ctx.fill();
+      ctx.fillStyle = NOTE_BG[o.c] || '#DADFE7'; rr(ctx, o.x, o.y, o.w, o.h, r); ctx.fill();
       ctx.shadowColor = 'transparent';
       ctx.fillStyle = o.c; rr(ctx, o.x, o.y, o.w, Math.max(4, o.h * 0.06), r); ctx.fill();
       ctx.fillRect(o.x, o.y + Math.max(4, o.h * 0.06) - r, o.w, r);
@@ -310,15 +310,15 @@
     if (S.poly) { var tp = clone(S.poly); if (S.cursor) tp.pts.push(S.cursor.x, S.cursor.y); tp.open = true; drawObj(ctx, tp, unit());
       if (tp.pts.length >= 4) { var lp = tp.pts.length, sl = dist(tp.pts[lp - 4], tp.pts[lp - 3], tp.pts[lp - 2], tp.pts[lp - 1]), lab = fmtLen(sl);
         if (lab && S.cursor) pill(ctx, lab + (S.poly.t === 'run' && tp.pts.length > 4 ? '  ·  ' + fmtLen(polyLen(tp.pts)) + ' total' : ''), S.cursor.x, S.cursor.y - 26 / v.s, S.poly.c, 13 / v.s); } }
-    if (S.snapHit && S.tool !== 'select') { var sh = 7 / v.s; ctx.lineWidth = 2 / v.s; ctx.strokeStyle = '#527AE2'; ctx.strokeRect(S.snapHit.x - sh, S.snapHit.y - sh, sh * 2, sh * 2); }
+    if (S.snapHit && S.tool !== 'select') { var sh = 7 / v.s; ctx.lineWidth = 2 / v.s; ctx.strokeStyle = '#5BD9B7'; ctx.strokeRect(S.snapHit.x - sh, S.snapHit.y - sh, sh * 2, sh * 2); }
     var sel = S.objs[S.sel];
     if (sel && S.tool === 'select') {
       var b = bbox(sel), p = 6 / v.s + (sel.t === 'note' || sel.t === 'text' ? 0 : sel.w / 2);
-      ctx.setLineDash([6 / v.s, 4 / v.s]); ctx.strokeStyle = '#527AE2'; ctx.lineWidth = 1.5 / v.s;
+      ctx.setLineDash([6 / v.s, 4 / v.s]); ctx.strokeStyle = '#5BD9B7'; ctx.lineWidth = 1.5 / v.s;
       ctx.strokeRect(b.x - p, b.y - p, b.w + 2 * p, b.h + 2 * p);
       ctx.setLineDash([]);
       handles(sel).forEach(function (h) {
-        ctx.beginPath(); ctx.arc(h.x, h.y, 7 / v.s, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 2 / v.s; ctx.strokeStyle = '#527AE2'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(h.x, h.y, 7 / v.s, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 2 / v.s; ctx.strokeStyle = '#5BD9B7'; ctx.stroke();
       });
     }
     ctx.restore();
@@ -367,7 +367,7 @@
     if (o.t === 'note') {
       var nfs = Math.max(10, o.w * 0.085) * v.s, pad = o.w * 0.07 * v.s;
       st.left = (v.tx + o.x * v.s) + 'px'; st.top = (v.ty + o.y * v.s) + 'px'; st.width = o.w * v.s + 'px'; st.height = o.h * v.s + 'px';
-      st.fontSize = nfs + 'px'; st.padding = (pad + o.h * 0.06 * v.s) + 'px ' + pad + 'px ' + pad + 'px'; st.background = NOTE_BG[o.c] || '#CCD8F5'; st.color = '#2b2e33';
+      st.fontSize = nfs + 'px'; st.padding = (pad + o.h * 0.06 * v.s) + 'px ' + pad + 'px ' + pad + 'px'; st.background = NOTE_BG[o.c] || '#DADFE7'; st.color = '#2b2e33';
     } else if (o.t === 'text') {
       var fs = o.fs * v.s; st.left = (v.tx + o.x * v.s - 4) + 'px'; st.top = (v.ty + o.y * v.s - 4) + 'px';
       st.width = Math.max(160, (bbox(o).w + o.fs * 4) * v.s) + 'px'; st.height = Math.max(fs * 1.6, (String(ta.value).split('\n').length) * fs * 1.25 + 12) + 'px';
@@ -440,7 +440,7 @@
       S.objs.push(n); S.sel = S.objs.length - 1; editText(n, true); return;
     }
     if (tool === 'pen') S.temp = { id: rid('o'), t: 'pen', pts: [r1(p.x), r1(p.y)], c: c, w: w };
-    else if (tool === 'scale') S.temp = { id: rid('o'), t: 'scale', x1: p.x, y1: p.y, x2: p.x, y2: p.y, c: '#527AE2', w: w };
+    else if (tool === 'scale') S.temp = { id: rid('o'), t: 'scale', x1: p.x, y1: p.y, x2: p.x, y2: p.y, c: '#5BD9B7', w: w };
     else S.temp = { id: rid('o'), t: tool, x1: p.x, y1: p.y, x2: p.x, y2: p.y, c: c, w: w };
     S.drag = { mode: 'draw' }; render();
   }

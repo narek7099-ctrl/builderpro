@@ -142,7 +142,7 @@
       + '.bp-cf-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}'
       + '.bp-cf-row button{min-height:52px;border-radius:14px;font:600 16px/1 Inter,system-ui,sans-serif;cursor:pointer}'
       + '.bp-cf-no{background:#fff;border:1px solid #CDD5E0;color:#1F2125}'
-      + '.bp-cf-yes{background:#2457D6;border:0;color:#fff}.bp-cf-yes.bad{background:#2455D2}'
+      + '.bp-cf-yes{background:#16C79A;border:0;color:#fff}.bp-cf-yes.bad{background:#5B6472}'
       + '.bpx-dark .bp-cf-box{background:#1F2125}.bpx-dark .bp-cf-box p{color:#F1F4F8}.bpx-dark .bp-cf-no{background:#23262A;border-color:#41474E;color:#F1F4F8}';
     document.head.appendChild(s);
   }

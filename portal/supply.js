@@ -190,16 +190,16 @@
      waiting on artwork and a supply house the contractor typed in by hand
      looks like it belongs next to the national ones. */
   var CHAIN_TINT = {
-    abc: '#0a4d8c', srs: '#0d5c3f', beacon: '#b03a2e', carter: '#2b548a',
-    ferguson: '#0b3d91', winsupply: '#1f5f8b', johnstone: '#0f6e4f',
-    ced: '#c0392b', graybar: '#454b53', sherwin: '#0b5394', benmoore: '#444951',
+    abc: '#0B6E56', srs: '#0d5c3f', beacon: '#b03a2e', carter: '#0F8A6C',
+    ferguson: '#0F8A6C', winsupply: '#0F8A6C', johnstone: '#0f6e4f',
+    ced: '#c0392b', graybar: '#454b53', sherwin: '#0F8A6C', benmoore: '#444951',
     siteone: '#2e7d68', whitecap: '#c62828', lw: '#5d4037', fbm: '#37474f',
-    bfs: '#1E47AF', e84: '#2e7d68', fastenal: '#1b5e4c',
-    homedepot_pro: '#1e6cd2', lowes_pro: '#00518f', menards: '#1f5c4c',
-    supplyhouse: '#00695c', pexuniverse: '#1E47AF', hvacdirect: '#1B3F9D',
-    grainger: '#b71c1c', zoro: '#c62828', amazonbiz: '#00357b', northerntool: '#b71c1c',
-    poolcorp: '#01579b', heritagepool: '#1B3F9D', leslies: '#1E47AF',
-    floordecor: '#2166c0', msi: '#37474f', tileshop: '#5d4037',
+    bfs: '#16C79A', e84: '#2e7d68', fastenal: '#1b5e4c',
+    homedepot_pro: '#16C79A', lowes_pro: '#0B6E56', menards: '#1f5c4c',
+    supplyhouse: '#00695c', pexuniverse: '#16C79A', hvacdirect: '#0F8A6C',
+    grainger: '#b71c1c', zoro: '#c62828', amazonbiz: '#0B6E56', northerntool: '#b71c1c',
+    poolcorp: '#0F8A6C', heritagepool: '#0F8A6C', leslies: '#16C79A',
+    floordecor: '#16C79A', msi: '#37474f', tileshop: '#5d4037',
     cosentino: '#212121', richelieu: '#494f57', metrie: '#4e342e',
   };
   function initials(name) {
