@@ -660,3 +660,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-09 new store screenshots (cold theme) + Lisa to-do wording: restore to 3f38dc5
 - 2026-12-09 app-style sign-in, no blue (sign-in + sign-up): restore to 4bfcc8d
 - 2026-12-09 undo 'no blue anywhere' (back to before 02c3e1a): restore to 02c3e1a
+- 2026-12-09 iPad blue status bar (website loader hidden in the app): restore to dc2da56
