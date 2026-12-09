@@ -766,6 +766,48 @@
         + ol.map(function (o) { var it = o.items || []; return '<div class="pjl-r" onclick="ML.ownOpen=\'' + o.id + '\';bpMatLists()"><div class="pjl-id"><b>' + esc(o.name) + '</b><span>' + (o.at ? 'Changed ' + new Date(o.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '') + '</span></div>'
           + '<div>' + it.length + ' item' + (it.length === 1 ? '' : 's') + '</div><div class="r"><b>' + money(total(it)) + '</b></div><span class="ml-chev">&rsaquo;</span></div>'; }).join('') + '</div>'
         : '<div class="pjk-empty ml-own-e">None yet. <a onclick="ML.newList()">Make a list</a> for anything you need to order that isn&rsquo;t for one job.</div>');
+    /* phone (owner, 2026-12-09: "organize the order list, make it more like the estimate and invoices,
+       stage by stage"): one card per stage, like Drafts / Sent to customers and Ready to invoice / Invoices.
+       To order -> Ordered -> Received, then lists on estimates not won yet, finished jobs folded away,
+       and your own lists. Each row says what to do next. */
+    if (window.bpAppLayout ? bpAppLayout() : (window.innerWidth || 1000) <= 760) {
+      var stg = function (j) { if (j.status === 'quote') return 'est'; if (j.status === 'done') return 'done'; var st = (j.materials || {}).status; return st === 'received' ? 'got' : st === 'sent' ? 'sent' : 'order'; };
+      var by = { order: [], sent: [], got: [], est: [], done: [] }; lists.forEach(function (j) { by[stg(j)].push(j); });
+      var day = function (t) { return t ? new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''; };
+      var row = function (j, k) {
+        var m = j.materials || {}, n = (m.items || []).length, p = ML.total(j), b = bought(j), d = b - p, pct = p > 0 ? Math.min(100, Math.round(b / p * 100)) : 0;
+        var sub = esc(j.title || '') + (j.title ? ' · ' : '') + n + ' item' + (n === 1 ? '' : 's');
+        if (k === 'sent' && m.sentAt) sub += ' · sent ' + day(m.sentAt);
+        if (k === 'got' && m.receivedAt) sub += ' · in ' + day(m.receivedAt);
+        var right = '<b>' + money(p) + '</b><small>' + (k === 'got' || k === 'done' ? (b ? (d > 0.005 ? '<i class="ml-over">' + money(d) + ' over</i>' : money(b) + ' spent') : 'nothing spent yet') : 'planned') + '</small>';
+        var acts = k === 'order' ? '<div class="ml-sr-acts"><button type="button" class="ml-sr-pri" onclick="event.stopPropagation();ML.shareLink(\'' + j.id + '\',-1)"><span class="ms">ios_share</span>Send to supplier</button><button type="button" onclick="event.stopPropagation();ML.status(\'' + j.id + '\',\'sent\')">Mark ordered</button></div>'
+          : k === 'sent' ? '<div class="ml-sr-acts"><button type="button" class="ml-sr-pri" onclick="event.stopPropagation();ML.status(\'' + j.id + '\',\'received\')"><span class="ms">inventory</span>Mark received</button><button type="button" onclick="event.stopPropagation();ML.shareLink(\'' + j.id + '\',-1)">Share again</button></div>' : '';
+        var bar = (k === 'got' || k === 'done') && p > 0 ? '<span class="ml-sr-bar"><i style="width:' + pct + '%' + (d > 0.005 ? ';background:#1F2125' : '') + '"></i></span>' : '';
+        return '<div class="ml-sr" role="button" tabindex="0" onclick="ML.open=\'' + j.id + '\';bpMatLists()"><div class="ml-sr-main"><span class="ml-sr-ic ' + k + '"><span class="ms">' + ({ order: 'shopping_cart', sent: 'local_shipping', got: 'inventory', est: 'request_quote', done: 'task_alt' })[k] + '</span></span>'
+          + '<div class="ml-sr-t"><b>' + esc(j.name || 'Job') + '</b><span>' + sub + '</span>' + bar + '</div><div class="ml-sr-r">' + right + '</div></div>' + acts + '</div>';
+      };
+      var card = function (title, lead, k, empty) {
+        var a = by[k];
+        return '<section class="bpx-panel ml-stage"><div class="bpx-ptitle">' + title + (a.length ? ' <em class="ml-stn">' + a.length + '</em>' : '') + '<span class="lg2">' + lead + '</span></div>'
+          + (a.length ? a.map(function (j) { return row(j, k); }).join('') : '<div class="ml-sempty">' + empty + '</div>') + '</section>';
+      };
+      var ph = tabs('matlists') + '<div class="ml-top2"><button class="bpx-btn bp-cta ml-newlist" onclick="ML.newList()"><span class="ms">add</span>New order list</button></div>';
+      if (!lists.length && !ol.length) ph += '<div class="pjk-empty"><b>No order lists yet</b>The materials you price on an estimate show up here, ready to order. <a onclick="bpQuoteNew()">Build an estimate</a></div>';
+      else {
+        if (lists.length) ph += '<div class="ml-ssum"><div><span>Planned</span><b>' + money(grand) + '</b></div><div><span>Spent</span><b>' + money(spent) + '</b></div><div><span>' + (diff > 0 ? 'Over plan' : 'Under plan') + '</span><b' + (diff > 0 ? ' class="ml-over"' : '') + '>' + money(Math.abs(diff)) + '</b></div></div>';
+        ph += card('To order', 'send these to your supplier', 'order', 'Nothing waiting to be ordered.')
+          + card('Ordered', 'on the way: mark them when they arrive', 'sent', 'No orders out right now.')
+          + card('Received', 'on site, with what you spent against the plan', 'got', 'Nothing received yet.');
+        if (by.est.length) ph += card('From estimates', 'ready to order once the customer says yes', 'est', '');
+        if (by.done.length) ph += '<section class="bpx-panel ml-stage ml-stage-done"><button type="button" class="ml-sdone" onclick="ML.showDone=!ML.showDone;bpMatLists()"><span class="bpx-ptitle">Finished jobs <em class="ml-stn">' + by.done.length + '</em><span class="lg2">planned against spent, for your records</span></span><span class="ms">' + (ML.showDone ? 'expand_less' : 'expand_more') + '</span></button>'
+          + (ML.showDone ? by.done.map(function (j) { return row(j, 'done'); }).join('') : '') + '</section>';
+      }
+      ph += '<section class="bpx-panel ml-stage"><div class="bpx-ptitle">Your own lists' + (ol.length ? ' <em class="ml-stn">' + ol.length + '</em>' : '') + '<span class="lg2">not tied to a job: shop stock, a truck restock</span></div>'
+        + (ol.length ? ol.map(function (o) { var it = o.items || []; return '<div class="ml-sr" role="button" tabindex="0" onclick="ML.ownOpen=\'' + o.id + '\';bpMatLists()"><div class="ml-sr-main"><span class="ml-sr-ic own"><span class="ms">list_alt</span></span><div class="ml-sr-t"><b>' + esc(o.name) + '</b><span>' + it.length + ' item' + (it.length === 1 ? '' : 's') + (o.at ? ' · changed ' + day(o.at) : '') + '</span></div><div class="ml-sr-r"><b>' + money(total(it)) + '</b><small>planned</small></div></div></div>'; }).join('')
+          : '<div class="ml-sempty">None yet. <a onclick="ML.newList()">Make a list</a> for anything that isn&rsquo;t for one job.</div>') + '</section>'
+        + '<p class="ml-note">Job lists come from your estimates. What you actually pay is under <a onclick="bpNav(\'finexpenses\')">Expenses</a>.</p>';
+      area.innerHTML = ph; done(); ML.sync(); return;
+    }
     var h = tabs('matlists')
       + '<div class="ml-top2"><button class="bpx-btn bp-cta ml-newlist" onclick="ML.newList()"><span class="ms">add</span>New order list</button></div>'
       + '<div class="pjk-stats">'
