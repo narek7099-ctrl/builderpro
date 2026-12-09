@@ -757,20 +757,14 @@
     var lists = all.filter(has).sort(function (a, b) { return (a.status === 'done') - (b.status === 'done') || (b.wonAt || b.createdAt || 0) - (a.wonAt || a.createdAt || 0); });
     var grand = lists.reduce(function (t, j) { return t + ML.total(j); }, 0);
     var spent = lists.reduce(function (t, j) { return t + bought(j); }, 0);
-    var over = lists.filter(function (j) { return bought(j) > ML.total(j) + 0.005 && ML.total(j) > 0; }).length;
-    var stat = function (l, v, n, cls) { return '<div class="pjk-stat' + (cls ? ' ' + cls : '') + '"><span>' + l + '</span><b>' + v + '</b>' + (n ? '<small>' + n + '</small>' : '') + '</div>'; };
     var diff = spent - grand;
     var ol = owns().slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
-    var ownSec = '<div class="ml-ownh"><b>Your own lists</b><span class="bpx-mut">not tied to a job: shop stock, a truck restock, anything</span></div>'
-      + (ol.length ? '<div class="pjl ml-vs ml-own"><div class="pjl-r ml-vh"><span>List</span><span>Items</span><span class="r">Total</span><span></span></div>'
-        + ol.map(function (o) { var it = o.items || []; return '<div class="pjl-r" onclick="ML.ownOpen=\'' + o.id + '\';bpMatLists()"><div class="pjl-id"><b>' + esc(o.name) + '</b><span>' + (o.at ? 'Changed ' + new Date(o.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '') + '</span></div>'
-          + '<div>' + it.length + ' item' + (it.length === 1 ? '' : 's') + '</div><div class="r"><b>' + money(total(it)) + '</b></div><span class="ml-chev">&rsaquo;</span></div>'; }).join('') + '</div>'
-        : '<div class="pjk-empty ml-own-e">None yet. <a onclick="ML.newList()">Make a list</a> for anything you need to order that isn&rsquo;t for one job.</div>');
-    /* phone (owner, 2026-12-09: "organize the order list, make it more like the estimate and invoices,
+    /* (owner, 2026-12-09: "organize the order list, make it more like the estimate and invoices,
        stage by stage"): one card per stage, like Drafts / Sent to customers and Ready to invoice / Invoices.
        To order -> Ordered -> Received, then lists on estimates not won yet, finished jobs folded away,
        and your own lists. Each row says what to do next. */
-    if (window.bpAppLayout ? bpAppLayout() : (window.innerWidth || 1000) <= 760) {
+    /* stage by stage on the phone and the computer (owner, 2026-12-09: "make the order lists stage by stage on computer too") */
+    {
       var stg = function (j) { if (j.status === 'quote') return 'est'; if (j.status === 'done') return 'done'; var st = (j.materials || {}).status; return st === 'received' ? 'got' : st === 'sent' ? 'sent' : 'order'; };
       var by = { order: [], sent: [], got: [], est: [], done: [] }; lists.forEach(function (j) { by[stg(j)].push(j); });
       var day = function (t) { return t ? new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''; };
@@ -806,47 +800,8 @@
         + (ol.length ? ol.map(function (o) { var it = o.items || []; return '<div class="ml-sr" role="button" tabindex="0" onclick="ML.ownOpen=\'' + o.id + '\';bpMatLists()"><div class="ml-sr-main"><span class="ml-sr-ic own"><span class="ms">list_alt</span></span><div class="ml-sr-t"><b>' + esc(o.name) + '</b><span>' + it.length + ' item' + (it.length === 1 ? '' : 's') + (o.at ? ' · changed ' + day(o.at) : '') + '</span></div><div class="ml-sr-r"><b>' + money(total(it)) + '</b><small>planned</small></div></div></div>'; }).join('')
           : '<div class="ml-sempty">None yet. <a onclick="ML.newList()">Make a list</a> for anything that isn&rsquo;t for one job.</div>') + '</section>'
         + '<p class="ml-note">Job lists come from your estimates. What you actually pay is under <a onclick="bpNav(\'finexpenses\')">Expenses</a>.</p>';
-      area.innerHTML = ph; done(); ML.sync(); return;
+      area.innerHTML = ph; done(); ML.sync();
     }
-    var h = tabs('matlists')
-      + '<div class="ml-top2"><button class="bpx-btn bp-cta ml-newlist" onclick="ML.newList()"><span class="ms">add</span>New order list</button></div>'
-      + '<div class="pjk-stats">'
-        + stat('Lists', lists.length, lists.filter(function (j) { return j.status === 'quote'; }).length + ' for jobs not won yet')
-        + stat('Planned', money(grand), 'what the lists add up to')
-        + stat('Spent', money(spent), 'from receipts on these jobs')
-        + stat(diff > 0 ? 'Over plan' : 'Under plan', money(Math.abs(diff)), over ? over + ' job' + (over === 1 ? '' : 's') + ' over' : 'across all lists', diff > 0 ? 'owe' : 'good')
-      + '</div>'
-      + '<p class="ml-note">Job lists come from your estimates. What you actually pay is under <a onclick="bpNav(\'finexpenses\')">Expenses</a>.</p>';
-    var kindOf = function (j) { return j.status === 'quote' ? 'est' : j.status === 'done' ? 'done' : 'proj'; };
-    var F = ML.f || 'all', cnt = { all: lists.length, proj: 0, est: 0, done: 0 }; lists.forEach(function (j) { cnt[kindOf(j)]++; });
-    var shown = F === 'all' ? lists : lists.filter(function (j) { return kindOf(j) === F; });
-    var stOf = function (j) {
-      if (j.status === 'quote') return '<span class="ml-s est">Estimate</span>';
-      if (j.status === 'done') return '<span class="ml-s done">Finished</span>';
-      var s = (j.materials || {}).status; return s === 'received' ? '<span class="ml-s ok">Received</span>' : s === 'sent' ? '<span class="ml-s sent">Sent to supplier</span>' : '<span class="ml-s">Not ordered</span>';
-    };
-    if (!lists.length) h += '<div class="pjk-empty"><b>No job lists yet</b>The materials you price on an estimate show up here, ready to order. <a onclick="bpQuoteNew()">Build an estimate</a></div>';
-    else {
-      h += '<div class="bpx-chead" style="margin:4px 0 10px"><div class="bpx-jobtabs">' + [['all', 'All'], ['proj', 'Projects'], ['est', 'Estimates'], ['done', 'Finished']].map(function (t) {
-          return '<button class="bpx-jt' + (F === t[0] ? ' on' : '') + '" onclick="ML.f=\'' + t[0] + '\';ML.pg=1;bpMatLists()">' + t[1] + ' · ' + cnt[t[0]] + '</button>'; }).join('') + '</div></div>';
-      var pages = Math.max(1, Math.ceil(shown.length / 10)); ML.pg = Math.min(Math.max(ML.pg || 1, 1), pages);
-      h += shown.length ? '<div class="pjl ml-vs"><div class="pjl-r ml-vh"><span>Job</span><span>Status</span><span class="r">Planned</span><span class="r">Spent</span><span class="r">Difference</span><span></span></div>'
-        + shown.slice((ML.pg - 1) * 10, ML.pg * 10).map(function (j) {
-          var p = ML.total(j), b = bought(j), d = b - p, pct = p > 0 ? Math.min(100, Math.round(b / p * 100)) : 0;
-          var diffTxt = !b ? '<span class="bpx-mut">—</span>' : d > 0.005 ? '<b class="ml-over">+' + money(d) + ' over</b>' : '<b class="ml-under">' + money(-d) + ' left</b>';
-          return '<div class="pjl-r" onclick="ML.open=\'' + j.id + '\';bpMatLists()">'
-            + '<div class="pjl-id"><b>' + esc(j.name || 'Job') + '</b><span>' + esc(j.title || '') + ' · ' + j.materials.items.length + ' item' + (j.materials.items.length === 1 ? '' : 's') + '</span></div>'
-            + '<div>' + stOf(j) + '</div>'
-            + '<div class="r"><b>' + money(p) + '</b></div>'
-            + '<div class="r"><b>' + money(b) + '</b><span class="pjk-pay"><i style="width:' + pct + '%' + (d > 0.005 ? ';background:#1F2125' : '') + '"></i></span></div>'
-            + '<div class="r">' + diffTxt + '</div>'
-            + '<span class="ml-chev">&rsaquo;</span></div>';
-        }).join('') + '</div>'
-        + '<div class="pjl-ft"><span class="bpx-mut">' + ((ML.pg - 1) * 10 + 1) + '–' + Math.min(ML.pg * 10, shown.length) + ' of ' + shown.length + '</span>' + (window.bpPager10 ? bpPager10(pages, ML.pg, 'ML.page') : '') + '</div>'
-        : '<div class="pjk-empty">Nothing here.</div>';
-    }
-    h += ownSec;
-    area.innerHTML = h; done(); ML.sync();
   };
   ML.page = function (n) { ML.pg = n; window.bpMatLists(); };
   /* a new order list: for a job, or just a list */
