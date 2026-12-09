@@ -655,3 +655,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-09 phone pages fade instead of sliding sideways; stricter edge swipe: restore to 5e3a2a2
 - 2026-12-09 order lists by stage on computer: restore to c89984d
 - 2026-12-09 project guide + checks on computer too: restore to 6e50243
+- 2026-12-09 Lisa does the work (ai-chat v19): restore to b092d4d
