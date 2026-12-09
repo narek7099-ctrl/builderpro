@@ -31,8 +31,8 @@
       var id = String(l.id || '').toLowerCase(), t = l.type;
       var set = function (p, v) { try { gl.setPaintProperty(l.id, p, v); } catch (e) {} };
       if (t === 'background') set('background-color', '#F0F3F7');
-      else if (t === 'fill' && /water|ocean|lake|river/.test(id)) set('fill-color', '#C9D1DC');
-      else if (t === 'line' && /water|river|stream|canal/.test(id)) set('line-color', '#BAC3CF');
+      else if (t === 'fill' && /water|ocean|lake|river/.test(id)) set('fill-color', '#AEC0EE');
+      else if (t === 'line' && /water|river|stream|canal/.test(id)) set('line-color', '#9cc3ee');
       else if (t === 'fill' && /park|wood|forest|grass|green|garden|cemetery|pitch|golf|landcover|scrub/.test(id)) { set('fill-color', '#cdebd6'); set('fill-opacity', 0.95); }
       else if (t === 'fill' && /building/.test(id)) { set('fill-color', '#E6EBF2'); set('fill-outline-color', '#DDE2E9'); set('fill-opacity', 0.75); }
       else if (t === 'fill' && /residential|landuse|industrial|commercial|retail|school|hospital/.test(id)) set('fill-color', '#EBEFF4');
@@ -46,7 +46,7 @@
       else if (t === 'line' && /rail/.test(id)) set('line-color', '#CFD6E0');
       else if (t === 'line' && /boundary|admin/.test(id)) set('line-color', '#bcc5d2');
       else if (t === 'symbol') {
-        set('text-color', /place|city|town|village|state|country/.test(id) ? '#2b2e33' : /water/.test(id) ? '#5B6472' : '#5d6b80');
+        set('text-color', /place|city|town|village|state|country/.test(id) ? '#2b2e33' : /water/.test(id) ? '#4a78b5' : '#5d6b80');
         set('text-halo-color', 'rgba(255,255,255,0.95)'); set('text-halo-width', 1.4);
       }
     });
@@ -58,13 +58,13 @@
     gl.on('load', go); gl.once && gl.once('styledata', go);
   }
 
-  /* ---------- the route: bold mint with a white edge ---------- */
+  /* ---------- the route: bold blue with a white edge ---------- */
   function restyle(layer) {
     if (!window.L || !(layer instanceof L.Polyline) || layer._bpRs) return;
     var o = layer.options || {}; layer._bpRs = 1;
-    if (o.dashArray) { layer.setStyle({ color: '#16C79A', weight: 3, opacity: 0.55, dashArray: '2 8', lineCap: 'round' }); return; }   /* straight-line placeholder */
+    if (o.dashArray) { layer.setStyle({ color: '#2355D1', weight: 3, opacity: 0.55, dashArray: '2 8', lineCap: 'round' }); return; }   /* straight-line placeholder */
     if (String(o.color).toLowerCase() === '#fff' || String(o.color).toLowerCase() === '#ffffff') layer.setStyle({ weight: 11, opacity: 1, lineCap: 'round', lineJoin: 'round' });
-    else if (/^(#436FDF|#16C79A)$/i.test(String(o.color))) layer.setStyle({ color: '#16C79A', weight: 6, opacity: 1, lineCap: 'round', lineJoin: 'round' });
+    else if (/^#436FDF$/i.test(String(o.color))) layer.setStyle({ color: '#2355D1', weight: 6, opacity: 1, lineCap: 'round', lineJoin: 'round' });
   }
 
   /* ---------- Map / Satellite ---------- */

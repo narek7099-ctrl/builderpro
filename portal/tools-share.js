@@ -18,9 +18,9 @@
   var NOUN={roofing:'roof',hvac:'HVAC',countertops:'countertop',trim:'trim carpentry',painting:'painting',pools:'pool',landscaping:'landscaping',
     plumbing:'plumbing',electrical:'electrical',general:'remodel',concrete:'driveway',flooring:'flooring'};
   var TOOLS=[
-    {id:'quote',l:'Instant quote calculator',s:'A real price range in about a minute',ico:'calculate',color:'#16C79A'},
+    {id:'quote',l:'Instant quote calculator',s:'A real price range in about a minute',ico:'calculate',color:'#2A5CDB'},
     {id:'health',l:'Health check',s:'Six questions, a score and next steps',ico:'monitor_heart',color:'#0F8366'},
-    {id:'damage',l:'Damage check',s:'Photo in, damage report out',ico:'photo_camera',color:'#16C79A'}
+    {id:'damage',l:'Damage check',s:'Photo in, damage report out',ico:'photo_camera',color:'#2252CA'}
   ];
   window.BP_CALC_TOOLS=TOOLS;
   function tool(id){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOLS[i];return TOOLS[0];}
