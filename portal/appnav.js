@@ -27,7 +27,7 @@
   function check() {
     if (!on()) return;
     var v = window._bpCurView, d = depth();
-    if (v === last.v && d !== last.d && !S.live) play(d > last.d ? 'bp-push' : 'bp-pop');
+    if (v === last.v && d !== last.d && !S.live) play('bp-enter');   /* a fade, not a sideways slide (2026-12-09) */
     last.v = v; last.d = d;
   }
   function watch() {
@@ -66,7 +66,7 @@
   document.addEventListener('touchstart', function (e) {
     if (!on() || e.touches.length !== 1) return;
     var p = e.touches[0];
-    if (p.clientX > 22) return;
+    if (p.clientX > 18) return;
     var t = target(); if (!t) return;
     S.t = t; S.x0 = p.clientX; S.y0 = p.clientY; S.dx = 0; S.t0 = Date.now(); S.live = false;
   }, { passive: true });
@@ -74,8 +74,9 @@
     if (!S.t) return;
     var p = e.touches[0], dx = p.clientX - S.x0, dy = p.clientY - S.y0;
     if (!S.live) {
-      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { S.t = null; return; }   /* a scroll, not a swipe */
-      if (dx < 10) return;
+      /* only a clearly sideways swipe from the edge moves the page; a scroll that starts near the edge never does (2026-12-09) */
+      if (Math.abs(dy) > 8 && Math.abs(dy) * 1.5 > Math.abs(dx)) { S.t = null; return; }   /* a scroll, not a swipe */
+      if (dx < 16 || dx < Math.abs(dy) * 2.5) return;
       S.live = true; S.t.el.style.transition = 'none'; S.t.el.style.willChange = 'transform';
       var sh = shade(); sh.style.transition = 'none'; sh.style.opacity = '1';
     }
@@ -97,7 +98,7 @@
         try { t.go(); } catch (x) {}
         el.style.transition = 'none'; el.style.transform = ''; el.style.willChange = '';
         S.live = false; if (sh && sh.parentNode) sh.parentNode.removeChild(sh);
-        play('bp-pop'); last.d = depth(); last.v = window._bpCurView;
+        last.d = depth(); last.v = window._bpCurView;   /* the finger already moved it: no second slide */
       }, 200);
     } else {
       el.style.transform = ''; if (sh) { sh.style.transform = ''; sh.style.opacity = '0'; }

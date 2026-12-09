@@ -40,7 +40,9 @@
         var a = $('bpxViewArea'), g = window.bpNavGroupOf || function () { return null; };
         var ROOT = /^(dashboard|contacts|activejobs|messaging|crewdash|crewprojects|crewmsgs|subjobs|subinvoices|subchanges)$/;
         var back = Date.now() - (window._bpBackAt || 0) < 900;
-        var cls = back ? 'bp-pop' : (ROOT.test(v) || (g(v) && g(v) === g(before))) ? 'bp-enter' : 'bp-push';
+        /* 2026-12-09 (owner: "sometimes the pages when opening or changing go sideways"): every page change fades now;
+           nothing slides sideways unless your finger drags it (the edge swipe in portal/appnav.js) */
+        var cls = 'bp-enter';
         [a, $('bpLTitle')].forEach(function (el) {
           if (!el) return; el.classList.remove('bp-enter', 'bp-push', 'bp-pop'); void el.offsetWidth; el.classList.add(cls);
           setTimeout(function () { el.classList.remove(cls); }, 360);

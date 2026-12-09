@@ -652,3 +652,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-08 listing preview in Settings (bp_my_listing adds id + ratings): restore to c0c8f0a
 - 2026-12-09 money pages into Settings, phone Ask AI in top bar, faster phone tabs, preview buttons: restore to 5a6f3c6
 - 2026-12-09 phone order lists by stage: restore to b474b06
+- 2026-12-09 phone pages fade instead of sliding sideways; stricter edge swipe: restore to 5e3a2a2
