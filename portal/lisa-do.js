@@ -166,7 +166,11 @@
       await window.bpNoteAdd(day, 'todo', text, t.time || '');
       var n = (window.bpNotesGet ? bpNotesGet() : []).filter(function (x) { return before.indexOf(x.id) < 0; })[0];
       if (window._bpCurView === 'calendar' && window.bpDrawCalendar) try { bpDrawCalendar(); } catch (e) {}
-      return { t: 'Added a to-do for ' + (day === today() ? 'today' : day) + (t.time ? ' at ' + t.time : '') + ': ' + text + '.', cel: ['To-do added', text],
+      var when = (function () { var d = new Date(day + 'T12:00:00'), t0 = new Date(today() + 'T12:00:00'), n = Math.round((d - t0) / 864e5);
+        var w = n === 0 ? 'today' : n === 1 ? 'tomorrow' : n > 1 && n < 7 ? d.toLocaleDateString('en-US', { weekday: 'long' }) : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        var tm = /^(\d{1,2}):(\d{2})$/.exec(t.time || ''); if (tm) { var h = +tm[1]; w += ' at ' + ((h % 12) || 12) + (tm[2] !== '00' ? ':' + tm[2] : '') + (h < 12 ? ' AM' : ' PM'); }
+        return w; })();
+      return { t: 'Added a to-do for ' + when + ': ' + text + '.', cel: ['To-do added', text],
         undo: n && window.bpNoteDel ? function () { try { bpNoteDel(n.id); } catch (e) {} } : null, open: function () { bpNav('calendar'); } };
     },
     /* hours for someone on the crew, through Log hours (it works out what the day cost) */
