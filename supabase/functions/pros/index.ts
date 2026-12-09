@@ -6,6 +6,10 @@
 //        loc  a 5-digit ZIP or a city. ZIP: same ZIP = "area", same first three
 //             digits = "nearby". City: matched against the pro's city and the
 //             service area they typed in Settings.
+//        licensed:[{ id:"ca:<license>", name, trade, city, state, phone, match, unclaimed:true, license, since,
+//                    expires, workers, bonded, check }]  California licensed contractors near loc who aren't on
+//             BuilderPro yet (public.ca_licenses, the CSLB's list), longest licensed first. Members carry caLicense
+//             when their account is connected to a California license.
 //   { op:"pro", id }            -> { ok, pro:{ ...the search fields, photos[], yelp:{rating,count,url,reviews[]},
 //                                                 builderpro:{rating,count,reviews[]} } }
 //        one listing in full. Yelp is read live when what we have is over a
@@ -140,6 +144,76 @@ const pub = (p: Pro, m: string) => ({
   sample: !!p.sample, // a test company with written-by-us reviews: the page labels it
   license: String(p.license || "").slice(0, 40), // the number they gave us; homeowners can look it up with their state
 });
+/* ------------------------------------- California licensed contractors */
+// ca_licenses: the CSLB's public license list (see supabase/migrations/20261209000000_ca_licenses.sql).
+// Shown under the BuilderPro members as "not on BuilderPro yet", never instead of them.
+const CA_LABEL: Record<string, string> = {
+  A: "General engineering", B: "General building", B2: "Residential remodeling", C2: "Insulation", C4: "Boilers", C5: "Framing",
+  C6: "Cabinets & millwork", C7: "Low voltage", C8: "Concrete", C9: "Drywall", C10: "Electrical", C11: "Elevators", C12: "Grading & paving",
+  C13: "Fencing", C15: "Flooring", C16: "Fire protection", C17: "Glass & windows", C20: "HVAC", C21: "Demolition", C22: "Asbestos",
+  C23: "Ornamental metal", C27: "Landscaping", C28: "Locks & security", C29: "Masonry", C31: "Traffic control", C32: "Parking & highway",
+  C33: "Painting", C34: "Pipelines", C35: "Plastering", C36: "Plumbing", C38: "Refrigeration", C39: "Roofing", C42: "Sanitation",
+  C43: "Sheet metal", C45: "Signs", C46: "Solar", C47: "Manufactured housing", C49: "Tree service", C50: "Reinforcing steel",
+  C51: "Structural steel", C53: "Swimming pools", C54: "Tile", C55: "Water treatment", C57: "Well drilling", C60: "Welding",
+  C61: "Specialty",
+};
+// what homeowners search for -> license classes
+const CA_WANT: [RegExp, string[]][] = [
+  [/roof|shingle|gutter/, ["C39"]], [/plumb|pipe|drain|toilet|water heater|repip|sewer/, ["C36"]],
+  [/electric|wiring|outlet|panel|ev charger/, ["C10"]], [/hvac|heat|air cond|\bac\b|furnace|cooling/, ["C20"]],
+  [/remodel|renovat|kitchen|bath|addition|adu|general|handyman|build/, ["B", "B2"]], [/paint/, ["C33"]],
+  [/floor|hardwood|carpet/, ["C15"]], [/tile/, ["C54", "C15"]], [/window|glass|door/, ["C17"]],
+  [/landscap|yard|lawn|irrigation|sprinkler/, ["C27"]], [/concrete|driveway|patio|foundation/, ["C8"]],
+  [/solar/, ["C46"]], [/pool|spa/, ["C53"]], [/fenc/, ["C13"]], [/drywall/, ["C9"]], [/insulat/, ["C2"]],
+  [/cabinet|countertop|millwork/, ["C6"]], [/mason|brick|stone|block wall/, ["C29"]], [/tree/, ["C61/D49", "C49"]],
+  [/demoli/, ["C21"]], [/fram/, ["C5"]], [/plaster|stucco/, ["C35"]], [/security|lock|alarm|camera/, ["C7", "C28"]],
+  [/weld|iron|gate|railing/, ["C23", "C60"]], [/grading|paving|asphalt|excavat/, ["C12"]],
+];
+function caWant(q: string): string[] {
+  const t = q.toLowerCase();
+  for (const [re, cls] of CA_WANT) if (re.test(t)) return cls;
+  return t.trim() ? [] : ["B", "B2"];   // no trade asked: general contractors; an unknown trade: none
+}
+const caTitle = (s: string) => String(s || "").toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase())
+  .replace(/\b(Llc|Inc|Hvac|Dba|Ii|Iii|Usa|Ca)\b/g, (m) => m.toUpperCase()).replace(/\bDBA\b/g, "dba");
+const caPhone = (d: string) => /^\d{10}$/.test(d) ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : "";
+const caTrade = (cls: string[]) => [...new Set((cls ?? []).map((c) => CA_LABEL[c.split("/")[0]] ?? "").filter((x) => x && x !== "Specialty"))];
+const CA_LIVE = "status=in.(CLEAR,ACTIVE)";   // the board's word for a license in good standing
+async function caSearch(q: string, loc: string): Promise<Pro[]> {
+  const want = caWant(q);
+  if (!want.length || !loc) return [];
+  const sel = "select=lic,name,dba,city,zip,phone,classes,issued,expires,wc,bonded";
+  const today = new Date().toISOString().slice(0, 10);
+  const base = `ca_licenses?user_id=is.null&${CA_LIVE}&expires=gte.${today}&classes=ov.{${want.map((c) => `"${c}"`).join(",")}}&${sel}&order=issued.asc.nullslast&limit=24`;
+  const get = (f: string) => rest(`${base}&${f}`).then((r) => r.ok ? r.json() : []).catch(() => []);
+  let rows: Pro[] = [], m = "area";
+  if (/^\d{5}$/.test(loc)) {
+    rows = await get(`zip=eq.${loc}`);
+    if (rows.length < 8) {
+      const near: Pro[] = await get(`zip=like.${loc.slice(0, 3)}*&zip=neq.${loc}`);
+      rows = [...rows.map((r) => ({ ...r, m: "area" })), ...near.map((r) => ({ ...r, m: "nearby" }))].slice(0, 24);
+    }
+  } else {
+    const city = loc.replace(/,?\s+[a-z]{2}$/i, "").trim();
+    if (city.length < 2 || /[*(),]/.test(city)) return [];
+    rows = await get(`city=ilike.${encodeURIComponent(city)}`);
+  }
+  return rows.map((r) => ({
+    id: "ca:" + r.lic, name: caTitle(r.dba || r.name), trade: caTrade(r.classes).slice(0, 2).join(" · ") || "Licensed contractor",
+    city: caTitle(r.city), state: "CA", phone: caPhone(String(r.phone || "")), match: r.m ?? m, unclaimed: true,
+    license: String(r.lic), since: r.issued ? String(r.issued).slice(0, 4) : "", expires: r.expires ?? "",
+    workers: r.wc ? !/exempt/i.test(String(r.wc)) : false, bonded: !!r.bonded,
+    check: `https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=${encodeURIComponent(r.lic)}`,
+  }));
+}
+// members connected to their California license: { owner -> "123456" }
+async function caVerified(owners: string[]): Promise<Record<string, string>> {
+  const ids = owners.filter((x) => UUID.test(x));
+  if (!ids.length) return {};
+  const r = await rest(`ca_licenses?user_id=in.(${ids.join(",")})&${CA_LIVE}&select=user_id,lic`).catch(() => null);
+  const rows: Pro[] = r && r.ok ? await r.json() : [];
+  return Object.fromEntries(rows.map((x) => [String(x.user_id), String(x.lic)]));
+}
 const services = (s: string) => String(s || "").split(/[,;\n]+/).map((x) => x.trim()).filter(Boolean).slice(0, 8);
 
 /* ---------------------------------------------------------------- Yelp */
@@ -320,7 +394,7 @@ async function extras(owner: string): Promise<{ calc: string; book: string; chat
 async function search(b: Pro, req: Request) {
   if (!(await take("pros-search", clientIp(req), 120, 600))) return json({ ok: false, error: "Too many searches. Try again in a few minutes." }, 429);
   const q = clean(b.q, 80), loc = clean(b.loc, 60);
-  const r = await rest(`bp_directory?listed=eq.true&select=${COLS}&order=updated_at.desc&limit=1000`);
+  const [r, ca] = await Promise.all([rest(`bp_directory?listed=eq.true&select=${COLS},user_id&order=updated_at.desc&limit=1000`), caSearch(q, loc)]);
   if (!r.ok) return json({ ok: false, error: "Search isn't available right now." }, 502);
   const rows: Pro[] = await r.json();
   const groups = stems(q);
@@ -335,7 +409,13 @@ async function search(b: Pro, req: Request) {
   // better-reviewed pros first within the same match level and relevance
   const stars = (p: Pro) => { const s = summary(p); return (s.builderpro?.rating ?? 0) * 2 + (s.yelp?.rating ?? 0) + (s.cover ? 0.5 : 0); };
   hits.sort((a, b) => (a.m === b.m ? 0 : a.m === "area" ? -1 : 1) || b.s - a.s || stars(b.p) - stars(a.p));
-  return json({ ok: true, pros: hits.map(({ p, m }) => pub(p, m)) });
+  const ver = await caVerified(hits.map(({ p }) => String(p.user_id || "")));
+  // members first; then California licensed contractors who aren't on BuilderPro yet
+  return json({
+    ok: true,
+    pros: hits.map(({ p, m }) => ({ ...pub(p, m), caLicense: ver[String(p.user_id || "")] || "" })),
+    licensed: ca,
+  });
 }
 
 async function one(b: Pro, req: Request) {
