@@ -77,7 +77,7 @@
       + '<circle class="dot" cx="48" cy="48" r="' + (show ? 33 : 40) + '"/><path class="chk" d="M33 49l10 10 20-22"/></svg></div>';
   }
   function bits() {
-    var cols = ['#13A27E', '#2355D1', '#5ee0bb', '#84A1EA', '#1F2125'], h = '';
+    var cols = ['#16C79A', '#2456D3', '#5ee0bb', '#84A1EA', '#1F2125'], h = '';
     for (var i = 0; i < 16; i++) { var a = (i / 16) * Math.PI * 2 + Math.random() * .3, d = 70 + Math.random() * 50; h += '<i style="background:' + cols[i % cols.length] + ';--x:' + (Math.cos(a) * d).toFixed(0) + 'px;--y:' + (Math.sin(a) * d).toFixed(0) + 'px"></i>'; }
     return '<div class="bpcel-bits">' + h + '</div>';
   }
@@ -197,18 +197,47 @@
     };
   });
 
-  /* estimates and invoices sent: their success toast becomes the celebration on a phone */
+  /* estimates and invoices sent, payments recorded, expenses saved: their success toast becomes the check.
+     (2026-12-09, owner: "something to make it feel rewarding like a popping check at the end of each task":
+     the computer gets it too now, not only the phone) */
   var SEND = /^(Estimate sent to|Invoice sent to|Sent .+ options)/;
   wrap('bpToast', function (o) {
     return function (msg, type) {
       try {
         var m = String(msg == null ? '' : msg);
-        if (type !== 'error' && SEND.test(m) && !/outbox/i.test(m)) {
-          var inv = /^Invoice/.test(m);
-          if (phone()) { bpCelebrate(inv ? 'Invoice sent' : 'Estimate sent', m.replace(/^(Estimate|Invoice) sent to /, 'To ').replace(/\.$/, ''), { big: true }); return null; }
+        if (type !== 'error' && !/outbox|could not|couldn|didn/i.test(m)) {
+          if (SEND.test(m)) { var inv = /^Invoice/.test(m); bpCelebrate(inv ? 'Invoice sent' : 'Estimate sent', m.replace(/^(Estimate|Invoice) sent to /, 'To ').replace(/\.$/, ''), { big: true }); return null; }
+          if (/^\$[\d,.]+ recorded on invoice/.test(m)) { bpCelebrate('Payment recorded', m.replace(/\.$/, ''), { big: true }); return null; }
+          if (/^\$[\d,.]+ added to /.test(m)) { bpCelebrate('Expense saved', m.replace(/\.$/, ''), {}); return null; }
+          if (/ paid \$[\d,.]+ by check\.$/.test(m)) { bpCelebrate('Check printed', m.replace(/\.$/, ''), {}); return null; }
         }
       } catch (e) {}
       return o.apply(this, arguments);
+    };
+  });
+  /* an order list sent to the supplier, or the materials arriving (portal/matlists.js) */
+  (function hookML(tries) {
+    var M = window.ML;
+    if (!M || typeof M.status !== 'function') { if ((tries || 0) < 40) setTimeout(function () { hookML((tries || 0) + 1); }, 500); return; }
+    if (M.status._bpcel) return;
+    var o = M.status, w = function (jid, st) {
+      var j = jobOf(jid), was = j && j.materials && j.materials.status;
+      var r = o.apply(this, arguments);
+      try {
+        var now = (jobOf(jid) || {}).materials; now = now && now.status;
+        if (now !== was && now === 'sent') bpCelebrate('Order sent', (j && j.name ? j.name + ' · ' : '') + 'marked ordered', {});
+        if (now !== was && now === 'received') bpCelebrate('Materials in', (j && j.name ? j.name + ' · ' : '') + 'ready on site', {});
+      } catch (e) {}
+      return r;
+    };
+    w._bpcel = 1; M.status = w;
+  })();
+  /* an inspection report marked final (portal/inspect.js) */
+  wrap('bpInspStatus', function (o) {
+    return function (st) {
+      var r = o.apply(this, arguments);
+      try { if (st === 'final') bpCelebrate('Report final', 'Ready to share with the customer', {}); } catch (e) {}
+      return r;
     };
   });
   /* the older send boxes (Estimates and Invoices pages) say it in the dialog instead of a toast */

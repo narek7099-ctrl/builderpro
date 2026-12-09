@@ -583,7 +583,9 @@
     };
     Promise.resolve(BP_SB.from('time_entries').insert(row)).then(function (r) {
       if (r && r.error) throw r.error;
-      bpCloseModal(); bpCrewLoad(true).then(function () {
+      bpCloseModal();
+      if (window.bpCelebrate) bpCelebrate('Hours logged', (e.name || 'Crew') + ' · ' + (Math.round(((+h || 0) + (+ot || 0)) * 10) / 10) + ' hrs' + (job ? ' on ' + (job.name || 'the job') : ''), {});
+      bpCrewLoad(true).then(function () {
         if (window._bpCurView === 'employees') render();
         /* the project budget's labor line has just moved */
         if (document.getElementById('bpx-pj-budget') && window.bpProjBudgetRender) bpProjBudgetRender();
