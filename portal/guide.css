@@ -105,3 +105,23 @@
 @top.bpx-dark .pjg-m:focus-visible { outline-color: #E8ECF3 !important }
 @media (prefers-reduced-motion: reduce) { @top .pjg-sh .bp-sheet-card { animation: none !important; transition: none !important } }
 @media (max-width: 370px) { @top .pjg-chev { display: none !important } @top .pjg-mgo { padding: 0 13px !important } @top .pjg.pjg-mini { gap: 6px !important } }
+
+/* Computers (2026-12-10, "do the same on desktop"): the same slim bar, "All steps" instead of the arrow,
+   and the checklist opens as a window in the middle of the screen */
+@top .pjg-all { display: none !important }
+@dk .pjg.pjg-mini { padding: 10px 12px 10px 14px !important; gap: 12px !important }
+@dk .pjg-chev { display: none !important }
+@dk .pjg-all { flex: none !important; display: inline-flex !important; align-items: center !important; gap: 2px !important; padding: 0 4px 0 10px !important; font-size: 13.5px !important; font-weight: 650 !important; color: #5B6B82 !important }
+@dk .pjg-all .ms { font-size: 20px !important }
+@dk .pjg-m:hover .pjg-all { color: #1F2125 !important }
+@dk .pjg-mgo:hover { filter: brightness(.95) !important }
+@dk .pjg-sh { align-items: center !important; justify-content: center !important; padding: 24px !important }
+@dk .pjg-sh .bp-sheet-card { width: min(620px, 100%) !important; max-height: min(86vh, 820px) !important; border-radius: 22px !important; padding: 8px 22px 22px !important; box-shadow: 0 24px 60px rgba(16,18,19,.28) !important; animation: pjgIn .2s cubic-bezier(.2,.8,.2,1) both !important }
+@dk .pjg-sh .bp-sheet-grab { display: none !important }
+@dk .pjg-in .pjg-h { margin: 0 -22px 4px !important; padding: 14px 22px 8px !important; top: -8px !important }
+@dk .pjg-sh.out .bp-sheet-card { transform: scale(.97) !important; opacity: 0 !important; transition: transform .16s ease-in, opacity .16s ease-in !important }
+@dk .pjg-x:hover { background: #E4E9F0 !important }
+@top.bpx-dark .pjg-m:hover .pjg-all { color: #E8ECF3 !important }
+@top.bpx-dark .pjg-all { color: #9AA5B5 !important }
+@keyframes pjgIn { 0% { transform: scale(.96); opacity: 0 } 100% { transform: none; opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { @dk .pjg-sh .bp-sheet-card { animation: none !important } }
