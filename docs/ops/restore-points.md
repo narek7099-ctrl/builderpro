@@ -664,3 +664,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-09 Find a Pro California licensed contractors: restore to 024d9ed
 - 2026-12-10 Project guide slim bar + sheet on phones: restore to 3442bec
 - 2026-12-10 Project guide slim bar on computers: restore to bb5a072
+- 2026-12-10 Website becomes the contractor search (site/market.html): restore to 3112c47
