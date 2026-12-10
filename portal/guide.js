@@ -142,9 +142,10 @@
       + head + todayLine + bar + list;
   }
 
-  /* Phones (2026-12-10, owner: "takes up a lot of space, try something different"): one slim bar
-     with a progress ring, the stage and the next step, and that step's button. Tapping the bar
-     opens the whole checklist as a bottom sheet over the project. */
+  /* 2026-12-10, owner: "takes up a lot of space, try something different" (phones), then "do the
+     same on desktop": one slim bar with a progress ring, the stage and the next step, and that
+     step's button. Tapping it opens the whole checklist: a bottom sheet on a phone, a window
+     in the middle of the screen on a computer. */
   function mini(j) {
     var S = steps(j), next = S.filter(function (s) { return !s.ok; })[0], d = S.filter(function (s) { return s.ok; }).length;
     var pct = S.length ? Math.round(d / S.length * 100) : 0, idj = ea(j.id);
@@ -161,9 +162,9 @@
     return '<button type="button" class="pjg-m" onclick="bpGuideSheet(\'' + idj + '\')" aria-haspopup="dialog" aria-label="Project guide: ' + d + ' of ' + S.length + ' steps done. ' + (next ? 'Next: ' + esc(next.t) : 'Every step done') + '. Open the checklist">'
       + '<span class="pjg-ring' + (next ? '' : ' full') + '" style="--p:' + pct + '"><span>' + (next ? d + '<small>/' + S.length + '</small>' : '<span class="ms">check</span>') + '</span></span>'
       + '<span class="pjg-mt"><small>' + (next ? esc(st[1]) + ' · next step' + extra : 'Project guide') + '</small><b>' + (next ? esc(next.t) : 'Every step done') + '</b></span>'
+      + '<span class="pjg-all" aria-hidden="true">All steps<span class="ms">chevron_right</span></span>'
       + '<span class="ms pjg-chev" aria-hidden="true">expand_less</span></button>' + go;
   }
-  function phone() { var x = $('bpx'); return !!(x && x.classList.contains('bp-m')); }
   function sheetDraw(j) {
     var el = $('pjgSheet');
     if (!j) { if (el) el.remove(); return; }
@@ -194,10 +195,9 @@
     lookSigned(j);
     var box = h.querySelector(':scope > .pjg');
     if (!box) { box = document.createElement('section'); box.setAttribute('aria-label', 'Project guide'); h.insertBefore(box, h.firstChild); }
-    var m = phone();
-    box.className = 'pjg' + (m ? ' pjg-mini' : '');
-    box.innerHTML = m ? mini(j) : html(j);
-    sheetDraw(m && G.sheet === id ? j : null);
+    box.className = 'pjg pjg-mini';
+    box.innerHTML = mini(j);
+    sheetDraw(G.sheet === id ? j : null);
   }
   G.draw = draw;
   function save() { if (window.bpJobsSet) bpJobsSet(jobs()); }
