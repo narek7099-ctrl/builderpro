@@ -1,6 +1,6 @@
 // pros — Find a Pro: homeowners search BuilderPro contractors and ask for a quote.
 //
-//   { op:"search", q?, loc? }   -> { ok, pros:[{ id, name, trade, services[], about, city, state, area,
+//   { op:"search", q?, loc?, many? }   -> { ok, pros:[{ id, name, trade, services[], about, city, state, area,
 //                                                 phone, website, logo, color, match }] }
 //        q    what they need ("roof leak", "kitchen remodel", "plumber")
 //        loc  a 5-digit ZIP or a city. ZIP: same ZIP = "area", same first three
@@ -9,7 +9,8 @@
 //        licensed:[{ id:"ca:<license>", name, trade, city, state, phone, match, unclaimed:true, license, since,
 //                    expires, workers, bonded, check }]  California licensed contractors near loc who aren't on
 //             BuilderPro yet (public.ca_licenses, the CSLB's list), longest licensed first. Members carry caLicense
-//             when their account is connected to a California license.
+//             when their account is connected to a California license. many:true (the website,
+//             site/market.html) returns up to 48 licensed contractors instead of 24.
 //   { op:"pro", id }            -> { ok, pro:{ ...the search fields, photos[], yelp:{rating,count,url,reviews[]},
 //                                                 builderpro:{rating,count,reviews[]} } }
 //        one listing in full. Yelp is read live when what we have is over a
@@ -180,19 +181,19 @@ const caPhone = (d: string) => /^\d{10}$/.test(d) ? `(${d.slice(0, 3)}) ${d.slic
 const CA_D: Record<string, string> = { D28: "Doors & gates", D35: "Pool & spa service", D49: "Tree service", D52: "Window coverings", D12: "Synthetic products", D06: "Concrete work", D63: "Construction clean-up" };
 const caTrade = (cls: string[]) => [...new Set((cls ?? []).map((c) => CA_LABEL[c] ?? CA_D[c] ?? "").filter(Boolean))];
 const CA_LIVE = "status=in.(CLEAR,ACTIVE)";   // the board's word for a license in good standing
-async function caSearch(q: string, loc: string): Promise<Pro[]> {
+async function caSearch(q: string, loc: string, lim = 24): Promise<Pro[]> {
   const want = caWant(q);
   if (!want.length || !loc) return [];
   const sel = "select=lic,name,dba,city,zip,phone,classes,issued,expires,wc,bonded";
   const today = new Date().toISOString().slice(0, 10);
-  const base = `ca_licenses?user_id=is.null&${CA_LIVE}&expires=gte.${today}&classes=ov.{${want.map((c) => `"${c}"`).join(",")}}&${sel}&order=issued.asc.nullslast&limit=24`;
+  const base = `ca_licenses?user_id=is.null&${CA_LIVE}&expires=gte.${today}&classes=ov.{${want.map((c) => `"${c}"`).join(",")}}&${sel}&order=issued.asc.nullslast&limit=${lim}`;
   const get = (f: string) => rest(`${base}&${f}`).then((r) => r.ok ? r.json() : []).catch(() => []);
   let rows: Pro[] = [], m = "area";
   if (/^\d{5}$/.test(loc)) {
     rows = await get(`zip=eq.${loc}`);
-    if (rows.length < 8) {
+    if (rows.length < Math.round(lim / 3)) {
       const near: Pro[] = await get(`zip=like.${loc.slice(0, 3)}*&zip=neq.${loc}`);
-      rows = [...rows.map((r) => ({ ...r, m: "area" })), ...near.map((r) => ({ ...r, m: "nearby" }))].slice(0, 24);
+      rows = [...rows.map((r) => ({ ...r, m: "area" })), ...near.map((r) => ({ ...r, m: "nearby" }))].slice(0, lim);
     }
   } else {
     const city = loc.replace(/,?\s+[a-z]{2}$/i, "").trim();
@@ -395,7 +396,7 @@ async function extras(owner: string): Promise<{ calc: string; book: string; chat
 async function search(b: Pro, req: Request) {
   if (!(await take("pros-search", clientIp(req), 120, 600))) return json({ ok: false, error: "Too many searches. Try again in a few minutes." }, 429);
   const q = clean(b.q, 80), loc = clean(b.loc, 60);
-  const [r, ca] = await Promise.all([rest(`bp_directory?listed=eq.true&select=${COLS},user_id&order=updated_at.desc&limit=1000`), caSearch(q, loc)]);
+  const [r, ca] = await Promise.all([rest(`bp_directory?listed=eq.true&select=${COLS},user_id&order=updated_at.desc&limit=1000`), caSearch(q, loc, b.many === true ? 48 : 24)]);
   if (!r.ok) return json({ ok: false, error: "Search isn't available right now." }, 502);
   const rows: Pro[] = await r.json();
   const groups = stems(q);

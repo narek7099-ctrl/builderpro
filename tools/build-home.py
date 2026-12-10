@@ -67,7 +67,17 @@ def build():
     # Coming soon (2026-11-29): while site/COMING_SOON exists, the homepage is
     # site/coming-soon.html (customer and sign-in links still go on to the app),
     # and the full homepage is kept at /preview.html, out of search results.
-    if os.path.exists(os.path.join(ROOT, 'site', 'COMING_SOON')):
+    # The website (2026-12-10): homeowners search for contractors on site/market.html, which is now the
+    # homepage. The contractor homepage is kept at /preview.html (noindex) as before.
+    market = os.path.join(ROOT, 'site', 'market.html')
+    if os.path.exists(market):
+        full = s.replace('<head>\n', '<head>\n<meta name="robots" content="noindex">\n', 1)
+        io.open(os.path.join(ROOT, 'preview.html'), 'w', encoding='utf-8').write(full)
+        page = io.open(market, encoding='utf-8').read()
+        assert '<head>\n' in page and "BP_ANON = '__ANON__'" in page
+        s = page.replace('<head>\n', '<head>\n' + FORWARD, 1).replace("BP_ANON = '__ANON__'", "BP_ANON = '%s'" % anon, 1)
+        print('index.html: the contractor search (site/market.html); contractor homepage kept at preview.html')
+    elif os.path.exists(os.path.join(ROOT, 'site', 'COMING_SOON')):
         full = s.replace('<head>\n', '<head>\n<meta name="robots" content="noindex">\n', 1)
         io.open(os.path.join(ROOT, 'preview.html'), 'w', encoding='utf-8').write(full)
         soon = io.open(os.path.join(ROOT, 'site', 'coming-soon.html'), encoding='utf-8').read()
