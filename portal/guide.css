@@ -60,3 +60,48 @@
 @top.bpx-dark .pjg-s { border-color: #2A2D32 !important }
 @top.bpx-dark .pjg-b:not(.pri):not(.ghost) { background: #24272B !important; border-color: #34383E !important; color: #E8ECF3 !important }
 @media (prefers-reduced-motion: reduce) { @top .pjg-ck.on { animation: none !important } }
+
+/* Phones (2026-12-10): one slim bar (ring, stage, next step, its button); the full checklist opens as a bottom sheet */
+@top .pjg.pjg-mini { display: flex !important; align-items: center !important; gap: 8px !important; margin: 0 0 12px !important; padding: 8px 8px 8px 10px !important; border-radius: 18px !important }
+@top .pjg-m { all: unset; box-sizing: border-box !important; cursor: pointer !important; flex: 1 !important; min-width: 0 !important; display: flex !important; align-items: center !important; gap: 11px !important; min-height: 48px !important; -webkit-tap-highlight-color: transparent !important }
+@top .pjg-m:focus-visible { outline: 2px solid #1F2125 !important; outline-offset: 3px !important; border-radius: 12px !important }
+@top .pjg-ring { flex: none !important; position: relative !important; display: grid !important; place-items: center !important; width: 44px !important; height: 44px !important; border-radius: 50% !important; background: conic-gradient(#16C79A calc(var(--p) * 1%), #E4E9F0 0) !important }
+@top .pjg-ring::before { content: "" !important; position: absolute !important; inset: 4px !important; border-radius: 50% !important; background: #FFFFFF !important }
+@top .pjg-ring > span { position: relative !important; font-size: 14px !important; font-weight: 750 !important; color: #1F2125 !important; letter-spacing: -.02em !important; line-height: 1 !important }
+@top .pjg-ring small { font-size: 10.5px !important; font-weight: 650 !important; color: #5B6B82 !important }
+@top .pjg-ring.full::before { background: #16C79A !important; inset: 0 !important }
+@top .pjg-ring.full .ms { font-size: 22px !important; font-weight: 700 !important; color: #1F2125 !important }
+@top .pjg-mt { flex: 1 !important; min-width: 0 !important; display: flex !important; flex-direction: column !important; gap: 1px !important }
+@top .pjg-mt small { font-size: 12px !important; font-weight: 650 !important; color: #5B6B82 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important }
+@top .pjg-mt b { font-size: 15.5px !important; font-weight: 700 !important; color: #1F2125 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important }
+@top .pjg-chev { flex: none !important; font-size: 22px !important; color: #8A94A3 !important }
+@top .pjg-mgo { all: unset; box-sizing: border-box !important; cursor: pointer !important; flex: none !important; display: inline-flex !important; align-items: center !important; height: 40px !important; padding: 0 16px !important; border-radius: 999px !important; background: #16C79A !important; color: #1F2125 !important; font-size: 14.5px !important; font-weight: 700 !important; white-space: nowrap !important }
+@top .pjg-mgo:active, @top .pjg-m:active .pjg-ring { transform: scale(.96) !important }
+
+/* the sheet */
+@top .pjg-sh { z-index: 3200 !important }
+@top .pjg-sh .bp-sheet-card { max-height: 86dvh !important; padding: 6px 16px calc(20px + env(safe-area-inset-bottom)) !important; overscroll-behavior: contain !important; background: #FFFFFF !important }
+@top .pjg-sh.out .bp-sheet-card { transform: translateY(100%) !important; transition: transform .18s ease-in !important }
+@top .pjg-sh.out .bp-sheet-bg { opacity: 0 !important; transition: opacity .18s !important }
+@top .pjg.pjg-in { margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important }
+@top .pjg-in .pjg-h { align-items: center !important; position: sticky !important; top: -6px !important; z-index: 1 !important; margin: 0 -16px 4px !important; padding: 6px 16px 8px !important; background: inherit !important }
+@top .pjg-sh .pjg-in .pjg-h { background: #FFFFFF !important }
+@top .pjg-in .pjg-h > div { display: flex !important; flex-direction: column !important; gap: 2px !important }
+@top .pjg-in .pjg-h b { font-size: 20px !important; letter-spacing: -.02em !important }
+@top .pjg-x { all: unset; box-sizing: border-box !important; cursor: pointer !important; flex: none !important; display: grid !important; place-items: center !important; width: 36px !important; height: 36px !important; border-radius: 50% !important; background: #F1F4F8 !important; color: #5B6B82 !important; font-size: 22px !important; line-height: 1 !important }
+@top .pjg-in .pjg-stages { margin-top: 10px !important }
+@top .pjg-in .pjg-next.done { margin-bottom: 4px !important }
+
+@top.bpx-dark .pjg.pjg-mini { background: #1D1F23 !important }
+@top.bpx-dark .pjg-ring { background: conic-gradient(#16C79A calc(var(--p) * 1%), #34383E 0) !important }
+@top.bpx-dark .pjg-ring::before { background: #1D1F23 !important }
+@top.bpx-dark .pjg-ring.full::before { background: #16C79A !important }
+@top.bpx-dark :is(.pjg-ring > span, .pjg-mt b) { color: #E8ECF3 !important }
+@top.bpx-dark .pjg-ring.full .ms { color: #1F2125 !important }
+@top.bpx-dark :is(.pjg-mt small, .pjg-ring small) { color: #9AA5B5 !important }
+@top.bpx-dark :is(.pjg-sh .bp-sheet-card, .pjg-sh .pjg-in .pjg-h) { background: #191B1E !important }
+@top.bpx-dark .pjg-x { background: #24272B !important; color: #C9D1DE !important }
+@top.bpx-dark .pjg-stb { background: #34383E !important }
+@top.bpx-dark .pjg-m:focus-visible { outline-color: #E8ECF3 !important }
+@media (prefers-reduced-motion: reduce) { @top .pjg-sh .bp-sheet-card { animation: none !important; transition: none !important } }
+@media (max-width: 370px) { @top .pjg-chev { display: none !important } @top .pjg-mgo { padding: 0 13px !important } @top .pjg.pjg-mini { gap: 6px !important } }

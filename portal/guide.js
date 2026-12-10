@@ -100,7 +100,7 @@
   }
 
   var STAGES = [['plan', 'Plan', 'event_note'], ['build', 'Build', 'construction'], ['finish', 'Finish', 'flag']];
-  function html(j) {
+  function html(j, inSheet) {
     var S = steps(j), by = {};
     STAGES.forEach(function (st) { by[st[0]] = S.filter(function (s) { return s.stage === st[0]; }); });
     var cur = (STAGES.filter(function (st) { return by[st[0]].some(function (s) { return !s.ok; }); })[0] || STAGES[2])[0];
@@ -135,28 +135,101 @@
       if (s.skipped) btns += '<button type="button" class="pjg-b ghost" onclick="bpGuideSkip(\'' + ea(j.id) + '\',\'' + ea(s.key) + '\')">Undo</button>';
       return '<div class="pjg-s' + (s.ok ? ' ok' : '') + (isNext ? ' next' : '') + '">' + check + '<div class="pjg-st2"><b>' + esc(s.t) + '</b><span>' + esc(s.skipped ? (s.skipT || 'Skipped') : s.hint) + '</span></div>' + (btns ? '<div class="pjg-bs">' + btns + '</div>' : '') + '</div>';
     }).join('') + '</div>';
-    return '<div class="pjg-h"><b>Project guide</b><span>' + (allDone ? 'All three stages done' : 'Stage ' + (STAGES.map(function (x) { return x[0]; }).indexOf(cur) + 1) + ' of 3 · ' + (STAGES.filter(function (x) { return x[0] === cur; })[0] || [])[1]) + '</span></div>'
+    var sub = allDone ? 'All three stages done' : 'Stage ' + (STAGES.map(function (x) { return x[0]; }).indexOf(cur) + 1) + ' of 3 · ' + (STAGES.filter(function (x) { return x[0] === cur; })[0] || [])[1];
+    if (inSheet) return '<div class="pjg-h"><div><b>Project guide</b><span>' + sub + '</span></div><button type="button" class="pjg-x" onclick="bpGuideSheetClose()" aria-label="Close">×</button></div>'
+      + (allDone ? head : '') + todayLine + bar + list;
+    return '<div class="pjg-h"><b>Project guide</b><span>' + sub + '</span></div>'
       + head + todayLine + bar + list;
+  }
+
+  /* Phones (2026-12-10, owner: "takes up a lot of space, try something different"): one slim bar
+     with a progress ring, the stage and the next step, and that step's button. Tapping the bar
+     opens the whole checklist as a bottom sheet over the project. */
+  function mini(j) {
+    var S = steps(j), next = S.filter(function (s) { return !s.ok; })[0], d = S.filter(function (s) { return s.ok; }).length;
+    var pct = S.length ? Math.round(d / S.length * 100) : 0, idj = ea(j.id);
+    var st = next ? (STAGES.filter(function (x) { return x[0] === next.stage; })[0] || STAGES[0]) : STAGES[2];
+    var extra = '';
+    if (next && next.stage === 'build' && j.status !== 'done') {
+      var pr = window.bpPlan && bpPlan.progress ? bpPlan.progress(j) : null;
+      if ((j.sched && (j.sched.dates || []).indexOf(iso()) >= 0)) extra = ' · crew on site today';
+      if (pr && pr.late && pr.late.length) extra += ' · ' + pr.late.length + ' behind';
+    }
+    var go = !next ? '' : next.act && !next.phase
+      ? '<button type="button" class="pjg-mgo" onclick="bpGuideDo(\'' + idj + '\',\'' + ea(next.key) + '\')">' + esc(next.go || 'Do it') + '</button>'
+      : '<button type="button" class="pjg-mgo" onclick="bpGuideTick(\'' + idj + '\',\'' + ea(next.key) + '\')">Done</button>';
+    return '<button type="button" class="pjg-m" onclick="bpGuideSheet(\'' + idj + '\')" aria-haspopup="dialog" aria-label="Project guide: ' + d + ' of ' + S.length + ' steps done. ' + (next ? 'Next: ' + esc(next.t) : 'Every step done') + '. Open the checklist">'
+      + '<span class="pjg-ring' + (next ? '' : ' full') + '" style="--p:' + pct + '"><span>' + (next ? d + '<small>/' + S.length + '</small>' : '<span class="ms">check</span>') + '</span></span>'
+      + '<span class="pjg-mt"><small>' + (next ? esc(st[1]) + ' · next step' + extra : 'Project guide') + '</small><b>' + (next ? esc(next.t) : 'Every step done') + '</b></span>'
+      + '<span class="ms pjg-chev" aria-hidden="true">expand_less</span></button>' + go;
+  }
+  function phone() { var x = $('bpx'); return !!(x && x.classList.contains('bp-m')); }
+  function sheetDraw(j) {
+    var el = $('pjgSheet');
+    if (!j) { if (el) el.remove(); return; }
+    var top = 0;
+    if (!el) {
+      el = document.createElement('div'); el.id = 'pjgSheet'; el.className = 'bp-sheet pjg-sh';
+      el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Project guide');
+      el.innerHTML = '<div class="bp-sheet-bg" onclick="bpGuideSheetClose()"></div><div class="bp-sheet-card"><i class="bp-sheet-grab"></i><section class="pjg pjg-in"></section></div>';
+      ($('bpx') || document.body).appendChild(el);
+      drag(el.querySelector('.bp-sheet-card'));
+      setTimeout(function () { var x = el.querySelector('.pjg-x'); if (x) try { x.focus({ preventScroll: true }); } catch (e) {} }, 60);
+    } else top = el.querySelector('.bp-sheet-card').scrollTop;
+    el.querySelector('.pjg-in').innerHTML = html(j, true);
+    el.querySelector('.bp-sheet-card').scrollTop = top;
+  }
+  /* pull the sheet down to close it */
+  function drag(card) {
+    var y0 = null, dy = 0;
+    card.addEventListener('touchstart', function (e) { if (card.scrollTop > 0) { y0 = null; return; } y0 = e.touches[0].clientY; dy = 0; card.style.transition = 'none'; }, { passive: true });
+    card.addEventListener('touchmove', function (e) { if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); if (dy > 0) card.style.transform = 'translateY(' + dy + 'px)'; }, { passive: true });
+    card.addEventListener('touchend', function () { if (y0 == null) return; y0 = null; card.style.transition = 'transform .2s ease'; if (dy > 90) { window.bpGuideSheetClose(); } else card.style.transform = ''; });
   }
 
   function host() { return document.querySelector('.bpx-modal [data-pj-pane="details"]'); }
   function draw() {
-    var h = host(), id = window._bpProjId; if (!h || !id || crew()) return;
-    var j = job(id); if (!j || j.status === 'quote') { var old = h.querySelector('.pjg'); if (old) old.remove(); return; }
+    var h = host(), id = window._bpProjId; if (!h || !id || crew()) { sheetDraw(null); return; }
+    var j = job(id); if (!j || j.status === 'quote') { var old = h.querySelector('.pjg'); if (old) old.remove(); sheetDraw(null); return; }
     lookSigned(j);
     var box = h.querySelector(':scope > .pjg');
-    if (!box) { box = document.createElement('section'); box.className = 'pjg'; box.setAttribute('aria-label', 'Project guide'); h.insertBefore(box, h.firstChild); }
-    box.innerHTML = html(j);
+    if (!box) { box = document.createElement('section'); box.setAttribute('aria-label', 'Project guide'); h.insertBefore(box, h.firstChild); }
+    var m = phone();
+    box.className = 'pjg' + (m ? ' pjg-mini' : '');
+    box.innerHTML = m ? mini(j) : html(j);
+    sheetDraw(m && G.sheet === id ? j : null);
   }
   G.draw = draw;
   function save() { if (window.bpJobsSet) bpJobsSet(jobs()); }
 
   window.bpGuideStage = function (id, st) { G.open[id] = st; draw(); };
+  window.bpGuideSheet = function (id) { G.sheet = id; draw(); };
+  window.bpGuideSheetClose = function () {
+    G.sheet = null; var el = $('pjgSheet'); if (!el) return;
+    var c = el.querySelector('.bp-sheet-card'); el.classList.add('out');
+    setTimeout(function () { if (!G.sheet) sheetDraw(null); }, 180);
+    var b = document.querySelector('.pjg-mini .pjg-m'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {}
+  };
+  /* while the sheet is open it owns Esc (closes just the sheet, not the project) and Tab (stays inside it);
+     on window, so it runs before the project page's own keys */
+  window.addEventListener('keydown', function (e) {
+    var el = $('pjgSheet'); if (!el || !G.sheet) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); window.bpGuideSheetClose(); return; }
+    if (e.key !== 'Tab') return;
+    e.stopImmediatePropagation();
+    var f = Array.prototype.filter.call(el.querySelectorAll('button:not([disabled]),a[href]'), function (x) { return x.offsetParent !== null && x.getAttribute('tabindex') !== '-1'; });
+    if (!f.length) return;
+    var a = f[0], z = f[f.length - 1];
+    if (!el.contains(document.activeElement)) { e.preventDefault(); a.focus(); }
+    else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  }, true);
   window.bpGuideDo = function (id, key) {
     var j = job(id); if (!j) return;
     var s = steps(j).filter(function (x) { return x.key === key; })[0]; if (!s) return;
     if (s.phase) return window.bpGuideTick(id, key);
     if (!s.act) return window.bpGuideTick(id, key);
+    if (G.sheet) { G.sheet = null; sheetDraw(null); }
     try { s.act(); } catch (e) {}
     /* the tab it opened: scroll it into view on a phone */
     setTimeout(function () { var p = document.querySelector('.bpx-modal [data-pj-pane]:not([hidden])'); if (p && p.scrollIntoView) try { p.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} }, 60);
@@ -194,7 +267,7 @@
   try {
     new MutationObserver(function () {
       if (R) return;
-      R = requestAnimationFrame(function () { R = 0; var h = host(); if (h && !h.querySelector(':scope > .pjg')) draw(); });
+      R = requestAnimationFrame(function () { R = 0; var h = host(); if (h && !h.querySelector(':scope > .pjg')) draw(); else if (!h && $('pjgSheet')) { G.sheet = null; sheetDraw(null); } });
     }).observe(document.documentElement, { childList: true, subtree: true });
   } catch (e) {}
 })();
