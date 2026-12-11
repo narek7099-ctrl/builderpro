@@ -17,7 +17,7 @@ homepage is the same page without the app:
 Never edit index.html by hand; edit app.html (or site/*) and run:
     python3 site/assemble.py      (which runs this, then tools/seo.py)
 """
-import io, os, re
+import io, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'app.html')
@@ -76,6 +76,18 @@ def build():
         page = io.open(market, encoding='utf-8').read()
         assert '<head>\n' in page and "BP_ANON = '__ANON__'" in page
         s = page.replace('<head>\n', '<head>\n' + FORWARD, 1).replace("BP_ANON = '__ANON__'", "BP_ANON = '%s'" % anon, 1)
+        # photo and video slots (2026-12-11): every file in assets/market/media/ fills the slot named
+        # after it (trade-roofing.jpg -> 'trade-roofing'; home-film.poster.jpg -> 'home-film.poster')
+        mdir = os.path.join(ROOT, 'assets', 'market', 'media')
+        got = {}
+        if os.path.isdir(mdir):
+            for f in sorted(os.listdir(mdir)):
+                stem, ext = os.path.splitext(f)
+                if ext.lower() in ('.jpg', '.jpeg', '.png', '.webp', '.avif', '.mp4', '.webm', '.mov') and re.match(r'^[a-z0-9.-]+$', stem):
+                    got[stem] = '/assets/market/media/' + f
+        assert 'var MEDIA = {}/*media*/;' in s
+        s = s.replace('var MEDIA = {}/*media*/;', 'var MEDIA = %s;' % json.dumps(got, separators=(',', ':')), 1)
+        print('website photo/video slots filled: %d' % len(got))
         print('index.html: the contractor search (site/market.html); contractor homepage kept at preview.html')
     elif os.path.exists(os.path.join(ROOT, 'site', 'COMING_SOON')):
         full = s.replace('<head>\n', '<head>\n<meta name="robots" content="noindex">\n', 1)

@@ -140,6 +140,7 @@ const COLS = "id,name,trade,services,about,city,state,zips,area,phone,website,lo
 const pub = (p: Pro, m: string) => ({
   id: p.id, name: p.name, trade: p.trade, services: services(p.services), about: p.about,
   city: p.city, state: p.state, area: p.area, phone: p.phone,
+  zip: /^\d{5}$/.test(String((p.zips ?? [])[0] ?? "")) ? String(p.zips[0]) : "", // the first ZIP they work in: the website map pins them there
   website: p.website ? (/^https?:\/\//i.test(p.website) ? p.website : "https://" + p.website) : "",
   logo: p.logo, color: p.color, match: m, ...summary(p),
   sample: !!p.sample, // a test company with written-by-us reviews: the page labels it
@@ -203,6 +204,7 @@ async function caSearch(q: string, loc: string, lim = 24): Promise<Pro[]> {
   return rows.map((r) => ({
     id: "ca:" + r.lic, name: caTitle(r.name), trade: caTrade(r.classes).slice(0, 2).join(" · ") || "Licensed contractor",
     city: caTitle(r.city), state: "CA", phone: caPhone(String(r.phone || "")), match: r.m ?? m, unclaimed: true,
+    zip: String(r.zip || "").slice(0, 5), // the website map pins them at the ZIP's middle, never a street address
     license: String(r.lic), since: r.issued ? String(r.issued).slice(0, 4) : "", expires: r.expires ?? "",
     workers: r.wc === "insured", bonded: !!r.bonded,
     check: `https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=${encodeURIComponent(r.lic)}`,
