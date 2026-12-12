@@ -122,6 +122,7 @@ print('assembled:', len(html), 'bytes, version', VER)
 
 # the homepage is app.html without the app, then the search and sharing tags
 import runpy
+runpy.run_path(str(ROOT / 'tools' / 'build-pages.py'), run_name='__main__')   # contractor + city pages, and the homepage's city links
 runpy.run_path(str(ROOT / 'tools' / 'build-home.py'), run_name='__main__')
 runpy.run_path(str(ROOT / 'tools' / 'seo.py'), run_name='__main__')
 runpy.run_path(str(ROOT / 'tools' / 'coming_soon.py'), run_name='__main__')

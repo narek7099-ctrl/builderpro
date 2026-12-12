@@ -42,11 +42,18 @@
   Homeowners search, compare and ask for quotes here; the work happens in the pros function:
     search  { op:"search", q, loc, many:true } -> BuilderPro members + California licensed contractors
     pro     { op:"pro", id }                   -> one member's listing (photos, reviews, services)
-    request { op:"request", id, ... }          -> a quote request (needs a free homeowner account)
+    request { op:"request", id, ... }          -> a quote request: name + phone, no account needed (2026-12-12)
     report  { op:"report", id, reason }        -> report a listing
   Accounts are the same homeowner accounts as My projects (homeowner-signup, bp_role = homeowner), and the
   sign-in is shared with the app (same Supabase storage key), so My projects opens signed in.
-  Saved pros live in homeowner_saves (one row per homeowner, only they can read or change it).
+  Saved pros live in this browser (localStorage bpm_saved) and, once someone has an account, in homeowner_saves
+  (one row per homeowner, only they can read or change it). No account is ever needed to search, call, save or
+  ask for quotes (owner, 2026-12-12: "emphasize how we don't require account creation ... so they don't get
+  annoyed like they do on angi"); an account is optional, for My projects and saved pros on every device.
+
+  Traffic (2026-12-12): T() records visits, searches, profile views, phone/website taps, quote requests, saves
+  and contractor clicks through the market_track RPC (public.market_events; no IPs, no names, no numbers).
+  Command Center > Website shows them. Off on localhost and in automated browsers unless the address has ?track=1.
 
   Addresses: /?s=roofing&near=91502 (results), &id=<listing> (a profile), /?view=saved.
   Never ?pro=, #pros or #my here: the forwarder sends those on to the app.
@@ -152,7 +159,7 @@ body.rs .top,body.pfv .top{background:var(--card);box-shadow:0 1px 0 var(--line2
 .t3{--ta:#E5EFE7;--tc:#3E7A4F}.t4{--ta:#E9EDF2;--tc:#4A5361}.t5{--ta:#DFF1EE;--tc:#1F6F5E}
 
 /* ---------- home ---------- */
-.home{display:flex;flex-direction:column;align-items:center;text-align:center;padding:min(15vh,150px) 24px 0;min-height:calc(100vh - var(--top) - 120px)}
+.home{display:flex;flex-direction:column;align-items:center;text-align:center;padding:min(13vh,130px) 24px 40px}
 .logo{display:flex;align-items:center;gap:14px;margin-bottom:30px}
 .logo img{width:58px;height:58px}
 .logo b{font-size:clamp(40px,6vw,58px);font-weight:750;letter-spacing:-.045em;line-height:1}
@@ -179,13 +186,13 @@ body.rs .top,body.pfv .top{background:var(--card);box-shadow:0 1px 0 var(--line2
 .trades{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .trade{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;border-radius:var(--r);background:var(--card);overflow:hidden;border:1px solid var(--line2);transition:box-shadow .15s}
 .trade:hover{box-shadow:var(--sh2)}
-.trade .md{aspect-ratio:16/10}
+.trade .md{aspect-ratio:16/9}
 .trade div:last-child{padding:10px 12px 12px}
 .trade b{display:block;font-size:15px;font-weight:650}
 .trade span{display:block;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .feat{display:flex;flex-direction:column;border-radius:var(--r);background:var(--card);border:1px solid var(--line2);overflow:hidden}
-.feat .md{aspect-ratio:2/1}
+.feat .md{aspect-ratio:5/2}
 .feat>div:last-child{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .feat small{font-size:13px;font-weight:650;color:var(--mint-d)}
 .feat.c small{color:var(--blue)}
@@ -193,8 +200,6 @@ body.rs .top,body.pfv .top{background:var(--card);box-shadow:0 1px 0 var(--line2
 .feat p{margin:0;color:var(--mut);font-size:15px;flex:1}
 .feat .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 footer.ft{margin-top:56px;background:var(--card);border-top:1px solid var(--line2);color:var(--mut);font-size:14px}
-.ft .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
-.ft nav{display:flex;flex-wrap:wrap;gap:6px 20px}
 .ft a{text-decoration:none}
 .ft a:hover{color:var(--ink)}
 body.rs footer.ft{display:none}
@@ -391,6 +396,35 @@ body.rs footer.ft{display:none}
 .sheet-s .sq-go{order:2}
 .sheet-s .btn{margin-top:14px}
 
+/* ---------- no account needed ---------- */
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink2);font-weight:550}
+.trust li{display:inline-flex;align-items:center;gap:6px}
+.trust .ms{font-size:18px;color:var(--mint-d);font-variation-settings:'opsz' 20,'wght' 600,'FILL' 0}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.why>div{padding:22px;border-radius:var(--r);background:var(--card);border:1px solid var(--line2)}
+.why .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--mint-s);color:var(--mint-d);margin-bottom:14px}
+.why .ic .ms{font-size:22px}
+.why h3{margin:0 0 6px;font-size:16.5px;letter-spacing:-.015em}
+.why p{margin:0;font-size:14.5px;color:var(--mut)}
+.pop{columns:4 190px;column-gap:24px;font-size:14.5px;line-height:2.05}
+.pop a{display:block;color:var(--blue);text-decoration:none;font-weight:500;break-inside:avoid}
+.pop a:hover{text-decoration:underline}
+.okline{display:inline-flex;align-items:center;gap:5px;color:var(--mint-d);font-weight:600}
+.okline .ms{font-size:16px}
+.saved-n{position:relative}
+.saved-n i{min-width:18px;height:16px;padding:0 4px;border-radius:8px;background:var(--mint);color:var(--ink);font:700 10.5px/16px var(--sans);font-style:normal;text-align:center}
+.after{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--soft);text-align:left;font-size:14px;color:var(--ink2)}
+.after b{display:block;margin-bottom:2px;color:var(--ink)}
+.after .linkb{font-size:14px}
+/* the footer: a site map */
+.ft-g{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px;padding:36px 0 26px}
+.ft-g b{display:block;color:var(--ink);font-size:14px;margin-bottom:8px}
+.ft-g a{display:block;padding:3px 0}
+.ft-g p{margin:8px 0 0;max-width:280px;line-height:1.5}
+.ft-brand{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:700;font-size:16px}
+.ft-brand img{width:24px;height:24px}
+.ft-b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:16px 0 calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line2);font-size:13px}
+
 /* ---------- smaller screens ---------- */
 @media (max-width:1280px){.trades{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:1100px){.res{grid-template-columns:minmax(0,1fr) minmax(0,38%);gap:28px}.pf-b{grid-template-columns:minmax(0,1fr) 300px;gap:28px}}
@@ -407,6 +441,9 @@ body.rs footer.ft{display:none}
   body.mapon .res-m .maplibregl-ctrl-group{display:none}
   .trades{grid-template-columns:repeat(3,minmax(0,1fr))}
   .duo{grid-template-columns:1fr}
+  .why{grid-template-columns:1fr}
+  .ft-g{grid-template-columns:1fr 1fr}
+  .ft-g>div:first-child{grid-column:1/-1}
   .pf-b{grid-template-columns:1fr}
   .panel{position:static}
   .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;gap:10px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -1px 0 var(--line2)}
@@ -414,6 +451,7 @@ body.rs footer.ft{display:none}
   .mbar b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mbar span{font-size:13px;color:var(--mut)}
   .tl.su{width:40px;padding:0;justify-content:center}
+  .saved-n i{position:absolute;top:3px;right:2px;min-width:16px}
   .tl.su .su-t{display:none}
   .tl.su .su-i{display:inline-block}
   .ov{align-items:flex-end;padding:0}
@@ -432,6 +470,7 @@ body.rs footer.ft{display:none}
   .home .sq-loc input{width:100%}
   .home .sq-go{order:2}
   .quick{margin-top:22px}
+  .trust{flex-direction:column;align-items:center;gap:6px}
   .trades{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .row{grid-template-columns:76px minmax(0,1fr);gap:14px;padding:16px 0}
   .th{width:76px;height:76px;border-radius:10px}
@@ -461,10 +500,13 @@ body.rs footer.ft{display:none}
 <main id="main"></main>
 <footer class="ft">
   <div class="wrap">
-    <span>California · Free for homeowners</span>
-    <nav aria-label="Footer">
-      <a href="/signup.html?utm_source=marketplace-footer">For contractors</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="tel:+18184531111">818-453-1111</a>
-    </nav>
+    <div class="ft-g">
+      <div><span class="ft-brand"><img src="/assets/brand/logo-mark-64.png" alt="" width="24" height="24">BuilderPro</span><p>Find a licensed contractor in California. Free for homeowners, and no account needed.</p></div>
+      <nav aria-label="Homeowners"><b>Homeowners</b><a href="/">Search pros</a><a href="/?view=saved">Saved pros</a><a href="/ca/">Pros by city</a><a href="/app.html#my">My projects</a></nav>
+      <nav aria-label="Contractors"><b>Contractors</b><a href="/contractors.html" data-t="pro_cta">For contractors</a><a href="/contractors-how-it-works.html" data-t="pro_cta">How it works</a><a href="/contractors-pricing.html" data-t="pro_cta">Pricing</a><a href="/app.html">Contractor log in</a></nav>
+      <nav aria-label="Company"><b>BuilderPro</b><a href="mailto:support@builderpro-os.com">Contact us</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="tel:+18184531111">818-453-1111</a></nav>
+    </div>
+    <div class="ft-b"><span>© BuilderPro · California</span><span>License facts come from the California Contractors State License Board's public list.</span></div>
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js"></script>
@@ -478,6 +520,45 @@ try { sb = window.supabase && window.supabase.createClient ? window.supabase.cre
 var $ = function (id) { return document.getElementById(id); };
 var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); };
 var ls = { get: function (k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+/* ---------- traffic: what visitors do, for Command Center > Website and each contractor's own numbers ----------
+   market_track (public.market_events). A random id for this browser (vid) and for this visit (sid); never a
+   name, number or IP. Sent in small batches; off on localhost and in automated browsers unless ?track=1. */
+var T = (function () {
+  var forced = /[?&]track=1\b/.test(location.search);
+  try { if (forced) sessionStorage.setItem('bpm_track', '1'); else forced = sessionStorage.getItem('bpm_track') === '1'; } catch (e) {}
+  var on = forced || (!/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname) && !navigator.webdriver);
+  var rid = function () { var a = ''; for (var i = 0; i < 20; i++) a += 'abcdefghijklmnopqrstuvwxyz0123456789'.charAt(Math.floor(Math.random() * 36)); return a; };
+  var vid = ls.get('bpm_vid'); if (!vid) { vid = rid(); ls.set('bpm_vid', vid); }
+  var sid = ''; try { sid = sessionStorage.getItem('bpm_sid') || ''; if (!sid) { sid = rid(); sessionStorage.setItem('bpm_sid', sid); } } catch (e) { sid = rid(); }
+  var u = new URLSearchParams(location.search), ref = '';
+  try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+  if (ref === location.hostname) ref = '';
+  var src = (u.get('utm_source') || u.get('src') || '').slice(0, 40);
+  var dev = /iPad|Tablet/i.test(navigator.userAgent) ? 'tablet' : /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'phone' : 'desktop';
+  var q = [], timer = 0;
+  function flush() {
+    clearTimeout(timer); timer = 0;
+    if (!q.length || !on) { q = []; return; }
+    var body = JSON.stringify({ e: { v: vid, s: sid, d: dev, src: src, ref: ref, e: q.splice(0, 20) } });
+    try { fetch(BP_URL + '/rest/v1/rpc/market_track', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: BP_ANON, Authorization: 'Bearer ' + BP_ANON }, body: body }).catch(function () {}); } catch (e) {}
+    if (q.length) flush();
+  }
+  addEventListener('pagehide', flush);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); });
+  /* any link or button with data-t="<kind>" (and data-pro) counts itself when clicked */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-t]'); if (!el) return;
+    track(el.getAttribute('data-t'), { pro: el.getAttribute('data-pro') || '' });
+  }, true);
+  function track(k, o) {
+    o = o || {};
+    q.push({ k: k, p: (location.pathname + location.search).slice(0, 200), pro: o.pro || undefined, q: o.q || undefined, near: o.near || undefined, n: o.n != null ? o.n : undefined, pros: o.pros || undefined });
+    if (k === 'call_click' || k === 'website_click' || k === 'quote_sent' || k === 'save' || k === 'share' || k === 'pro_cta' || k === 'pro_signup_click' || k === 'license_click' || q.length >= 10) flush();
+    else if (!timer) timer = setTimeout(flush, 2500);
+  }
+  return track;
+})();
 
 /* what people look for: the word sent to the search, its label, an icon, a line about it */
 var CATS = [
@@ -509,6 +590,8 @@ function stars(n) { var s = ''; for (var i = 1; i <= 5; i++) s += '<span class="
    MEDIA is filled by tools/build-home.py from the files in assets/market/media/ ({slot: url}).
    A slot with no file shows a soft placeholder; /?slots=1 labels each slot with its name. */
 var MEDIA = {};
+/* links to the city pages (/ca/<trade>/<city>/, made by tools/build-pages.py), filled in by build-home */
+var POP = [["/ca/roofers/los-angeles/","Roofers in Los Angeles"],["/ca/plumbers/los-angeles/","Plumbers in Los Angeles"],["/ca/electricians/los-angeles/","Electricians in Los Angeles"],["/ca/hvac/los-angeles/","HVAC contractors in Los Angeles"],["/ca/roofers/san-diego/","Roofers in San Diego"],["/ca/plumbers/san-diego/","Plumbers in San Diego"],["/ca/electricians/san-diego/","Electricians in San Diego"],["/ca/hvac/san-diego/","HVAC contractors in San Diego"],["/ca/roofers/san-jose/","Roofers in San Jose"],["/ca/plumbers/san-jose/","Plumbers in San Jose"],["/ca/electricians/san-jose/","Electricians in San Jose"],["/ca/hvac/san-jose/","HVAC contractors in San Jose"],["/ca/roofers/sacramento/","Roofers in Sacramento"],["/ca/plumbers/sacramento/","Plumbers in Sacramento"],["/ca/electricians/sacramento/","Electricians in Sacramento"],["/ca/hvac/sacramento/","HVAC contractors in Sacramento"],["/ca/roofers/san-francisco/","Roofers in San Francisco"],["/ca/plumbers/san-francisco/","Plumbers in San Francisco"],["/ca/electricians/san-francisco/","Electricians in San Francisco"],["/ca/hvac/san-francisco/","HVAC contractors in San Francisco"],["/ca/roofers/bakersfield/","Roofers in Bakersfield"],["/ca/plumbers/bakersfield/","Plumbers in Bakersfield"],["/ca/electricians/bakersfield/","Electricians in Bakersfield"],["/ca/hvac/bakersfield/","HVAC contractors in Bakersfield"],["/ca/roofers/riverside/","Roofers in Riverside"],["/ca/plumbers/riverside/","Plumbers in Riverside"],["/ca/electricians/riverside/","Electricians in Riverside"],["/ca/hvac/riverside/","HVAC contractors in Riverside"]];
 var SLOTS = { 'project-demo': 'video', 'pros-film': 'video' };
 CATS.forEach(function (c) { SLOTS['trade-' + slug(c[0])] = 'image'; });
 var SHOW_SLOTS = /[?&]slots=1\b/.test(location.search);
@@ -567,10 +650,11 @@ function drawTop() {
     if (narrow()) mid = '<button type="button" class="mini" onclick="BPM.searchSheet()" aria-label="Change search"><span class="ms">search</span><b>' + esc(S.q ? title(S.q) : 'Any pro') + '</b><small><span class="ms">location_on</span>' + esc(S.near || 'Where?') + '</small></button>';
     else mid = searchBox('ts', 'hd');
   }
-  var right = '<a class="tl hide-m" href="/signup.html?utm_source=marketplace-top">For contractors</a>';
+  /* no Sign up button: nobody needs an account here (log in is only for people who made one) */
+  var right = '<a class="tl' + (mid ? ' hide-m' : '') + '" href="/contractors.html" data-t="pro_cta">For contractors</a>'
+    + (S.saved.length ? '<button type="button" class="tl saved-n" onclick="BPM.saved()" aria-label="Saved pros (' + S.saved.length + ')"><span class="ms">favorite</span><span class="hide-m">Saved</span><i>' + S.saved.length + '</i></button>' : '');
   if (S.session) right += '<button type="button" class="av" onclick="BPM.menu(event)" aria-haspopup="menu" aria-expanded="' + !!S.menu + '" aria-label="Your account">' + esc(initials(meta().full_name || (S.session.user.email || '?'))) + '</button>';
-  else right += '<button type="button" class="tl hide-m" onclick="BPM.auth(\'in\')">Log in</button>'
-    + '<button type="button" class="tl pri' + (mid ? ' su' : '') + '" onclick="BPM.auth(\'up\')" aria-label="Sign up or log in"><span class="ms su-i">person</span><span class="su-t">Sign up</span></button>';
+  else right += '<button type="button" class="tl" onclick="BPM.auth(\'in\')" aria-label="Log in"><span class="ms su-i" style="display:inline-block">person</span><span class="hide-m">Log in</span></button>';
   /* the home page has its own big logo, so the bar shows only links (like a search engine's home) */
   var brand = inner ? '<a class="brand" href="/" onclick="return BPM.home(event)" aria-label="BuilderPro home"' + (mid && !narrow() ? ' style="width:calc(var(--lead) - 22px)"' : '') + '><img src="/assets/brand/logo-mark-64.png" alt="" width="30" height="30"><b' + (mid ? ' class="hide-m"' : '') + '>BuilderPro</b></a>' : '';
   $('top').innerHTML = '<div class="page top-in">' + brand + '<div class="top-mid">' + mid + '</div><div class="top-r">' + right + '</div></div>' + (S.menu ? menuHtml() : '');
@@ -581,7 +665,7 @@ function menuHtml() {
   else h += '<a role="menuitem" href="/app.html"><span class="ms">dashboard</span>Your BuilderPro</a>';
   h += '<button type="button" role="menuitem" onclick="BPM.saved()"><span class="ms">favorite</span>Saved pros' + (S.saved.length ? ' (' + S.saved.length + ')' : '') + '</button>';
   if (homeowner()) h += '<a role="menuitem" href="/app.html#my?tab=account"><span class="ms">person</span>Account</a>';
-  h += '<hr><a role="menuitem" href="/signup.html?utm_source=marketplace-menu"><span class="ms">construction</span>For contractors</a>'
+  h += '<hr><a role="menuitem" href="/contractors.html" data-t="pro_cta"><span class="ms">construction</span>For contractors</a>'
     + '<button type="button" role="menuitem" onclick="BPM.signOut()"><span class="ms">logout</span>Log out</button></div>';
   return h;
 }
@@ -658,17 +742,22 @@ function drawHome() {
     + '<h1 class="logo"><img src="/assets/brand/logo-mark-128.png" alt="" width="58" height="58"><b>BuilderPro</b><span class="sr"> · find a licensed contractor near you</span></h1>'
     + searchBox('hs', 'big')
     + '<div class="btns"><button type="button" class="btn mint" onclick="BPM.submit(document.getElementById(\'hs\'))">Search pros</button><button type="button" class="btn line" onclick="BPM.quoteAny()">Get 3 free quotes</button></div>'
+    + '<ul class="trust"><li><span class="ms">check</span>No account needed</li><li><span class="ms">check</span>Call pros directly</li><li><span class="ms">check</span>Your number only goes to pros you pick</li></ul>'
     + '<div class="quick">' + CATS.slice(0, 9).map(function (c) { return '<button type="button" onclick="BPM.cat(\'' + c[0] + '\')">' + c[1] + '</button>'; }).join('') + '</div>'
-    + '<p class="fact">Every licensed contractor in California, with their license, insurance and years in business.</p>'
-    + '<button type="button" class="more-h" onclick="document.getElementById(\'browse\').scrollIntoView({behavior:\'smooth\'})">Browse by trade<span class="ms">expand_more</span></button>'
     + '</section>'
+    + '<section class="sec"><div class="wrap"><h2>Find a pro without the runaround</h2><p class="sub">Every licensed contractor in California, with their license, insurance and years in business.</p><div class="why">'
+    + '<div><span class="ic"><span class="ms">person_off</span></span><h3>No sign-up, ever</h3><p>Search, compare, save and call pros without making an account. We only ask for your name and number when you ask a pro for a quote.</p></div>'
+    + '<div><span class="ic"><span class="ms">phone_locked</span></span><h3>Your number isn\'t sold</h3><p>Your request goes only to the pro you pick, or to 3 if you tick the box. It isn\'t sold to a list of contractors, so your phone won\'t blow up.</p></div>'
+    + '<div><span class="ic"><span class="ms">verified</span></span><h3>Real license facts</h3><p>See each contractor\'s license number, workers\' comp, bond and years in business, straight from the state board, before you call.</p></div>'
+    + '</div></div></section>'
     + '<section class="sec" id="browse"><div class="wrap"><h2>Browse by trade</h2><p class="sub">' + (near ? 'Pros near ' + esc(near) + '.' : 'Pick one, then add your ZIP.') + '</p><div class="trades">'
     + CATS.map(function (c, i) { return '<button type="button" class="trade" onclick="BPM.cat(\'' + c[0] + '\')">' + media('trade-' + slug(c[0]), { t: TINT[i], icon: c[2], alt: c[1] }) + '<div><b>' + c[1] + '</b><span>' + c[3] + '</span></div></button>'; }).join('')
     + '</div></div></section>'
     + '<section class="sec"><div class="wrap"><div class="duo">'
-    + '<div class="feat">' + media('project-demo', { t: 5, icon: 'smartphone' }) + '<div><small>For homeowners</small><h3>Your project, all in one place</h3><p>Hire a pro on BuilderPro and you get a private page for the job: the schedule, photos as the work goes, the agreement and payments.</p><div class="acts">' + (S.session ? '<a class="btn line sm" href="/app.html#my">My projects</a>' : '<button type="button" class="btn line sm" onclick="BPM.auth(\'up\')">Create a free account</button>') + '</div></div></div>'
-    + '<div class="feat c">' + media('pros-film', { t: 1, icon: 'construction' }) + '<div><small>For contractors</small><h3>Homeowners near you are searching</h3><p>Claim your free listing so they can find you, or run your whole business on BuilderPro: leads, estimates, jobs, crews and payments.</p><div class="acts"><a class="btn mint sm" href="/signup.html?utm_source=marketplace-pros">Get your free listing</a><a class="btn line sm" href="/app.html">Contractor log in</a></div></div></div>'
-    + '</div></div></section>';
+    + '<div class="feat">' + media('project-demo', { t: 5, icon: 'smartphone' }) + '<div><small>For homeowners</small><h3>Your project, all in one place</h3><p>Hire a pro on BuilderPro and you get a private page for the job: the schedule, photos as the work goes, the agreement and payments. No account needed to search or get quotes.</p><div class="acts">' + (S.session ? '<a class="btn line sm" href="/app.html#my">My projects</a>' : '<button type="button" class="btn line sm" onclick="window.scrollTo({top:0,behavior:\'smooth\'})">Search pros</button>') + '</div></div></div>'
+    + '<div class="feat c">' + media('pros-film', { t: 1, icon: 'construction' }) + '<div><small>For contractors</small><h3>Homeowners near you are searching</h3><p>Get your free listing so they can find you and send you jobs, with no fee per lead. Or run your whole business on BuilderPro: calls, estimates, jobs and payments.</p><div class="acts"><a class="btn mint sm" href="/contractors.html" data-t="pro_cta">See how it works</a><a class="btn line sm" href="/app.html">Contractor log in</a></div></div></div>'
+    + '</div></div></section>'
+    + (POP.length ? '<section class="sec"><div class="wrap"><h2>Popular in California</h2><p class="sub">Licensed pros by city.</p><nav class="pop" aria-label="Popular searches">' + POP.map(function (x) { return '<a href="' + x[0] + '">' + esc(x[1]) + '</a>'; }).join('') + '</nav></div></section>' : '');
 }
 /* "Get 3 free quotes": search first; the quote window offers to ask 2 more pros */
 BPM.quoteAny = function () {
@@ -701,7 +790,7 @@ function search() {
       if (key !== S.q + '|' + S.near) return;
       S.busy = false;
       if (!d || !d.ok) S.err = (d && d.error) || 'Search isn\'t available right now.';
-      else S.res = norm(d);
+      else { S.res = norm(d); T('search', { q: S.q, near: S.near, n: S.res.length, pros: S.res.slice(0, 30).map(function (x) { return x.id; }) }); }
       S.lastKey = key;
       if (S.view === 'results' && !S.id) drawResults(); else if (S.id) drawProfile();
     })
@@ -740,7 +829,7 @@ function card(p) {
   var facts = m ? [p.verified ? '<span class="ok">CA license verified</span>' : p.lic ? 'License #' + esc(p.lic) : '', p.sample ? 'Sample listing' : '', p.services && p.services.length ? esc(p.services.slice(0, 3).join(', ')) : ''].filter(Boolean).join(' · ')
     : (p.years ? 'Licensed ' + p.years + (p.years === 1 ? ' year' : ' years') : 'Newly licensed') + (p.workers ? ' · <span class="ok">Workers\' comp</span>' : '') + (p.bonded ? ' · Bonded' : '') + (p.expires ? ' · Active through ' + esc(String(p.expires).slice(0, 4)) : '');
   var main = m ? '<button type="button" class="btn mint sm" onclick="BPM.quote(\'' + id + '\')">Request quote</button>'
-    : tel ? '<a class="btn line sm" href="tel:' + esc(tel) + '"><span class="ms">call</span>Call</a>' : '';
+    : tel ? '<a class="btn line sm" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(p.id) + '"><span class="ms">call</span>Call</a>' : '';
   return '<article class="row" data-id="' + esc(p.id) + '">'
     + '<button type="button" class="th" onclick="BPM.open(\'' + id + '\')" aria-label="' + esc(p.name) + ' photos" tabindex="-1">' + cover(p) + '</button>'
     + '<div class="rb">' + site + '<h3 style="margin:0;font-size:inherit"><button type="button" class="nm" onclick="BPM.open(\'' + id + '\')">' + esc(p.name) + '</button></h3>'
@@ -779,9 +868,9 @@ function drawResults() {
     list = L;
     var show = L.slice(0, S.shown), mem = show.filter(function (p) { return p.kind === 'm'; }), lic = show.filter(function (p) { return p.kind === 'l'; });
     var grouped = S.sort === 'best' && (S.tab || 'all') === 'all' && mem.length && lic.length;
-    left = tools + '<p class="count">' + L.length + (L.length === 1 ? ' result' : ' results') + ' for <b style="color:var(--ink);font-weight:600">' + esc(what.toLowerCase()) + '</b> near ' + esc(S.near) + '</p>'
+    left = tools + '<p class="count">' + L.length + (L.length === 1 ? ' result' : ' results') + ' for <b style="color:var(--ink);font-weight:600">' + esc(what.toLowerCase()) + '</b> near ' + esc(S.near) + ' <span class="d" style="color:var(--mut2)">·</span> <span class="okline"><span class="ms">check</span>No account needed</span></p>'
       + (!L.length ? '<div class="empty"><h2>No pros match those filters</h2><p>Turn one off to see more.</p><button type="button" class="btn line" onclick="BPM.clearF()">Clear filters</button></div>'
-        : grouped ? '<div class="grp"><h2>On BuilderPro</h2><span>Request a quote here and follow the job online</span></div><div class="list">' + mem.map(card).join('') + '</div>'
+        : grouped ? '<div class="grp"><h2>On BuilderPro</h2><span>Free quotes online, no account needed</span></div><div class="list">' + mem.map(card).join('') + '</div>'
           + '<div class="grp" style="margin-top:26px"><h2>Licensed contractors</h2><span>From the state license board</span></div><div class="list">' + lic.map(card).join('') + '</div>'
         : '<div class="list">' + show.map(card).join('') + '</div>')
       + (L.length > S.shown ? '<div class="morebar"><button type="button" class="btn line" onclick="BPM.more()">More results</button></div>' : '')
@@ -792,10 +881,10 @@ function drawResults() {
 }
 BPM.tab = function (k) { S.tab = k; S.f.bp = k === 'bp'; S.f.lic = k === 'lic'; S.shown = 12; S.pick = ''; if (S.mapOn) BPM.mapToggle(false); drawResults(); };
 BPM.tools = function () { S.tools = !S.tools; drawResults(); };
-BPM.filter = function (k) { S.f[k] = !S.f[k]; S.shown = 12; S.pick = ''; drawResults(); };
+BPM.filter = function (k) { S.f[k] = !S.f[k]; if (S.f[k]) T('filter', { q: k }); S.shown = 12; S.pick = ''; drawResults(); };
 BPM.clearF = function () { var t = S.tab; S.f = { bp: t === 'bp', lic: t === 'lic' }; drawResults(); };
 BPM.sortBy = function (v) { S.sort = v; drawResults(); };
-BPM.more = function () { var y = window.scrollY; S.shown += 12; drawResults(); window.scrollTo(0, y); };
+BPM.more = function () { T('more', { q: S.q, near: S.near }); var y = window.scrollY; S.shown += 12; drawResults(); window.scrollTo(0, y); };
 BPM.retry = function () { search(); };
 BPM.mapToggle = function (v) {
   S.mapOn = v == null ? !S.mapOn : !!v; document.body.classList.toggle('mapon', S.mapOn);
@@ -887,7 +976,7 @@ function hlCard(id, on) {
   var c = document.querySelector('.row[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); if (c) c.classList.toggle('hl', on);
 }
 function pickPin(id) {
-  S.pick = id;
+  S.pick = id; if (id) T('map_pin', { pro: id });
   Object.keys(MAP.marks).forEach(function (k) { MAP.marks[k].getElement().classList.toggle('on', k === id); });
   var old = document.querySelector('#mapSlot .mcard'); if (old) old.remove();
   if (id) showMcard(id);
@@ -909,7 +998,7 @@ document.addEventListener('mouseover', function (e) {
 /* ---------- a pro's page ---------- */
 var PRO = {};
 function findPro(id) { return (S.res || []).filter(function (p) { return p.id === id; })[0] || S.saved.filter(function (p) { return p.id === id; })[0] || null; }
-BPM.open = function (id) { S.scroll = window.scrollY; if (S.mapOn) BPM.mapToggle(false); go({ q: S.view === 'saved' ? null : S.q, near: S.view === 'saved' ? null : S.near, view: S.view === 'saved' ? 'saved' : '', id: id }); };
+BPM.open = function (id) { if (S.view === 'results') T('result_click', { pro: id, q: S.q, near: S.near }); S.scroll = window.scrollY; if (S.mapOn) BPM.mapToggle(false); go({ q: S.view === 'saved' ? null : S.q, near: S.view === 'saved' ? null : S.near, view: S.view === 'saved' ? 'saved' : '', id: id }); };
 BPM.back = function () {
   if (history.length > 1 && S.cameFromList) { history.back(); return; }
   go(S.view === 'saved' ? { view: 'saved' } : S.q || S.near ? { q: S.q, near: S.near } : {});
@@ -934,6 +1023,7 @@ function drawProfile() {
   if (member && (!full || full.loading) && !base) { m.innerHTML = '<div class="wrap pf"><div class="skel" style="height:34px;width:40%;margin:20px 0"></div><div class="skel" style="height:220px"></div></div>'; return; }
   var p = member ? Object.assign({}, base || {}, full && !full.loading ? full : {}) : base;
   var name = p.name || 'Contractor', trade = p.trade || '', city = p.city ? title(p.city) + (p.state ? ', ' + p.state : '') : '';
+  if (S.viewed !== id) { S.viewed = id; T('profile_view', { pro: id }); }
   var tel = String(p.phone || '').replace(/[^\d+]/g, ''), sid = qid(id);
   document.title = name + ' · BuilderPro';
   var bp = member && p.builderpro, yl = member && p.yelp;
@@ -942,9 +1032,9 @@ function drawProfile() {
     + '<span>' + esc(trade) + '</span>' + (city ? '<span class="d">·</span><span>' + esc(city) + '</span>' : '') + (p.sample ? '<span class="sample"><span class="ms" style="font-size:15px">science</span>Sample listing</span>' : '');
   var on = savedHas(id);
   var acts = (member ? '<button type="button" class="act pri" onclick="BPM.quote(\'' + sid + '\')"><span class="ms">request_quote</span>Request a quote</button>' : '')
-    + (tel ? '<a class="act' + (member ? '' : ' pri') + '" href="tel:' + esc(tel) + '"><span class="ms">call</span>Call</a>' : '')
-    + (p.website ? '<a class="act" href="' + esc(p.website) + '" target="_blank" rel="noopener"><span class="ms">language</span>Website</a>' : '')
-    + (!member && p.check ? '<a class="act" href="' + esc(p.check) + '" target="_blank" rel="noopener"><span class="ms">open_in_new</span>Check license</a>' : '')
+    + (tel ? '<a class="act' + (member ? '' : ' pri') + '" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(id) + '"><span class="ms">call</span>Call</a>' : '')
+    + (p.website ? '<a class="act" href="' + esc(p.website) + '" target="_blank" rel="noopener" data-t="website_click" data-pro="' + esc(id) + '"><span class="ms">language</span>Website</a>' : '')
+    + (!member && p.check ? '<a class="act" href="' + esc(p.check) + '" target="_blank" rel="noopener" data-t="license_click" data-pro="' + esc(id) + '"><span class="ms">open_in_new</span>Check license</a>' : '')
     + '<button type="button" class="act' + (on ? ' on' : '') + '" onclick="BPM.save(\'' + sid + '\')" aria-pressed="' + on + '"><span class="ms">favorite</span>' + (on ? 'Saved' : 'Save') + '</button>'
     + '<button type="button" class="act" onclick="BPM.share()"><span class="ms">ios_share</span>Share</button>';
   var photos = member ? (p.photos || (p.cover ? [p.cover] : [])).slice(0, 8) : [];
@@ -967,7 +1057,7 @@ function drawProfile() {
   } else {
     h += '<div class="sx"><h2>Work they\'re licensed for</h2><div class="tags">' + String(trade).split(' · ').map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div>'
       + '<div class="sx"><h2>About this listing</h2><p>' + esc(name) + ' holds an active California contractor license. This page comes from the Contractors State License Board\'s public list; the business hasn\'t added photos or reviews yet.</p></div>'
-      + '<div class="sx"><div class="claim"><span class="ms">storefront</span><div><b>Is this your business?</b><span>Claim this listing free to add photos and reviews, and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim">Claim it</a></span></div></div></div>';
+      + '<div class="sx"><div class="claim"><span class="ms">storefront</span><div><b>Is this your business?</b><span>Claim this listing free to add photos and reviews, and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>';
   }
   h += '</div>' + panel(p, member) + '</div></div>' + mobileBar(p, member);
   m.innerHTML = h;
@@ -976,7 +1066,7 @@ function drawProfile() {
 function panel(p, member) {
   var tel = String(p.phone || '').replace(/[^\d+]/g, ''), li = [];
   var f = function (ic, b, s, ok) { li.push('<li><span class="ms' + (ok ? ' ok' : '') + '">' + ic + '</span><div><b>' + b + '</b>' + (s ? '<span>' + s + '</span>' : '') + '</div></li>'); };
-  if (tel) f('call', '<a href="tel:' + esc(tel) + '">' + esc(p.phone) + '</a>', member ? '' : 'From the state license record');
+  if (tel) f('call', '<a href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(p.id) + '">' + esc(p.phone) + '</a>', member ? 'Call them directly, no account needed' : 'From the state license record');
   if (member) {
     f('bolt', 'Free quotes online', 'Your details only go to this pro', true);
     if (p.verified || p.caLicense) f('verified', 'California license verified', 'License #' + esc(p.caLicense || p.lic), true);
@@ -991,37 +1081,44 @@ function panel(p, member) {
     f('shield', p.bonded ? 'Bonded' : 'No bond listed', '', p.bonded);
     if (p.city) f('location_on', esc(title(p.city)) + ', CA' + (p.zip ? ' ' + esc(p.zip) : ''), '');
   }
-  var cta = member ? '<div class="cta"><button type="button" class="btn mint wide" onclick="BPM.quote(\'' + qid(p.id) + '\')">Request a free quote</button><div class="fine"><span class="ms">lock</span>Free for homeowners. You\'ll need a free account so pros can reach you.</div></div>'
-    : p.check ? '<div class="cta"><a class="btn line wide" href="' + esc(p.check) + '" target="_blank" rel="noopener">Check the license with the state</a></div>' : '';
+  var cta = member ? '<div class="cta"><button type="button" class="btn mint wide" onclick="BPM.quote(\'' + qid(p.id) + '\')">Request a free quote</button><div class="fine"><span class="ms">lock</span>Free, and no account needed. Your name and number only go to this pro.</div></div>'
+    : p.check ? '<div class="cta"><a class="btn line wide" href="' + esc(p.check) + '" target="_blank" rel="noopener" data-t="license_click" data-pro="' + esc(p.id) + '">Check the license with the state</a></div>' : '';
   return '<aside class="panel"><h3>' + (member ? 'Business info' : 'License info') + '</h3><ul class="facts">' + li.join('') + '</ul>' + cta + '</aside>';
 }
 function mobileBar(p, member) {
   var tel = String(p.phone || '').replace(/[^\d+]/g, '');
-  if (member) return '<div class="mbar"><div><b>Free quote</b><span>' + esc(p.name) + '</span></div><button type="button" class="btn mint sm" onclick="BPM.quote(\'' + qid(p.id) + '\')">Request a quote</button></div>';
-  return tel ? '<div class="mbar"><div><b>License #' + esc(p.lic) + '</b><span>Active · ' + (p.years ? p.years + ' years' : 'California') + '</span></div><a class="btn mint sm" href="tel:' + esc(tel) + '"><span class="ms">call</span>Call</a></div>' : '';
+  if (member) return '<div class="mbar"><div><b>Free quote, no sign-up</b><span>' + esc(p.name) + '</span></div><button type="button" class="btn mint sm" onclick="BPM.quote(\'' + qid(p.id) + '\')">Request a quote</button></div>';
+  return tel ? '<div class="mbar"><div><b>License #' + esc(p.lic) + '</b><span>Active · ' + (p.years ? p.years + ' years' : 'California') + '</span></div><a class="btn mint sm" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(p.id) + '"><span class="ms">call</span>Call</a></div>' : '';
 }
 BPM.share = function () {
-  var u = location.href, t = document.title;
+  var u = location.href, t = document.title; T('share', { pro: S.id });
   if (navigator.share) { navigator.share({ title: t, url: u }).catch(function () {}); return; }
   try { navigator.clipboard.writeText(u).then(function () { toast('Link copied'); }); } catch (e) { toast('Copy the address from the bar above'); }
 };
 
 /* ---------- saved pros ---------- */
 function snap(p) { return { id: p.id, kind: p.kind, name: p.name, trade: p.trade, city: p.city, state: p.state, zip: p.zip || '', cover: p.cover || '', rating: p.rating || 0, count: p.count || 0, verified: !!p.verified, lic: p.lic || '', years: p.years || 0, since: p.since || '', expires: p.expires || '', workers: !!p.workers, bonded: !!p.bonded, phone: p.phone || '', check: p.check || '', sample: !!p.sample }; }
+/* saved pros live in this browser (no account needed); with an account they're kept there too, so they follow
+   the homeowner to other devices. Logging in merges the two lists. */
+function localSaved() { try { var a = JSON.parse(ls.get('bpm_saved') || '[]'); return Array.isArray(a) ? a.filter(function (x) { return x && x.id; }).slice(0, 200) : []; } catch (e) { return []; } }
 function loadSaved() {
-  if (!sb || !S.session) { S.saved = []; return Promise.resolve(); }
+  var mine = localSaved();
+  if (!sb || !S.session) { S.saved = mine; return Promise.resolve(); }
   return Promise.resolve(sb.from('homeowner_saves').select('pros').eq('user_id', S.session.user.id).limit(1)).then(function (r) {
-    var row = r && r.data && r.data[0]; S.saved = row && Array.isArray(row.pros) ? row.pros : []; S.savedLoaded = true;
-  }, function () {});
+    var row = r && r.data && r.data[0], acct = row && Array.isArray(row.pros) ? row.pros : [];
+    var ids = {}; S.saved = acct.concat(mine).filter(function (x) { if (!x || !x.id || ids[x.id]) return false; ids[x.id] = 1; return true; }).slice(0, 200);
+    S.savedLoaded = true;
+    if (S.saved.length !== acct.length) storeSaved();
+  }, function () { S.saved = mine; });
 }
 function storeSaved() {
+  ls.set('bpm_saved', JSON.stringify(S.saved.slice(0, 200)));
   if (!sb || !S.session) return Promise.resolve();
   return Promise.resolve(sb.from('homeowner_saves').upsert({ user_id: S.session.user.id, pros: S.saved.slice(0, 200), updated_at: new Date().toISOString() })).then(function (r) {
     if (r && r.error) toast('Couldn\'t save that. Try again.', 1);
   });
 }
 BPM.save = function (id) {
-  if (!S.session) return BPM.auth('up', 'Create a free account to save pros and come back to them later.', function () { BPM.save(id); });
   var on = savedHas(id);
   if (on) S.saved = S.saved.filter(function (x) { return x.id !== id; });
   else {
@@ -1030,19 +1127,19 @@ BPM.save = function (id) {
     if (!p) return; S.saved.unshift(snap(p));
   }
   storeSaved();
-  toast(on ? 'Removed from saved' : 'Saved');
+  if (!on) T('save', { pro: id });
+  toast(on ? 'Removed from saved' : 'Saved. No account needed');
   if (S.id) drawProfile();
   else if (S.view === 'saved') drawSaved();
   else if (S.view === 'results') { var b = document.querySelector('.row[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"] .ib'); if (b) { b.classList.toggle('on', !on); b.setAttribute('aria-pressed', String(!on)); } }
   drawTop();
 };
-BPM.saved = function () { S.menu = false; if (!S.session) return BPM.auth('in', 'Log in to see the pros you saved.', function () { go({ view: 'saved' }); }); go({ view: 'saved' }); };
+BPM.saved = function () { S.menu = false; go({ view: 'saved' }); };
 function drawSaved() {
   document.title = 'Saved pros · BuilderPro';
   var m = $('main'), head = '<div class="wrap pf"><div class="pf-h" style="margin-top:4px"><h1>Saved pros</h1>';
-  if (!S.session) { m.innerHTML = head + '</div><div class="empty"><p>Log in to see the pros you saved.</p><button type="button" class="btn mint" onclick="BPM.auth(\'in\')">Log in</button></div></div>'; return; }
-  if (!S.saved.length) { m.innerHTML = head + '</div><div class="empty"><p>Tap the heart on any pro to keep them here while you compare.</p><button type="button" class="btn mint" onclick="BPM.searchSheet()">Find a pro</button></div></div>'; return; }
-  m.innerHTML = head + '<div class="m" style="color:var(--mut)">' + S.saved.length + ' saved</div></div><div class="list" style="max-width:var(--col);margin-top:8px">' + S.saved.map(card).join('') + '</div></div>';
+  if (!S.saved.length) { m.innerHTML = head + '</div><div class="empty"><p>Tap the heart on any pro to keep them here while you compare. No account needed: they stay in this browser.</p><button type="button" class="btn mint" onclick="BPM.searchSheet()">Find a pro</button>' + (S.session ? '' : '<p style="margin-top:18px;font-size:14px">Saved pros on another device? <button type="button" class="linkb" onclick="BPM.auth(\'in\')">Log in</button></p>') + '</div></div>'; return; }
+  m.innerHTML = head + '<div class="m" style="color:var(--mut)">' + S.saved.length + ' saved' + (S.session ? '' : ' in this browser · <button type="button" class="linkb" style="font-size:inherit" onclick="BPM.auth(\'up\', \'Optional. Keep your saved pros on every device, and follow your project once you hire a pro.\')">Keep them on every device</button>') + '</div></div><div class="list" style="max-width:var(--col);margin-top:8px">' + S.saved.map(card).join('') + '</div></div>';
 }
 
 /* ---------- windows ---------- */
@@ -1080,7 +1177,7 @@ BPM.auth = function (mode, why, then) { S.menu = false; A.mode = mode || 'up'; A
 function drawAuth(keep) {
   var up = A.mode === 'up';
   var body = '<div class="seg" role="tablist"><button type="button" role="tab" aria-selected="' + up + '" class="' + (up ? 'on' : '') + '" onclick="BPM.authMode(\'up\')">Sign up</button><button type="button" role="tab" aria-selected="' + !up + '" class="' + (up ? '' : 'on') + '" onclick="BPM.authMode(\'in\')">Log in</button></div>'
-    + '<h2>' + (up ? 'Welcome to BuilderPro' : 'Welcome back') + '</h2><p>' + esc(A.why || (up ? 'A free account to request quotes, save pros and follow your projects.' : 'Log in to your homeowner account.')) + '</p>'
+    + '<h2>' + (up ? 'Create a free account' : 'Welcome back') + '</h2><p>' + esc(A.why || (up ? 'Optional. You can search, call and get quotes without one. An account keeps your saved pros on every device and lets you follow your project once you hire.' : 'Log in to your homeowner account.')) + '</p>'
     + '<form class="fm" onsubmit="event.preventDefault();BPM.authGo(this)" novalidate>'
     + (up ? '<label>Your name<input name="name" autocomplete="name" required></label>' : '')
     + '<label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>'
@@ -1093,6 +1190,7 @@ function drawAuth(keep) {
       : '<button type="button" class="linkb" onclick="BPM.forgot()">Forgot your password?</button>')
     + '</form><p class="fine2" style="margin-top:18px"><span class="ms">construction</span><span>Are you a contractor? <a href="/app.html">Log in to BuilderPro</a></span></p>';
   openDlg(up ? 'Sign up' : 'Log in', body);
+  if (!keep && up) { var my = me(); keep = { name: my.name || '', email: my.email || '', phone: my.phone || '' }; }
   if (keep) { var f = document.querySelector('#dlg form'); Object.keys(keep).forEach(function (k) { if (f.elements[k]) f.elements[k].value = keep[k]; }); }
 }
 BPM.authMode = function (m) { A.mode = m; A.err = ''; drawAuth(); };
@@ -1134,41 +1232,51 @@ function signedIn(s, fresh) {
     if (t) t(); else route(false);
   });
 }
-BPM.signOut = function () { S.menu = false; if (sb) sb.auth.signOut().then(function () { S.session = null; S.saved = []; drawTop(); route(false); toast('Logged out'); }); };
+BPM.signOut = function () { S.menu = false; if (sb) sb.auth.signOut().then(function () { S.session = null; S.saved = localSaved(); drawTop(); route(false); toast('Logged out'); }); };
 BPM.menu = function (e) { e.stopPropagation(); S.menu = !S.menu; drawTop(); };
 
 /* ---------- quote requests ---------- */
+/* no account: a name and a phone number are all a pro needs to call back. Kept in this browser for next time. */
+function me() { try { return JSON.parse(ls.get('bpm_me') || '{}') || {}; } catch (e) { return {}; } }
 BPM.quote = function (id) {
-  if (!S.session) return BPM.auth('up', 'Create a free account to request quotes. Pros get your name and number so they can reach you.', function () { BPM.quote(id); });
   var p = Object.assign({}, findPro(id) || {}, PRO[id] && !PRO[id].loading ? PRO[id] : {});
-  var md = meta(), svc = S.q ? title(S.q) : (p.trade || '');
-  openDlg('Request a quote', '<h2>' + esc(p.name || 'This pro') + '</h2><p>They\'ll call or text you to talk about your project.</p>'
+  var md = meta(), my = me(), svc = S.q ? title(S.q) : (p.trade || '');
+  var nm = md.full_name || my.name || '', ph = md.phone || my.phone || '', em = (S.session && S.session.user.email) || my.email || '';
+  T('quote_open', { pro: id });
+  openDlg('Request a quote', '<h2>' + esc(p.name || 'This pro') + '</h2><p>No account needed. They\'ll call or text you to talk about your project.</p>'
     + '<form class="fm" onsubmit="event.preventDefault();BPM.quoteGo(this,\'' + esc(id) + '\')" novalidate>'
     + '<label>What do you need?<input name="service" value="' + esc(svc) + '" placeholder="Roof repair, new water heater…" maxlength="60"></label>'
-    + '<label>Details <small>optional</small><textarea name="details" maxlength="1000" placeholder="What\'s going on, how big the job is, when you\'d like it done"></textarea></label>'
+    + '<label><span>Details <small>optional</small></span><textarea name="details" maxlength="1000" placeholder="What\'s going on, how big the job is, when you\'d like it done"></textarea></label>'
     + '<label>Where<input name="loc" value="' + esc(S.near || ls.get('bpm_near')) + '" placeholder="ZIP code or city" maxlength="120"></label>'
-    + '<label>Your phone<input name="phone" type="tel" autocomplete="tel" value="' + esc(md.phone || '') + '" required></label>'
+    + '<label>Your name<input name="name" autocomplete="name" value="' + esc(nm) + '" maxlength="80" required></label>'
+    + '<label>Your phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" value="' + esc(ph) + '" required></label>'
+    + '<label><span>Email <small>optional</small></span><input name="email" type="email" autocomplete="email" inputmode="email" value="' + esc(em) + '" maxlength="120"></label>'
     + '<label class="ck"><input type="checkbox" name="more"><span>Also ask 2 more pros nearby<small>The same request goes to two other pros who do this work, so you can compare quotes.</small></span></label>'
     + '<div class="err" id="qErr" role="alert" hidden></div>'
     + '<button type="submit" class="btn mint wide">Send request</button>'
-    + '<p class="fine2"><span class="ms">lock</span>Your name, phone and email only go to the pros you ask.</p></form>');
+    + '<p class="fine2"><span class="ms">lock</span><span>Your name, phone and email only go to the pros you ask. Never sold. By sending this you agree to the <a href="/terms.html" target="_blank">Terms</a>.</span></p></form>');
 };
 BPM.quoteGo = function (f, id) {
   var b = f.querySelector('button[type=submit]'), err = $('qErr');
   var v = function (n) { return String(f.elements[n].value || '').trim(); };
-  var phone = v('phone');
+  var phone = v('phone'), name = v('name'), email = v('email');
   var bad = function (t) { err.textContent = t; err.hidden = false; b.disabled = false; b.textContent = 'Send request'; };
+  if (!name) return bad('Add your name so the pro knows who to ask for.');
   if (phone.replace(/\D/g, '').length < 10) return bad('Add a phone number with the area code.');
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad('That email doesn\'t look right. You can leave it blank.');
   b.disabled = true; b.textContent = 'Sending…';
-  var md = meta();
-  fetch(FN + 'pros', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: BP_ANON, Authorization: 'Bearer ' + S.session.access_token },
-    body: JSON.stringify({ op: 'request', id: id, name: md.full_name || (S.session.user.email || '').split('@')[0], phone: phone, email: S.session.user.email || '', service: v('service'), details: v('details'), loc: v('loc'), more: f.elements.more.checked }) })
+  ls.set('bpm_me', JSON.stringify({ name: name, phone: phone, email: email }));
+  var more = f.elements.more.checked;
+  fetch(FN + 'pros', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: BP_ANON, Authorization: 'Bearer ' + (S.session ? S.session.access_token : BP_ANON) },
+    body: JSON.stringify({ op: 'request', id: id, name: name, phone: phone, email: email, service: v('service'), details: v('details'), loc: v('loc'), more: more }) })
     .then(function (r) { return r.json(); })
     .then(function (d) {
       if (!d || !d.ok) return bad((d && d.error) || 'We couldn\'t send that. Try again.');
       var names = [d.name].concat(d.also || []).filter(Boolean);
+      if (!d.dup) T('quote_sent', { pro: id, n: names.length });
       openDlg('Request sent', '<div class="done"><span class="ok"><span class="ms">check</span></span><h2>Request sent</h2><p>' + (d.dup ? 'You already asked this pro today. They have your request.' : 'Sent to ' + esc(names.join(', ').replace(/, ([^,]*)$/, ' and $1')) + '. Expect a call or text soon.') + '</p>'
-        + (homeowner() ? '<a class="btn mint wide" href="/app.html#my">See it in My projects</a>' : '') + '<button type="button" class="btn line wide" style="margin-top:10px" onclick="BPM.close()">Keep browsing</button></div>');
+        + (homeowner() ? '<a class="btn mint wide" href="/app.html#my">See it in My projects</a>' : '') + '<button type="button" class="btn ' + (homeowner() ? 'line' : 'mint') + ' wide" style="margin-top:10px" onclick="BPM.close()">Keep browsing</button>'
+        + (S.session ? '' : '<div class="after"><b>That\'s it, no account needed.</b>Want to follow replies and your project in one place? <button type="button" class="linkb" onclick="BPM.auth(\'up\', \'Optional. Follow your requests and your project in one place, and keep your saved pros on every device.\')">Create a free account</button> (optional).</div>') + '</div>');
     })
     .catch(function () { bad('Couldn\'t reach BuilderPro. Try again.'); });
 };
@@ -1193,6 +1301,7 @@ function route(fresh) {
   var prevKey = S.q + '|' + S.near, prevId = S.id, prevView = S.view;
   parse();
   S.cameFromList = !!(S.id && !prevId && fresh);
+  if (!S.id) S.viewed = '';
   if (S.near) ls.set('bpm_near', S.near);
   var onRes = S.view === 'results' && !S.id;
   document.body.classList.toggle('rs', onRes); document.body.classList.toggle('pfv', !!S.id);
@@ -1213,10 +1322,11 @@ function route(fresh) {
 
 /* start: the session first (so hearts and the menu are right), then the page */
 parse(); document.body.classList.toggle('rs', S.view === 'results' && !S.id); drawTop();
+try { if (!sessionStorage.getItem('bpm_seen')) { sessionStorage.setItem('bpm_seen', '1'); T('visit', {}); } } catch (e) { T('visit', {}); }
 if (S.view === 'home' && !S.id) drawHome();
 var boot = sb ? Promise.resolve(sb.auth.getSession()).then(function (r) { S.session = r && r.data && r.data.session || null; return loadSaved(); }).catch(function () {}) : Promise.resolve();
 boot.then(function () { route(false); });
-if (sb) sb.auth.onAuthStateChange(function (ev, s) { if (ev === 'SIGNED_OUT') { S.session = null; S.saved = []; drawTop(); } else if (ev === 'TOKEN_REFRESHED' && s) S.session = s; });
+if (sb) sb.auth.onAuthStateChange(function (ev, s) { if (ev === 'SIGNED_OUT') { S.session = null; S.saved = localSaved(); drawTop(); } else if (ev === 'TOKEN_REFRESHED' && s) S.session = s; });
 })();
 </script>
 </body>
