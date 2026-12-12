@@ -246,7 +246,7 @@ body.rs .page{max-width:none}
 .pin{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 9px;border-radius:999px;background:#fff;color:var(--ink);font:700 12.5px/1 var(--sans);box-shadow:0 1px 2px rgba(31,33,37,.2),0 3px 8px rgba(31,33,37,.12);white-space:nowrap;transition:transform .15s,background .15s,color .15s}
 .pin .ms{font-size:14px;font-variation-settings:'FILL' 1}
 .pin.m{background:var(--mint);color:var(--ink)}
-.pin:hover,.pin.on{background:var(--blue);color:#fff;transform:scale(1.08)}
+.pin:not(.gp):not(.gd):hover,.pin:not(.gp):not(.gd).on{background:var(--blue);color:#fff;transform:scale(1.08)}
 .pin.on{z-index:500 !important}
 .mcard{position:absolute;left:10px;right:10px;bottom:10px;z-index:4;display:flex;gap:12px;align-items:center;padding:10px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh2);cursor:pointer;max-width:420px;margin:0 auto;animation:pop .18s}
 .mcard .md{width:72px;height:72px;border-radius:10px;flex:none}
@@ -447,11 +447,30 @@ body.rs .page{max-width:none}
 .res-l .feat p{font-size:14.5px}
 .res-l .pop{columns:3 160px}
 .pin small{font-size:11.5px;font-weight:600;opacity:.75;margin-left:2px}
-.pin.dot{width:30px;height:30px;padding:0;justify-content:center;border:2px solid #fff;background:#fff;color:var(--ink2);box-shadow:0 0 0 1px rgba(31,33,37,.14),0 2px 6px rgba(31,33,37,.18)}
-.pin.dot .ms{font-size:17px;font-variation-settings:'FILL' 0,'wght' 500}
-.pin.dot.m{background:var(--mint);color:var(--ink)}
-.pin .lb{display:none;position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);max-width:180px;overflow:hidden;text-overflow:ellipsis;padding:3px 8px;border-radius:7px;background:#fff;color:var(--ink);font:650 12px/1.3 var(--sans);box-shadow:0 1px 4px rgba(31,33,37,.2)}
-.pin:hover .lb,.pin.on .lb,.zl .pin .lb{display:block}
+.pin.gp,.pin.gd{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block}
+.pin.gp{width:26px;height:34px}
+.pin.gp .tear{position:absolute;inset:0;width:26px;height:34px;overflow:visible;filter:drop-shadow(0 1px 2px rgba(31,33,37,.35))}
+.pin.gp .tear path{fill:#0B8A69;stroke:#fff;stroke-width:1.5}
+.pin.gp.m .tear path{fill:var(--mint)}
+.pin.gp>.ms{position:absolute;left:5px;top:5px;font-size:16px;color:#fff;font-variation-settings:'FILL' 1,'wght' 500}
+.pin.gp.m>.ms{color:var(--ink)}
+.pin.gd{width:11px;height:11px;border-radius:50%;background:#0B8A69;border:2px solid #fff;box-shadow:0 1px 3px rgba(31,33,37,.35)}
+.pin.gp:hover .tear path,.pin.gp.on .tear path{fill:var(--blue)}
+.pin.gp:hover>.ms,.pin.gp.on>.ms{color:#fff}
+.pin.gp:hover,.pin.gp.on{transform:scale(1.15);transform-origin:50% 100%}
+.pin.gd:hover,.pin.gd.on{background:var(--blue);transform:scale(1.3)}
+.pin .gl{position:absolute;left:calc(100% + 3px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;max-width:170px;pointer-events:none;
+  font:700 12.5px/1.2 var(--sans);color:#0B6B52;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff;white-space:nowrap}
+.pin.gp .gl{top:13px}
+.pin .gl.lf{left:auto;right:calc(100% + 3px);align-items:flex-end;text-align:right}
+.pin .gl b{overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.pin .gl small{display:flex;align-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.pin .gl small .ms{font-size:12px;color:#E2A33A;font-variation-settings:'FILL' 1}
+.pin.gd .gl{display:none}
+.pin .gl.hid{display:none !important}
+.zl .pin.gd .gl,.pin.gd:hover .gl,.pin.gd.on .gl{display:flex}
+.pin:hover .gl.hid,.pin.on .gl.hid{display:flex !important}
+.pin:hover .gl,.pin.on .gl{color:var(--blue)}
 .pin:hover,.pin.on{z-index:500 !important}
 /* the footer: a site map */
 .ft-g{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px;padding:36px 0 26px}
@@ -1004,8 +1023,8 @@ function mapMount(list) {
     var swap = function () { if (ok) return; ok = true; try { gl.setStyle(GREY); } catch (e) {} };
     gl.on('error', function () { if (!ok) swap(); });
     setTimeout(swap, 8000);
-    var zl = function () { MAP.el.classList.toggle('zl', gl.getZoom() >= 13.5); };
-    gl.on('zoom', zl); gl.on('load', zl);
+    var zl = function () { MAP.el.classList.toggle('zl', gl.getZoom() >= 13); };
+    gl.on('zoom', zl); gl.on('load', zl); gl.on('moveend', declutter);
     gl.on('click', function (e) { if (!e.originalEvent || !e.originalEvent.target.closest('.pin')) pickPin(''); });
     var m = document.querySelector('#mapSlot .map-msg'); if (m) m.remove();
     drawPins();
@@ -1026,18 +1045,17 @@ function drawPins() {
   var b = null, pts = [];
   MAP.list.slice(0, 80).forEach(function (p) {
     var at = spot(p); if (!at) return;
-    var el = document.createElement('button'); el.type = 'button'; el.className = 'pin' + (p.kind === 'm' ? ' m' : '') + (S.pick === p.id ? ' on' : '');
-    el.setAttribute('aria-label', p.name);
-    /* a pin shows reviews (stars and how many) when the pro has them; otherwise their number in the list */
-    /* reviewed pros: their stars; everyone else: a round marker with their trade's icon. The name shows on hover, when picked, or zoomed in */
-    var n = S.num[p.id] || 200, nm = '<span class="lb">' + esc(p.name) + '</span>';
-    if (p.rating) { el.innerHTML = '<span class="ms">star</span>' + p.rating.toFixed(1) + (p.count ? '<small>(' + p.count + ')</small>' : '') + nm; el.classList.add('pinr'); }
-    else { el.innerHTML = '<span class="ms">' + (p.kind === 'm' ? 'bolt' : CATS[catIdx(p.trade + ' ' + p.name)][2]) + '</span>' + nm; el.classList.add('dot'); }
-    el.style.zIndex = p.rating ? 400 : 300 - n;   /* reviewed pros, then the top of the list, sit on top */
+    /* like a map app's search results: the pros on screen in the list get a pin with their name (and stars) beside it,
+       the rest a small dot whose name shows on hover or when zoomed in. Names that would overlap are hidden (declutter). */
+    var n = S.num[p.id] || 200, top = n <= Math.min(S.shown || 12, 15) || p.kind === 'm';
+    var el = document.createElement('button'); el.type = 'button'; el.className = 'pin ' + (top ? 'gp' : 'gd') + (p.kind === 'm' ? ' m' : '') + (S.pick === p.id ? ' on' : '');
+    var lab = '<span class="gl"><b>' + esc(p.name) + '</b>' + (p.rating ? '<small>' + p.rating.toFixed(1) + ' <span class="ms">star</span> (' + p.count + ')</small>' : '') + '</span>';
+    el.innerHTML = top ? '<svg class="tear" viewBox="0 0 26 34" aria-hidden="true"><path d="M13 .8C6.3.8 1 6 1 12.6 1 21.4 13 33 13 33s12-11.6 12-20.4C25 6 19.7.8 13 .8z"/></svg><span class="ms">' + (p.kind === 'm' ? 'bolt' : CATS[catIdx(p.trade + ' ' + p.name)][2]) + '</span>' + lab : lab;
+    el.style.zIndex = top ? 300 - n : 100 - Math.min(n, 99);   /* the top of the list sits on top */
     el.addEventListener('click', function (e) { e.stopPropagation(); pickPin(p.id); });
     el.addEventListener('mouseenter', function () { hlCard(p.id, true); });
     el.addEventListener('mouseleave', function () { hlCard(p.id, false); });
-    MAP.marks[p.id] = new maplibregl.Marker({ element: el }).setLngLat(at).addTo(gl);
+    MAP.marks[p.id] = new maplibregl.Marker({ element: el, anchor: top ? 'bottom' : 'center' }).setLngLat(at).addTo(gl);
     el.setAttribute('aria-label', p.name + ', ' + (p.kind === 'm' ? 'on BuilderPro' : 'licensed contractor'));
     pts.push(at);
   });
@@ -1050,6 +1068,27 @@ function drawPins() {
   var key = S.q + '|' + S.near + '|' + JSON.stringify(S.f);
   if (b && MAP.fitKey !== key) { MAP.fitKey = key; fitPins(true); }
   if (S.pick) showMcard(S.pick);
+  declutter();
+}
+/* hide names that would cover a better-placed pro's name, like a map app does */
+function declutter() {
+  if (!MAP.gl) return;
+  cancelAnimationFrame(MAP.dc); MAP.dc = requestAnimationFrame(function () {
+    var zoomed = MAP.el.classList.contains('zl'), box = MAP.el.getBoundingClientRect(), kept = [];
+    var ids = Object.keys(MAP.marks).sort(function (a, b) { return (S.num[a] || 999) - (S.num[b] || 999); });
+    var pins = ids.map(function (id) { var el = MAP.marks[id].getElement(); return { id: id, r: (el.querySelector('.tear') || el).getBoundingClientRect() }; });
+    function hit(r, k) { return r.left < k.right + 2 && r.right > k.left - 2 && r.top < k.bottom && r.bottom > k.top; }
+    ids.forEach(function (id) {
+      var el = MAP.marks[id].getElement(), g = el.querySelector('.gl');
+      if (!g) return;
+      g.classList.remove('hid', 'lf');
+      if (!el.classList.contains('gp') && !zoomed) return;
+      var r = g.getBoundingClientRect();
+      if (r.right > box.right - 4) { g.classList.add('lf'); r = g.getBoundingClientRect(); }
+      if (r.left < box.left + 2 || kept.some(function (k) { return hit(r, k); }) || pins.some(function (q) { return q.id !== id && hit(r, q.r); })) g.classList.add('hid');
+      else kept.push(r);
+    });
+  });
 }
 function fitPins(now) {
   var gl = MAP.gl, b = MAP.bounds; if (!gl || !b) return;
