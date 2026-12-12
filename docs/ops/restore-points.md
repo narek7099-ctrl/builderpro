@@ -666,3 +666,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-10 Project guide slim bar on computers: restore to bb5a072
 - 2026-12-10 Website becomes the contractor search (site/market.html): restore to 3112c47
 - 2026-12-11 website redesign (app look, map, photo/video slots; pros v29 adds zip): restore to a9f516c
+- 2026-12-12 website: search-engine layout (one search box home, results list + map, business-profile pages): restore to 76eb780
