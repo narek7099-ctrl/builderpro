@@ -209,31 +209,39 @@ body.rs .page{max-width:none}
 @media (min-width:981px){body.rs .page{padding:0 24px}}
 @media (min-width:1560px){.res{grid-template-columns:minmax(0,800px) minmax(0,1fr)}}
 .res-l{min-width:0;padding-bottom:40px}
-.count{margin:16px 0 6px;font-size:14px;color:var(--mut)}
-.grp{margin:18px 0 4px;display:flex;align-items:baseline;gap:10px}
+.count{margin:14px 0 4px;font-size:14px;color:var(--mut)}
+.count .linkb{font-size:14px}
+.grp{margin:16px 0 10px;display:flex;align-items:baseline;gap:10px}
 .grp h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.015em}
 .grp span{font-size:13.5px;color:var(--mut)}
-.list{display:flex;flex-direction:column}
-.row{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:18px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.row.hl .th{box-shadow:0 0 0 3px var(--blue)}
-.th{all:unset;cursor:pointer;display:block;width:104px;height:104px;border-radius:12px;overflow:hidden;position:relative}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 14px 14px 14px;border-radius:var(--r);background:var(--card);border:1px solid var(--line2);transition:box-shadow .15s,border-color .15s}
+.row:hover{border-color:var(--line);box-shadow:var(--sh)}
+.row.hl{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.th{all:unset;cursor:pointer;display:block;width:96px;height:96px;border-radius:10px;overflow:hidden;position:relative;align-self:start}
 .th .md{position:absolute;inset:0}
-.th .md.ph>.ms{font-size:32px}
-.rb{min-width:0}
-.rb .site{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin-bottom:2px}
-.rb .site .ms{font-size:16px;color:var(--mint-d);font-variation-settings:'FILL' 1}
-.rb .site .bp{color:var(--mint-d);font-weight:650}
-.nm{all:unset;cursor:pointer;display:inline;font-size:19px;line-height:1.3;font-weight:600;color:var(--blue);letter-spacing:-.01em}
-.nm:hover{text-decoration:underline;text-underline-offset:3px}
-.rb .m{margin-top:3px;font-size:14.5px;color:var(--ink2);display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
-.rb .m .st{display:inline-flex;align-items:center;gap:2px;font-weight:650;color:var(--ink)}
-.rb .m .st .ms{font-size:16px;color:#C98A12;font-variation-settings:'FILL' 1}
+.th .md.ph>.ms{font-size:30px}
+.rb{min-width:0;padding-right:30px}
+.nh{margin:0;font-size:inherit;line-height:1.25}
+.nm{all:unset;cursor:pointer;display:inline;font-size:17.5px;line-height:1.25;font-weight:650;color:var(--ink);letter-spacing:-.015em}
+.nm:hover{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.rt{display:flex;align-items:center;gap:5px;margin-top:4px;font-size:14px;color:var(--mut)}
+.rt b{color:var(--ink);font-weight:650}
+.rt.none{color:var(--mut2)}
+.stars.s{display:inline-flex;gap:0}
+.stars.s .ms{font-size:16px;color:#E2A33A;font-variation-settings:'FILL' 0,'wght' 500}
+.stars.s .ms.f{font-variation-settings:'FILL' 1}
+.rt.none .stars.s .ms{color:#CBD2DB}
+.rb .m{margin-top:3px;font-size:14px;color:var(--ink2);display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px}
 .rb .m .d{color:var(--mut2)}
-.rb .x{margin-top:4px;font-size:14px;color:var(--mut);line-height:1.45}
-.rb .x .ok{color:var(--mint-d);font-weight:600}
-.ra{display:flex;flex-direction:row-reverse;align-items:center;gap:4px;padding-top:22px}
-.ra .r2{display:flex;gap:4px}
+.pls{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pl{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;background:var(--soft);color:var(--ink2);font-size:12.5px;font-weight:550;white-space:nowrap}
+.pl .ms{font-size:14px}
+.pl.ok{background:var(--mint-s);color:var(--mint-d)}
+.pl.bp{background:var(--mint-s);color:var(--mint-d)}
+.pl.bp .ms,.pl.ok .ms{font-variation-settings:'FILL' 1}
+.ra{display:flex;align-items:center}
+.ra .ib{position:absolute;top:8px;right:8px}
 .ib{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--mut)}
 .ib:hover{background:var(--soft);color:var(--ink)}
 .ib .ms{font-size:21px}
@@ -310,6 +318,39 @@ body.rs .page{max-width:none}
 .rv-i .stars{display:flex;gap:1px;margin-bottom:4px}
 .rv-i .stars .ms{font-size:15px;color:#C98A12;font-variation-settings:'FILL' 1}
 .rv-i p{margin:0;font-size:14.5px;color:var(--ink2)}
+.rv-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.rv-h h2{margin:0}
+.rv-empty{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line2)}
+.rv-empty>div:nth-child(2){flex:1;min-width:200px}
+.rv-empty b{display:block;font-size:15px}
+.rv-empty span{font-size:14px;color:var(--mut)}
+.rv-empty .stars.s .ms{font-size:20px;color:#CBD2DB}
+.rv-sum{display:flex;gap:28px;align-items:center;padding:16px 18px;margin-bottom:20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line2)}
+.rv-big{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:none}
+.rv-big b{font-size:38px;line-height:1;font-weight:720;letter-spacing:-.03em}
+.rv-big .stars.s .ms{font-size:18px}
+.rv-big span{font-size:13px;color:var(--mut)}
+.rv-bars{flex:1;display:grid;gap:4px;min-width:0}
+.rv-bars>div{display:grid;grid-template-columns:10px 14px minmax(0,1fr) 26px;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.rv-bars .ms{font-size:13px;color:#E2A33A}
+.rv-bars i{display:block;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.rv-bars em{display:block;height:100%;background:#E2A33A;border-radius:4px}
+.rv-note{margin-top:16px !important;font-size:13px;color:var(--mut) !important}
+.rv-i .stars .ms{font-variation-settings:'FILL' 0}
+.rv-i .stars .ms.f{font-variation-settings:'FILL' 1}
+.fm fieldset{border:0;margin:0;padding:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fm legend{width:100%;padding:0;margin-bottom:6px;font-size:14px;font-weight:600}
+.rs-pick label{display:block;cursor:pointer}
+.rs-pick input,.hire-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.rs-pick .ms{font-size:36px;color:#E2A33A;font-variation-settings:'FILL' 0,'wght' 300;transition:transform .1s}
+.rs-pick .ms.f{font-variation-settings:'FILL' 1,'wght' 300}
+.rs-pick label:hover .ms{transform:scale(1.1)}
+.rs-pick input:focus-visible+.ms{outline:2px solid var(--blue);border-radius:6px}
+.rs-w{margin-left:8px;font-size:15px}
+.hire-pick label{cursor:pointer}
+.hire-pick span{display:inline-flex;align-items:center;height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line);font-size:14.5px;font-weight:550}
+.hire-pick input:checked+span{background:var(--mint-s);border-color:var(--mint);color:var(--mint-d)}
+.hire-pick input:focus-visible+span{outline:2px solid var(--blue)}
 .yelp{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;color:var(--blue);font-weight:600;text-decoration:none}
 .yelp img{width:18px;height:18px;border-radius:4px}
 .panel{position:sticky;top:calc(var(--top) + 18px);border-radius:var(--r);background:var(--card);border:1px solid var(--line2);overflow:hidden}
@@ -399,13 +440,11 @@ body.rs .page{max-width:none}
 .after b{display:block;margin-bottom:2px;color:var(--ink)}
 .after .linkb{font-size:14px}
 /* the homepage's bits around the results list */
-.hhead{padding:22px 0 4px}
-.hhead h1{margin:0 0 12px;font-size:28px;letter-spacing:-.03em;line-height:1.15;font-weight:720}
+.hhead{padding:22px 0 2px}
+.hhead h1{margin:0 0 8px;font-size:25px;letter-spacing:-.03em;line-height:1.15;font-weight:720}
 .hhead .sq{margin:0 0 12px}
-.hhead .trust{justify-content:flex-start;margin:0;gap:6px 18px}
-.locg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--blue-s);font-size:14px;color:var(--ink2)}
-.locg .ms{font-size:18px;color:var(--blue)}
-.locg .linkb{font-weight:650}
+.hhead .trust{justify-content:flex-start;margin:0;gap:4px 16px;font-size:13.5px;color:var(--mut);font-weight:500}
+.hhead .trust .ms{font-size:16px}
 .trow{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;margin:0 -24px;padding-left:24px;padding-right:24px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 40px),transparent)}
 .trow::-webkit-scrollbar{display:none}
 .res-l .trow{margin:0;padding-left:0;padding-right:0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
@@ -419,7 +458,7 @@ body.rs .page{max-width:none}
 .res-l .feat h3{font-size:17px}
 .res-l .feat p{font-size:14.5px}
 .res-l .pop{columns:3 160px}
-.th .no{position:absolute;left:6px;top:6px;z-index:2;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#fff;color:var(--ink);font:700 12px/22px var(--sans);text-align:center;box-shadow:0 1px 3px rgba(31,33,37,.18)}
+.th .no{position:absolute;left:5px;top:5px;z-index:2;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#fff;color:var(--ink);font:700 12px/22px var(--sans);text-align:center;box-shadow:0 1px 3px rgba(31,33,37,.18)}
 .pin small{font-size:11.5px;font-weight:600;opacity:.75;margin-left:2px}
 .pin.nb{min-width:28px;justify-content:center;padding:0 7px}
 /* the footer: a site map */
@@ -434,10 +473,9 @@ body.rs .page{max-width:none}
 /* ---------- smaller screens ---------- */
 @media (max-width:1180px) and (min-width:981px){
   .res{gap:18px}
-  .row{grid-template-columns:84px minmax(0,1fr);gap:14px}
+  .row{grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start}
   .th{width:84px;height:84px}
-  .ra{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;padding:0}
-  .ra .r2{order:2}
+  .ra{grid-column:2}
 }
 @media (max-width:1100px){.pf-b{grid-template-columns:minmax(0,1fr) 300px;gap:28px}}
 @media (max-width:980px){
@@ -482,13 +520,17 @@ body.rs .page{max-width:none}
   .hhead h1{font-size:22px;margin-bottom:10px}
   .hhead .trust{gap:4px 14px;font-size:13px}
   .hhead .trust .ms{font-size:16px}
-  .hhead .locg{display:none}
-  .row{grid-template-columns:76px minmax(0,1fr);gap:14px;padding:16px 0}
-  .th{width:76px;height:76px;border-radius:10px}
-  .th .md.ph>.ms{font-size:26px}
-  .ra{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;padding:0}
-  .ra .r2{order:2}
-  .nm{font-size:17.5px}
+  .hhead .trust li:nth-child(3){display:none}
+  .rv-empty{flex-direction:column;align-items:flex-start;gap:8px}
+  .rv-sum{gap:18px;padding:14px}
+  .rv-big b{font-size:32px}
+  .pls{margin-top:6px}
+  .ra{margin-top:2px}
+  .row{grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px;align-items:start}
+  .th{width:72px;height:72px}
+  .th .md.ph>.ms{font-size:24px}
+  .ra{grid-column:2}
+  .nm{font-size:16.5px}
   .tab{padding:0 9px}
   .tab .n{display:none}
   .strip .md{height:200px;width:78vw}
@@ -757,11 +799,10 @@ BPM.home = function (e) { if (e && (e.metaKey || e.ctrlKey)) return true; S.menu
 
 /* ---------- the homepage: the results screen, with the home bits around the list ---------- */
 function homeHead() {
-  var guess = S.nearGuess ? '<p class="locg"><span class="ms">location_on</span><span>Showing pros near ' + esc(S.near) + '.</span> <button type="button" class="linkb" onclick="BPM.where()">Use your ZIP</button></p>' : '';
   return '<div class="hhead"><h1>Find a licensed contractor near you</h1>'
     + (narrow() ? searchBox('hs', 'big') : '')
     + '<ul class="trust"><li><span class="ms">check</span>No account needed</li><li><span class="ms">check</span>Call pros directly</li><li><span class="ms">check</span>Your number only goes to pros you pick</li></ul>'
-    + guess + '</div>';
+    + '</div>';
 }
 /* the trades as one row of chips, on every results screen: tap one to search it */
 function tradeRow() {
@@ -818,11 +859,26 @@ function search() {
       if (key !== S.q + '|' + S.near) return;
       S.busy = false;
       if (!d || !d.ok) S.err = (d && d.error) || 'Search isn\'t available right now.';
-      else { S.res = norm(d); if (!S.home) T('search', { q: S.q, near: S.near, n: S.res.length, pros: S.res.slice(0, 30).map(function (x) { return x.id; }) }); }
+      else { S.res = norm(d); loadStats(S.res); if (!S.home) T('search', { q: S.q, near: S.near, n: S.res.length, pros: S.res.slice(0, 30).map(function (x) { return x.id; }) }); }
       S.lastKey = key;
       if (S.view === 'results' && !S.id) drawResults(); else if (S.id) drawProfile();
     })
     .catch(function () { S.busy = false; S.err = 'Couldn\'t reach BuilderPro. Check your connection and try again.'; drawResults(); });
+}
+/* homeowners' reviews of licensed pros (market_reviews): an average and a count for each one in the list */
+function rpc(fn, body) {
+  return fetch(BP_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: BP_ANON, Authorization: 'Bearer ' + BP_ANON }, body: JSON.stringify(body) })
+    .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+}
+function loadStats(list) {
+  var ids = list.filter(function (p) { return p.kind === 'l'; }).map(function (p) { return p.id; }).slice(0, 120);
+  if (!ids.length) return;
+  rpc('market_review_stats', { ids: ids }).then(function (d) {
+    if (!d || list !== S.res) return;
+    var any = false;
+    list.forEach(function (p) { var x = d[p.id]; if (x && p.kind === 'l') { p.rating = +x[0]; p.count = +x[1]; any = true; } });
+    if (any && S.view === 'results' && !S.id) { var y = window.scrollY; drawResults(); window.scrollTo(0, y); }
+  });
 }
 function filtered() {
   var L = (S.res || []).slice(), f = S.f;
@@ -847,22 +903,23 @@ function line2(p) {
     : (p.years ? 'Licensed ' + p.years + (p.years === 1 ? ' year' : ' years') : 'Newly licensed') + (p.workers ? ' · Workers\' comp' : p.bonded ? ' · Bonded' : '');
 }
 var qid = function (id) { return esc(id).replace(/'/g, ''); };
-/* one result, like a search engine's: picture, name (a link), what they do, the facts, then the buttons */
+/* one result: photo, name, the review stats, what they do and where, a few facts, then the buttons */
+function rateLine(p) {
+  if (p.rating && p.count) return '<div class="rt"><span class="stars s">' + stars(p.rating) + '</span><b>' + p.rating.toFixed(1) + '</b><span>(' + p.count + (p.count === 1 ? ' review' : ' reviews') + ')</span></div>';
+  return '<div class="rt none"><span class="stars s">' + stars(0) + '</span><span>No reviews yet</span></div>';
+}
 function card(p) {
   var id = qid(p.id), tel = String(p.phone || '').replace(/[^\d+]/g, ''), m = p.kind === 'm';
-  var site = m ? '<div class="site"><span class="ms">bolt</span><span class="bp">On BuilderPro</span><span>· free quotes online</span></div>'
-    : '<div class="site"><span class="ms">verified</span><span>Licensed in California · #' + esc(p.lic) + '</span></div>';
-  var meta1 = (p.rating ? '<span class="st"><span class="ms">star</span>' + p.rating.toFixed(1) + (p.count ? ' <span style="font-weight:500;color:var(--mut)">(' + p.count + ')</span>' : '') + '</span><span class="d">·</span>' : '')
-    + '<span>' + esc(p.trade) + '</span>' + (p.city ? '<span class="d">·</span><span>' + esc(title(p.city)) + '</span>' : '');
-  var facts = m ? [p.verified ? '<span class="ok">CA license verified</span>' : p.lic ? 'License #' + esc(p.lic) : '', p.sample ? 'Sample listing' : '', p.services && p.services.length ? esc(p.services.slice(0, 3).join(', ')) : ''].filter(Boolean).join(' · ')
-    : (p.years ? 'Licensed ' + p.years + (p.years === 1 ? ' year' : ' years') : 'Newly licensed') + (p.workers ? ' · <span class="ok">Workers\' comp</span>' : '') + (p.bonded ? ' · Bonded' : '') + (p.expires ? ' · Active through ' + esc(String(p.expires).slice(0, 4)) : '');
+  var where = '<div class="m"><span>' + esc(String(p.trade).split(' · ').slice(0, 2).join(' · ')) + '</span>' + (p.city ? '<span class="d">·</span><span>' + esc(title(p.city)) + '</span>' : '') + '</div>';
+  var pills = m ? ['<span class="pl bp"><span class="ms">bolt</span>Free quotes online</span>', p.verified ? '<span class="pl ok"><span class="ms">verified</span>License verified</span>' : '', p.sample ? '<span class="pl">Sample listing</span>' : '']
+    : ['<span class="pl ok"><span class="ms">verified</span>Licensed' + (p.years ? ' ' + p.years + (p.years === 1 ? ' yr' : ' yrs') : '') + '</span>', p.workers ? '<span class="pl">Workers\' comp</span>' : '', p.bonded ? '<span class="pl">Bonded</span>' : ''];
   var main = m ? '<button type="button" class="btn mint sm" onclick="BPM.quote(\'' + id + '\')">Request quote</button>'
     : tel ? '<a class="btn line sm" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(p.id) + '"><span class="ms">call</span>Call</a>' : '';
   return '<article class="row" data-id="' + esc(p.id) + '">'
     + '<button type="button" class="th" onclick="BPM.open(\'' + id + '\')" aria-label="' + esc(p.name) + ' photos" tabindex="-1">' + cover(p) + (S.num[p.id] && S.view === 'results' ? '<span class="no">' + S.num[p.id] + '</span>' : '') + '</button>'
-    + '<div class="rb">' + site + '<h3 style="margin:0;font-size:inherit"><button type="button" class="nm" onclick="BPM.open(\'' + id + '\')">' + esc(p.name) + '</button></h3>'
-    + '<div class="m">' + meta1 + '</div><div class="x">' + facts + '</div></div>'
-    + '<div class="ra">' + main + '<div class="r2"><button type="button" class="ib' + (savedHas(p.id) ? ' on' : '') + '" onclick="BPM.save(\'' + id + '\')" aria-pressed="' + savedHas(p.id) + '" aria-label="Save ' + esc(p.name) + '"><span class="ms">favorite</span></button></div></div>'
+    + '<div class="rb"><h3 class="nh"><button type="button" class="nm" onclick="BPM.open(\'' + id + '\')">' + esc(p.name) + '</button></h3>'
+    + rateLine(p) + where + '<div class="pls">' + pills.filter(Boolean).join('') + '</div></div>'
+    + '<div class="ra">' + main + '<button type="button" class="ib' + (savedHas(p.id) ? ' on' : '') + '" onclick="BPM.save(\'' + id + '\')" aria-pressed="' + savedHas(p.id) + '" aria-label="Save ' + esc(p.name) + '"><span class="ms">favorite</span></button></div>'
     + '</article>';
 }
 function skel() { var s = ''; for (var i = 0; i < 5; i++) s += '<div class="sk-row"><div class="skel"></div><div><div class="skel" style="width:30%"></div><div class="skel" style="width:55%;height:18px"></div><div class="skel" style="width:70%"></div></div></div>'; return s; }
@@ -899,13 +956,13 @@ function drawResults() {
     var grouped = S.sort === 'best' && (S.tab || 'all') === 'all' && mem.length && lic.length;
     /* each pro's number, in the order they're listed: the map's pins show the same number */
     (grouped ? mem.concat(lic) : show).concat(L.slice(S.shown)).forEach(function (p, i) { S.num[p.id] = i + 1; });
-    left = tools + '<p class="count">' + L.length + (L.length === 1 ? ' result' : ' results') + (S.home ? ' near ' : ' for <b style="color:var(--ink);font-weight:600">' + esc(what.toLowerCase()) + '</b> near ') + esc(S.near) + (S.home ? '' : ' <span class="d" style="color:var(--mut2)">·</span> <span class="okline"><span class="ms">check</span>No account needed</span>') + '</p>'
+    left = tools + '<p class="count">' + L.length + (L.length === 1 ? ' result' : ' results') + (S.home ? ' near ' : ' for <b style="color:var(--ink);font-weight:600">' + esc(what.toLowerCase()) + '</b> near ') + esc(S.near) + (S.home ? ' <span class="d" style="color:var(--mut2)">·</span> <button type="button" class="linkb" onclick="BPM.where()">' + (S.nearGuess ? 'Use your ZIP' : 'Change') + '</button>' : ' <span class="d" style="color:var(--mut2)">·</span> <span class="okline"><span class="ms">check</span>No account needed</span>') + '</p>'
       + (!L.length ? '<div class="empty"><h2>No pros match those filters</h2><p>Turn one off to see more.</p><button type="button" class="btn line" onclick="BPM.clearF()">Clear filters</button></div>'
         : grouped ? '<div class="grp"><h2>On BuilderPro</h2><span>Free quotes online, no account needed</span></div><div class="list">' + mem.map(card).join('') + '</div>'
           + '<div class="grp" style="margin-top:26px"><h2>Licensed contractors</h2><span>From the state license board</span></div><div class="list">' + lic.map(card).join('') + '</div>'
         : '<div class="list">' + show.map(card).join('') + '</div>')
       + (L.length > S.shown ? '<div class="morebar"><button type="button" class="btn line" onclick="BPM.more()">More results</button></div>' : '')
-      + (all.some(function (p) { return p.kind === 'l'; }) ? '<p class="note"><span class="ms">info</span><span>Licensed contractors come from the California Contractors State License Board\'s public list. Check a license before you hire.</span></p>' : '');
+      + (all.some(function (p) { return p.kind === 'l'; }) ? '<p class="note"><span class="ms">info</span><span>Licensed contractors come from the California Contractors State License Board\'s public list; reviews are from homeowners on BuilderPro. Map pins show each pro\'s ZIP area, not their address. Check a license before you hire.</span></p>' : '');
   }
   if (S.home) left = homeHead() + tradeRow() + left + homeFoot();
   else left = tradeRow() + left;
@@ -951,7 +1008,6 @@ function mapMount(list) {
   MAP.list = list || [];
   if (!MAP.el) { MAP.el = document.createElement('div'); MAP.el.className = 'mapbox'; }
   slot.appendChild(MAP.el);
-  slot.insertAdjacentHTML('beforeend', '<span class="map-note"><span class="ms">info</span>Pins show each pro\'s ZIP area</span>');
   if (!MAP.list.length) { if (!MAP.gl) slot.insertAdjacentHTML('beforeend', '<div class="map-msg">' + (S.busy ? 'Finding pros…' : '') + '</div>'); }
   if (MAP.gl) { MAP.gl.resize(); drawPins(); return; }
   if (!MAP.list.length && !S.busy) return;
@@ -1054,6 +1110,8 @@ function drawProfile() {
       .catch(function () { PRO[id] = { err: 'Couldn\'t load this pro. Try again.' }; if (S.id === id) drawProfile(); });
   }
   var full = member ? PRO[id] : null;
+  if (!member && !RV[id]) loadReviews(id);
+  var rvd = !member && RV[id] && !RV[id].loading ? RV[id] : null;
   var crumb = '<button type="button" class="crumb" onclick="BPM.back()"><span class="ms">arrow_back</span>' + (S.view === 'saved' ? 'Saved pros' : S.home ? 'Pros near ' + esc(S.near) : S.q || S.near ? 'Results for ' + esc((S.q || 'pros').toLowerCase()) + (S.near ? ' near ' + esc(S.near) : '') : 'Search') + '</button>';
   var gone = function (t) { m.innerHTML = '<div class="wrap pf">' + crumb + '<div class="empty"><h2>' + esc(t) + '</h2><p>Search again to see who works near you.</p><button type="button" class="btn mint" onclick="BPM.searchSheet()">Search</button></div></div>'; };
   if (!member && !base) {
@@ -1068,13 +1126,14 @@ function drawProfile() {
   var tel = String(p.phone || '').replace(/[^\d+]/g, ''), sid = qid(id);
   document.title = name + ' · BuilderPro';
   var bp = member && p.builderpro, yl = member && p.yelp;
-  var rt = bp && bp.count ? bp : yl && yl.count ? yl : (p.rating ? { rating: p.rating, count: p.count } : null);
+  var rt = bp && bp.count ? bp : yl && yl.count ? yl : rvd && rvd.n ? { rating: +rvd.avg, count: rvd.n } : (p.rating ? { rating: p.rating, count: p.count } : null);
   var meta1 = (rt ? '<span class="st"><span class="ms">star</span>' + (+rt.rating).toFixed(1) + ' <span style="color:var(--mut);font-weight:500">(' + rt.count + ' review' + (rt.count === 1 ? '' : 's') + ')</span></span><span class="d">·</span>' : '')
     + '<span>' + esc(trade) + '</span>' + (city ? '<span class="d">·</span><span>' + esc(city) + '</span>' : '') + (p.sample ? '<span class="sample"><span class="ms" style="font-size:15px">science</span>Sample listing</span>' : '');
   var on = savedHas(id);
   var acts = (member ? '<button type="button" class="act pri" onclick="BPM.quote(\'' + sid + '\')"><span class="ms">request_quote</span>Request a quote</button>' : '')
     + (tel ? '<a class="act' + (member ? '' : ' pri') + '" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(id) + '"><span class="ms">call</span>Call</a>' : '')
     + (p.website ? '<a class="act" href="' + esc(p.website) + '" target="_blank" rel="noopener" data-t="website_click" data-pro="' + esc(id) + '"><span class="ms">language</span>Website</a>' : '')
+    + (!member ? '<button type="button" class="act" onclick="BPM.review(\'' + sid + '\')"><span class="ms">rate_review</span>' + (rvd && rvd.mine ? 'Edit your review' : 'Write a review') + '</button>' : '')
     + (!member && p.check ? '<a class="act" href="' + esc(p.check) + '" target="_blank" rel="noopener" data-t="license_click" data-pro="' + esc(id) + '"><span class="ms">open_in_new</span>Check license</a>' : '')
     + '<button type="button" class="act' + (on ? ' on' : '') + '" onclick="BPM.save(\'' + sid + '\')" aria-pressed="' + on + '"><span class="ms">favorite</span>' + (on ? 'Saved' : 'Save') + '</button>'
     + '<button type="button" class="act" onclick="BPM.share()"><span class="ms">ios_share</span>Share</button>';
@@ -1096,13 +1155,71 @@ function drawProfile() {
     }
     h += '<div class="sx"><button type="button" class="rep" onclick="BPM.report(\'' + sid + '\')"><span class="ms" style="font-size:17px">flag</span>Report this listing</button></div>';
   } else {
+    h += reviewsHtml(id, rvd);
     h += '<div class="sx"><h2>Work they\'re licensed for</h2><div class="tags">' + String(trade).split(' · ').map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div>'
-      + '<div class="sx"><h2>About this listing</h2><p>' + esc(name) + ' holds an active California contractor license. This page comes from the Contractors State License Board\'s public list; the business hasn\'t added photos or reviews yet.</p></div>'
+      + '<div class="sx"><h2>About this listing</h2><p>' + esc(name) + ' holds an active California contractor license. The license facts come from the Contractors State License Board\'s public list, and the reviews from homeowners on BuilderPro. The business hasn\'t added photos yet.</p></div>'
       + '<div class="sx"><div class="claim"><span class="ms">storefront</span><div><b>Is this your business?</b><span>Claim this listing free to add photos and reviews, and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>';
   }
   h += '</div>' + panel(p, member) + '</div></div>' + mobileBar(p, member);
   m.innerHTML = h;
 }
+/* ---------- homeowners' reviews of a licensed pro (no account needed) ---------- */
+var RV = {};
+function vid() { var v = ls.get('bpm_vid'); if (!v) { v = ''; for (var i = 0; i < 20; i++) v += 'abcdefghijklmnopqrstuvwxyz0123456789'.charAt(Math.floor(Math.random() * 36)); ls.set('bpm_vid', v); } return v; }
+function loadReviews(id) {
+  RV[id] = { loading: true };
+  return rpc('market_reviews_for', { p: id, v: vid() }).then(function (d) {
+    RV[id] = d || { n: 0, list: [], dist: [0, 0, 0, 0, 0] };
+    var p = findPro(id); if (p && d) { p.rating = d.n ? +d.avg : 0; p.count = d.n || 0; }
+    if (S.id === id) drawProfile();
+  });
+}
+function reviewsHtml(id, d) {
+  var sid = qid(id);
+  if (!d) return '<div class="sx"><h2>Reviews</h2><div class="skel" style="height:90px"></div></div>';
+  var btn = '<button type="button" class="btn line sm" onclick="BPM.review(\'' + sid + '\')"><span class="ms">rate_review</span>' + (d.mine ? 'Edit your review' : 'Write a review') + '</button>';
+  if (!d.n) return '<div class="sx"><h2>Reviews</h2><div class="rv-empty"><div class="stars s">' + stars(0) + '</div><div><b>No reviews yet</b><span>Hired them or got a quote? Your review helps your neighbors. No account needed.</span></div>' + btn + '</div></div>';
+  var max = Math.max.apply(null, d.dist.concat([1]));
+  var sum = '<div class="rv-sum"><div class="rv-big"><b>' + (+d.avg).toFixed(1) + '</b><div class="stars s">' + stars(+d.avg) + '</div><span>' + d.n + (d.n === 1 ? ' review' : ' reviews') + '</span>' + (d.hired ? '<span>' + d.hired + ' hired them</span>' : '') + '</div>'
+    + '<div class="rv-bars">' + d.dist.map(function (n, i) { return '<div><span>' + (5 - i) + '</span><span class="ms f">star</span><i><em style="width:' + Math.round(100 * n / max) + '%"></em></i><span>' + n + '</span></div>'; }).join('') + '</div></div>';
+  var HIRE = { yes: 'Hired them', no: 'Didn\'t hire them', quote: 'Got a quote' };
+  var list = '<div class="rv">' + d.list.map(function (r) { var t = new Date(r.at); return '<div class="rv-i"><div class="who"><i>' + esc(initials(r.name)) + '</i><div><b>' + esc(r.name) + '</b><span>' + (isNaN(t) ? '' : t.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })) + (r.hired && HIRE[r.hired] ? ' · ' + HIRE[r.hired] : '') + (r.edited ? ' · edited' : '') + '</span></div></div><div class="stars">' + stars(r.stars) + '</div><p>' + esc(r.body) + '</p></div>'; }).join('') + '</div>';
+  return '<div class="sx"><div class="rv-h"><h2>Reviews</h2>' + btn + '</div>' + sum + list + '<p class="rv-note">Reviews are from homeowners on BuilderPro. We remove fake reviews.</p></div>';
+}
+BPM.review = function (id) {
+  var p = findPro(id) || {}, d = RV[id] && !RV[id].loading ? RV[id] : {}, mine = d.mine || {}, my = me();
+  var st = mine.stars || 0;
+  openDlg(mine.stars ? 'Edit your review' : 'Write a review', '<h2>' + esc(p.name || 'This contractor') + '</h2><p>No account needed. Be honest and specific: it helps your neighbors pick the right pro.</p>'
+    + '<form class="fm" onsubmit="event.preventDefault();BPM.reviewGo(this,\'' + qid(id) + '\')" novalidate>'
+    + '<fieldset class="rs-pick"><legend>Your rating</legend>' + [1, 2, 3, 4, 5].map(function (n) { return '<label><input type="radio" name="stars" value="' + n + '"' + (n === st ? ' checked' : '') + ' onchange="BPM.rsPaint(this.form)"><span class="ms' + (n <= st ? ' f' : '') + '" aria-hidden="true">star</span><span class="sr">' + n + ' star' + (n > 1 ? 's' : '') + '</span></label>'; }).join('') + '<b class="rs-w">' + (['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'][st] || '') + '</b></fieldset>'
+    + '<fieldset class="hire-pick"><legend>Did you hire them?</legend>' + [['yes', 'Yes'], ['quote', 'Got a quote'], ['no', 'No']].map(function (o) { return '<label><input type="radio" name="hired" value="' + o[0] + '"' + (mine.hired === o[0] ? ' checked' : '') + '><span>' + o[1] + '</span></label>'; }).join('') + '</fieldset>'
+    + '<label>Your review<textarea name="body" maxlength="2000" placeholder="What did they do, how was the work, were they on time and on budget?">' + esc(mine.body || '') + '</textarea></label>'
+    + '<label><span>Your name <small>shown as first name and last initial</small></span><input name="name" autocomplete="name" maxlength="60" value="' + esc(mine.name || my.name || (S.session && meta().full_name) || '') + '"></label>'
+    + '<div class="err" id="rvErr" role="alert" hidden></div>'
+    + '<button type="submit" class="btn mint wide">' + (mine.stars ? 'Save my review' : 'Post review') + '</button></form>');
+};
+BPM.rsPaint = function (f) {
+  var v = +((f.querySelector('input[name=stars]:checked') || {}).value || 0);
+  f.querySelectorAll('.rs-pick label .ms').forEach(function (x, i) { x.classList.toggle('f', i < v); });
+  f.querySelector('.rs-w').textContent = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'][v] || '';
+  var e = $('rvErr'); if (e && v) e.hidden = true;
+};
+BPM.reviewGo = function (f, id) {
+  var e = $('rvErr'), fail = function (t) { e.textContent = t; e.hidden = false; };
+  var st = +((f.querySelector('input[name=stars]:checked') || {}).value || 0), body = f.elements.body.value.trim(), name = f.elements.name.value.trim();
+  var hired = (f.querySelector('input[name=hired]:checked') || {}).value || '';
+  if (!st) return fail('Pick 1 to 5 stars.');
+  if (body.length < 20) return fail('Tell people a bit more (at least 20 characters).');
+  if (name.length < 2) return fail('Add your name.');
+  var b = f.querySelector('button[type=submit]'); b.disabled = true; e.hidden = true;
+  rpc('market_review_add', { r: { v: vid(), pro: id, stars: st, body: body, name: name, hired: hired } }).then(function (d) {
+    b.disabled = false;
+    if (!d || !d.ok) return fail((d && d.error) || 'Couldn\'t post that. Try again.');
+    var my = me(); if (!my.name) { my.name = name; ls.set('bpm_me', JSON.stringify(my)); }
+    closeDlg(); toast('Thanks! Your review is up.');
+    loadReviews(id);
+  });
+};
 /* the business facts on the right, like a search engine's business panel */
 function panel(p, member) {
   var tel = String(p.phone || '').replace(/[^\d+]/g, ''), li = [];
