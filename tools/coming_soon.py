@@ -14,7 +14,9 @@ import glob, io, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ON = os.path.exists(os.path.join(ROOT, 'site', 'COMING_SOON'))
 KEEP = {'index.html', 'app.html', 'preview.html', 'signup.html', 'privacy.html', 'terms.html', 'data-deletion.html',
-        'offline.html', 'doc.html', 'command.html', 'web-os.html', 'test-ai.html', 'test-system.html'}
+        'offline.html', 'doc.html', 'command.html', 'web-os.html', 'test-ai.html', 'test-system.html',
+        # the website's contractor pages (2026-12-12, tools/build-pages.py) are live
+        'contractors.html', 'contractors-how-it-works.html', 'contractors-pricing.html'}
 LINE = '<script data-soon>/* coming soon: tools/coming_soon.py */location.replace("/")</script>\n'
 MARK = re.compile(r'<script data-soon>.*?</script>\n?')
 

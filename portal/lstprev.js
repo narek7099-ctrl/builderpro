@@ -11,12 +11,15 @@
    box that changes it; parts that are missing show what to add.
    Ratings and the listing id come from bp_my_listing (the server knows
    those); everything else is the form.
+   2026-12-12: above the preview, what the listing did on builderpro-os.com in the last 30 days
+   (my_listing_stats: shown in searches, opened, phone taps, quote requests), from the website's
+   own counts (public.market_events).
    ================================================================== */
 (function () {
   'use strict';
   var esc = window.bpEsc || function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var $ = function (id) { return document.getElementById(id); };
-  var V = { tab: 'card', srv: null, asked: false, t: 0 };
+  var V = { tab: 'card', srv: null, stats: null, asked: false, t: 0 };
   var FIELDS = ['set-cname', 'set-ctrade', 'set-caddr', 'set-carea', 'set-cphone', 'set-cweb', 'set-csvc', 'set-cabout', 'set-cyelp', 'set-clic', 'set-clisted'];
 
   function val(id) { var e = $(id); return e ? String(e.value || '').trim() : ''; }
@@ -107,10 +110,19 @@
     if (!d.yelp && !((V.srv || {}).bp_count > 0)) t.push(['set-cyelp', 'Link your Yelp page to show your reviews.']);
     return t;
   }
+  /* the listing's last 30 days on the website */
+  function stats() {
+    var x = V.stats; if (!x) return '';
+    var n = function (v) { return Number(v || 0).toLocaleString(); };
+    var cells = [['search', 'In searches', x.shown], ['visibility', 'Opened', x.views], ['call', 'Phone taps', x.calls], ['request_quote', 'Quote requests', x.quotes]];
+    return '<div class="lp-stats"><div class="lp-st-h"><b>Your listing, last ' + (x.days || 30) + ' days</b><span>On builderpro-os.com</span></div><div class="lp-st-g">'
+      + cells.map(function (c) { return '<div><span class="ms">' + c[0] + '</span><b>' + n(c[2]) + '</b><small>' + c[1] + '</small></div>'; }).join('') + '</div>'
+      + (!x.shown && !x.views ? '<p>No visits yet. Add photos and at least 3 services so you show up in more searches.</p>' : '') + '</div>';
+  }
   function html() {
     var d = data(), s = V.srv || {}, t = tips(d);
     var link = s.id && s.listed ? '<a class="lp-open" href="/#pros?pro=' + encodeURIComponent(s.id) + '" target="_blank" rel="noopener"><span class="ms">open_in_new</span>Open my real listing</a>' : '';
-    return '<div class="lp-head"><div><b>Preview</b><span>What homeowners see. Tap any part to change it.</span></div>'
+    return stats() + '<div class="lp-head"><div><b>Preview</b><span>What homeowners see. Tap any part to change it.</span></div>'
       + '<div class="lp-seg" role="group" aria-label="Preview">' + [['card', 'In search'], ['full', 'Full listing']].map(function (x) { return '<button type="button" data-lp-tab="' + x[0] + '" class="' + (V.tab === x[0] ? 'on' : '') + '" aria-pressed="' + (V.tab === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>'
       + (d.listed ? '' : '<div class="lp-off"><span class="ms">visibility_off</span>Turned off: homeowners can’t see this right now. Switch on “Show my business in Find a Pro” below.</div>')
       + '<div class="lp-stage' + (d.listed ? '' : ' off') + '">' + (V.tab === 'card' ? card(d) : full(d)) + '</div>'
@@ -151,6 +163,7 @@
     if (!V.asked && window.BP_SB && BP_SB.rpc) {
       V.asked = true;
       Promise.resolve(BP_SB.rpc('bp_my_listing')).then(function (r) { V.srv = (r && r.data) || null; setTimeout(function () { V.asked = false; }, 60000); draw(); }, function () { V.asked = false; });
+      Promise.resolve(BP_SB.rpc('my_listing_stats', { days: 30 })).then(function (r) { if (r && r.data && !r.error) { V.stats = r.data; draw(); } }, function () {});
     }
   }
   document.addEventListener('input', function (e) { if (e.target && FIELDS.indexOf(e.target.id) >= 0) soon(); }, true);

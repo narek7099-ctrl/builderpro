@@ -447,7 +447,7 @@ async function start(){
   countPending(); countErrors(); tab(TAB);
 }
 async function countPending(){ var r=await api({op:'approvals',status:'pending'}); PENDING=(r.data||[]).length; drawTabs(); }
-var NAV=[['Overview',[['home','Home','ti-layout-dashboard'],['money','Money','ti-report-money']]],
+var NAV=[['Overview',[['home','Home','ti-layout-dashboard'],['money','Money','ti-report-money'],['web','Website','ti-world']]],
   ['Customers',[['accounts','Accounts','ti-users'],['pipeline','Pipeline','ti-layout-kanban'],['reqs','Requests','ti-inbox'],['phones','Phone numbers','ti-phone']]],
   ['Automations',[['autos','Automations','ti-bolt']]],
   ['AI Team',[['team','Team','ti-sitemap'],['tasks','Tasks','ti-list-check'],['approvals','Approvals','ti-checks'],['memory','Memory','ti-brain'],['conn','Connections','ti-plug-connected']]],
@@ -458,7 +458,43 @@ function drawTabs(){
     return '<button class="'+(t[0]===TAB?'on':'')+'" onclick="tab(\''+t[0]+'\')"><i class="ti '+t[2]+'"></i>'+t[1]+(badge[t[0]]?'<span class="n">'+badge[t[0]]+'</span>':'')+'</button>'; }).join(''); }).join('');
 }
 function tab(t){TAB=t;drawTabs();window.scrollTo(0,0);({home:viewHome,team:viewTeam,tasks:viewTasks,approvals:viewApprovals,accounts:viewAccounts,reqs:viewReqsPage,system:viewSystem,phones:viewPhones,
-  autos:function(){AUTO.view='wf';viewAutos();},pipeline:function(){AUTO.view='pipe';AUTO.who='own';viewAutos();},errors:viewErrors,status:viewStatus,memory:viewMemory,conn:viewConn,money:viewMoney})[t]()}
+  autos:function(){AUTO.view='wf';viewAutos();},pipeline:function(){AUTO.view='pipe';AUTO.who='own';viewAutos();},errors:viewErrors,status:viewStatus,memory:viewMemory,conn:viewConn,money:viewMoney,web:viewWeb})[t]()}
+
+/* ---------- Website: traffic and conversions on builderpro-os.com (cc-traffic -> market_stats) ---------- */
+var WEBD=30;
+async function viewWeb(){
+  var v=el('view')||NOEL;
+  v.innerHTML='<div class="bhead"><div><h2>Website</h2><p>Who comes to builderpro-os.com, what they search, and how many call a pro or ask for a quote.</p></div>'
+    +'<div style="margin-left:auto;display:flex;gap:6px">'+[7,30,90].map(function(d){return '<button class="btn sm'+(d===WEBD?' pri':'')+'" onclick="WEBD='+d+';viewWeb()">'+d+' days</button>';}).join('')+'</div></div><div id="webv"><div class="muted">Loading…</div></div>';
+  var r=await call('cc-traffic',{op:'stats',days:WEBD}), box=el('webv')||NOEL;
+  if(!r||r.ok===false){box.innerHTML='<div class="card muted">'+esc((r&&r.error)||'Could not load the website numbers.')+'</div>';return;}
+  var d=r.data||{}, k=d.kinds||{}, n=function(x){return Number(x||0).toLocaleString();};
+  var pct=function(a,b){return b?Math.round(a/b*100)+'%':'–';};
+  var leads=(k.call_click||0)+(k.website_click||0)+(k.quote_sent||0);
+  var kp=[['Visitors',n(d.visitors)],['Searches',n(k.search)],['Pros opened',n(k.profile_view)],['Phone taps',n(k.call_click)],['Quote requests sent',n(k.quote_sent)],['Contractor clicks',n((k.pro_cta||0)+(k.pro_signup_click||0))]];
+  var h='<div class="kpis">'+kp.map(function(x){return '<div class="kpi"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>';}).join('')+'</div>';
+  /* the funnel: visits that went one step further each time */
+  var f=d.funnel||[0,0,0,0], fl=[['Visits',f[0]],['Searched or looked at a city page',f[1]],['Opened a pro',f[2]],['Called, tapped their website or asked for a quote',f[3]]];
+  h+='<div class="home-grid"><div class="card"><b>From visit to lead</b><div style="margin-top:12px;display:grid;gap:10px">'+fl.map(function(x,i){var w=f[0]?Math.max(2,Math.round(x[1]/f[0]*100)):0;
+    return '<div><div style="display:flex;justify-content:space-between;font-size:13px"><span>'+x[0]+'</span><span class="num"><b>'+n(x[1])+'</b> <span class="muted">'+(i?pct(x[1],f[0]):'')+'</span></span></div><div style="height:8px;border-radius:4px;background:var(--card2);margin-top:4px;overflow:hidden"><div style="height:100%;width:'+w+'%;background:#16C79A;border-radius:4px"></div></div></div>';}).join('')
+    +'</div><p class="muted" style="font-size:12.5px;margin-top:12px">'+n(leads)+' leads for pros in '+d.days+' days: '+n(k.call_click)+' phone taps, '+n(k.website_click)+' website taps, '+n(k.quote_sent)+' quote requests ('+n(k.quote_open)+' opened the form). '+n(k.save)+' saves, '+n(k.share)+' shares.</p></div>';
+  /* visitors by day */
+  var dl=d.daily||[], mx=Math.max(1,Math.max.apply(null,dl.map(function(x){return x[1];}).concat([1])));
+  h+='<div class="card"><b>Visitors by day</b>'+(dl.length?'<div style="display:flex;align-items:flex-end;gap:2px;height:150px;margin-top:14px">'+dl.map(function(x){return '<div title="'+esc(x[0])+': '+x[1]+' visitors, '+x[2]+' searches, '+x[3]+' pros opened, '+x[4]+' taps, '+x[5]+' quote requests" style="flex:1;min-width:3px;height:'+Math.max(2,Math.round(x[1]/mx*100))+'%;background:#16C79A;border-radius:4px 4px 0 0"></div>';}).join('')+'</div><div class="muted" style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px"><span>'+esc(dl[0][0])+'</span><span>'+esc(dl[dl.length-1][0])+'</span></div>':'<p class="muted" style="margin-top:10px">No visits yet in these days.</p>')
+    +'<p class="muted" style="font-size:12.5px;margin-top:10px">Devices: '+Object.keys(d.devices||{}).map(function(x){return esc(x)+' '+n(d.devices[x]);}).join(', ')+'</p></div></div>';
+  var tbl=function(title,head,rows,empty){return '<div class="card"><b>'+title+'</b>'+(rows.length?'<table style="margin-top:6px"><thead><tr>'+head.map(function(x,i){return '<th'+(i?' style="text-align:right"':'')+'>'+x+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i?' class="num" style="text-align:right"':'')+'>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>':'<p class="muted" style="margin-top:8px">'+empty+'</p>')+'</div>';};
+  var link=function(id,name){var u=/^ca:\d+$/.test(id)?'https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum='+id.slice(3):/^[0-9a-f-]{36}$/i.test(id)?'https://builderpro-os.com/?id='+encodeURIComponent(id):'';return u?'<a href="'+u+'" target="_blank" rel="noopener">'+esc(name)+'</a>':esc(name);};
+  h+='<div class="home-grid" style="margin-top:14px">'
+    +tbl('What people search for',['Search','Times','Results'],(d.searches||[]).map(function(x){return [esc(x[0]),n(x[1]),n(x[2])];}),'No searches yet.')
+    +tbl('Where',['ZIP or city','Searches'],(d.places||[]).map(function(x){return [esc(x[0]),n(x[1])];}),'No searches yet.')+'</div>'
+    +'<div style="margin-top:14px">'+tbl('Pros people chose',['Pro','Opened','Phone','Website','Quotes','Saved'],(d.pros||[]).map(function(x){return [link(x[0],x[1])+(/^ca:/.test(x[0])?' <span class="muted" style="font-size:12px">not on BuilderPro yet</span>':''),n(x[2]),n(x[3]),n(x[4]),n(x[5]),n(x[6])];}),'Nobody has opened a pro yet.')+'</div>'
+    +'<div class="home-grid" style="margin-top:14px">'
+    +tbl('Where visitors come from',['Source','Visits','Became leads'],(d.sources||[]).map(function(x){return [esc(x[0]),n(x[1]),n(x[2])];}),'No visits yet.')
+    +tbl('Searches with no results',['Search','Where','Times'],(d.empty||[]).map(function(x){return [esc(x[0]||'(anything)'),esc(x[1]||''),n(x[2])];}),'None. Every search found pros.')+'</div>'
+    +'<div style="margin-top:14px">'+tbl('City pages (from Google)',['Page','Views'],(d.pages||[]).map(function(x){return ['<a href="https://builderpro-os.com'+esc(x[0])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>',n(x[1])];}),'No city page views yet. They take a few weeks to show up on Google.')+'</div>'
+    +'<p class="muted" style="font-size:12px;margin-top:12px">No names, phone numbers or IP addresses are kept: a random id per browser and per visit. Pros "not on BuilderPro yet" are licensed contractors homeowners looked at: good people to invite.</p>';
+  box.innerHTML=h;
+}
 
 /* ---------- Home: where BuilderPro stands, what needs you, what runs on its own ---------- */
 async function viewHome(){

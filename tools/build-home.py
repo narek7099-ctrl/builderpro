@@ -88,6 +88,11 @@ def build():
         assert 'var MEDIA = {}/*media*/;' in s
         s = s.replace('var MEDIA = {}/*media*/;', 'var MEDIA = %s;' % json.dumps(got, separators=(',', ':')), 1)
         print('website photo/video slots filled: %d' % len(got))
+        # "Popular in California" links to the city pages (tools/build-pages.py writes the list)
+        pop = os.path.join(ROOT, 'assets', 'market', 'pop.json')
+        links = json.load(io.open(pop, encoding='utf-8')) if os.path.exists(pop) else []
+        assert 'var POP = []/*pop*/;' in s
+        s = s.replace('var POP = []/*pop*/;', 'var POP = %s;' % json.dumps(links, separators=(',', ':')), 1)
         print('index.html: the contractor search (site/market.html); contractor homepage kept at preview.html')
     elif os.path.exists(os.path.join(ROOT, 'site', 'COMING_SOON')):
         full = s.replace('<head>\n', '<head>\n<meta name="robots" content="noindex">\n', 1)

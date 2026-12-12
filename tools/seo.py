@@ -131,6 +131,10 @@ def main():
     order = sorted(pages, key=lambda n: (-float(pri(n)), n))
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     xml += ['  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>' % (SITE + ('/' if n == 'index.html' else '/' + n), lastmod(n), pri(n)) for n in order]
+    # the California city pages (/ca/..., tools/build-pages.py), which live in folders
+    extra = os.path.join(ROOT, 'data', 'pages-sitemap.json')
+    if os.path.exists(extra):
+        xml += ['  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>' % tuple(x) for x in json.load(open(extra))]
     xml.append('</urlset>\n')
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('\n'.join(xml))
     print('%d pages tagged (%d changed), sitemap has %d' % (len(pages), changed, len(pages)))

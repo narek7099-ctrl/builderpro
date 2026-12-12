@@ -86,3 +86,14 @@
 @top.bpx-dark :is(.lp-seg, .lp-off, .lp-tips button) { background: #2A2D32 !important; color: #E8ECF3 !important }
 @top.bpx-dark .lp-head b, @top.bpx-dark .lp-tips button { color: #E8ECF3 !important }
 @top.bpx-dark .lp-seg button.on { background: #E8ECF3 !important; color: #1F2125 !important }
+@top .lp-stats { margin: 0 0 14px !important; padding: 14px !important; border-radius: 16px !important; background: #FFFFFF !important }
+@top .lp-st-h { display: flex !important; justify-content: space-between !important; align-items: baseline !important; gap: 10px !important; flex-wrap: wrap !important; margin: 0 0 10px !important }
+@top .lp-st-h b { font-size: 15px !important; font-weight: 750 !important; color: #1F2125 !important }
+@top .lp-st-h span { font-size: 12.5px !important; color: #5B6B82 !important }
+@top .lp-st-g { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important }
+@top .lp-st-g > div { display: flex !important; flex-direction: column !important; gap: 2px !important; padding: 10px 12px !important; border-radius: 12px !important; background: #EEF1F6 !important }
+@top .lp-st-g .ms { font-size: 18px !important; color: #0B8A69 !important }
+@top .lp-st-g b { font-size: 22px !important; font-weight: 750 !important; color: #1F2125 !important; font-variant-numeric: tabular-nums !important }
+@top .lp-st-g small { font-size: 12px !important; color: #5B6B82 !important }
+@top .lp-stats p { margin: 10px 0 0 !important; font-size: 13px !important; color: #5B6B82 !important }
+@media (max-width: 560px) { @top .lp-st-g { grid-template-columns: repeat(2, minmax(0, 1fr)) !important } }
