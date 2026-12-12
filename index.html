@@ -32,7 +32,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block" rel="stylesheet">
 <!--
   The BuilderPro website (2026-12-10, owner: "make the builderpro website like a search based website
@@ -74,7 +74,7 @@
   --bg:#EEF1F6;--card:#FFFFFF;--ink:#1F2125;--ink2:#4A5060;--mut:#6E7380;--mut2:#9AA0AA;--line:#DCE2E9;--line2:#E8ECF1;--soft:#F5F7FA;
   --mint:#16C79A;--mint-d:#0B8A69;--mint-s:#E8F9F4;--blue:#2456D3;--blue-s:#EEF2FC;--amber:#9A6512;--amber-s:#FFF6E5;
   --sh:0 1px 2px rgba(31,33,37,.05),0 4px 14px rgba(31,33,37,.05);--sh2:0 2px 6px rgba(31,33,37,.06),0 16px 40px rgba(31,33,37,.12);
-  --r:14px;--sans:"Inter Tight",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:light;
+  --r:14px;--disp:"Bricolage Grotesque","Inter Tight",-apple-system,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--sans:"Inter Tight",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:light;
   --top:68px;--col:720px;--lead:172px;
 }
 *{box-sizing:border-box}
@@ -440,11 +440,6 @@ body.rs .page{max-width:none}
 .after b{display:block;margin-bottom:2px;color:var(--ink)}
 .after .linkb{font-size:14px}
 /* the homepage's bits around the results list */
-.hhead{padding:22px 0 2px}
-.hhead h1{margin:0 0 8px;font-size:25px;letter-spacing:-.03em;line-height:1.15;font-weight:720}
-.hhead .sq{margin:0 0 12px}
-.hhead .trust{justify-content:flex-start;margin:0;gap:4px 16px;font-size:13.5px;color:var(--mut);font-weight:500}
-.hhead .trust .ms{font-size:16px}
 .trow{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;margin:0 -24px;padding-left:24px;padding-right:24px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 40px),transparent)}
 .trow::-webkit-scrollbar{display:none}
 .res-l .trow{margin:0;padding-left:0;padding-right:0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
@@ -494,6 +489,181 @@ body.rs .page{max-width:none}
 .ft-b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:16px 0 calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line2);font-size:13px}
 
 /* ---------- smaller screens ---------- */
+/* ---------- the homepage, 2026-12-12 (owner: "use all the design features we can find, and think what will make
+   homeowners use this"): a hero that starts from the job, a license check, how it works, and why we're not a lead site */
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px;align-items:center;margin-top:18px;padding:34px 32px 32px;border-radius:24px;border:1px solid var(--line2);
+  background:radial-gradient(560px 280px at 100% -10%,rgba(22,199,154,.22),transparent 70%),radial-gradient(460px 260px at -10% 120%,rgba(36,86,211,.08),transparent 70%),#fff}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(11,138,105,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(11,138,105,.07) 1px,transparent 1px);background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(420px 300px at 100% 0,#000,transparent 75%);mask-image:radial-gradient(420px 300px at 100% 0,#000,transparent 75%)}
+.hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;font-size:13px;font-weight:650;color:var(--mint-d);letter-spacing:.005em}
+.hero .eyebrow{padding:5px 12px 5px 10px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid #CFEDE3;box-shadow:0 1px 2px rgba(11,138,105,.08)}
+.pulse{position:relative;width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.pulse::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--mint);opacity:0;animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:.7}80%,100%{transform:scale(1.4);opacity:0}}
+.hero h1{margin:0;font-family:var(--disp);font-size:44px;line-height:1.02;letter-spacing:-.035em;font-weight:760;font-variation-settings:'opsz' 96;text-wrap:balance;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--mint-d);background:linear-gradient(transparent 64%,rgba(22,199,154,.26) 64%,rgba(22,199,154,.26) 92%,transparent 92%);padding:0 2px}
+.lede{margin:14px 0 0;max-width:46ch;font-size:16.5px;line-height:1.55;color:var(--ink2);text-wrap:pretty}
+.hero .sq{margin:18px 0 0}
+.hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn.ink{background:var(--mint);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 8px 20px -8px rgba(11,138,105,.55)}
+.btn.ink:hover{filter:brightness(.97);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 12px 26px -10px rgba(11,138,105,.6)}
+.btn.ghost{background:rgba(255,255,255,.85);border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:#B9D9CE;background:#fff}
+.btn.ghost .ms{color:var(--mint-d)}
+.btn,.chip,.job,.tl{transition:transform .14s var(--ease),filter .15s,box-shadow .2s,border-color .15s,background-color .15s}
+.btn:active,.chip:active,.job:active,.sq-go:active{transform:scale(.97)}
+.hero-card{position:relative;padding:18px 18px 16px;border-radius:18px;background:#fff;border:1px solid var(--line2);transform:rotate(2deg);transition:transform .35s var(--ease);
+  box-shadow:0 1px 2px rgba(31,33,37,.04),0 22px 44px -18px rgba(11,138,105,.35)}
+.hero-card:hover{transform:rotate(0) translateY(-2px)}
+.hc-top{display:flex;align-items:center;gap:8px;padding-bottom:12px;margin-bottom:10px;border-bottom:1px dashed var(--line)}
+.hc-top .ms{color:var(--mint-d);font-variation-settings:'FILL' 1}
+.hc-top b{font-family:var(--disp);font-size:16px;letter-spacing:-.02em}
+.hero-card ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.hero-card li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:550;color:var(--ink2)}
+.hero-card li .ms{font-size:19px;color:var(--mint-d);font-variation-settings:'FILL' 1}
+.hero-card li:last-child .ms{color:#E2A33A}
+.hero-card p{margin:12px 0 0;font-size:12px;color:var(--mut)}
+.hero.enter .hero-tx>*,.hero.enter .hero-card{animation:rise .6s var(--ease) both}
+.hero.enter .hero-tx>*:nth-child(2){animation-delay:.05s}.hero.enter .hero-tx>*:nth-child(3){animation-delay:.1s}.hero.enter .hero-tx>*:nth-child(n+4){animation-delay:.15s}
+.hero.enter .hero-card{animation-name:rise-card;animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes rise-card{from{opacity:0;transform:rotate(6deg) translateY(16px)}}
+.jobs-s{margin-top:26px}
+.jobs-s h2,.rhd h2,.hsec h2,.grp h2,.lc h2{font-family:var(--disp);font-variation-settings:'opsz' 48;letter-spacing:-.025em}
+.jobs-s h2{margin:0 0 12px;font-size:21px;font-weight:720}
+.jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.job{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:112px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line2)}
+.job:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--tc) 30%,#fff);box-shadow:0 14px 28px -16px color-mix(in srgb,var(--tc) 55%,transparent)}
+.job:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ji{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--ta);color:var(--tc)}
+.ji .ms{font-size:23px;font-variation-settings:'opsz' 24,'wght' 450,'FILL' 1}
+.jl{font-size:14.5px;font-weight:620;line-height:1.3;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.ja{position:absolute;top:14px;right:12px;font-size:19px;color:var(--tc);opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s var(--ease)}
+.job:hover .ja,.job:focus-visible .ja{opacity:1;transform:none}
+.jobs-s.enter .job{animation:rise .5s var(--ease) both;animation-delay:calc(.15s + var(--i) * 35ms)}
+.rhd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:34px 0 0}
+.rhd h2{margin:0;font-size:22px;font-weight:720}
+.rhd span{font-size:14px;color:var(--mut)}
+.rhd+.count{margin-top:4px}
+/* result cards */
+.row{transition:transform .22s var(--ease),box-shadow .22s,border-color .2s}
+.row:hover{transform:translateY(-2px);border-color:#CFE6DE;box-shadow:0 2px 6px rgba(31,33,37,.04),0 16px 32px -18px rgba(11,138,105,.35)}
+.res.anim .row{animation:rise .45s var(--ease) both;animation-delay:calc(var(--i) * 40ms)}
+.md.mono{display:grid;place-items:center;background:var(--ta);background-image:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,0) 55%)}
+.md.mono b{font-family:var(--disp);font-size:30px;font-weight:720;letter-spacing:-.03em;color:var(--tc);font-variation-settings:'opsz' 48}
+.md.mono .ms{position:absolute;right:7px;bottom:7px;font-size:17px;color:var(--tc);opacity:.55;font-variation-settings:'FILL' 1}
+.mcard .md.mono b{font-size:24px}
+.rt.none{gap:5px;font-size:13.5px}
+.rt.none>.ms{font-size:16px;color:#C7CED8;font-variation-settings:'FILL' 1}
+.rt.none .d{color:var(--mut2)}
+.rt.none .linkb{font-size:13.5px;font-weight:600}
+.grp h2{font-size:19px}
+.hsec h2{font-size:22px;font-weight:720}
+/* how it works: a numbered line, not three boxes */
+.steps{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative}
+.steps::before{content:'';position:absolute;top:19px;left:20px;right:12%;border-top:2px dashed #BFE3D6}
+.steps li{position:relative}
+.sn{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font:700 16px/1 var(--disp);box-shadow:0 0 0 6px var(--bg)}
+.steps li>.ms{position:absolute;top:8px;left:52px;font-size:22px;color:var(--mint-d)}
+.steps h3{margin:14px 0 4px;font-size:16.5px;letter-spacing:-.015em}
+.steps p{margin:0;font-size:14.5px;color:var(--mut);max-width:32ch}
+/* not a lead site */
+.vs{display:grid;border-radius:18px;background:#fff;border:1px solid var(--line2);overflow:hidden}
+.vs-r{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);align-items:center}
+.vs-r>span{padding:13px 16px;font-size:14.5px;border-top:1px solid var(--line2)}
+.vs-h>span{border-top:0;font-size:13px;font-weight:650;color:var(--mut);padding-top:14px;padding-bottom:12px}
+.vs-r>span:first-child{font-weight:550;color:var(--ink2)}
+.vs .us{display:flex;align-items:center;gap:6px;background:var(--mint-s);color:var(--mint-d);font-weight:650;border-top-color:#D3EFE5}
+.vs-h .us{color:var(--mint-d);font-family:var(--disp);font-size:15px;letter-spacing:-.01em}
+.vs .us .ms{font-size:18px}
+.vs .them{color:var(--mut)}
+/* the license check */
+.lc{border-top:0;padding-top:0;margin-top:30px}
+.lc-card{position:relative;isolation:isolate;overflow:hidden;padding:26px;border-radius:22px;border:1px solid #D3EFE5;background:linear-gradient(180deg,#F1FBF7,#fff 70%)}
+.lc-card::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(11,138,105,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(11,138,105,.06) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(360px 220px at 0 0,#000,transparent 75%);mask-image:radial-gradient(360px 220px at 0 0,#000,transparent 75%)}
+.lc-hd{display:flex;gap:16px;align-items:flex-start}
+.lc-badge{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:var(--ink);color:var(--mint);box-shadow:0 10px 22px -10px rgba(31,33,37,.5)}
+.lc-badge .ms{font-size:26px;font-variation-settings:'FILL' 1}
+.lc-hd .eyebrow{margin:0 0 4px}
+.lc h2{margin:0;font-size:23px;font-weight:720;line-height:1.15;text-wrap:balance}
+.lc-hd p:last-child{margin:8px 0 0;font-size:15px;color:var(--ink2);max-width:58ch}
+.lc-f{display:flex;align-items:center;gap:6px;margin-top:20px;height:56px;padding:0 6px 0 16px;border-radius:999px;background:#fff;border:1px solid var(--line);transition:box-shadow .2s,border-color .2s}
+.lc-f:focus-within{border-color:var(--mint);box-shadow:0 0 0 4px rgba(22,199,154,.15)}
+.lc-f>.ms{color:var(--mut);font-size:22px}
+.lc-f input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 16px var(--sans);color:var(--ink)}
+.lc-f input::placeholder{color:var(--mut2)}
+.lc-f .btn{height:44px;padding:0 22px}
+#lcOut:empty{display:none}
+#lcOut{margin-top:16px}
+.lc-wait{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--mut)}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--mint-d);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lc-none{display:flex;gap:12px;padding:16px;border-radius:14px;background:var(--amber-s);border:1px solid #F1DDB4;animation:rise .3s var(--ease)}
+.lc-none>.ms{color:var(--amber);font-variation-settings:'FILL' 1}
+.lc-none b{display:block;font-size:15px}
+.lc-none p{margin:4px 0 8px;font-size:14px;color:var(--ink2)}
+.linkb .ms{font-size:16px;vertical-align:-3px;margin-left:3px}
+a.linkb{text-decoration:none}
+a.linkb:hover{text-decoration:underline}
+.lc-list{display:grid;gap:12px}
+.lic-c{position:relative;overflow:hidden;padding:18px;border-radius:16px;background:#fff;border:1px solid var(--line2);box-shadow:0 1px 2px rgba(31,33,37,.04);animation:rise .35s var(--ease) both}
+.lic-c::after{content:'verified';position:absolute;right:-18px;bottom:-34px;font:400 120px/1 'Material Symbols Rounded';color:var(--mint);opacity:.07;font-variation-settings:'FILL' 1;pointer-events:none}
+.lic-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lic-h h3{margin:0;font-size:17px;letter-spacing:-.015em}
+.lic-h span{font-size:13.5px;color:var(--mut)}
+.lic-ok{display:inline-flex !important;align-items:center;gap:4px;flex:none;height:28px;padding:0 11px;border-radius:999px;background:var(--mint-s);color:var(--mint-d) !important;font-size:13px !important;font-weight:700}
+.lic-ok .ms{font-size:17px;font-variation-settings:'FILL' 1}
+.lic-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin:14px 0 0;padding:14px 0 0;border-top:1px dashed var(--line)}
+.lic-g div{min-width:0}
+.lic-g .w{grid-column:1/-1}
+.lic-g dt{font-size:12px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.lic-g dd{margin:0;font-size:14.5px;font-weight:600;color:var(--ink)}
+.lic-g dd small{font-weight:500;color:var(--mut)}
+.lic-g .y{display:inline-flex;align-items:center;gap:3px;color:var(--mint-d)}
+.lic-g .y .ms{font-size:17px}
+.tn{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.lic-a{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:14px}
+.lic-a .linkb{font-size:14px}
+/* the phone's quote bar on the homepage */
+.qbar{display:none}
+@media (max-width:1180px) and (min-width:981px){.hero{grid-template-columns:1fr}.hero-card{display:none}.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;margin-top:12px}
+  .hero-card{display:none}
+  body.hm.rs.past:not(.mapon) .qbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:35;gap:8px;padding:8px;border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(220,226,233,.9);box-shadow:0 12px 32px -12px rgba(31,33,37,.35);animation:rise .4s var(--ease) both}
+  .qbar .btn{flex:1;height:46px;padding:0 12px}
+  body.hm.rs main{padding-bottom:84px}
+}
+@media (max-width:640px){
+  .hero{padding:24px 18px 20px;border-radius:20px}
+  .hero h1{font-size:31px}
+  .lede{font-size:15.5px;margin-top:10px}
+  .hero-acts{display:none}
+  .jobs-s{margin-top:22px}
+  .jobs-s h2{font-size:19px}
+  .jobs{grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:40%;overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none}
+  .jobs::-webkit-scrollbar{display:none}
+  .job{scroll-snap-align:start;min-height:104px;padding:12px}
+  .rhd{margin-top:28px}
+  .rhd h2{font-size:20px}
+  .steps{grid-template-columns:1fr;gap:18px;padding-left:0}
+  .steps::before{display:none}
+  .steps li:not(:last-child)::before{content:'';position:absolute;left:19px;top:46px;bottom:-12px;border-left:2px dashed #BFE3D6}
+  .steps li{padding-left:56px}
+  .sn{position:absolute;left:0;top:0}
+  .steps li>.ms{display:none}
+  .steps h3{margin-top:8px}
+  .vs-r{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.9fr)}
+  .vs-r>span{padding:11px 10px;font-size:13.5px}
+  .lc-card{padding:20px 16px;border-radius:20px}
+  .lc-hd{flex-direction:column;gap:12px}
+  .lc h2{font-size:21px}
+  .lc-f{height:52px;padding-left:12px}
+  .lc-f>.ms{display:none}
+  .lc-f .btn{padding:0 16px}
+  .lic-g{grid-template-columns:1fr 1fr}
+}
 @media (max-width:1180px) and (min-width:981px){
   .res{gap:18px}
   .row{grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start}
@@ -534,16 +704,11 @@ body.rs .page{max-width:none}
 @media (max-width:640px){
   .wrap,.page{padding:0 16px}
   .top-in{gap:12px}
-  .hhead .sq{flex-wrap:wrap;height:auto;border-radius:24px;padding:4px 0}
-  .hhead .sq .qi{height:48px}
-  .hhead .sq-loc{order:3;flex:1 1 100%;border-left:0;border-top:1px solid var(--line);height:46px;margin:0;padding:0 18px}
-  .hhead .sq-loc input{width:100%}
-  .hhead .sq-go{order:2}
-  .hhead{padding-top:16px}
-  .hhead h1{font-size:22px;margin-bottom:10px}
-  .hhead .trust{gap:4px 14px;font-size:13px}
-  .hhead .trust .ms{font-size:16px}
-  .hhead .trust li:nth-child(3){display:none}
+  .hero .sq{flex-wrap:wrap;height:auto;border-radius:24px;padding:4px 0}
+  .hero .sq .qi{height:48px}
+  .hero .sq-loc{order:3;flex:1 1 100%;border-left:0;border-top:1px solid var(--line);height:46px;margin:0;padding:0 18px}
+  .hero .sq-loc input{width:100%}
+  .hero .sq-go{order:2}
   .rv-empty{flex-direction:column;align-items:flex-start;gap:8px}
   .rv-sum{gap:18px;padding:14px}
   .rv-big b{font-size:32px}
@@ -821,11 +986,23 @@ BPM.searchSheet = function () {
 BPM.home = function (e) { if (e && (e.metaKey || e.ctrlKey)) return true; S.menu = false; go({}); return false; };
 
 /* ---------- the homepage: the results screen, with the home bits around the list ---------- */
+var JOBS = [['roofing', 'Roof leak or repair', 'roofing'], ['plumbing', 'Leak, clog or water heater', 'water_drop'], ['hvac', 'AC or heat not working', 'mode_fan'],
+  ['electrical', 'Panel, outlets or EV charger', 'electrical_services'], ['remodeling', 'Kitchen or bath remodel', 'kitchen'], ['painting', 'Painting, inside or out', 'format_paint'],
+  ['landscaping', 'Yard, lawn or sprinklers', 'yard'], ['windows and doors', 'Windows and doors', 'sensor_window']];
 function homeHead() {
-  return '<div class="hhead"><h1>Find a licensed contractor near you</h1>'
+  var en = !S.heroShown && !CALM ? ' enter' : ''; S.heroShown = true;
+  var jobs = JOBS.map(function (j, i) { var t = TINT[catIdx(j[0])]; return '<button type="button" class="job t' + t + '" style="--i:' + i + '" onclick="BPM.cat(\'' + j[0] + '\')"><span class="ji"><span class="ms">' + j[2] + '</span></span><span class="jl">' + j[1] + '</span><span class="ms ja">arrow_forward</span></button>'; }).join('');
+  return '<section class="hero' + en + '" aria-labelledby="heroH">'
+    + '<div class="hero-tx"><p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Every licensed contractor in California</p>'
+    + '<h1 id="heroH">Hire a contractor you can <em>actually trust</em></h1>'
+    + '<p class="lede">See each pro\'s license, insurance and homeowner reviews before you call. No account, and your number never gets sold.</p>'
     + (narrow() ? searchBox('hs', 'big') : '')
-    + '<ul class="trust"><li><span class="ms">check</span>No account needed</li><li><span class="ms">check</span>Call pros directly</li><li><span class="ms">check</span>Your number only goes to pros you pick</li></ul>'
-    + '</div>';
+    + '<div class="hero-acts"><button type="button" class="btn ink" onclick="BPM.quoteAny()"><span class="ms">bolt</span>Get 3 free quotes</button><button type="button" class="btn ghost" onclick="BPM.toCheck()"><span class="ms">verified_user</span>Check a license</button></div></div>'
+    + '<aside class="hero-card" aria-label="What you see for every pro"><div class="hc-top"><span class="ms">verified</span><b>Before you call</b></div><ul>'
+    + '<li><span class="ms">check_circle</span>License active with the state</li><li><span class="ms">check_circle</span>Workers\' comp on file</li><li><span class="ms">check_circle</span>Bonded</li><li><span class="ms">check_circle</span>Years in business</li><li><span class="ms">star</span>Homeowner reviews</li></ul>'
+    + '<p>Straight from California\'s license board</p></aside>'
+    + '</section>'
+    + '<section class="jobs-s' + en + '" aria-labelledby="jobsH"><h2 id="jobsH">What needs doing?</h2><div class="jobs">' + jobs + '</div></section>';
 }
 /* the trades as one row of chips, on every results screen: tap one to search it */
 function tradeRow() {
@@ -834,17 +1011,77 @@ function tradeRow() {
     + CATS.map(function (c) { return '<button type="button" class="chip' + (on(c) ? ' on' : '') + '" onclick="BPM.cat(\'' + c[0] + '\')"><span class="ms">' + c[2] + '</span>' + c[1] + '</button>'; }).join('') + '</nav>';
 }
 function homeFoot() {
-  return '<section class="hsec"><h2>Find a pro without the runaround</h2><div class="why">'
-    + '<div><span class="ic"><span class="ms">person_off</span></span><div><h3>No sign-up, ever</h3><p>Search, compare, save and call pros without making an account. We only ask for your name and number when you ask a pro for a quote.</p></div></div>'
-    + '<div><span class="ic"><span class="ms">phone_locked</span></span><div><h3>Your number isn\'t sold</h3><p>Your request goes only to the pro you pick, or to 3 if you tick the box. It isn\'t sold to a list of contractors, so your phone won\'t blow up.</p></div></div>'
-    + '<div><span class="ic"><span class="ms">verified</span></span><div><h3>Real license facts</h3><p>Each contractor\'s license number, workers\' comp, bond and years in business, straight from the state board, before you call.</p></div></div>'
-    + '</div></section>'
+  var steps = [['search', 'Tell us the job', 'Pick what needs doing, or search any trade near your ZIP.'],
+    ['fact_check', 'Compare the facts', 'License, workers\' comp, bond, years in business and reviews from homeowners, side by side.'],
+    ['call', 'Call or get quotes', 'Call a pro yourself, or ask up to 3 for a free quote. Your number goes only to the pros you pick.']];
+  var vs = [['Make an account first', 'Never', 'Usually'], ['Your number sold to several contractors', 'Never', 'Often'], ['License, workers\' comp and bond shown', 'For every pro', 'Rarely'], ['Call the contractor directly', 'Yes', 'Through the site']];
+  return lcHtml()
+    + '<section class="hsec how"><h2>How it works</h2><ol class="steps">' + steps.map(function (x, i) { return '<li><span class="sn">' + (i + 1) + '</span><span class="ms">' + x[0] + '</span><h3>' + x[1] + '</h3><p>' + x[2] + '</p></li>'; }).join('') + '</ol></section>'
+    + '<section class="hsec"><h2>Not another lead site</h2><div class="vs" role="table" aria-label="BuilderPro compared with lead-selling sites"><div class="vs-r vs-h" role="row"><span role="columnheader"></span><span role="columnheader" class="us">BuilderPro</span><span role="columnheader">Lead-selling sites</span></div>'
+    + vs.map(function (r) { return '<div class="vs-r" role="row"><span role="rowheader">' + r[0] + '</span><span role="cell" class="us"><span class="ms">check</span>' + r[1] + '</span><span role="cell" class="them">' + r[2] + '</span></div>'; }).join('') + '</div></section>'
     + '<section class="hsec"><div class="duo">'
-    + '<div class="feat">' + media('project-demo', { t: 5, icon: 'smartphone' }) + '<div><small>For homeowners</small><h3>Your project, all in one place</h3><p>Hire a pro on BuilderPro and you get a private page for the job: the schedule, photos as the work goes, the agreement and payments.</p><div class="acts">' + (S.session ? '<a class="btn line sm" href="/app.html#my">My projects</a>' : '<button type="button" class="btn line sm" onclick="BPM.quoteAny()">Get 3 free quotes</button>') + '</div></div></div>'
-    + '<div class="feat c">' + media('pros-film', { t: 1, icon: 'construction' }) + '<div><small>For contractors</small><h3>Homeowners near you are searching</h3><p>Get your free listing so they can find you and send you jobs, with no fee per lead. Or run your whole business on BuilderPro.</p><div class="acts"><a class="btn mint sm" href="/contractors.html" data-t="pro_cta">See how it works</a><a class="btn line sm" href="/app.html">Contractor log in</a></div></div></div>'
+    + '<div class="feat">' + (MEDIA['project-demo'] ? media('project-demo', { t: 5, icon: 'smartphone' }) : '') + '<div><small>For homeowners</small><h3>Your project, all in one place</h3><p>Hire a pro on BuilderPro and you get a private page for the job: the schedule, photos as the work goes, the agreement and payments.</p><div class="acts">' + (S.session ? '<a class="btn line sm" href="/app.html#my">My projects</a>' : '<button type="button" class="btn line sm" onclick="BPM.quoteAny()">Get 3 free quotes</button>') + '</div></div></div>'
+    + '<div class="feat c">' + (MEDIA['pros-film'] ? media('pros-film', { t: 1, icon: 'construction' }) : '') + '<div><small>For contractors</small><h3>Homeowners near you are searching</h3><p>Get your free listing so they can find you and send you jobs, with no fee per lead. Or run your whole business on BuilderPro.</p><div class="acts"><a class="btn mint sm" href="/contractors.html" data-t="pro_cta">See how it works</a><a class="btn line sm" href="/app.html">Contractor log in</a></div></div></div>'
     + '</div></section>'
     + (POP.length ? '<section class="hsec"><h2>Popular in California</h2><nav class="pop" aria-label="Popular searches">' + POP.map(function (x) { return '<a href="' + x[0] + '">' + esc(x[1]) + '</a>'; }).join('') + '</nav></section>' : '');
 }
+
+/* ---------- the license check: a license number or a business name -> what the state board's list says ---------- */
+var CA_LABEL = { A: 'General engineering', B: 'General building', B2: 'Residential remodeling', C2: 'Insulation', C4: 'Boilers', C5: 'Framing', C6: 'Cabinets & millwork', C7: 'Low voltage', C8: 'Concrete', C9: 'Drywall', C10: 'Electrical', C11: 'Elevators', C12: 'Grading & paving',
+  C13: 'Fencing', C15: 'Flooring', C16: 'Fire protection', C17: 'Glass & windows', C20: 'HVAC', C21: 'Demolition', C22: 'Asbestos', C23: 'Ornamental metal', C27: 'Landscaping', C28: 'Locks & security', C29: 'Masonry', C31: 'Traffic control', C32: 'Parking & highway',
+  C33: 'Painting', C34: 'Pipelines', C35: 'Plastering', C36: 'Plumbing', C38: 'Refrigeration', C39: 'Roofing', C42: 'Sanitation', C43: 'Sheet metal', C45: 'Signs', C46: 'Solar', C47: 'Manufactured housing', C49: 'Tree service', C50: 'Reinforcing steel',
+  C51: 'Structural steel', C53: 'Swimming pools', C54: 'Tile', C55: 'Water treatment', C57: 'Well drilling', C60: 'Welding', C61: 'Specialty' };
+var CSLB = 'https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx';
+var LC = { q: '', busy: false, rows: null, pros: {} };
+function lcHtml() {
+  return '<section class="hsec lc" id="check" aria-labelledby="lcH"><div class="lc-card">'
+    + '<div class="lc-hd"><span class="lc-badge"><span class="ms">verified_user</span></span><div><p class="eyebrow">Free license check</p><h2 id="lcH">Got a quote already? Check the license first.</h2><p>Type the license number from their quote, truck or card, or the business name. We\'ll show what California\'s license board says.</p></div></div>'
+    + '<form class="lc-f" onsubmit="return BPM.lic(this)" role="search"><label class="sr" for="lcq">License number or business name</label><span class="ms">badge</span><input id="lcq" name="q" autocomplete="off" enterkeyhint="search" maxlength="80" placeholder="License # or business name" value="' + esc(LC.q) + '"><button class="btn mint" type="submit">Check</button></form>'
+    + '<div id="lcOut" aria-live="polite">' + lcOut() + '</div></div></section>';
+}
+function lcYears(d) { var y = d ? new Date().getFullYear() - (+String(d).slice(0, 4)) : 0; return y > 0 ? y : 0; }
+function lcDate(d) { if (!d) return ''; var x = new Date(d + 'T12:00:00'); return isNaN(x) ? d : x.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+function lcPro(r) {
+  var labels = (r.classes || []).map(function (c) { return CA_LABEL[c] || ''; }).filter(Boolean);
+  var p = { kind: 'l', id: 'ca:' + r.lic, name: title(r.name), trade: labels.slice(0, 2).join(' · ') || 'Licensed contractor', city: r.city || '', state: 'CA', zip: '', years: lcYears(r.issued), since: r.issued ? String(r.issued).slice(0, 4) : '', expires: r.expires || '',
+    workers: r.wc === 'insured', bonded: !!r.bonded, lic: String(r.lic), phone: '', check: 'https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=' + encodeURIComponent(r.lic), match: '' };
+  LC.pros[p.id] = p; return p;
+}
+function lcOut() {
+  if (LC.busy) return '<div class="lc-wait"><span class="spin" aria-hidden="true"></span>Checking the state board\'s list…</div>';
+  if (!LC.rows) return '';
+  if (!LC.rows.length) return '<div class="lc-none"><span class="ms">error</span><div><b>No active license found for “' + esc(LC.q) + '”</b>'
+    + '<p>It may be under a different business name, so ask them for their license number. In California, a job over $1,000 in labor and materials needs a licensed contractor.</p>'
+    + '<a class="linkb" href="' + CSLB + '" target="_blank" rel="noopener">Search the state board\'s full list<span class="ms">open_in_new</span></a></div></div>';
+  return '<div class="lc-list">' + LC.rows.map(function (r) {
+    var p = lcPro(r), labels = (r.classes || []).map(function (c) { return CA_LABEL[c] || ''; }).filter(Boolean);
+    return '<article class="lic-c"><div class="lic-h"><div><h3>' + esc(p.name) + '</h3><span>' + (r.dba ? 'dba ' + esc(title(r.dba)) + ' · ' : '') + esc(title(r.city || '')) + '</span></div><span class="lic-ok"><span class="ms">verified</span>Active</span></div>'
+      + '<dl class="lic-g"><div><dt>License</dt><dd class="tn">#' + esc(r.lic) + '</dd></div><div><dt>Licensed since</dt><dd>' + (p.since ? esc(p.since) + (p.years ? ' <small>(' + p.years + ' yrs)</small>' : '') : '—') + '</dd></div>'
+      + '<div><dt>Expires</dt><dd>' + esc(lcDate(r.expires)) + '</dd></div>'
+      + '<div><dt>Workers\' comp</dt><dd>' + (r.wc === 'insured' ? '<span class="y"><span class="ms">check</span>On file</span>' : r.wc === 'exempt' ? 'Exempt <small>(no employees on file)</small>' : '—') + '</dd></div>'
+      + '<div><dt>Bond</dt><dd>' + (r.bonded ? '<span class="y"><span class="ms">check</span>Bonded</span>' : '—') + '</dd></div>'
+      + '<div class="w"><dt>Licensed for</dt><dd>' + esc(labels.join(', ') || 'Contracting') + '</dd></div></dl>'
+      + '<div class="lic-a"><button type="button" class="btn line sm" onclick="BPM.open(\'' + qid(p.id) + '\')">See reviews</button><a class="linkb" href="' + esc(p.check) + '" target="_blank" rel="noopener">On the state board\'s site<span class="ms">open_in_new</span></a></div></article>';
+  }).join('') + '</div>';
+}
+BPM.lic = function (f) {
+  var q = String(f.elements.q.value || '').trim();
+  if (q.length < 3) { f.elements.q.focus(); return false; }
+  LC.q = q; LC.busy = true; LC.rows = null; $('lcOut').innerHTML = lcOut();
+  T('filter', { q: /^\d+$/.test(q) ? 'license check: number' : 'license check: name' }); // market_events has no kind of its own for this
+  rpc('market_license_check', { q: q }).then(function (d) {
+    LC.busy = false; LC.rows = Array.isArray(d) ? d : [];
+    var o = $('lcOut'); if (o) o.innerHTML = lcOut();
+  });
+  return false;
+};
+/* the phone's quote bar shows once the hero has scrolled away */
+window.addEventListener('scroll', function () { var h = document.querySelector('.hero'); document.body.classList.toggle('past', !!h && h.getBoundingClientRect().bottom < 0); }, { passive: true });
+BPM.toCheck = function () {
+  var c = $('check'); if (!c) return;
+  c.scrollIntoView({ behavior: CALM ? 'auto' : 'smooth', block: 'start' });
+  setTimeout(function () { var i = $('lcq'); if (i) try { i.focus({ preventScroll: true }); } catch (e) {} }, CALM ? 0 : 450);
+};
 /* "Use your ZIP": the location box in the top bar (or the page's own box on a phone) */
 BPM.where = function () {
   var i = $('tsl') || $('hsl'); if (!i) return BPM.searchSheet();
@@ -869,7 +1106,7 @@ function norm(d) {
   (d.licensed || []).forEach(function (p) {
     var y = p.since ? new Date().getFullYear() - (+String(p.since).slice(0, 4)) : 0;
     out.push({ kind: 'l', id: p.id, name: p.name || 'Contractor', trade: p.trade || 'Licensed contractor', city: p.city || '', state: 'CA', zip: p.zip || '', years: y > 0 ? y : 0, since: p.since || '', expires: p.expires || '',
-      workers: !!p.workers, bonded: !!p.bonded, lic: p.license || '', phone: p.phone || '', check: p.check || '', match: p.match });
+      workers: !!p.workers, bonded: !!p.bonded, lic: p.license || '', phone: p.phone || '', check: p.check || '', match: p.match, at: out.length });
   });
   return out;
 }
@@ -882,7 +1119,7 @@ function search() {
       if (key !== S.q + '|' + S.near) return;
       S.busy = false;
       if (!d || !d.ok) S.err = (d && d.error) || 'Search isn\'t available right now.';
-      else { S.res = norm(d); loadStats(S.res); if (!S.home) T('search', { q: S.q, near: S.near, n: S.res.length, pros: S.res.slice(0, 30).map(function (x) { return x.id; }) }); }
+      else { S.res = norm(d); S.anim = true; loadStats(S.res); if (!S.home) T('search', { q: S.q, near: S.near, n: S.res.length, pros: S.res.slice(0, 30).map(function (x) { return x.id; }) }); }
       S.lastKey = key;
       if (S.view === 'results' && !S.id) drawResults(); else if (S.id) drawProfile();
     })
@@ -899,7 +1136,7 @@ function loadStats(list) {
   rpc('market_review_stats', { ids: ids }).then(function (d) {
     if (!d || list !== S.res) return;
     var any = false;
-    list.forEach(function (p) { var x = d[p.id]; if (x && p.kind === 'l') { p.rating = +x[0]; p.count = +x[1]; any = true; } });
+    list.forEach(function (p) { var x = d[p.id]; if (x && p.kind === 'l') { p.rating = +x[0]; p.count = +x[1]; p.fit = null; any = true; } });
     if (any && S.view === 'results' && !S.id) { var y = window.scrollY; drawResults(); window.scrollTo(0, y); }
   });
 }
@@ -911,14 +1148,27 @@ function filtered() {
   if (f.bond) L = L.filter(function (p) { return p.kind === 'l' && p.bonded; });
   if (f.yrs) L = L.filter(function (p) { return p.kind === 'l' && p.years >= 10; });
   if (f.area) L = L.filter(function (p) { return p.match === 'area'; });
-  if (S.sort === 'years') L.sort(function (a, b) { return (b.years || 0) - (a.years || 0); });
+  if (S.sort === 'best') L.sort(function (a, b) { return a.kind !== b.kind ? (a.kind === 'm' ? -1 : 1) : a.kind === 'm' ? 0 : fit(b) - fit(a) || a.at - b.at; });
+  else if (S.sort === 'years') L.sort(function (a, b) { return (b.years || 0) - (a.years || 0); });
   else if (S.sort === 'rating') L.sort(function (a, b) { return (b.rating || 0) - (a.rating || 0) || (b.count || 0) - (a.count || 0); });
   return L;
+}
+/* best match for a homeowner: near them, does house work (not highways or tract homes), reviewed, insured, then experience */
+function fit(p) {
+  if (p.kind !== 'l') return 0;
+  if (p.fit != null) return p.fit;
+  var t = String(p.trade || ''), n = String(p.name || '');
+  var f = (p.match === 'area' ? 3 : 0) + (/^General engineering/.test(t) ? -2 : 0) + (/\b(homes?|development|developers?|communities|land co|builders? group)\b/i.test(n) ? -1.5 : 0)
+    + (p.count ? 2 + (p.rating || 0) / 5 : 0) + (p.workers ? .6 : 0) + (p.bonded ? .3 : 0) + Math.min(p.years || 0, 25) / 25;
+  return (p.fit = f);
 }
 function savedHas(id) { return S.saved.some(function (x) { return x.id === id; }); }
 function cover(p, o) {
   if (p.kind === 'm' && p.cover) return '<div class="md"><img src="' + esc(p.cover) + '" alt="" loading="lazy"></div>';
-  return tradeMedia(p.trade + ' ' + p.name, o);
+  if (o && o.photo) return tradeMedia(p.trade + ' ' + p.name, o);
+  /* no photo yet: their initials on their trade's tint, with the trade's icon, like a business card */
+  var i = catIdx(p.trade + ' ' + p.name);
+  return '<div class="md mono t' + TINT[i] + '" aria-hidden="true"><b>' + esc(initials(p.name)) + '</b><span class="ms">' + CATS[i][2] + '</span></div>';
 }
 function line2(p) {
   return p.kind === 'm'
@@ -929,16 +1179,16 @@ var qid = function (id) { return esc(id).replace(/'/g, ''); };
 /* one result: photo, name, the review stats, what they do and where, a few facts, then the buttons */
 function rateLine(p) {
   if (p.rating && p.count) return '<div class="rt"><span class="stars s">' + stars(p.rating) + '</span><b>' + p.rating.toFixed(1) + '</b><span>(' + p.count + (p.count === 1 ? ' review' : ' reviews') + ')</span></div>';
-  return '<div class="rt none"><span class="stars s">' + stars(0) + '</span><span>No reviews yet</span></div>';
+  return '<div class="rt none"><span class="ms">star</span><span>No reviews yet</span>' + (p.kind === 'l' ? '<span class="d">·</span><button type="button" class="linkb" onclick="BPM.review(\'' + qid(p.id) + '\')">Write the first</button>' : '') + '</div>';
 }
-function card(p) {
+function card(p, i) {
   var id = qid(p.id), tel = String(p.phone || '').replace(/[^\d+]/g, ''), m = p.kind === 'm';
   var where = '<div class="m"><span>' + esc(String(p.trade).split(' · ').slice(0, 2).join(' · ')) + '</span>' + (p.city ? '<span class="d">·</span><span>' + esc(title(p.city)) + '</span>' : '') + '</div>';
   var pills = m ? ['<span class="pl bp"><span class="ms">bolt</span>Free quotes online</span>', p.verified ? '<span class="pl ok"><span class="ms">verified</span>License verified</span>' : '', p.sample ? '<span class="pl">Sample listing</span>' : '']
     : ['<span class="pl ok"><span class="ms">verified</span>Licensed' + (p.years ? ' ' + p.years + (p.years === 1 ? ' yr' : ' yrs') : '') + '</span>', p.workers ? '<span class="pl">Workers\' comp</span>' : '', p.bonded ? '<span class="pl">Bonded</span>' : ''];
   var main = m ? '<button type="button" class="btn mint sm" onclick="BPM.quote(\'' + id + '\')">Request quote</button>'
     : tel ? '<a class="btn line sm" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(p.id) + '"><span class="ms">call</span>Call</a>' : '';
-  return '<article class="row" data-id="' + esc(p.id) + '">'
+  return '<article class="row" data-id="' + esc(p.id) + '" style="--i:' + Math.min(i || 0, 10) + '">'
     + '<button type="button" class="th" onclick="BPM.open(\'' + id + '\')" aria-label="' + esc(p.name) + ' photos" tabindex="-1">' + cover(p) + '</button>'
     + '<div class="rb"><h3 class="nh"><button type="button" class="nm" onclick="BPM.open(\'' + id + '\')">' + esc(p.name) + '</button></h3>'
     + rateLine(p) + where + '<div class="pls">' + pills.filter(Boolean).join('') + '</div></div>'
@@ -979,7 +1229,7 @@ function drawResults() {
     var grouped = S.sort === 'best' && (S.tab || 'all') === 'all' && mem.length && lic.length;
     /* each pro's place in the list: the top of the list sits on top on the map */
     (grouped ? mem.concat(lic) : show).concat(L.slice(S.shown)).forEach(function (p, i) { S.num[p.id] = i + 1; });
-    left = tools + '<p class="count">' + L.length + (L.length === 1 ? ' result' : ' results') + (S.home ? ' near ' : ' for <b style="color:var(--ink);font-weight:600">' + esc(what.toLowerCase()) + '</b> near ') + esc(S.near) + (S.home ? ' <span class="d" style="color:var(--mut2)">·</span> <button type="button" class="linkb" onclick="BPM.where()">' + (S.nearGuess ? 'Use your ZIP' : 'Change') + '</button>' : ' <span class="d" style="color:var(--mut2)">·</span> <span class="okline"><span class="ms">check</span>No account needed</span>') + '</p>'
+    left = tools + (S.home ? '<div class="rhd"><h2>Pros near ' + esc(title(S.near)) + '</h2><span>Licensed, insured and reviewed by homeowners</span></div>' : '') + '<p class="count">' + L.length + (L.length === 1 ? ' result' : ' results') + (S.home ? '' : ' for <b style="color:var(--ink);font-weight:600">' + esc(what.toLowerCase()) + '</b> near ' + esc(S.near)) + (S.home ? ' <span class="d" style="color:var(--mut2)">·</span> <button type="button" class="linkb" onclick="BPM.where()">' + (S.nearGuess ? 'Use your ZIP' : 'Change') + '</button>' : ' <span class="d" style="color:var(--mut2)">·</span> <span class="okline"><span class="ms">check</span>No account needed</span>') + '</p>'
       + (!L.length ? '<div class="empty"><h2>No pros match those filters</h2><p>Turn one off to see more.</p><button type="button" class="btn line" onclick="BPM.clearF()">Clear filters</button></div>'
         : grouped ? '<div class="grp"><h2>On BuilderPro</h2><span>Free quotes online, no account needed</span></div><div class="list">' + mem.map(card).join('') + '</div>'
           + '<div class="grp" style="margin-top:26px"><h2>Licensed contractors</h2><span>From the state license board</span></div><div class="list">' + lic.map(card).join('') + '</div>'
@@ -987,9 +1237,11 @@ function drawResults() {
       + (L.length > S.shown ? '<div class="morebar"><button type="button" class="btn line" onclick="BPM.more()">More results</button></div>' : '')
       + (all.some(function (p) { return p.kind === 'l'; }) ? '<p class="note"><span class="ms">info</span><span>Licensed contractors come from the California Contractors State License Board\'s public list; reviews are from homeowners on BuilderPro. Map pins show each pro\'s ZIP area, not their address. Check a license before you hire.</span></p>' : '');
   }
-  if (S.home) left = homeHead() + tradeRow() + left + homeFoot();
+  if (S.home) left = homeHead() + left + homeFoot();
   else left = tradeRow() + left;
-  m.innerHTML = tabs(all) + '<div class="page"><div class="res"><div class="res-l">' + left + '</div><div class="res-m" id="mapSlot"></div></div></div>';
+  var anim = S.anim && !CALM; S.anim = false;
+  m.innerHTML = tabs(all) + '<div class="page"><div class="res' + (anim ? ' anim' : '') + '"><div class="res-l">' + left + '</div><div class="res-m" id="mapSlot"></div></div></div>'
+    + (S.home ? '<div class="qbar"><button type="button" class="btn ink" onclick="BPM.quoteAny()"><span class="ms">bolt</span>Free quotes</button><button type="button" class="btn ghost" onclick="BPM.toCheck()"><span class="ms">verified_user</span>Check a license</button></div>' : '');
   mapMount(list);
 }
 BPM.tab = function (k) { S.tab = k; S.f.bp = k === 'bp'; S.f.lic = k === 'lic'; S.shown = 12; S.pick = ''; if (S.mapOn) BPM.mapToggle(false); drawResults(); };
@@ -1036,10 +1288,10 @@ function mapMount(list) {
   if (!MAP.list.length && !S.busy) return;
   Promise.all([loadGL(), loadZips()]).then(function () {
     if (MAP.gl || !window.maplibregl) return;
-    var gl = MAP.gl = new maplibregl.Map({ container: MAP.el, style: 'https://tiles.openfreemap.org/styles/positron', center: [-118.3, 34.1], zoom: 9, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, cooperativeGestures: false });
+    var gl = MAP.gl = new maplibregl.Map({ container: MAP.el, style: 'https://tiles.openfreemap.org/styles/liberty', center: [-118.3, 34.1], zoom: 9, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, cooperativeGestures: false });
     gl.touchZoomRotate.disableRotation();
     gl.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
-    var ok = false; gl.on('load', function () { ok = true; });
+    var ok = false; gl.on('load', function () { ok = true; gTone(gl); });
     var swap = function () { if (ok) return; ok = true; try { gl.setStyle(GREY); } catch (e) {} };
     gl.on('error', function () { if (!ok) swap(); });
     setTimeout(swap, 8000);
@@ -1049,6 +1301,27 @@ function mapMount(list) {
     var m = document.querySelector('#mapSlot .map-msg'); if (m) m.remove();
     drawPins();
   }, function () { var s = $('mapSlot'); if (s && !s.querySelector('.map-msg')) s.insertAdjacentHTML('beforeend', '<div class="map-msg">The map couldn\'t load.</div>'); });
+}
+/* OpenFreeMap's "liberty" map, recolored to read like Google Maps: white streets, soft yellow freeways,
+   green parks, blue water, no shop icons (our pins are the only places on it) */
+function gTone(gl) {
+  var paint = function (id, k, v) { if (gl.getLayer(id)) try { gl.setPaintProperty(id, k, v); } catch (e) {} };
+  (gl.getStyle().layers || []).forEach(function (l) {
+    var id = l.id;
+    if (/^poi_|^building-3d$|one_way/.test(id)) try { gl.setLayoutProperty(id, 'visibility', 'none'); } catch (e) {}
+    if (l.type === 'line' && /^(road|bridge|tunnel)_/.test(id) && !/rail|path|pedestrian/.test(id)) {
+      var fwy = /motorway/.test(id), cas = /casing/.test(id);
+      paint(id, 'line-color', cas ? (fwy ? '#EFC15A' : '#DADCE0') : (fwy ? '#FDE293' : '#FFFFFF'));
+    }
+  });
+  paint('background', 'background-color', '#F5F4F1');
+  paint('landuse_residential', 'fill-color', 'rgba(0,0,0,0)');
+  paint('park', 'fill-color', '#CDEBC4'); paint('park_outline', 'line-color', '#CDEBC4');
+  paint('landcover_wood', 'fill-color', '#C6E6BB'); paint('landcover_grass', 'fill-color', '#D3EDC9');
+  paint('water', 'fill-color', '#A8D4F7');
+  ['waterway_tunnel', 'waterway_river', 'waterway_other'].forEach(function (id) { paint(id, 'line-color', '#A8D4F7'); });
+  paint('building', 'fill-color', '#EAE8E4');
+  paint('landuse_school', 'fill-color', '#EEEBE2'); paint('landuse_hospital', 'fill-color', '#F7E9EA');
 }
 /* a steady 0..1 number per pro (mixed, so the two numbers below don't move together) */
 function rnd(id) { var h = 2166136261; for (var i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; return (h >>> 0) / 4294967296; }
@@ -1139,7 +1412,7 @@ document.addEventListener('mouseover', function (e) {
 
 /* ---------- a pro's page ---------- */
 var PRO = {};
-function findPro(id) { return (S.res || []).filter(function (p) { return p.id === id; })[0] || S.saved.filter(function (p) { return p.id === id; })[0] || null; }
+function findPro(id) { return (S.res || []).filter(function (p) { return p.id === id; })[0] || S.saved.filter(function (p) { return p.id === id; })[0] || LC.pros[id] || null; }
 BPM.open = function (id) { if (S.view === 'results') T('result_click', { pro: id, q: S.q, near: S.near }); S.scroll = window.scrollY; if (S.mapOn) BPM.mapToggle(false); go({ q: S.view === 'saved' ? null : S.q, near: S.view === 'saved' ? null : S.near, view: S.view === 'saved' ? 'saved' : '', home: S.view !== 'saved' && S.home, id: id }); };
 BPM.back = function () {
   if (history.length > 1 && S.cameFromList) { history.back(); return; }
