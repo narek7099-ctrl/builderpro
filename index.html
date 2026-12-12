@@ -51,10 +51,11 @@
   Addresses: /?s=roofing&near=91502 (results), &id=<listing> (a profile), /?view=saved.
   Never ?pro=, #pros or #my here: the forwarder sends those on to the app.
 
-  Look (2026-12-11, owner: "make it look like the software, search engine style, the black is killing the
-  vibes ... more of an Airbnb search style"): the app's light grey page, white cards, Inter Tight, mint
-  buttons, blue map pins; light only, like the app. Results sit next to a map (Airbnb), pins at each pro's
-  ZIP (assets/market/ca-zip.json, Census ZIP centers; never a street address).
+  Look (2026-12-11/12, owner: "make it look like the software, search engine style, the black is killing
+  the vibes" then "switch around things ... less vibe coded more like a search engine"): the app's colors
+  (light grey page, white, mint, blue links), light only. Home = a logo and one search box; results = tabs,
+  a list of results with blue names, and a map with a pin at each pro's ZIP (assets/market/ca-zip.json,
+  Census ZIP centers; never a street address); a pro's page = a business profile with action buttons.
 
   Photos and videos: every picture on the page is a named slot (SLOTS below). Put a file named after the
   slot in assets/market/media/ (roofing photo -> trade-roofing.jpg, the home film -> home-film.mp4, its
@@ -66,12 +67,13 @@
   --bg:#EEF1F6;--card:#FFFFFF;--ink:#1F2125;--ink2:#4A5060;--mut:#6E7380;--mut2:#9AA0AA;--line:#DCE2E9;--line2:#E8ECF1;--soft:#F5F7FA;
   --mint:#16C79A;--mint-d:#0B8A69;--mint-s:#E8F9F4;--blue:#2456D3;--blue-s:#EEF2FC;--amber:#9A6512;--amber-s:#FFF6E5;
   --sh:0 1px 2px rgba(31,33,37,.05),0 4px 14px rgba(31,33,37,.05);--sh2:0 2px 6px rgba(31,33,37,.06),0 16px 40px rgba(31,33,37,.12);
-  --r:16px;--sans:"Inter Tight",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:light;
-  --top:72px;
+  --r:14px;--sans:"Inter Tight",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:light;
+  --top:68px;--col:720px;--lead:172px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:150px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
 body.lock{overflow:hidden}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -80,423 +82,368 @@ img,video{max-width:100%;display:block}
 .ms{font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';-webkit-font-smoothing:antialiased;display:inline-block;width:1em;overflow:hidden;flex:none;font-variation-settings:'opsz' 24,'wght' 400,'FILL' 0}
 .ms.f{font-variation-settings:'opsz' 24,'wght' 400,'FILL' 1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-.wide{max-width:1760px;margin:0 auto;padding:0 32px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.page{max-width:1440px;margin:0 auto;padding:0 32px}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 
-/* ---------- top bar: it blends into the page, like the app ---------- */
-.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);padding-top:env(safe-area-inset-top);transition:box-shadow .2s}
-.top.sc{box-shadow:0 1px 0 var(--line2),0 6px 18px rgba(31,33,37,.05)}
-.top-in{display:flex;align-items:center;gap:16px;height:var(--top)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
-.brand img{width:34px;height:34px}
-.brand b{font-size:20px;font-weight:700;letter-spacing:-.03em}
-.top-mid{flex:1;min-width:0;display:flex;justify-content:center}
-.top-r{display:flex;align-items:center;gap:8px;flex:none}
-.tl{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}
-.tl:hover{background:rgba(31,33,37,.05)}
-.tl.ln{background:var(--card);border:1px solid var(--line)}
-.tl.ln:hover{box-shadow:var(--sh)}
-.tl.pri{background:var(--mint);color:var(--ink)}
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:50;background:var(--bg);padding-top:env(safe-area-inset-top)}
+body.rs .top,body.pfv .top{background:var(--card);box-shadow:0 1px 0 var(--line2)}
+.top-in{display:flex;align-items:center;gap:22px;height:var(--top)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:30px;height:30px}
+.brand b{font-size:19px;font-weight:700;letter-spacing:-.03em}
+.top-mid{flex:1;min-width:0;display:flex}
+.top-r{display:flex;align-items:center;gap:4px;flex:none;margin-left:auto}
+.tl{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;font-size:14.5px;font-weight:550;color:var(--ink2);text-decoration:none;white-space:nowrap}
+.tl:hover{color:var(--ink);background:rgba(31,33,37,.05)}
+.tl.pri{background:var(--mint);color:var(--ink);font-weight:650;padding:0 18px;margin-left:6px}
 .tl.pri:hover{filter:brightness(.97)}
 .tl .ms{font-size:21px}
 .tl .su-i{display:none}
-.av{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 5px 0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
-.av:hover{box-shadow:var(--sh)}
-.av i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mint-s);color:var(--mint-d);font-size:13px;font-weight:700}
-.menu{position:absolute;right:24px;top:calc(var(--top) - 4px);min-width:240px;padding:8px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh2);border:1px solid var(--line2);z-index:60}
-.menu a,.menu button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:10px;font-size:15px;font-weight:550}
+.av{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--mint-s);color:var(--mint-d);font-size:13.5px;font-weight:700;margin-left:6px}
+.av:hover{box-shadow:0 0 0 4px rgba(22,199,154,.16)}
+.menu{position:absolute;right:24px;top:calc(var(--top) - 6px);min-width:240px;padding:6px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh2);border:1px solid var(--line2);z-index:60}
+.menu a,.menu button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:10px;font-size:15px;font-weight:550}
 .menu a:hover,.menu button:hover{background:var(--soft)}
 .menu .ms{font-size:21px;color:var(--mut)}
 .menu hr{border:0;border-top:1px solid var(--line2);margin:6px 4px}
-.menu small{display:block;padding:8px 12px 4px;font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.menu small{display:block;padding:8px 12px 4px;font-size:13px;color:var(--mut)}
 
-/* ---------- the search box (home, the bar on results, the phone sheet) ---------- */
-.sb{text-align:left;display:flex;align-items:center;width:100%;background:var(--card);border:1px solid var(--line);border-radius:999px;position:relative}
-.sb-f{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:0 22px;height:100%;cursor:text;position:relative}
-.sb-f>.ms{color:var(--mut);font-size:22px}
-.sb-f div{flex:1;min-width:0;display:flex;flex-direction:column}
-.sb-f label{font-size:12px;font-weight:650;color:var(--mut);letter-spacing:.01em}
-.sb-f input{border:0;outline:0;background:transparent;padding:0;font-size:16px;font-weight:500;color:var(--ink);width:100%;min-width:0}
-.sb-f input::placeholder{color:var(--mut2);font-weight:450}
-.sb-div{width:1px;height:30px;background:var(--line);flex:none}
-.sb-go{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;background:var(--mint);color:var(--ink);font-weight:700}
-.sb-go:hover{filter:brightness(.97)}
-.sb-go .ms{font-variation-settings:'opsz' 24,'wght' 600}
-.sb.big{height:76px;box-shadow:0 2px 6px rgba(31,33,37,.04),0 14px 36px rgba(31,33,37,.08);border-color:var(--line2)}
-.sb.big .sb-f{padding:0 26px}
-.sb.big .sb-f input{font-size:17px}
-.sb.big .sb-go{height:58px;padding:0 26px;margin:0 9px;font-size:16px}
-.sb.big .sb-go .ms{font-size:24px}
-.sb.big:focus-within{border-color:var(--mint);box-shadow:0 0 0 4px rgba(22,199,154,.14),0 14px 36px rgba(31,33,37,.08)}
-.sb.hd{height:52px;max-width:640px}
-.sb.hd .sb-f{padding:0 18px;gap:10px}
-.sb.hd .sb-f label{display:none}
-.sb.hd .sb-f input{font-size:15px;font-weight:600}
-.sb.hd .sb-f>.ms{font-size:20px}
-.sb.hd .sb-go{width:40px;height:40px;margin:0 6px}
-.sb.hd .sb-go .t{display:none}
-.sb.hd .sb-go .ms{font-size:21px}
-.sb.hd:focus-within{border-color:var(--mint);box-shadow:0 0 0 3px rgba(22,199,154,.14)}
-.sug{position:absolute;left:0;top:calc(100% + 8px);width:min(440px,92vw);max-height:380px;overflow:auto;background:var(--card);border-radius:var(--r);box-shadow:var(--sh2);border:1px solid var(--line2);padding:8px;z-index:30}
-.sug button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:12px;font-size:15px}
+/* ---------- the search box: one line, like a search engine ---------- */
+.sq{position:relative;display:flex;align-items:center;width:100%;background:var(--card);border:1px solid var(--line);border-radius:999px;text-align:left;transition:box-shadow .15s,border-color .15s}
+.sq:hover{box-shadow:0 1px 6px rgba(31,33,37,.12);border-color:transparent}
+.sq:focus-within{box-shadow:0 1px 8px rgba(31,33,37,.16);border-color:transparent}
+.sq>.ms{color:var(--mut);margin-left:18px;font-size:22px}
+.sq input{border:0;outline:0;background:transparent;min-width:0;color:var(--ink)}
+.sq input::placeholder{color:var(--mut2)}
+.sq .qi{flex:1;padding:0 12px;font-size:16px}
+.sq-loc{display:flex;align-items:center;gap:5px;flex:none;height:34px;padding:0 12px 0 10px;margin-right:4px;border-left:1px solid var(--line);cursor:text}
+.sq-loc .ms{font-size:19px;color:var(--mint-d)}
+.sq-loc input{width:118px;font-size:15px;font-weight:550}
+.sq-go{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:grid;place-items:center;width:40px;height:40px;margin-right:5px;border-radius:50%;color:var(--blue)}
+.sq-go:hover{background:var(--blue-s)}
+.sq-go .ms{font-size:23px}
+.sq.big{height:56px}
+.sq.big .qi{font-size:17px}
+.sq.hd{height:46px;max-width:var(--col)}
+.sq.hd>.ms{margin-left:14px;font-size:20px}
+.sq.hd .qi{font-size:15.5px}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 6px);max-height:390px;overflow:auto;background:var(--card);border-radius:var(--r);box-shadow:var(--sh2);border:1px solid var(--line2);padding:6px;z-index:30}
+.sug button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px;border-radius:10px;font-size:15px}
 .sug button:hover,.sug button.on{background:var(--soft)}
-.sug .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--bg);flex:none}
-.sug .ic .ms{font-size:21px;color:var(--ink2)}
-.sug b{font-weight:600}
-.sug small{display:block;color:var(--mut);font-size:13px}
-.sug h6{margin:6px 10px 4px;font-size:12px;color:var(--mut);font-weight:650;letter-spacing:.06em;text-transform:uppercase}
-.mini{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;height:48px;padding:0 6px 0 16px;width:100%;border:1px solid var(--line);border-radius:999px;background:var(--card)}
-.mini>.ms{color:var(--mut);font-size:20px}
-.mini span.w{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.2}
-.mini b{font-size:14.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini small{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--mint);color:var(--ink);flex:none}
-.mini i .ms{font-size:20px;font-variation-settings:'opsz' 20,'wght' 600}
+.sug .ms{font-size:20px;color:var(--mut)}
+.sug b{font-weight:550}
+.sug small{color:var(--mut);font-size:13.5px;margin-left:6px}
+.mini{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;width:100%;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.mini .ms{color:var(--mut);font-size:20px}
+.mini b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini small{font-size:14px;color:var(--mut);white-space:nowrap;margin-left:auto;display:inline-flex;align-items:center;gap:3px}
+.mini small .ms{font-size:17px;color:var(--mint-d)}
 
-/* ---------- photo and video slots ---------- */
+/* ---------- photo and video slots: a plain tinted box until the file is in ---------- */
 .md{position:relative;overflow:hidden;background:var(--soft)}
 .md>img,.md>video{width:100%;height:100%;object-fit:cover}
-.md.ph{display:grid;place-items:center;background:
-  radial-gradient(120% 90% at 85% 10%,rgba(255,255,255,.55),transparent 55%),
-  linear-gradient(155deg,var(--ta) 0%,var(--tb) 100%)}
-.md.ph::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(31,33,37,.07) 1px,transparent 1.2px);background-size:18px 18px;-webkit-mask-image:linear-gradient(160deg,transparent 30%,#000);mask-image:linear-gradient(160deg,transparent 30%,#000)}
-.md.ph>.ms{position:relative;color:var(--tc);font-size:56px;font-variation-settings:'opsz' 48,'wght' 300,'FILL' 0;opacity:.9}
-.md-lab{position:absolute;left:10px;bottom:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 20px);padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.94);color:var(--ink);font:600 12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:0 1px 4px rgba(0,0,0,.12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.md-lab .ms{font-size:15px;color:var(--blue)}
-.t0{--ta:#E5F7F0;--tb:#C8EEDF;--tc:#0B8A69}.t1{--ta:#EAF0FC;--tb:#D2DEF8;--tc:#2456D3}.t2{--ta:#F6EFE3;--tb:#EADCC3;--tc:#8A6527}
-.t3{--ta:#E8F2EA;--tb:#D0E6D5;--tc:#3E7A4F}.t4{--ta:#EEF1F5;--tb:#DCE2EA;--tc:#4A5361}.t5{--ta:#E2F4F2;--tb:#C6E8E3;--tc:#1F6F5E}
+.md.ph{display:grid;place-items:center;background:var(--ta)}
+.md.ph>.ms{color:var(--tc);font-size:34px;font-variation-settings:'opsz' 40,'wght' 300,'FILL' 0;opacity:.75}
+.md-lab{position:absolute;left:8px;bottom:8px;z-index:3;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 16px);padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.95);color:var(--ink);font:600 11.5px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:0 1px 3px rgba(0,0,0,.12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md-lab .ms{font-size:14px;color:var(--blue)}
+.t0{--ta:#E3F4EE;--tc:#0B8A69}.t1{--ta:#E7EDFA;--tc:#2456D3}.t2{--ta:#F3ECE0;--tc:#8A6527}
+.t3{--ta:#E5EFE7;--tc:#3E7A4F}.t4{--ta:#E9EDF2;--tc:#4A5361}.t5{--ta:#DFF1EE;--tc:#1F6F5E}
 
-/* ---------- home: a search engine first ---------- */
-.hx{padding:clamp(48px,9vh,104px) 0 28px}
-.hx .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:980px}
-.hx-logo{width:60px;height:60px;margin-bottom:20px}
-.hx h1{margin:0 0 12px;font-size:clamp(36px,5.4vw,60px);line-height:1.04;letter-spacing:-.04em;font-weight:750;text-wrap:balance}
-.hx h1 em{font-style:normal;color:var(--mint-d)}
-.hx p.lead{margin:0 0 32px;font-size:clamp(16px,1.8vw,19px);color:var(--mut);max-width:54ch;text-wrap:balance}
-.pop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px}
-.pop>span{font-size:14px;color:var(--mut);font-weight:550;margin-right:2px}
-.chip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px 0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14.5px;font-weight:600;white-space:nowrap;flex:none;transition:border-color .15s,box-shadow .15s}
-.chip:hover{box-shadow:var(--sh);border-color:#C9D1DC}
-.chip .ms{font-size:19px;color:var(--ink2)}
-.chip.on{background:var(--mint-s);border-color:var(--mint);color:var(--mint-d)}
-.chip.on .ms{color:var(--mint-d)}
-.trust{display:flex;gap:10px 26px;flex-wrap:wrap;justify-content:center;margin-top:30px;font-size:14.5px;color:var(--ink2);font-weight:550}
-.trust span{display:inline-flex;align-items:center;gap:7px}
-.trust .ms{font-size:20px;color:var(--mint-d);font-variation-settings:'FILL' 1}
-.film{padding:26px 0 10px}
-.film .md{border-radius:24px;aspect-ratio:21/9;box-shadow:var(--sh)}
-.film .md.ph>.ms{font-size:84px}
-section.blk{padding:60px 0 8px}
-.lbl{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
-.lbl small{font-size:12px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
-.lbl a,.lbl button{all:unset;cursor:pointer;font-size:14.5px;font-weight:600;color:var(--blue)}
-.h2{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.03em;line-height:1.1;font-weight:720;margin:0 0 8px}
-.sub{color:var(--mut);font-size:16.5px;margin:0 0 26px;max-width:62ch}
-.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 16px}
-.tile{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:10px}
-.tile .md{aspect-ratio:4/3;border-radius:var(--r);transition:box-shadow .2s}
-.tile .md>img{transition:transform .4s}
-.tile:hover .md{box-shadow:var(--sh2)}
-.tile:hover .md>img{transform:scale(1.04)}
-.tile .md.ph>.ms{font-size:46px}
-.tile b{font-size:15.5px;font-weight:650;letter-spacing:-.01em;display:block}
-.tile span{font-size:13.5px;color:var(--mut);display:block}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.step{border-radius:var(--r);background:var(--card);box-shadow:var(--sh);overflow:hidden}
-.step .md{aspect-ratio:16/10}
-.step>div:last-child{padding:20px 22px 24px}
-.step .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--mint-s);color:var(--mint-d);font-size:14px;font-weight:700;margin-bottom:10px}
-.step h3{margin:0 0 6px;font-size:18px;letter-spacing:-.02em}
-.step p{margin:0;color:var(--mut);font-size:15px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:40px;border-radius:24px;background:var(--card);box-shadow:var(--sh)}
-.split ul{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:12px}
-.split li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--ink2)}
-.split li .ms{color:var(--mint-d);font-size:22px;font-variation-settings:'FILL' 1}
-.split .acts{display:flex;gap:10px;flex-wrap:wrap}
-.split .md{border-radius:20px;width:100%}
-.split .md.tall{aspect-ratio:4/5;max-width:400px;justify-self:center;width:100%}
-.split .md.wide{aspect-ratio:16/11}
-.pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--mint-s);color:var(--mint-d);font-size:13px;font-weight:650;margin-bottom:14px}
-.pill .ms{font-size:17px}
-.pill.b{background:var(--blue-s);color:var(--blue)}
-.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font-size:15.5px;font-weight:650;white-space:nowrap;text-decoration:none;text-align:center}
+/* ---------- home ---------- */
+.home{display:flex;flex-direction:column;align-items:center;text-align:center;padding:min(15vh,150px) 24px 0;min-height:calc(100vh - var(--top) - 120px)}
+.logo{display:flex;align-items:center;gap:14px;margin-bottom:30px}
+.logo img{width:58px;height:58px}
+.logo b{font-size:clamp(40px,6vw,58px);font-weight:750;letter-spacing:-.045em;line-height:1}
+.home .sq{max-width:640px}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:600;white-space:nowrap;text-decoration:none;text-align:center}
 .btn.mint{background:var(--mint);color:var(--ink)}
 .btn.mint:hover{filter:brightness(.97)}
 .btn.line{border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.btn.line:hover{box-shadow:var(--sh)}
-.btn.sm{height:40px;padding:0 16px;font-size:14.5px}
+.btn.line:hover{border-color:#C6CED9}
+.btn.sm{height:38px;padding:0 15px;font-size:14.5px}
 .btn.wide{width:100%}
 .btn[disabled]{opacity:.55;cursor:default}
-.btn .ms{font-size:20px}
-footer.ft{padding:56px 0 calc(40px + env(safe-area-inset-bottom));color:var(--mut);font-size:14px}
-.ft .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:26px}
-.ft nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.btn .ms{font-size:19px}
+.quick{margin-top:30px;font-size:14.5px;color:var(--mut);max-width:640px;line-height:2}
+.quick button{all:unset;cursor:pointer;color:var(--blue);font-weight:550;margin:0 7px;white-space:nowrap}
+.quick button:hover{text-decoration:underline}
+.fact{margin-top:22px;font-size:13.5px;color:var(--mut)}
+.more-h{all:unset;cursor:pointer;margin:auto 0 0;padding:30px 0 22px;display:inline-flex;flex-direction:column;align-items:center;gap:2px;font-size:13.5px;color:var(--mut);font-weight:550}
+.more-h:hover{color:var(--ink)}
+.sec{padding:44px 0 10px}
+.sec h2{margin:0 0 4px;font-size:21px;letter-spacing:-.02em;font-weight:700}
+.sec .sub{margin:0 0 20px;color:var(--mut);font-size:15px}
+.trades{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.trade{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;border-radius:var(--r);background:var(--card);overflow:hidden;border:1px solid var(--line2);transition:box-shadow .15s}
+.trade:hover{box-shadow:var(--sh2)}
+.trade .md{aspect-ratio:16/10}
+.trade div:last-child{padding:10px 12px 12px}
+.trade b{display:block;font-size:15px;font-weight:650}
+.trade span{display:block;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.feat{display:flex;flex-direction:column;border-radius:var(--r);background:var(--card);border:1px solid var(--line2);overflow:hidden}
+.feat .md{aspect-ratio:2/1}
+.feat>div:last-child{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.feat small{font-size:13px;font-weight:650;color:var(--mint-d)}
+.feat.c small{color:var(--blue)}
+.feat h3{margin:0;font-size:19px;letter-spacing:-.02em}
+.feat p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.feat .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+footer.ft{margin-top:56px;background:var(--card);border-top:1px solid var(--line2);color:var(--mut);font-size:14px}
+.ft .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.ft nav{display:flex;flex-wrap:wrap;gap:6px 20px}
 .ft a{text-decoration:none}
 .ft a:hover{color:var(--ink)}
 body.rs footer.ft{display:none}
 
-/* ---------- results: trades bar, list next to a map ---------- */
-.cb-bar{position:sticky;top:calc(var(--top) + env(safe-area-inset-top));z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
-.cb-in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:4px}
-.cb-in::-webkit-scrollbar{display:none}
-.ct{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:76px;padding:6px 10px 10px;border-bottom:2px solid transparent;color:var(--mut);font-size:12.5px;font-weight:600;white-space:nowrap;transition:color .15s,border-color .15s}
-.ct .ms{font-size:25px;font-variation-settings:'opsz' 24,'wght' 350,'FILL' 0}
-.ct:hover{color:var(--ink);border-bottom-color:var(--line)}
-.ct.on{color:var(--ink);border-bottom-color:var(--ink)}
-.ct.on .ms{color:var(--mint-d);font-variation-settings:'opsz' 24,'wght' 450,'FILL' 0}
-.res-l{min-width:0}
-.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,40%);gap:28px;align-items:start;padding-top:18px}
-.rh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:4px 0 4px}
-.rh h1{margin:0;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;line-height:1.15;font-weight:720}
-.rh p{margin:3px 0 0;color:var(--mut);font-size:14.5px}
-.fl{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:14px 0 18px;scrollbar-width:none}
-.fl::-webkit-scrollbar{display:none}
-.sort{position:relative;flex:none;margin-left:auto}
-.sort select{appearance:none;-webkit-appearance:none;height:40px;padding:0 36px 0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14.5px;font-weight:600;cursor:pointer}
-.sort .ms{position:absolute;right:11px;top:10px;font-size:20px;pointer-events:none;color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:28px 20px}
-.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-width:0;position:relative}
-.cv{position:relative;aspect-ratio:20/19;border-radius:var(--r);overflow:hidden;transition:box-shadow .2s}
-.cv .md{position:absolute;inset:0}
-.cv .md>img{transition:transform .4s}
-.card:hover .cv{box-shadow:var(--sh2)}
-.card:hover .cv .md>img{transform:scale(1.04)}
-.card.hl .cv{box-shadow:0 0 0 3px var(--blue),var(--sh2)}
-.cv .md.ph>.ms{font-size:60px}
-.cv .ini{position:absolute;left:12px;bottom:12px;z-index:2;display:grid;place-items:center;min-width:42px;height:42px;padding:0 9px;border-radius:12px;background:rgba(255,255,255,.92);color:var(--ink);font-weight:700;font-size:14.5px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
-.cv .ini img{width:30px;height:30px;object-fit:contain;border-radius:6px}
-.cv .tag{position:absolute;left:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.95);color:var(--ink);font-size:12.5px;font-weight:650;box-shadow:0 1px 4px rgba(0,0,0,.1)}
-.cv .tag .ms{font-size:16px;color:var(--mint-d);font-variation-settings:'FILL' 1}
-.cv .tag.bp{background:var(--mint);color:var(--ink)}
-.cv .tag.bp .ms{color:var(--ink)}
-.heart{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:8px;top:8px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;z-index:3}
-.heart .ms{position:absolute;font-size:27px;font-variation-settings:'opsz' 24,'wght' 500,'FILL' 0}
-.heart .ms.bg{color:rgba(31,33,37,.35);font-variation-settings:'opsz' 24,'wght' 500,'FILL' 1}
-.heart .ms.fg{color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
-.heart.on .ms.fg,.heart.on .ms.bg{color:var(--mint);font-variation-settings:'opsz' 24,'wght' 500,'FILL' 1}
-.heart:active{transform:scale(.88)}
-.cb{display:flex;flex-direction:column;gap:1px;min-width:0}
-.cb .r1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.cb b{font-size:15.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
-.cb .st{display:inline-flex;align-items:center;gap:3px;font-size:14.5px;font-weight:600;flex:none}
-.cb .st .ms{font-size:16px;font-variation-settings:'FILL' 1}
-.cb span{font-size:14.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cb .x{color:var(--ink2)}
-.cb .x .ok{color:var(--mint-d);font-weight:600}
-.more{display:flex;justify-content:center;padding:34px 0 6px}
-.note{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh);font-size:14px;color:var(--ink2);margin:30px 0 40px}
-.note .ms{color:var(--blue);font-size:21px}
-.res-m{position:sticky;top:calc(var(--top) + 104px + env(safe-area-inset-top));height:calc(100vh - var(--top) - 128px - env(safe-area-inset-top));min-height:420px;border-radius:20px;overflow:hidden;background:#E9EDF2;box-shadow:var(--sh)}
+/* ---------- results: tabs, a list, a map ---------- */
+.tabs-bar{position:sticky;top:calc(var(--top) + env(safe-area-inset-top));z-index:40;background:var(--card);border-bottom:1px solid var(--line2)}
+.tabs-in{display:flex;align-items:center;gap:2px;height:46px;overflow-x:auto;scrollbar-width:none}
+.tabs-in::-webkit-scrollbar{display:none}
+.lead-sp{width:var(--lead);flex:none}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 12px;border-bottom:3px solid transparent;font-size:14.5px;font-weight:550;color:var(--mut);white-space:nowrap}
+.tab .ms{font-size:18px}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--mint-d);border-bottom-color:var(--mint)}
+.tab .n{font-size:12.5px;color:var(--mut2);font-weight:550}
+.tab.tools{margin-left:auto}
+.tab.maptab{display:none}
+.tools-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 0 2px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:550;white-space:nowrap;flex:none}
+.chip:hover{border-color:#C6CED9}
+.chip .ms{font-size:18px;color:var(--mut)}
+.chip.on{background:var(--mint-s);border-color:var(--mint);color:var(--mint-d)}
+.chip.on .ms{color:var(--mint-d)}
+.sort{position:relative;flex:none}
+.sort select{appearance:none;-webkit-appearance:none;height:34px;padding:0 32px 0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:550;cursor:pointer}
+.sort .ms{position:absolute;right:9px;top:7px;font-size:19px;pointer-events:none;color:var(--mut)}
+.res{display:grid;grid-template-columns:minmax(0,var(--col)) minmax(0,1fr);gap:40px;align-items:start;padding-left:var(--lead)}
+.res-l{min-width:0;padding-bottom:40px}
+.count{margin:16px 0 6px;font-size:14px;color:var(--mut)}
+.grp{margin:18px 0 4px;display:flex;align-items:baseline;gap:10px}
+.grp h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.015em}
+.grp span{font-size:13.5px;color:var(--mut)}
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:18px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row.hl .th{box-shadow:0 0 0 3px var(--blue)}
+.th{all:unset;cursor:pointer;display:block;width:104px;height:104px;border-radius:12px;overflow:hidden;position:relative}
+.th .md{position:absolute;inset:0}
+.th .md.ph>.ms{font-size:32px}
+.rb{min-width:0}
+.rb .site{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin-bottom:2px}
+.rb .site .ms{font-size:16px;color:var(--mint-d);font-variation-settings:'FILL' 1}
+.rb .site .bp{color:var(--mint-d);font-weight:650}
+.nm{all:unset;cursor:pointer;display:inline;font-size:19px;line-height:1.3;font-weight:600;color:var(--blue);letter-spacing:-.01em}
+.nm:hover{text-decoration:underline;text-underline-offset:3px}
+.rb .m{margin-top:3px;font-size:14.5px;color:var(--ink2);display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.rb .m .st{display:inline-flex;align-items:center;gap:2px;font-weight:650;color:var(--ink)}
+.rb .m .st .ms{font-size:16px;color:#C98A12;font-variation-settings:'FILL' 1}
+.rb .m .d{color:var(--mut2)}
+.rb .x{margin-top:4px;font-size:14px;color:var(--mut);line-height:1.45}
+.rb .x .ok{color:var(--mint-d);font-weight:600}
+.ra{display:flex;flex-direction:row-reverse;align-items:center;gap:4px;padding-top:22px}
+.ra .r2{display:flex;gap:4px}
+.ib{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--mut)}
+.ib:hover{background:var(--soft);color:var(--ink)}
+.ib .ms{font-size:21px}
+.ib.on .ms{color:var(--mint-d);font-variation-settings:'FILL' 1}
+.morebar{display:flex;justify-content:center;padding:24px 0 6px}
+.note{display:flex;gap:10px;align-items:flex-start;padding:14px 0 0;font-size:13.5px;color:var(--mut);border-top:1px solid var(--line);margin-top:22px}
+.note .ms{color:var(--mut);font-size:19px}
+.res-m{position:sticky;top:calc(var(--top) + 46px + 18px + env(safe-area-inset-top));margin-top:18px;height:calc(100vh - var(--top) - 46px - 36px - env(safe-area-inset-top));min-height:400px;border-radius:var(--r);overflow:hidden;background:#E9EDF2;border:1px solid var(--line2)}
 .res-m .mapbox{position:absolute;inset:0;width:100%;height:100%}
 .mapbox .maplibregl-ctrl-attrib{font-size:10px}
 .map-msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px;text-align:center;padding:20px}
-.map-note{position:absolute;left:12px;top:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.95);font-size:12.5px;font-weight:600;color:var(--ink2);box-shadow:0 1px 4px rgba(0,0,0,.1)}
-.map-note .ms{font-size:16px;color:var(--blue)}
-.pin{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:999px;background:#fff;color:var(--ink);font:700 13px/1 var(--sans);box-shadow:0 1px 2px rgba(31,33,37,.18),0 4px 10px rgba(31,33,37,.14);white-space:nowrap;transition:transform .15s,background .15s,color .15s}
-.pin .ms{font-size:15px;font-variation-settings:'FILL' 1}
+.map-note{position:absolute;left:10px;top:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.95);font-size:12.5px;font-weight:550;color:var(--ink2);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.map-note .ms{font-size:15px;color:var(--blue)}
+.pin{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 9px;border-radius:999px;background:#fff;color:var(--ink);font:700 12.5px/1 var(--sans);box-shadow:0 1px 2px rgba(31,33,37,.2),0 3px 8px rgba(31,33,37,.12);white-space:nowrap;transition:transform .15s,background .15s,color .15s}
+.pin .ms{font-size:14px;font-variation-settings:'FILL' 1}
 .pin.m{background:var(--mint);color:var(--ink)}
 .pin:hover,.pin.on{background:var(--blue);color:#fff;transform:scale(1.08)}
 .pin.on{z-index:5}
-.mcard{position:absolute;left:12px;right:12px;bottom:12px;z-index:4;display:flex;gap:12px;align-items:center;padding:10px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh2);cursor:pointer;max-width:420px;margin:0 auto;animation:pop .18s}
-.mcard .md{width:84px;height:84px;border-radius:12px;flex:none}
-.mcard .md.ph>.ms{font-size:34px}
-.mcard>div:nth-child(2){flex:1;min-width:0}
-.mcard b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcard{position:absolute;left:10px;right:10px;bottom:10px;z-index:4;display:flex;gap:12px;align-items:center;padding:10px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh2);cursor:pointer;max-width:420px;margin:0 auto;animation:pop .18s}
+.mcard .md{width:72px;height:72px;border-radius:10px;flex:none}
+.mcard .md.ph>.ms{font-size:28px}
+.mcard>div:nth-child(2){flex:1;min-width:0;padding-right:24px}
+.mcard b{display:block;font-size:15px;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mcard span{display:block;font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mcard .x{all:unset;cursor:pointer;position:absolute;right:6px;top:6px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--mut)}
 .mcard .x:hover{background:var(--soft)}
-.mapbtn{display:none}
-.empty{text-align:center;padding:64px 20px;max-width:520px;margin:0 auto}
-.empty .ic{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:22px;background:var(--card);box-shadow:var(--sh);margin-bottom:18px}
-.empty .ic .ms{font-size:34px;color:var(--mut)}
-.empty h2{margin:0 0 8px;font-size:23px;letter-spacing:-.03em}
-.empty p{margin:0 0 22px;color:var(--mut)}
-.skel{border-radius:var(--r);background:linear-gradient(90deg,var(--line2),#F7F9FB,var(--line2));background-size:200% 100%;animation:sk 1.2s infinite linear}
+.empty{text-align:left;padding:34px 0;max-width:560px}
+.empty h2{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
+.empty p{margin:0 0 18px;color:var(--mut)}
+.empty ul{margin:0 0 18px;padding-left:20px;color:var(--ink2);font-size:15px}
+.skel{border-radius:8px;background:linear-gradient(90deg,var(--line2),#F7F9FB,var(--line2));background-size:200% 100%;animation:sk 1.2s infinite linear}
 @keyframes sk{to{background-position:-200% 0}}
-.sk-card .skel:first-child{aspect-ratio:20/19}
-.sk-card .skel+.skel{height:14px;margin-top:12px;width:70%;border-radius:6px}
-.sk-card .skel+.skel+.skel{width:45%}
+.sk-row{display:grid;grid-template-columns:104px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.sk-row .skel:first-child{height:104px;border-radius:12px}
+.sk-row div:last-child{display:grid;gap:10px;align-content:start;padding-top:4px}
+.sk-row div:last-child .skel{height:13px}
 
-/* ---------- a pro's page ---------- */
-.pf{padding:14px 0 90px}
-.back{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 8px;border-radius:999px;font-weight:600;font-size:15px}
-.back:hover{background:rgba(31,33,37,.05)}
-.pf-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pf-tools{display:flex;gap:6px}
-.pf-h{margin:10px 0 18px}
-.pf-h h1{margin:0;font-size:clamp(27px,3.4vw,36px);letter-spacing:-.035em;line-height:1.1;font-weight:730}
-.pf-h p{margin:8px 0 0;color:var(--mut);font-size:15.5px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
-.pf-h p .st{color:var(--ink);font-weight:650;display:inline-flex;gap:3px;align-items:center}
-.pf-h p .st .ms{font-size:18px;font-variation-settings:'FILL' 1}
-.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,210px);gap:8px;border-radius:24px;overflow:hidden}
-.gal>*{min-height:0}
-.gal>:first-child{grid-row:span 2}
-.gal>.md>img{width:100%;height:100%;object-fit:cover}
-.gal.n1{grid-template-columns:1fr;grid-template-rows:360px}
-.gal.n1>:first-child{grid-row:auto}
-.gal.n2{grid-template-columns:1fr 1fr;grid-template-rows:380px}
-.gal.n2>:first-child{grid-row:auto}
-.gal.n3{grid-template-columns:2fr 1fr}
-.gal.n3>:nth-child(2),.gal.n3>:nth-child(3){grid-row:auto}
-.gal .md.ph>.ms{font-size:64px}
-.gal>:first-child.md.ph>.ms{font-size:96px}
-.pf-b{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;margin-top:30px;align-items:start}
-.box{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:24px 26px;margin-bottom:16px}
-.box h2{margin:0 0 14px;font-size:19px;letter-spacing:-.02em}
-.box p{margin:0;color:var(--ink2);white-space:pre-line}
-.hl{display:grid;gap:18px}
-.hl>div{display:flex;gap:14px;align-items:flex-start}
-.hl .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--mint-s);flex:none}
-.hl .ic .ms{font-size:22px;color:var(--mint-d)}
-.hl b{display:block;font-size:15.5px}
-.hl span{font-size:14px;color:var(--mut)}
+/* ---------- a pro's page: a business profile ---------- */
+.pf{padding:18px 0 90px}
+.crumb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--blue);font-weight:550}
+.crumb .ms{font-size:18px}
+.crumb:hover{text-decoration:underline}
+.pf-h{margin:14px 0 0}
+.pf-h h1{margin:0;font-size:clamp(26px,3.2vw,34px);letter-spacing:-.03em;line-height:1.12;font-weight:720}
+.pf-h .m{margin-top:6px;font-size:15px;color:var(--ink2);display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.pf-h .m .st{display:inline-flex;align-items:center;gap:2px;font-weight:650;color:var(--ink)}
+.pf-h .m .st .ms{font-size:17px;color:#C98A12;font-variation-settings:'FILL' 1}
+.pf-h .m .d{color:var(--mut2)}
+.acts{display:flex;gap:8px;margin:18px 0 0;overflow-x:auto;scrollbar-width:none}
+.acts::-webkit-scrollbar{display:none}
+.act{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14.5px;font-weight:600;color:var(--blue);white-space:nowrap;text-decoration:none;flex:none}
+.act .ms{font-size:19px}
+.act:hover{background:var(--blue-s);border-color:transparent}
+.act.pri{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.act.pri:hover{filter:brightness(.97)}
+.act.on .ms{color:var(--mint-d);font-variation-settings:'FILL' 1}
+.strip{display:flex;gap:8px;margin-top:22px;overflow-x:auto;scrollbar-width:none;border-radius:var(--r)}
+.strip::-webkit-scrollbar{display:none}
+.strip .md{flex:none;height:220px;width:300px;border-radius:12px}
+.strip .md:first-child{width:400px}
+.strip.one .md{width:100%}
+.pf-b{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;margin-top:26px;align-items:start}
+.sx{padding:22px 0;border-top:1px solid var(--line)}
+.sx:first-child{border-top:0;padding-top:0}
+.sx h2{margin:0 0 12px;font-size:18px;letter-spacing:-.015em}
+.sx p{margin:0;color:var(--ink2);white-space:pre-line}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:550}
-.rv{display:grid;grid-template-columns:1fr 1fr;gap:24px 36px}
-.rv-i .who{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.rv-i .who i{font-style:normal;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue-s);color:var(--blue);font-weight:700;font-size:14px}
-.rv-i .who b{display:block;font-size:15px}
+.tags span{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;background:var(--card);border:1px solid var(--line2);font-size:14px;font-weight:550}
+.rv{display:grid;gap:20px}
+.rv-i .who{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.rv-i .who i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue-s);color:var(--blue);font-weight:700;font-size:13px}
+.rv-i .who b{display:block;font-size:14.5px}
 .rv-i .who span{font-size:13px;color:var(--mut)}
-.rv-i .stars{display:flex;gap:1px;margin-bottom:6px}
-.rv-i .stars .ms{font-size:15px;font-variation-settings:'FILL' 1}
+.rv-i .stars{display:flex;gap:1px;margin-bottom:4px}
+.rv-i .stars .ms{font-size:15px;color:#C98A12;font-variation-settings:'FILL' 1}
 .rv-i p{margin:0;font-size:14.5px;color:var(--ink2)}
-.rv-sum{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:18px}
-.rv-sum .ms{font-size:22px;font-variation-settings:'FILL' 1}
-.yelp{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;color:var(--blue);font-weight:600;text-decoration:none}
+.yelp{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;color:var(--blue);font-weight:600;text-decoration:none}
 .yelp img{width:18px;height:18px;border-radius:4px}
-.side{position:sticky;top:calc(var(--top) + 20px);padding:24px;border-radius:20px;background:var(--card);box-shadow:var(--sh2);display:grid;gap:12px}
-.side h3{margin:0;font-size:20px;letter-spacing:-.02em}
-.side p{margin:0 0 4px;color:var(--mut);font-size:14.5px}
-.side .fine{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mut);margin-top:4px}
-.side .fine .ms{font-size:17px}
-.lic{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
-.lic div{padding:14px 16px;border-top:1px solid var(--line2)}
-.lic div:nth-child(-n+2){border-top:0}
-.lic div:nth-child(odd){border-right:1px solid var(--line2)}
-.lic small{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
-.lic b{display:flex;align-items:center;gap:6px;font-size:15.5px;margin-top:2px}
-.lic b .ms{font-size:19px;color:var(--mint-d);font-variation-settings:'FILL' 1}
-.lic b .no{color:var(--mut2);font-weight:550}
-.claim{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:var(--r);background:var(--blue-s);margin-bottom:16px}
-.claim>.ms{font-size:26px;color:var(--blue)}
+.panel{position:sticky;top:calc(var(--top) + 18px);border-radius:var(--r);background:var(--card);border:1px solid var(--line2);overflow:hidden}
+.panel h3{margin:0;padding:16px 18px 6px;font-size:15px;font-weight:700}
+.facts{list-style:none;margin:0;padding:0 18px 8px}
+.facts li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line2);font-size:14.5px}
+.facts li:first-child{border-top:0}
+.facts .ms{font-size:20px;color:var(--mut);margin-top:1px}
+.facts .ms.ok{color:var(--mint-d);font-variation-settings:'FILL' 1}
+.facts b{display:block;font-weight:600}
+.facts span{color:var(--mut);font-size:13.5px}
+.facts a{color:var(--blue);text-decoration:none;font-weight:600}
+.panel .cta{padding:14px 18px 18px;border-top:1px solid var(--line2);display:grid;gap:8px}
+.panel .fine{display:flex;gap:6px;align-items:flex-start;font-size:12.5px;color:var(--mut)}
+.panel .fine .ms{font-size:16px}
+.claim{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:var(--r);background:var(--blue-s)}
+.claim>.ms{font-size:22px;color:var(--blue)}
 .claim b{display:block}
 .claim span{font-size:14px;color:var(--ink2)}
 .claim a{font-weight:650;color:var(--blue)}
-.rep{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);text-decoration:underline;text-underline-offset:3px;margin:4px 0 0 4px}
-.sample{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--amber-s);color:var(--amber);font-size:13px;font-weight:650}
+.rep{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+.sample{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;background:var(--amber-s);color:var(--amber);font-size:12.5px;font-weight:650}
 .mbar{display:none}
 
 /* ---------- windows ---------- */
 .ov{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(31,33,37,.36);animation:fade .16s ease-out}
-.dlg{position:relative;width:min(500px,100%);max-height:min(90vh,820px);overflow:auto;border-radius:22px;background:var(--card);box-shadow:var(--sh2);animation:pop .2s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
-.dlg-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:center;min-height:60px;padding:0 60px;border-bottom:1px solid var(--line2);background:var(--card)}
-.dlg-h b{font-size:16px}
-.dlg-x{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:12px;top:10px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+.dlg{position:relative;width:min(480px,100%);max-height:min(90vh,820px);overflow:auto;border-radius:20px;background:var(--card);box-shadow:var(--sh2);animation:pop .2s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+.dlg-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 60px;border-bottom:1px solid var(--line2);background:var(--card)}
+.dlg-h b{font-size:15.5px}
+.dlg-x{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:10px;top:8px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
 .dlg-x:hover{background:var(--soft)}
-.dlg-b{padding:24px}
-.dlg-b h2{margin:0 0 6px;font-size:23px;letter-spacing:-.03em;line-height:1.15}
-.dlg-b>p{margin:0 0 20px;color:var(--mut);font-size:15px}
+.dlg-b{padding:22px}
+.dlg-b h2{margin:0 0 6px;font-size:22px;letter-spacing:-.025em;line-height:1.15}
+.dlg-b>p{margin:0 0 18px;color:var(--mut);font-size:15px}
 @keyframes fade{from{opacity:0}}
-@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
 .fm{display:grid;gap:14px}
 .fm label{display:grid;gap:6px;font-size:14px;font-weight:600}
 .fm label small{font-weight:500;color:var(--mut)}
-.fm input,.fm textarea,.fm select{width:100%;height:50px;padding:0 15px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:16px;outline:0}
-.fm textarea{height:auto;min-height:104px;padding:13px 15px;resize:vertical;line-height:1.45}
+.fm input,.fm textarea,.fm select{width:100%;height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:16px;outline:0}
+.fm textarea{height:auto;min-height:100px;padding:12px 14px;resize:vertical;line-height:1.45}
 .fm input:focus,.fm textarea:focus,.fm select:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(22,199,154,.16)}
-.fm .ck{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:15px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.fm .ck{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
 .fm .ck input{width:22px;height:22px;margin:1px 0 0;accent-color:#16C79A;flex:none}
 .fm .ck small{display:block;color:var(--mut);font-size:13.5px;font-weight:450}
 .err{padding:12px 14px;border-radius:12px;background:var(--amber-s);color:var(--amber);font-size:14.5px;font-weight:550}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--bg);margin-bottom:20px}
-.tabs button{all:unset;box-sizing:border-box;cursor:pointer;height:40px;display:grid;place-items:center;border-radius:999px;font-weight:650;font-size:15px;color:var(--mut)}
-.tabs button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--bg);margin-bottom:18px}
+.seg button{all:unset;box-sizing:border-box;cursor:pointer;height:38px;display:grid;place-items:center;border-radius:999px;font-weight:650;font-size:14.5px;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
 .fine2{display:flex;gap:8px;font-size:13px;color:var(--mut);align-items:flex-start;margin:2px 0 0}
 .fine2 .ms{font-size:17px}
 .fine2 a{color:var(--blue)}
 .linkb{all:unset;cursor:pointer;font-size:14.5px;font-weight:600;color:var(--blue)}
 .done{text-align:center;padding:12px 0 4px}
-.done .ok{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--mint);color:var(--ink);margin-bottom:16px;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
-.done .ok .ms{font-size:40px;font-variation-settings:'opsz' 48,'wght' 600}
+.done .ok{display:inline-grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--mint);color:var(--ink);margin-bottom:16px;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.done .ok .ms{font-size:38px;font-variation-settings:'opsz' 48,'wght' 600}
 .done h2{margin:0 0 8px}
 .done p{margin:0 0 22px;color:var(--mut)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:var(--card);color:var(--ink);font-size:15px;font-weight:600;box-shadow:var(--sh2);border:1px solid var(--line2);animation:pop .2s}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;background:var(--card);color:var(--ink);font-size:15px;font-weight:600;box-shadow:var(--sh2);border:1px solid var(--line2);animation:pop .2s}
 .toast .ms{color:var(--mint-d);font-variation-settings:'FILL' 1}
-.sheet-s .sb{flex-direction:column;align-items:stretch;border-radius:18px;padding:6px;height:auto}
-.sheet-s .sb-f{padding:12px 14px;border-radius:12px}
-.sheet-s .sb-f label{display:block}
-.sheet-s .sb-div{width:auto;height:1px;margin:0 14px}
-.sheet-s .sb-go{height:52px;margin:6px 0 0;font-size:16px}
-.sheet-s .sb-go .ms{font-size:22px}
-.sheet-s .sug{width:100%}
+.sheet-s .sq{flex-wrap:wrap;height:auto;border-radius:18px;padding:4px 0}
+.sheet-s .sq .qi{height:48px}
+.sheet-s .sq-loc{order:3;flex:1 1 100%;border-left:0;border-top:1px solid var(--line);height:48px;margin:0;padding:0 16px}
+.sheet-s .sq-loc input{width:100%}
+.sheet-s .sq-go{order:2}
+.sheet-s .btn{margin-top:14px}
 
-/* ---------- computers below 1100, tablets, phones ---------- */
-@media (max-width:1280px){.res{grid-template-columns:minmax(0,1fr) minmax(340px,38%)}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:1100px){.pf-b{grid-template-columns:minmax(0,1fr) 330px;gap:30px}}
+/* ---------- smaller screens ---------- */
+@media (max-width:1280px){.trades{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:1100px){.res{grid-template-columns:minmax(0,1fr) minmax(0,38%);gap:28px}.pf-b{grid-template-columns:minmax(0,1fr) 300px;gap:28px}}
 @media (max-width:980px){
-  :root{--top:64px}
+  :root{--top:60px;--lead:0px}
   .hide-m{display:none !important}
-  .wide{padding:0 20px}
-  .res{grid-template-columns:minmax(0,1fr);padding-top:12px}
+  .page{padding:0 20px}
+  .res{grid-template-columns:minmax(0,1fr);padding-left:0}
+  .lead-sp{display:none}
   .res-m{display:none}
+  .tab.maptab{display:inline-flex}
   body.mapon .res-l{display:none}
-  body.mapon .res-m{display:block;position:fixed;left:0;right:0;bottom:0;top:calc(var(--top) + 72px + env(safe-area-inset-top));height:auto;border-radius:0;z-index:30;min-height:0}
-  body.mapon .mcard{bottom:calc(88px + env(safe-area-inset-bottom))}
-  body.mapon .res-m .maplibregl-ctrl-bottom-right{bottom:calc(78px + env(safe-area-inset-bottom))}
-  .res-m .maplibregl-ctrl-group{display:none}
-  .mapbtn{display:inline-flex;position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:45;align-items:center;gap:8px;height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--mint);color:var(--ink);font-size:15px;font-weight:700;box-shadow:0 8px 22px rgba(31,33,37,.22),0 2px 6px rgba(31,33,37,.12)}
-  .mapbtn .ms{font-size:21px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
-  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .steps{grid-template-columns:1fr}
-  .split{grid-template-columns:1fr;padding:24px;gap:26px}
-  .split .md.tall{max-width:none;aspect-ratio:4/3}
+  body.mapon .res-m{display:block;position:fixed;left:0;right:0;bottom:0;top:calc(var(--top) + 46px + env(safe-area-inset-top));height:auto;margin:0;border:0;border-radius:0;z-index:30;min-height:0}
+  body.mapon .res-m .maplibregl-ctrl-group{display:none}
+  .trades{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .duo{grid-template-columns:1fr}
   .pf-b{grid-template-columns:1fr}
-  .side{display:none}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;gap:10px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -1px 0 var(--line2),0 -6px 18px rgba(31,33,37,.06)}
+  .panel{position:static}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;gap:10px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -1px 0 var(--line2)}
   .mbar div{flex:1;min-width:0}
   .mbar b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mbar span{font-size:13px;color:var(--mut)}
-  .gal{grid-template-columns:1fr;grid-template-rows:290px;margin:0 -20px;border-radius:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-  .gal::-webkit-scrollbar{display:none}
-  .gal>*{flex:0 0 100%;height:290px;scroll-snap-align:start}
-  .tl.su{width:44px;padding:0;justify-content:center}
+  .tl.su{width:40px;padding:0;justify-content:center}
   .tl.su .su-t{display:none}
   .tl.su .su-i{display:inline-block}
-  .rv{grid-template-columns:1fr}
   .ov{align-items:flex-end;padding:0}
-  .dlg{width:100%;max-height:92vh;border-radius:22px 22px 0 0;animation:up .24s cubic-bezier(.2,.8,.2,1)}
-  .dlg-b{padding:22px 20px calc(24px + env(safe-area-inset-bottom))}
-  .film .md{aspect-ratio:16/9}
+  .dlg{width:100%;max-height:92vh;border-radius:20px 20px 0 0;animation:up .24s cubic-bezier(.2,.8,.2,1)}
+  .dlg-b{padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
 }
 @keyframes up{from{transform:translateY(100%)}}
 @media (max-width:640px){
-  .wrap,.wide{padding:0 16px}
-  .gal{margin:0 -16px}
-  .hx{padding:30px 0 12px}
-  .hx-logo{width:48px;height:48px;margin-bottom:14px}
-  .hx p.lead{margin-bottom:22px}
-  .sb.big{flex-direction:column;align-items:stretch;border-radius:22px;padding:6px;height:auto}
-  .sb.big .sb-f{padding:12px 14px;border-radius:14px}
-  .sb.big .sb-div{width:auto;height:1px;margin:0 14px}
-  .sb.big .sb-go{margin:6px 0 0;height:54px}
-  .sug{width:100%}
-  .pop{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:calc(100% + 32px);margin-left:-16px;margin-right:-16px;padding:2px 16px 6px;scrollbar-width:none}
-  .pop::-webkit-scrollbar{display:none}
-  .pop>span{display:none}
-  .trust{gap:8px 16px;font-size:13.5px;margin-top:18px}
-  .film{padding-top:18px}
-  .film .md{aspect-ratio:4/3;border-radius:20px}
-  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
-  .grid{grid-template-columns:1fr;gap:28px}
-  section.blk{padding:44px 0 4px}
-  .box{padding:20px}
-  .lic{grid-template-columns:1fr}
-  .lic div{border-right:0 !important;border-top:1px solid var(--line2) !important}
-  .lic div:first-child{border-top:0 !important}
-  .ct{min-width:68px;padding:6px 6px 9px}
+  .wrap,.page{padding:0 16px}
+  .home{padding:9vh 16px 0;min-height:calc(100vh - var(--top) - 90px)}
+  .logo{gap:10px;margin-bottom:24px}
+  .logo img{width:44px;height:44px}
+  .home .sq{flex-wrap:wrap;height:auto;border-radius:24px;padding:4px 0}
+  .home .sq .qi{height:48px}
+  .home .sq-loc{order:3;flex:1 1 100%;border-left:0;border-top:1px solid var(--line);height:46px;margin:0;padding:0 18px}
+  .home .sq-loc input{width:100%}
+  .home .sq-go{order:2}
+  .quick{margin-top:22px}
+  .trades{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .row{grid-template-columns:76px minmax(0,1fr);gap:14px;padding:16px 0}
+  .th{width:76px;height:76px;border-radius:10px}
+  .th .md.ph>.ms{font-size:26px}
+  .ra{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;padding:0}
+  .ra .r2{order:2}
+  .nm{font-size:17.5px}
+  .tab{padding:0 9px}
+  .tab .n{display:none}
+  .strip .md{height:200px;width:78vw}
+  .strip .md:first-child{width:86vw}
+  .strip.one .md{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
@@ -514,9 +461,8 @@ body.rs footer.ft{display:none}
 <main id="main"></main>
 <footer class="ft">
   <div class="wrap">
-    <span>&copy; BuilderPro · Free for homeowners</span>
+    <span>California · Free for homeowners</span>
     <nav aria-label="Footer">
-      <a href="/?s=roofing">Roofers</a><a href="/?s=plumbing">Plumbers</a><a href="/?s=electrical">Electricians</a><a href="/?s=hvac">HVAC</a>
       <a href="/signup.html?utm_source=marketplace-footer">For contractors</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="tel:+18184531111">818-453-1111</a>
     </nav>
   </div>
@@ -563,7 +509,7 @@ function stars(n) { var s = ''; for (var i = 1; i <= 5; i++) s += '<span class="
    MEDIA is filled by tools/build-home.py from the files in assets/market/media/ ({slot: url}).
    A slot with no file shows a soft placeholder; /?slots=1 labels each slot with its name. */
 var MEDIA = {};
-var SLOTS = { 'home-film': 'video', 'how-search': 'image', 'how-compare': 'image', 'how-track': 'image', 'project-demo': 'video', 'pros-film': 'video' };
+var SLOTS = { 'project-demo': 'video', 'pros-film': 'video' };
 CATS.forEach(function (c) { SLOTS['trade-' + slug(c[0])] = 'image'; });
 var SHOW_SLOTS = /[?&]slots=1\b/.test(location.search);
 var CALM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -616,28 +562,21 @@ function first() { var n = String(meta().full_name || '').trim(); return n ? n.s
 function homeowner() { return meta().bp_role === 'homeowner'; }
 var narrow = function () { return window.innerWidth <= 980; };
 function drawTop() {
-  var mid = '', onRes = S.view === 'results' && !S.id;
-  if (onRes) {
-    if (narrow()) {
-      var c = S.q ? title(S.q) : 'Any pro';
-      mid = '<button type="button" class="mini" onclick="BPM.searchSheet()" aria-label="Change search: ' + esc(c) + (S.near ? ' near ' + esc(S.near) : '') + '"><span class="ms">search</span><span class="w"><b>' + esc(c) + '</b><small>' + esc(S.near || 'Add a ZIP or city') + '</small></span><i><span class="ms">tune</span></i></button>';
-    } else mid = searchBox('ts', 'hd');
+  var mid = '', inner = S.view !== 'home' || S.id;
+  if (S.view === 'results' && !S.id) {
+    if (narrow()) mid = '<button type="button" class="mini" onclick="BPM.searchSheet()" aria-label="Change search"><span class="ms">search</span><b>' + esc(S.q ? title(S.q) : 'Any pro') + '</b><small><span class="ms">location_on</span>' + esc(S.near || 'Where?') + '</small></button>';
+    else mid = searchBox('ts', 'hd');
   }
-  var right = '<a class="tl hide-m" href="/signup.html?utm_source=marketplace-top">For pros</a>';
-  if (S.session) {
-    right += '<button type="button" class="av" onclick="BPM.menu(event)" aria-haspopup="menu" aria-expanded="' + !!S.menu + '" aria-label="Your account"><span class="ms">menu</span><i>' + esc(initials(meta().full_name || (S.session.user.email || '?'))) + '</i></button>';
-  } else {
-    right += '<button type="button" class="tl ln hide-m" onclick="BPM.auth(\'in\')">Log in</button>'
-      + '<button type="button" class="tl pri' + (mid ? ' su' : '') + '" onclick="BPM.auth(\'up\')" aria-label="Sign up or log in"><span class="ms su-i">person</span><span class="su-t">Sign up</span></button>';
-  }
-  var t = $('top');
-  t.innerHTML = '<div class="' + (onRes ? 'wide' : 'wrap') + ' top-in"><a class="brand" href="/" onclick="return BPM.home(event)" aria-label="BuilderPro home"><img src="/assets/brand/logo-mark-64.png" alt="" width="34" height="34"><b' + (mid ? ' class="hide-m"' : '') + '>BuilderPro</b></a>'
-    + '<div class="top-mid">' + mid + '</div><div class="top-r">' + right + '</div></div>'
-    + (S.menu ? menuHtml() : '');
-  t.classList.toggle('sc', window.scrollY > 4 || onRes);
+  var right = '<a class="tl hide-m" href="/signup.html?utm_source=marketplace-top">For contractors</a>';
+  if (S.session) right += '<button type="button" class="av" onclick="BPM.menu(event)" aria-haspopup="menu" aria-expanded="' + !!S.menu + '" aria-label="Your account">' + esc(initials(meta().full_name || (S.session.user.email || '?'))) + '</button>';
+  else right += '<button type="button" class="tl hide-m" onclick="BPM.auth(\'in\')">Log in</button>'
+    + '<button type="button" class="tl pri' + (mid ? ' su' : '') + '" onclick="BPM.auth(\'up\')" aria-label="Sign up or log in"><span class="ms su-i">person</span><span class="su-t">Sign up</span></button>';
+  /* the home page has its own big logo, so the bar shows only links (like a search engine's home) */
+  var brand = inner ? '<a class="brand" href="/" onclick="return BPM.home(event)" aria-label="BuilderPro home"' + (mid && !narrow() ? ' style="width:calc(var(--lead) - 22px)"' : '') + '><img src="/assets/brand/logo-mark-64.png" alt="" width="30" height="30"><b' + (mid ? ' class="hide-m"' : '') + '>BuilderPro</b></a>' : '';
+  $('top').innerHTML = '<div class="page top-in">' + brand + '<div class="top-mid">' + mid + '</div><div class="top-r">' + right + '</div></div>' + (S.menu ? menuHtml() : '');
 }
 function menuHtml() {
-  var h = '<div class="menu" role="menu">' + (first() ? '<small>Hi, ' + esc(first()) + '</small>' : '');
+  var h = '<div class="menu" role="menu">' + (first() ? '<small>Signed in as ' + esc(first()) + '</small>' : '');
   if (homeowner()) h += '<a role="menuitem" href="/app.html#my"><span class="ms">home_work</span>My projects</a>';
   else h += '<a role="menuitem" href="/app.html"><span class="ms">dashboard</span>Your BuilderPro</a>';
   h += '<button type="button" role="menuitem" onclick="BPM.saved()"><span class="ms">favorite</span>Saved pros' + (S.saved.length ? ' (' + S.saved.length + ')' : '') + '</button>';
@@ -649,13 +588,13 @@ function menuHtml() {
 var lastNarrow = narrow();
 window.addEventListener('resize', function () { var n = narrow(); if (n !== lastNarrow) { lastNarrow = n; drawTop(); if (!n && S.mapOn) BPM.mapToggle(false); } });
 
-/* ---------- the search box ---------- */
+/* ---------- the search box: one line, what you need + where ---------- */
 function searchBox(id, kind) {
-  return '<form class="sb ' + (kind || 'big') + '" id="' + id + '" role="search" onsubmit="event.preventDefault();BPM.submit(this)" autocomplete="off">'
-    + '<div class="sb-f" onclick="this.querySelector(\'input\').focus()"><span class="ms">search</span><div><label for="' + id + 'q">What do you need?</label><input id="' + id + 'q" name="q" value="' + esc(S.q) + '" placeholder="Roofer, plumber, kitchen remodel…" onfocus="BPM.sug(this)" oninput="BPM.sug(this)" onkeydown="BPM.sugKey(event,this)" aria-autocomplete="list" aria-controls="' + id + 's"></div></div>'
-    + '<span class="sb-div" aria-hidden="true"></span>'
-    + '<div class="sb-f" onclick="this.querySelector(\'input\').focus()"><span class="ms">location_on</span><div><label for="' + id + 'l">Where?</label><input id="' + id + 'l" name="near" value="' + esc(S.near || ls.get('bpm_near')) + '" placeholder="ZIP code or city" autocomplete="postal-code"></div></div>'
-    + '<button type="submit" class="sb-go" aria-label="Search"><span class="ms">search</span><span class="t">Search</span></button>'
+  return '<form class="sq ' + kind + '" id="' + id + '" role="search" onsubmit="event.preventDefault();BPM.submit(this)" autocomplete="off">'
+    + '<span class="ms" aria-hidden="true">search</span>'
+    + '<input class="qi" id="' + id + 'q" name="q" value="' + esc(S.q) + '" placeholder="Search roofers, plumbers, remodelers…" aria-label="What do you need?" onclick="BPM.sug(this)" oninput="BPM.sug(this)" onkeydown="BPM.sugKey(event,this)" aria-autocomplete="list" aria-controls="' + id + 's"' + (kind === 'big' ? ' autofocus' : '') + '>'
+    + '<label class="sq-loc"><span class="ms" aria-hidden="true">location_on</span><span class="sr">ZIP code or city</span><input id="' + id + 'l" name="near" value="' + esc(S.near || ls.get('bpm_near')) + '" placeholder="ZIP or city" autocomplete="postal-code"></label>'
+    + '<button type="submit" class="sq-go" aria-label="Search"><span class="ms">arrow_forward</span></button>'
     + '<div class="sug" id="' + id + 's" role="listbox" hidden></div></form>';
 }
 var sugIdx = -1;
@@ -669,10 +608,8 @@ window.BPM = {};
 BPM.sug = function (inp) {
   var box = inp.form.querySelector('.sug'), L = sugList(inp.value); sugIdx = -1;
   if (!L.cats.length && !L.ideas.length) { box.hidden = true; return; }
-  var row = function (val, ic, t, s) { return '<button type="button" role="option" onmousedown="event.preventDefault()" onclick="BPM.pick(this)" data-v="' + esc(val) + '"><span class="ic"><span class="ms">' + ic + '</span></span><span><b>' + esc(t) + '</b>' + (s ? '<small>' + esc(s) + '</small>' : '') + '</span></button>'; };
-  box.innerHTML = (inp.value.trim() ? '' : '<h6>Popular</h6>')
-    + L.ideas.map(function (i) { return row(i[0], i[1], title(i[0]), ''); }).join('')
-    + L.cats.map(function (c) { return row(c[0], c[2], c[1], c[3]); }).join('');
+  var row = function (val, t, s) { return '<button type="button" role="option" onmousedown="event.preventDefault()" onclick="BPM.pick(this)" data-v="' + esc(val) + '"><span class="ms">search</span><span><b>' + esc(t) + '</b>' + (s ? '<small>' + esc(s) + '</small>' : '') + '</span></button>'; };
+  box.innerHTML = L.ideas.map(function (i) { return row(i[0], i[0], ''); }).join('') + L.cats.map(function (c) { return row(c[0], c[1].toLowerCase(), c[3].toLowerCase()); }).join('');
   box.hidden = false;
 };
 BPM.sugKey = function (e, inp) {
@@ -692,7 +629,7 @@ document.addEventListener('click', function (e) {
 BPM.submit = function (f) {
   var q = f.elements.q.value.trim(), near = f.elements.near.value.trim();
   f.querySelectorAll('.sug').forEach(function (s) { s.hidden = true; });
-  if (!near) { var l = f.elements.near; l.focus(); l.placeholder = 'Add your ZIP code or city'; var b = l.closest('.sb-f'); if (b.animate) b.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 260 }); return; }
+  if (!near) { var l = f.elements.near; l.focus(); l.placeholder = 'Add a ZIP'; var b = l.closest('.sq-loc'); if (b.animate) b.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }], { duration: 260 }); return; }
   ls.set('bpm_near', near);
   closeDlg(true);
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -703,49 +640,42 @@ BPM.cat = function (q) {
   if (near) return go({ q: q, near: near });
   var f = $('hs');
   if (!f) { BPM.searchSheet(); f = $('ss'); if (f) { f.elements.q.value = q; setTimeout(function () { f.elements.near.focus(); }, 80); } return; }
-  f.elements.q.value = q; f.elements.near.placeholder = 'Add your ZIP code or city';
+  f.elements.q.value = q; f.elements.near.placeholder = 'Add a ZIP';
   window.scrollTo({ top: 0, behavior: 'smooth' });
   setTimeout(function () { try { f.elements.near.focus({ preventScroll: true }); } catch (e) {} }, 300);
 };
 BPM.searchSheet = function () {
-  openDlg('Search', '<div class="sheet-s">' + searchBox('ss', 'big') + '</div>');
+  openDlg('Search', '<div class="sheet-s">' + searchBox('ss', 'big') + '<button type="button" class="btn mint wide" onclick="BPM.submit(document.getElementById(\'ss\'))">Search</button></div>');
   setTimeout(function () { var i = $('ssq'); if (i) i.focus(); }, 60);
 };
 BPM.home = function (e) { if (e && (e.metaKey || e.ctrlKey)) return true; S.menu = false; go({}); return false; };
 
-/* ---------- home: a search engine first, then the rest ---------- */
+/* ---------- home: a logo, one search box, a few links ---------- */
 function drawHome() {
   document.title = 'BuilderPro · Find a licensed contractor near you';
   var near = ls.get('bpm_near');
-  $('main').innerHTML = '<section class="hx"><div class="wrap">'
-    + '<img class="hx-logo" src="/assets/brand/logo-mark-128.png" alt="" width="60" height="60">'
-    + '<h1>Find a contractor you can <em>trust</em></h1>'
-    + '<p class="lead">Search every licensed contractor in California and the pros on BuilderPro. Compare them, get free quotes, and follow the whole job in one place.</p>'
+  $('main').innerHTML = '<section class="home">'
+    + '<h1 class="logo"><img src="/assets/brand/logo-mark-128.png" alt="" width="58" height="58"><b>BuilderPro</b><span class="sr"> · find a licensed contractor near you</span></h1>'
     + searchBox('hs', 'big')
-    + '<div class="pop" aria-label="Popular searches"><span>Popular:</span>' + CATS.slice(0, 8).map(function (c) { return '<button type="button" class="chip" onclick="BPM.cat(\'' + c[0] + '\')"><span class="ms">' + c[2] + '</span>' + c[1] + '</button>'; }).join('') + '</div>'
-    + '<div class="trust"><span><span class="ms">verified</span>229,000+ licensed pros</span><span><span class="ms">request_quote</span>Free quotes</span><span><span class="ms">lock</span>Free for homeowners</span></div>'
-    + '</div></section>'
-    + '<section class="film"><div class="wrap">' + media('home-film', { t: 1, icon: 'house', alt: 'A BuilderPro pro with a homeowner' }) + '</div></section>'
-    + '<section class="blk"><div class="wrap"><div class="lbl"><small>Browse by project</small></div><h2 class="h2">What are you working on?</h2><p class="sub">Pick a trade' + (near ? ' and we\'ll show pros near ' + esc(near) : '') + '.</p><div class="tiles">'
-    + CATS.map(function (c, i) { return '<button type="button" class="tile" onclick="BPM.cat(\'' + c[0] + '\')">' + media('trade-' + slug(c[0]), { t: TINT[i], icon: c[2], alt: c[1] }) + '<div><b>' + c[1] + '</b><span>' + c[3] + '</span></div></button>'; }).join('')
+    + '<div class="btns"><button type="button" class="btn mint" onclick="BPM.submit(document.getElementById(\'hs\'))">Search pros</button><button type="button" class="btn line" onclick="BPM.quoteAny()">Get 3 free quotes</button></div>'
+    + '<div class="quick">' + CATS.slice(0, 9).map(function (c) { return '<button type="button" onclick="BPM.cat(\'' + c[0] + '\')">' + c[1] + '</button>'; }).join('') + '</div>'
+    + '<p class="fact">Every licensed contractor in California, with their license, insurance and years in business.</p>'
+    + '<button type="button" class="more-h" onclick="document.getElementById(\'browse\').scrollIntoView({behavior:\'smooth\'})">Browse by trade<span class="ms">expand_more</span></button>'
+    + '</section>'
+    + '<section class="sec" id="browse"><div class="wrap"><h2>Browse by trade</h2><p class="sub">' + (near ? 'Pros near ' + esc(near) + '.' : 'Pick one, then add your ZIP.') + '</p><div class="trades">'
+    + CATS.map(function (c, i) { return '<button type="button" class="trade" onclick="BPM.cat(\'' + c[0] + '\')">' + media('trade-' + slug(c[0]), { t: TINT[i], icon: c[2], alt: c[1] }) + '<div><b>' + c[1] + '</b><span>' + c[3] + '</span></div></button>'; }).join('')
     + '</div></div></section>'
-    + '<section class="blk"><div class="wrap"><div class="lbl"><small>How it works</small></div><h2 class="h2">Good pros, a clear plan</h2><p class="sub">No sign-up fees and no bidding wars.</p><div class="steps">'
-    + '<div class="step">' + media('how-search', { t: 0, icon: 'travel_explore' }) + '<div><span class="n">1</span><h3>Search near you</h3><p>See the contractors who work in your area with their license, insurance, years in business and reviews.</p></div></div>'
-    + '<div class="step">' + media('how-compare', { t: 1, icon: 'compare_arrows' }) + '<div><span class="n">2</span><h3>Compare and ask</h3><p>Save the ones you like and request free quotes. Ask two more pros at once, so you never wait on just one.</p></div></div>'
-    + '<div class="step">' + media('how-track', { t: 5, icon: 'task_alt' }) + '<div><span class="n">3</span><h3>Follow the whole job</h3><p>Pros on BuilderPro give you a project page: the schedule, photos as the work goes, payments and messages.</p></div></div>'
-    + '</div></div></section>'
-    + '<section class="blk"><div class="wrap"><div class="split"><div><span class="pill"><span class="ms">home_work</span>For homeowners</span><h2 class="h2">Your project, all in one place</h2><p class="sub" style="margin:0">Hire a pro on BuilderPro and you get a private page for your job. No more chasing texts.</p><ul>'
-    + '<li><span class="ms">check_circle</span>See the schedule and who is coming, day by day</li>'
-    + '<li><span class="ms">check_circle</span>Photos of the work as it goes, even when you\'re not home</li>'
-    + '<li><span class="ms">check_circle</span>Sign the agreement and pay invoices online</li>'
-    + '<li><span class="ms">check_circle</span>Every project from every pro, under one free account</li></ul>'
-    + '<div class="acts"><button type="button" class="btn mint" onclick="BPM.focusSearch()"><span class="ms">search</span>Find a pro</button>' + (S.session ? '<a class="btn line" href="/app.html#my">My projects</a>' : '<button type="button" class="btn line" onclick="BPM.auth(\'up\')">Create a free account</button>') + '</div></div>'
-    + media('project-demo', { t: 5, icon: 'smartphone', cls: 'tall' }) + '</div></div></section>'
-    + '<section class="blk"><div class="wrap"><div class="split">' + media('pros-film', { t: 2, icon: 'construction', cls: 'wide' })
-    + '<div><span class="pill b"><span class="ms">construction</span>For contractors</span><h2 class="h2">Homeowners near you are searching</h2><p class="sub">Claim your free listing so they can find you, or run your whole business on BuilderPro: leads, estimates, jobs, crews and payments, with an AI receptionist that answers your calls.</p>'
-    + '<div class="acts"><a class="btn mint" href="/signup.html?utm_source=marketplace-pros">Get your free listing</a><a class="btn line" href="/app.html">Contractor log in</a><a class="btn line" href="tel:+18184531111"><span class="ms">call</span>818-453-1111</a></div></div></div></div></section>';
+    + '<section class="sec"><div class="wrap"><div class="duo">'
+    + '<div class="feat">' + media('project-demo', { t: 5, icon: 'smartphone' }) + '<div><small>For homeowners</small><h3>Your project, all in one place</h3><p>Hire a pro on BuilderPro and you get a private page for the job: the schedule, photos as the work goes, the agreement and payments.</p><div class="acts">' + (S.session ? '<a class="btn line sm" href="/app.html#my">My projects</a>' : '<button type="button" class="btn line sm" onclick="BPM.auth(\'up\')">Create a free account</button>') + '</div></div></div>'
+    + '<div class="feat c">' + media('pros-film', { t: 1, icon: 'construction' }) + '<div><small>For contractors</small><h3>Homeowners near you are searching</h3><p>Claim your free listing so they can find you, or run your whole business on BuilderPro: leads, estimates, jobs, crews and payments.</p><div class="acts"><a class="btn mint sm" href="/signup.html?utm_source=marketplace-pros">Get your free listing</a><a class="btn line sm" href="/app.html">Contractor log in</a></div></div></div>'
+    + '</div></div></section>';
 }
-BPM.focusSearch = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(function () { var i = $('hsq'); if (i) try { i.focus({ preventScroll: true }); } catch (e) {} }, 350); };
+/* "Get 3 free quotes": search first; the quote window offers to ask 2 more pros */
+BPM.quoteAny = function () {
+  var f = $('hs'); if (!f) return;
+  if (!f.elements.q.value.trim()) { f.elements.q.focus(); f.elements.q.placeholder = 'What do you need a quote for?'; return; }
+  BPM.submit(f);
+};
 
 /* ---------- results ---------- */
 function norm(d) {
@@ -763,7 +693,7 @@ function norm(d) {
   return out;
 }
 function search() {
-  S.busy = true; S.err = ''; S.res = null; S.shown = 12; S.pick = ''; drawResults();
+  S.busy = true; S.err = ''; S.res = null; S.shown = 12; S.pick = ''; S.tab = 'all'; S.f.bp = S.f.lic = false; drawResults();
   var key = S.q + '|' + S.near;
   fetch(FN + 'pros', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: BP_ANON, Authorization: 'Bearer ' + BP_ANON }, body: JSON.stringify({ op: 'search', q: S.q, loc: S.near, many: true }) })
     .then(function (r) { return r.json(); })
@@ -780,6 +710,7 @@ function search() {
 function filtered() {
   var L = (S.res || []).slice(), f = S.f;
   if (f.bp) L = L.filter(function (p) { return p.kind === 'm'; });
+  if (f.lic) L = L.filter(function (p) { return p.kind === 'l'; });
   if (f.wc) L = L.filter(function (p) { return p.kind === 'l' && p.workers; });
   if (f.bond) L = L.filter(function (p) { return p.kind === 'l' && p.bonded; });
   if (f.yrs) L = L.filter(function (p) { return p.kind === 'l' && p.years >= 10; });
@@ -798,60 +729,81 @@ function line2(p) {
     ? (p.verified ? '<span class="ok">CA license verified</span>' : p.lic ? 'License #' + esc(p.lic) : 'On BuilderPro') + (p.sample ? ' · sample listing' : '')
     : (p.years ? 'Licensed ' + p.years + (p.years === 1 ? ' year' : ' years') : 'Newly licensed') + (p.workers ? ' · Workers\' comp' : p.bonded ? ' · Bonded' : '');
 }
+var qid = function (id) { return esc(id).replace(/'/g, ''); };
+/* one result, like a search engine's: picture, name (a link), what they do, the facts, then the buttons */
 function card(p) {
-  var tag = p.kind === 'm' ? '<span class="tag bp"><span class="ms">bolt</span>Free quotes online</span>' : '<span class="tag"><span class="ms">verified</span>Licensed</span>';
-  var ini = p.kind === 'm' && p.logo ? '<span class="ini"><img src="' + esc(p.logo) + '" alt=""></span>' : '<span class="ini">' + esc(initials(p.name)) + '</span>';
-  return '<div class="card" data-id="' + esc(p.id) + '" role="link" tabindex="0" onclick="BPM.open(\'' + esc(p.id) + '\')" onkeydown="if(event.key===\'Enter\')BPM.open(\'' + esc(p.id) + '\')" aria-label="' + esc(p.name) + ', ' + esc(p.trade) + '">'
-    + '<div class="cv">' + cover(p) + tag + ini + '<button type="button" class="heart' + (savedHas(p.id) ? ' on' : '') + '" onclick="event.stopPropagation();BPM.save(\'' + esc(p.id) + '\',this)" aria-pressed="' + savedHas(p.id) + '" aria-label="Save ' + esc(p.name) + '"><span class="ms bg">favorite</span><span class="ms fg">favorite</span></button></div>'
-    + '<div class="cb"><div class="r1"><b>' + esc(p.name) + '</b>' + (p.rating ? '<span class="st"><span class="ms">star</span>' + p.rating.toFixed(1) + '</span>' : '') + '</div>'
-    + '<span>' + esc(p.trade) + (p.city ? ' · ' + esc(title(p.city)) : '') + '</span><span class="x">' + line2(p) + '</span></div></div>';
+  var id = qid(p.id), tel = String(p.phone || '').replace(/[^\d+]/g, ''), m = p.kind === 'm';
+  var site = m ? '<div class="site"><span class="ms">bolt</span><span class="bp">On BuilderPro</span><span>· free quotes online</span></div>'
+    : '<div class="site"><span class="ms">verified</span><span>Licensed in California · #' + esc(p.lic) + '</span></div>';
+  var meta1 = (p.rating ? '<span class="st"><span class="ms">star</span>' + p.rating.toFixed(1) + (p.count ? ' <span style="font-weight:500;color:var(--mut)">(' + p.count + ')</span>' : '') + '</span><span class="d">·</span>' : '')
+    + '<span>' + esc(p.trade) + '</span>' + (p.city ? '<span class="d">·</span><span>' + esc(title(p.city)) + '</span>' : '');
+  var facts = m ? [p.verified ? '<span class="ok">CA license verified</span>' : p.lic ? 'License #' + esc(p.lic) : '', p.sample ? 'Sample listing' : '', p.services && p.services.length ? esc(p.services.slice(0, 3).join(', ')) : ''].filter(Boolean).join(' · ')
+    : (p.years ? 'Licensed ' + p.years + (p.years === 1 ? ' year' : ' years') : 'Newly licensed') + (p.workers ? ' · <span class="ok">Workers\' comp</span>' : '') + (p.bonded ? ' · Bonded' : '') + (p.expires ? ' · Active through ' + esc(String(p.expires).slice(0, 4)) : '');
+  var main = m ? '<button type="button" class="btn mint sm" onclick="BPM.quote(\'' + id + '\')">Request quote</button>'
+    : tel ? '<a class="btn line sm" href="tel:' + esc(tel) + '"><span class="ms">call</span>Call</a>' : '';
+  return '<article class="row" data-id="' + esc(p.id) + '">'
+    + '<button type="button" class="th" onclick="BPM.open(\'' + id + '\')" aria-label="' + esc(p.name) + ' photos" tabindex="-1">' + cover(p) + '</button>'
+    + '<div class="rb">' + site + '<h3 style="margin:0;font-size:inherit"><button type="button" class="nm" onclick="BPM.open(\'' + id + '\')">' + esc(p.name) + '</button></h3>'
+    + '<div class="m">' + meta1 + '</div><div class="x">' + facts + '</div></div>'
+    + '<div class="ra">' + main + '<div class="r2"><button type="button" class="ib' + (savedHas(p.id) ? ' on' : '') + '" onclick="BPM.save(\'' + id + '\')" aria-pressed="' + savedHas(p.id) + '" aria-label="Save ' + esc(p.name) + '"><span class="ms">favorite</span></button></div></div>'
+    + '</article>';
 }
-function skel() { var s = ''; for (var i = 0; i < 6; i++) s += '<div class="sk-card"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>'; return s; }
-function catBar() {
-  var on = S.q ? catIdx(S.q) : -1, exact = CATS.some(function (c) { return c[0] === S.q.toLowerCase(); });
-  return '<div class="cb-bar"><div class="wide cb-in" role="group" aria-label="Trades">' + CATS.map(function (c, i) {
-    var sel = exact ? c[0] === S.q.toLowerCase() : i === on && on !== 14;
-    return '<button type="button" class="ct' + (sel ? ' on' : '') + '" aria-pressed="' + sel + '" onclick="BPM.cat(\'' + c[0] + '\')"><span class="ms">' + c[2] + '</span>' + c[1] + '</button>';
-  }).join('') + '</div></div>';
+function skel() { var s = ''; for (var i = 0; i < 5; i++) s += '<div class="sk-row"><div class="skel"></div><div><div class="skel" style="width:30%"></div><div class="skel" style="width:55%;height:18px"></div><div class="skel" style="width:70%"></div></div></div>'; return s; }
+function tabs(all) {
+  var nm = all.filter(function (p) { return p.kind === 'm'; }).length, nl = all.length - nm;
+  var t = function (k, ic, label, n) { var on = (S.tab || 'all') === k; return '<button type="button" class="tab' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="BPM.tab(\'' + k + '\')">' + (ic ? '<span class="ms">' + ic + '</span>' : '') + label + (n != null ? ' <span class="n">' + n + '</span>' : '') + '</button>'; };
+  return '<div class="tabs-bar"><div class="page tabs-in"><span class="lead-sp"></span>'
+    + t('all', 'search', 'All', all.length || null) + t('bp', 'bolt', 'Free quotes', nm) + t('lic', 'verified', 'Licensed', nl)
+    + '<button type="button" class="tab maptab' + (S.mapOn ? ' on' : '') + '" onclick="BPM.mapToggle()"><span class="ms">map</span>Map</button>'
+    + '<button type="button" class="tab tools' + (S.tools ? ' on' : '') + '" onclick="BPM.tools()" aria-expanded="' + !!S.tools + '"><span class="ms">tune</span>Filters' + (Object.keys(S.f).filter(function (k) { return S.f[k]; }).length ? ' <span class="n">' + Object.keys(S.f).filter(function (k) { return S.f[k]; }).length + '</span>' : '') + '</button>'
+    + '</div></div>';
 }
 function drawResults() {
   var what = S.q ? title(S.q) : 'Contractors';
   document.title = what + (S.near ? ' near ' + S.near : '') + ' · BuilderPro';
-  var m = $('main'), head = '<div class="rh"><div><h1>' + esc(what) + (S.near ? ' near ' + esc(S.near) : '') + '</h1><p>';
-  var left, list = [];
-  if (S.busy || (!S.res && !S.err)) left = head + 'Searching…</p></div></div><div class="grid" style="margin-top:22px" aria-busy="true">' + skel() + '</div>';
-  else if (S.err) left = '<div class="empty"><span class="ic"><span class="ms">cloud_off</span></span><h2>Something went wrong</h2><p>' + esc(S.err) + '</p><button type="button" class="btn mint" onclick="BPM.retry()">Try again</button></div>';
-  else {
-    var all = S.res, L = filtered(), n = all.length, nm = all.filter(function (p) { return p.kind === 'm'; }).length;
-    head += (n ? n + (n >= 50 ? '+' : '') + ' pros' + (nm ? ' · ' + nm + ' on BuilderPro' : '') : 'No pros yet') + '</p></div>'
-      + (n ? '<label class="sort"><span class="sr">Sort</span><select onchange="BPM.sortBy(this.value)"><option value="best"' + (S.sort === 'best' ? ' selected' : '') + '>Best match</option><option value="years"' + (S.sort === 'years' ? ' selected' : '') + '>Most experienced</option><option value="rating"' + (S.sort === 'rating' ? ' selected' : '') + '>Top rated</option></select><span class="ms">expand_more</span></label>' : '') + '</div>';
-    if (!n) {
-      var ca = /^\d{5}$/.test(S.near) ? /^9[0-6]/.test(S.near) : true;
-      left = head + '<div class="empty"><span class="ic"><span class="ms">travel_explore</span></span><h2>' + (ca ? 'No matches here yet' : 'We\'re starting in California') + '</h2><p>'
-        + (ca ? 'Try a nearby city or ZIP code, or a broader search like "general contractor".' : 'Right now BuilderPro covers every licensed contractor in California, plus BuilderPro pros across the country. More states are on the way.')
-        + '</p><button type="button" class="btn mint" onclick="BPM.searchSheet()"><span class="ms">search</span>Change search</button></div>';
-    } else {
-      var chips = [['bp', 'bolt', 'On BuilderPro'], ['area', 'location_on', 'In ' + (/^\d{5}$/.test(S.near) ? S.near : 'your area')], ['wc', 'health_and_safety', 'Workers\' comp'], ['bond', 'shield', 'Bonded'], ['yrs', 'workspace_premium', '10+ years licensed']];
-      list = L;
-      left = head + '<div class="fl" role="group" aria-label="Filters">' + chips.map(function (c) { return '<button type="button" class="chip' + (S.f[c[0]] ? ' on' : '') + '" aria-pressed="' + !!S.f[c[0]] + '" onclick="BPM.filter(\'' + c[0] + '\')"><span class="ms">' + c[1] + '</span>' + esc(c[2]) + '</button>'; }).join('') + '</div>'
-        + (L.length ? '<div class="grid">' + L.slice(0, S.shown).map(card).join('') + '</div>'
-          + (L.length > S.shown ? '<div class="more"><button type="button" class="btn line" onclick="BPM.more()">Show more pros</button></div>' : '')
-          : '<div class="empty" style="padding:40px 20px"><h2>No pros match those filters</h2><p>Turn one off to see more.</p><button type="button" class="btn line" onclick="BPM.clearF()">Clear filters</button></div>')
-        + (all.some(function (p) { return p.kind === 'l'; }) ? '<div class="note"><span class="ms">info</span><span>Licensed pros come from the California Contractors State License Board\'s public list. Pros marked "Free quotes online" are on BuilderPro: you can request a quote here and follow the job on your project page.</span></div>' : '');
+  var m = $('main'), left, list = [], all = S.res || [];
+  if (S.busy || (!S.res && !S.err)) left = '<p class="count">Searching…</p><div aria-busy="true">' + skel() + '</div>';
+  else if (S.err) left = '<div class="empty"><h2>Something went wrong</h2><p>' + esc(S.err) + '</p><button type="button" class="btn mint" onclick="BPM.retry()">Try again</button></div>';
+  else if (!all.length) {
+    var ca = /^\d{5}$/.test(S.near) ? /^9[0-6]/.test(S.near) : true;
+    left = '<div class="empty"><h2>' + (ca ? 'No pros found for ' + esc(what.toLowerCase()) + ' near ' + esc(S.near) : 'We\'re starting in California') + '</h2>'
+      + (ca ? '<p>Suggestions:</p><ul><li>Try a nearby city or ZIP code</li><li>Use a broader word, like "general contractor" or "plumbing"</li></ul>' : '<p>Right now BuilderPro covers every licensed contractor in California, plus BuilderPro pros across the country. More states are on the way.</p>')
+      + '<button type="button" class="btn mint" onclick="BPM.searchSheet()">Change search</button></div>';
+  } else {
+    var L = filtered(), tools = '';
+    if (S.tools) {
+      var chips = [['area', 'location_on', 'In ' + (/^\d{5}$/.test(S.near) ? S.near : 'your area')], ['wc', 'health_and_safety', 'Workers\' comp'], ['bond', 'shield', 'Bonded'], ['yrs', 'workspace_premium', '10+ years licensed']];
+      tools = '<div class="tools-row" role="group" aria-label="Filters">' + chips.map(function (c) { return '<button type="button" class="chip' + (S.f[c[0]] ? ' on' : '') + '" aria-pressed="' + !!S.f[c[0]] + '" onclick="BPM.filter(\'' + c[0] + '\')"><span class="ms">' + c[1] + '</span>' + esc(c[2]) + '</button>'; }).join('')
+        + '<label class="sort"><span class="sr">Sort</span><select onchange="BPM.sortBy(this.value)"><option value="best"' + (S.sort === 'best' ? ' selected' : '') + '>Best match</option><option value="years"' + (S.sort === 'years' ? ' selected' : '') + '>Most experienced</option><option value="rating"' + (S.sort === 'rating' ? ' selected' : '') + '>Top rated</option></select><span class="ms">expand_more</span></label></div>';
     }
+    list = L;
+    var show = L.slice(0, S.shown), mem = show.filter(function (p) { return p.kind === 'm'; }), lic = show.filter(function (p) { return p.kind === 'l'; });
+    var grouped = S.sort === 'best' && (S.tab || 'all') === 'all' && mem.length && lic.length;
+    left = tools + '<p class="count">' + L.length + (L.length === 1 ? ' result' : ' results') + ' for <b style="color:var(--ink);font-weight:600">' + esc(what.toLowerCase()) + '</b> near ' + esc(S.near) + '</p>'
+      + (!L.length ? '<div class="empty"><h2>No pros match those filters</h2><p>Turn one off to see more.</p><button type="button" class="btn line" onclick="BPM.clearF()">Clear filters</button></div>'
+        : grouped ? '<div class="grp"><h2>On BuilderPro</h2><span>Request a quote here and follow the job online</span></div><div class="list">' + mem.map(card).join('') + '</div>'
+          + '<div class="grp" style="margin-top:26px"><h2>Licensed contractors</h2><span>From the state license board</span></div><div class="list">' + lic.map(card).join('') + '</div>'
+        : '<div class="list">' + show.map(card).join('') + '</div>')
+      + (L.length > S.shown ? '<div class="morebar"><button type="button" class="btn line" onclick="BPM.more()">More results</button></div>' : '')
+      + (all.some(function (p) { return p.kind === 'l'; }) ? '<p class="note"><span class="ms">info</span><span>Licensed contractors come from the California Contractors State License Board\'s public list. Check a license before you hire.</span></p>' : '');
   }
-  m.innerHTML = catBar() + '<div class="wide res"><div class="res-l">' + left + '</div><div class="res-m" id="mapSlot"></div></div>'
-    + '<button type="button" class="mapbtn" onclick="BPM.mapToggle()"><span class="ms">' + (S.mapOn ? 'list' : 'map') + '</span>' + (S.mapOn ? 'List' : 'Map') + '</button>';
-  var on = $('main').querySelector('.ct.on'); if (on && on.scrollIntoView) { var bar = on.parentNode; bar.scrollLeft = on.offsetLeft - bar.clientWidth / 2 + on.clientWidth / 2; }
+  m.innerHTML = tabs(all) + '<div class="page"><div class="res"><div class="res-l">' + left + '</div><div class="res-m" id="mapSlot"></div></div></div>';
   mapMount(list);
 }
+BPM.tab = function (k) { S.tab = k; S.f.bp = k === 'bp'; S.f.lic = k === 'lic'; S.shown = 12; S.pick = ''; if (S.mapOn) BPM.mapToggle(false); drawResults(); };
+BPM.tools = function () { S.tools = !S.tools; drawResults(); };
 BPM.filter = function (k) { S.f[k] = !S.f[k]; S.shown = 12; S.pick = ''; drawResults(); };
-BPM.clearF = function () { S.f = {}; drawResults(); };
+BPM.clearF = function () { var t = S.tab; S.f = { bp: t === 'bp', lic: t === 'lic' }; drawResults(); };
 BPM.sortBy = function (v) { S.sort = v; drawResults(); };
 BPM.more = function () { var y = window.scrollY; S.shown += 12; drawResults(); window.scrollTo(0, y); };
 BPM.retry = function () { search(); };
-BPM.mapToggle = function (v) { S.mapOn = v == null ? !S.mapOn : !!v; document.body.classList.toggle('mapon', S.mapOn); var b = document.querySelector('.mapbtn'); if (b) b.innerHTML = '<span class="ms">' + (S.mapOn ? 'list' : 'map') + '</span>' + (S.mapOn ? 'List' : 'Map'); if (S.mapOn) window.scrollTo(0, 0); setTimeout(function () { if (MAP.gl) MAP.gl.resize(); fitPins(); }, 30); };
-
+BPM.mapToggle = function (v) {
+  S.mapOn = v == null ? !S.mapOn : !!v; document.body.classList.toggle('mapon', S.mapOn);
+  var b = document.querySelector('.maptab'); if (b) b.classList.toggle('on', S.mapOn);
+  document.querySelectorAll('.tab:not(.maptab):not(.tools)').forEach(function (x) { x.classList.toggle('on', !S.mapOn && x.getAttribute('onclick').indexOf("'" + (S.tab || 'all') + "'") > 0); });
+  if (S.mapOn) window.scrollTo(0, 0);
+  setTimeout(function () { if (MAP.gl) MAP.gl.resize(); fitPins(); }, 30);
+};
 /* ---------- the map: pins at each pro's ZIP (never an address) ----------
    MapLibre with OpenFreeMap's grey style, like the app's maps; a plain grey tile map if that can't load. */
 var MAP = { el: null, gl: null, loading: null, zips: null, marks: {}, list: [] };
@@ -932,7 +884,7 @@ function fitPins(now) {
   try { gl.fitBounds(b, { padding: { top: 60, bottom: 60, left: 50, right: 50 }, maxZoom: 12.5, duration: now ? 0 : 400 }); } catch (e) {}
 }
 function hlCard(id, on) {
-  var c = document.querySelector('.card[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); if (c) c.classList.toggle('hl', on);
+  var c = document.querySelector('.row[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); if (c) c.classList.toggle('hl', on);
 }
 function pickPin(id) {
   S.pick = id;
@@ -947,7 +899,7 @@ function showMcard(id) {
 }
 BPM.unpick = function () { pickPin(''); };
 document.addEventListener('mouseover', function (e) {
-  var c = e.target.closest && e.target.closest('.res-l .card'), id = c ? c.getAttribute('data-id') : '';
+  var c = e.target.closest && e.target.closest('.res-l .row'), id = c ? c.getAttribute('data-id') : '';
   if (id === MAP.hov) return;
   if (MAP.hov && MAP.marks[MAP.hov]) MAP.marks[MAP.hov].getElement().classList.toggle('on', MAP.hov === S.pick);
   MAP.hov = id;
@@ -972,85 +924,81 @@ function drawProfile() {
       .catch(function () { PRO[id] = { err: 'Couldn\'t load this pro. Try again.' }; if (S.id === id) drawProfile(); });
   }
   var full = member ? PRO[id] : null;
+  var crumb = '<button type="button" class="crumb" onclick="BPM.back()"><span class="ms">arrow_back</span>' + (S.view === 'saved' ? 'Saved pros' : S.q || S.near ? 'Results for ' + esc((S.q || 'pros').toLowerCase()) + (S.near ? ' near ' + esc(S.near) : '') : 'Search') + '</button>';
+  var gone = function (t) { m.innerHTML = '<div class="wrap pf">' + crumb + '<div class="empty"><h2>' + esc(t) + '</h2><p>Search again to see who works near you.</p><button type="button" class="btn mint" onclick="BPM.searchSheet()">Search</button></div></div>'; };
   if (!member && !base) {
-    if (S.busy) { m.innerHTML = '<div class="wrap pf"><div class="skel" style="height:380px;border-radius:24px"></div></div>'; return; }
-    m.innerHTML = '<div class="wrap"><div class="empty"><span class="ic"><span class="ms">person_off</span></span><h2>We couldn\'t find that pro</h2><p>Search again to see who works near you.</p><button type="button" class="btn mint" onclick="BPM.searchSheet()">Search</button></div></div>'; return;
+    if (S.busy) { m.innerHTML = '<div class="wrap pf"><div class="skel" style="height:34px;width:40%;margin:20px 0"></div><div class="skel" style="height:220px"></div></div>'; return; }
+    return gone('We couldn\'t find that pro');
   }
-  if (member && full && full.err) { m.innerHTML = '<div class="wrap"><div class="empty"><span class="ic"><span class="ms">person_off</span></span><h2>' + esc(full.err) + '</h2><p>Search again to see who works near you.</p><button type="button" class="btn mint" onclick="BPM.back()">Back</button></div></div>'; return; }
-  if (member && (!full || full.loading) && !base) { m.innerHTML = '<div class="wrap pf"><div class="skel" style="height:40px;width:40%;margin:20px 0"></div><div class="skel" style="height:380px;border-radius:24px"></div></div>'; return; }
+  if (member && full && full.err) return gone(full.err);
+  if (member && (!full || full.loading) && !base) { m.innerHTML = '<div class="wrap pf"><div class="skel" style="height:34px;width:40%;margin:20px 0"></div><div class="skel" style="height:220px"></div></div>'; return; }
   var p = member ? Object.assign({}, base || {}, full && !full.loading ? full : {}) : base;
   var name = p.name || 'Contractor', trade = p.trade || '', city = p.city ? title(p.city) + (p.state ? ', ' + p.state : '') : '';
+  var tel = String(p.phone || '').replace(/[^\d+]/g, ''), sid = qid(id);
   document.title = name + ' · BuilderPro';
-  var photos = member ? (p.photos || (p.cover ? [p.cover] : [])).slice(0, 5) : [];
-  var gal = photos.length ? '<div class="gal n' + Math.min(photos.length, 5) + '">' + photos.map(function (u, i) { return '<div class="md"><img src="' + esc(u) + '" alt="' + esc(name) + ' work photo ' + (i + 1) + '"' + (i ? ' loading="lazy"' : '') + '></div>'; }).join('') + '</div>'
-    : '<div class="gal n1">' + tradeMedia(trade + ' ' + name, { eager: true }) + '</div>';
   var bp = member && p.builderpro, yl = member && p.yelp;
   var rt = bp && bp.count ? bp : yl && yl.count ? yl : (p.rating ? { rating: p.rating, count: p.count } : null);
-  var sub = '<span>' + esc(trade) + (city ? ' · ' + esc(city) : '') + '</span>' + (rt ? '<span class="st"><span class="ms">star</span>' + (+rt.rating).toFixed(1) + ' <span style="color:var(--mut);font-weight:500">(' + rt.count + ' review' + (rt.count === 1 ? '' : 's') + ')</span></span>' : '') + (p.sample ? '<span class="sample"><span class="ms" style="font-size:16px">science</span>Sample listing</span>' : '');
-  var h = '<div class="wrap pf"><div class="pf-top"><button type="button" class="back" onclick="BPM.back()"><span class="ms">arrow_back</span>Back</button><div class="pf-tools"><button type="button" class="tl ln" onclick="BPM.share()"><span class="ms">ios_share</span><span class="hide-m">Share</span></button><button type="button" class="tl ln" onclick="BPM.save(\'' + esc(id) + '\',this)" aria-pressed="' + savedHas(id) + '"><span class="ms' + (savedHas(id) ? ' f' : '') + '" style="' + (savedHas(id) ? 'color:var(--mint-d)' : '') + '">favorite</span><span class="hide-m">' + (savedHas(id) ? 'Saved' : 'Save') + '</span></button></div></div>'
-    + '<div class="pf-h"><h1>' + esc(name) + '</h1><p>' + sub + '</p></div>'
-    + gal + '<div class="pf-b"><div>';
-  var hl = [];
+  var meta1 = (rt ? '<span class="st"><span class="ms">star</span>' + (+rt.rating).toFixed(1) + ' <span style="color:var(--mut);font-weight:500">(' + rt.count + ' review' + (rt.count === 1 ? '' : 's') + ')</span></span><span class="d">·</span>' : '')
+    + '<span>' + esc(trade) + '</span>' + (city ? '<span class="d">·</span><span>' + esc(city) + '</span>' : '') + (p.sample ? '<span class="sample"><span class="ms" style="font-size:15px">science</span>Sample listing</span>' : '');
+  var on = savedHas(id);
+  var acts = (member ? '<button type="button" class="act pri" onclick="BPM.quote(\'' + sid + '\')"><span class="ms">request_quote</span>Request a quote</button>' : '')
+    + (tel ? '<a class="act' + (member ? '' : ' pri') + '" href="tel:' + esc(tel) + '"><span class="ms">call</span>Call</a>' : '')
+    + (p.website ? '<a class="act" href="' + esc(p.website) + '" target="_blank" rel="noopener"><span class="ms">language</span>Website</a>' : '')
+    + (!member && p.check ? '<a class="act" href="' + esc(p.check) + '" target="_blank" rel="noopener"><span class="ms">open_in_new</span>Check license</a>' : '')
+    + '<button type="button" class="act' + (on ? ' on' : '') + '" onclick="BPM.save(\'' + sid + '\')" aria-pressed="' + on + '"><span class="ms">favorite</span>' + (on ? 'Saved' : 'Save') + '</button>'
+    + '<button type="button" class="act" onclick="BPM.share()"><span class="ms">ios_share</span>Share</button>';
+  var photos = member ? (p.photos || (p.cover ? [p.cover] : [])).slice(0, 8) : [];
+  var strip = photos.length ? '<div class="strip">' + photos.map(function (u, i) { return '<div class="md"><img src="' + esc(u) + '" alt="' + esc(name) + ' work photo ' + (i + 1) + '"' + (i > 1 ? ' loading="lazy"' : '') + '></div>'; }).join('') + '</div>'
+    : '<div class="strip one">' + tradeMedia(trade + ' ' + name, { eager: true }) + '</div>';
+  var h = '<div class="wrap pf">' + crumb + '<div class="pf-h"><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div></div><div class="acts">' + acts + '</div>' + strip + '<div class="pf-b"><div>';
   if (member) {
-    hl.push(['bolt', 'Free quotes online', 'Request a quote here. Your details only go to this pro.']);
-    if (p.verified || p.caLicense) hl.push(['verified', 'California license verified', 'License #' + esc(p.caLicense || p.lic) + ', matched with the state\'s records']);
-    else if (p.lic || p.license) hl.push(['badge', 'License #' + esc(p.lic || p.license), 'The number this pro gave us. Look it up with your state.']);
-    hl.push(['home_work', 'A project page for your job', 'Schedule, photos, payments and messages in one place once you hire them']);
-  } else {
-    hl.push(['verified', 'Active California license', 'License #' + esc(p.lic) + ', in good standing with the state']);
-    if (p.years) hl.push(['workspace_premium', 'Licensed ' + p.years + ' years', 'Since ' + esc(String(p.since).slice(0, 4))]);
-    if (p.workers) hl.push(['health_and_safety', 'Workers\' comp insurance', 'On file with the license board']);
-  }
-  h += '<div class="box"><div class="hl">' + hl.map(function (x) { return '<div><span class="ic"><span class="ms">' + x[0] + '</span></span><div><b>' + x[1] + '</b><span>' + x[2] + '</span></div></div>'; }).join('') + '</div></div>';
-  if (member) {
-    if (full && full.loading) h += '<div class="box"><div class="skel" style="height:90px"></div></div>';
-    if (p.about) h += '<div class="box"><h2>About</h2><p>' + esc(p.about) + '</p></div>';
+    if (full && full.loading) h += '<div class="sx"><div class="skel" style="height:80px"></div></div>';
+    if (p.about) h += '<div class="sx"><h2>About</h2><p>' + esc(p.about) + '</p></div>';
     var svc = (p.services || []).filter(Boolean);
-    if (svc.length) h += '<div class="box"><h2>Services</h2><div class="tags">' + svc.slice(0, 24).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div></div>';
-    if (p.area || city) h += '<div class="box"><h2>Where they work</h2><p>' + esc(p.area || city) + '</p></div>';
+    if (svc.length) h += '<div class="sx"><h2>Services</h2><div class="tags">' + svc.slice(0, 24).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div></div>';
     var rv = [];
     if (bp && bp.reviews) bp.reviews.forEach(function (r) { rv.push({ n: r.name || r.by || 'Homeowner', at: r.at || r.date || '', s: +r.rating || +r.stars || 0, t: r.text || r.body || '' }); });
     if (yl && yl.reviews) yl.reviews.forEach(function (r) { rv.push({ n: r.name || 'Yelp reviewer', at: r.at || '', s: +r.rating || 0, t: r.text || '', y: 1 }); });
-    if (rv.length || rt) {
-      h += '<div class="box"><h2>Reviews</h2>' + (rt ? '<div class="rv-sum"><span class="ms">star</span>' + (+rt.rating).toFixed(1) + ' · ' + rt.count + ' review' + (rt.count === 1 ? '' : 's') + '</div>' : '')
-        + '<div class="rv">' + rv.slice(0, 6).map(function (r) { var d = r.at ? new Date(r.at) : null; return '<div class="rv-i"><div class="who"><i>' + esc(initials(r.n)) + '</i><div><b>' + esc(r.n) + '</b><span>' + (d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '') + (r.y ? ' · on Yelp' : '') + '</span></div></div><div class="stars">' + stars(r.s) + '</div><p>' + esc(String(r.t).slice(0, 420)) + '</p></div>'; }).join('') + '</div>'
+    if (rv.length) {
+      h += '<div class="sx"><h2>Reviews</h2><div class="rv">' + rv.slice(0, 6).map(function (r) { var d = r.at ? new Date(r.at) : null; return '<div class="rv-i"><div class="who"><i>' + esc(initials(r.n)) + '</i><div><b>' + esc(r.n) + '</b><span>' + (d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '') + (r.y ? ' · on Yelp' : '') + '</span></div></div><div class="stars">' + stars(r.s) + '</div><p>' + esc(String(r.t).slice(0, 420)) + '</p></div>'; }).join('') + '</div>'
         + (yl && yl.url ? '<a class="yelp" href="' + esc(yl.url) + '" target="_blank" rel="noopener"><img src="/assets/brand/yelp.png" alt="">See all ' + yl.count + ' reviews on Yelp</a>' : '') + '</div>';
     }
-    h += '<button type="button" class="rep" onclick="BPM.report(\'' + esc(id) + '\')"><span class="ms" style="font-size:18px">flag</span>Report this listing</button>';
+    h += '<div class="sx"><button type="button" class="rep" onclick="BPM.report(\'' + sid + '\')"><span class="ms" style="font-size:17px">flag</span>Report this listing</button></div>';
   } else {
-    var exp = p.expires ? new Date(p.expires + 'T12:00:00') : null;
-    h += '<div class="box"><h2>License details</h2><div class="lic">'
-      + '<div><small>License number</small><b>#' + esc(p.lic) + '</b></div>'
-      + '<div><small>Status</small><b><span class="ms">check_circle</span>Active</b></div>'
-      + '<div><small>Licensed since</small><b>' + esc(p.since ? new Date(p.since + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '—') + '</b></div>'
-      + '<div><small>Expires</small><b>' + esc(exp && !isNaN(exp) ? exp.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '—') + '</b></div>'
-      + '<div><small>Workers\' comp</small><b>' + (p.workers ? '<span class="ms">check_circle</span>Insured' : '<span class="no">Exempt or not listed</span>') + '</b></div>'
-      + '<div><small>Bond</small><b>' + (p.bonded ? '<span class="ms">check_circle</span>Bonded' : '<span class="no">Not listed</span>') + '</b></div>'
-      + '</div><p style="margin-top:14px;color:var(--mut);font-size:14px">From the California Contractors State License Board\'s public list. Check the latest record before you hire.</p></div>'
-      + '<div class="box"><h2>Work they\'re licensed for</h2><div class="tags">' + String(trade).split(' · ').map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div>'
-      + '<div class="claim"><span class="ms">storefront</span><div><b>Is this your business?</b><span>Claim this listing free to add photos and reviews, and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim">Claim it</a></span></div></div>';
+    h += '<div class="sx"><h2>Work they\'re licensed for</h2><div class="tags">' + String(trade).split(' · ').map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div>'
+      + '<div class="sx"><h2>About this listing</h2><p>' + esc(name) + ' holds an active California contractor license. This page comes from the Contractors State License Board\'s public list; the business hasn\'t added photos or reviews yet.</p></div>'
+      + '<div class="sx"><div class="claim"><span class="ms">storefront</span><div><b>Is this your business?</b><span>Claim this listing free to add photos and reviews, and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim">Claim it</a></span></div></div></div>';
   }
-  h += '</div>' + sideCard(p, member) + '</div></div>' + mobileBar(p, member);
+  h += '</div>' + panel(p, member) + '</div></div>' + mobileBar(p, member);
   m.innerHTML = h;
 }
-function sideCard(p, member) {
-  var tel = String(p.phone || '').replace(/[^\d+]/g, '');
+/* the business facts on the right, like a search engine's business panel */
+function panel(p, member) {
+  var tel = String(p.phone || '').replace(/[^\d+]/g, ''), li = [];
+  var f = function (ic, b, s, ok) { li.push('<li><span class="ms' + (ok ? ' ok' : '') + '">' + ic + '</span><div><b>' + b + '</b>' + (s ? '<span>' + s + '</span>' : '') + '</div></li>'); };
+  if (tel) f('call', '<a href="tel:' + esc(tel) + '">' + esc(p.phone) + '</a>', member ? '' : 'From the state license record');
   if (member) {
-    return '<aside class="side"><h3>Get a free quote</h3><p>Tell ' + esc(p.name) + ' what you need. They\'ll call or text you back.</p>'
-      + '<button type="button" class="btn mint wide" onclick="BPM.quote(\'' + esc(p.id) + '\')">Request a quote</button>'
-      + (tel ? '<a class="btn line wide" href="tel:' + esc(tel) + '"><span class="ms">call</span>Call ' + esc(p.phone) + '</a>' : '')
-      + (p.website ? '<a class="btn line wide" href="' + esc(p.website) + '" target="_blank" rel="noopener"><span class="ms">language</span>Website</a>' : '')
-      + '<div class="fine"><span class="ms">lock</span>Free for homeowners. You\'ll need a free account so pros can reach you.</div></aside>';
+    f('bolt', 'Free quotes online', 'Your details only go to this pro', true);
+    if (p.verified || p.caLicense) f('verified', 'California license verified', 'License #' + esc(p.caLicense || p.lic), true);
+    else if (p.lic || p.license) f('badge', 'License #' + esc(p.lic || p.license), 'The number this pro gave us');
+    if (p.area || p.city) f('location_on', 'Works in ' + esc(p.area || title(p.city)), '');
+    f('home_work', 'A project page for your job', 'Schedule, photos and payments once you hire them');
+  } else {
+    var exp = p.expires ? new Date(p.expires + 'T12:00:00') : null;
+    f('verified', 'Active license #' + esc(p.lic), exp && !isNaN(exp) ? 'Expires ' + exp.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '', true);
+    if (p.since) f('workspace_premium', 'Licensed since ' + esc(String(p.since).slice(0, 4)), p.years ? p.years + (p.years === 1 ? ' year' : ' years') : '');
+    f('health_and_safety', p.workers ? 'Workers\' comp insurance' : 'No workers\' comp on file', p.workers ? 'On file with the license board' : 'Exempt or not listed', p.workers);
+    f('shield', p.bonded ? 'Bonded' : 'No bond listed', '', p.bonded);
+    if (p.city) f('location_on', esc(title(p.city)) + ', CA' + (p.zip ? ' ' + esc(p.zip) : ''), '');
   }
-  return '<aside class="side"><h3>Contact this pro</h3><p>' + esc(p.name) + ' isn\'t on BuilderPro yet, so reach them directly.</p>'
-    + (tel ? '<a class="btn mint wide" href="tel:' + esc(tel) + '"><span class="ms">call</span>Call ' + esc(p.phone) + '</a>' : '')
-    + (p.check ? '<a class="btn line wide" href="' + esc(p.check) + '" target="_blank" rel="noopener"><span class="ms">open_in_new</span>Check license with the state</a>' : '')
-    + '<div class="fine"><span class="ms">info</span>Phone number from the state license record.</div></aside>';
+  var cta = member ? '<div class="cta"><button type="button" class="btn mint wide" onclick="BPM.quote(\'' + qid(p.id) + '\')">Request a free quote</button><div class="fine"><span class="ms">lock</span>Free for homeowners. You\'ll need a free account so pros can reach you.</div></div>'
+    : p.check ? '<div class="cta"><a class="btn line wide" href="' + esc(p.check) + '" target="_blank" rel="noopener">Check the license with the state</a></div>' : '';
+  return '<aside class="panel"><h3>' + (member ? 'Business info' : 'License info') + '</h3><ul class="facts">' + li.join('') + '</ul>' + cta + '</aside>';
 }
 function mobileBar(p, member) {
   var tel = String(p.phone || '').replace(/[^\d+]/g, '');
-  if (member) return '<div class="mbar"><div><b>Free quote</b><span>' + esc(p.name) + '</span></div>' + (tel ? '<a class="btn line sm" href="tel:' + esc(tel) + '" aria-label="Call ' + esc(p.phone) + '"><span class="ms">call</span></a>' : '') + '<button type="button" class="btn mint sm" onclick="BPM.quote(\'' + esc(p.id) + '\')">Request a quote</button></div>';
-  return '<div class="mbar"><div><b>License #' + esc(p.lic) + '</b><span>Active · ' + (p.years ? p.years + ' years' : 'California') + '</span></div>' + (p.check ? '<a class="btn line sm" href="' + esc(p.check) + '" target="_blank" rel="noopener">Check</a>' : '') + (tel ? '<a class="btn mint sm" href="tel:' + esc(tel) + '"><span class="ms">call</span>Call</a>' : '') + '</div>';
+  if (member) return '<div class="mbar"><div><b>Free quote</b><span>' + esc(p.name) + '</span></div><button type="button" class="btn mint sm" onclick="BPM.quote(\'' + qid(p.id) + '\')">Request a quote</button></div>';
+  return tel ? '<div class="mbar"><div><b>License #' + esc(p.lic) + '</b><span>Active · ' + (p.years ? p.years + ' years' : 'California') + '</span></div><a class="btn mint sm" href="tel:' + esc(tel) + '"><span class="ms">call</span>Call</a></div>' : '';
 }
 BPM.share = function () {
   var u = location.href, t = document.title;
@@ -1085,16 +1033,16 @@ BPM.save = function (id) {
   toast(on ? 'Removed from saved' : 'Saved');
   if (S.id) drawProfile();
   else if (S.view === 'saved') drawSaved();
-  else if (S.view === 'results') { var b = document.querySelector('.card[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"] .heart'); if (b) { b.classList.toggle('on', !on); b.setAttribute('aria-pressed', String(!on)); } }
+  else if (S.view === 'results') { var b = document.querySelector('.row[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"] .ib'); if (b) { b.classList.toggle('on', !on); b.setAttribute('aria-pressed', String(!on)); } }
   drawTop();
 };
 BPM.saved = function () { S.menu = false; if (!S.session) return BPM.auth('in', 'Log in to see the pros you saved.', function () { go({ view: 'saved' }); }); go({ view: 'saved' }); };
 function drawSaved() {
   document.title = 'Saved pros · BuilderPro';
-  var m = $('main');
-  if (!S.session) { m.innerHTML = '<div class="wrap"><div class="empty"><span class="ic"><span class="ms">favorite</span></span><h2>Your saved pros</h2><p>Log in to see the pros you saved.</p><button type="button" class="btn mint" onclick="BPM.auth(\'in\')">Log in</button></div></div>'; return; }
-  if (!S.saved.length) { m.innerHTML = '<div class="wrap"><div class="rh" style="padding-top:24px"><div><h1>Saved pros</h1></div></div><div class="empty"><span class="ic"><span class="ms">favorite</span></span><h2>Nothing saved yet</h2><p>Tap the heart on any pro to keep them here while you compare.</p><button type="button" class="btn mint" onclick="BPM.searchSheet()"><span class="ms">search</span>Find a pro</button></div></div>'; return; }
-  m.innerHTML = '<div class="wrap"><div class="rh" style="padding-top:24px"><div><h1>Saved pros</h1><p>' + S.saved.length + ' saved</p></div></div><div class="grid" style="margin-top:22px">' + S.saved.map(card).join('') + '</div></div>';
+  var m = $('main'), head = '<div class="wrap pf"><div class="pf-h" style="margin-top:4px"><h1>Saved pros</h1>';
+  if (!S.session) { m.innerHTML = head + '</div><div class="empty"><p>Log in to see the pros you saved.</p><button type="button" class="btn mint" onclick="BPM.auth(\'in\')">Log in</button></div></div>'; return; }
+  if (!S.saved.length) { m.innerHTML = head + '</div><div class="empty"><p>Tap the heart on any pro to keep them here while you compare.</p><button type="button" class="btn mint" onclick="BPM.searchSheet()">Find a pro</button></div></div>'; return; }
+  m.innerHTML = head + '<div class="m" style="color:var(--mut)">' + S.saved.length + ' saved</div></div><div class="list" style="max-width:var(--col);margin-top:8px">' + S.saved.map(card).join('') + '</div></div>';
 }
 
 /* ---------- windows ---------- */
@@ -1131,7 +1079,7 @@ var A = { mode: 'up', why: '', then: null, err: '', busy: false };
 BPM.auth = function (mode, why, then) { S.menu = false; A.mode = mode || 'up'; A.why = why || ''; A.then = then || null; A.err = ''; A.busy = false; drawAuth(); };
 function drawAuth(keep) {
   var up = A.mode === 'up';
-  var body = '<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="' + up + '" class="' + (up ? 'on' : '') + '" onclick="BPM.authMode(\'up\')">Sign up</button><button type="button" role="tab" aria-selected="' + !up + '" class="' + (up ? '' : 'on') + '" onclick="BPM.authMode(\'in\')">Log in</button></div>'
+  var body = '<div class="seg" role="tablist"><button type="button" role="tab" aria-selected="' + up + '" class="' + (up ? 'on' : '') + '" onclick="BPM.authMode(\'up\')">Sign up</button><button type="button" role="tab" aria-selected="' + !up + '" class="' + (up ? '' : 'on') + '" onclick="BPM.authMode(\'in\')">Log in</button></div>'
     + '<h2>' + (up ? 'Welcome to BuilderPro' : 'Welcome back') + '</h2><p>' + esc(A.why || (up ? 'A free account to request quotes, save pros and follow your projects.' : 'Log in to your homeowner account.')) + '</p>'
     + '<form class="fm" onsubmit="event.preventDefault();BPM.authGo(this)" novalidate>'
     + (up ? '<label>Your name<input name="name" autocomplete="name" required></label>' : '')
@@ -1247,7 +1195,7 @@ function route(fresh) {
   S.cameFromList = !!(S.id && !prevId && fresh);
   if (S.near) ls.set('bpm_near', S.near);
   var onRes = S.view === 'results' && !S.id;
-  document.body.classList.toggle('rs', onRes);
+  document.body.classList.toggle('rs', onRes); document.body.classList.toggle('pfv', !!S.id);
   if (!onRes && S.mapOn) { S.mapOn = false; document.body.classList.remove('mapon'); }
   drawTop();
   closeDlg(true);
