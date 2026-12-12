@@ -673,3 +673,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-12 website: map pins show trade icons and names instead of numbers: restore to 971f1f9
 - 2026-12-12 map pins styled like Google Maps (teardrop pins + names): restore to f608cb2
 - 2026-12-12 homepage redesign for homeowners (hero + job picker, license check, how it works, Google-style map colors): restore to 46196a5
+- 2026-12-12 map: hover cards on pins, icon-circle pins, pins placed exactly (were drifting): restore to 554e739
