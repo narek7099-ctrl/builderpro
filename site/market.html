@@ -446,9 +446,13 @@ body.rs .page{max-width:none}
 .res-l .feat h3{font-size:17px}
 .res-l .feat p{font-size:14.5px}
 .res-l .pop{columns:3 160px}
-.th .no{position:absolute;left:5px;top:5px;z-index:2;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#fff;color:var(--ink);font:700 12px/22px var(--sans);text-align:center;box-shadow:0 1px 3px rgba(31,33,37,.18)}
 .pin small{font-size:11.5px;font-weight:600;opacity:.75;margin-left:2px}
-.pin.nb{min-width:28px;justify-content:center;padding:0 7px}
+.pin.dot{width:30px;height:30px;padding:0;justify-content:center;border:2px solid #fff;background:#fff;color:var(--ink2);box-shadow:0 0 0 1px rgba(31,33,37,.14),0 2px 6px rgba(31,33,37,.18)}
+.pin.dot .ms{font-size:17px;font-variation-settings:'FILL' 0,'wght' 500}
+.pin.dot.m{background:var(--mint);color:var(--ink)}
+.pin .lb{display:none;position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);max-width:180px;overflow:hidden;text-overflow:ellipsis;padding:3px 8px;border-radius:7px;background:#fff;color:var(--ink);font:650 12px/1.3 var(--sans);box-shadow:0 1px 4px rgba(31,33,37,.2)}
+.pin:hover .lb,.pin.on .lb,.zl .pin .lb{display:block}
+.pin:hover,.pin.on{z-index:500 !important}
 /* the footer: a site map */
 .ft-g{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px;padding:36px 0 26px}
 .ft-g b{display:block;color:var(--ink);font-size:14px;margin-bottom:8px}
@@ -896,7 +900,7 @@ function card(p) {
   var main = m ? '<button type="button" class="btn mint sm" onclick="BPM.quote(\'' + id + '\')">Request quote</button>'
     : tel ? '<a class="btn line sm" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(p.id) + '"><span class="ms">call</span>Call</a>' : '';
   return '<article class="row" data-id="' + esc(p.id) + '">'
-    + '<button type="button" class="th" onclick="BPM.open(\'' + id + '\')" aria-label="' + esc(p.name) + ' photos" tabindex="-1">' + cover(p) + (S.num[p.id] && S.view === 'results' ? '<span class="no">' + S.num[p.id] + '</span>' : '') + '</button>'
+    + '<button type="button" class="th" onclick="BPM.open(\'' + id + '\')" aria-label="' + esc(p.name) + ' photos" tabindex="-1">' + cover(p) + '</button>'
     + '<div class="rb"><h3 class="nh"><button type="button" class="nm" onclick="BPM.open(\'' + id + '\')">' + esc(p.name) + '</button></h3>'
     + rateLine(p) + where + '<div class="pls">' + pills.filter(Boolean).join('') + '</div></div>'
     + '<div class="ra">' + main + '<button type="button" class="ib' + (savedHas(p.id) ? ' on' : '') + '" onclick="BPM.save(\'' + id + '\')" aria-pressed="' + savedHas(p.id) + '" aria-label="Save ' + esc(p.name) + '"><span class="ms">favorite</span></button></div>'
@@ -934,7 +938,7 @@ function drawResults() {
     list = L;
     var show = L.slice(0, S.shown), mem = show.filter(function (p) { return p.kind === 'm'; }), lic = show.filter(function (p) { return p.kind === 'l'; });
     var grouped = S.sort === 'best' && (S.tab || 'all') === 'all' && mem.length && lic.length;
-    /* each pro's number, in the order they're listed: the map's pins show the same number */
+    /* each pro's place in the list: the top of the list sits on top on the map */
     (grouped ? mem.concat(lic) : show).concat(L.slice(S.shown)).forEach(function (p, i) { S.num[p.id] = i + 1; });
     left = tools + '<p class="count">' + L.length + (L.length === 1 ? ' result' : ' results') + (S.home ? ' near ' : ' for <b style="color:var(--ink);font-weight:600">' + esc(what.toLowerCase()) + '</b> near ') + esc(S.near) + (S.home ? ' <span class="d" style="color:var(--mut2)">·</span> <button type="button" class="linkb" onclick="BPM.where()">' + (S.nearGuess ? 'Use your ZIP' : 'Change') + '</button>' : ' <span class="d" style="color:var(--mut2)">·</span> <span class="okline"><span class="ms">check</span>No account needed</span>') + '</p>'
       + (!L.length ? '<div class="empty"><h2>No pros match those filters</h2><p>Turn one off to see more.</p><button type="button" class="btn line" onclick="BPM.clearF()">Clear filters</button></div>'
@@ -1000,6 +1004,8 @@ function mapMount(list) {
     var swap = function () { if (ok) return; ok = true; try { gl.setStyle(GREY); } catch (e) {} };
     gl.on('error', function () { if (!ok) swap(); });
     setTimeout(swap, 8000);
+    var zl = function () { MAP.el.classList.toggle('zl', gl.getZoom() >= 13.5); };
+    gl.on('zoom', zl); gl.on('load', zl);
     gl.on('click', function (e) { if (!e.originalEvent || !e.originalEvent.target.closest('.pin')) pickPin(''); });
     var m = document.querySelector('#mapSlot .map-msg'); if (m) m.remove();
     drawPins();
@@ -1023,11 +1029,11 @@ function drawPins() {
     var el = document.createElement('button'); el.type = 'button'; el.className = 'pin' + (p.kind === 'm' ? ' m' : '') + (S.pick === p.id ? ' on' : '');
     el.setAttribute('aria-label', p.name);
     /* a pin shows reviews (stars and how many) when the pro has them; otherwise their number in the list */
-    var n = S.num[p.id] || '';
-    if (p.rating) { el.innerHTML = '<span class="ms">star</span>' + p.rating.toFixed(1) + (p.count ? '<small>(' + p.count + ')</small>' : ''); el.classList.add('pinr'); }
-    else if (p.kind === 'm') el.innerHTML = '<span class="ms">bolt</span>' + (n || 'Quotes');
-    else { el.textContent = n || '•'; el.classList.add('nb'); }
-    el.style.zIndex = p.rating ? 400 : 300 - (n || 200);   /* reviewed pros, then the top of the list, sit on top */
+    /* reviewed pros: their stars; everyone else: a round marker with their trade's icon. The name shows on hover, when picked, or zoomed in */
+    var n = S.num[p.id] || 200, nm = '<span class="lb">' + esc(p.name) + '</span>';
+    if (p.rating) { el.innerHTML = '<span class="ms">star</span>' + p.rating.toFixed(1) + (p.count ? '<small>(' + p.count + ')</small>' : '') + nm; el.classList.add('pinr'); }
+    else { el.innerHTML = '<span class="ms">' + (p.kind === 'm' ? 'bolt' : CATS[catIdx(p.trade + ' ' + p.name)][2]) + '</span>' + nm; el.classList.add('dot'); }
+    el.style.zIndex = p.rating ? 400 : 300 - n;   /* reviewed pros, then the top of the list, sit on top */
     el.addEventListener('click', function (e) { e.stopPropagation(); pickPin(p.id); });
     el.addEventListener('mouseenter', function () { hlCard(p.id, true); });
     el.addEventListener('mouseleave', function () { hlCard(p.id, false); });
