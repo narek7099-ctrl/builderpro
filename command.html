@@ -492,8 +492,29 @@ async function viewWeb(){
     +tbl('Where visitors come from',['Source','Visits','Became leads'],(d.sources||[]).map(function(x){return [esc(x[0]),n(x[1]),n(x[2])];}),'No visits yet.')
     +tbl('Searches with no results',['Search','Where','Times'],(d.empty||[]).map(function(x){return [esc(x[0]||'(anything)'),esc(x[1]||''),n(x[2])];}),'None. Every search found pros.')+'</div>'
     +'<div style="margin-top:14px">'+tbl('City pages (from Google)',['Page','Views'],(d.pages||[]).map(function(x){return ['<a href="https://builderpro-os.com'+esc(x[0])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>',n(x[1])];}),'No city page views yet. They take a few weeks to show up on Google.')+'</div>'
-    +'<p class="muted" style="font-size:12px;margin-top:12px">No names, phone numbers or IP addresses are kept: a random id per browser and per visit. Pros "not on BuilderPro yet" are licensed contractors homeowners looked at: good people to invite.</p>';
+    +'<p class="muted" style="font-size:12px;margin-top:12px">No names, phone numbers or IP addresses are kept: a random id per browser and per visit. Pros "not on BuilderPro yet" are licensed contractors homeowners looked at: good people to invite.</p>'
+    +'<div class="card" style="margin-top:14px" id="webrv"><b>Homeowners\u2019 reviews of licensed pros</b><div class="muted" style="margin-top:8px">Loading\u2026</div></div>';
   box.innerHTML=h;
+  webReviews();
+}
+/* reviews homeowners wrote on the website (no account needed): hide the fake ones */
+async function webReviews(){
+  var b=el('webrv'); if(!b)return;
+  var r=await call('cc-traffic',{op:'reviews'}); b=el('webrv'); if(!b)return;
+  if(!r||r.ok===false){b.innerHTML='<b>Homeowners\u2019 reviews of licensed pros</b><div class="muted" style="margin-top:8px">'+esc((r&&r.error)||'Could not load the reviews.')+'</div>';return;}
+  var L=r.data||[], H={yes:'hired them',no:'didn\u2019t hire',quote:'got a quote'};
+  b.innerHTML='<b>Homeowners\u2019 reviews of licensed pros</b><p class="muted" style="font-size:12.5px;margin:4px 0 8px">They show on the website right away. Hide any that look fake (for example, many from the same connection, or a business reviewing itself).</p>'
+    +(L.length?'<table><thead><tr><th>When</th><th>Pro</th><th>Review</th><th style="text-align:right"></th></tr></thead><tbody>'+L.map(function(x){
+      return '<tr'+(x.hidden?' style="opacity:.5"':'')+'><td class="muted" style="white-space:nowrap">'+esc(ago(x.at)||'')+'</td>'
+        +'<td><a href="https://builderpro-os.com/?id='+encodeURIComponent(x.pro)+'" target="_blank" rel="noopener">'+esc(x.pro_name||x.pro)+'</a></td>'
+        +'<td><b>'+'\u2605'.repeat(x.stars)+'</b> '+esc(x.name)+(x.hired?' <span class="muted">('+esc(H[x.hired]||x.hired)+')</span>':'')+(x.same_conn>2?' <span style="color:#9A6512;font-size:12px">'+x.same_conn+' reviews from this connection</span>':'')+'<div style="font-size:13px">'+esc(x.body)+'</div></td>'
+        +'<td style="text-align:right"><button class="btn sm" onclick="webHide('+x.id+','+(!x.hidden)+')">'+(x.hidden?'Show':'Hide')+'</button></td></tr>';}).join('')+'</tbody></table>'
+      :'<div class="muted">No reviews yet.</div>');
+}
+async function webHide(id,hide){
+  var r=await call('cc-traffic',{op:'review_hide',id:id,hide:hide});
+  if(!r||r.ok===false){alert((r&&r.error)||'Could not change that review.');return;}
+  webReviews();
 }
 
 /* ---------- Home: where BuilderPro stands, what needs you, what runs on its own ---------- */
