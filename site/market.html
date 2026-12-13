@@ -651,6 +651,7 @@ a.linkb:hover{text-decoration:underline}
 .pin.pd:hover,.pin.pd.on{width:22px;height:22px;background:#08664E;box-shadow:0 2px 8px rgba(31,33,37,.4)}
 .pin.pb .gl,.pin.pd .gl{display:none !important;position:absolute;left:50%;top:auto;bottom:calc(100% + 8px);transform:translateX(-50%);padding:7px 10px;border-radius:10px;background:var(--ink);color:#fff;text-shadow:none;white-space:nowrap;box-shadow:0 6px 18px rgba(31,33,37,.3)}
 .pin.pb:hover .gl,.pin.pb.on .gl,.pin.pd:hover .gl,.pin.pd.on .gl{display:flex !important}
+@media (hover:none){.pin.pd.on .gl,.pin.pd:hover .gl{display:none !important}}
 @media (hover:hover) and (pointer:fine){.pin.pd:hover .gl,.pin.pb:hover .gl{display:none !important}}
 .pin.pb .gl small,.pin.pd .gl small{color:#C9CED6}
 /* the card that pops up over a pin */
@@ -1344,7 +1345,7 @@ function mapMount(list) {
     setTimeout(swap, 8000);
     var zl = function () { MAP.el.classList.toggle('zl', gl.getZoom() >= 13); };
     gl.on('zoom', zl); gl.on('load', zl); gl.on('moveend', declutter);
-    gl.on('click', function (e) { if (!e.originalEvent || !e.originalEvent.target.closest('.pin')) pickPin(''); });
+    gl.on('click', function (e) { if (!e.originalEvent || !e.originalEvent.target.closest('.pin,.hpop')) pickPin(''); });
     var m = document.querySelector('#mapSlot .map-msg'); if (m) m.remove();
     drawPins();
   }, function () { var s = $('mapSlot'); if (s && !s.querySelector('.map-msg')) s.insertAdjacentHTML('beforeend', '<div class="map-msg">The map couldn\'t load.</div>'); });
@@ -1475,18 +1476,47 @@ function hcardHtml(p) {
     + '<div class="pls">' + facts.filter(Boolean).join('') + '</div>'
     + '<div class="hc-a">' + main + '<span class="linkb">See profile<span class="ms">arrow_forward</span></span></div></div>';
 }
+/* the part of the map you can actually see on screen */
+function mapSeen() {
+  var r = MAP.gl.getContainer().getBoundingClientRect(), vh = window.visualViewport ? visualViewport.height : innerHeight;
+  return { r: r, top: Math.max(r.top, 0) + 10, bot: Math.min(r.bottom, vh) - 10, left: Math.max(r.left, 0) + 10, right: Math.min(r.right, innerWidth) - 10 };
+}
+/* put the card above the pin when it fits, then below, then beside */
+function popSpot(mk, h, w, gap) {
+  var v = mapSeen(), pt = MAP.gl.project(mk.getLngLat()), x = v.r.left + pt.x, y = v.r.top + pt.y;
+  var up = y - h - gap >= v.top ? 'bottom' : y + h + gap <= v.bot ? 'top' : '';
+  if (!up) return x + w + gap <= v.right ? 'left' : 'right';
+  return up + (x - w / 2 < v.left ? '-left' : x + w / 2 > v.right ? '-right' : '');
+}
+function makePop(id, anchor) {
+  var p = MAP.list.filter(function (x) { return x.id === id; })[0], mk = MAP.marks[id];
+  var big = !mk.getElement().classList.contains('sm'), gap = PINS === 'dot' ? 16 : big ? 22 : 12;
+  var o = { closeButton: false, closeOnClick: false, maxWidth: '300px', className: 'hpop', offset: gap }; if (anchor) o.anchor = anchor;
+  MAP.pop = new maplibregl.Popup(o).setLngLat(mk.getLngLat()).setHTML(hcardHtml(p)).addTo(MAP.gl);
+  MAP.popId = id;
+  return gap;
+}
 function hoverCard(id, on) {
   clearTimeout(MAP.hct);
   if (!on) { MAP.hct = setTimeout(dropPop, 220); return; }
   if (MAP.popId === id && MAP.pop) return;
   var p = MAP.list.filter(function (x) { return x.id === id; })[0], mk = MAP.marks[id]; if (!p || !mk || !MAP.gl) return;
   dropPop();
-  var big = !mk.getElement().classList.contains('sm');
-  MAP.pop = new maplibregl.Popup({ closeButton: false, closeOnClick: false, maxWidth: '300px', className: 'hpop', offset: PINS === 'dot' ? 14 : big ? 22 : 12 }).setLngLat(mk.getLngLat()).setHTML(hcardHtml(p)).addTo(MAP.gl);
-  MAP.popId = id;
+  var gap = makePop(id, 'bottom'), c = MAP.pop.getElement().querySelector('.maplibregl-popup-content');
+  var spot = popSpot(mk, c.offsetHeight, c.offsetWidth, gap);
+  if (spot !== 'bottom') { dropPop(); makePop(id, spot); }
   var pe = MAP.pop.getElement();
   pe.addEventListener('mouseenter', function () { clearTimeout(MAP.hct); hlCard(id, true); });
   pe.addEventListener('mouseleave', function () { hlCard(id, false); hoverCard(id, false); });
+}
+/* phones: a tap opens the same card just above the pin, and the map slides so all of it shows */
+function tapCard(id) {
+  var p = MAP.list.filter(function (x) { return x.id === id; })[0], mk = MAP.marks[id]; if (!p || !mk || !MAP.gl) return;
+  dropPop();
+  var gap = makePop(id, 'bottom'), c = MAP.pop.getElement().querySelector('.maplibregl-popup-content');
+  var h = c.offsetHeight, w = c.offsetWidth, v = mapSeen(), pt = MAP.gl.project(mk.getLngLat()), x = v.r.left + pt.x, y = v.r.top + pt.y;
+  var dy = Math.max(0, v.top - (y - h - gap)) - Math.max(0, y + 12 - v.bot), dx = Math.max(0, v.left - (x - w / 2)) - Math.max(0, x + w / 2 - v.right);
+  if (dx || dy) MAP.gl.panBy([-dx, -dy], { duration: 350 });
 }
 function hlCard(id, on) {
   var c = document.querySelector('.row[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); if (c) c.classList.toggle('hl', on);
@@ -1495,7 +1525,8 @@ function pickPin(id) {
   S.pick = id; if (id) T('map_pin', { pro: id });
   Object.keys(MAP.marks).forEach(function (k) { MAP.marks[k].getElement().classList.toggle('on', k === id); });
   var old = document.querySelector('#mapSlot .mcard'); if (old) old.remove();
-  if (id) showMcard(id);
+  dropPop();
+  if (id) tapCard(id);
 }
 function showMcard(id) {
   var p = MAP.list.filter(function (x) { return x.id === id; })[0], slot = $('mapSlot'); if (!p || !slot) return;
