@@ -1,4 +1,20 @@
 {
+ "trade-concrete": {
+  "creator": "Fairy Duff",
+  "license": "pdm",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://www.flickr.com/photos/145874413@N08/32207119442",
+  "title": "Sloping Driveway",
+  "via": "Openverse"
+ },
+ "trade-concrete-2": {
+  "creator": "austinconcretepros",
+  "license": "pdm",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://www.flickr.com/photos/197327362@N02/52880400399",
+  "title": "Create Unique Visuals with Patterned Concrete of Austin",
+  "via": "Openverse"
+ },
  "trade-electrical": {
   "creator": "Michal Jarmoluk",
   "license": "cc0",
@@ -23,6 +39,54 @@
   "title": "A close-up view of a brown wooden picket fence adorned with green vines and white flowers.",
   "via": "Openverse"
  },
+ "trade-flooring": {
+  "creator": "",
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://clevelandart.org/art/1942.24",
+  "title": "Parquet Floor",
+  "via": "Openverse"
+ },
+ "trade-flooring-2": {
+  "creator": "Image Catalog",
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.flickr.com/photos/132795455@N08/18852210562",
+  "title": "Wood Flooring Texture with Foot Prints",
+  "via": "Openverse"
+ },
+ "trade-flooring-3": {
+  "creator": "James Huff",
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://wordpress.org/photos/photo/520685af56/",
+  "title": "Polished wooden parquet flooring arranged in a basketweave pattern with alternating grain directions creates geometric squares. Dramatic shadows from trees streak diagonally across the warm honey-colored wood surface, creating stark contrast between illuminated and darkened sections of the floor.",
+  "via": "Openverse"
+ },
+ "trade-general-contractor": {
+  "creator": null,
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.rawpixel.com/image/6022834/photo-image-frame-public-domain-wood",
+  "title": "House construction",
+  "via": "Openverse"
+ },
+ "trade-general-contractor-2": {
+  "creator": null,
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.rawpixel.com/image/6034225/photo-image-frame-public-domain-wood",
+  "title": "New house construction",
+  "via": "Openverse"
+ },
+ "trade-general-contractor-3": {
+  "creator": null,
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.rawpixel.com/image/6020826/photo-image-public-domain-wood-house",
+  "title": "House construction",
+  "via": "Openverse"
+ },
  "trade-hvac": {
   "creator": "Open Grid Scheduler / Grid Engine",
   "license": "cc0",
@@ -31,12 +95,92 @@
   "title": "Air conditioner",
   "via": "Openverse"
  },
+ "trade-landscaping": {
+  "creator": "dlprager",
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://wordpress.org/photos/photo/872667c44a/",
+  "title": "A backyard garden features a stone pathway leading up to a terrace with lush greenery, including various bushes and palm trees. In the background, a vivid rainbow arcs across a partly cloudy sky. Fallbrook, California",
+  "via": "Openverse"
+ },
+ "trade-landscaping-2": {
+  "creator": "Julien Sister",
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://stocksnap.io/photo/backyard-garden-E85755E0C9",
+  "title": "Backyard Garden",
+  "via": "Openverse"
+ },
  "trade-painting": {
   "creator": "YellowstoneNPS",
   "license": "pdm",
   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
   "source": "https://www.flickr.com/photos/80223459@N05/11310425586",
   "title": "Painters working in Magistrate's house",
+  "via": "Openverse"
+ },
+ "trade-plumbing": {
+  "creator": "comedy_nose",
+  "license": "pdm",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://www.flickr.com/photos/23408922@N07/4294178554",
+  "title": "Project 365 #21: 210110 But What Is It?",
+  "via": "Openverse"
+ },
+ "trade-plumbing-2": {
+  "creator": "comedy_nose",
+  "license": "pdm",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://www.flickr.com/photos/23408922@N07/3574088424",
+  "title": "Project 365 #148: 280509 A Little Rusty",
+  "via": "Openverse"
+ },
+ "trade-pool": {
+  "creator": null,
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.rawpixel.com/image/5941276/free-public-domain-cc0-photo",
+  "title": null,
+  "via": "Openverse"
+ },
+ "trade-pool-2": {
+  "creator": null,
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.rawpixel.com/image/5940670/free-public-domain-cc0-photo",
+  "title": null,
+  "via": "Openverse"
+ },
+ "trade-pool-3": {
+  "creator": null,
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.rawpixel.com/image/5944718/free-public-domain-cc0-photo",
+  "title": null,
+  "via": "Openverse"
+ },
+ "trade-remodeling": {
+  "creator": null,
+  "license": "cc0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.rawpixel.com/image/6043001/photo-image-public-domain-house-kitchen",
+  "title": "Kitchen Interior design",
+  "via": "Openverse"
+ },
+ "trade-remodeling-2": {
+  "creator": "Nova Surfaces",
+  "license": "pdm",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://www.flickr.com/photos/159218913@N04/49001723282",
+  "title": "Kitchens",
+  "via": "Openverse"
+ },
+ "trade-remodeling-3": {
+  "creator": "Forest Service - Northern Region",
+  "license": "pdm",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://www.flickr.com/photos/40882383@N03/51820526194",
+  "title": "The new interior of Bend Guard Station including new cabinets, appliances and flooring.",
   "via": "Openverse"
  },
  "trade-roofing": {
@@ -53,6 +197,46 @@
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "source": "https://www.flickr.com/photos/65798313@N06/7226315482",
   "title": "Roof slate shingles",
+  "via": "Openverse"
+ },
+ "trade-solar": {
+  "creator": "U. S. Fish and Wildlife Service - Northeast Region",
+  "license": "pdm",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://www.flickr.com/photos/43322816@N08/13912422474",
+  "title": "Solar panels at Long Island Visitor Center",
+  "via": "Openverse"
+ },
+ "trade-solar-2": {
+  "creator": "GlacierNPS",
+  "license": "pdm",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://www.flickr.com/photos/43288043@N04/51375234410",
+  "title": "Glacier goes Solar",
+  "via": "Openverse"
+ },
+ "trade-solar-3": {
+  "creator": "GlacierNPS",
+  "license": "pdm",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://www.flickr.com/photos/43288043@N04/51373468492",
+  "title": "Glacier goes Solar",
+  "via": "Openverse"
+ },
+ "trade-tree-service": {
+  "creator": "Philadelphia Parks & Recreation",
+  "license": "pdm",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://www.flickr.com/photos/77365596@N05/53800925329",
+  "title": "2024.06.17 Francisville Recreation Center Tree Trimming",
+  "via": "Openverse"
+ },
+ "trade-tree-service-2": {
+  "creator": "Philadelphia Parks & Recreation",
+  "license": "pdm",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://www.flickr.com/photos/77365596@N05/53799657922",
+  "title": "2024.06.17 Francisville Recreation Center Tree Trimming",
   "via": "Openverse"
  },
  "trade-windows-and-doors": {

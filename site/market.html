@@ -976,15 +976,22 @@ function media(slot, o) {
   return '<div class="' + cls + ' ph t' + (o.t || 0) + '" aria-hidden="true"><span class="ms">' + (o.icon || 'image') + '</span>' + lab + '</div>';
 }
 /* an example photo of the work for a business that hasn't added its own: one of the trade's, the same one every time */
+/* which trade's photo: the one searched for when they do that work, else their own license type (never a word in their name) */
+function proCat(p) {
+  var t = String(p.trade || '').toLowerCase(), q = S.q ? catIdx(S.qt || S.q) : -1;
+  var does = t.split(/\s*·\s*/).some(function (x) { return catIdx(x) === q; });
+  if (q >= 0 && q < 14 && (does || (q === 4 && /general building|remodel/.test(t)))) return q;
+  return catIdx(t + (p.kind === 'm' ? ' ' + p.name : ''));
+}
 function exSlot(p) {
-  var base = 'trade-' + slug(CATS[catIdx(p.trade + ' ' + p.name)][0]), got = ['', '-2', '-3'].map(function (v) { return base + v; }).filter(function (k) { return MEDIA[k]; });
+  var base = 'trade-' + slug(CATS[proCat(p)][0]), got = ['', '-2', '-3'].map(function (v) { return base + v; }).filter(function (k) { return MEDIA[k]; });
   if (!got.length) return '';
   var h = 0, id = String(p.id || p.name); for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0;
   return got[Math.abs(h) % got.length];
 }
 function exPhoto(p, o) {
   var k = exSlot(p); if (!k) return '';
-  var c = CATS[catIdx(p.trade + ' ' + p.name)];
+  var c = CATS[proCat(p)];
   return '<div class="md ex"><img src="' + esc((!(o && o.long) && MEDIA[k + '.sm']) || MEDIA[k]) + '" alt="Example ' + esc(c[1].toLowerCase()) + ' work"' + (o && o.eager ? '' : ' loading="lazy"') + ' title="Example photo of ' + esc(c[1].toLowerCase()) + ' work. It isn\'t from this business."><span class="exl">' + (o && o.long ? '<span class="ms">image</span>Example photo. Not this business\'s work' : 'Example') + '</span></div>';
 }
 function tradeMedia(text, o) {
