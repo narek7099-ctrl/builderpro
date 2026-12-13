@@ -93,6 +93,11 @@ def build():
         links = json.load(io.open(pop, encoding='utf-8')) if os.path.exists(pop) else []
         assert 'var POP = []/*pop*/;' in s
         s = s.replace('var POP = []/*pop*/;', 'var POP = %s;' % json.dumps(links, separators=(',', ':')), 1)
+        # the homepage's default search, built in (tools/snap-home.py writes it), so pros show the moment it opens
+        snap = os.path.join(ROOT, 'assets', 'market', 'home-snap.json')
+        hs = json.dumps(json.load(io.open(snap, encoding='utf-8')), separators=(',', ':')).replace('</', '<\\/') if os.path.exists(snap) else 'null'
+        assert 'var HOME_SNAP = null/*home*/;' in s
+        s = s.replace('var HOME_SNAP = null/*home*/;', 'var HOME_SNAP = %s;' % hs, 1)
         print('index.html: the contractor search (site/market.html); contractor homepage kept at preview.html')
     elif os.path.exists(os.path.join(ROOT, 'site', 'COMING_SOON')):
         full = s.replace('<head>\n', '<head>\n<meta name="robots" content="noindex">\n', 1)

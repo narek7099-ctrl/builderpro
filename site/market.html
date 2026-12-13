@@ -68,7 +68,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:130px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
-main{flex:1}
+main{flex:1;min-height:calc(100vh - 64px)}
 body.lock{overflow:hidden}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -1001,6 +1001,23 @@ function tradeMedia(text, o) {
 
 /* ---------- state ---------- */
 var HOME_NEAR = 'Los Angeles';
+var HOME_SNAP = null/*home*/;   // the homepage's default search, built in (tools/snap-home.py), so it opens with pros showing
+/* searches already run in this tab, for 10 minutes: back, forward and repeat searches come up at once */
+var SC = {
+  get: function (k) { try { var x = JSON.parse(sessionStorage.getItem('bpm_sc:' + k) || 'null'); return x && Date.now() - x.t < 6e5 ? x.d : null; } catch (e) { return null; } },
+  set: function (k, d) { try { sessionStorage.setItem('bpm_sc:' + k, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} }
+};
+var INFLIGHT = {};
+function fetchPros(q, near) {
+  var k = q + '|' + near, qs = probTrade(q) || q;
+  if (INFLIGHT[k]) return INFLIGHT[k];
+  var p = INFLIGHT[k] = fetch(FN + 'pros', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: BP_ANON, Authorization: 'Bearer ' + BP_ANON }, body: JSON.stringify({ op: 'search', q: qs, loc: near, many: true }) })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { delete INFLIGHT[k]; if (d && d.ok) SC.set(k, d); return d; }, function (e) { delete INFLIGHT[k]; throw e; });
+  return p;
+}
+/* start a search as soon as a finger or the mouse is on a job tile or trade chip, so the click feels instant */
+var BPM_PRE = function (q) { var near = S.near || ls.get('bpm_near'); if (!near || !q || SC.get(q + '|' + near)) return; fetchPros(q, near).catch(function () {}); };
 var PINS = (/[?&]pins=(pill|badge|dot|tear)\b/.exec(location.search) || [])[1] || 'dot';
 var S = { home: false, nearGuess: false, num: {}, q: '', near: '', id: '', view: '', res: null, busy: false, err: '', shown: 12, f: {}, sort: 'best', session: null, saved: [], savedLoaded: false, menu: false, mapOn: false };
 
@@ -1136,7 +1153,7 @@ var JOBS = [['roofing', 'Roof leak or repair', 'roofing'], ['plumbing', 'Leak, c
   ['landscaping', 'Yard, lawn or sprinklers', 'yard'], ['windows and doors', 'Windows and doors', 'sensor_window']];
 function homeHead() {
   var en = !S.heroShown && !CALM ? ' enter' : ''; S.heroShown = true;
-  var jobs = JOBS.map(function (j, i) { var t = TINT[catIdx(j[0])]; return '<button type="button" class="job t' + t + '" style="--i:' + i + '" onclick="BPM.cat(\'' + j[0] + '\')"><span class="ji"><span class="ms">' + j[2] + '</span></span><span class="jl">' + j[1] + '</span><span class="ms ja">arrow_forward</span></button>'; }).join('');
+  var jobs = JOBS.map(function (j, i) { var t = TINT[catIdx(j[0])]; return '<button type="button" class="job t' + t + '" style="--i:' + i + '" data-pre="' + esc(j[0]) + '" onclick="BPM.cat(\'' + j[0] + '\')"><span class="ji"><span class="ms">' + j[2] + '</span></span><span class="jl">' + j[1] + '</span><span class="ms ja">arrow_forward</span></button>'; }).join('');
   return '<section class="hero' + en + '" aria-labelledby="heroH">'
     + '<div class="hero-tx"><p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Every licensed contractor in California</p>'
     + '<h1 id="heroH">Hire a contractor you can <em>actually trust</em></h1>'
@@ -1153,7 +1170,7 @@ function homeHead() {
 function tradeRow() {
   var ci = S.q ? catIdx(S.qt || S.q) : -1, cur = ci >= 0 && (ci < 14 || /general/i.test(S.q)) ? CATS[ci] : null, on = function (c) { return c === cur; };
   return '<nav class="trow" aria-label="Trades"><button type="button" class="chip' + (!S.q ? ' on' : '') + '" onclick="BPM.cat(\'\')"><span class="ms">apps</span>All pros</button>'
-    + CATS.map(function (c) { return '<button type="button" class="chip' + (on(c) ? ' on' : '') + '" onclick="BPM.cat(\'' + c[0] + '\')"><span class="ms">' + c[2] + '</span>' + c[1] + '</button>'; }).join('') + '</nav>';
+    + CATS.map(function (c) { return '<button type="button" class="chip' + (on(c) ? ' on' : '') + '" data-pre="' + esc(c[0]) + '" onclick="BPM.cat(\'' + c[0] + '\')"><span class="ms">' + c[2] + '</span>' + c[1] + '</button>'; }).join('') + '</nav>';
 }
 function homeFoot() {
   var steps = [['search', 'Tell us the job', 'Pick what needs doing, or search any trade near your ZIP.'],
@@ -1255,20 +1272,31 @@ function norm(d) {
   });
   return out;
 }
+function sameIds(a, b) {
+  var ids = function (d) { return (d.pros || []).map(function (p) { return p.id; }).concat((d.licensed || []).map(function (p) { return p.id; })).join(','); };
+  return ids(a) === ids(b);
+}
 function search() {
-  S.busy = true; S.err = ''; S.res = null; S.shown = 12; S.pick = ''; S.tab = 'all'; S.f.bp = S.f.lic = false; drawResults();
   var key = S.q + '|' + S.near; S.qt = probTrade(S.q); loadZips();
-  fetch(FN + 'pros', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: BP_ANON, Authorization: 'Bearer ' + BP_ANON }, body: JSON.stringify({ op: 'search', q: S.qt || S.q, loc: S.near, many: true }) })
-    .then(function (r) { return r.json(); })
+  S.err = ''; S.shown = 12; S.pick = ''; S.tab = 'all'; S.f.bp = S.f.lic = false;
+  var redraw = function () { if (S.view === 'results' && !S.id) drawResults(); else if (S.id) drawProfile(); };
+  var got = function (d) { S.busy = false; S.res = norm(d); S.anim = true; S.lastKey = key; loadStats(S.res); if (!S.home) T('search', { q: S.q, near: S.near, n: S.res.length, pros: S.res.slice(0, 30).map(function (x) { return x.id; }) }); };
+  /* something to show right away: this search from a minute ago, or the built-in homepage list */
+  var hit = SC.get(key) || (S.home && !S.q && S.near === HOME_NEAR && HOME_SNAP) || null;
+  if (hit) { got(hit); if (MAP.zips) redraw(); else { var keep = S.res; S.res = null; S.busy = true; drawResults(); S.busy = false; S.res = keep; loadZips().then(function () { if (key === S.q + '|' + S.near) redraw(); }); } }
+  else { S.busy = true; S.res = null; drawResults(); }
+  fetchPros(S.q, S.near)
     .then(function (d) {
       if (key !== S.q + '|' + S.near) return;
-      S.busy = false;
-      if (!d || !d.ok) S.err = (d && d.error) || 'Search isn\'t available right now.';
-      else { S.res = norm(d); S.anim = true; loadStats(S.res); if (!S.home) T('search', { q: S.q, near: S.near, n: S.res.length, pros: S.res.slice(0, 30).map(function (x) { return x.id; }) }); }
-      S.lastKey = key;
-      return loadZips().then(function () { if (key !== S.q + '|' + S.near) return; if (S.view === 'results' && !S.id) drawResults(); else if (S.id) drawProfile(); });
+      if (hit) {   /* already showing: only redraw if the list changed */
+        if (!d || !d.ok || sameIds(hit, d)) return;
+        var y = window.scrollY; S.res = norm(d); loadStats(S.res); if (S.view === 'results' && !S.id) { drawResults(); window.scrollTo(0, y); } return;
+      }
+      if (!d || !d.ok) { S.busy = false; S.err = (d && d.error) || 'Search isn\'t available right now.'; S.lastKey = key; return redraw(); }
+      got(d);
+      return loadZips().then(function () { if (key === S.q + '|' + S.near) redraw(); });
     })
-    .catch(function () { S.busy = false; S.err = 'Couldn\'t reach BuilderPro. Check your connection and try again.'; drawResults(); });
+    .catch(function () { if (hit || key !== S.q + '|' + S.near) return; S.busy = false; S.err = 'Couldn\'t reach BuilderPro. Check your connection and try again.'; drawResults(); });
 }
 /* homeowners' reviews of licensed pros (market_reviews): an average and a count for each one in the list */
 function rpc(fn, body) {
@@ -1706,6 +1734,9 @@ function showMcard(id) {
   slot.insertAdjacentHTML('beforeend', '<div class="mcard" role="link" tabindex="0" onclick="BPM.open(\'' + esc(p.id) + '\')" onkeydown="if(event.key===\'Enter\')BPM.open(\'' + esc(p.id) + '\')">' + cover(p) + '<div><b>' + esc(p.name) + '</b><span>' + esc(p.trade) + (p.city ? ' · ' + esc(title(p.city)) : '') + '</span><span>' + line2(p) + '</span></div><button type="button" class="x" aria-label="Close" onclick="event.stopPropagation();BPM.unpick()"><span class="ms">close</span></button></div>');
 }
 BPM.unpick = function () { pickPin(''); };
+['mouseover', 'touchstart', 'focusin'].forEach(function (ev) {
+  document.addEventListener(ev, function (e) { var b = e.target.closest && e.target.closest('[data-pre]'); if (b) BPM_PRE(b.getAttribute('data-pre')); }, { passive: true });
+});
 document.addEventListener('mouseover', function (e) {
   var c = e.target.closest && e.target.closest('.res-l .row'), id = c ? c.getAttribute('data-id') : '';
   if (id === MAP.hov) return;
@@ -1780,7 +1811,7 @@ function drawProfile() {
   } else {
     h += reviewsHtml(id, rvd);
     h += '<div class="sx"><h2>Work they\'re licensed for</h2><div class="tags">' + String(trade).split(' · ').map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div>'
-      + '<div class="sx"><h2>About this listing</h2><p>' + esc(name) + ' holds an active California contractor license. The license facts come from the Contractors State License Board\'s public list, and the reviews from homeowners on BuilderPro. The business hasn\'t added photos yet, so the photo at the top is an example of the trade\'s work.</p></div>'
+      + '<div class="sx"><h2>About this listing</h2><p>' + esc(name) + ' holds an active California contractor license. The license facts come from the Contractors State License Board\'s public list, and the reviews from homeowners on BuilderPro. The business hasn\'t added photos yet.' + (exSlot(p) ? ' The photo at the top is an example of the trade\'s work.' : '') + '</p></div>'
       + hireTips(p, false)
       + '<div class="sx"><div class="claim"><span class="ms">storefront</span><div><b>Is this your business?</b><span>Claim this listing free to add photos and reviews, and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>';
   }
