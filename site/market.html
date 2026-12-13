@@ -647,13 +647,8 @@ a.linkb:hover{text-decoration:underline}
 .pin.pb.sm{width:13px;height:13px;margin:0}
 .pin.pb.sm .shp{border-radius:50%;transform:none;border-width:2px;background:var(--mint-d)}
 .pin.pb.sm>.ini,.pin.pb.sm>.rt1{display:none}
-.pin.pd{justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--mint-d);border:2.5px solid #fff;box-shadow:0 2px 8px rgba(31,33,37,.3)}
-.pin.pd>.ms{font-size:17px;color:#fff;font-variation-settings:'FILL' 1}
-.pin.pd.m{background:var(--mint)}
-.pin.pd.m>.ms{color:var(--ink)}
-.pin.pd:hover,.pin.pd.on{background:var(--ink);width:35px;height:35px}
-.pin.pd.sm:hover,.pin.pd.sm.on{width:16px;height:16px}
-.pin.pd.sm{width:12px;height:12px;border-width:2px}
+.pin.pd{justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--mint-d);border:2.5px solid #fff;box-shadow:0 1px 4px rgba(31,33,37,.35)}
+.pin.pd:hover,.pin.pd.on{width:22px;height:22px;background:#08664E;box-shadow:0 2px 8px rgba(31,33,37,.4)}
 .pin.pb .gl,.pin.pd .gl{display:none !important;position:absolute;left:50%;top:auto;bottom:calc(100% + 8px);transform:translateX(-50%);padding:7px 10px;border-radius:10px;background:var(--ink);color:#fff;text-shadow:none;white-space:nowrap;box-shadow:0 6px 18px rgba(31,33,37,.3)}
 .pin.pb:hover .gl,.pin.pb.on .gl,.pin.pd:hover .gl,.pin.pd.on .gl{display:flex !important}
 @media (hover:hover) and (pointer:fine){.pin.pd:hover .gl,.pin.pb:hover .gl{display:none !important}}
@@ -1407,8 +1402,8 @@ function drawPins() {
       el.className = 'pin pb t' + TINT[ci] + (top ? '' : ' sm') + (p.kind === 'm' ? ' m' : '') + (S.pick === p.id ? ' on' : '');
       el.innerHTML = '<span class="shp" aria-hidden="true"></span><span class="ini">' + esc(initials(p.name)) + '</span>' + (p.rating ? '<span class="rt1"><span class="ms">star</span>' + p.rating.toFixed(1) + '</span>' : '') + lab;
     } else if (PINS === 'dot') {
-      el.className = 'pin pd' + (top ? '' : ' sm') + (p.kind === 'm' ? ' m' : '') + (S.pick === p.id ? ' on' : '');
-      el.innerHTML = (top ? '<span class="ms">' + ic + '</span>' : '') + lab;
+      el.className = 'pin pd' + (S.pick === p.id ? ' on' : '');
+      el.innerHTML = lab;
     } else {
       el.className = 'pin ' + (top ? 'gp' : 'gd') + (p.kind === 'm' ? ' m' : '') + (S.pick === p.id ? ' on' : '');
       el.innerHTML = top ? '<svg class="tear" viewBox="0 0 26 34" aria-hidden="true"><path d="M13 .8C6.3.8 1 6 1 12.6 1 21.4 13 33 13 33s12-11.6 12-20.4C25 6 19.7.8 13 .8z"/></svg><span class="ms">' + ic + '</span>' + lab : lab;
@@ -1487,7 +1482,7 @@ function hoverCard(id, on) {
   var p = MAP.list.filter(function (x) { return x.id === id; })[0], mk = MAP.marks[id]; if (!p || !mk || !MAP.gl) return;
   dropPop();
   var big = !mk.getElement().classList.contains('sm');
-  MAP.pop = new maplibregl.Popup({ closeButton: false, closeOnClick: false, maxWidth: '300px', className: 'hpop', offset: big ? 22 : 12 }).setLngLat(mk.getLngLat()).setHTML(hcardHtml(p)).addTo(MAP.gl);
+  MAP.pop = new maplibregl.Popup({ closeButton: false, closeOnClick: false, maxWidth: '300px', className: 'hpop', offset: PINS === 'dot' ? 14 : big ? 22 : 12 }).setLngLat(mk.getLngLat()).setHTML(hcardHtml(p)).addTo(MAP.gl);
   MAP.popId = id;
   var pe = MAP.pop.getElement();
   pe.addEventListener('mouseenter', function () { clearTimeout(MAP.hct); hlCard(id, true); });
