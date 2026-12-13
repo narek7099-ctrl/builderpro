@@ -677,3 +677,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-13 map: all pins plain green dots, no icons: restore to e444f42
 - 2026-12-13 map: hover/tap card opens above the pin and stays on screen: restore to 117b050
 - 2026-12-13 example trade photos (code only, no photos yet): restore to 7c5b0e8
+- 2026-12-13 example trade photos, batch 1 (roofing, electrical, hvac, painting, windows, fencing): restore to 3c2a55d
