@@ -229,6 +229,57 @@ body.rs .page{max-width:none}
 .pl{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;background:var(--soft);color:var(--ink2);font-size:12.5px;font-weight:550;white-space:nowrap}
 .pl .ms{font-size:14px}
 .pl.ok{background:var(--mint-s);color:var(--mint-d)}
+.rb .m .mi{color:var(--ink2);font-weight:550}
+.hc-m.mi{color:var(--mint-d);font-weight:600}
+.count .qt{color:var(--mut)}
+.cmpk{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 9px 0 6px;border-radius:999px;color:var(--mut);font-size:12.5px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line);transition:background .15s,color .15s}
+.cmpk .ms{font-size:16px}
+.cmpk:hover{background:var(--soft);color:var(--ink)}
+.cmpk.on{color:var(--mint-d);background:var(--mint-s);box-shadow:inset 0 0 0 1px rgba(11,138,105,.25)}
+.cmpk:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tray{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;transform:translateX(-50%);width:min(560px,calc(100% - 24px));animation:rise .3s var(--ease) both}
+.tray-in{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:18px;background:#1F2125;color:#fff;box-shadow:0 18px 40px -12px rgba(31,33,37,.55)}
+.tray-a{display:flex;flex:none}
+.tray-a .av{position:relative;width:38px;height:38px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 2px #1F2125}
+.tray-a .av+.av{margin-left:-10px}
+.tray-a .av .md{position:absolute;inset:0}
+.tray-a .md.mono b{font-size:14px}.tray-a .md.mono .ms,.tray-a .exl{display:none}
+.tray-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.tray-t b{font-size:14.5px}.tray-t span{font-size:12.5px;color:rgba(255,255,255,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tray .btn[disabled]{opacity:.45;pointer-events:none}
+.tray-x{all:unset;cursor:pointer;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:rgba(255,255,255,.7)}
+.tray-x:hover{background:rgba(255,255,255,.1);color:#fff}
+body.cmpon .qbar{display:none !important}
+.dlg.wide{width:min(860px,100%)}
+.cmp{display:grid;grid-template-columns:120px repeat(var(--n),minmax(150px,1fr));overflow-x:auto;margin:-6px -4px 0}
+.cmp>div{padding:11px 10px;border-bottom:1px solid var(--line2);font-size:14px;line-height:1.4;min-width:0}
+.cmp-k{color:var(--mut);font-size:13px !important;font-weight:600}
+.cmp-v small{display:block;color:var(--mut);font-size:12.5px}
+.cmp-v .y{display:inline-flex;align-items:center;gap:4px;color:var(--mint-d);font-weight:600}
+.cmp-v .y .ms{font-size:16px;font-variation-settings:'FILL' 1}
+.cmp-v .n{color:var(--mut2)}
+.cmp-v .st .ms{font-size:16px;color:#E2A33A;font-variation-settings:'FILL' 1;vertical-align:-3px}
+.cmp-v .st{font-weight:700}
+.cmp .best{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;background:var(--mint-s);color:var(--mint-d);font-size:11.5px;font-weight:700;vertical-align:1px}
+.cmp-h{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;width:100%}
+.cmp-h b{font-size:15px;line-height:1.25;color:var(--blue)}
+.cmp-h:hover b{text-decoration:underline}
+.cmp-ph{position:relative;display:block;width:100%;max-width:180px;height:104px;border-radius:10px;overflow:hidden}
+body.cmpon main{padding-bottom:96px}
+.cmp-ph .md{position:absolute;inset:0}
+.cmp-note{display:flex;gap:6px;margin:14px 0 0 !important;color:var(--mut);font-size:13px !important}
+.cmp-note .ms{font-size:17px}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.tips li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2)}
+.tips li:last-child{border-bottom:0}
+.tips li>.ms{flex:none;font-size:21px;color:var(--mint-d);margin-top:1px}
+.tips li b{display:block;font-size:15px}
+.tips li span{font-size:14px;color:var(--ink2)}
+.tips li.w{margin-bottom:6px;padding:12px 14px;border-radius:12px;background:var(--amber-s);border:0}
+.tips li.w>.ms{color:var(--amber)}
+.tips-src{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.tips-src a{color:var(--blue);font-weight:600}
+@media (max-width:640px){.cmp{grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:-6px -6px 0}.cmp>div{padding:9px 6px;font-size:13.5px;overflow-wrap:anywhere}.cmp-k{grid-column:1/-1;padding:12px 6px 0 !important;border-bottom:0 !important;font-size:11.5px !important;text-transform:uppercase;letter-spacing:.05em;color:var(--mut2) !important}.cmp-k.e{display:none}.cmp-ph{height:72px}.cmp-h b{font-size:14px}.cmp .btn.sm{padding:0 10px}.cmp .best{margin:2px 0 0}.tray-t span{display:none}}
 .pl.bp{background:var(--mint-s);color:var(--mint-d)}
 .pl.bp .ms,.pl.ok .ms{font-variation-settings:'FILL' 1}
 .ra{display:flex;align-items:center}
@@ -866,6 +917,30 @@ var CATS = [
 ];
 var IDEAS = [['roof repair', 'roofing'], ['roof replacement', 'roofing'], ['water heater', 'plumbing'], ['drain cleaning', 'plumbing'], ['panel upgrade', 'electrical'], ['ev charger', 'electrical'],
   ['ac repair', 'mode_fan'], ['furnace', 'mode_fan'], ['kitchen remodel', 'kitchen'], ['bathroom remodel', 'bathtub'], ['adu', 'house'], ['driveway', 'foundation'], ['tile', 'grid_view'], ['gutters', 'roofing'], ['interior painting', 'format_paint']];
+IDEAS = IDEAS.concat([['no hot water', 'plumbing'], ['clogged drain', 'plumbing'], ['leaking pipe', 'plumbing'], ['roof leak', 'roofing'], ['ac not cooling', 'mode_fan'], ['no heat', 'mode_fan'],
+  ['breaker keeps tripping', 'electrical'], ['outlet not working', 'electrical'], ['tree removal', 'park'], ['broken window', 'sensor_window'], ['cracked driveway', 'foundation'], ['fence repair', 'fence']]);
+/* what people type when something's wrong -> the trade that fixes it ("no hot water" -> plumbing) */
+var PROBS = [
+  [/roof.*leak|leak.*(roof|ceiling)|ceiling.*(stain|leak|drip)|shingle|missing tile/, 'roofing'],
+  [/hot water|water heater|clog|drain|toilet|faucet|sink|pipe|sewer|disposal|water pressure|slab leak|leak.*(under|toilet|shower)/, 'plumbing'],
+  [/breaker|tripp|outlet|no power|power (is )?out|flicker|spark|wiring|light switch|ev charger|panel upgrade/, 'electrical'],
+  [/not cooling|not heating|no heat\b|no (ac|a\/c)\b|\b(ac|a\/c|air con\w*|heater|furnace|heat pump|thermostat)\b.*\b(not|isn|won|broke|stopp|leak|noise|making|blowing)/, 'hvac'],
+  [/peeling|repaint|paint (the|my|our)/, 'painting'],
+  [/mold|water damage|hole in (the |my |our )?wall|drywall/, 'drywall'],
+  [/tree|branch|stump/, 'tree service'],
+  [/sprinkler|irrigation|lawn|weeds|yard clean/, 'landscaping'],
+  [/driveway|patio|walkway|sidewalk|slab crack/, 'concrete'],
+  [/broken window|window.*(broke|crack|stuck|fog)|glass|sliding door|door.*(stuck|broke|stick|won)/, 'windows and doors'],
+  [/fence|gate/, 'fencing'],
+  [/pool|spa\b|hot tub/, 'pool'],
+  [/squeak|floor.*(crack|damag|warp|buckl|lift)|tile.*(crack|broke|loose)/, 'flooring']
+];
+function probTrade(q) {
+  var t = String(q || '').toLowerCase().trim();
+  if (t.split(/\s+/).length < 2) return '';
+  for (var i = 0; i < PROBS.length; i++) if (PROBS[i][0].test(t)) return PROBS[i][1] === t ? '' : PROBS[i][1];
+  return '';
+}
 var TINT = [0, 1, 2, 5, 3, 4, 3, 2, 4, 1, 2, 1, 0, 2, 5]; // a tint per trade, for their placeholders
 function catIdx(text) {
   var t = String(text || '').toLowerCase();
@@ -1069,7 +1144,7 @@ function homeHead() {
 }
 /* the trades as one row of chips, on every results screen: tap one to search it */
 function tradeRow() {
-  var ci = S.q ? catIdx(S.q) : -1, cur = ci >= 0 && (ci < 14 || /general/i.test(S.q)) ? CATS[ci] : null, on = function (c) { return c === cur; };
+  var ci = S.q ? catIdx(S.qt || S.q) : -1, cur = ci >= 0 && (ci < 14 || /general/i.test(S.q)) ? CATS[ci] : null, on = function (c) { return c === cur; };
   return '<nav class="trow" aria-label="Trades"><button type="button" class="chip' + (!S.q ? ' on' : '') + '" onclick="BPM.cat(\'\')"><span class="ms">apps</span>All pros</button>'
     + CATS.map(function (c) { return '<button type="button" class="chip' + (on(c) ? ' on' : '') + '" onclick="BPM.cat(\'' + c[0] + '\')"><span class="ms">' + c[2] + '</span>' + c[1] + '</button>'; }).join('') + '</nav>';
 }
@@ -1175,8 +1250,8 @@ function norm(d) {
 }
 function search() {
   S.busy = true; S.err = ''; S.res = null; S.shown = 12; S.pick = ''; S.tab = 'all'; S.f.bp = S.f.lic = false; drawResults();
-  var key = S.q + '|' + S.near;
-  fetch(FN + 'pros', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: BP_ANON, Authorization: 'Bearer ' + BP_ANON }, body: JSON.stringify({ op: 'search', q: S.q, loc: S.near, many: true }) })
+  var key = S.q + '|' + S.near; S.qt = probTrade(S.q); loadZips();
+  fetch(FN + 'pros', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: BP_ANON, Authorization: 'Bearer ' + BP_ANON }, body: JSON.stringify({ op: 'search', q: S.qt || S.q, loc: S.near, many: true }) })
     .then(function (r) { return r.json(); })
     .then(function (d) {
       if (key !== S.q + '|' + S.near) return;
@@ -1184,7 +1259,7 @@ function search() {
       if (!d || !d.ok) S.err = (d && d.error) || 'Search isn\'t available right now.';
       else { S.res = norm(d); S.anim = true; loadStats(S.res); if (!S.home) T('search', { q: S.q, near: S.near, n: S.res.length, pros: S.res.slice(0, 30).map(function (x) { return x.id; }) }); }
       S.lastKey = key;
-      if (S.view === 'results' && !S.id) drawResults(); else if (S.id) drawProfile();
+      return loadZips().then(function () { if (key !== S.q + '|' + S.near) return; if (S.view === 'results' && !S.id) drawResults(); else if (S.id) drawProfile(); });
     })
     .catch(function () { S.busy = false; S.err = 'Couldn\'t reach BuilderPro. Check your connection and try again.'; drawResults(); });
 }
@@ -1203,6 +1278,28 @@ function loadStats(list) {
     if (any && S.view === 'results' && !S.id) { var y = window.scrollY; drawResults(); window.scrollTo(0, y); }
   });
 }
+/* where the search is: the ZIP's centre, or the middle of the pros in that city (pros sit at their ZIP's centre, never an address) */
+function hereAt() {
+  if (S.hereRes === S.res) return S.here;
+  var z = MAP.zips || {}, h = null;
+  if (/^\d{5}$/.test(S.near)) h = z[S.near] || null;
+  else {
+    var pts = (S.res || []).filter(function (p) { return p.match === 'area' && z[p.zip]; }).map(function (p) { return z[p.zip]; });
+    if (pts.length) h = [pts.reduce(function (a, b) { return a + b[0]; }, 0) / pts.length, pts.reduce(function (a, b) { return a + b[1]; }, 0) / pts.length];
+  }
+  S.hereRes = S.res; S.here = h; return h;
+}
+function miles(p) {
+  var h = hereAt(), a = MAP.zips && MAP.zips[p.zip]; if (!h || !a) return null;
+  var r = Math.PI / 180, dl = (a[0] - h[0]) * r, dn = (a[1] - h[1]) * r;
+  var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(h[0] * r) * Math.cos(a[0] * r) * Math.sin(dn / 2) * Math.sin(dn / 2);
+  return 3959 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+}
+function miTxt(p) {
+  if (/^\d{5}$/.test(S.near) && p.zip === S.near) return 'In your ZIP';
+  var d = miles(p); if (d == null) return '';
+  return d < 1 ? 'Under 1 mi' : Math.round(d) + ' mi away';
+}
 function filtered() {
   var L = (S.res || []).slice(), f = S.f;
   if (f.bp) L = L.filter(function (p) { return p.kind === 'm'; });
@@ -1213,6 +1310,7 @@ function filtered() {
   if (f.area) L = L.filter(function (p) { return p.match === 'area'; });
   if (S.sort === 'best') L.sort(function (a, b) { return a.kind !== b.kind ? (a.kind === 'm' ? -1 : 1) : a.kind === 'm' ? 0 : fit(b) - fit(a) || a.at - b.at; });
   else if (S.sort === 'years') L.sort(function (a, b) { return (b.years || 0) - (a.years || 0); });
+  else if (S.sort === 'near') L.sort(function (a, b) { var x = miles(a), y = miles(b); return (x == null ? 1e9 : x) - (y == null ? 1e9 : y); });
   else if (S.sort === 'rating') L.sort(function (a, b) { return (b.rating || 0) - (a.rating || 0) || (b.count || 0) - (a.count || 0); });
   return L;
 }
@@ -1247,7 +1345,7 @@ function rateLine(p) {
 }
 function card(p, i) {
   var id = qid(p.id), tel = String(p.phone || '').replace(/[^\d+]/g, ''), m = p.kind === 'm';
-  var where = '<div class="m"><span>' + esc(String(p.trade).split(' · ').slice(0, 2).join(' · ')) + '</span>' + (p.city ? '<span class="d">·</span><span>' + esc(title(p.city)) + '</span>' : '') + '</div>';
+  var mt = miTxt(p), where = '<div class="m"><span>' + esc(String(p.trade).split(' · ').slice(0, 2).join(' · ')) + '</span>' + (p.city ? '<span class="d">·</span><span>' + esc(title(p.city)) + '</span>' : '') + (mt ? '<span class="d">·</span><span class="mi">' + mt + '</span>' : '') + '</div>';
   var pills = m ? ['<span class="pl bp"><span class="ms">bolt</span>Free quotes online</span>', p.verified ? '<span class="pl ok"><span class="ms">verified</span>License verified</span>' : '', p.sample ? '<span class="pl">Sample listing</span>' : '']
     : ['<span class="pl ok"><span class="ms">verified</span>Licensed' + (p.years ? ' ' + p.years + (p.years === 1 ? ' yr' : ' yrs') : '') + '</span>', p.workers ? '<span class="pl">Workers\' comp</span>' : '', p.bonded ? '<span class="pl">Bonded</span>' : ''];
   var main = m ? '<button type="button" class="btn mint sm" onclick="BPM.quote(\'' + id + '\')">Request quote</button>'
@@ -1255,10 +1353,60 @@ function card(p, i) {
   return '<article class="row" data-id="' + esc(p.id) + '" style="--i:' + Math.min(i || 0, 10) + '">'
     + '<button type="button" class="th" onclick="BPM.open(\'' + id + '\')" aria-label="' + esc(p.name) + ' photos" tabindex="-1">' + cover(p) + '</button>'
     + '<div class="rb"><h3 class="nh"><button type="button" class="nm" onclick="BPM.open(\'' + id + '\')">' + esc(p.name) + '</button></h3>'
-    + rateLine(p) + where + '<div class="pls">' + pills.filter(Boolean).join('') + '</div></div>'
+    + rateLine(p) + where + '<div class="pls">' + pills.filter(Boolean).join('') + cmpBtn(p) + '</div></div>'
     + '<div class="ra">' + main + '<button type="button" class="ib' + (savedHas(p.id) ? ' on' : '') + '" onclick="BPM.save(\'' + id + '\')" aria-pressed="' + savedHas(p.id) + '" aria-label="Save ' + esc(p.name) + '"><span class="ms">favorite</span></button></div>'
     + '</article>';
 }
+/* ---------- compare up to 3 pros side by side ---------- */
+S.cmp = [];
+var inCmp = function (id) { return S.cmp.some(function (x) { return x.id === id; }); };
+function cmpBtn(p) {
+  var on = inCmp(p.id);
+  return '<button type="button" class="cmpk' + (on ? ' on' : '') + '" data-id="' + esc(p.id) + '" aria-pressed="' + on + '" onclick="BPM.cmp(\'' + qid(p.id) + '\')"><span class="ms">' + (on ? 'check_box' : 'check_box_outline_blank') + '</span>Compare</button>';
+}
+BPM.cmp = function (id) {
+  var p = findPro(id); if (!p) return;
+  if (inCmp(id)) S.cmp = S.cmp.filter(function (x) { return x.id !== id; });
+  else { S.cmp.push(p); if (S.cmp.length > 3) S.cmp.shift(); }
+  document.querySelectorAll('.cmpk').forEach(function (b) { var on = inCmp(b.getAttribute('data-id')); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.firstChild.textContent = on ? 'check_box' : 'check_box_outline_blank'; });
+  drawTray();
+};
+BPM.cmpClear = function () { S.cmp = []; BPM.cmp(''); drawTray(); document.querySelectorAll('.cmpk.on').forEach(function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', false); b.firstChild.textContent = 'check_box_outline_blank'; }); };
+function drawTray() {
+  var t = $('cmpTray'), n = S.cmp.length, show = n && S.view === 'results' && !S.id;
+  document.body.classList.toggle('cmpon', !!show);
+  if (!show) { if (t) t.remove(); return; }
+  if (!t) { t = document.createElement('div'); t.id = 'cmpTray'; t.className = 'tray'; t.setAttribute('role', 'region'); t.setAttribute('aria-label', 'Compare'); document.body.appendChild(t); }
+  t.innerHTML = '<div class="tray-in"><div class="tray-a">' + S.cmp.map(function (p) { return '<span class="av">' + cover(p) + '</span>'; }).join('') + '</div>'
+    + '<div class="tray-t"><b>' + (n === 1 ? 'Pick 1 or 2 more' : 'Compare ' + n + ' pros') + '</b><span>' + (n === 1 ? 'to see them side by side' : 'License, insurance, reviews, distance') + '</span></div>'
+    + '<button type="button" class="btn mint sm"' + (n < 2 ? ' disabled' : '') + ' onclick="BPM.cmpOpen()">Compare</button>'
+    + '<button type="button" class="tray-x" onclick="BPM.cmpClear()" aria-label="Clear compare"><span class="ms">close</span></button></div>';
+}
+BPM.cmpOpen = function () {
+  var L = S.cmp.slice(0, 3); if (L.length < 2) return;
+  T('filter', { q: 'compare:' + L.length });
+  var yrs = Math.max.apply(null, L.map(function (p) { return p.years || 0; })), rt = Math.max.apply(null, L.map(function (p) { return p.count ? p.rating : 0; }));
+  var near = Math.min.apply(null, L.map(function (p) { var d = miles(p); return d == null ? 1e9 : d; }));
+  var best = function (on) { return on ? ' <span class="best">Best</span>' : ''; };
+  var yes = function (v, t, n) { return v ? '<span class="y"><span class="ms">check_circle</span>' + t + '</span>' : '<span class="n">' + n + '</span>'; };
+  var rows = [
+    ['', function (p) { return '<button type="button" class="cmp-h" onclick="BPM.close();BPM.open(\'' + qid(p.id) + '\')"><span class="cmp-ph">' + cover(p) + '</span><b>' + esc(p.name) + '</b></button>'; }],
+    ['Reviews', function (p) { return p.count ? '<span class="st"><span class="ms">star</span>' + p.rating.toFixed(1) + '</span> (' + p.count + ')' + best(L.length > 1 && p.rating === rt && L.filter(function (x) { return x.count && x.rating === rt; }).length === 1) : '<span class="n">No reviews yet</span>'; }],
+    ['Distance', function (p) { var d = miles(p); return (miTxt(p) || '<span class="n">Not known</span>') + best(d != null && d === near && near < 1e9 && L.filter(function (x) { return miles(x) === near; }).length === 1); }],
+    ['License', function (p) { if (p.kind === 'm') return p.verified ? yes(1, 'Verified #' + esc(p.lic), '') : p.lic ? '#' + esc(p.lic) + '<small>Number they gave us</small>' : '<span class="n">Ask for it</span>';
+      var e = p.expires ? new Date(p.expires + 'T12:00:00') : null; return yes(1, 'Active #' + esc(p.lic), '') + (e && !isNaN(e) ? '<small>Expires ' + e.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) + '</small>' : ''); }],
+    ['Licensed for', function (p) { return p.years ? p.years + (p.years === 1 ? ' year' : ' years') + best(p.years === yrs && L.filter(function (x) { return (x.years || 0) === yrs; }).length === 1) : '<span class="n">' + (p.kind === 'm' ? 'Ask them' : 'Under a year') + '</span>'; }],
+    ['Workers\' comp', function (p) { return p.kind === 'm' ? '<span class="n">Ask them</span>' : yes(p.workers, 'On file', 'Not on file'); }],
+    ['Bonded', function (p) { return p.kind === 'm' ? '<span class="n">Ask them</span>' : yes(p.bonded, 'Yes', 'No bond listed'); }],
+    ['Work', function (p) { return esc(String(p.trade).split(' · ').slice(0, 3).join(', ')); }],
+    ['Quotes', function (p) { return p.kind === 'm' ? yes(1, 'Free quotes online', '') : '<span class="n">Call them</span>'; }],
+    ['', function (p) { var tel = String(p.phone || '').replace(/[^\d+]/g, ''); return p.kind === 'm' ? '<button type="button" class="btn mint sm" onclick="BPM.close();BPM.quote(\'' + qid(p.id) + '\')">Request quote</button>'
+      : tel ? '<a class="btn line sm" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(p.id) + '"><span class="ms">call</span>Call</a>' : ''; }]
+  ];
+  var body = '<div class="cmp" style="--n:' + L.length + '">' + rows.map(function (r) { return (r[0] ? '<div class="cmp-k">' + r[0] + '</div>' : '<div class="cmp-k e"></div>') + L.map(function (p) { return '<div class="cmp-v">' + r[1](p) + '</div>'; }).join(''); }).join('') + '</div>'
+    + '<p class="cmp-note"><span class="ms">info</span>License facts come from the California license board. Distance is from your ZIP to theirs, not to their address.</p>';
+  openDlg('Compare pros', body, { cls: 'wide', focus: '.dlg-x' });
+};
 function skel() { var s = ''; for (var i = 0; i < 5; i++) s += '<div class="sk-row"><div class="skel"></div><div><div class="skel" style="width:30%"></div><div class="skel" style="width:55%;height:18px"></div><div class="skel" style="width:70%"></div></div></div>'; return s; }
 function tabs(all) {
   var nm = all.filter(function (p) { return p.kind === 'm'; }).length, nl = all.length - nm;
@@ -1286,14 +1434,14 @@ function drawResults() {
     if (S.tools) {
       var chips = [['area', 'location_on', 'In ' + (/^\d{5}$/.test(S.near) ? S.near : 'your area')], ['wc', 'health_and_safety', 'Workers\' comp'], ['bond', 'shield', 'Bonded'], ['yrs', 'workspace_premium', '10+ years licensed']];
       tools = '<div class="tools-row" role="group" aria-label="Filters">' + chips.map(function (c) { return '<button type="button" class="chip' + (S.f[c[0]] ? ' on' : '') + '" aria-pressed="' + !!S.f[c[0]] + '" onclick="BPM.filter(\'' + c[0] + '\')"><span class="ms">' + c[1] + '</span>' + esc(c[2]) + '</button>'; }).join('')
-        + '<label class="sort"><span class="sr">Sort</span><select onchange="BPM.sortBy(this.value)"><option value="best"' + (S.sort === 'best' ? ' selected' : '') + '>Best match</option><option value="years"' + (S.sort === 'years' ? ' selected' : '') + '>Most experienced</option><option value="rating"' + (S.sort === 'rating' ? ' selected' : '') + '>Top rated</option></select><span class="ms">expand_more</span></label></div>';
+        + '<label class="sort"><span class="sr">Sort</span><select onchange="BPM.sortBy(this.value)"><option value="best"' + (S.sort === 'best' ? ' selected' : '') + '>Best match</option><option value="near"' + (S.sort === 'near' ? ' selected' : '') + '>Closest first</option><option value="years"' + (S.sort === 'years' ? ' selected' : '') + '>Most experienced</option><option value="rating"' + (S.sort === 'rating' ? ' selected' : '') + '>Top rated</option></select><span class="ms">expand_more</span></label></div>';
     }
     list = L;
     var show = L.slice(0, S.shown), mem = show.filter(function (p) { return p.kind === 'm'; }), lic = show.filter(function (p) { return p.kind === 'l'; });
     var grouped = S.sort === 'best' && (S.tab || 'all') === 'all' && mem.length && lic.length;
     /* each pro's place in the list: the top of the list sits on top on the map */
     (grouped ? mem.concat(lic) : show).concat(L.slice(S.shown)).forEach(function (p, i) { S.num[p.id] = i + 1; });
-    left = tools + (S.home ? '<div class="rhd"><h2>Pros near ' + esc(title(S.near)) + '</h2><span>Licensed, insured and reviewed by homeowners</span></div>' : '') + '<p class="count">' + L.length + (L.length === 1 ? ' result' : ' results') + (S.home ? '' : ' for <b style="color:var(--ink);font-weight:600">' + esc(what.toLowerCase()) + '</b> near ' + esc(S.near)) + (S.home ? ' <span class="d" style="color:var(--mut2)">·</span> <button type="button" class="linkb" onclick="BPM.where()">' + (S.nearGuess ? 'Use your ZIP' : 'Change') + '</button>' : ' <span class="d" style="color:var(--mut2)">·</span> <span class="okline"><span class="ms">check</span>No account needed</span>') + '</p>'
+    left = tools + (S.home ? '<div class="rhd"><h2>Pros near ' + esc(title(S.near)) + '</h2><span>Licensed, insured and reviewed by homeowners</span></div>' : '') + '<p class="count">' + L.length + (L.length === 1 ? ' result' : ' results') + (S.home ? '' : ' for <b style="color:var(--ink);font-weight:600">' + esc(what.toLowerCase()) + '</b>' + (S.qt ? ' <span class="qt">(' + esc(S.qt) + ' pros)</span>' : '') + ' near ' + esc(S.near)) + (S.home ? ' <span class="d" style="color:var(--mut2)">·</span> <button type="button" class="linkb" onclick="BPM.where()">' + (S.nearGuess ? 'Use your ZIP' : 'Change') + '</button>' : ' <span class="d" style="color:var(--mut2)">·</span> <span class="okline"><span class="ms">check</span>No account needed</span>') + '</p>'
       + (!L.length ? '<div class="empty"><h2>No pros match those filters</h2><p>Turn one off to see more.</p><button type="button" class="btn line" onclick="BPM.clearF()">Clear filters</button></div>'
         : grouped ? '<div class="grp"><h2>On BuilderPro</h2><span>Free quotes online, no account needed</span></div><div class="list">' + mem.map(card).join('') + '</div>'
           + '<div class="grp" style="margin-top:26px"><h2>Licensed contractors</h2><span>From the state license board</span></div><div class="list">' + lic.map(card).join('') + '</div>'
@@ -1307,6 +1455,7 @@ function drawResults() {
   m.innerHTML = tabs(all) + '<div class="page"><div class="res' + (anim ? ' anim' : '') + '"><div class="res-l">' + left + '</div><div class="res-m" id="mapSlot"></div></div></div>'
     + (S.home ? '<div class="qbar"><button type="button" class="btn ink" onclick="BPM.quoteAny()"><span class="ms">bolt</span>Free quotes</button><button type="button" class="btn ghost" onclick="BPM.toCheck()"><span class="ms">verified_user</span>Check a license</button></div>' : '');
   mapMount(list);
+  drawTray();
 }
 BPM.tab = function (k) { S.tab = k; S.f.bp = k === 'bp'; S.f.lic = k === 'lic'; S.shown = 12; S.pick = ''; if (S.mapOn) BPM.mapToggle(false); drawResults(); };
 BPM.tools = function () { S.tools = !S.tools; drawResults(); };
@@ -1488,7 +1637,7 @@ function hcardHtml(p) {
     : tel ? '<a class="btn line sm" href="tel:' + esc(tel) + '" onclick="event.stopPropagation()" data-t="call_click" data-pro="' + esc(p.id) + '"><span class="ms">call</span>' + esc(p.phone) + '</a>' : '';
   var rate = p.rating && p.count ? '<span class="hc-r"><span class="ms">star</span><b>' + p.rating.toFixed(1) + '</b> (' + p.count + ')</span>' : '<span class="hc-r none">No reviews yet</span>';
   return '<div class="hc" role="link" tabindex="0" onclick="BPM.open(\'' + id + '\')"><div class="hc-t"><div class="hc-ph">' + cover(p) + '</div><div class="hc-b"><b>' + esc(p.name) + '</b>' + rate
-    + '<span class="hc-m">' + esc(String(p.trade).split(' · ').slice(0, 2).join(' · ')) + (p.city ? ' · ' + esc(title(p.city)) : '') + '</span></div></div>'
+    + '<span class="hc-m">' + esc(String(p.trade).split(' · ').slice(0, 2).join(' · ')) + (p.city ? ' · ' + esc(title(p.city)) : '') + '</span>' + (miTxt(p) ? '<span class="hc-m mi">' + miTxt(p) + '</span>' : '') + '</div></div>'
     + '<div class="pls">' + facts.filter(Boolean).join('') + '</div>'
     + '<div class="hc-a">' + main + '<span class="linkb">See profile<span class="ms">arrow_forward</span></span></div></div>';
 }
@@ -1619,15 +1768,18 @@ function drawProfile() {
       h += '<div class="sx"><h2>Reviews</h2><div class="rv">' + rv.slice(0, 6).map(function (r) { var d = r.at ? new Date(r.at) : null; return '<div class="rv-i"><div class="who"><i>' + esc(initials(r.n)) + '</i><div><b>' + esc(r.n) + '</b><span>' + (d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '') + (r.y ? ' · on Yelp' : '') + '</span></div></div><div class="stars">' + stars(r.s) + '</div><p>' + esc(String(r.t).slice(0, 420)) + '</p></div>'; }).join('') + '</div>'
         + (yl && yl.url ? '<a class="yelp" href="' + esc(yl.url) + '" target="_blank" rel="noopener"><img src="/assets/brand/yelp.png" alt="">See all ' + yl.count + ' reviews on Yelp</a>' : '') + '</div>';
     }
+    h += hireTips(p, true);
     h += '<div class="sx"><button type="button" class="rep" onclick="BPM.report(\'' + sid + '\')"><span class="ms" style="font-size:17px">flag</span>Report this listing</button></div>';
   } else {
     h += reviewsHtml(id, rvd);
     h += '<div class="sx"><h2>Work they\'re licensed for</h2><div class="tags">' + String(trade).split(' · ').map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div>'
       + '<div class="sx"><h2>About this listing</h2><p>' + esc(name) + ' holds an active California contractor license. The license facts come from the Contractors State License Board\'s public list, and the reviews from homeowners on BuilderPro. The business hasn\'t added photos yet, so the photo at the top is an example of the trade\'s work.</p></div>'
+      + hireTips(p, false)
       + '<div class="sx"><div class="claim"><span class="ms">storefront</span><div><b>Is this your business?</b><span>Claim this listing free to add photos and reviews, and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>';
   }
   h += '</div>' + panel(p, member) + '</div></div>' + mobileBar(p, member);
   m.innerHTML = h;
+  drawTray();
 }
 /* ---------- homeowners' reviews of a licensed pro (no account needed) ---------- */
 var RV = {};
@@ -1687,6 +1839,21 @@ BPM.reviewGo = function (f, id) {
   });
 };
 /* the business facts on the right, like a search engine's business panel */
+/* California's rules that protect homeowners, plus anything worth checking about this pro */
+function expSoon(p) { var e = p.expires ? new Date(p.expires + 'T12:00:00') : null; return e && !isNaN(e) && e - Date.now() < 90 * 864e5 ? e : null; }
+function hireTips(p, member) {
+  var e = expSoon(p), li = [];
+  var t = function (ic, b, s, warn) { li.push('<li' + (warn ? ' class="w"' : '') + '><span class="ms">' + ic + '</span><div><b>' + b + '</b><span>' + s + '</span></div></li>'); };
+  if (e) t('event_busy', 'Their license expires ' + e.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }), 'Check that it has been renewed before you sign anything.', true);
+  if (member && !p.verified) t('badge', 'Ask for their license number', 'Then look it up for free. In California a license is needed for jobs of $1,000 or more.');
+  if (!member && !p.workers) t('health_and_safety', 'Ask about workers\' comp', 'None is on file. That\'s fine if they work alone, but anyone they bring to your home should be covered.');
+  t('request_quote', 'Get 2 or 3 written bids', 'For the same work, so you can compare price, materials and timing.');
+  t('payments', 'Keep the down payment small', 'In California it can\'t be more than 10% of the price or $1,000, whichever is less.');
+  t('contract', 'Get it in writing', 'The contract should list the work, the price, the payment schedule, and start and finish dates.');
+  t('undo', 'You can cancel', 'If you sign at home, you have 3 business days to cancel (5 if you\'re 65 or older).');
+  t('price_check', 'Pay as the work gets done', 'Don\'t pay in full up front, and don\'t pay more than the work finished so far.');
+  return '<div class="sx"><h2>Before you hire</h2><ul class="tips">' + li.join('') + '</ul><p class="tips-src">From California\'s home improvement rules. <a href="https://www.cslb.ca.gov/Consumers/" target="_blank" rel="noopener">More from the license board</a></p></div>';
+}
 function panel(p, member) {
   var tel = String(p.phone || '').replace(/[^\d+]/g, ''), li = [];
   var f = function (ic, b, s, ok) { li.push('<li><span class="ms' + (ok ? ' ok' : '') + '">' + ic + '</span><div><b>' + b + '</b>' + (s ? '<span>' + s + '</span>' : '') + '</div></li>'); };
@@ -1699,7 +1866,7 @@ function panel(p, member) {
     f('home_work', 'A project page for your job', 'Schedule, photos and payments once you hire them');
   } else {
     var exp = p.expires ? new Date(p.expires + 'T12:00:00') : null;
-    f('verified', 'Active license #' + esc(p.lic), exp && !isNaN(exp) ? 'Expires ' + exp.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '', true);
+    f('verified', 'Active license #' + esc(p.lic), exp && !isNaN(exp) ? (expSoon(p) ? 'Expires soon: ' : 'Expires ') + exp.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '', true);
     if (p.since) f('workspace_premium', 'Licensed since ' + esc(String(p.since).slice(0, 4)), p.years ? p.years + (p.years === 1 ? ' year' : ' years') : '');
     f('health_and_safety', p.workers ? 'Workers\' comp insurance' : 'No workers\' comp on file', p.workers ? 'On file with the license board' : 'Exempt or not listed', p.workers);
     f('shield', p.bonded ? 'Bonded' : 'No bond listed', '', p.bonded);
@@ -1772,7 +1939,7 @@ function openDlg(t, body, opts) {
   closeDlg(true);
   lastFocus = document.activeElement;
   var ov = document.createElement('div'); ov.className = 'ov'; ov.id = 'dlg';
-  ov.innerHTML = '<div class="dlg" role="dialog" aria-modal="true" aria-label="' + esc(t) + '"><div class="dlg-h"><button type="button" class="dlg-x" onclick="BPM.close()" aria-label="Close"><span class="ms">close</span></button><b>' + esc(t) + '</b></div><div class="dlg-b">' + body + '</div></div>';
+  ov.innerHTML = '<div class="dlg' + (opts && opts.cls ? ' ' + opts.cls : '') + '" role="dialog" aria-modal="true" aria-label="' + esc(t) + '"><div class="dlg-h"><button type="button" class="dlg-x" onclick="BPM.close()" aria-label="Close"><span class="ms">close</span></button><b>' + esc(t) + '</b></div><div class="dlg-b">' + body + '</div></div>';
   ov.addEventListener('mousedown', function (e) { if (e.target === ov) closeDlg(); });
   document.body.appendChild(ov); document.body.classList.add('lock');
   setTimeout(function () { var f = ov.querySelector((opts && opts.focus) || 'input,textarea,button:not(.dlg-x)'); if (f) try { f.focus({ preventScroll: true }); } catch (e) {} }, 40);
