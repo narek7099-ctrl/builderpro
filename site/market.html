@@ -143,6 +143,9 @@ body.rs .top,body.pfv .top{background:var(--card);box-shadow:0 1px 0 var(--line2
 .md.ph>.ms{color:var(--tc);font-size:34px;font-variation-settings:'opsz' 40,'wght' 300,'FILL' 0;opacity:.75}
 .md-lab{position:absolute;left:8px;bottom:8px;z-index:3;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 16px);padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.95);color:var(--ink);font:600 11.5px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:0 1px 3px rgba(0,0,0,.12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .md-lab .ms{font-size:14px;color:var(--blue)}
+.md.ex .exl{position:absolute;left:5px;bottom:5px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:5px;background:rgba(20,22,25,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 10px/1.5 var(--sans);letter-spacing:.01em;pointer-events:none}
+.strip .md.ex .exl{left:12px;bottom:12px;padding:4px 10px;border-radius:999px;font-size:12.5px}
+.strip .md.ex .exl .ms{font-size:15px}
 .t0{--ta:#E3F4EE;--tc:#0B8A69}.t1{--ta:#E7EDFA;--tc:#2456D3}.t2{--ta:#F3ECE0;--tc:#8A6527}
 .t3{--ta:#E5EFE7;--tc:#3E7A4F}.t4{--ta:#E9EDF2;--tc:#4A5361}.t5{--ta:#DFF1EE;--tc:#1F6F5E}
 
@@ -883,7 +886,7 @@ var MEDIA = {}/*media*/;
 /* links to the city pages (/ca/<trade>/<city>/, made by tools/build-pages.py), filled in by build-home */
 var POP = []/*pop*/;
 var SLOTS = { 'project-demo': 'video', 'pros-film': 'video' };
-CATS.forEach(function (c) { SLOTS['trade-' + slug(c[0])] = 'image'; });
+CATS.forEach(function (c) { ['', '-2', '-3'].forEach(function (v) { SLOTS['trade-' + slug(c[0]) + v] = 'image'; }); });
 var SHOW_SLOTS = /[?&]slots=1\b/.test(location.search);
 var CALM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 function media(slot, o) {
@@ -896,6 +899,18 @@ function media(slot, o) {
   }
   if (src) return '<div class="' + cls + '"><img src="' + esc(src) + '" alt="' + esc(o.alt || '') + '"' + (o.eager ? '' : ' loading="lazy"') + '>' + lab + '</div>';
   return '<div class="' + cls + ' ph t' + (o.t || 0) + '" aria-hidden="true"><span class="ms">' + (o.icon || 'image') + '</span>' + lab + '</div>';
+}
+/* an example photo of the work for a business that hasn't added its own: one of the trade's, the same one every time */
+function exSlot(p) {
+  var base = 'trade-' + slug(CATS[catIdx(p.trade + ' ' + p.name)][0]), got = ['', '-2', '-3'].map(function (v) { return base + v; }).filter(function (k) { return MEDIA[k]; });
+  if (!got.length) return '';
+  var h = 0, id = String(p.id || p.name); for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0;
+  return got[Math.abs(h) % got.length];
+}
+function exPhoto(p, o) {
+  var k = exSlot(p); if (!k) return '';
+  var c = CATS[catIdx(p.trade + ' ' + p.name)];
+  return '<div class="md ex"><img src="' + esc((!(o && o.long) && MEDIA[k + '.sm']) || MEDIA[k]) + '" alt="Example ' + esc(c[1].toLowerCase()) + ' work"' + (o && o.eager ? '' : ' loading="lazy"') + ' title="Example photo of ' + esc(c[1].toLowerCase()) + ' work. It isn\'t from this business."><span class="exl">' + (o && o.long ? '<span class="ms">image</span>Example photo. Not this business\'s work' : 'Example') + '</span></div>';
 }
 function tradeMedia(text, o) {
   var i = catIdx(text), c = CATS[i];
@@ -1214,6 +1229,7 @@ function savedHas(id) { return S.saved.some(function (x) { return x.id === id; }
 function cover(p, o) {
   if (p.kind === 'm' && p.cover) return '<div class="md"><img src="' + esc(p.cover) + '" alt="" loading="lazy"></div>';
   if (o && o.photo) return tradeMedia(p.trade + ' ' + p.name, o);
+  var ex = exPhoto(p); if (ex) return ex;
   /* no photo yet: their initials on their trade's tint, with the trade's icon, like a business card */
   var i = catIdx(p.trade + ' ' + p.name);
   return '<div class="md mono t' + TINT[i] + '" aria-hidden="true"><b>' + esc(initials(p.name)) + '</b><span class="ms">' + CATS[i][2] + '</span></div>';
@@ -1589,7 +1605,7 @@ function drawProfile() {
     + '<button type="button" class="act" onclick="BPM.share()"><span class="ms">ios_share</span>Share</button>';
   var photos = member ? (p.photos || (p.cover ? [p.cover] : [])).slice(0, 8) : [];
   var strip = photos.length ? '<div class="strip">' + photos.map(function (u, i) { return '<div class="md"><img src="' + esc(u) + '" alt="' + esc(name) + ' work photo ' + (i + 1) + '"' + (i > 1 ? ' loading="lazy"' : '') + '></div>'; }).join('') + '</div>'
-    : '<div class="strip one">' + tradeMedia(trade + ' ' + name, { eager: true }) + '</div>';
+    : '<div class="strip one">' + (exPhoto(p, { eager: true, long: true }) || tradeMedia(trade + ' ' + name, { eager: true })) + '</div>';
   var h = '<div class="wrap pf">' + crumb + '<div class="pf-h"><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div></div><div class="acts">' + acts + '</div>' + strip + '<div class="pf-b"><div>';
   if (member) {
     if (full && full.loading) h += '<div class="sx"><div class="skel" style="height:80px"></div></div>';
@@ -1607,7 +1623,7 @@ function drawProfile() {
   } else {
     h += reviewsHtml(id, rvd);
     h += '<div class="sx"><h2>Work they\'re licensed for</h2><div class="tags">' + String(trade).split(' · ').map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div>'
-      + '<div class="sx"><h2>About this listing</h2><p>' + esc(name) + ' holds an active California contractor license. The license facts come from the Contractors State License Board\'s public list, and the reviews from homeowners on BuilderPro. The business hasn\'t added photos yet.</p></div>'
+      + '<div class="sx"><h2>About this listing</h2><p>' + esc(name) + ' holds an active California contractor license. The license facts come from the Contractors State License Board\'s public list, and the reviews from homeowners on BuilderPro. The business hasn\'t added photos yet, so the photo at the top is an example of the trade\'s work.</p></div>'
       + '<div class="sx"><div class="claim"><span class="ms">storefront</span><div><b>Is this your business?</b><span>Claim this listing free to add photos and reviews, and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>';
   }
   h += '</div>' + panel(p, member) + '</div></div>' + mobileBar(p, member);

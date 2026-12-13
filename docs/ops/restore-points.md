@@ -676,3 +676,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-12 map: hover cards on pins, icon-circle pins, pins placed exactly (were drifting): restore to 554e739
 - 2026-12-13 map: all pins plain green dots, no icons: restore to e444f42
 - 2026-12-13 map: hover/tap card opens above the pin and stays on screen: restore to 117b050
+- 2026-12-13 example trade photos (code only, no photos yet): restore to 7c5b0e8
