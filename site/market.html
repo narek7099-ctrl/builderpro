@@ -20,7 +20,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block" rel="stylesheet">
 <!--
   The BuilderPro website (2026-12-10, owner: "make the builderpro website like a search based website
@@ -62,7 +62,7 @@
   --bg:#EEF1F6;--card:#FFFFFF;--ink:#1F2125;--ink2:#4A5060;--mut:#6E7380;--mut2:#9AA0AA;--line:#DCE2E9;--line2:#E8ECF1;--soft:#F5F7FA;
   --mint:#16C79A;--mint-d:#0B8A69;--mint-s:#E8F9F4;--blue:#2456D3;--blue-s:#EEF2FC;--amber:#9A6512;--amber-s:#FFF6E5;
   --sh:0 1px 2px rgba(31,33,37,.05),0 4px 14px rgba(31,33,37,.05);--sh2:0 2px 6px rgba(31,33,37,.06),0 16px 40px rgba(31,33,37,.12);
-  --r:14px;--disp:"Bricolage Grotesque","Inter Tight",-apple-system,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--sans:"Inter Tight",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:light;
+  --r:14px;--disp:"Inter Tight",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--sans:"Inter Tight",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:light;
   --top:68px;--col:720px;--lead:172px;
 }
 *{box-sizing:border-box}
@@ -534,52 +534,37 @@ body.cmpon main{padding-bottom:96px}
 /* ---------- smaller screens ---------- */
 /* ---------- the homepage, 2026-12-12 (owner: "use all the design features we can find, and think what will make
    homeowners use this"): a hero that starts from the job, a license check, how it works, and why we're not a lead site */
-.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px;align-items:center;margin-top:18px;padding:34px 32px 32px;border-radius:24px;border:1px solid var(--line2);
-  background:radial-gradient(560px 280px at 100% -10%,rgba(22,199,154,.22),transparent 70%),radial-gradient(460px 260px at -10% 120%,rgba(36,86,211,.08),transparent 70%),#fff}
-.hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(11,138,105,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(11,138,105,.07) 1px,transparent 1px);background-size:26px 26px;
-  -webkit-mask-image:radial-gradient(420px 300px at 100% 0,#000,transparent 75%);mask-image:radial-gradient(420px 300px at 100% 0,#000,transparent 75%)}
-.hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;font-size:13px;font-weight:650;color:var(--mint-d);letter-spacing:.005em}
-.hero .eyebrow{padding:5px 12px 5px 10px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid #CFEDE3;box-shadow:0 1px 2px rgba(11,138,105,.08)}
-.pulse{position:relative;width:8px;height:8px;border-radius:50%;background:var(--mint)}
-.pulse::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--mint);opacity:0;animation:ping 2.4s var(--ease) infinite}
-@keyframes ping{0%{transform:scale(.4);opacity:.7}80%,100%{transform:scale(1.4);opacity:0}}
-.hero h1{margin:0;font-family:var(--disp);font-size:44px;line-height:1.02;letter-spacing:-.035em;font-weight:760;font-variation-settings:'opsz' 96;text-wrap:balance;color:var(--ink)}
-.hero h1 em{font-style:normal;color:var(--mint-d);background:linear-gradient(transparent 64%,rgba(22,199,154,.26) 64%,rgba(22,199,154,.26) 92%,transparent 92%);padding:0 2px}
-.lede{margin:14px 0 0;max-width:46ch;font-size:16.5px;line-height:1.55;color:var(--ink2);text-wrap:pretty}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:28px;align-items:center;margin-top:18px;padding:36px 36px 34px;border-radius:16px;border:1px solid var(--line2);background:#fff}
+.eyebrow{display:block;margin:0 0 12px;font-size:12.5px;font-weight:650;color:var(--mint-d);letter-spacing:.06em;text-transform:uppercase}
+.hero h1{margin:0;font-family:var(--sans);font-size:40px;line-height:1.08;letter-spacing:-.028em;font-weight:700;text-wrap:balance;color:var(--ink)}
+.lede{margin:14px 0 0;max-width:48ch;font-size:16.5px;line-height:1.55;color:var(--ink2);text-wrap:pretty}
 .hero .sq{margin:18px 0 0}
-.hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.btn.ink{background:var(--mint);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 8px 20px -8px rgba(11,138,105,.55)}
-.btn.ink:hover{filter:brightness(.97);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 12px 26px -10px rgba(11,138,105,.6)}
-.btn.ghost{background:rgba(255,255,255,.85);border:1px solid var(--line);color:var(--ink)}
-.btn.ghost:hover{border-color:#B9D9CE;background:#fff}
+.hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn.ink{background:var(--mint);color:var(--ink)}
+.btn.ink:hover{filter:brightness(.96)}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:#C9D2DC;background:var(--soft)}
 .btn.ghost .ms{color:var(--mint-d)}
-.btn,.chip,.job,.tl{transition:transform .14s var(--ease),filter .15s,box-shadow .2s,border-color .15s,background-color .15s}
-.btn:active,.chip:active,.job:active,.sq-go:active{transform:scale(.97)}
-.hero-card{position:relative;padding:18px 18px 16px;border-radius:18px;background:#fff;border:1px solid var(--line2);transform:rotate(2deg);transition:transform .35s var(--ease);
-  box-shadow:0 1px 2px rgba(31,33,37,.04),0 22px 44px -18px rgba(11,138,105,.35)}
-.hero-card:hover{transform:rotate(0) translateY(-2px)}
-.hc-top{display:flex;align-items:center;gap:8px;padding-bottom:12px;margin-bottom:10px;border-bottom:1px dashed var(--line)}
-.hc-top .ms{color:var(--mint-d);font-variation-settings:'FILL' 1}
-.hc-top b{font-family:var(--disp);font-size:16px;letter-spacing:-.02em}
-.hero-card ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.hero-card li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:550;color:var(--ink2)}
-.hero-card li .ms{font-size:19px;color:var(--mint-d);font-variation-settings:'FILL' 1}
-.hero-card li:last-child .ms{color:#E2A33A}
-.hero-card p{margin:12px 0 0;font-size:12px;color:var(--mut)}
-.hero.enter .hero-tx>*,.hero.enter .hero-card{animation:rise .6s var(--ease) both}
-.hero.enter .hero-tx>*:nth-child(2){animation-delay:.05s}.hero.enter .hero-tx>*:nth-child(3){animation-delay:.1s}.hero.enter .hero-tx>*:nth-child(n+4){animation-delay:.15s}
-.hero.enter .hero-card{animation-name:rise-card;animation-delay:.2s}
+.btn:active,.chip:active,.job:active,.sq-go:active{transform:scale(.98)}
+.hero-card{padding:4px 0 0 26px;border-left:1px solid var(--line2)}
+.hc-top{margin:0 0 6px;font-size:12.5px;font-weight:650;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.hero-card dl{margin:0;display:grid}
+.hero-card .hf{display:flex;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)}
+.hero-card .hf:last-child{border-bottom:0}
+.hero-card dt{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.hero-card dt .ms{font-size:18px;color:var(--mint-d)}
+.hc-src{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--mut)}
+.hero.enter .hero-tx>*,.hero.enter .hero-card{animation:rise .45s var(--ease) both}
+.hero.enter .hero-card{animation-delay:.08s}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
-@keyframes rise-card{from{opacity:0;transform:rotate(6deg) translateY(16px)}}
 .jobs-s{margin-top:26px}
-.jobs-s h2,.rhd h2,.hsec h2,.grp h2,.lc h2{font-family:var(--disp);font-variation-settings:'opsz' 48;letter-spacing:-.025em}
+.jobs-s h2,.rhd h2,.hsec h2,.grp h2,.lc h2{font-family:var(--disp);letter-spacing:-.025em}
 .jobs-s h2{margin:0 0 12px;font-size:21px;font-weight:720}
 .jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.job{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:112px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line2)}
-.job:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--tc) 30%,#fff);box-shadow:0 14px 28px -16px color-mix(in srgb,var(--tc) 55%,transparent)}
+.job{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:108px;padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line2)}
+.job:hover{border-color:#C9D2DC;background:var(--soft)}
 .job:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.ji{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--ta);color:var(--tc)}
+.ji{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--ta);color:var(--tc)}
 .ji .ms{font-size:23px;font-variation-settings:'opsz' 24,'wght' 450,'FILL' 1}
 .jl{font-size:14.5px;font-weight:620;line-height:1.3;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
 .ja{position:absolute;top:14px;right:12px;font-size:19px;color:var(--tc);opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s var(--ease)}
@@ -589,12 +574,62 @@ body.cmpon main{padding-bottom:96px}
 .rhd h2{margin:0;font-size:22px;font-weight:720}
 .rhd span{font-size:14px;color:var(--mut)}
 .rhd+.count{margin-top:4px}
+/* your match score */
+.msc{display:inline-flex;align-items:baseline;gap:1px;margin-left:10px;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:650;vertical-align:middle;background:var(--soft);color:var(--ink2);border:1px solid var(--line2)}
+.msc b{font-size:15px;font-weight:750;color:var(--ink)}
+.msc.hi{background:var(--mint-s);border-color:#BFEBDD}.msc.hi b{color:var(--mint-d)}
+.msc small{font-size:11px;color:var(--mut)}
+.mwhy{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0 2px;font-size:13px;color:var(--ink2)}
+.mwhy>span{display:inline-flex;align-items:center;gap:3px}
+.mwhy .ms{font-size:16px;color:var(--mint-d)}
+.mwhy .g{color:var(--mut)}
+.mbar2{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin:16px 0 4px;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--line2)}
+.mbar2>div:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mbar2 b{font-size:15px}
+.mbar2 span{font-size:13.5px;color:var(--ink2)}
+.mbar2-a{display:flex;align-items:center;gap:12px}
+.mbar2-a .linkb{font-size:13.5px}
+.mbar2.ask{background:var(--mint-s);border-color:#CFEDE3}
+.dlg.mqd{max-width:640px}
+.mq{display:flex;flex-direction:column;gap:18px}
+.mq-lede{margin:0;font-size:14.5px;color:var(--ink2)}
+.mq fieldset{margin:0;padding:0;border:0;min-width:0}
+.mq legend{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding:0;font-size:15.5px;font-weight:700}
+.mq legend small{font-weight:500;color:var(--mut);font-size:13px}
+.mq legend .n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--ink2)}
+.mq-o{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.mq-c{position:relative;display:flex;align-items:center;gap:8px;min-height:46px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:border-color .15s,background-color .15s}
+.mq-c:hover{border-color:#C9D2DC}
+.mq-c input{position:absolute;opacity:0;pointer-events:none}
+.mq-c b{display:block;font-size:14px;font-weight:600}
+.mq-c small{display:block;font-size:12px;color:var(--mut)}
+.mq-c .ms{font-size:19px;color:var(--mint-d)}
+.mq-c.on{border-color:var(--mint);background:var(--mint-s);box-shadow:0 0 0 1px var(--mint) inset}
+.mq-c:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.mq-t{width:100%;height:46px;margin-top:8px;padding:0 14px;border-radius:10px;border:1px solid var(--line);font:500 15px var(--sans);color:var(--ink);outline:0}
+.mq fieldset:nth-of-type(2) .mq-t{margin-top:0;max-width:220px}
+.mq-t:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(22,199,154,.15)}
+.mq-err:empty{display:none}
+.mq-err{font-size:14px;font-weight:600;color:#9A3412}
+.mhow p{margin:0 0 12px;font-size:14.5px;color:var(--ink2)}
+.mhow ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:12px}
+.mhow li{display:flex;gap:12px;align-items:flex-start}
+.mhow li .ms{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--mint-s);color:var(--mint-d);font-size:19px;width:34px}
+.mhow li b{display:block;font-size:14.5px}
+.mhow li span{font-size:13.5px;color:var(--ink2)}
+.mhow .fine{font-size:12.5px;color:var(--mut);margin:0}
+.pst{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:4px 0 12px}
+.pst>div{padding:12px;border-radius:10px;border:1px solid var(--line2);background:#fff}
+.pst b{display:block;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.pst span{font-size:12.5px;color:var(--mut)}
+.sx .muted{font-size:13.5px;color:var(--mut);margin:8px 0 0}
+@media (max-width:640px){.mq-o{grid-template-columns:1fr 1fr}.mq-c{padding:8px 10px}.mbar2{padding:12px 14px;margin-top:12px}.mbar2-a{width:100%;justify-content:space-between}.msc{margin-left:6px}.mwhy{font-size:12.5px;gap:2px 10px}.mwhy .ms{font-size:14px}}
 /* result cards */
 .row{transition:transform .22s var(--ease),box-shadow .22s,border-color .2s}
-.row:hover{transform:translateY(-2px);border-color:#CFE6DE;box-shadow:0 2px 6px rgba(31,33,37,.04),0 16px 32px -18px rgba(11,138,105,.35)}
+.row:hover{border-color:#C9D2DC}
 .res.anim .row{animation:rise .45s var(--ease) both;animation-delay:calc(var(--i) * 40ms)}
-.md.mono{display:grid;place-items:center;background:var(--ta);background-image:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,0) 55%)}
-.md.mono b{font-family:var(--disp);font-size:30px;font-weight:720;letter-spacing:-.03em;color:var(--tc);font-variation-settings:'opsz' 48}
+.md.mono{display:grid;place-items:center;background:var(--ta)}
+.md.mono b{font-family:var(--disp);font-size:30px;font-weight:720;letter-spacing:-.03em;color:var(--tc);}
 .md.mono .ms{position:absolute;right:7px;bottom:7px;font-size:17px;color:var(--tc);opacity:.55;font-variation-settings:'FILL' 1}
 .mcard .md.mono b{font-size:24px}
 .rt.none{gap:5px;font-size:13.5px}
@@ -623,10 +658,9 @@ body.cmpon main{padding-bottom:96px}
 .vs .them{color:var(--mut)}
 /* the license check */
 .lc{border-top:0;padding-top:0;margin-top:30px}
-.lc-card{position:relative;isolation:isolate;overflow:hidden;padding:26px;border-radius:22px;border:1px solid #D3EFE5;background:linear-gradient(180deg,#F1FBF7,#fff 70%)}
-.lc-card::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(11,138,105,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(11,138,105,.06) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(360px 220px at 0 0,#000,transparent 75%);mask-image:radial-gradient(360px 220px at 0 0,#000,transparent 75%)}
+.lc-card{padding:28px;border-radius:16px;border:1px solid var(--line2);background:#fff}
 .lc-hd{display:flex;gap:16px;align-items:flex-start}
-.lc-badge{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:var(--ink);color:var(--mint);box-shadow:0 10px 22px -10px rgba(31,33,37,.5)}
+.lc-badge{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--mint-s);color:var(--mint-d)}
 .lc-badge .ms{font-size:26px;font-variation-settings:'FILL' 1}
 .lc-hd .eyebrow{margin:0 0 4px}
 .lc h2{margin:0;font-size:23px;font-weight:720;line-height:1.15;text-wrap:balance}
@@ -745,8 +779,8 @@ a.linkb:hover{text-decoration:underline}
   body.hm.rs main{padding-bottom:84px}
 }
 @media (max-width:640px){
-  .hero{padding:24px 18px 20px;border-radius:20px}
-  .hero h1{font-size:31px}
+  .hero{padding:24px 18px 20px;border-radius:14px}
+  .hero h1{font-size:30px}
   .lede{font-size:15.5px;margin-top:10px}
   .hero-acts{display:none}
   .jobs-s{margin-top:22px}
@@ -1155,14 +1189,15 @@ function homeHead() {
   var en = !S.heroShown && !CALM ? ' enter' : ''; S.heroShown = true;
   var jobs = JOBS.map(function (j, i) { var t = TINT[catIdx(j[0])]; return '<button type="button" class="job t' + t + '" style="--i:' + i + '" data-pre="' + esc(j[0]) + '" onclick="BPM.cat(\'' + j[0] + '\')"><span class="ji"><span class="ms">' + j[2] + '</span></span><span class="jl">' + j[1] + '</span><span class="ms ja">arrow_forward</span></button>'; }).join('');
   return '<section class="hero' + en + '" aria-labelledby="heroH">'
-    + '<div class="hero-tx"><p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Every licensed contractor in California</p>'
-    + '<h1 id="heroH">Hire a contractor you can <em>actually trust</em></h1>'
-    + '<p class="lede">See each pro\'s license, insurance and homeowner reviews before you call. No account, and your number never gets sold.</p>'
+    + '<div class="hero-tx"><p class="eyebrow">California contractor directory</p>'
+    + '<h1 id="heroH">Find a contractor you can trust</h1>'
+    + '<p class="lede">Check any pro\'s license, insurance and permit history before you call. No account needed, and your number is never sold.</p>'
     + (narrow() ? searchBox('hs', 'big') : '')
-    + '<div class="hero-acts"><button type="button" class="btn ink" onclick="BPM.quoteAny()"><span class="ms">bolt</span>Get 3 free quotes</button><button type="button" class="btn ghost" onclick="BPM.toCheck()"><span class="ms">verified_user</span>Check a license</button></div></div>'
-    + '<aside class="hero-card" aria-label="What you see for every pro"><div class="hc-top"><span class="ms">verified</span><b>Before you call</b></div><ul>'
-    + '<li><span class="ms">check_circle</span>License active with the state</li><li><span class="ms">check_circle</span>Workers\' comp on file</li><li><span class="ms">check_circle</span>Bonded</li><li><span class="ms">check_circle</span>Years in business</li><li><span class="ms">star</span>Homeowner reviews</li></ul>'
-    + '<p>Straight from California\'s license board</p></aside>'
+    + '<div class="hero-acts"><button type="button" class="btn ink" onclick="BPM.match()"><span class="ms">checklist</span>Find my best match</button><button type="button" class="btn ghost" onclick="BPM.toCheck()"><span class="ms">verified_user</span>Check a license</button></div></div>'
+    + '<aside class="hero-card" aria-label="What you see for every pro"><p class="hc-top">On every profile</p><dl>'
+    + [['badge', 'License status'], ['health_and_safety', 'Workers\' comp'], ['shield', 'Contractor bond'], ['description', 'Permit history'], ['reviews', 'Homeowner reviews']]
+        .map(function (x) { return '<div class="hf"><dt><span class="ms">' + x[0] + '</span>' + x[1] + '</dt></div>'; }).join('')
+    + '</dl><p class="hc-src">From California\'s license board and city and county permit records</p></aside>'
     + '</section>'
     + '<section class="jobs-s' + en + '" aria-labelledby="jobsH"><h2 id="jobsH">What needs doing?</h2><div class="jobs">' + jobs + '</div></section>';
 }
@@ -1263,12 +1298,12 @@ function norm(d) {
   (d.pros || []).forEach(function (p) {
     var r = p.builderpro && p.builderpro.count ? p.builderpro : p.yelp && p.yelp.count ? p.yelp : null;
     out.push({ kind: 'm', id: p.id, name: p.name || 'Contractor', trade: p.trade || '', city: p.city || '', state: p.state || '', zip: p.zip || '', cover: p.cover || '', logo: p.logo || '', rating: r ? r.rating : 0, count: r ? r.count : 0,
-      verified: !!p.caLicense, lic: p.caLicense || p.license || '', match: p.match, sample: !!p.sample, phone: p.phone || '', services: p.services || [] });
+      verified: !!p.caLicense, lic: p.caLicense || p.license || '', match: p.match, sample: !!p.sample, phone: p.phone || '', services: p.services || [], facts: p.facts || null });
   });
   (d.licensed || []).forEach(function (p) {
     var y = p.since ? new Date().getFullYear() - (+String(p.since).slice(0, 4)) : 0;
     out.push({ kind: 'l', id: p.id, name: p.name || 'Contractor', trade: p.trade || 'Licensed contractor', city: p.city || '', state: 'CA', zip: p.zip || '', years: y > 0 ? y : 0, since: p.since || '', expires: p.expires || '',
-      workers: !!p.workers, bonded: !!p.bonded, lic: p.license || '', phone: p.phone || '', check: p.check || '', match: p.match, at: out.length });
+      workers: !!p.workers, bonded: !!p.bonded, lic: p.license || '', phone: p.phone || '', check: p.check || '', match: p.match, at: out.length, facts: p.facts || null });
   });
   return out;
 }
@@ -1343,7 +1378,8 @@ function filtered() {
   if (f.bond) L = L.filter(function (p) { return p.kind === 'l' && p.bonded; });
   if (f.yrs) L = L.filter(function (p) { return p.kind === 'l' && p.years >= 10; });
   if (f.area) L = L.filter(function (p) { return p.match === 'area'; });
-  if (S.sort === 'best') L.sort(function (a, b) { return a.kind !== b.kind ? (a.kind === 'm' ? -1 : 1) : a.kind === 'm' ? 0 : fit(b) - fit(a) || a.at - b.at; });
+  if (S.sort === 'match' && matchOn()) L.sort(function (a, b) { return mscore(b).s - mscore(a).s || a.at - b.at; });
+  else if (S.sort === 'best') L.sort(function (a, b) { return a.kind !== b.kind ? (a.kind === 'm' ? -1 : 1) : a.kind === 'm' ? 0 : fit(b) - fit(a) || a.at - b.at; });
   else if (S.sort === 'years') L.sort(function (a, b) { return (b.years || 0) - (a.years || 0); });
   else if (S.sort === 'near') L.sort(function (a, b) { var x = miles(a), y = miles(b); return (x == null ? 1e9 : x) - (y == null ? 1e9 : y); });
   else if (S.sort === 'rating') L.sort(function (a, b) { return (b.rating || 0) - (a.rating || 0) || (b.count || 0) - (a.count || 0); });
@@ -1357,6 +1393,158 @@ function fit(p) {
   var f = (p.match === 'area' ? 3 : 0) + (/^General engineering/.test(t) ? -2 : 0) + (/\b(homes?|development|developers?|communities|land co|builders? group)\b/i.test(n) ? -1.5 : 0)
     + (p.count ? 2 + (p.rating || 0) / 5 : 0) + (p.workers ? .6 : 0) + (p.bonded ? .3 : 0) + Math.min(p.years || 0, 25) / 25;
   return (p.fit = f);
+}
+/* ---------- your match score (2026-12-14, owner: "answer questions and based on your answers you get rankings
+   1-10 ... it needs to be real"). Only public facts go in: the state license board's list (years licensed,
+   workers' comp, bond, expiry), city and county permit records (how many permits, how many on homes, how
+   recent, typical job size), distance from your ZIP and homeowner reviews. Your answers only change how much
+   each fact counts. A pro we have no permit records for isn't marked down to zero: that part counts as
+   unknown. BPM.matchHow() shows the homeowner exactly this. ---------- */
+var MQ = {
+  size: [['small', 'Small repair', 'Under about $5,000'], ['mid', 'Medium project', '$5,000 to $50,000'], ['big', 'Big remodel or build', 'Over $50,000'], ['', 'Not sure', '']],
+  when: [['now', 'Right away', 'It can\'t wait'], ['month', 'In the next month', ''], ['plan', 'Just planning', 'Getting ideas and prices']],
+  want: [['local', 'Lots of permitted local work', 'description'], ['yrs', 'Years of experience', 'workspace_premium'], ['ins', 'Insured and bonded', 'health_and_safety'],
+    ['near', 'Close to me', 'location_on'], ['rev', 'Homeowner reviews', 'star'], ['fast', 'Quotes online', 'bolt']]
+};
+/* which permit types show this trade's work */
+var KIND_OF = [[/plumb|water heater|drain|leak|clog|sewer/i, /plumb/i], [/electric|panel|outlet|ev charger|solar/i, /electric/i], [/hvac|heat|air|ac\b|furnace|cool/i, /hvac|mechanical/i],
+  [/pool|spa/i, /pool|spa/i], [/roof/i, /roof|alter|repair/i], [/remodel|kitchen|bath|addition|general|build/i, /alter|addition|new|repair/i]];
+(function () { try { var a = JSON.parse(sessionStorage.getItem('bpm_ans') || 'null'); if (a && a.q != null) S.ans = a; } catch (e) {} })();
+function matchOn() { return !!(S.ans && String(S.ans.q || '').toLowerCase() === String(S.q || '').toLowerCase() && S.view === 'results'); }
+function mscore(p) {
+  var A = S.ans || {}, key = JSON.stringify(A) + '|' + (S.near || '');
+  if (p._mk === key) return p._ms;
+  var F = p.facts && p.facts.permits ? p.facts : null, want = A.want || [], f = {}, why = [], gap = [];
+  var W = { yrs: 2, ins: 2, local: 2.5, homes: 1, size: 1, near: 1.5, rev: 1, fast: .6 };
+  want.forEach(function (k) { if (W[k] != null) W[k] *= 2; });
+  if (want.indexOf('local') >= 0) W.homes *= 1.5;
+  if (A.when === 'now') { W.near *= 1.6; W.fast *= 2.5; }
+  var yrs = p.years || 0, m = p.kind === 'm';
+  f.yrs = m && !yrs ? .5 : Math.min(yrs, 20) / 20;
+  f.ins = m ? (p.verified ? .6 : .4) : (p.workers ? .6 : 0) + (p.bonded ? .4 : 0);
+  if (F) {
+    var tradeRx = null; KIND_OF.forEach(function (k) { if (!tradeRx && k[0].test(S.q + ' ' + (S.qt || ''))) tradeRx = k[1]; });
+    var kinds = F.kinds || {}, inTrade = 0; Object.keys(kinds).forEach(function (k) { if (!tradeRx || tradeRx.test(k)) inTrade += +kinds[k] || 0; });
+    var n = tradeRx ? (inTrade || F.permits * .5) : F.permits;  /* filed under a general type ("Residential alteration"): half credit */
+    f.local = Math.min(1, Math.log(1 + n) / Math.log(151)) * (F.recent > 0 ? 1 : .85);
+    f.homes = F.permits ? Math.min(1, (F.homes || 0) / F.permits / .8) : .5;
+    var av = +F.avg || 0; if (av > 300000 && A.size !== 'big') av = 0;  /* averages that high are skewed by a few big commercial jobs */
+    f.size = !A.size || !av ? .6 : A.size === 'small' ? (av <= 25000 ? 1 : Math.max(.2, 25000 / av)) : A.size === 'big' ? Math.min(1, av / 60000) : (av >= 4000 && av <= 150000 ? 1 : .55);
+  } else { f.local = .3; f.homes = .5; f.size = .5; }
+  var d = miles(p);
+  f.near = d == null ? .4 : Math.max(0, 1 - d / 25);
+  f.rev = p.count ? (p.rating / 5) * Math.min(1, .55 + p.count / 12) : .35;
+  f.fast = m ? 1 : .25;
+  var tw = 0, sum = 0; Object.keys(W).forEach(function (k) { tw += W[k]; sum += W[k] * f[k]; });
+  var sc = 1 + 9 * sum / tw;
+  if (expSoon(p)) sc -= .6;
+  sc = Math.max(1, Math.min(10, Math.round(sc * 10) / 10));
+  /* the reasons, strongest first, all facts the homeowner can check */
+  if (F) {
+    why.push([f.local * W.local, F.permits.toLocaleString('en-US') + (F.permits === 1 ? ' permit' : ' permits') + ' on record' + (F.recent ? ', ' + F.recent + ' in the last 3 years' : '')]);
+    if (F.permits >= 5 && F.homes / F.permits >= .6) why.push([f.homes * W.homes, 'Mostly work on homes']);
+  } else gap.push('No permit records in the areas we have yet');
+  if (yrs >= 3) why.push([f.yrs * W.yrs, 'Licensed ' + yrs + ' years']);
+  if (p.workers) why.push([.6 * W.ins, 'Workers\' comp on file']); else if (!m) gap.push('No workers\' comp on file');
+  if (p.bonded) why.push([.4 * W.ins, 'Bonded']);
+  if (d != null && d < 15) why.push([f.near * W.near, d < 1 ? 'In your area' : Math.round(d) + ' mi away']);
+  if (p.count) why.push([f.rev * W.rev, (+p.rating).toFixed(1) + ' stars from ' + p.count + (p.count === 1 ? ' homeowner' : ' homeowners')]);
+  if (m) why.push([W.fast, 'Free quotes online']);
+  if (expSoon(p)) gap.push('License expires soon');
+  why.sort(function (a, b) { return b[0] - a[0]; });
+  p._mk = key; p._ms = { s: sc, why: why.map(function (x) { return x[1]; }), gap: gap };
+  return p._ms;
+}
+function scoreTag(p) {
+  var r = mscore(p), t = r.s >= 8 ? 'hi' : r.s >= 6 ? 'mid' : 'lo';
+  return '<span class="msc ' + t + '" title="Match score for your job"><b>' + r.s.toFixed(1) + '</b><small>/10</small></span>';
+}
+function matchLine(p) {
+  var r = mscore(p);
+  return '<div class="mwhy">' + r.why.slice(0, 3).map(function (w) { return '<span><span class="ms">check</span>' + esc(w) + '</span>'; }).join('')
+    + (r.gap.length ? '<span class="g">' + esc(r.gap[0]) + '</span>' : '') + '</div>';
+}
+function matchBar() {
+  if (matchOn()) {
+    var A = S.ans, lab = function (list, v) { var x = list.filter(function (y) { return y[0] === v; })[0]; return x ? x[1] : ''; };
+    var bits = [title(A.q || 'Any pro'), lab(MQ.size, A.size), lab(MQ.when, A.when)].filter(Boolean);
+    return '<div class="mbar2"><div><b>Ranked for your job</b><span>' + esc(bits.join(' · ')) + '</span></div>'
+      + '<div class="mbar2-a"><button type="button" class="linkb" onclick="BPM.matchHow()">How scores work</button><button type="button" class="btn line sm" onclick="BPM.match()">Edit answers</button></div></div>';
+  }
+  if (S.home || !(S.res || []).length) return '';
+  return '<div class="mbar2 ask"><div><b>Not sure who to call?</b><span>Answer 4 quick questions and we\'ll score these pros from 1 to 10 for your job, using public records.</span></div>'
+    + '<div class="mbar2-a"><button type="button" class="btn mint sm" onclick="BPM.match()"><span class="ms">checklist</span>Find my best match</button></div></div>';
+}
+BPM.match = function () {
+  var A = S.ans || {}, q = S.q || A.q || '', zip = S.near || A.near || '';
+  var ch = function (name, list, cur, multi) {
+    return '<div class="mq-o" role="group">' + list.map(function (o) {
+      var on = multi ? (cur || []).indexOf(o[0]) >= 0 : cur === o[0];
+      return '<label class="mq-c' + (on ? ' on' : '') + '"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + name + '" value="' + esc(o[0]) + '"' + (on ? ' checked' : '') + '>'
+        + (multi ? '<span class="ms">' + o[2] + '</span>' : '') + '<span><b>' + esc(o[1]) + '</b>' + (!multi && o[2] ? '<small>' + esc(o[2]) + '</small>' : '') + '</span></label>';
+    }).join('') + '</div>';
+  };
+  var jobs = JOBS.map(function (j) { return [j[0], j[1]]; });
+  var body = '<form class="mq" onsubmit="event.preventDefault();BPM.matchGo(this)" novalidate>'
+    + '<p class="mq-lede">We\'ll score every pro near you from 1 to 10 for your job. Only public facts go in: their state license, insurance and bond, the permits they\'ve pulled, how close they are and homeowner reviews.</p>'
+    + '<fieldset><legend><span class="n">1</span>What needs doing?</legend><div class="mq-o jobs-o" role="group">' + jobs.map(function (j) { var on = q.toLowerCase() === j[0]; return '<label class="mq-c' + (on ? ' on' : '') + '"><input type="radio" name="job" value="' + esc(j[0]) + '"' + (on ? ' checked' : '') + '><span><b>' + esc(j[1]) + '</b></span></label>'; }).join('') + '</div>'
+    + '<input class="mq-t" name="q" placeholder="Or type it, like &quot;no hot water&quot;" value="' + esc(jobs.some(function (j) { return j[0] === q.toLowerCase(); }) ? '' : q) + '" autocomplete="off"></fieldset>'
+    + '<fieldset><legend><span class="n">2</span>Where is the job?</legend><input class="mq-t" name="near" inputmode="numeric" placeholder="ZIP code" value="' + esc(zip) + '" autocomplete="postal-code"></fieldset>'
+    + '<fieldset><legend><span class="n">3</span>How big is it?</legend>' + ch('size', MQ.size, A.size || '') + '</fieldset>'
+    + '<fieldset><legend><span class="n">4</span>How soon?</legend>' + ch('when', MQ.when, A.when || 'month') + '</fieldset>'
+    + '<fieldset><legend><span class="n">5</span>What matters most? <small>Pick up to 2</small></legend>' + ch('want', MQ.want, A.want || [], true) + '</fieldset>'
+    + '<div class="mq-err" id="mqErr" role="alert"></div>'
+    + '<button type="submit" class="btn mint wide">Show my matches</button></form>';
+  openDlg('Find your best match', body, { cls: 'wide mqd', focus: '.dlg-x' });
+  var f = document.querySelector('.mq');
+  f.addEventListener('change', function (e) {
+    var t = e.target; if (!t || !t.name) return;
+    if (t.name === 'want') { var on = f.querySelectorAll('input[name=want]:checked'); if (on.length > 2) t.checked = false; }
+    if (t.name === 'job' && t.checked) f.elements.q.value = '';
+    f.querySelectorAll('.mq-c').forEach(function (l) { l.classList.toggle('on', l.querySelector('input').checked); });
+  });
+  f.elements.q.addEventListener('input', function () { if (this.value) f.querySelectorAll('input[name=job]').forEach(function (r) { r.checked = false; r.parentNode.classList.remove('on'); }); });
+};
+BPM.matchGo = function (f) {
+  var v = function (n) { var x = f.querySelector('input[name=' + n + ']:checked'); return x ? x.value : ''; };
+  var q = (f.elements.q.value || '').trim().slice(0, 80) || v('job'), near = (f.elements.near.value || '').trim().slice(0, 60);
+  var err = function (t) { $('mqErr').textContent = t; };
+  if (!q) return err('Pick what needs doing, or type it.');
+  if (!near) return err('Add the ZIP code where the job is.');
+  var want = [].slice.call(f.querySelectorAll('input[name=want]:checked')).map(function (x) { return x.value; }).slice(0, 2);
+  S.ans = { q: q, near: near, size: v('size'), when: v('when'), want: want };
+  try { sessionStorage.setItem('bpm_ans', JSON.stringify(S.ans)); } catch (e) {}
+  T('filter', { q: 'match:' + [v('size') || '-', v('when') || '-'].concat(want).join(',') });
+  S.sort = 'match'; S.tab = 'all'; S.f = {}; S.shown = 12; closeDlg(true);
+  if (q === S.q && near === S.near && S.res) { drawResults(); window.scrollTo(0, 0); return; }
+  go({ q: q, near: near });
+};
+BPM.matchHow = function () {
+  var rows = [['description', 'Permits on record', 'How many building permits they\'ve pulled for this kind of work in the city and county records we have (Los Angeles, San Diego County and Marin County so far), how recent they are, and how many were on homes. If we have no records for them yet, this counts as unknown, not as zero.'],
+    ['workspace_premium', 'Years licensed', 'From the California license board. Counts up to 20 years.'],
+    ['health_and_safety', 'Insurance and bond', 'Workers\' comp and the contractor bond on file with the license board.'],
+    ['location_on', 'Distance', 'From your ZIP to theirs. Counts more when you need someone right away.'],
+    ['star', 'Homeowner reviews', 'Star ratings from homeowners on BuilderPro.'],
+    ['straighten', 'Job size', 'Whether their typical permitted job is about the size of yours.'],
+    ['bolt', 'Quotes online', 'Whether you can get a quote here without calling around.']];
+  openDlg('How match scores work', '<div class="mhow"><p>Every pro gets a score from 1 to 10 for your job. It\'s worked out the same way for everyone, from public facts you can check yourself. Your answers only change how much each fact counts: what you said matters most counts double.</p><ul>'
+    + rows.map(function (r) { return '<li><span class="ms">' + r[0] + '</span><div><b>' + r[1] + '</b><span>' + r[2] + '</span></div></li>'; }).join('')
+    + '</ul><p class="fine">Nobody pays to rank higher. A license that expires soon lowers the score. A score is a starting point: always check the license and get the scope and price in writing.</p></div>', { focus: '.dlg-x' });
+};
+/* a licensed pro's permit history, from city and county records */
+function permitsHtml(p) {
+  var F = p.facts;
+  if (!F || !F.permits) return p.kind === 'l' ? '<div class="sx"><h2>Permit history</h2><p class="muted">No permits under this license in the city and county records we have so far (Los Angeles, San Diego County and Marin County).</p></div>' : '';
+  var y0 = F.first ? String(F.first).slice(0, 4) : '', y1 = F.last ? String(F.last).slice(0, 4) : '';
+  var kinds = Object.keys(F.kinds || {}).filter(function (k) { return /[a-z]{3}/.test(k) && !/^older permit$/i.test(k); }).sort(function (a, b) { return F.kinds[b] - F.kinds[a]; }).slice(0, 6);
+  var src = (F.src || []).map(function (x) { return { la: 'City of Los Angeles', sdc: 'San Diego County', marin: 'Marin County' }[x] || x; });
+  var st = function (n, l) { return '<div><b>' + n + '</b><span>' + l + '</span></div>'; };
+  return '<div class="sx"><h2>Permit history</h2><div class="pst">'
+    + st((+F.permits).toLocaleString('en-US'), 'permits on record') + st((+F.homes || 0).toLocaleString('en-US'), 'on homes')
+    + ((F.src || []).some(function (x) { return x !== 'la'; }) ? st((+F.recent || 0).toLocaleString('en-US'), 'in the last 3 years') : F.last ? st(new Date(F.last + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }), 'latest in our records') : '')
+    + (F.avg && +F.avg <= 300000 ? st('$' + Math.round(+F.avg).toLocaleString('en-US'), 'average permit value') : '') + '</div>'
+    + (kinds.length ? '<div class="tags">' + kinds.map(function (k) { return '<span>' + esc(k) + ' · ' + (+F.kinds[k]).toLocaleString('en-US') + '</span>'; }).join('') + '</div>' : '')
+    + '<p class="muted">' + (y0 ? 'From ' + esc(y0) + (y1 && y1 !== y0 ? ' to ' + esc(y1) : '') + ', in ' : 'In ') + esc(src.join(', ') || 'public records') + ' permit records. Permits show permitted work only: many small repairs don\'t need one.</p></div>';
 }
 function savedHas(id) { return S.saved.some(function (x) { return x.id === id; }); }
 function cover(p, o) {
@@ -1387,8 +1575,8 @@ function card(p, i) {
     : tel ? '<a class="btn line sm" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(p.id) + '"><span class="ms">call</span>Call</a>' : '';
   return '<article class="row" data-id="' + esc(p.id) + '" style="--i:' + Math.min(i || 0, 10) + '">'
     + '<button type="button" class="th" onclick="BPM.open(\'' + id + '\')" aria-label="' + esc(p.name) + ' photos" tabindex="-1">' + cover(p) + '</button>'
-    + '<div class="rb"><h3 class="nh"><button type="button" class="nm" onclick="BPM.open(\'' + id + '\')">' + esc(p.name) + '</button></h3>'
-    + rateLine(p) + where + '<div class="pls">' + pills.filter(Boolean).join('') + cmpBtn(p) + '</div></div>'
+    + '<div class="rb"><h3 class="nh"><button type="button" class="nm" onclick="BPM.open(\'' + id + '\')">' + esc(p.name) + '</button>' + (matchOn() ? scoreTag(p) : '') + '</h3>'
+    + rateLine(p) + where + (matchOn() ? matchLine(p) : '') + '<div class="pls">' + (matchOn() ? '' : pills.filter(Boolean).join('')) + cmpBtn(p) + '</div></div>'
     + '<div class="ra">' + main + '<button type="button" class="ib' + (savedHas(p.id) ? ' on' : '') + '" onclick="BPM.save(\'' + id + '\')" aria-pressed="' + savedHas(p.id) + '" aria-label="Save ' + esc(p.name) + '"><span class="ms">favorite</span></button></div>'
     + '</article>';
 }
@@ -1469,14 +1657,14 @@ function drawResults() {
     if (S.tools) {
       var chips = [['area', 'location_on', 'In ' + (/^\d{5}$/.test(S.near) ? S.near : 'your area')], ['wc', 'health_and_safety', 'Workers\' comp'], ['bond', 'shield', 'Bonded'], ['yrs', 'workspace_premium', '10+ years licensed']];
       tools = '<div class="tools-row" role="group" aria-label="Filters">' + chips.map(function (c) { return '<button type="button" class="chip' + (S.f[c[0]] ? ' on' : '') + '" aria-pressed="' + !!S.f[c[0]] + '" onclick="BPM.filter(\'' + c[0] + '\')"><span class="ms">' + c[1] + '</span>' + esc(c[2]) + '</button>'; }).join('')
-        + '<label class="sort"><span class="sr">Sort</span><select onchange="BPM.sortBy(this.value)"><option value="best"' + (S.sort === 'best' ? ' selected' : '') + '>Best match</option><option value="near"' + (S.sort === 'near' ? ' selected' : '') + '>Closest first</option><option value="years"' + (S.sort === 'years' ? ' selected' : '') + '>Most experienced</option><option value="rating"' + (S.sort === 'rating' ? ' selected' : '') + '>Top rated</option></select><span class="ms">expand_more</span></label></div>';
+        + '<label class="sort"><span class="sr">Sort</span><select onchange="BPM.sortBy(this.value)">' + (matchOn() ? '<option value="match"' + (S.sort === 'match' ? ' selected' : '') + '>Your match score</option>' : '') + '<option value="best"' + (S.sort === 'best' ? ' selected' : '') + '>Best match</option><option value="near"' + (S.sort === 'near' ? ' selected' : '') + '>Closest first</option><option value="years"' + (S.sort === 'years' ? ' selected' : '') + '>Most experienced</option><option value="rating"' + (S.sort === 'rating' ? ' selected' : '') + '>Top rated</option></select><span class="ms">expand_more</span></label></div>';
     }
     list = L;
     var show = L.slice(0, S.shown), mem = show.filter(function (p) { return p.kind === 'm'; }), lic = show.filter(function (p) { return p.kind === 'l'; });
-    var grouped = S.sort === 'best' && (S.tab || 'all') === 'all' && mem.length && lic.length;
+    var grouped = S.sort === 'best' && !matchOn() && (S.tab || 'all') === 'all' && mem.length && lic.length;
     /* each pro's place in the list: the top of the list sits on top on the map */
     (grouped ? mem.concat(lic) : show).concat(L.slice(S.shown)).forEach(function (p, i) { S.num[p.id] = i + 1; });
-    left = tools + (S.home ? '<div class="rhd"><h2>Pros near ' + esc(title(S.near)) + '</h2><span>Licensed, insured and reviewed by homeowners</span></div>' : '') + '<p class="count">' + L.length + (L.length === 1 ? ' result' : ' results') + (S.home ? '' : ' for <b style="color:var(--ink);font-weight:600">' + esc(what.toLowerCase()) + '</b>' + (S.qt ? ' <span class="qt">(' + esc(S.qt) + ' pros)</span>' : '') + ' near ' + esc(S.near)) + (S.home ? ' <span class="d" style="color:var(--mut2)">·</span> <button type="button" class="linkb" onclick="BPM.where()">' + (S.nearGuess ? 'Use your ZIP' : 'Change') + '</button>' : ' <span class="d" style="color:var(--mut2)">·</span> <span class="okline"><span class="ms">check</span>No account needed</span>') + '</p>'
+    left = tools + matchBar() + (S.home ? '<div class="rhd"><h2>Pros near ' + esc(title(S.near)) + '</h2><span>Licensed, insured and reviewed by homeowners</span></div>' : '') + '<p class="count">' + L.length + (L.length === 1 ? ' result' : ' results') + (S.home ? '' : ' for <b style="color:var(--ink);font-weight:600">' + esc(what.toLowerCase()) + '</b>' + (S.qt ? ' <span class="qt">(' + esc(S.qt) + ' pros)</span>' : '') + ' near ' + esc(S.near)) + (S.home ? ' <span class="d" style="color:var(--mut2)">·</span> <button type="button" class="linkb" onclick="BPM.where()">' + (S.nearGuess ? 'Use your ZIP' : 'Change') + '</button>' : ' <span class="d" style="color:var(--mut2)">·</span> <span class="okline"><span class="ms">check</span>No account needed</span>') + '</p>'
       + (!L.length ? '<div class="empty"><h2>No pros match those filters</h2><p>Turn one off to see more.</p><button type="button" class="btn line" onclick="BPM.clearF()">Clear filters</button></div>'
         : grouped ? '<div class="grp"><h2>On BuilderPro</h2><span>Free quotes online, no account needed</span></div><div class="list">' + mem.map(card).join('') + '</div>'
           + '<div class="grp" style="margin-top:26px"><h2>Licensed contractors</h2><span>From the state license board</span></div><div class="list">' + lic.map(card).join('') + '</div>'
@@ -1488,7 +1676,7 @@ function drawResults() {
   else left = tradeRow() + left;
   var anim = S.anim && !CALM; S.anim = false;
   m.innerHTML = tabs(all) + '<div class="page"><div class="res' + (anim ? ' anim' : '') + '"><div class="res-l">' + left + '</div><div class="res-m" id="mapSlot"></div></div></div>'
-    + (S.home ? '<div class="qbar"><button type="button" class="btn ink" onclick="BPM.quoteAny()"><span class="ms">bolt</span>Free quotes</button><button type="button" class="btn ghost" onclick="BPM.toCheck()"><span class="ms">verified_user</span>Check a license</button></div>' : '');
+    + (S.home ? '<div class="qbar"><button type="button" class="btn ink" onclick="BPM.match()"><span class="ms">checklist</span>Best match</button><button type="button" class="btn ghost" onclick="BPM.toCheck()"><span class="ms">verified_user</span>Check a license</button></div>' : '');
   mapMount(list);
   drawTray();
 }
@@ -1806,12 +1994,14 @@ function drawProfile() {
       h += '<div class="sx"><h2>Reviews</h2><div class="rv">' + rv.slice(0, 6).map(function (r) { var d = r.at ? new Date(r.at) : null; return '<div class="rv-i"><div class="who"><i>' + esc(initials(r.n)) + '</i><div><b>' + esc(r.n) + '</b><span>' + (d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '') + (r.y ? ' · on Yelp' : '') + '</span></div></div><div class="stars">' + stars(r.s) + '</div><p>' + esc(String(r.t).slice(0, 420)) + '</p></div>'; }).join('') + '</div>'
         + (yl && yl.url ? '<a class="yelp" href="' + esc(yl.url) + '" target="_blank" rel="noopener"><img src="/assets/brand/yelp.png" alt="">See all ' + yl.count + ' reviews on Yelp</a>' : '') + '</div>';
     }
+    h += permitsHtml(p);
     h += hireTips(p, true);
     h += '<div class="sx"><button type="button" class="rep" onclick="BPM.report(\'' + sid + '\')"><span class="ms" style="font-size:17px">flag</span>Report this listing</button></div>';
   } else {
     h += reviewsHtml(id, rvd);
     h += '<div class="sx"><h2>Work they\'re licensed for</h2><div class="tags">' + String(trade).split(' · ').map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div>'
       + '<div class="sx"><h2>About this listing</h2><p>' + esc(name) + ' holds an active California contractor license. The license facts come from the Contractors State License Board\'s public list, and the reviews from homeowners on BuilderPro. The business hasn\'t added photos yet.' + (exSlot(p) ? ' The photo at the top is an example of the trade\'s work.' : '') + '</p></div>'
+      + permitsHtml(p)
       + hireTips(p, false)
       + '<div class="sx"><div class="claim"><span class="ms">storefront</span><div><b>Is this your business?</b><span>Claim this listing free to add photos and reviews, and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>';
   }
@@ -1926,7 +2116,7 @@ BPM.share = function () {
 };
 
 /* ---------- saved pros ---------- */
-function snap(p) { return { id: p.id, kind: p.kind, name: p.name, trade: p.trade, city: p.city, state: p.state, zip: p.zip || '', cover: p.cover || '', rating: p.rating || 0, count: p.count || 0, verified: !!p.verified, lic: p.lic || '', years: p.years || 0, since: p.since || '', expires: p.expires || '', workers: !!p.workers, bonded: !!p.bonded, phone: p.phone || '', check: p.check || '', sample: !!p.sample }; }
+function snap(p) { return { id: p.id, kind: p.kind, name: p.name, trade: p.trade, city: p.city, state: p.state, zip: p.zip || '', cover: p.cover || '', rating: p.rating || 0, count: p.count || 0, verified: !!p.verified, lic: p.lic || '', years: p.years || 0, since: p.since || '', expires: p.expires || '', workers: !!p.workers, bonded: !!p.bonded, phone: p.phone || '', check: p.check || '', sample: !!p.sample, facts: p.facts || null }; }
 /* saved pros live in this browser (no account needed); with an account they're kept there too, so they follow
    the homeowner to other devices. Logging in merges the two lists. */
 function localSaved() { try { var a = JSON.parse(ls.get('bpm_saved') || '[]'); return Array.isArray(a) ? a.filter(function (x) { return x && x.id; }).slice(0, 200) : []; } catch (e) { return []; } }
