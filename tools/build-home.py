@@ -73,6 +73,17 @@ def build():
     if os.path.exists(market):
         full = s.replace('<head>\n', '<head>\n<meta name="robots" content="noindex">\n', 1)
         io.open(os.path.join(ROOT, 'preview.html'), 'w', encoding='utf-8').write(full)
+        # For contractors (2026-12-14, owner: "our old site with the cube ... for contractors put it here. No like
+        # literally i wanted the whole site to be here"): /contractors.html is the whole contractor homepage, for
+        # search engines too. "Find a pro" goes to the homeowner search, and the hero is #top, not #home (a reload
+        # on #home would be sent on to the app as a customer link).
+        ctr = s
+        for a, b in (('<link rel="canonical" href="https://builderpro-os.com/">', '<link rel="canonical" href="https://builderpro-os.com/contractors.html">'),
+                     ('<title>BuilderPro OS. Simple software for growing contractors.</title>', '<title>BuilderPro for contractors. Simple software for growing contractors.</title>'),
+                     ('href="/app.html#pros"', 'href="/"'), ('id="home"', 'id="top"'), ('href="#home"', 'href="#top"')):
+            assert a in ctr, a
+            ctr = ctr.replace(a, b)
+        io.open(os.path.join(ROOT, 'contractors.html'), 'w', encoding='utf-8').write(ctr)
         page = io.open(market, encoding='utf-8').read()
         assert '<head>\n' in page and "BP_ANON = '__ANON__'" in page
         s = page.replace('<head>\n', '<head>\n' + FORWARD, 1).replace("BP_ANON = '__ANON__'", "BP_ANON = '%s'" % anon, 1)

@@ -358,7 +358,7 @@ if __name__ == '__main__':
     import sys
     VER = datetime.date.today().strftime('%Y%m%d') + ('-' + sys.argv[1] if len(sys.argv) > 1 else '')
     ANON = anon()
-    contractors(); how(); pricing()
+    how(); pricing()   # contractors.html is the whole contractor homepage now (tools/build-home.py)
     data = json.load(io.open(os.path.join(ROOT, 'data', 'ca-city-pages.json'), encoding='utf-8'))
     made = cities_pages(data)
     sitemap_extra(made)
