@@ -11,6 +11,10 @@
 //             BuilderPro yet (public.ca_licenses, the CSLB's list), longest licensed first. Members carry caLicense
 //             when their account is connected to a California license. many:true (the website,
 //             site/market.html) returns up to 48 licensed contractors instead of 24.
+//        facts:{ permits, homes, recent, first, last, avg, kinds:{type:count}, src:["la","marin","sdc"] }
+//             on any result with a California license that public permit records name (public.pro_facts,
+//             filled by the pro-facts function; recent = the last 3 years). No permits found: no facts key.
+//             op "pro" carries it too, with caLicense, for a member connected to their license.
 //   { op:"pro", id }            -> { ok, pro:{ ...the search fields, photos[], yelp:{rating,count,url,reviews[]},
 //                                                 builderpro:{rating,count,reviews[]} } }
 //        one listing in full. Yelp is read live when what we have is over a
@@ -218,6 +222,22 @@ async function caVerified(owners: string[]): Promise<Record<string, string>> {
   const rows: Pro[] = r && r.ok ? await r.json() : [];
   return Object.fromEntries(rows.map((x) => [String(x.user_id), String(x.lic)]));
 }
+// public permit history per California license (public.pro_facts, filled by the pro-facts function from
+// LA City, San Diego County and Marin County open data), one query for the whole answer:
+// { "123456" -> { permits, homes, recent, first, last, avg, kinds, src } }. Licenses with no permits found are left out.
+async function caFacts(lics: string[]): Promise<Record<string, Pro>> {
+  const ids = [...new Set(lics.filter((x) => /^\d{1,9}$/.test(x)))];
+  if (!ids.length) return {};
+  const r = await rest(`pro_facts?lic=in.(${ids.join(",")})&select=lic,permits,homes,recent,first_on,last_on,avg_value,kinds,src`).catch(() => null);
+  const rows: Pro[] = r && r.ok ? await r.json() : [];
+  return Object.fromEntries(rows.filter((x) => x.permits > 0).map((x) => [String(x.lic), {
+    permits: x.permits, homes: x.homes, recent: x.recent, first: x.first_on ?? "", last: x.last_on ?? "",
+    avg: x.avg_value == null ? null : Math.round(Number(x.avg_value)),
+    kinds: Object.fromEntries(Object.entries(x.kinds ?? {}).sort((a, b) => Number(b[1]) - Number(a[1])).slice(0, 6)),
+    src: Array.isArray(x.src) ? x.src : [],
+  }]));
+}
+const withFacts = <T extends Pro>(p: T, lic: string, f: Record<string, Pro>): T => (lic && f[lic] ? { ...p, facts: f[lic] } : p);
 const services = (s: string) => String(s || "").split(/[,;\n]+/).map((x) => x.trim()).filter(Boolean).slice(0, 8);
 
 /* ---------------------------------------------------------------- Yelp */
@@ -414,11 +434,12 @@ async function search(b: Pro, req: Request) {
   const stars = (p: Pro) => { const s = summary(p); return (s.builderpro?.rating ?? 0) * 2 + (s.yelp?.rating ?? 0) + (s.cover ? 0.5 : 0); };
   hits.sort((a, b) => (a.m === b.m ? 0 : a.m === "area" ? -1 : 1) || b.s - a.s || stars(b.p) - stars(a.p));
   const ver = await caVerified(hits.map(({ p }) => String(p.user_id || "")));
+  const facts = await caFacts([...Object.values(ver), ...ca.map((c) => String(c.license))]);
   // members first; then California licensed contractors who aren't on BuilderPro yet
   return json({
     ok: true,
-    pros: hits.map(({ p, m }) => ({ ...pub(p, m), caLicense: ver[String(p.user_id || "")] || "" })),
-    licensed: ca,
+    pros: hits.map(({ p, m }) => { const lic = ver[String(p.user_id || "")] || ""; return withFacts({ ...pub(p, m), caLicense: lic }, lic, facts); }),
+    licensed: ca.map((c) => withFacts(c, String(c.license), facts)),
   });
 }
 
@@ -435,7 +456,12 @@ async function one(b: Pro, req: Request) {
   ]);
   p.yelp = y; p.yelp_at = new Date().toISOString();
   const owner = String(own[0]?.user_id ?? "");
-  const ex = owner ? await extras(owner) : { calc: "", book: "", chat: "", assistant: "" };
+  const [ex, ver] = await Promise.all([
+    owner ? extras(owner) : Promise.resolve({ calc: "", book: "", chat: "", assistant: "" }),
+    owner ? caVerified([owner]) : Promise.resolve({} as Record<string, string>),
+  ]);
+  const caLic = ver[owner] || "";
+  const facts = caLic ? await caFacts([caLic]) : {};
   // the calculator page already carries the owner id in its public link (u=)
   const calc = ex.calc ? `${SITE}/embed/${calcId(String(p.trade || ""))}.html?u=${owner}&utm_source=find-a-pro` : "";
   const photos = [...(p.photos ?? []), ...(y.photos ?? [])];
@@ -444,6 +470,7 @@ async function one(b: Pro, req: Request) {
     pro: {
       ...pub(p, ""), photos,
       zips: p.zips ?? [], calc, book: ex.book, chat: ex.chat, assistant: ex.assistant,
+      ...(caLic ? { caLicense: caLic } : {}), ...(facts[caLic] ? { facts: facts[caLic] } : {}),
       builderpro: p.bp_count > 0 ? {
         rating: half(p.bp_rating), count: p.bp_count, reviews: await bpReviews(p.bp_reviews),
         cats: p.bp_cats && typeof p.bp_cats === "object" ? p.bp_cats : {}, hire: Number.isFinite(p.bp_hire) ? p.bp_hire : null,

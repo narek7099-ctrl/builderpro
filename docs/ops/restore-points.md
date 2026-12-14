@@ -681,3 +681,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-13 homeowner finder: distance + closest sort, compare up to 3, problem-phrase search, before-you-hire tips: restore to be99ec0
 - 2026-12-13 example trade photos batch 2 (plumbing, remodeling, landscaping, concrete, flooring, solar, pool, tree service, general contractor) + photo follows the searched trade: restore to 78fa916
 - 2026-12-13 photos removed; instant homepage (built-in snapshot), 10-min search cache, prefetch on hover, no footer jump: restore to c326bf3
+- 2026-12-14 match score + permit history + calmer hero + homeowner pages restyle: restore to d824842

@@ -1,0 +1,84 @@
+/* ==================================================================
+   Homeowner screens look like the website (2026-12-14, owner: "change the
+   project page to match the theme"). Same page grey, flat white cards with a
+   hairline (like the site's result cards), sentence-case section titles,
+   brand green for actions and icons instead of the app's blue. Loads last.
+   ================================================================== */
+body.bp-home { background: #EEF1F6 !important }
+body #bpSign#bpSign.hp { --hp-bg: #EEF1F6 !important; --hp-line: #E8ECF1; --hp-line2: #EEF1F5 }
+
+/* the side bar: white with a hairline, like the site's top bar */
+@media (min-width: 900px) {
+  body #bpSign#bpSign .pr-pbar { background: #FFFFFF !important; border-right: 1px solid #E8ECF1 !important; box-shadow: none !important }
+  body #bpSign#bpSign .ho-nav-a.on { background: #E8F9F4 !important; color: #0B8A69 !important; box-shadow: none !important }
+  body #bpSign#bpSign .ho-nav-a.on .ms { color: #0B8A69 !important }
+  body #bpSign#bpSign .ho-nav-a:not(.on):hover { background: #F5F7FA !important }
+}
+
+/* cards: flat, one hairline, the site's corner */
+body #bpSign#bpSign :is(.ho-card, .ho-rows, .ho-proj, .hd-hero, .hd-g, .pr-card:not(.pr-skel)) {
+  box-shadow: none !important; border: 1px solid #E8ECF1 !important; border-radius: 14px !important; background-color: #FFFFFF }
+body #bpSign#bpSign .hd-hero.has-ph { border-color: transparent !important }
+
+/* section titles read like the site's headings ("What needs doing?") */
+body #bpSign#bpSign .ho-sec-h h2 { font-size: 18px !important; font-weight: 700 !important; letter-spacing: -.015em !important; text-transform: none !important; color: #1F2125 !important }
+body #bpSign#bpSign .ho-hi h1 { letter-spacing: -.025em !important; font-weight: 700 !important }
+
+/* quick buttons: white circles with a hairline, green icons; the first one stays solid green */
+body #bpSign#bpSign .hd-act-c { box-shadow: none !important; border: 1px solid #DCE2E9; color: #0B8A69 !important }
+body #bpSign#bpSign .hd-act.pri .hd-act-c { border-color: transparent; background: #16C79A !important; color: #1F2125 !important }
+body #bpSign#bpSign .hd-act:hover .hd-act-c { background: #F5F7FA }
+body #bpSign#bpSign .hd-act.pri:hover .hd-act-c { background: #13B48B !important }
+body #bpSign#bpSign .hd-act:focus-visible .hd-act-c { outline-color: #0B8A69 }
+
+/* icon tiles: soft green, like the site's trade icons */
+body #bpSign#bpSign :is(.hd-date, .hd-g-ic, .ho-att-ic, .ho-row-ic, .hd-tip-ic, .hp-ico) { background: #E8F9F4 !important; color: #0B8A69 !important }
+body #bpSign#bpSign .hd-date b { color: #0B8A69 !important }
+body #bpSign#bpSign .hd-g.due { background: #FFFFFF !important; border-color: #BFEBDD !important }
+body #bpSign#bpSign .hd-g.due .hd-g-ic { background: #16C79A !important; color: #1F2125 !important }
+body #bpSign#bpSign .hd-g.due b { color: #1F2125 !important }
+
+/* money reads in ink (the site never colors numbers); "due" stays grey */
+body #bpSign#bpSign :is(.ho-rr, .ho-rb) b { color: #1F2125 !important }
+body #bpSign#bpSign .ho-prog > i, body #bpSign#bpSign .ho-rbar > i { background: #16C79A !important }
+
+/* the project's letter tile: the site's soft tinted tile, not a black square */
+body #bpSign#bpSign .ho-proj .pr-cover-logo:not(.has), body #bpSign#bpSign .ho-proj-h .pr-cover-logo:not(.has) { background: #E8F9F4 !important; color: #0B8A69 !important; box-shadow: none !important }
+
+/* small "Find a pro" buttons: the site's outline button */
+body #bpSign#bpSign .hd-tip-go { background: #FFFFFF !important; border: 1px solid #DCE2E9 !important; color: #1F2125 !important; font-weight: 600 !important }
+body #bpSign#bpSign .hd-tip-go:hover { background: #F5F7FA !important; border-color: #C9D2DC !important }
+body #bpSign#bpSign .hd-tip-go:focus-visible { outline-color: #0B8A69 !important }
+
+/* project card buttons and the big card's facts: green, not blue */
+body #bpSign#bpSign .ho-proj-acts button .ms, body #bpSign#bpSign .hd-h-fact > .ms, body #bpSign#bpSign .hd-hero-go { color: #0B8A69 !important }
+body #bpSign#bpSign .ho-proj-acts button.due, body #bpSign#bpSign .hd-h-fact.due { background: #16C79A !important; color: #1F2125 !important }
+body #bpSign#bpSign .ho-proj-acts button.due .ms, body #bpSign#bpSign .hd-h-fact.due > .ms { color: #1F2125 !important }
+body #bpSign#bpSign .hd-h-pill { background: #E8F9F4 !important; color: #0B8A69 !important }
+body #bpSign#bpSign .hd-h-logo:not(.has) { background: #E8F9F4 !important; color: #0B8A69 !important }
+body #bpSign#bpSign .hd-hero.has-ph :is(.hd-h-fact > .ms, .hd-hero-go, .hd-h-pill) { color: #FFFFFF !important }
+body #bpSign#bpSign .hd-hero.has-ph .hd-h-pill { background: rgba(255, 255, 255, .18) !important }
+body #bpSign#bpSign .hd-hero { background: #FFFFFF !important }
+
+/* the project's letter tile in the list: soft green, not a black square */
+body #bpSign#bpSign .ho-rl:not(:has(img)) { background: #E8F9F4 !important; color: #0B8A69 !important }
+/* trade chips, Call / Message and the phone tab bar: green icons */
+body #bpSign#bpSign :is(.pr-cat, .ho-co-a > a, .ho-co-a > button) .ms { color: #0B8A69 !important }
+body #bpSign#bpSign .hp-tabbar > button.on, body #bpSign#bpSign .hp-tabbar > button.on .ms { color: #0B8A69 !important }
+body #bpSign#bpSign .pr-pbar { background: #FFFFFF !important }
+body #bpSign#bpSign .hp-tabbar .hp-ico { background: transparent !important; color: inherit !important }
+
+/* the project page (#home=...): same flat cards and green accents */
+body #bpSign#bpSign :is(.hz-sec, .hx-mstrip) { box-shadow: none !important; border: 1px solid #E8ECF1 !important; border-radius: 14px !important }
+body #bpSign#bpSign .hx-act:not(.pri) { box-shadow: none !important; border: 1px solid #E8ECF1 !important; color: #1F2125 !important }
+body #bpSign#bpSign .hx-act:not(.pri) .ms { color: #0B8A69 !important }
+body #bpSign#bpSign .hx-act:not(.pri) .hx-al { color: #1F2125 !important }
+body #bpSign#bpSign .hx-act > em { background: #16C79A !important; color: #1F2125 !important }
+body #bpSign#bpSign :is(.hp-pill.live, .hz-pill) { background: #E8F9F4 !important; color: #0B8A69 !important }
+body #bpSign#bpSign :is(.hp-pill.live, .hz-pill) > i { background: #16C79A !important; color: #16C79A !important; box-shadow: none !important }
+body #bpSign#bpSign .hz-ph:is(.late, .now) .hz-dot { background: #16C79A !important; border-color: #16C79A !important }
+@media (min-width: 900px) {
+  body #bpSign#bpSign .hp-side { background: #FFFFFF !important; border-right: 1px solid #E8ECF1 !important }
+  body #bpSign#bpSign .hp-nav button.on { background: #E8F9F4 !important; color: #0B8A69 !important; box-shadow: none !important }
+  body #bpSign#bpSign .hp-nav button.on .ms { color: #0B8A69 !important }
+}
