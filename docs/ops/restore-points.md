@@ -683,3 +683,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-13 photos removed; instant homepage (built-in snapshot), 10-min search cache, prefetch on hover, no footer jump: restore to c326bf3
 - 2026-12-14 match score + permit history + calmer hero + homeowner pages restyle: restore to d824842
 - 2026-12-14 AI match in top bar, step-by-step match, open hero, contractors cube hero: restore to 46b52db
+- 2026-12-14 contractors.html is the whole old contractor site: restore to e65d45e
