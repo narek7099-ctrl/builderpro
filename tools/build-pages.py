@@ -111,8 +111,8 @@ def page(path, title, desc, body, kind='visit', q='', near='', graph=None, nav='
     head.append('</head>')
     pro_side = nav in ('pros', 'how', 'price')
     links = ([('/', 'Find a pro', 'find'), ('/contractors.html', 'For contractors', 'pros'), ('/contractors-how-it-works.html', 'How it works', 'how'), ('/contractors-pricing.html', 'Pricing', 'price')]
-             if pro_side else [('/', 'Find a pro', 'find'), ('/ca/', 'Pros by city', 'city'), ('/?view=saved', 'Saved pros', 'saved')])
-    navh = ''.join('<a class="tl%s" href="%s"%s>%s</a>' % (' on' if k == nav else '', h, ' data-t="pro_cta"' if k in ('pros', 'how', 'price') else '', t) for h, t, k in links)
+             if pro_side else [('/', 'Find a pro', 'find'), ('/?match=1', 'AI match', 'ai'), ('/ca/', 'Pros by city', 'city'), ('/?view=saved', 'Saved pros', 'saved')])
+    navh = ''.join('<a class="tl%s%s" href="%s"%s>%s%s</a>' % (' on' if k == nav else '', ' ai' if k == 'ai' else '', h, ' data-t="pro_cta"' if k in ('pros', 'how', 'price') else '', '<span class="ms">auto_awesome</span>' if k == 'ai' else '', t) for h, t, k in links)
     right = ('<a class="tl hm" href="/app.html">Log in</a><a class="btn mint sm" href="/signup.html?utm_source=contractors-%s" data-t="pro_signup_click">Get your free listing</a>' % nav
              if pro_side else '<a class="tl hm" href="/contractors.html" data-t="pro_cta">For contractors</a><a class="btn mint sm" href="/">Search pros</a>')
     top = ('<header class="top"><div class="wrap top-in"><a class="brand" href="/"><img src="/assets/brand/logo-mark-64.png" alt="" width="28" height="28"><b>BuilderPro</b></a>'
@@ -147,11 +147,22 @@ def contractors():
         ('What happens when someone asks me for a quote?', 'Their name, phone, the job and the details land in your BuilderPro Contacts as a new lead, and you get a notification. Call or text them back from the app.'),
         ('Can I cancel?', 'Yes. No contracts and no setup fee. Paid plans start with 14 days free, and you can go back to the Free plan any time.'),
     ]
-    body = ('<section class="hero"><div class="wrap"><span class="kick"><span class="ms">construction</span>For contractors</span>'
+    body = ('<section class="hero hero2"><div class="wrap h2g"><div class="h2t"><span class="kick"><span class="ms">construction</span>For contractors</span>'
             '<h1>Homeowners near you are searching. Get found, win the job, get paid.</h1>'
             '<p class="lead">BuilderPro is where California homeowners look up licensed contractors, plus simple software that answers your phone, sends your estimates and collects your payments.</p>'
             '<div class="acts"><a class="btn mint" href="%s" data-t="pro_signup_click">Get your free listing</a><a class="btn line" href="/contractors-how-it-works.html" data-t="pro_cta">How it works</a></div>'
-            '<p class="fine">Free forever for the listing. Paid plans from $49 a month, 14 days free.</p></div></section>' % signup)
+            '<p class="fine">Free forever for the listing. Paid plans from $49 a month, 14 days free.</p></div>'
+            # the cube from the contractor homepage (preview.html): an intro clip that plays once, then a loop
+            '<div class="stage" aria-hidden="true"><video class="sv" id="cvIntro" muted playsinline preload="auto" src="/assets/site/hero-intro.mp4?v=20261113c"></video>'
+            '<video class="sv" id="cvLoop" muted playsinline loop preload="auto" src="/assets/site/hero-loop.mp4?v=20261113d"></video></div>'
+            '<script>(function(){var a=document.getElementById("cvIntro"),b=document.getElementById("cvLoop");if(!a||!b)return;'
+            'var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;function on(v){a.classList.toggle("on",v===a);b.classList.toggle("on",v===b)}'
+            'function p(v){var r=v.play();if(r&&r.catch)r.catch(function(){})}'
+            'if(rm){b.removeAttribute("loop");b.addEventListener("loadeddata",function(){on(b)},{once:true});return}'
+            'a.addEventListener("loadeddata",function(){if(!b.classList.contains("on"))on(a)});'
+            'a.addEventListener("ended",function(){var g=function(){b.removeEventListener("playing",g);on(b)};b.addEventListener("playing",g);p(b);setTimeout(g,700)});'
+            'a.addEventListener("error",function(){on(b);p(b)});p(a)})();</script>'
+            '</div></section>' % signup)
     body += ('<section class="sec"><div class="wrap"><h2>Why contractors list on BuilderPro</h2><p class="sub">Built for the owner who still answers the phone.</p><div class="grid3">'
              '<div class="card"><span class="ic"><span class="ms">money_off</span></span><h3>No pay-per-lead</h3><p>Calls and quote requests from your listing are free. We don\'t sell the same lead to five contractors.</p></div>'
              '<div class="card"><span class="ic"><span class="ms">person_off</span></span><h3>No sign-up wall for homeowners</h3><p>Homeowners call you or ask for a quote with just a name and number. Fewer hoops means more of them reach you.</p></div>'

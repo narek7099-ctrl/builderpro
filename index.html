@@ -107,6 +107,8 @@ body.rs .top,body.pfv .top{background:var(--card);box-shadow:0 1px 0 var(--line2
 .tl.pri{background:var(--mint);color:var(--ink);font-weight:650;padding:0 18px;margin-left:6px}
 .tl.pri:hover{filter:brightness(.97)}
 .tl .ms{font-size:21px}
+.tl.ai{color:var(--ink)}
+.tl.ai .ms{color:var(--mint-d);font-size:19px}
 .tl .su-i{display:none}
 .av{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--mint-s);color:var(--mint-d);font-size:13.5px;font-weight:700;margin-left:6px}
 .av:hover{box-shadow:0 0 0 4px rgba(22,199,154,.16)}
@@ -546,9 +548,12 @@ body.cmpon main{padding-bottom:96px}
 /* ---------- smaller screens ---------- */
 /* ---------- the homepage, 2026-12-12 (owner: "use all the design features we can find, and think what will make
    homeowners use this"): a hero that starts from the job, a license check, how it works, and why we're not a lead site */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:28px;align-items:center;margin-top:18px;padding:36px 36px 34px;border-radius:16px;border:1px solid var(--line2);background:#fff}
+.hero{display:block;margin-top:14px;padding:26px 2px 6px}
 .eyebrow{display:block;margin:0 0 12px;font-size:12.5px;font-weight:650;color:var(--mint-d);letter-spacing:.06em;text-transform:uppercase}
-.hero h1{margin:0;font-family:var(--sans);font-size:40px;line-height:1.08;letter-spacing:-.028em;font-weight:700;text-wrap:balance;color:var(--ink)}
+.hero h1{margin:0;font-family:var(--sans);font-size:44px;line-height:1.06;letter-spacing:-.032em;font-weight:700;text-wrap:balance;color:var(--ink)}
+.hero-facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:22px 0 0;padding:0;list-style:none;font-size:13.5px;font-weight:550;color:var(--ink2)}
+.hero-facts li{display:inline-flex;align-items:center;gap:5px}
+.hero-facts .ms{font-size:16px;color:var(--mint-d);font-variation-settings:'opsz' 20,'wght' 600}
 .lede{margin:14px 0 0;max-width:48ch;font-size:16.5px;line-height:1.55;color:var(--ink2);text-wrap:pretty}
 .hero .sq{margin:18px 0 0}
 .hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
@@ -566,8 +571,7 @@ body.cmpon main{padding-bottom:96px}
 .hero-card dt{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--ink)}
 .hero-card dt .ms{font-size:18px;color:var(--mint-d)}
 .hc-src{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--mut)}
-.hero.enter .hero-tx>*,.hero.enter .hero-card{animation:rise .45s var(--ease) both}
-.hero.enter .hero-card{animation-delay:.08s}
+.hero.enter .hero-tx>*{animation:rise .45s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 .jobs-s{margin-top:26px}
 .jobs-s h2,.rhd h2,.hsec h2,.grp h2,.lc h2{font-family:var(--disp);letter-spacing:-.025em}
@@ -623,6 +627,30 @@ body.cmpon main{padding-bottom:96px}
 .mq-t:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(22,199,154,.15)}
 .mq-err:empty{display:none}
 .mq-err{font-size:14px;font-weight:600;color:#9A3412}
+.mq-pr{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;color:var(--mut)}
+.mq-pr i{flex:1;height:4px;border-radius:4px;background:var(--line2);overflow:hidden}
+.mq-pr b{display:block;height:100%;border-radius:4px;background:var(--mint);transition:width .3s var(--ease)}
+.mq-s{display:none}
+.mq-s.on{display:block;animation:rise .3s var(--ease) both}
+.mq .mq-s legend{font-size:21px;letter-spacing:-.02em;margin-bottom:12px}
+.mq-h{margin:-4px 0 12px;font-size:14px;color:var(--mut)}
+.mq-dl{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:14px;font-weight:600;color:var(--ink2)}
+.mq-dl .ms{font-size:18px;color:var(--mint-d)}
+.mq .mq-desc{height:auto;min-height:92px;margin-top:0;padding:12px 14px;line-height:1.45;resize:vertical}
+.mq-or{display:flex;align-items:center;gap:10px;margin:16px 0 10px;font-size:12.5px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.mq-or::before,.mq-or::after{content:"";flex:1;height:1px;background:var(--line2)}
+.mq .mq-zip{margin-top:0;max-width:260px}
+.mq-ai{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:10px;background:var(--mint-s);font-size:13.5px;color:var(--ink2)}
+.mq-ai[hidden]{display:none}
+.mq-ai .ms{font-size:18px;color:var(--mint-d)}
+.mq-nav{display:flex;justify-content:space-between;gap:10px;padding-top:4px}
+.mq-nav .btn{min-width:120px}
+.mq-nav #mqNext{margin-left:auto}
+.mq-nav .btn[hidden]{display:none}
+.mq-nav .btn .ms{font-size:18px}
+.mq-nav .spin{width:16px;height:16px;border:2px solid rgba(31,33,37,.25);border-top-color:var(--ink);border-radius:50%;animation:spin .7s linear infinite}
+.mbar2-ai{display:flex;align-items:center;gap:5px;margin-top:2px}
+.mbar2-ai .ms{font-size:16px;color:var(--mint-d)}
 .mhow p{margin:0 0 12px;font-size:14.5px;color:var(--ink2)}
 .mhow ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:12px}
 .mhow li{display:flex;gap:12px;align-items:flex-start}
@@ -791,10 +819,13 @@ a.linkb:hover{text-decoration:underline}
   body.hm.rs main{padding-bottom:84px}
 }
 @media (max-width:640px){
-  .hero{padding:24px 18px 20px;border-radius:14px}
-  .hero h1{font-size:30px}
+  .hero{padding:14px 0 4px}
+  .hero h1{font-size:31px}
+  .hero-facts{margin-top:14px;gap:4px 14px;font-size:13px}
   .lede{font-size:15.5px;margin-top:10px}
-  .hero-acts{display:none}
+  .hero-acts{margin-top:12px}
+  .hero-acts .btn.ghost{display:none}
+  .hero-acts .btn.ink{flex:1;height:48px}
   .jobs-s{margin-top:22px}
   .jobs-s h2{font-size:19px}
   .jobs{grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:40%;overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none}
@@ -975,7 +1006,7 @@ IDEAS = IDEAS.concat([['no hot water', 'plumbing'], ['clogged drain', 'plumbing'
   ['breaker keeps tripping', 'electrical'], ['outlet not working', 'electrical'], ['tree removal', 'park'], ['broken window', 'sensor_window'], ['cracked driveway', 'foundation'], ['fence repair', 'fence']]);
 /* what people type when something's wrong -> the trade that fixes it ("no hot water" -> plumbing) */
 var PROBS = [
-  [/roof.*leak|leak.*(roof|ceiling)|ceiling.*(stain|leak|drip)|shingle|missing tile/, 'roofing'],
+  [/roof.*leak|leak.*(roof|ceiling)|ceiling.*(stain|leak|drip)|(stain|drip|water|leak).*ceiling|after (the |it )?rain|when it rains|shingle|missing tile/, 'roofing'],
   [/hot water|water heater|clog|drain|toilet|faucet|sink|pipe|sewer|disposal|water pressure|slab leak|leak.*(under|toilet|shower)/, 'plumbing'],
   [/breaker|tripp|outlet|no power|power (is )?out|flicker|spark|wiring|light switch|ev charger|panel upgrade/, 'electrical'],
   [/not cooling|not heating|no heat\b|no (ac|a\/c)\b|\b(ac|a\/c|air con\w*|heater|furnace|heat pump|thermostat)\b.*\b(not|isn|won|broke|stopp|leak|noise|making|blowing)/, 'hvac'],
@@ -1117,7 +1148,8 @@ function drawTop() {
     else mid = searchBox('ts', 'hd');
   }
   /* no Sign up button: nobody needs an account here (log in is only for people who made one) */
-  var right = '<a class="tl' + (mid ? ' hide-m' : '') + '" href="/contractors.html" data-t="pro_cta">For contractors</a>'
+  var right = '<button type="button" class="tl ai" onclick="BPM.match()" aria-label="AI match: find the best pro for your job"><span class="ms">auto_awesome</span><span class="hide-m">AI match</span></button>'
+    + '<a class="tl' + (mid ? ' hide-m' : '') + '" href="/contractors.html" data-t="pro_cta">For contractors</a>'
     + (S.saved.length ? '<button type="button" class="tl saved-n" onclick="BPM.saved()" aria-label="Saved pros (' + S.saved.length + ')"><span class="ms">favorite</span><span class="hide-m">Saved</span><i>' + S.saved.length + '</i></button>' : '');
   if (S.session) right += '<button type="button" class="av" onclick="BPM.menu(event)" aria-haspopup="menu" aria-expanded="' + !!S.menu + '" aria-label="Your account">' + esc(initials(meta().full_name || (S.session.user.email || '?'))) + '</button>';
   else right += '<button type="button" class="tl" onclick="BPM.auth(\'in\')" aria-label="Log in"><span class="ms su-i" style="display:inline-block">person</span><span class="hide-m">Log in</span></button>';
@@ -1213,11 +1245,11 @@ function homeHead() {
     + '<h1 id="heroH">Find a contractor you can trust</h1>'
     + '<p class="lede">Check any pro\'s license, insurance and permit history before you call. No account needed, and your number is never sold.</p>'
     + (narrow() ? searchBox('hs', 'big') : '')
-    + '<div class="hero-acts"><button type="button" class="btn ink" onclick="BPM.match()"><span class="ms">checklist</span>Find my best match</button><button type="button" class="btn ghost" onclick="BPM.toCheck()"><span class="ms">verified_user</span>Check a license</button></div></div>'
-    + '<aside class="hero-card" aria-label="What you see for every pro"><p class="hc-top">On every profile</p><dl>'
-    + [['badge', 'License status'], ['health_and_safety', 'Workers\' comp'], ['shield', 'Contractor bond'], ['description', 'Permit history'], ['reviews', 'Homeowner reviews']]
-        .map(function (x) { return '<div class="hf"><dt><span class="ms">' + x[0] + '</span>' + x[1] + '</dt></div>'; }).join('')
-    + '</dl><p class="hc-src">From California\'s license board and city and county permit records</p></aside>'
+    + '<div class="hero-acts"><button type="button" class="btn ink" onclick="BPM.match()"><span class="ms">auto_awesome</span>Find my best match</button><button type="button" class="btn ghost" onclick="BPM.toCheck()"><span class="ms">verified_user</span>Check a license</button></div>'
+    + '<ul class="hero-facts" aria-label="On every profile">'
+    + [['License status'], ['Workers\' comp'], ['Contractor bond'], ['Permit history'], ['Homeowner reviews']]
+        .map(function (x) { return '<li><span class="ms">check</span>' + x[0] + '</li>'; }).join('')
+    + '</ul></div>'
     + '</section>'
     + '<section class="jobs-s' + en + '" aria-labelledby="jobsH"><h2 id="jobsH">What needs doing?</h2><div class="jobs">' + jobs + '</div></section>';
 }
@@ -1488,51 +1520,127 @@ function matchBar() {
   if (matchOn()) {
     var A = S.ans, lab = function (list, v) { var x = list.filter(function (y) { return y[0] === v; })[0]; return x ? x[1] : ''; };
     var bits = [title(A.q || 'Any pro'), lab(MQ.size, A.size), lab(MQ.when, A.when)].filter(Boolean);
-    return '<div class="mbar2"><div><b>Ranked for your job</b><span>' + esc(bits.join(' · ')) + '</span></div>'
+    return '<div class="mbar2"><div><b>Ranked for your job</b><span>' + esc(bits.join(' · ')) + '</span>'
+      + (A.ai && A.ai.trim() ? '<span class="mbar2-ai"><span class="ms">auto_awesome</span>AI read your job as: ' + esc(A.ai) + '</span>' : '') + '</div>'
       + '<div class="mbar2-a"><button type="button" class="linkb" onclick="BPM.matchHow()">How scores work</button><button type="button" class="btn line sm" onclick="BPM.match()">Edit answers</button></div></div>';
   }
   if (S.home || !(S.res || []).length) return '';
-  return '<div class="mbar2 ask"><div><b>Not sure who to call?</b><span>Answer 4 quick questions and we\'ll score these pros from 1 to 10 for your job, using public records.</span></div>'
-    + '<div class="mbar2-a"><button type="button" class="btn mint sm" onclick="BPM.match()"><span class="ms">checklist</span>Find my best match</button></div></div>';
+  return '<div class="mbar2 ask"><div><b>Not sure who to call?</b><span>Tell us about the job and we\'ll score these pros from 1 to 10 for it, using public records.</span></div>'
+    + '<div class="mbar2-a"><button type="button" class="btn mint sm" onclick="BPM.match()"><span class="ms">auto_awesome</span>AI match</button></div></div>';
 }
+/* one question per screen. Step 1 takes the job in the homeowner's own words: Claude reads it (pros op
+   match_ai) and fills in the trade, size, timing and what likely matters, which they can change on the next steps.
+   No AI (no key, over the daily limit, offline): the word list (probTrade) picks the trade instead. */
+var MS = { step: 1, ai: null, aiText: '', busy: false };
+var MSTEPS = 5;
 BPM.match = function () {
   var A = S.ans || {}, q = S.q || A.q || '', zip = S.near || A.near || '';
+  MS.step = 1; MS.busy = false; MS.ai = A.ai ? { summary: A.ai, q: A.q } : null; MS.aiText = A.desc || '';
   var ch = function (name, list, cur, multi) {
-    return '<div class="mq-o" role="group">' + list.map(function (o) {
+    return '<div class="mq-o" role="' + (multi ? 'group' : 'radiogroup') + '">' + list.map(function (o) {
       var on = multi ? (cur || []).indexOf(o[0]) >= 0 : cur === o[0];
       return '<label class="mq-c' + (on ? ' on' : '') + '"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + name + '" value="' + esc(o[0]) + '"' + (on ? ' checked' : '') + '>'
         + (multi ? '<span class="ms">' + o[2] + '</span>' : '') + '<span><b>' + esc(o[1]) + '</b>' + (!multi && o[2] ? '<small>' + esc(o[2]) + '</small>' : '') + '</span></label>';
     }).join('') + '</div>';
   };
-  var jobs = JOBS.map(function (j) { return [j[0], j[1]]; });
-  var body = '<form class="mq" onsubmit="event.preventDefault();BPM.matchGo(this)" novalidate>'
-    + '<p class="mq-lede">We\'ll score every pro near you from 1 to 10 for your job. Only public facts go in: their state license, insurance and bond, the permits they\'ve pulled, how close they are and homeowner reviews.</p>'
-    + '<fieldset><legend><span class="n">1</span>What needs doing?</legend><div class="mq-o jobs-o" role="group">' + jobs.map(function (j) { var on = q.toLowerCase() === j[0]; return '<label class="mq-c' + (on ? ' on' : '') + '"><input type="radio" name="job" value="' + esc(j[0]) + '"' + (on ? ' checked' : '') + '><span><b>' + esc(j[1]) + '</b></span></label>'; }).join('') + '</div>'
-    + '<input class="mq-t" name="q" placeholder="Or type it, like &quot;no hot water&quot;" value="' + esc(jobs.some(function (j) { return j[0] === q.toLowerCase(); }) ? '' : q) + '" autocomplete="off"></fieldset>'
-    + '<fieldset><legend><span class="n">2</span>Where is the job?</legend><input class="mq-t" name="near" inputmode="numeric" placeholder="ZIP code" value="' + esc(zip) + '" autocomplete="postal-code"></fieldset>'
-    + '<fieldset><legend><span class="n">3</span>How big is it?</legend>' + ch('size', MQ.size, A.size || '') + '</fieldset>'
-    + '<fieldset><legend><span class="n">4</span>How soon?</legend>' + ch('when', MQ.when, A.when || 'month') + '</fieldset>'
-    + '<fieldset><legend><span class="n">5</span>What matters most? <small>Pick up to 2</small></legend>' + ch('want', MQ.want, A.want || [], true) + '</fieldset>'
+  var jobs = JOBS.map(function (j) { return [j[0], j[1]]; }), picked = jobs.some(function (j) { return j[0] === q.toLowerCase(); });
+  var body = '<form class="mq" onsubmit="event.preventDefault();BPM.mStep(1)" novalidate>'
+    + '<div class="mq-pr"><span id="mqN">Step 1 of ' + MSTEPS + '</span><i><b id="mqBar" style="width:' + (100 / MSTEPS) + '%"></b></i></div>'
+    + '<div class="mq-ai" id="mqAi" hidden></div>'
+    + '<fieldset class="mq-s on" data-s="1"><legend>What needs doing?</legend>'
+    + '<label class="mq-dl" for="mqDesc"><span class="ms">auto_awesome</span>Describe it in your own words and AI will fill in the rest</label>'
+    + '<textarea class="mq-t mq-desc" id="mqDesc" name="desc" rows="3" maxlength="600" placeholder="Like: water stain on the bedroom ceiling after the rain">' + esc(A.desc || (!picked ? q : '')) + '</textarea>'
+    + '<p class="mq-or"><span>or pick one</span></p>'
+    + '<div class="mq-o jobs-o" role="radiogroup">' + jobs.map(function (j) { var on = !A.desc && q.toLowerCase() === j[0]; return '<label class="mq-c' + (on ? ' on' : '') + '"><input type="radio" name="job" value="' + esc(j[0]) + '"' + (on ? ' checked' : '') + '><span><b>' + esc(j[1]) + '</b></span></label>'; }).join('') + '</div>'
+    + '<input type="hidden" name="q" value=""></fieldset>'
+    + '<fieldset class="mq-s" data-s="2"><legend>Where is the job?</legend><p class="mq-h">We\'ll measure distance from here. Your address isn\'t needed.</p><input class="mq-t mq-zip" name="near" inputmode="numeric" placeholder="ZIP code or city" value="' + esc(zip) + '" autocomplete="postal-code"></fieldset>'
+    + '<fieldset class="mq-s" data-s="3"><legend>How big is it?</legend>' + ch('size', MQ.size, A.size || '') + '</fieldset>'
+    + '<fieldset class="mq-s" data-s="4"><legend>How soon do you need it?</legend>' + ch('when', MQ.when, A.when || '') + '</fieldset>'
+    + '<fieldset class="mq-s" data-s="5"><legend>What matters most? <small>Pick up to 2</small></legend>' + ch('want', MQ.want, A.want || [], true) + '</fieldset>'
     + '<div class="mq-err" id="mqErr" role="alert"></div>'
-    + '<button type="submit" class="btn mint wide">Show my matches</button></form>';
-  openDlg('Find your best match', body, { cls: 'wide mqd', focus: '.dlg-x' });
+    + '<div class="mq-nav"><button type="button" class="btn line" id="mqBack" onclick="BPM.mStep(-1)" hidden><span class="ms">arrow_back</span>Back</button>'
+    + '<button type="submit" class="btn mint" id="mqNext">Next<span class="ms">arrow_forward</span></button></div></form>';
+  openDlg('Find your best match', body, { cls: 'wide mqd', focus: '#mqDesc' });
+  T('filter', { q: 'match:open' });
   var f = document.querySelector('.mq');
   f.addEventListener('change', function (e) {
     var t = e.target; if (!t || !t.name) return;
     if (t.name === 'want') { var on = f.querySelectorAll('input[name=want]:checked'); if (on.length > 2) t.checked = false; }
-    if (t.name === 'job' && t.checked) f.elements.q.value = '';
+    if (t.name === 'job' && t.checked) { f.elements.desc.value = ''; MS.ai = null; }
     f.querySelectorAll('.mq-c').forEach(function (l) { l.classList.toggle('on', l.querySelector('input').checked); });
+    /* a single choice is the whole answer: move on by itself */
+    if (t.type === 'radio' && t.checked) setTimeout(function () { BPM.mStep(1); }, 220);
   });
-  f.elements.q.addEventListener('input', function () { if (this.value) f.querySelectorAll('input[name=job]').forEach(function (r) { r.checked = false; r.parentNode.classList.remove('on'); }); });
+  f.elements.desc.addEventListener('input', function () { if (this.value) f.querySelectorAll('input[name=job]').forEach(function (r) { r.checked = false; r.parentNode.classList.remove('on'); }); });
+  f.elements.desc.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); BPM.mStep(1); } });
+  mShow();
+};
+function mShow() {
+  var f = document.querySelector('.mq'); if (!f) return;
+  f.querySelectorAll('.mq-s').forEach(function (x) { x.classList.toggle('on', +x.getAttribute('data-s') === MS.step); });
+  $('mqN').textContent = 'Step ' + MS.step + ' of ' + MSTEPS;
+  $('mqBar').style.width = (MS.step / MSTEPS * 100) + '%';
+  $('mqBack').hidden = MS.step === 1;
+  var nx = $('mqNext');
+  nx.disabled = MS.busy;
+  nx.innerHTML = MS.busy ? '<span class="spin"></span>Reading your job' : MS.step === MSTEPS ? 'Show my matches' : 'Next<span class="ms">arrow_forward</span>';
+  var ai = $('mqAi');
+  ai.hidden = !(MS.ai && MS.step > 1);
+  if (MS.ai) ai.innerHTML = '<span class="ms">auto_awesome</span><span>AI read your job as <b>' + esc(title(MS.ai.q)) + '</b>' + (MS.ai.summary ? ': ' + esc(MS.ai.summary) : '') + '. Change anything below.</span>';
+  $('mqErr').textContent = '';
+  var sc = f.querySelector('.mq-s.on'), foc = MS.step > 1 && sc && (sc.querySelector('input:checked') || sc.querySelector('input'));
+  if (foc) try { foc.focus({ preventScroll: true }); } catch (e) {}
+}
+function mPick(f, name, val) {
+  f.querySelectorAll('input[name=' + name + ']').forEach(function (x) { x.checked = Array.isArray(val) ? val.indexOf(x.value) >= 0 : x.value === val; });
+  f.querySelectorAll('.mq-c').forEach(function (l) { l.classList.toggle('on', l.querySelector('input').checked); });
+}
+BPM.mStep = function (d) {
+  var f = document.querySelector('.mq'); if (!f || MS.busy) return;
+  var v = function (n) { var x = f.querySelector('input[name=' + n + ']:checked'); return x ? x.value : ''; };
+  var err = function (t) { $('mqErr').textContent = t; };
+  if (d < 0) { MS.step = Math.max(1, MS.step - 1); mShow(); return; }
+  if (MS.step === 1) {
+    var desc = (f.elements.desc.value || '').trim();
+    if (!desc && !v('job')) return err('Describe the job, or pick one.');
+    if (!desc) { f.elements.q.value = v('job'); MS.ai = null; MS.step = 2; mShow(); return; }
+    if (MS.ai && MS.aiText === desc) { MS.step = 2; mShow(); return; }
+    MS.busy = true; mShow();
+    var done = function (r) {
+      MS.busy = false; MS.aiText = desc;
+      if (r && r.ok && r.q) {
+        MS.ai = { q: r.q, summary: r.summary || '' };
+        f.elements.q.value = r.q;
+        if (r.size) mPick(f, 'size', r.size);
+        if (r.when) mPick(f, 'when', r.when);
+        if (r.want && r.want.length) mPick(f, 'want', r.want);
+        T('filter', { q: 'match:ai:' + r.q });
+      } else {
+        MS.ai = null;
+        var pt = probTrade(desc) || (desc.split(/\s+/).length <= 3 ? desc.slice(0, 40) : '');
+        T('filter', { q: 'match:ai-off' });
+        if (!pt) { if (document.querySelector('.mq')) { mShow(); err('Pick the closest one below, so we search the right pros.'); } return; }
+        f.elements.q.value = pt;
+      }
+      if (document.querySelector('.mq')) { MS.step = 2; mShow(); }
+    };
+    fetch(FN + 'pros', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: BP_ANON, Authorization: 'Bearer ' + BP_ANON }, body: JSON.stringify({ op: 'match_ai', text: desc }), signal: AbortSignal.timeout ? AbortSignal.timeout(25000) : undefined })
+      .then(function (r) { return r.json(); }).then(done).catch(function () { done(null); });
+    return;
+  }
+  if (MS.step === 2 && !(f.elements.near.value || '').trim()) return err('Add the ZIP code or city where the job is.');
+  if (MS.step < MSTEPS) { MS.step++; mShow(); return; }
+  BPM.matchGo(f);
 };
 BPM.matchGo = function (f) {
   var v = function (n) { var x = f.querySelector('input[name=' + n + ']:checked'); return x ? x.value : ''; };
   var q = (f.elements.q.value || '').trim().slice(0, 80) || v('job'), near = (f.elements.near.value || '').trim().slice(0, 60);
+  var desc = (f.elements.desc && f.elements.desc.value || '').trim().slice(0, 600);
   var err = function (t) { $('mqErr').textContent = t; };
-  if (!q) return err('Pick what needs doing, or type it.');
-  if (!near) return err('Add the ZIP code where the job is.');
+  if (!q) { MS.step = 1; mShow(); return err('Describe the job, or pick one.'); }
+  if (!near) { MS.step = 2; mShow(); return err('Add the ZIP code or city where the job is.'); }
   var want = [].slice.call(f.querySelectorAll('input[name=want]:checked')).map(function (x) { return x.value; }).slice(0, 2);
-  S.ans = { q: q, near: near, size: v('size'), when: v('when'), want: want };
+  S.ans = { q: q, near: near, size: v('size'), when: v('when'), want: want, desc: desc, ai: MS.ai && MS.ai.q === q ? MS.ai.summary || ' ' : '' };
   try { sessionStorage.setItem('bpm_ans', JSON.stringify(S.ans)); } catch (e) {}
   T('filter', { q: 'match:' + [v('size') || '-', v('when') || '-'].concat(want).join(',') });
   S.sort = 'match'; S.tab = 'all'; S.f = {}; S.shown = 12; closeDlg(true);
@@ -2362,7 +2470,9 @@ function route(fresh) {
 parse(); document.body.classList.toggle('rs', S.view === 'results' && !S.id); document.body.classList.toggle('hm', S.home && !S.id); drawTop();
 try { if (!sessionStorage.getItem('bpm_seen')) { sessionStorage.setItem('bpm_seen', '1'); T('visit', {}); } } catch (e) { T('visit', {}); }
 var boot = sb ? Promise.resolve(sb.auth.getSession()).then(function (r) { S.session = r && r.data && r.data.session || null; return loadSaved(); }).catch(function () {}) : Promise.resolve();
-boot.then(function () { route(false); });
+var wantMatch = /[?&]match=1\b/.test(location.search);
+if (wantMatch) try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]match=1\b/, '').replace(/^&/, '?') + location.hash); } catch (e) {}
+boot.then(function () { route(false); if (wantMatch) BPM.match(); });
 if (sb) sb.auth.onAuthStateChange(function (ev, s) { if (ev === 'SIGNED_OUT') { S.session = null; S.saved = localSaved(); drawTop(); } else if (ev === 'TOKEN_REFRESHED' && s) S.session = s; });
 })();
 </script>
