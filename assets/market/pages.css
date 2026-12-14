@@ -189,3 +189,19 @@ footer.ft{margin-top:56px;background:var(--card);border-top:1px solid var(--line
   .sq button{order:2}
   .step{grid-template-columns:1fr;gap:10px}
 }
+
+/* ---------- the contractors-site feel (contractors.html), the same as the search: General Sans,
+   a floating glass top bar, the mint pill button and soft glass cards ---------- */
+:root{--blue:#087458;--blue-s:#E3F6EF;--disp:'General Sans',"Inter Tight",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--glide:cubic-bezier(.16,1,.3,1)}
+body{background:#EEF1F6 radial-gradient(70% 55% at 85% 10%,rgba(22,199,154,.07),transparent 60%) fixed}
+h1,h2,h3,.brand b{font-family:var(--disp)}
+.hero h1{font-weight:600;letter-spacing:-.045em}
+.sec h2,.band h2{font-weight:600}
+.top{background:linear-gradient(rgba(238,241,246,.92),rgba(238,241,246,.62));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:none;padding:10px 12px 0}
+.top .top-in{height:58px;max-width:1120px;padding:0 10px 0 18px;border-radius:999px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border:1px solid rgba(22,25,29,.07);box-shadow:0 10px 40px rgba(22,25,29,.08)}
+.tl{font-weight:500}
+.btn.mint{background:linear-gradient(180deg,#2BD6AA,#13BB8F);color:#0E2A22;box-shadow:0 10px 22px -10px rgba(19,187,143,.7),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .45s var(--glide),box-shadow .45s var(--glide)}
+.btn.mint:hover{filter:none;transform:translateY(-1px)}
+.card,.band,.step,.plan,.addon,.res{background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.74));border-color:rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(22,25,29,.04),0 16px 36px -22px rgba(22,25,29,.24)}
+.card,.step,.plan,.res{border-radius:18px}
+@media (max-width:640px){.top{padding:8px 8px 0}.top .top-in{height:54px;padding:0 6px 0 12px}.top .btn{margin-left:auto}}

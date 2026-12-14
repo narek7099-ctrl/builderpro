@@ -684,3 +684,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-14 match score + permit history + calmer hero + homeowner pages restyle: restore to d824842
 - 2026-12-14 AI match in top bar, step-by-step match, open hero, contractors cube hero: restore to 46b52db
 - 2026-12-14 contractors.html is the whole old contractor site: restore to e65d45e
+- 2026-12-14 find-a-pro restyle (contractors-site feel, mint contractors site, new dashboard shots): restore to 400ef34
