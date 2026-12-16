@@ -961,112 +961,236 @@ body{background:#EEF1F6 radial-gradient(70% 55% at 85% 10%,rgba(22,199,154,.07),
 .btn:active,.chip:active,.tl:active,.job:active,.sq-go:active{transform:scale(.97) !important;transition-duration:.12s}
 .chip:hover{transform:translateY(-1px)}
 .tab{transition:color .25s,border-color .35s var(--glide)}
-/* ---------- results, redesigned (2026-12-16): a trade bar with icons, a clean header, big cards ---------- */
-:root{--bar:70px}
-.tabs-bar{background:rgba(238,241,246,.9);-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px)}
-.t1{--ta:#E3F2F0;--tc:#1E6F66}
+/* ---------- results v2 (2026-12-16, owner: rows beside the map, a grid without the map, less going on,
+   the website's colors). Palette from contractors.html: frosted mint and sea-glass light, emerald, ink. ---------- */
+:root{--bar:66px;--em:#0B8A69;--sea:#1F7F7C;--ink0:#15181C;--frost:rgba(255,255,255,.78)}
+body{background:#ECF1F2 radial-gradient(60% 45% at 8% 0%,rgba(22,199,154,.10),transparent 62%) fixed,radial-gradient(55% 50% at 100% 18%,rgba(70,170,190,.09),transparent 60%) fixed}
+.t0{--ta:#DCF3EA;--tc:#0B7A5E}.t1{--ta:#DCEFEE;--tc:#1D6F6D}.t2{--ta:#E7EEE3;--tc:#4B6A4E}
+.t3{--ta:#E2EEF0;--tc:#2F5F68}.t4{--ta:#E6EBEE;--tc:#3F4E5A}.t5{--ta:#D6F0EA;--tc:#126B58}
+/* the trade bar */
+.tabs-bar{background:rgba(236,241,242,.9);-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px);border-bottom:1px solid rgba(21,24,28,.06)}
 .tabs-in{height:auto;gap:10px;align-items:stretch}
-.cats{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding-top:10px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.cats{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding-top:9px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
 .cats::-webkit-scrollbar{display:none}
-.cat{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;padding:0 10px 9px;border-bottom:2px solid transparent;color:var(--mut);font-size:12.5px;font-weight:600;white-space:nowrap;transition:color .25s,border-color .35s var(--glide)}
-.cat .ms{font-size:25px;transition:transform .45s var(--glide)}
-.cat:hover{color:var(--ink);border-bottom-color:rgba(22,25,29,.18)}
+.cat{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px;padding:0 10px 8px;border-bottom:2px solid transparent;color:var(--mut);font-size:12px;font-weight:600;white-space:nowrap;transition:color .25s,border-color .35s var(--glide)}
+.cat .ms{font-size:22px;transition:transform .45s var(--glide)}
+.cat:hover{color:var(--ink0);border-bottom-color:rgba(21,24,28,.16)}
 .cat:hover .ms{transform:translateY(-2px)}
-.cat.on{color:var(--ink);border-bottom-color:var(--ink)}
-.cat:focus-visible{outline:2px solid var(--mint-d);outline-offset:-2px;border-radius:8px}
-.tabs-in .tab.tools{align-self:center;height:44px;padding:0 16px;margin-left:4px;border:1px solid rgba(22,25,29,.12);border-radius:14px;background:rgba(255,255,255,.85);color:var(--ink);font-weight:600}
-.tabs-in .tab.tools.on{border-color:var(--ink)}
-.tabs-in .tab.tools .n{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:var(--ink);color:#fff;font-size:11.5px}
+.cat.on{color:var(--ink0);border-bottom-color:var(--ink0)}
+.cat:focus-visible{outline:2px solid var(--em);outline-offset:-2px;border-radius:8px}
 .tabs-in .tab.maptab{display:none !important}
 .res-m{top:calc(var(--top) + var(--bar) + 14px + env(safe-area-inset-top));height:calc(100vh - var(--top) - var(--bar) - 28px - env(safe-area-inset-top))}
-.rh{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;margin:22px 0 0}
-.rh h1,.rh h2{margin:0;font-family:var(--disp);font-size:28px;font-weight:600;letter-spacing:-.035em;line-height:1.1}
-.rh-c{display:flex;align-items:center;gap:10px}
-.rh+.count{margin:6px 0 0}
-.seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(22,25,29,.055)}
-.seg .tab{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 14px;border-radius:999px;border-bottom:0;font-size:14px;color:var(--ink2);transition:background .3s,color .2s,box-shadow .3s}
-.seg .tab .n{display:inline;color:var(--mut2);font-weight:500}
-.seg .tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(22,25,29,.08),0 4px 12px -4px rgba(22,25,29,.15)}
-.lay{display:inline-flex;padding:4px;border-radius:12px;background:rgba(22,25,29,.055)}
-.lay button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:36px;height:34px;border-radius:9px;color:var(--mut);transition:background .3s,color .2s}
-.lay button .ms{font-size:20px}
-.lay button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(22,25,29,.08)}
-.mbar2.ask{flex-wrap:nowrap;margin:14px 0 2px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(22,25,29,.07)}
-.mbar2.ask>div:first-child{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
-.mbar2.ask .btn{flex:none}
-.mbar2.ask>div:first-child{flex:1}
-.rh{align-items:center}
-.mbar2.ask b{font-size:14.5px}
-.mbar2.ask span{font-size:13.5px;color:var(--mut)}
-.grp{margin:26px 0 12px}
-.grp h2{font-size:20px;white-space:nowrap}
-.grp{flex-wrap:wrap;row-gap:2px}
-/* the cards */
-.list.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}
-.row.gc,.row.gc:hover{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;transform:none}
-.gc-ph{position:relative;z-index:2;isolation:isolate;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--soft);box-shadow:var(--g-sh);transition:box-shadow .5s var(--glide),transform .5s var(--glide)}
-.row.gc:hover .gc-ph{box-shadow:var(--g-sh2);transform:translateY(-3px)}
-.row.gc.hl .gc-ph{box-shadow:0 0 0 2px var(--mint-d),var(--g-sh2)}
+/* the header */
+.rh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 18px;margin:24px 0 0}
+.rh h1,.rh h2{margin:0;font-family:var(--disp);font-size:30px;font-weight:600;letter-spacing:-.035em;line-height:1.08;color:var(--ink0)}
+.rh .count{margin:6px 0 0;font-size:14.5px;color:var(--mut)}
+.rh .count .d{color:var(--mut2);margin:0 2px}
+.lay{flex:none;display:inline-flex;padding:4px;border-radius:999px;background:var(--frost);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(21,24,28,.05)}
+.lay button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 11px;border-radius:999px;color:var(--ink2);font-size:14px;font-weight:600;transition:background .35s var(--glide),color .2s}
+.lay button .ms{font-size:19px}
+.lay button:hover{color:var(--ink0)}
+.lay button.on{background:var(--ink0);color:#fff}
+.rbar{display:flex;align-items:center;gap:8px;margin:16px 0 4px}
+.rseg{display:flex;gap:6px;flex-wrap:wrap}
+.rseg .tab,.rbar .tab.tools{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 15px;border:1px solid rgba(21,24,28,.1);border-bottom:1px solid rgba(21,24,28,.1);border-radius:999px;background:rgba(255,255,255,.6);color:var(--ink2);font-size:14px;font-weight:600;white-space:nowrap;transition:background .3s var(--glide),color .2s,border-color .2s}
+.rseg .tab:hover,.rbar .tab.tools:hover{border-color:rgba(21,24,28,.28);color:var(--ink0)}
+.rseg .tab .n{color:var(--mut2);font-weight:500}
+.rseg .tab.on{background:var(--ink0);border-color:var(--ink0);color:#fff}
+.rseg .tab.on .n{color:rgba(255,255,255,.6)}
+.rbar .tab.tools{margin:0 0 0 auto;align-self:center;flex:none}
+.rbar .rseg{align-items:center;margin:0;padding:0;background:none;border:0;box-shadow:none}
+.rbar .tab.tools .ms{font-size:18px}
+.rbar .tab.tools.on{border-color:var(--ink0);color:var(--ink0)}
+.rbar .tab.tools .n{display:inline-grid;place-items:center;min-width:19px;height:19px;border-radius:999px;background:var(--ink0);color:#fff;font-size:11px}
+.tools-row{margin-top:10px}
+.grp{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:26px 0 10px}
+.grp h2{margin:0;font-family:var(--disp);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink0)}
+.grp span{font-size:13px;color:var(--mut)}
+/* the row, beside the map */
+.list{gap:10px}
+.row.lr{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 16px 12px 12px;border-radius:20px;background:var(--frost);border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(21,24,28,.04),0 10px 28px -20px rgba(21,24,28,.3)}
+.row.lr:hover{transform:translateY(-2px);box-shadow:0 2px 6px rgba(21,24,28,.05),0 20px 40px -22px rgba(21,24,28,.32);border-color:#fff}
+.row.lr.hl{box-shadow:0 0 0 2px var(--em),0 20px 40px -22px rgba(21,24,28,.32)}
+.row.lr .th{width:84px;height:84px;border-radius:15px}
+.row.lr .rb{padding:0}
+.lr-t{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.row.lr .nm{font-family:var(--disp);font-size:17px;font-weight:600;letter-spacing:-.02em}
+.row.lr .nm:hover{color:var(--ink0)}
+.row.lr .rt{flex:none;display:inline-flex;align-items:center;gap:3px;margin:0;font-size:14px;color:var(--ink0)}
+.row.lr .rt .ms{font-size:15px;font-variation-settings:'FILL' 1}
+.row.lr .rt b{font-weight:650}
+.row.lr .rt i{font-style:normal;color:var(--mut)}
+.row.lr .rt.none{font-size:13px;color:var(--mut);font-weight:550}
+.row.lr .m{margin-top:2px;font-size:14px;color:var(--ink2)}
+.fx{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:8px;font-size:13px;color:var(--mut)}
+.fx>span:not(.pl){position:relative}
+.fx>span:not(.pl)+span:not(.pl)::before{content:'·';margin-right:5px;color:var(--mut2)}
+.fx{column-gap:5px}.fx .pl{margin-right:5px}
+.fx .pl{height:24px;padding:0 9px;font-size:12.5px}
+.pl.ok,.pl.bp{background:rgba(22,199,154,.12);color:var(--em)}
+.row.lr .ra{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ra-s{display:flex;align-items:center;gap:2px}
+.row.lr .ra .ib{position:static;width:34px;height:34px}
+.row.lr .ra .ib .ms{font-size:20px}
+.row.lr .cmpk{box-shadow:none;height:30px;padding:0 6px}
+.row.lr .cmpk .ms{font-size:17px}
+.row.lr .mwhy{margin-top:8px}
+/* the grid, without the map: Airbnb-style listings */
+.res.nomap{grid-template-columns:minmax(0,1fr)}
+.res.nomap .res-l{max-width:none}
+.list.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px 22px}
+.row.gc,.row.gc:hover{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;transform:none}
+.gc-ph{position:relative;z-index:2;isolation:isolate;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:var(--soft);box-shadow:0 1px 2px rgba(21,24,28,.05),0 14px 30px -22px rgba(21,24,28,.35);transition:box-shadow .5s var(--glide),transform .5s var(--glide)}
+.row.gc:hover .gc-ph{box-shadow:0 2px 6px rgba(21,24,28,.06),0 24px 44px -24px rgba(21,24,28,.4);transform:translateY(-3px)}
 .gc .th{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:0}
 .gc .th .md{position:absolute;top:0;left:0;width:100%;height:100%;transition:transform 1.1s var(--glide)}
 .row.gc:hover .th .md{transform:scale(1.045)}
 .gc-badge{position:absolute;left:12px;top:12px;z-index:2;display:flex;gap:6px;align-items:center;pointer-events:none}
-.gc-badge .pl{height:28px;padding:0 11px;background:rgba(255,255,255,.95);color:var(--ink);font-size:13px;font-weight:600;box-shadow:0 2px 10px -2px rgba(22,25,29,.2)}
-.gc-badge .pl .ms{color:var(--mint-d)}
-.gc .ib{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 2px 10px -2px rgba(22,25,29,.22);transition:transform .35s var(--glide),background .2s}
+.gc-badge .pl{height:28px;padding:0 11px;background:rgba(255,255,255,.95);color:var(--ink0);font-size:13px;font-weight:600;box-shadow:0 2px 10px -2px rgba(21,24,28,.2)}
+.gc-badge .pl .ms{color:var(--em)}
+.gc-badge .msc{pointer-events:auto}
+.gc .ib{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;background:rgba(255,255,255,.94);color:var(--ink0);box-shadow:0 2px 10px -2px rgba(21,24,28,.22);transition:transform .35s var(--glide),background .2s}
 .gc .ib:hover{background:#fff;transform:scale(1.08)}
-.gc-b{padding:12px 4px 0;min-width:0}
-.gc-t{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.gc-b{padding:12px 2px 0;min-width:0}
+.gc-t{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .gc .nh{min-width:0}
-.gc .nm{font-family:var(--disp);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.gc .nm{font-family:var(--disp);font-size:16px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
 .gc .nm::after{content:'';position:absolute;inset:0;z-index:1}
-.gc .nm:hover{color:var(--ink);text-decoration:none}
-.row.gc{position:relative}
+.gc .nm:hover{color:var(--ink0);text-decoration:none}
 .gc-a .btn,.gc-a .cmpk,.gc-a a{position:relative;z-index:2}
-.gc-r{flex:none;display:inline-flex;align-items:center;gap:3px;margin-top:1px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.gc-r{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:14.5px;font-weight:600;color:var(--ink0)}
 .gc-r .ms{font-size:16px;font-variation-settings:'FILL' 1}
 .gc-r i{font-style:normal;font-weight:500;color:var(--mut);margin-left:2px}
 .gc-r.none{color:var(--mut);font-weight:550;font-size:13.5px}
-.gc .m{display:flex;flex-wrap:wrap;gap:2px 6px;margin-top:2px;font-size:14.5px;color:var(--ink2)}
+.gc .m{display:flex;flex-wrap:wrap;gap:2px 6px;margin-top:1px;font-size:14.5px;color:var(--ink2)}
 .gc .d{color:var(--mut2)}
-.gc-f{display:flex;flex-wrap:wrap;gap:2px 6px;margin-top:1px;font-size:14px;color:var(--mut)}
+.gc-f{display:flex;flex-wrap:wrap;gap:2px 6px;font-size:14px;color:var(--mut)}
 .gc-f .mi{color:var(--ink2);font-weight:550}
 .gc .mwhy{margin-top:6px}
-.gc-badge .msc{pointer-events:auto}
-.gc-a{display:flex;align-items:center;gap:8px;margin-top:12px}
-.gc-a .btn.sm{height:38px}
+.gc-a{display:flex;align-items:center;gap:8px;margin-top:10px}
+.gc-a .btn.sm{height:36px}
 /* the cover for a pro without photos */
-.md.plate{display:grid;place-items:center;overflow:hidden;background:radial-gradient(80% 70% at var(--x) 0%,rgba(255,255,255,.8),rgba(255,255,255,0) 62%),linear-gradient(var(--a),var(--ta),color-mix(in srgb,var(--ta) 74%,var(--tc)))}
+.md.plate{display:grid;place-items:center;overflow:hidden;background:radial-gradient(80% 70% at var(--x) 0%,rgba(255,255,255,.85),rgba(255,255,255,0) 62%),linear-gradient(var(--a),var(--ta),color-mix(in srgb,var(--ta) 72%,var(--tc)))}
 .md.plate::before{content:'';position:absolute;inset:0;background-image:linear-gradient(color-mix(in srgb,var(--tc) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--tc) 9%,transparent) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(90% 80% at 50% 50%,#000 30%,transparent 85%);mask-image:radial-gradient(90% 80% at 50% 50%,#000 30%,transparent 85%)}
-.md.plate .pi{position:absolute;right:-18px;bottom:-34px;font-size:190px;line-height:1;color:var(--tc);opacity:.12;transform:rotate(-10deg);font-variation-settings:'opsz' 48,'wght' 300,'FILL' 0}
-.md.plate b{position:relative;display:grid;place-items:center;width:82px;height:82px;border-radius:24px;background:rgba(255,255,255,.9);box-shadow:0 14px 34px -14px rgba(22,25,29,.35);font-family:var(--disp);font-size:30px;font-weight:600;letter-spacing:-.03em;color:var(--tc)}
+.md.plate .pi{position:absolute;right:-16px;bottom:-30px;font-size:170px;line-height:1;color:var(--tc);opacity:.12;transform:rotate(-10deg);font-variation-settings:'opsz' 48,'wght' 300,'FILL' 0}
+.md.plate b{position:relative;display:grid;place-items:center;width:78px;height:78px;border-radius:24px;background:rgba(255,255,255,.92);box-shadow:0 14px 34px -14px rgba(21,24,28,.35);font-family:var(--disp);font-size:28px;font-weight:600;letter-spacing:-.03em;color:var(--tc)}
+.md.mono{background:linear-gradient(150deg,var(--ta),color-mix(in srgb,var(--ta) 76%,var(--tc)))}
+.md.mono b{font-family:var(--disp);font-weight:600}
+/* the slim match prompt */
+.mask{display:flex;align-items:center;gap:14px;margin:14px 0 2px;padding:12px 12px 12px 14px;border-radius:20px;background:linear-gradient(120deg,rgba(22,199,154,.14),rgba(70,170,190,.10)),rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9)}
+.mask .mk-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--ink0);color:#7FF0CB}
+.mask .mk-ic .ms{font-size:21px}
+.mask>div{flex:1;min-width:0}
+.mask b{display:block;font-size:15px;color:var(--ink0)}
+.mask span.s{display:block;font-size:13.5px;color:var(--ink2)}
+.mask .btn{flex:none;background:var(--ink0);color:#fff;box-shadow:none}
+.mask .btn:hover{background:#000;color:#fff;box-shadow:0 10px 22px -12px rgba(21,24,28,.6)}
 /* Map / List on phones */
 .mapfab{display:none}
 @media (max-width:980px){
-  :root{--bar:64px}
-  .mapfab{all:unset;box-sizing:border-box;cursor:pointer;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:36;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;box-shadow:0 12px 30px -10px rgba(22,25,29,.55);transition:transform .35s var(--glide)}
+  :root{--bar:62px}
+  .mapfab{all:unset;box-sizing:border-box;cursor:pointer;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:36;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;background:var(--ink0);color:#fff;font-weight:600;font-size:15px;box-shadow:0 12px 30px -10px rgba(21,24,28,.55);transition:transform .35s var(--glide)}
   .mapfab .ms{font-size:20px}
   .mapfab:active{transform:translateX(-50%) scale(.96)}
   body.cmpon .mapfab{bottom:calc(96px + env(safe-area-inset-bottom))}
   body.mapon .res-m{top:calc(var(--top) + var(--bar) + env(safe-area-inset-top))}
   body.rs:not(.hm) main{padding-bottom:84px}
-  .cat{min-width:58px;padding:0 6px 8px;font-size:12px}
-  .cat .ms{font-size:23px}
-  .tabs-in .tab.tools{height:40px;padding:0 12px}
-  .tabs-in .tab.tools .tl-l{display:none}
+  .cat{min-width:56px;padding:0 6px 7px;font-size:11.5px}
+  .cat .ms{font-size:21px}
 }
 @media (max-width:640px){
-  .list.grid{grid-template-columns:1fr;gap:26px}
-  .rh{margin-top:16px}
-  .rh h1,.rh h2{font-size:23px}
-  .rh-c{width:100%;justify-content:space-between}
-  .seg .tab{padding:0 11px;font-size:13.5px}
-  .mbar2.ask{border-radius:18px}
-  .mbar2.ask span{display:none}
-  .seg .tab .n{display:none}
-  .mbar2.ask b{white-space:nowrap}
-  .gc-ph{aspect-ratio:16/11}
+  .rh{margin-top:18px;align-items:flex-start}
+  .rh h1,.rh h2{font-size:24px}
+  .lay button{padding:0 10px;height:32px}
+  .lay .ll{display:none}
+  .rbar{margin-top:14px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+  .rbar::-webkit-scrollbar{display:none}
+  .rseg{flex-wrap:nowrap}
+  .rseg .tab,.rbar .tab.tools{height:34px;padding:0 13px;font-size:13.5px}
+  .rseg .tab .n{display:none}
+  .rbar .tab.tools .tl-l{display:inline}
+  .row.lr{grid-template-columns:72px minmax(0,1fr);gap:4px 12px;padding:12px}
+  .row.lr .th{width:72px;height:72px;border-radius:13px;align-self:start}
+  .row.lr .ra{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;margin-top:6px}
+  .row.lr .nm{font-size:16px}
+  .list.grid{grid-template-columns:1fr;gap:28px}
+  .gc-ph{aspect-ratio:4/3}
+  .mask{padding:10px}
+  .mask span.s{display:none}
 }
+/* the match quiz v2: big tap targets, one question at a time, sliding in */
+.dlg.mqd{max-width:620px}
+.mq2{gap:14px}
+.mq-top{display:flex;align-items:center;gap:12px;min-height:36px}
+.mq-bk{all:unset;cursor:pointer;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(21,24,28,.05);color:var(--ink0);transition:background .2s}
+.mq-bk:hover{background:rgba(21,24,28,.1)}
+.mq-bk[hidden]{display:none}
+.mq-pg{flex:1;height:5px;border-radius:5px;background:rgba(21,24,28,.07);overflow:hidden}
+.mq-pg b{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#16C79A,#1F9E9A);transition:width .6s var(--glide)}
+#mqN{font-size:13px;font-weight:600;color:var(--mut);min-width:44px;text-align:right}
+.mq2 .mq-s legend{display:block;margin:4px 0 16px;font-family:var(--disp);font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.15;color:var(--ink0)}
+.mq2 .mq-s.on{animation:mqIn .5s var(--glide) both}
+.mq2 .mq-s.on.back{animation-name:mqBack}
+@keyframes mqIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes mqBack{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.mq2 .mq-c{gap:12px;min-height:56px;padding:10px 14px;border-radius:16px;border:1px solid rgba(21,24,28,.1);background:rgba(255,255,255,.8);transition:border-color .2s,background .25s,transform .35s var(--glide),box-shadow .35s var(--glide)}
+.mq2 .mq-c:hover{border-color:rgba(21,24,28,.28);transform:translateY(-1px);box-shadow:0 10px 24px -18px rgba(21,24,28,.4)}
+.mq2 .mq-c:active{transform:scale(.98)}
+.mq2 .mq-c.on{border-color:var(--ink0);background:#fff;box-shadow:0 0 0 1px var(--ink0) inset}
+.mq2 .mq-c b{font-size:15px;font-weight:600;color:var(--ink0)}
+.mq2 .mq-c small{font-size:12.5px;color:var(--mut)}
+.mi-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(22,199,154,.12);color:var(--em)}
+.mi-ic .ms{font-size:21px;color:inherit}
+.mq2 .mq-c.on .mi-ic{background:var(--ink0);color:#7FF0CB}
+.mq-tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mq-tile{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:98px !important;padding:14px !important}
+.mq-list{grid-template-columns:1fr;gap:8px}
+.mq-grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mq2 .mq-dl{margin:18px 0 8px;font-size:13.5px;color:var(--ink2)}
+.mq2 .mq-desc{min-height:62px;border-radius:14px}
+.mq2 .mq-zip{height:54px;font-size:20px;letter-spacing:.04em;border-radius:14px;max-width:240px}
+.mq2 .mq-ai{border-radius:14px;background:linear-gradient(120deg,rgba(22,199,154,.13),rgba(70,170,190,.1))}
+.mq2 .mq-nav{align-items:center}
+.mq-near{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-size:13.5px;color:var(--mut)}
+.mq-near .ms{font-size:17px;color:var(--em)}
+.mq-near u{text-underline-offset:2px}
+.mq-near[hidden]{display:none}
+.mq2 #mqNext{min-width:150px}
+.mq2 #mqNext.quiet{background:transparent;color:var(--mut);box-shadow:none;border:1px solid rgba(21,24,28,.1)}
+@media (max-width:640px){
+  .mq2 .mq-s legend{font-size:22px;margin-bottom:12px}
+  .mq-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .mq-tile{min-height:84px !important}
+  .mq-grid2{grid-template-columns:1fr}
+}
+
+.mbar2.mk{flex-wrap:nowrap;margin:14px 0 2px;padding:12px 12px 12px 14px;border-radius:20px;background:linear-gradient(120deg,rgba(22,199,154,.14),rgba(70,170,190,.10)),rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9)}
+.mbar2.mk>.mk-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--ink0);color:#7FF0CB}
+.mbar2.mk>.mk-ic .ms{font-size:21px}
+.mbar2.mk>div:nth-child(2){flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+.mbar2.mk b{color:var(--ink0)}
+.mbar2.mk .btn{background:var(--ink0);color:#fff;border-color:var(--ink0)}
+.msc{margin-left:0;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid rgba(21,24,28,.1)}
+.msc.hi{background:var(--ink0);border-color:var(--ink0)}.msc.hi b{color:#7FF0CB}.msc.hi small{color:rgba(255,255,255,.6)}
+.topm{display:inline-flex;align-items:center;gap:4px;margin-bottom:4px;font-size:12px;font-weight:650;letter-spacing:.02em;color:var(--em)}
+.topm .ms{font-size:16px;font-variation-settings:'FILL' 1}
+@media (max-width:640px){
+  .mbar2.mk{flex-wrap:wrap}
+  .mbar2.mk .mbar2-a{width:100%;justify-content:flex-end}
+  .mq-tile{flex-direction:row !important;align-items:center !important;justify-content:flex-start !important;min-height:60px !important;padding:10px 12px !important}
+  .mq-tile .mi-ic{width:34px;height:34px}
+  .mq-tile b{font-size:14px !important}
+}
+
+/* the homepage hero: the website's frosted panel */
+.hero{margin-top:22px;padding:38px 40px 36px;border-radius:30px;background:radial-gradient(70% 90% at 0% 0%,rgba(22,199,154,.17),transparent 62%),radial-gradient(60% 80% at 100% 100%,rgba(70,170,190,.13),transparent 60%),rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(21,24,28,.04),0 24px 50px -34px rgba(21,24,28,.35)}
+.hero .eyebrow{color:var(--em)}
+.hero h1{color:var(--ink0)}
+.hero .lede{max-width:520px}
+.hero-facts{display:none}
+.jobs-s{margin-top:30px}
+.job{background:rgba(255,255,255,.7)}
+@media (max-width:640px){.hero{margin-top:12px;padding:24px 20px 22px;border-radius:24px}}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:hidden}
 @media (max-width:980px){:root{--top:64px}.top .top-in{padding:0 6px 0 14px}}
@@ -1622,7 +1746,7 @@ function mscore(p) {
   var W = { yrs: 2, ins: 2, local: 2.5, homes: 1, size: 1, near: 1.5, rev: 1, fast: .6 };
   want.forEach(function (k) { if (W[k] != null) W[k] *= 2; });
   if (want.indexOf('local') >= 0) W.homes *= 1.5;
-  if (A.when === 'now') { W.near *= 1.6; W.fast *= 2.5; }
+  if (A.when === 'now') { W.near *= 1.6; W.fast *= 2.5; } else if (A.when === 'week') { W.near *= 1.3; W.fast *= 1.6; }
   var yrs = p.years || 0, m = p.kind === 'm';
   f.yrs = m && !yrs ? .5 : Math.min(yrs, 20) / 20;
   f.ins = m ? (p.verified ? .6 : .4) : (p.workers ? .6 : 0) + (p.bonded ? .4 : 0);
@@ -1671,76 +1795,111 @@ function matchLine(p) {
 function matchBar() {
   if (matchOn()) {
     var A = S.ans, lab = function (list, v) { var x = list.filter(function (y) { return y[0] === v; })[0]; return x ? x[1] : ''; };
-    var bits = [title(A.q || 'Any pro'), lab(MQ.size, A.size), lab(MQ.when, A.when)].filter(Boolean);
-    return '<div class="mbar2"><div><b>Ranked for your job</b><span>' + esc(bits.join(' · ')) + '</span>'
+    var bits = [title(A.q || 'Any pro'), A.dl || lab(MQ.size, A.size), A.wl || lab(MQ.when, A.when)].filter(Boolean);
+    return '<div class="mbar2 mk"><span class="mk-ic"><span class="ms">checklist</span></span><div><b>Ranked for your job</b><span>' + esc(bits.join(' · ')) + '</span>'
       + (A.ai && A.ai.trim() ? '<span class="mbar2-ai"><span class="ms">auto_awesome</span>AI read your job as: ' + esc(A.ai) + '</span>' : '') + '</div>'
       + '<div class="mbar2-a"><button type="button" class="linkb" onclick="BPM.matchHow()">How scores work</button><button type="button" class="btn line sm" onclick="BPM.match()">Edit answers</button></div></div>';
   }
   if (S.home || !(S.res || []).length) return '';
-  return '<div class="mbar2 ask"><div><b>Not sure who to call?</b><span>Tell us about the job and we\'ll score these pros from 1 to 10 for it, using public records.</span></div>'
-    + '<div class="mbar2-a"><button type="button" class="btn mint sm" onclick="BPM.match()"><span class="ms">auto_awesome</span>AI match</button></div></div>';
+  return '<div class="mask"><span class="mk-ic"><span class="ms">auto_awesome</span></span><div><b>Not sure who to pick?</b><span class="s">Answer 4 quick taps and we\'ll rank these pros for your job.</span></div>'
+    + '<button type="button" class="btn sm" onclick="BPM.match()">Find my match</button></div>';
 }
-/* one question per screen. Step 1 takes the job in the homeowner's own words: Claude reads it (pros op
-   match_ai) and fills in the trade, size, timing and what likely matters, which they can change on the next steps.
+/* the match quiz (2026-12-16, owner: "better questions, more precise, simple answer choices ... find the
+   perfect contractor in under 60 seconds"). Four taps: the job, what exactly (asked in the trade's own words,
+   which also tells us the size), when, and what matters most. The ZIP is asked only if we don't have one.
+   Each tap moves on by itself. Or they describe it in their own words: Claude reads it (pros op match_ai)
+   and fills in the trade, size, timing and what matters, so the "what exactly" question is skipped.
    No AI (no key, over the daily limit, offline): the word list (probTrade) picks the trade instead. */
-var MS = { step: 1, ai: null, aiText: '', busy: false };
-var MSTEPS = 5;
+var MJ = [['roofing', 'Roof', 'roofing'], ['plumbing', 'Plumbing', 'water_drop'], ['hvac', 'Heating & AC', 'mode_fan'], ['electrical', 'Electrical', 'electrical_services'],
+  ['remodeling', 'Remodel', 'kitchen'], ['painting', 'Painting', 'format_paint'], ['landscaping', 'Yard', 'yard'], ['windows and doors', 'Windows & doors', 'sensor_window'],
+  ['concrete', 'Concrete & patios', 'foundation'], ['general contractor', 'Something else', 'more_horiz']];
+var MD = {
+  roofing: ['What\'s going on with the roof?', [['leak', 'A leak or storm damage', 'small', 'water_damage'], ['repair', 'Repair a section', 'small', 'build'], ['replace', 'Replace the whole roof', 'big', 'roofing'], ['look', 'Inspection or estimate', '', 'search']]],
+  plumbing: ['What needs fixing?', [['leak', 'Leak or burst pipe', 'small', 'water_damage'], ['clog', 'Clogged drain or sewer', 'small', 'plumbing'], ['heater', 'Water heater', 'small', 'water_heater'], ['fixture', 'New sink, toilet or shower', 'small', 'shower'], ['repipe', 'Repipe the house', 'mid', 'valve']]],
+  hvac: ['What\'s happening?', [['broke', 'AC or heat stopped working', 'small', 'thermostat'], ['tune', 'Tune-up or maintenance', 'small', 'build'], ['new', 'New system or heat pump', 'mid', 'heat_pump'], ['ducts', 'Ducts or weak airflow', 'small', 'air']]],
+  electrical: ['What do you need?', [['fix', 'Outlets, lights or switches', 'small', 'outlet'], ['trip', 'Power keeps tripping', 'small', 'bolt'], ['ev', 'EV charger', 'small', 'ev_station'], ['panel', 'Panel upgrade', 'mid', 'electrical_services'], ['rewire', 'Rewiring', 'mid', 'cable']]],
+  remodeling: ['What are you remodeling?', [['bath', 'Bathroom', 'mid', 'bathtub'], ['kitchen', 'Kitchen', 'big', 'kitchen'], ['adu', 'Addition or ADU', 'big', 'add_home'], ['whole', 'Whole home', 'big', 'home']]],
+  painting: ['What needs painting?', [['rooms', 'A few rooms inside', 'small', 'format_paint'], ['inside', 'The whole inside', 'mid', 'home'], ['outside', 'The outside', 'mid', 'house'], ['cab', 'Cabinets', 'small', 'kitchen']]],
+  landscaping: ['What do you have in mind?', [['care', 'Lawn, sprinklers or cleanup', 'small', 'grass'], ['patio', 'Patio, pavers or walls', 'mid', 'deck'], ['turf', 'Turf or a drought-friendly yard', 'mid', 'eco'], ['design', 'A whole new yard', 'mid', 'yard']]],
+  'windows and doors': ['What do you need?', [['few', 'Replace a few windows', 'small', 'window'], ['all', 'Replace every window', 'mid', 'sensor_window'], ['door', 'A new front or patio door', 'small', 'door_front'], ['fix', 'Fix a window or door', 'small', 'build']]],
+  concrete: ['What kind of concrete work?', [['fix', 'Fix cracks', 'small', 'build'], ['patio', 'Patio or walkway', 'mid', 'deck'], ['drive', 'Driveway', 'mid', 'directions_car'], ['found', 'Foundation', 'big', 'foundation']]],
+  '': ['How big is the job?', [['small', 'A small repair', 'small', 'build'], ['mid', 'A medium project', 'mid', 'construction'], ['big', 'A big remodel or build', 'big', 'apartment']]]
+};
+var MW = [['now', 'Today, it\'s urgent', 'Someone who can come fast', 'bolt'], ['week', 'This week', '', 'date_range'], ['month', 'This month', '', 'calendar_month'], ['plan', 'Just getting prices', 'No rush', 'request_quote']];
+var MP = [['rev', 'Great reviews', 'star'], ['yrs', 'Years of experience', 'workspace_premium'], ['local', 'Lots of local permits', 'description'], ['ins', 'Insured and bonded', 'verified_user'], ['near', 'Close to me', 'near_me'], ['fast', 'Quotes online', 'bolt']];
+var MS = { i: 0, order: [], ai: null, aiText: '', busy: false, job: '', dir: 1 };
+var MSTEPS = 4;
+function mOpt(name, o, on, sub) {
+  return '<label class="mq-c' + (on ? ' on' : '') + '"><input type="radio" name="' + name + '" value="' + esc(o[0]) + '"' + (on ? ' checked' : '') + '>'
+    + (o.ic ? '<span class="mi-ic"><span class="ms">' + o.ic + '</span></span>' : '') + '<span class="mt"><b>' + esc(o[1]) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></label>';
+}
+function mDetail(job, cur) {
+  var d = MD[job] || MD[''];
+  return '<legend>' + esc(d[0]) + '</legend><div class="mq-o mq-list" role="radiogroup">' + d[1].concat([['ns', 'Not sure yet', '', 'help']]).map(function (o) { var x = [o[0], o[1]]; x.ic = o[3]; return mOpt('detail', x, cur === o[0]); }).join('') + '</div>';
+}
 BPM.match = function () {
-  var A = S.ans || {}, q = S.q || A.q || '', zip = S.near || A.near || '';
-  MS.step = 1; MS.busy = false; MS.ai = A.ai ? { summary: A.ai, q: A.q } : null; MS.aiText = A.desc || '';
-  var ch = function (name, list, cur, multi) {
-    return '<div class="mq-o" role="' + (multi ? 'group' : 'radiogroup') + '">' + list.map(function (o) {
-      var on = multi ? (cur || []).indexOf(o[0]) >= 0 : cur === o[0];
-      return '<label class="mq-c' + (on ? ' on' : '') + '"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + name + '" value="' + esc(o[0]) + '"' + (on ? ' checked' : '') + '>'
-        + (multi ? '<span class="ms">' + o[2] + '</span>' : '') + '<span><b>' + esc(o[1]) + '</b>' + (!multi && o[2] ? '<small>' + esc(o[2]) + '</small>' : '') + '</span></label>';
-    }).join('') + '</div>';
-  };
-  var jobs = JOBS.map(function (j) { return [j[0], j[1]]; }), picked = jobs.some(function (j) { return j[0] === q.toLowerCase(); });
-  var body = '<form class="mq" onsubmit="event.preventDefault();BPM.mStep(1)" novalidate>'
-    + '<div class="mq-pr"><span id="mqN">Step 1 of ' + MSTEPS + '</span><i><b id="mqBar" style="width:' + (100 / MSTEPS) + '%"></b></i></div>'
+  var A = S.ans || {}, q = String(S.q || A.q || '').toLowerCase(), zip = S.near || A.near || ls.get('bpm_near') || '';
+  var hasZip = /^\d{5}$/.test(zip);
+  MS.busy = false; MS.ai = A.ai ? { summary: A.ai, q: A.q } : null; MS.aiText = A.desc || ''; MS.dir = 1;
+  MS.job = MJ.some(function (j) { return j[0] === q; }) ? q : '';
+  MS.order = ['job', 'detail', 'when', 'want'].concat(hasZip ? [] : ['zip']); MS.i = 0;
+  var tile = function (j) { var on = MS.job === j[0] && !A.desc; return '<label class="mq-c mq-tile' + (on ? ' on' : '') + '"><input type="radio" name="job" value="' + esc(j[0]) + '"' + (on ? ' checked' : '') + '><span class="mi-ic"><span class="ms">' + j[2] + '</span></span><b>' + esc(j[1]) + '</b></label>'; };
+  var body = '<form class="mq mq2" onsubmit="event.preventDefault();BPM.mStep(1)" novalidate>'
+    + '<div class="mq-top"><button type="button" class="mq-bk" id="mqBack" onclick="BPM.mStep(-1)" aria-label="Back" hidden><span class="ms">arrow_back</span></button>'
+    + '<i class="mq-pg"><b id="mqBar"></b></i><span id="mqN"></span></div>'
     + '<div class="mq-ai" id="mqAi" hidden></div>'
-    + '<fieldset class="mq-s on" data-s="1"><legend>What needs doing?</legend>'
-    + '<label class="mq-dl" for="mqDesc"><span class="ms">auto_awesome</span>Describe it in your own words and AI will fill in the rest</label>'
-    + '<textarea class="mq-t mq-desc" id="mqDesc" name="desc" rows="3" maxlength="600" placeholder="Like: water stain on the bedroom ceiling after the rain">' + esc(A.desc || (!picked ? q : '')) + '</textarea>'
-    + '<p class="mq-or"><span>or pick one</span></p>'
-    + '<div class="mq-o jobs-o" role="radiogroup">' + jobs.map(function (j) { var on = !A.desc && q.toLowerCase() === j[0]; return '<label class="mq-c' + (on ? ' on' : '') + '"><input type="radio" name="job" value="' + esc(j[0]) + '"' + (on ? ' checked' : '') + '><span><b>' + esc(j[1]) + '</b></span></label>'; }).join('') + '</div>'
-    + '<input type="hidden" name="q" value=""></fieldset>'
-    + '<fieldset class="mq-s" data-s="2"><legend>Where is the job?</legend><p class="mq-h">We\'ll measure distance from here. Your address isn\'t needed.</p><input class="mq-t mq-zip" name="near" inputmode="numeric" placeholder="ZIP code or city" value="' + esc(zip) + '" autocomplete="postal-code"></fieldset>'
-    + '<fieldset class="mq-s" data-s="3"><legend>How big is it?</legend>' + ch('size', MQ.size, A.size || '') + '</fieldset>'
-    + '<fieldset class="mq-s" data-s="4"><legend>How soon do you need it?</legend>' + ch('when', MQ.when, A.when || '') + '</fieldset>'
-    + '<fieldset class="mq-s" data-s="5"><legend>What matters most? <small>Pick up to 2</small></legend>' + ch('want', MQ.want, A.want || [], true) + '</fieldset>'
+    + '<fieldset class="mq-s" data-k="job"><legend>What do you need help with?</legend>'
+    + '<div class="mq-o mq-tiles" role="radiogroup">' + MJ.map(tile).join('') + '</div>'
+    + '<label class="mq-dl" for="mqDesc"><span class="ms">auto_awesome</span>Or describe it and AI fills in the rest</label>'
+    + '<textarea class="mq-t mq-desc" id="mqDesc" name="desc" rows="2" maxlength="600" placeholder="Like: water stain on the bedroom ceiling after the rain">' + esc(A.desc || '') + '</textarea>'
+    + '<input type="hidden" name="q" value="' + esc(MS.job) + '"></fieldset>'
+    + '<fieldset class="mq-s" data-k="detail" id="mqDetail">' + mDetail(MS.job, A.job || '') + '</fieldset>'
+    + '<fieldset class="mq-s" data-k="when"><legend>When do you need someone?</legend><div class="mq-o mq-list" role="radiogroup">' + MW.map(function (o) { var x = [o[0], o[1]]; x.ic = o[3]; return mOpt('when', x, A.when === o[0], o[2]); }).join('') + '</div></fieldset>'
+    + '<fieldset class="mq-s" data-k="want"><legend>What matters most to you?</legend><div class="mq-o mq-grid2" role="radiogroup">' + MP.map(function (o) { var x = [o[0], o[1]]; x.ic = o[2]; return mOpt('want', x, (A.want || [])[0] === o[0]); }).join('') + '</div></fieldset>'
+    + '<fieldset class="mq-s" data-k="zip"><legend>Where\'s the job?</legend><p class="mq-h">Your ZIP code is enough. We never ask for your address.</p><input class="mq-t mq-zip" name="near" inputmode="numeric" maxlength="40" placeholder="ZIP code" value="' + esc(zip) + '" autocomplete="postal-code"></fieldset>'
     + '<div class="mq-err" id="mqErr" role="alert"></div>'
-    + '<div class="mq-nav"><button type="button" class="btn line" id="mqBack" onclick="BPM.mStep(-1)" hidden><span class="ms">arrow_back</span>Back</button>'
-    + '<button type="submit" class="btn mint" id="mqNext">Next<span class="ms">arrow_forward</span></button></div></form>';
-  openDlg('Find your best match', body, { cls: 'wide mqd', focus: '#mqDesc' });
+    + '<div class="mq-nav">' + (hasZip ? '<button type="button" class="mq-near" onclick="BPM.mZip()"><span class="ms">location_on</span>Near ' + esc(zip) + ' · <u>change</u></button>' : '') + '<button type="submit" class="btn mint" id="mqNext">Next</button></div></form>';
+  openDlg('Find your best match', body, { cls: 'wide mqd', focus: '.dlg-x' });
   T('filter', { q: 'match:open' });
   var f = document.querySelector('.mq');
   f.addEventListener('change', function (e) {
     var t = e.target; if (!t || !t.name) return;
-    if (t.name === 'want') { var on = f.querySelectorAll('input[name=want]:checked'); if (on.length > 2) t.checked = false; }
-    if (t.name === 'job' && t.checked) { f.elements.desc.value = ''; MS.ai = null; }
+    if (t.name === 'job' && t.checked) { f.elements.desc.value = ''; MS.ai = null; mSetJob(f, t.value); }
     f.querySelectorAll('.mq-c').forEach(function (l) { l.classList.toggle('on', l.querySelector('input').checked); });
-    /* a single choice is the whole answer: move on by itself */
-    if (t.type === 'radio' && t.checked) setTimeout(function () { BPM.mStep(1); }, 220);
+    /* one tap is the whole answer: move on by itself */
+    if (t.type === 'radio' && t.checked) setTimeout(function () { BPM.mStep(1); }, 260);
   });
-  f.elements.desc.addEventListener('input', function () { if (this.value) f.querySelectorAll('input[name=job]').forEach(function (r) { r.checked = false; r.parentNode.classList.remove('on'); }); });
+  f.elements.desc.addEventListener('input', function () { if (this.value) f.querySelectorAll('input[name=job]').forEach(function (r) { r.checked = false; r.parentNode.classList.remove('on'); }); mShow(); });
   f.elements.desc.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); BPM.mStep(1); } });
   mShow();
 };
+function mSetJob(f, job) {
+  MS.job = job; f.elements.q.value = job;
+  var d = $('mqDetail'); if (d) d.innerHTML = mDetail(job, '');
+  if (MS.order.indexOf('detail') < 0) MS.order.splice(1, 0, 'detail');
+}
+BPM.mZip = function () {
+  if (MS.order.indexOf('zip') < 0) MS.order.push('zip');
+  MS.dir = 1; MS.i = MS.order.indexOf('zip'); mShow();
+  var z = document.querySelector('.mq input[name=near]'); if (z) setTimeout(function () { z.select(); }, 60);
+};
 function mShow() {
   var f = document.querySelector('.mq'); if (!f) return;
-  f.querySelectorAll('.mq-s').forEach(function (x) { x.classList.toggle('on', +x.getAttribute('data-s') === MS.step); });
-  $('mqN').textContent = 'Step ' + MS.step + ' of ' + MSTEPS;
-  $('mqBar').style.width = (MS.step / MSTEPS * 100) + '%';
-  $('mqBack').hidden = MS.step === 1;
-  var nx = $('mqNext');
+  var k = MS.order[MS.i], last = MS.i === MS.order.length - 1, n = MS.order.length;
+  f.querySelectorAll('.mq-s').forEach(function (x) { var on = x.getAttribute('data-k') === k; x.classList.toggle('on', on); x.classList.toggle('back', on && MS.dir < 0); });
+  $('mqN').textContent = (MS.i + 1) + ' of ' + n;
+  $('mqBar').style.width = ((MS.i + 1) / n * 100) + '%';
+  $('mqBack').hidden = MS.i === 0;
+  var nx = $('mqNext'), typed = k === 'job' && (f.elements.desc.value || '').trim();
   nx.disabled = MS.busy;
-  nx.innerHTML = MS.busy ? '<span class="spin"></span>Reading your job' : MS.step === MSTEPS ? 'Show my matches' : 'Next<span class="ms">arrow_forward</span>';
+  nx.innerHTML = MS.busy ? '<span class="spin"></span>Reading your job' : last ? 'Show my matches' : 'Next<span class="ms">arrow_forward</span>';
+  nx.classList.toggle('quiet', !MS.busy && !last && !typed && k !== 'zip');
+  var nr = f.querySelector('.mq-near'); if (nr) nr.hidden = k === 'zip';
   var ai = $('mqAi');
-  ai.hidden = !(MS.ai && MS.step > 1);
-  if (MS.ai) ai.innerHTML = '<span class="ms">auto_awesome</span><span>AI read your job as <b>' + esc(title(MS.ai.q)) + '</b>' + (MS.ai.summary ? ': ' + esc(MS.ai.summary) : '') + '. Change anything below.</span>';
+  ai.hidden = !(MS.ai && MS.i > 0);
+  if (MS.ai) ai.innerHTML = '<span class="ms">auto_awesome</span><span>AI read your job as <b>' + esc(title(MS.ai.q)) + '</b>' + (MS.ai.summary ? ': ' + esc(MS.ai.summary) : '') + '</span>';
   $('mqErr').textContent = '';
-  var sc = f.querySelector('.mq-s.on'), foc = MS.step > 1 && sc && (sc.querySelector('input:checked') || sc.querySelector('input'));
+  var sc = f.querySelector('.mq-s.on'), foc = MS.i > 0 && sc && (sc.querySelector('input:checked') || sc.querySelector('input'));
   if (foc) try { foc.focus({ preventScroll: true }); } catch (e) {}
 }
 function mPick(f, name, val) {
@@ -1751,51 +1910,65 @@ BPM.mStep = function (d) {
   var f = document.querySelector('.mq'); if (!f || MS.busy) return;
   var v = function (n) { var x = f.querySelector('input[name=' + n + ']:checked'); return x ? x.value : ''; };
   var err = function (t) { $('mqErr').textContent = t; };
-  if (d < 0) { MS.step = Math.max(1, MS.step - 1); mShow(); return; }
-  if (MS.step === 1) {
+  var k = MS.order[MS.i];
+  MS.dir = d < 0 ? -1 : 1;
+  if (d < 0) { MS.i = Math.max(0, MS.i - 1); mShow(); return; }
+  var next = function () { if (MS.i < MS.order.length - 1) { MS.i++; mShow(); } else BPM.matchGo(f); };
+  if (k === 'job') {
     var desc = (f.elements.desc.value || '').trim();
-    if (!desc && !v('job')) return err('Describe the job, or pick one.');
-    if (!desc) { f.elements.q.value = v('job'); MS.ai = null; MS.step = 2; mShow(); return; }
-    if (MS.ai && MS.aiText === desc) { MS.step = 2; mShow(); return; }
+    if (!desc && !v('job')) return err('Pick one, or describe the job.');
+    if (!desc) { MS.ai = null; mSetJob(f, v('job')); return next(); }
+    if (MS.ai && MS.aiText === desc) return next();
     MS.busy = true; mShow();
     var done = function (r) {
       MS.busy = false; MS.aiText = desc;
+      if (!document.querySelector('.mq')) return;
       if (r && r.ok && r.q) {
         MS.ai = { q: r.q, summary: r.summary || '' };
-        f.elements.q.value = r.q;
-        if (r.size) mPick(f, 'size', r.size);
+        f.elements.q.value = r.q; MS.job = r.q;
+        /* the AI already knows the size, so "what exactly" is skipped */
+        var di = MS.order.indexOf('detail'); if (di >= 0) MS.order.splice(di, 1);
+        f.dataset.size = r.size || '';
         if (r.when) mPick(f, 'when', r.when);
-        if (r.want && r.want.length) mPick(f, 'want', r.want);
+        if (r.want && r.want.length) mPick(f, 'want', r.want[0]);
         T('filter', { q: 'match:ai:' + r.q });
       } else {
         MS.ai = null;
         var pt = probTrade(desc) || (desc.split(/\s+/).length <= 3 ? desc.slice(0, 40) : '');
         T('filter', { q: 'match:ai-off' });
-        if (!pt) { if (document.querySelector('.mq')) { mShow(); err('Pick the closest one below, so we search the right pros.'); } return; }
+        if (!pt) { mShow(); err('Pick the closest one above, so we search the right pros.'); return; }
+        mSetJob(f, MJ.some(function (j) { return j[0] === pt; }) ? pt : '');
         f.elements.q.value = pt;
       }
-      if (document.querySelector('.mq')) { MS.step = 2; mShow(); }
+      next();
     };
     fetch(FN + 'pros', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: BP_ANON, Authorization: 'Bearer ' + BP_ANON }, body: JSON.stringify({ op: 'match_ai', text: desc }), signal: AbortSignal.timeout ? AbortSignal.timeout(25000) : undefined })
       .then(function (r) { return r.json(); }).then(done).catch(function () { done(null); });
     return;
   }
-  if (MS.step === 2 && !(f.elements.near.value || '').trim()) return err('Add the ZIP code or city where the job is.');
-  if (MS.step < MSTEPS) { MS.step++; mShow(); return; }
-  BPM.matchGo(f);
+  if (k === 'detail' && !v('detail')) return err('Pick one. "Not sure yet" is fine.');
+  if (k === 'when' && !v('when')) return err('Pick when you need someone.');
+  if (k === 'want' && !v('want')) return err('Pick the one that matters most.');
+  if (k === 'zip' && !(f.elements.near.value || '').trim()) return err('Add the ZIP code where the job is.');
+  next();
 };
 BPM.matchGo = function (f) {
   var v = function (n) { var x = f.querySelector('input[name=' + n + ']:checked'); return x ? x.value : ''; };
+  var lab = function (n) { var x = f.querySelector('input[name=' + n + ']:checked'); return x ? x.parentNode.querySelector('b').textContent : ''; };
   var q = (f.elements.q.value || '').trim().slice(0, 80) || v('job'), near = (f.elements.near.value || '').trim().slice(0, 60);
   var desc = (f.elements.desc && f.elements.desc.value || '').trim().slice(0, 600);
   var err = function (t) { $('mqErr').textContent = t; };
-  if (!q) { MS.step = 1; mShow(); return err('Describe the job, or pick one.'); }
-  if (!near) { MS.step = 2; mShow(); return err('Add the ZIP code or city where the job is.'); }
-  var want = [].slice.call(f.querySelectorAll('input[name=want]:checked')).map(function (x) { return x.value; }).slice(0, 2);
-  S.ans = { q: q, near: near, size: v('size'), when: v('when'), want: want, desc: desc, ai: MS.ai && MS.ai.q === q ? MS.ai.summary || ' ' : '' };
+  if (!q) { MS.i = 0; mShow(); return err('Pick one, or describe the job.'); }
+  if (!near) { BPM.mZip(); return err('Add the ZIP code where the job is.'); }
+  var dk = v('detail'), dd = (MD[MS.job] || MD[''])[1].filter(function (o) { return o[0] === dk; })[0];
+  var size = MS.ai ? f.dataset.size || '' : dd ? dd[2] : '';
+  var want = v('want') ? [v('want')] : [];
+  S.ans = { q: q, near: near, size: size, when: v('when'), want: want, desc: desc, job: dk, dl: dk && dk !== 'ns' ? lab('detail') : '', wl: lab('when'),
+    ai: MS.ai && MS.ai.q === q ? MS.ai.summary || ' ' : '' };
   try { sessionStorage.setItem('bpm_ans', JSON.stringify(S.ans)); } catch (e) {}
-  T('filter', { q: 'match:' + [v('size') || '-', v('when') || '-'].concat(want).join(',') });
-  S.sort = 'match'; S.tab = 'all'; S.f = {}; S.shown = 12; closeDlg(true);
+  if (/^\d{5}$/.test(near)) ls.set('bpm_near', near);
+  T('filter', { q: 'match:' + [q, dk || '-', v('when') || '-'].concat(want).join(',') });
+  S.sort = 'match'; S.tab = 'all'; S.f = {}; S.shown = 12; closeDlg();
   if (q === S.q && near === S.near && S.res) { drawResults(); jump(0); return; }
   go({ q: q, near: near });
 };
@@ -1847,17 +2020,18 @@ function rateLine(p) {
   return '<div class="rt none"><span class="ms">star</span><span>No reviews yet</span>' + (p.kind === 'l' ? '<span class="d">·</span><button type="button" class="linkb" onclick="BPM.review(\'' + qid(p.id) + '\')">Write the first</button>' : '') + '</div>';
 }
 function card(p, i) {
-  var id = qid(p.id), tel = String(p.phone || '').replace(/[^\d+]/g, ''), m = p.kind === 'm';
-  var mt = miTxt(p), where = '<div class="m"><span>' + esc(String(p.trade).split(' · ').slice(0, 2).join(' · ')) + '</span>' + (p.city ? '<span class="d">·</span><span>' + esc(title(p.city)) + '</span>' : '') + (mt ? '<span class="d">·</span><span class="mi">' + mt + '</span>' : '') + '</div>';
-  var pills = m ? ['<span class="pl bp"><span class="ms">bolt</span>Free quotes online</span>', p.verified ? '<span class="pl ok"><span class="ms">verified</span>License verified</span>' : '', p.sample ? '<span class="pl">Sample listing</span>' : '']
-    : ['<span class="pl ok"><span class="ms">verified</span>Licensed' + (p.years ? ' ' + p.years + (p.years === 1 ? ' yr' : ' yrs') : '') + '</span>', p.workers ? '<span class="pl">Workers\' comp</span>' : '', p.bonded ? '<span class="pl">Bonded</span>' : ''];
-  var main = m ? '<button type="button" class="btn mint sm" onclick="BPM.quote(\'' + id + '\')">Request quote</button>'
+  var id = qid(p.id), tel = String(p.phone || '').replace(/[^\d+]/g, ''), m = p.kind === 'm', mt = miTxt(p);
+  var rate = p.rating && p.count ? '<span class="rt"><span class="ms">star</span><b>' + p.rating.toFixed(1) + '</b><i>(' + p.count + ')</i></span>' : '<span class="rt none">New</span>';
+  var where = '<div class="m"><span>' + esc(String(p.trade).split(' · ')[0]) + '</span>' + (p.city ? '<span class="d">·</span><span>' + esc(title(p.city)) + '</span>' : '') + (mt ? '<span class="d">·</span><span class="mi">' + mt + '</span>' : '') + '</div>';
+  var badge = m ? '<span class="pl bp"><span class="ms">bolt</span>Free quotes</span>' : '<span class="pl ok"><span class="ms">verified</span>Licensed' + (p.years ? ' ' + p.years + (p.years === 1 ? ' yr' : ' yrs') : '') + '</span>';
+  var facts = (m ? [p.verified ? 'License verified' : '', p.sample ? 'Sample listing' : ''] : [p.workers ? 'Workers\' comp' : '', p.bonded ? 'Bonded' : '']).filter(Boolean);
+  var main = m ? '<button type="button" class="btn mint sm" onclick="BPM.quote(\'' + id + '\')">Get a quote</button>'
     : tel ? '<a class="btn line sm" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(p.id) + '"><span class="ms">call</span>Call</a>' : '';
-  return '<article class="row" data-id="' + esc(p.id) + '" style="--i:' + Math.min(i || 0, 10) + '">'
+  return '<article class="row lr" data-id="' + esc(p.id) + '" style="--i:' + Math.min(i || 0, 10) + '">'
     + '<button type="button" class="th" onclick="BPM.open(\'' + id + '\')" aria-label="' + esc(p.name) + ' photos" tabindex="-1">' + cover(p) + '</button>'
-    + '<div class="rb"><h3 class="nh"><button type="button" class="nm" onclick="BPM.open(\'' + id + '\')">' + esc(p.name) + '</button>' + (matchOn() ? scoreTag(p) : '') + '</h3>'
-    + rateLine(p) + where + (matchOn() ? matchLine(p) : '') + '<div class="pls">' + (matchOn() ? '' : pills.filter(Boolean).join('')) + cmpBtn(p) + '</div></div>'
-    + '<div class="ra">' + main + '<button type="button" class="ib' + (savedHas(p.id) ? ' on' : '') + '" onclick="BPM.save(\'' + id + '\')" aria-pressed="' + savedHas(p.id) + '" aria-label="Save ' + esc(p.name) + '"><span class="ms">favorite</span></button></div>'
+    + '<div class="rb">' + (matchOn() && S.sort === 'match' && S.num[p.id] === 1 ? '<span class="topm"><span class="ms">workspace_premium</span>Top match for your job</span>' : '') + '<div class="lr-t"><h3 class="nh"><button type="button" class="nm" onclick="BPM.open(\'' + id + '\')">' + esc(p.name) + '</button></h3>' + (matchOn() ? scoreTag(p) : rate) + '</div>'
+    + where + (matchOn() ? matchLine(p) : '<div class="fx">' + badge + facts.map(function (f) { return '<span>' + f + '</span>'; }).join('') + '</div>') + '</div>'
+    + '<div class="ra">' + main + '<div class="ra-s"><button type="button" class="ib' + (savedHas(p.id) ? ' on' : '') + '" onclick="BPM.save(\'' + id + '\')" aria-pressed="' + savedHas(p.id) + '" aria-label="Save ' + esc(p.name) + '"><span class="ms">favorite</span></button>' + cmpBtn(p) + '</div></div>'
     + '</article>';
 }
 /* the big card (Cards layout): a cover, then the name and rating, what and where, and the one button.
@@ -1885,7 +2059,7 @@ function gcard(p, i) {
     + '<div class="m"><span>' + esc(String(p.trade).split(' · ').slice(0, 2).join(' · ')) + '</span>' + (p.city ? '<span class="d">·</span><span>' + esc(title(p.city)) + '</span>' : '') + '</div>'
     + (facts.length ? '<div class="gc-f">' + facts.join('<span class="d">·</span>') + '</div>' : '')
     + (matchOn() ? matchLine(p) : '')
-    + '<div class="gc-a">' + cta + cmpBtn(p) + '</div></div></article>';
+    + '</div></article>';
 }
 /* ---------- compare up to 3 pros side by side ---------- */
 S.cmp = [];
@@ -1939,28 +2113,31 @@ BPM.cmpOpen = function () {
 };
 function skel() { var s = ''; for (var i = 0; i < 5; i++) s += '<div class="sk-row"><div class="skel"></div><div><div class="skel" style="width:30%"></div><div class="skel" style="width:55%;height:18px"></div><div class="skel" style="width:70%"></div></div></div>'; return s; }
 function tabs(all) {
-  var nf = Object.keys(S.f).filter(function (k) { return S.f[k] && k !== 'bp' && k !== 'lic'; }).length;
   var ci = S.q ? catIdx(S.qt || S.q) : -1, cur = ci >= 0 && (ci < 14 || /general/i.test(S.q)) ? CATS[ci] : null;
   var cat = function (c, on, q, ic, lab) { return '<button type="button" class="cat' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="BPM.cat(\'' + q + '\')"><span class="ms">' + ic + '</span><span>' + lab + '</span></button>'; };
   return '<div class="tabs-bar"><div class="page tabs-in"><nav class="cats" aria-label="Trades">'
     + cat(null, !S.q && !S.home, '', 'apps', 'All pros') + CATS.map(function (c) { return cat(c, c === cur, c[0], c[2], c[1]); }).join('') + '</nav>'
     + '<button type="button" class="tab maptab' + (S.mapOn ? ' on' : '') + '" onclick="BPM.mapToggle()"><span class="ms">map</span>Map</button>'
-    + '<button type="button" class="tab tools' + (S.tools ? ' on' : '') + '" onclick="BPM.tools()" aria-expanded="' + !!S.tools + '"><span class="ms">tune</span><span class="tl-l">Filters</span>' + (nf ? ' <span class="n">' + nf + '</span>' : '') + '</button>'
     + '</div></div>';
 }
-/* the results header: what you searched, how many, the All / Free quotes / Licensed switch and Cards or List */
+/* the results header: what you searched and how many, List (beside the map) or Grid (no map),
+   then one quiet row: All / Free quotes / Licensed and Filters */
 function seg(all) {
   var nm = all.filter(function (p) { return p.kind === 'm'; }).length, nl = all.length - nm;
-  var t = function (k, label, n) { var on = !S.mapOn && (S.tab || 'all') === k; return '<button type="button" class="tab sg' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="BPM.tab(\'' + k + '\')">' + label + (n != null ? ' <span class="n">' + n + '</span>' : '') + '</button>'; };
-  return '<div class="seg" role="group" aria-label="Show">' + t('all', 'All', all.length || null) + t('bp', 'Free quotes', nm) + t('lic', 'Licensed', nl) + '</div>';
+  var t = function (k, label, n) { var on = !S.mapOn && (S.tab || 'all') === k; return '<button type="button" class="tab sg' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="BPM.tab(\'' + k + '\')">' + label + (n ? ' <span class="n">' + n + '</span>' : '') + '</button>'; };
+  return '<div class="rseg" role="group" aria-label="Show">' + t('all', 'All', null) + t('bp', 'Free quotes', nm) + t('lic', 'Licensed', nl) + '</div>';
 }
-function resHead(all, what) {
-  var lay = function (k, ic, lab) { var on = (S.lay || 'cards') === k; return '<button type="button" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '" aria-label="' + lab + '" title="' + lab + '" onclick="BPM.lay(\'' + k + '\')"><span class="ms">' + ic + '</span></button>'; };
+function resHead(all, what, n) {
+  var nf = Object.keys(S.f).filter(function (k) { return S.f[k] && k !== 'bp' && k !== 'lic'; }).length;
+  var lay = function (k, ic, lab) { var on = S.lay === k; return '<button type="button" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '" onclick="BPM.lay(\'' + k + '\')"><span class="ms">' + ic + '</span><span class="ll">' + lab + '</span></button>'; };
   var h = S.home ? '<h2>Pros near ' + esc(title(S.near)) + '</h2>'
     : '<h1>' + esc(S.qt ? title(S.qt) + ' pros' : /\b(pros?|contractors?|services?)$/i.test(what) ? title(what) : title(what) + ' pros') + ' near ' + esc(title(S.near)) + '</h1>';
-  return '<div class="rh"><div class="rh-tx">' + h + '</div><div class="rh-c">' + seg(all) + '<div class="lay" role="group" aria-label="Layout">' + lay('cards', 'grid_view', 'Cards') + lay('list', 'view_agenda', 'List') + '</div></div></div>';
+  var sub = '<p class="count">' + n + (n === 1 ? ' pro' : ' pros') + (S.qt && !S.home ? ' for “' + esc(what.toLowerCase()) + '”' : '')
+    + (S.home ? ' <span class="d">·</span> <button type="button" class="linkb" onclick="BPM.where()">' + (S.nearGuess ? 'Use your ZIP' : 'Change area') + '</button>' : ' <span class="d">·</span> licensed, insured and reviewed') + '</p>';
+  return '<div class="rh"><div class="rh-tx">' + h + sub + '</div><div class="lay" role="group" aria-label="View">' + lay('list', 'view_list', 'List') + lay('grid', 'grid_view', 'Grid') + '</div></div>'
+    + '<div class="rbar">' + seg(all) + '<button type="button" class="tab tools' + (S.tools ? ' on' : '') + '" onclick="BPM.tools()" aria-expanded="' + !!S.tools + '"><span class="ms">tune</span><span class="tl-l">Filters</span>' + (nf ? ' <span class="n">' + nf + '</span>' : '') + '</button></div>';
 }
-BPM.lay = function (k) { S.lay = k; ls.set('bpm_lay', k); T('filter', { q: 'layout:' + k }); S.anim = true; drawResults(); };
+BPM.lay = function (k) { if (S.lay === k) return; S.lay = k; ls.set('bpm_view', k); T('filter', { q: 'layout:' + k }); if (S.mapOn) { S.mapOn = false; document.body.classList.remove('mapon'); } S.anim = true; drawResults(); jump(0); };
 function drawResults() {
   var what = S.q ? title(S.q) : 'Contractors';
   document.title = S.home ? 'BuilderPro · Find a licensed contractor near you' : what + (S.near ? ' near ' + S.near : '') + ' · BuilderPro';
@@ -1982,24 +2159,25 @@ function drawResults() {
     }
     list = L;
     var show = L.slice(0, S.shown), mem = show.filter(function (p) { return p.kind === 'm'; }), lic = show.filter(function (p) { return p.kind === 'l'; });
-    var RC = S.lay === 'list' ? card : gcard, LCL = S.lay === 'list' ? 'list' : 'list grid';
+    var RC = S.lay === 'grid' ? gcard : card, LCL = S.lay === 'grid' ? 'list grid' : 'list';
     var grouped = S.sort === 'best' && !matchOn() && (S.tab || 'all') === 'all' && mem.length && lic.length;
     /* each pro's place in the list: the top of the list sits on top on the map */
     (grouped ? mem.concat(lic) : show).concat(L.slice(S.shown)).forEach(function (p, i) { S.num[p.id] = i + 1; });
-    left = resHead(all, what) + '<p class="count">' + L.length + (L.length === 1 ? ' result' : ' results') + (S.home ? '' : ' for <b style="color:var(--ink);font-weight:600">' + esc(what.toLowerCase()) + '</b>' + (S.qt ? ' <span class="qt">(' + esc(S.qt) + ' pros)</span>' : '') + ' near ' + esc(S.near)) + (S.home ? ' <span class="d" style="color:var(--mut2)">·</span> <button type="button" class="linkb" onclick="BPM.where()">' + (S.nearGuess ? 'Use your ZIP' : 'Change') + '</button>' : ' <span class="d" style="color:var(--mut2)">·</span> <span class="okline"><span class="ms">check</span>No account needed</span>') + '</p>' + tools + matchBar()
+    left = resHead(all, what, L.length) + tools + matchBar()
       + (!L.length ? '<div class="empty"><h2>No pros match those filters</h2><p>Turn one off to see more.</p><button type="button" class="btn line" onclick="BPM.clearF()">Clear filters</button></div>'
-        : grouped ? '<div class="grp"><h2>On BuilderPro</h2><span>Free quotes online, no account needed</span></div><div class="' + LCL + '">' + mem.map(RC).join('') + '</div>'
-          + '<div class="grp" style="margin-top:26px"><h2>Licensed contractors</h2><span>From the state license board</span></div><div class="' + LCL + '">' + lic.map(RC).join('') + '</div>'
+        : grouped ? '<div class="grp"><h2>On BuilderPro</h2><span>Free quotes online</span></div><div class="' + LCL + '">' + mem.map(RC).join('') + '</div>'
+          + '<div class="grp"><h2>Licensed in California</h2><span>From the state license board</span></div><div class="' + LCL + '">' + lic.map(RC).join('') + '</div>'
         : '<div class="' + LCL + '">' + show.map(RC).join('') + '</div>')
       + (L.length > S.shown ? '<div class="morebar"><button type="button" class="btn line" onclick="BPM.more()">More results</button></div>' : '')
       + (all.some(function (p) { return p.kind === 'l'; }) ? '<p class="note"><span class="ms">info</span><span>Licensed contractors come from the California Contractors State License Board\'s public list; reviews are from homeowners on BuilderPro. Map pins show each pro\'s ZIP area, not their address. Check a license before you hire.</span></p>' : '');
   }
   if (S.home) left = homeHead() + left + homeFoot();
   var anim = S.anim && !CALM; S.anim = false;
-  m.innerHTML = tabs(all) + '<div class="page"><div class="res' + (anim ? ' anim' : '') + '"><div class="res-l">' + left + '</div><div class="res-m" id="mapSlot"></div></div></div>'
-    + (!S.home && all.length ? '<button type="button" class="mapfab" onclick="BPM.mapToggle()"><span class="ms">' + (S.mapOn ? 'view_agenda' : 'map') + '</span><span>' + (S.mapOn ? 'List' : 'Map') + '</span></button>' : '')
+  var grid = S.lay === 'grid';
+  m.innerHTML = tabs(all) + '<div class="page"><div class="res' + (grid ? ' nomap' : '') + (anim ? ' anim' : '') + '"><div class="res-l">' + left + '</div>' + (grid ? '' : '<div class="res-m" id="mapSlot"></div>') + '</div></div>'
+    + (!S.home && !grid && all.length ? '<button type="button" class="mapfab" onclick="BPM.mapToggle()"><span class="ms">' + (S.mapOn ? 'view_agenda' : 'map') + '</span><span>' + (S.mapOn ? 'List' : 'Map') + '</span></button>' : '')
     + (S.home ? '<div class="qbar"><button type="button" class="btn ink" onclick="BPM.match()"><span class="ms">checklist</span>Best match</button><button type="button" class="btn ghost" onclick="BPM.toCheck()"><span class="ms">verified_user</span>Check a license</button></div>' : '');
-  mapMount(list);
+  if (!grid) mapMount(list); else if (MAP.el && MAP.el.parentNode) MAP.el.parentNode.removeChild(MAP.el);
   drawTray();
   watchMore();
 }
@@ -2017,7 +2195,7 @@ BPM.more = function (auto) {
   T('more', { q: S.q, near: S.near });
   S.shown += 12;
   if (!lists.length) { var y = window.scrollY; drawResults(); jump(y); return; }
-  var RC = S.lay === 'list' ? card : gcard;
+  var RC = S.lay === 'grid' ? gcard : card;
   var put = function (el, arr) { if (arr.length) el.insertAdjacentHTML('beforeend', arr.map(function (p, i) { return RC(p, i); }).join('')); };
   if (lists.length > 1) { put(lists[0], add.filter(function (p) { return p.kind === 'm'; })); put(lists[1], add.filter(function (p) { return p.kind !== 'm'; })); }
   else put(lists[0], add);
@@ -2692,7 +2870,7 @@ function route(fresh) {
 
 /* ---------- smooth scrolling and scroll-in sections, the same as the contractors site (site/site.js) ---------- */
 var BPL = null;
-S.lay = ls.get('bpm_lay') === 'list' ? 'list' : 'cards';
+S.lay = ls.get('bpm_view') === 'grid' ? 'grid' : 'list';
 function jump(y) { if (BPL) { BPL.resize(); BPL.scrollTo(y, { immediate: true, force: true }); } else window.scrollTo(0, y); }
 if (!CALM && window.Lenis) try {
   BPL = new Lenis({ lerp: 0.1, allowNestedScroll: true,
