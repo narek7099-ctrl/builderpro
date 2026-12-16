@@ -690,3 +690,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-16 find-a-pro results redesign (photo cards, trade bar, cards/list switch, phone map button): restore to 3f4e5cd
 - 2026-12-16 find-a-pro endless scroll (more pros load on their own) + lighter cards: restore to 3aef151
 - 2026-12-16 find-a-pro v2: rows beside map + map-free grid, calmer header, new 4-tap match quiz, website palette: restore to a7def9d
+- 2026-12-16 find-a-pro native scrolling (no Lenis, no blur bars, no fixed backgrounds): restore to d1fae25

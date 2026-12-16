@@ -919,7 +919,7 @@ a.linkb:hover{text-decoration:underline}
 /* ---------- the contractors-site feel (contractors.html): the same type, glass, light and motion ---------- */
 :root{--disp:'General Sans',"Inter Tight",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--settle:cubic-bezier(.39,.575,.565,1);--glide:cubic-bezier(.16,1,.3,1);--top:72px;--blue:#087458;--blue-s:#E3F6EF;
   --glass:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.74));--g-rim:rgba(255,255,255,.95);--g-sh:0 1px 2px rgba(22,25,29,.04),0 16px 36px -22px rgba(22,25,29,.24);--g-sh2:0 2px 6px rgba(22,25,29,.05),0 26px 48px -24px rgba(22,25,29,.30)}
-body{background:#EEF1F6 radial-gradient(70% 55% at 85% 10%,rgba(22,199,154,.07),transparent 60%) fixed}
+body{background:#EEF1F6 radial-gradient(70% 55% at 85% 10%,rgba(22,199,154,.07),transparent 60%) no-repeat}
 /* the floating glass pill */
 .top,body.rs .top,body.pfv .top{background:linear-gradient(rgba(238,241,246,.92),rgba(238,241,246,.62));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:none;padding:calc(10px + env(safe-area-inset-top)) 12px 0}
 .top .top-in{height:calc(var(--top) - 10px);max-width:1280px;margin:0 auto;padding:0 10px 0 18px;gap:18px;border-radius:999px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border:1px solid rgba(22,25,29,.07);box-shadow:0 10px 40px rgba(22,25,29,.08)}
@@ -976,7 +976,7 @@ body{background:#EEF1F6 radial-gradient(70% 55% at 85% 10%,rgba(22,199,154,.07),
 /* ---------- results v2 (2026-12-16, owner: rows beside the map, a grid without the map, less going on,
    the website's colors). Palette from contractors.html: frosted mint and sea-glass light, emerald, ink. ---------- */
 :root{--bar:66px;--em:#0B8A69;--sea:#1F7F7C;--ink0:#15181C;--frost:rgba(255,255,255,.78)}
-body{background:#ECF1F2 radial-gradient(60% 45% at 8% 0%,rgba(22,199,154,.10),transparent 62%) fixed,radial-gradient(55% 50% at 100% 18%,rgba(70,170,190,.09),transparent 60%) fixed}
+body{background:radial-gradient(1100px 700px at 8% 0%,rgba(22,199,154,.10),transparent 62%) no-repeat,radial-gradient(900px 700px at 100% 0%,rgba(70,170,190,.09),transparent 60%) no-repeat,#ECF1F2}
 .t0{--ta:#DCF3EA;--tc:#0B7A5E}.t1{--ta:#DCEFEE;--tc:#1D6F6D}.t2{--ta:#E7EEE3;--tc:#4B6A4E}
 .t3{--ta:#E2EEF0;--tc:#2F5F68}.t4{--ta:#E6EBEE;--tc:#3F4E5A}.t5{--ta:#D6F0EA;--tc:#126B58}
 /* the trade bar */
@@ -1203,6 +1203,12 @@ body{background:#ECF1F2 radial-gradient(60% 45% at 8% 0%,rgba(22,199,154,.10),tr
 .jobs-s{margin-top:30px}
 .job{background:rgba(255,255,255,.7)}
 @media (max-width:640px){.hero{margin-top:12px;padding:24px 20px 22px;border-radius:24px}}
+
+/* scroll speed (2026-12-16): no live blur behind the sticky bars; they're nearly solid instead */
+.top,body.rs .top,body.pfv .top{background:linear-gradient(#ECF1F2 60%,rgba(236,241,242,.96));-webkit-backdrop-filter:none;backdrop-filter:none}
+.top .top-in{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+.tabs-bar{background:#ECF1F2;-webkit-backdrop-filter:none;backdrop-filter:none}
+.row.lr,.row.gc .gc-ph,.job{will-change:auto}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:hidden}
 @media (max-width:980px){:root{--top:64px}.top .top-in{padding:0 6px 0 14px}}
@@ -1234,7 +1240,6 @@ html.lenis,html.lenis body{height:auto}
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js"></script>
-<script src="/site/vendor/lenis.min.js?v=1.3.26"></script>
 <script>
 (function () {
 'use strict';
@@ -2892,14 +2897,15 @@ function route(fresh) {
 var BPL = null;
 S.lay = ls.get('bpm_view') === 'grid' ? 'grid' : 'list';
 function jump(y) { if (BPL) { BPL.resize(); BPL.scrollTo(y, { immediate: true, force: true }); } else window.scrollTo(0, y); }
-if (!CALM && window.Lenis) try {
+/* 2026-12-16 owner: "the scroll is too laggy, make it normal": plain browser scrolling, no smoothing layer */
+if (false && !CALM && window.Lenis) try {
   BPL = new Lenis({ lerp: 0.1, allowNestedScroll: true,
     prevent: function (n) { return !!(n.closest && n.closest('.ov, .res-m, .maplibregl-map, .menu, .sug, .tabs-in, .strip, [data-lenis-prevent]')); } });
   (function raf(t) { BPL.raf(t); requestAnimationFrame(raf); })(0);
   new MutationObserver(function () { var l = document.body.classList.contains('lock'); if (l && !BPL.isStopped) BPL.stop(); else if (!l && BPL.isStopped) BPL.start(); })
     .observe(document.body, { attributes: true, attributeFilter: ['class'] });
 } catch (e) { BPL = null; }
-if (!CALM && window.IntersectionObserver) (function () {
+if (false && window.IntersectionObserver) (function () {
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px' });
   function mark() {
     var h = window.innerHeight;
