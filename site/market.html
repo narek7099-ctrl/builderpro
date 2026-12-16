@@ -961,6 +961,112 @@ body{background:#EEF1F6 radial-gradient(70% 55% at 85% 10%,rgba(22,199,154,.07),
 .btn:active,.chip:active,.tl:active,.job:active,.sq-go:active{transform:scale(.97) !important;transition-duration:.12s}
 .chip:hover{transform:translateY(-1px)}
 .tab{transition:color .25s,border-color .35s var(--glide)}
+/* ---------- results, redesigned (2026-12-16): a trade bar with icons, a clean header, big cards ---------- */
+:root{--bar:70px}
+.tabs-bar{background:rgba(238,241,246,.9);-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px)}
+.t1{--ta:#E3F2F0;--tc:#1E6F66}
+.tabs-in{height:auto;gap:10px;align-items:stretch}
+.cats{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding-top:10px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.cats::-webkit-scrollbar{display:none}
+.cat{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;padding:0 10px 9px;border-bottom:2px solid transparent;color:var(--mut);font-size:12.5px;font-weight:600;white-space:nowrap;transition:color .25s,border-color .35s var(--glide)}
+.cat .ms{font-size:25px;transition:transform .45s var(--glide)}
+.cat:hover{color:var(--ink);border-bottom-color:rgba(22,25,29,.18)}
+.cat:hover .ms{transform:translateY(-2px)}
+.cat.on{color:var(--ink);border-bottom-color:var(--ink)}
+.cat:focus-visible{outline:2px solid var(--mint-d);outline-offset:-2px;border-radius:8px}
+.tabs-in .tab.tools{align-self:center;height:44px;padding:0 16px;margin-left:4px;border:1px solid rgba(22,25,29,.12);border-radius:14px;background:rgba(255,255,255,.85);color:var(--ink);font-weight:600}
+.tabs-in .tab.tools.on{border-color:var(--ink)}
+.tabs-in .tab.tools .n{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:var(--ink);color:#fff;font-size:11.5px}
+.tabs-in .tab.maptab{display:none !important}
+.res-m{top:calc(var(--top) + var(--bar) + 14px + env(safe-area-inset-top));height:calc(100vh - var(--top) - var(--bar) - 28px - env(safe-area-inset-top))}
+.rh{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;margin:22px 0 0}
+.rh h1,.rh h2{margin:0;font-family:var(--disp);font-size:28px;font-weight:600;letter-spacing:-.035em;line-height:1.1}
+.rh-c{display:flex;align-items:center;gap:10px}
+.rh+.count{margin:6px 0 0}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(22,25,29,.055)}
+.seg .tab{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 14px;border-radius:999px;border-bottom:0;font-size:14px;color:var(--ink2);transition:background .3s,color .2s,box-shadow .3s}
+.seg .tab .n{display:inline;color:var(--mut2);font-weight:500}
+.seg .tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(22,25,29,.08),0 4px 12px -4px rgba(22,25,29,.15)}
+.lay{display:inline-flex;padding:4px;border-radius:12px;background:rgba(22,25,29,.055)}
+.lay button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:36px;height:34px;border-radius:9px;color:var(--mut);transition:background .3s,color .2s}
+.lay button .ms{font-size:20px}
+.lay button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(22,25,29,.08)}
+.mbar2.ask{flex-wrap:nowrap;margin:14px 0 2px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(22,25,29,.07)}
+.mbar2.ask>div:first-child{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
+.mbar2.ask .btn{flex:none}
+.mbar2.ask>div:first-child{flex:1}
+.rh{align-items:center}
+.mbar2.ask b{font-size:14.5px}
+.mbar2.ask span{font-size:13.5px;color:var(--mut)}
+.grp{margin:26px 0 12px}
+.grp h2{font-size:20px;white-space:nowrap}
+.grp{flex-wrap:wrap;row-gap:2px}
+/* the cards */
+.list.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}
+.row.gc,.row.gc:hover{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;transform:none}
+.gc-ph{position:relative;z-index:2;isolation:isolate;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--soft);box-shadow:var(--g-sh);transition:box-shadow .5s var(--glide),transform .5s var(--glide)}
+.row.gc:hover .gc-ph{box-shadow:var(--g-sh2);transform:translateY(-3px)}
+.row.gc.hl .gc-ph{box-shadow:0 0 0 2px var(--mint-d),var(--g-sh2)}
+.gc .th{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:0}
+.gc .th .md{position:absolute;top:0;left:0;width:100%;height:100%;transition:transform 1.1s var(--glide)}
+.row.gc:hover .th .md{transform:scale(1.045)}
+.gc-badge{position:absolute;left:12px;top:12px;z-index:2;display:flex;gap:6px;align-items:center;pointer-events:none}
+.gc-badge .pl{height:28px;padding:0 11px;background:rgba(255,255,255,.93);color:var(--ink);font-size:13px;font-weight:600;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 2px 10px -2px rgba(22,25,29,.2)}
+.gc-badge .pl .ms{color:var(--mint-d)}
+.gc .ib{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;background:rgba(255,255,255,.9);color:var(--ink);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 2px 10px -2px rgba(22,25,29,.22);transition:transform .35s var(--glide),background .2s}
+.gc .ib:hover{background:#fff;transform:scale(1.08)}
+.gc-b{padding:12px 4px 0;min-width:0}
+.gc-t{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.gc .nh{min-width:0}
+.gc .nm{font-family:var(--disp);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.gc .nm::after{content:'';position:absolute;inset:0;z-index:1}
+.gc .nm:hover{color:var(--ink);text-decoration:none}
+.row.gc{position:relative}
+.gc-a .btn,.gc-a .cmpk,.gc-a a{position:relative;z-index:2}
+.gc-r{flex:none;display:inline-flex;align-items:center;gap:3px;margin-top:1px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.gc-r .ms{font-size:16px;font-variation-settings:'FILL' 1}
+.gc-r i{font-style:normal;font-weight:500;color:var(--mut);margin-left:2px}
+.gc-r.none{color:var(--mut);font-weight:550;font-size:13.5px}
+.gc .m{display:flex;flex-wrap:wrap;gap:2px 6px;margin-top:2px;font-size:14.5px;color:var(--ink2)}
+.gc .d{color:var(--mut2)}
+.gc-f{display:flex;flex-wrap:wrap;gap:2px 6px;margin-top:1px;font-size:14px;color:var(--mut)}
+.gc-f .mi{color:var(--ink2);font-weight:550}
+.gc .mwhy{margin-top:6px}
+.gc-badge .msc{pointer-events:auto}
+.gc-a{display:flex;align-items:center;gap:8px;margin-top:12px}
+.gc-a .btn.sm{height:38px}
+/* the cover for a pro without photos */
+.md.plate{display:grid;place-items:center;overflow:hidden;background:radial-gradient(80% 70% at var(--x) 0%,rgba(255,255,255,.8),rgba(255,255,255,0) 62%),linear-gradient(var(--a),var(--ta),color-mix(in srgb,var(--ta) 74%,var(--tc)))}
+.md.plate::before{content:'';position:absolute;inset:0;background-image:linear-gradient(color-mix(in srgb,var(--tc) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--tc) 9%,transparent) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(90% 80% at 50% 50%,#000 30%,transparent 85%);mask-image:radial-gradient(90% 80% at 50% 50%,#000 30%,transparent 85%)}
+.md.plate .pi{position:absolute;right:-18px;bottom:-34px;font-size:190px;line-height:1;color:var(--tc);opacity:.12;transform:rotate(-10deg);font-variation-settings:'opsz' 48,'wght' 300,'FILL' 0}
+.md.plate b{position:relative;display:grid;place-items:center;width:82px;height:82px;border-radius:24px;background:rgba(255,255,255,.9);box-shadow:0 14px 34px -14px rgba(22,25,29,.35);font-family:var(--disp);font-size:30px;font-weight:600;letter-spacing:-.03em;color:var(--tc)}
+/* Map / List on phones */
+.mapfab{display:none}
+@media (max-width:980px){
+  :root{--bar:64px}
+  .mapfab{all:unset;box-sizing:border-box;cursor:pointer;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:36;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;box-shadow:0 12px 30px -10px rgba(22,25,29,.55);transition:transform .35s var(--glide)}
+  .mapfab .ms{font-size:20px}
+  .mapfab:active{transform:translateX(-50%) scale(.96)}
+  body.cmpon .mapfab{bottom:calc(96px + env(safe-area-inset-bottom))}
+  body.mapon .res-m{top:calc(var(--top) + var(--bar) + env(safe-area-inset-top))}
+  body.rs:not(.hm) main{padding-bottom:84px}
+  .cat{min-width:58px;padding:0 6px 8px;font-size:12px}
+  .cat .ms{font-size:23px}
+  .tabs-in .tab.tools{height:40px;padding:0 12px}
+  .tabs-in .tab.tools .tl-l{display:none}
+}
+@media (max-width:640px){
+  .list.grid{grid-template-columns:1fr;gap:26px}
+  .rh{margin-top:16px}
+  .rh h1,.rh h2{font-size:23px}
+  .rh-c{width:100%;justify-content:space-between}
+  .seg .tab{padding:0 11px;font-size:13.5px}
+  .mbar2.ask{border-radius:18px}
+  .mbar2.ask span{display:none}
+  .seg .tab .n{display:none}
+  .mbar2.ask b{white-space:nowrap}
+  .gc-ph{aspect-ratio:16/11}
+}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:hidden}
 @media (max-width:980px){:root{--top:64px}.top .top-in{padding:0 6px 0 14px}}
@@ -1754,6 +1860,33 @@ function card(p, i) {
     + '<div class="ra">' + main + '<button type="button" class="ib' + (savedHas(p.id) ? ' on' : '') + '" onclick="BPM.save(\'' + id + '\')" aria-pressed="' + savedHas(p.id) + '" aria-label="Save ' + esc(p.name) + '"><span class="ms">favorite</span></button></div>'
     + '</article>';
 }
+/* the big card (Cards layout): a cover, then the name and rating, what and where, and the one button.
+   No photo yet: a plate in their trade's color with their initials, never a stock photo passed off as theirs. */
+function plate(p) {
+  if (p.kind === 'm' && p.cover) return '<div class="md"><img src="' + esc(p.cover) + '" alt="" loading="lazy"></div>';
+  var ex = exPhoto(p); if (ex) return ex;
+  var i = catIdx(p.trade + ' ' + p.name), r = rnd(String(p.id || p.name)), r2 = rnd(String(p.name || '') + 'x');
+  var tone = r < .4 ? TINT[i] : [2, 4, 3, 5, 0][Math.floor(r2 * 5)];
+  return '<div class="md plate t' + tone + '" style="--a:' + Math.round(120 + r * 100) + 'deg;--x:' + Math.round(15 + r2 * 70) + '%" aria-hidden="true"><span class="ms pi">' + CATS[i][2] + '</span><b>' + esc(initials(p.name)) + '</b></div>';
+}
+function gcard(p, i) {
+  var id = qid(p.id), tel = String(p.phone || '').replace(/[^\d+]/g, ''), m = p.kind === 'm', mt = miTxt(p);
+  var badge = m ? '<span class="pl bp"><span class="ms">bolt</span>Free quotes</span>'
+    : '<span class="pl ok"><span class="ms">verified</span>Licensed' + (p.years ? ' ' + p.years + (p.years === 1 ? ' yr' : ' yrs') : '') + '</span>';
+  var rate = p.rating && p.count ? '<span class="gc-r"><span class="ms">star</span>' + p.rating.toFixed(1) + '<i>(' + p.count + ')</i></span>' : '<span class="gc-r none">New</span>';
+  var facts = [mt ? '<span class="mi">' + mt + '</span>' : '', m ? (p.verified ? 'License verified' : p.lic ? 'License #' + esc(p.lic) : '') : p.workers ? 'Workers\' comp' : '', !m && p.bonded ? 'Bonded' : '', p.sample ? 'Sample listing' : ''].filter(Boolean);
+  var cta = m ? '<button type="button" class="btn mint sm" onclick="BPM.quote(\'' + id + '\')">Request quote</button>'
+    : tel ? '<a class="btn line sm" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(p.id) + '"><span class="ms">call</span>Call</a>' : '';
+  return '<article class="row gc" data-id="' + esc(p.id) + '" style="--i:' + Math.min(i || 0, 10) + '">'
+    + '<div class="gc-ph"><button type="button" class="th" onclick="BPM.open(\'' + id + '\')" aria-label="' + esc(p.name) + '" tabindex="-1">' + plate(p) + '</button>'
+    + '<div class="gc-badge">' + badge + (matchOn() ? scoreTag(p) : '') + '</div>'
+    + '<button type="button" class="ib' + (savedHas(p.id) ? ' on' : '') + '" onclick="BPM.save(\'' + id + '\')" aria-pressed="' + savedHas(p.id) + '" aria-label="Save ' + esc(p.name) + '"><span class="ms">favorite</span></button></div>'
+    + '<div class="gc-b"><div class="gc-t"><h3 class="nh"><button type="button" class="nm" onclick="BPM.open(\'' + id + '\')">' + esc(p.name) + '</button></h3>' + rate + '</div>'
+    + '<div class="m"><span>' + esc(String(p.trade).split(' · ').slice(0, 2).join(' · ')) + '</span>' + (p.city ? '<span class="d">·</span><span>' + esc(title(p.city)) + '</span>' : '') + '</div>'
+    + (facts.length ? '<div class="gc-f">' + facts.join('<span class="d">·</span>') + '</div>' : '')
+    + (matchOn() ? matchLine(p) : '')
+    + '<div class="gc-a">' + cta + cmpBtn(p) + '</div></div></article>';
+}
 /* ---------- compare up to 3 pros side by side ---------- */
 S.cmp = [];
 var inCmp = function (id) { return S.cmp.some(function (x) { return x.id === id; }); };
@@ -1806,14 +1939,28 @@ BPM.cmpOpen = function () {
 };
 function skel() { var s = ''; for (var i = 0; i < 5; i++) s += '<div class="sk-row"><div class="skel"></div><div><div class="skel" style="width:30%"></div><div class="skel" style="width:55%;height:18px"></div><div class="skel" style="width:70%"></div></div></div>'; return s; }
 function tabs(all) {
-  var nm = all.filter(function (p) { return p.kind === 'm'; }).length, nl = all.length - nm;
-  var t = function (k, ic, label, n) { var on = (S.tab || 'all') === k; return '<button type="button" class="tab' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="BPM.tab(\'' + k + '\')">' + (ic ? '<span class="ms">' + ic + '</span>' : '') + label + (n != null ? ' <span class="n">' + n + '</span>' : '') + '</button>'; };
-  return '<div class="tabs-bar"><div class="page tabs-in"><span class="lead-sp"></span>'
-    + t('all', 'search', 'All', all.length || null) + t('bp', 'bolt', 'Free quotes', nm) + t('lic', 'verified', 'Licensed', nl)
+  var nf = Object.keys(S.f).filter(function (k) { return S.f[k] && k !== 'bp' && k !== 'lic'; }).length;
+  var ci = S.q ? catIdx(S.qt || S.q) : -1, cur = ci >= 0 && (ci < 14 || /general/i.test(S.q)) ? CATS[ci] : null;
+  var cat = function (c, on, q, ic, lab) { return '<button type="button" class="cat' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="BPM.cat(\'' + q + '\')"><span class="ms">' + ic + '</span><span>' + lab + '</span></button>'; };
+  return '<div class="tabs-bar"><div class="page tabs-in"><nav class="cats" aria-label="Trades">'
+    + cat(null, !S.q && !S.home, '', 'apps', 'All pros') + CATS.map(function (c) { return cat(c, c === cur, c[0], c[2], c[1]); }).join('') + '</nav>'
     + '<button type="button" class="tab maptab' + (S.mapOn ? ' on' : '') + '" onclick="BPM.mapToggle()"><span class="ms">map</span>Map</button>'
-    + '<button type="button" class="tab tools' + (S.tools ? ' on' : '') + '" onclick="BPM.tools()" aria-expanded="' + !!S.tools + '"><span class="ms">tune</span>Filters' + (Object.keys(S.f).filter(function (k) { return S.f[k]; }).length ? ' <span class="n">' + Object.keys(S.f).filter(function (k) { return S.f[k]; }).length + '</span>' : '') + '</button>'
+    + '<button type="button" class="tab tools' + (S.tools ? ' on' : '') + '" onclick="BPM.tools()" aria-expanded="' + !!S.tools + '"><span class="ms">tune</span><span class="tl-l">Filters</span>' + (nf ? ' <span class="n">' + nf + '</span>' : '') + '</button>'
     + '</div></div>';
 }
+/* the results header: what you searched, how many, the All / Free quotes / Licensed switch and Cards or List */
+function seg(all) {
+  var nm = all.filter(function (p) { return p.kind === 'm'; }).length, nl = all.length - nm;
+  var t = function (k, label, n) { var on = !S.mapOn && (S.tab || 'all') === k; return '<button type="button" class="tab sg' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="BPM.tab(\'' + k + '\')">' + label + (n != null ? ' <span class="n">' + n + '</span>' : '') + '</button>'; };
+  return '<div class="seg" role="group" aria-label="Show">' + t('all', 'All', all.length || null) + t('bp', 'Free quotes', nm) + t('lic', 'Licensed', nl) + '</div>';
+}
+function resHead(all, what) {
+  var lay = function (k, ic, lab) { var on = (S.lay || 'cards') === k; return '<button type="button" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '" aria-label="' + lab + '" title="' + lab + '" onclick="BPM.lay(\'' + k + '\')"><span class="ms">' + ic + '</span></button>'; };
+  var h = S.home ? '<h2>Pros near ' + esc(title(S.near)) + '</h2>'
+    : '<h1>' + esc(S.qt ? title(S.qt) + ' pros' : /\b(pros?|contractors?|services?)$/i.test(what) ? title(what) : title(what) + ' pros') + ' near ' + esc(title(S.near)) + '</h1>';
+  return '<div class="rh"><div class="rh-tx">' + h + '</div><div class="rh-c">' + seg(all) + '<div class="lay" role="group" aria-label="Layout">' + lay('cards', 'grid_view', 'Cards') + lay('list', 'view_agenda', 'List') + '</div></div></div>';
+}
+BPM.lay = function (k) { S.lay = k; ls.set('bpm_lay', k); T('filter', { q: 'layout:' + k }); S.anim = true; drawResults(); };
 function drawResults() {
   var what = S.q ? title(S.q) : 'Contractors';
   document.title = S.home ? 'BuilderPro · Find a licensed contractor near you' : what + (S.near ? ' near ' + S.near : '') + ' · BuilderPro';
@@ -1835,21 +1982,22 @@ function drawResults() {
     }
     list = L;
     var show = L.slice(0, S.shown), mem = show.filter(function (p) { return p.kind === 'm'; }), lic = show.filter(function (p) { return p.kind === 'l'; });
+    var RC = S.lay === 'list' ? card : gcard, LCL = S.lay === 'list' ? 'list' : 'list grid';
     var grouped = S.sort === 'best' && !matchOn() && (S.tab || 'all') === 'all' && mem.length && lic.length;
     /* each pro's place in the list: the top of the list sits on top on the map */
     (grouped ? mem.concat(lic) : show).concat(L.slice(S.shown)).forEach(function (p, i) { S.num[p.id] = i + 1; });
-    left = tools + matchBar() + (S.home ? '<div class="rhd"><h2>Pros near ' + esc(title(S.near)) + '</h2><span>Licensed, insured and reviewed by homeowners</span></div>' : '') + '<p class="count">' + L.length + (L.length === 1 ? ' result' : ' results') + (S.home ? '' : ' for <b style="color:var(--ink);font-weight:600">' + esc(what.toLowerCase()) + '</b>' + (S.qt ? ' <span class="qt">(' + esc(S.qt) + ' pros)</span>' : '') + ' near ' + esc(S.near)) + (S.home ? ' <span class="d" style="color:var(--mut2)">·</span> <button type="button" class="linkb" onclick="BPM.where()">' + (S.nearGuess ? 'Use your ZIP' : 'Change') + '</button>' : ' <span class="d" style="color:var(--mut2)">·</span> <span class="okline"><span class="ms">check</span>No account needed</span>') + '</p>'
+    left = resHead(all, what) + '<p class="count">' + L.length + (L.length === 1 ? ' result' : ' results') + (S.home ? '' : ' for <b style="color:var(--ink);font-weight:600">' + esc(what.toLowerCase()) + '</b>' + (S.qt ? ' <span class="qt">(' + esc(S.qt) + ' pros)</span>' : '') + ' near ' + esc(S.near)) + (S.home ? ' <span class="d" style="color:var(--mut2)">·</span> <button type="button" class="linkb" onclick="BPM.where()">' + (S.nearGuess ? 'Use your ZIP' : 'Change') + '</button>' : ' <span class="d" style="color:var(--mut2)">·</span> <span class="okline"><span class="ms">check</span>No account needed</span>') + '</p>' + tools + matchBar()
       + (!L.length ? '<div class="empty"><h2>No pros match those filters</h2><p>Turn one off to see more.</p><button type="button" class="btn line" onclick="BPM.clearF()">Clear filters</button></div>'
-        : grouped ? '<div class="grp"><h2>On BuilderPro</h2><span>Free quotes online, no account needed</span></div><div class="list">' + mem.map(card).join('') + '</div>'
-          + '<div class="grp" style="margin-top:26px"><h2>Licensed contractors</h2><span>From the state license board</span></div><div class="list">' + lic.map(card).join('') + '</div>'
-        : '<div class="list">' + show.map(card).join('') + '</div>')
+        : grouped ? '<div class="grp"><h2>On BuilderPro</h2><span>Free quotes online, no account needed</span></div><div class="' + LCL + '">' + mem.map(RC).join('') + '</div>'
+          + '<div class="grp" style="margin-top:26px"><h2>Licensed contractors</h2><span>From the state license board</span></div><div class="' + LCL + '">' + lic.map(RC).join('') + '</div>'
+        : '<div class="' + LCL + '">' + show.map(RC).join('') + '</div>')
       + (L.length > S.shown ? '<div class="morebar"><button type="button" class="btn line" onclick="BPM.more()">More results</button></div>' : '')
       + (all.some(function (p) { return p.kind === 'l'; }) ? '<p class="note"><span class="ms">info</span><span>Licensed contractors come from the California Contractors State License Board\'s public list; reviews are from homeowners on BuilderPro. Map pins show each pro\'s ZIP area, not their address. Check a license before you hire.</span></p>' : '');
   }
   if (S.home) left = homeHead() + left + homeFoot();
-  else left = tradeRow() + left;
   var anim = S.anim && !CALM; S.anim = false;
   m.innerHTML = tabs(all) + '<div class="page"><div class="res' + (anim ? ' anim' : '') + '"><div class="res-l">' + left + '</div><div class="res-m" id="mapSlot"></div></div></div>'
+    + (!S.home && all.length ? '<button type="button" class="mapfab" onclick="BPM.mapToggle()"><span class="ms">' + (S.mapOn ? 'view_agenda' : 'map') + '</span><span>' + (S.mapOn ? 'List' : 'Map') + '</span></button>' : '')
     + (S.home ? '<div class="qbar"><button type="button" class="btn ink" onclick="BPM.match()"><span class="ms">checklist</span>Best match</button><button type="button" class="btn ghost" onclick="BPM.toCheck()"><span class="ms">verified_user</span>Check a license</button></div>' : '');
   mapMount(list);
   drawTray();
@@ -1864,7 +2012,8 @@ BPM.retry = function () { search(); };
 BPM.mapToggle = function (v) {
   S.mapOn = v == null ? !S.mapOn : !!v; document.body.classList.toggle('mapon', S.mapOn);
   var b = document.querySelector('.maptab'); if (b) b.classList.toggle('on', S.mapOn);
-  document.querySelectorAll('.tab:not(.maptab):not(.tools)').forEach(function (x) { x.classList.toggle('on', !S.mapOn && x.getAttribute('onclick').indexOf("'" + (S.tab || 'all') + "'") > 0); });
+  var fb = document.querySelector('.mapfab'); if (fb) fb.innerHTML = '<span class="ms">' + (S.mapOn ? 'view_agenda' : 'map') + '</span><span>' + (S.mapOn ? 'List' : 'Map') + '</span>';
+  document.querySelectorAll('.tab.sg').forEach(function (x) { x.classList.toggle('on', !S.mapOn && x.getAttribute('onclick').indexOf("'" + (S.tab || 'all') + "'") > 0); });
   if (S.mapOn) jump(0);
   setTimeout(function () { if (MAP.gl) MAP.gl.resize(); fitPins(); }, 30);
 };
@@ -2518,6 +2667,7 @@ function route(fresh) {
 
 /* ---------- smooth scrolling and scroll-in sections, the same as the contractors site (site/site.js) ---------- */
 var BPL = null;
+S.lay = ls.get('bpm_lay') === 'list' ? 'list' : 'cards';
 function jump(y) { if (BPL) { BPL.resize(); BPL.scrollTo(y, { immediate: true, force: true }); } else window.scrollTo(0, y); }
 if (!CALM && window.Lenis) try {
   BPL = new Lenis({ lerp: 0.1, allowNestedScroll: true,
