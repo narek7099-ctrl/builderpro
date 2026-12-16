@@ -687,3 +687,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-14 find-a-pro restyle (contractors-site feel, mint contractors site, new dashboard shots): restore to 400ef34
 - 2026-12-16 close-up dashboard + calendar pictures on the contractors site: restore to 3c35d45
 - 2026-12-16 Free plan card in pricing, plan buttons skip the plan step, find-a-pro motion: restore to a227198
+- 2026-12-16 find-a-pro results redesign (photo cards, trade bar, cards/list switch, phone map button): restore to 3f4e5cd
