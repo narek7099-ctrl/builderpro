@@ -1011,9 +1011,9 @@ body{background:#EEF1F6 radial-gradient(70% 55% at 85% 10%,rgba(22,199,154,.07),
 .gc .th .md{position:absolute;top:0;left:0;width:100%;height:100%;transition:transform 1.1s var(--glide)}
 .row.gc:hover .th .md{transform:scale(1.045)}
 .gc-badge{position:absolute;left:12px;top:12px;z-index:2;display:flex;gap:6px;align-items:center;pointer-events:none}
-.gc-badge .pl{height:28px;padding:0 11px;background:rgba(255,255,255,.93);color:var(--ink);font-size:13px;font-weight:600;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 2px 10px -2px rgba(22,25,29,.2)}
+.gc-badge .pl{height:28px;padding:0 11px;background:rgba(255,255,255,.95);color:var(--ink);font-size:13px;font-weight:600;box-shadow:0 2px 10px -2px rgba(22,25,29,.2)}
 .gc-badge .pl .ms{color:var(--mint-d)}
-.gc .ib{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;background:rgba(255,255,255,.9);color:var(--ink);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 2px 10px -2px rgba(22,25,29,.22);transition:transform .35s var(--glide),background .2s}
+.gc .ib{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 2px 10px -2px rgba(22,25,29,.22);transition:transform .35s var(--glide),background .2s}
 .gc .ib:hover{background:#fff;transform:scale(1.08)}
 .gc-b{padding:12px 4px 0;min-width:0}
 .gc-t{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
@@ -2001,13 +2001,38 @@ function drawResults() {
     + (S.home ? '<div class="qbar"><button type="button" class="btn ink" onclick="BPM.match()"><span class="ms">checklist</span>Best match</button><button type="button" class="btn ghost" onclick="BPM.toCheck()"><span class="ms">verified_user</span>Check a license</button></div>' : '');
   mapMount(list);
   drawTray();
+  watchMore();
 }
 BPM.tab = function (k) { S.tab = k; S.f.bp = k === 'bp'; S.f.lic = k === 'lic'; S.shown = 12; S.pick = ''; if (S.mapOn) BPM.mapToggle(false); drawResults(); };
 BPM.tools = function () { S.tools = !S.tools; drawResults(); };
 BPM.filter = function (k) { S.f[k] = !S.f[k]; if (S.f[k]) T('filter', { q: k }); S.shown = 12; S.pick = ''; drawResults(); };
 BPM.clearF = function () { var t = S.tab; S.f = { bp: t === 'bp', lic: t === 'lic' }; drawResults(); };
 BPM.sortBy = function (v) { S.sort = v; drawResults(); };
-BPM.more = function () { T('more', { q: S.q, near: S.near }); var y = window.scrollY; S.shown += 12; drawResults(); jump(y); };
+/* more pros load on their own well before the end of the list, added in place (no redraw, no scroll reset),
+   so scrolling never stops at a button. The button stays for keyboards and if the observer can't run. */
+var MORE_IO = null;
+BPM.more = function (auto) {
+  var L = filtered(), from = S.shown, add = L.slice(from, from + 12), lists = document.querySelectorAll('#main .res-l .list');
+  if (!add.length) return;
+  T('more', { q: S.q, near: S.near });
+  S.shown += 12;
+  if (!lists.length) { var y = window.scrollY; drawResults(); jump(y); return; }
+  var RC = S.lay === 'list' ? card : gcard;
+  var put = function (el, arr) { if (arr.length) el.insertAdjacentHTML('beforeend', arr.map(function (p, i) { return RC(p, i); }).join('')); };
+  if (lists.length > 1) { put(lists[0], add.filter(function (p) { return p.kind === 'm'; })); put(lists[1], add.filter(function (p) { return p.kind !== 'm'; })); }
+  else put(lists[0], add);
+  add.forEach(function (p, i) { if (!S.num[p.id]) S.num[p.id] = from + i + 1; });
+  if (L.length <= S.shown) { var mb = document.querySelector('#main .morebar'); if (mb) mb.parentNode.removeChild(mb); if (MORE_IO) MORE_IO.disconnect(); }
+  else if (MORE_IO) { var b = document.querySelector('#main .morebar'); if (b) { MORE_IO.unobserve(b); MORE_IO.observe(b); } }
+  if (BPL) BPL.resize();
+};
+function watchMore() {
+  if (MORE_IO) { MORE_IO.disconnect(); MORE_IO = null; }
+  var mb = document.querySelector('#main .morebar');
+  if (!mb || !window.IntersectionObserver) return;
+  MORE_IO = new IntersectionObserver(function (es) { if (es[0].isIntersecting) BPM.more(true); }, { rootMargin: '0px 0px 1600px 0px' });
+  MORE_IO.observe(mb);
+}
 BPM.retry = function () { search(); };
 BPM.mapToggle = function (v) {
   S.mapOn = v == null ? !S.mapOn : !!v; document.body.classList.toggle('mapon', S.mapOn);
