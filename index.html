@@ -975,7 +975,7 @@ body{background:#EEF1F6 radial-gradient(70% 55% at 85% 10%,rgba(22,199,154,.07),
 .tab{transition:color .25s,border-color .35s var(--glide)}
 /* ---------- results v2 (2026-12-16, owner: rows beside the map, a grid without the map, less going on,
    the website's colors). Palette from contractors.html: frosted mint and sea-glass light, emerald, ink. ---------- */
-:root{--bar:66px;--em:#0B8A69;--sea:#1F7F7C;--ink0:#15181C;--frost:rgba(255,255,255,.78)}
+:root{--bar:0px;--em:#0B8A69;--sea:#1F7F7C;--ink0:#15181C;--frost:rgba(255,255,255,.78)}
 body{background:radial-gradient(1100px 700px at 8% 0%,rgba(22,199,154,.10),transparent 62%) no-repeat,radial-gradient(900px 700px at 100% 0%,rgba(70,170,190,.09),transparent 60%) no-repeat,#ECF1F2}
 .t0{--ta:#DCF3EA;--tc:#0B7A5E}.t1{--ta:#DCEFEE;--tc:#1D6F6D}.t2{--ta:#E7EEE3;--tc:#4B6A4E}
 .t3{--ta:#E2EEF0;--tc:#2F5F68}.t4{--ta:#E6EBEE;--tc:#3F4E5A}.t5{--ta:#D6F0EA;--tc:#126B58}
@@ -1009,7 +1009,13 @@ body{background:radial-gradient(1100px 700px at 8% 0%,rgba(22,199,154,.10),trans
 .rseg .tab .n{color:var(--mut2);font-weight:500}
 .rseg .tab.on{background:var(--ink0);border-color:var(--ink0);color:#fff}
 .rseg .tab.on .n{color:rgba(255,255,255,.6)}
-.rbar .tab.tools{margin:0 0 0 auto;align-self:center;flex:none}
+.rbar .tab.tools{margin:0;align-self:center;flex:none}
+.rbar .tab.mkb{margin:0 0 0 auto;flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 15px;border:0;border-radius:999px;background:var(--ink0);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.rbar .tab.mkb .ms{font-size:17px;color:#7FE3C4}
+.rbar .tab.mkb:hover{background:#000}
+.rbar .rseg+.tab.tools{margin-left:auto}
+/* the labeled "AI match" button is already in the top bar on wider screens, so the pill is phone-only */
+@media (min-width:641px){.rbar .tab.mkb{display:none}.rbar .tab.mkb+.tab.tools{margin-left:auto}.rbar .rseg{flex-wrap:nowrap}}
 .rbar .rseg{align-items:center;margin:0;padding:0;background:none;border:0;box-shadow:none}
 .rbar .tab.tools .ms{font-size:18px}
 .rbar .tab.tools.on{border-color:var(--ink0);color:var(--ink0)}
@@ -1040,13 +1046,19 @@ body{background:radial-gradient(1100px 700px at 8% 0%,rgba(22,199,154,.10),trans
 .fx{column-gap:5px}.fx .pl{margin-right:5px}
 .fx .pl{height:24px;padding:0 9px;font-size:12.5px}
 .pl.ok,.pl.bp{background:rgba(22,199,154,.12);color:var(--em)}
-.row.lr .ra{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.row.lr .ra{display:flex;flex-direction:column;align-items:flex-end;gap:6px;grid-column:auto}
 .ra-s{display:flex;align-items:center;gap:2px}
 .row.lr .ra .ib{position:static;width:34px;height:34px}
 .row.lr .ra .ib .ms{font-size:20px}
 .row.lr .cmpk{box-shadow:none;height:30px;padding:0 6px}
 .row.lr .cmpk .ms{font-size:17px}
 .row.lr .mwhy{margin-top:8px}
+/* iPad with the map beside the list: buttons go in one line under the text instead of a stacked column */
+@media (min-width:981px) and (max-width:1180px){
+  .row.lr{grid-template-columns:84px minmax(0,1fr);gap:6px 16px}
+  .row.lr .th{align-self:start}
+  .row.lr .ra{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;margin-top:4px}
+}
 /* the grid, without the map: Airbnb-style listings */
 .res.nomap{grid-template-columns:minmax(0,1fr)}
 .res.nomap .res-l{max-width:none}
@@ -1100,7 +1112,7 @@ body{background:radial-gradient(1100px 700px at 8% 0%,rgba(22,199,154,.10),trans
 /* Map / List on phones */
 .mapfab{display:none}
 @media (max-width:980px){
-  :root{--bar:62px}
+  :root{--bar:0px}
   .mapfab{all:unset;box-sizing:border-box;cursor:pointer;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:36;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;background:var(--ink0);color:#fff;font-weight:600;font-size:15px;box-shadow:0 12px 30px -10px rgba(21,24,28,.55);transition:transform .35s var(--glide)}
   .mapfab .ms{font-size:20px}
   .mapfab:active{transform:translateX(-50%) scale(.96)}
@@ -1118,7 +1130,7 @@ body{background:radial-gradient(1100px 700px at 8% 0%,rgba(22,199,154,.10),trans
   .rbar{margin-top:14px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
   .rbar::-webkit-scrollbar{display:none}
   .rseg{flex-wrap:nowrap}
-  .rseg .tab,.rbar .tab.tools{height:34px;padding:0 13px;font-size:13.5px}
+  .rseg .tab,.rbar .tab.tools,.rbar .tab.mkb{height:34px;padding:0 13px;font-size:13.5px}
   .rseg .tab .n{display:none}
   .rbar .tab.tools .tl-l{display:inline}
   .row.lr{grid-template-columns:72px minmax(0,1fr);gap:4px 12px;padding:12px}
@@ -1825,7 +1837,7 @@ function matchBar() {
       + (A.ai && A.ai.trim() ? '<span class="mbar2-ai"><span class="ms">auto_awesome</span>AI read your job as: ' + esc(A.ai) + '</span>' : '') + '</div>'
       + '<div class="mbar2-a"><button type="button" class="linkb" onclick="BPM.matchHow()">How scores work</button><button type="button" class="btn line sm" onclick="BPM.match()">Edit answers</button></div></div>';
   }
-  if (S.home || !(S.res || []).length) return '';
+  return '';
   return '<div class="mask"><span class="mk-ic"><span class="ms">auto_awesome</span></span><div><b>Not sure who to pick?</b><span class="s">Answer 4 quick taps and we\'ll rank these pros for your job.</span></div>'
     + '<button type="button" class="btn sm" onclick="BPM.match()">Find my match</button></div>';
 }
@@ -2138,6 +2150,7 @@ BPM.cmpOpen = function () {
 };
 function skel() { var s = ''; for (var i = 0; i < 5; i++) s += '<div class="sk-row"><div class="skel"></div><div><div class="skel" style="width:30%"></div><div class="skel" style="width:55%;height:18px"></div><div class="skel" style="width:70%"></div></div></div>'; return s; }
 function tabs(all) {
+  return ''; /* trade icon bar removed 2026-12-16 (owner: "too much going on here"); the search box covers trades */
   var ci = S.q ? catIdx(S.qt || S.q) : -1, cur = ci >= 0 && (ci < 14 || /general/i.test(S.q)) ? CATS[ci] : null;
   var cat = function (c, on, q, ic, lab) { return '<button type="button" class="cat' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="BPM.cat(\'' + q + '\')"><span class="ms">' + ic + '</span><span>' + lab + '</span></button>'; };
   return '<div class="tabs-bar"><div class="page tabs-in"><nav class="cats" aria-label="Trades">'
@@ -2160,7 +2173,7 @@ function resHead(all, what, n) {
   var sub = '<p class="count">' + n + (n === 1 ? ' pro' : ' pros') + (S.qt && !S.home ? ' for “' + esc(what.toLowerCase()) + '”' : '')
     + (S.home ? ' <span class="d">·</span> <button type="button" class="linkb" onclick="BPM.where()">' + (S.nearGuess ? 'Use your ZIP' : 'Change area') + '</button>' : ' <span class="d">·</span> licensed, insured and reviewed') + '</p>';
   return '<div class="rh"><div class="rh-tx">' + h + sub + '</div><div class="lay" role="group" aria-label="View">' + lay('list', 'view_list', 'List') + lay('grid', 'grid_view', 'Grid') + '</div></div>'
-    + '<div class="rbar">' + seg(all) + '<button type="button" class="tab tools' + (S.tools ? ' on' : '') + '" onclick="BPM.tools()" aria-expanded="' + !!S.tools + '"><span class="ms">tune</span><span class="tl-l">Filters</span>' + (nf ? ' <span class="n">' + nf + '</span>' : '') + '</button></div>';
+    + '<div class="rbar">' + seg(all) + (S.home || matchOn() ? '' : '<button type="button" class="tab mkb" onclick="BPM.match()"><span class="ms">auto_awesome</span>Match me</button>') + '<button type="button" class="tab tools' + (S.tools ? ' on' : '') + '" onclick="BPM.tools()" aria-expanded="' + !!S.tools + '"><span class="ms">tune</span><span class="tl-l">Filters</span>' + (nf ? ' <span class="n">' + nf + '</span>' : '') + '</button></div>';
 }
 BPM.lay = function (k) { if (S.lay === k) return; S.lay = k; ls.set('bpm_view', k); T('filter', { q: 'layout:' + k }); if (S.mapOn) { S.mapOn = false; document.body.classList.remove('mapon'); } S.anim = true; drawResults(); jump(0); };
 function drawResults() {
