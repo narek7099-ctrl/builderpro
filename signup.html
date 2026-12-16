@@ -229,6 +229,8 @@ if(qs.get('website'))S.addons.website=true;
 if(qs.get('plan')&&PLANS.some(function(p){return p.k===qs.get('plan')}))S.plan=qs.get('plan');
 ['name','email','phone','business'].forEach(function(k){if(qs.get(k))S[k]=qs.get(k);});
 var STEP=0, STEPS=['plan','account','business','services','ai','review'];
+/* a plan picked on the website's pricing cards is already chosen: start at Your login (Back still goes to Plan) */
+if(qs.get('plan')&&PLANS.some(function(p){return p.k===qs.get('plan')}))STEP=1;
 /* Free has no AI receptionist, so no receptionist step */
 function steps(){STEPS=S.plan==='free'?['plan','account','business','services','review']:['plan','account','business','services','ai','review'];if(STEP>=STEPS.length)STEP=STEPS.length-1;}
 var LABELS={plan:'Plan',account:'Your login',business:'Your business',services:'Services and hours',ai:'AI receptionist',review:'Review'};
