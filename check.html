@@ -1302,6 +1302,35 @@ html.lenis,html.lenis body{height:auto}
 .vd.ask .vd-ic .ms{color:var(--amber)}
 .vd.stop{background:var(--amber-s);border-color:#E9CF98}
 .vd.stop .vd-ic .ms{color:var(--amber)}
+/* the BuilderPro Score: the dial in the verdict card, the points in the checklist, the chip on a row */
+.sco{position:relative;flex:none;width:86px;height:86px;border-radius:50%;background:#fff;box-shadow:0 8px 20px -12px rgba(21,24,28,.3);--sc:var(--em)}
+.sco.t-lo{--sc:#D09A2E}
+.sco svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.sco circle{fill:none;stroke-width:6}
+.sco-t{stroke:rgba(21,24,28,.08)}
+.sco-v{stroke:var(--sc);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--s))}
+.sco-n{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;line-height:1}
+.sco-b{font-family:var(--disp);font-size:29px;font-weight:650;letter-spacing:-.04em;color:var(--ink0);font-variant-numeric:tabular-nums}
+.sco-n small{margin-top:3px;font-size:10.5px;font-weight:600;color:var(--mut)}
+.sco-l{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:9px;font-size:13.5px;color:var(--ink2)}
+.sco-l em{font-style:normal;font-weight:650;color:var(--ink0);padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(21,24,28,.08)}
+.sco-l .linkb{font-size:13.5px}
+.rck .rr{flex:none;align-self:center;display:grid;justify-items:end;gap:5px}
+.rpt{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.rck .rpt b{display:inline;font-size:15.5px;font-weight:700;color:var(--ink0)}
+.rpt small{display:block;font-size:11px;color:var(--mut)}
+.rck li.k-sum{align-items:center;background:var(--mint-s)}
+.rck li.k-sum>.ms{color:var(--em)}
+.rck li.k-sum .rpt b{font-size:21px;font-family:var(--disp);letter-spacing:-.03em}
+.rck li.k-sum .linkb{font-size:13.5px}
+.bsc{flex:none;display:inline-flex;align-items:baseline;gap:5px;padding:2px 10px;border-radius:999px;background:var(--mint-s);border:1px solid #BFEBDD;font-size:11.5px;font-weight:600;color:var(--mint-d);white-space:nowrap}
+.bsc b{font-size:15px;font-weight:750;font-variant-numeric:tabular-nums}
+.bsc.t-lo{background:var(--amber-s);border-color:#F1DDB4;color:var(--amber)}
+.lr-r{flex:none;display:inline-flex;align-items:center;gap:10px}
+.cmp-v .bsc{vertical-align:middle}
+.mhow .bands{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.mhow .bands span{padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line2);font-size:12.5px;color:var(--ink2)}
+.mhow .bands b{color:var(--ink0)}
 .rck{list-style:none;margin:0;padding:0;border:1px solid rgba(21,24,28,.08);border-radius:18px;background:rgba(255,255,255,.8);overflow:hidden}
 .rck li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-top:1px solid rgba(21,24,28,.07)}
 .rck li:first-child{border-top:0}
@@ -1340,6 +1369,8 @@ html.lenis,html.lenis body{height:auto}
   .vd-ic{width:44px;height:44px;border-radius:14px}
   .vd-ic .ms{font-size:25px}
   .vd b{font-size:20px}
+  .sco{width:68px;height:68px}.sco-b{font-size:23px}.sco-n small{font-size:9.5px;margin-top:2px}
+  .rck li{gap:10px}.rck .rpt b{font-size:14.5px}
   .row.lr{grid-template-columns:minmax(0,1fr);padding:14px}
 }
 /* running the check, then the report coming in */
@@ -1372,6 +1403,8 @@ html.lenis,html.lenis body{height:auto}
   .crep.in .pf-h{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
   .crep.in .vd{animation:vdIn .55s cubic-bezier(.2,.9,.2,1) .1s both}
   .crep.in .vd-ic{animation:vdIc .5s cubic-bezier(.2,1.6,.4,1) .32s both}
+  .crep.in .sco{animation:scoIn .5s cubic-bezier(.2,1.4,.4,1) .3s both}
+  .crep.in .sco-v{animation:scoDraw 1.15s cubic-bezier(.3,.7,.2,1) .5s both}
   .crep.in .acts{animation:rise .45s cubic-bezier(.2,.8,.2,1) .26s both}
   .crep.in .pf-b>div>.sx:first-child>h2{animation:rise .45s cubic-bezier(.2,.8,.2,1) .36s both}
   .crep.in .rck{animation:unroll 1s cubic-bezier(.3,.6,.3,1) .4s both}
@@ -1386,6 +1419,8 @@ html.lenis,html.lenis body{height:auto}
 @keyframes unroll{from{clip-path:inset(0 0 100% 0 round 18px)}to{clip-path:inset(0 0 0 0 round 18px)}}
 @keyframes vdIn{from{opacity:0;transform:translateY(12px) scale(.975)}}
 @keyframes vdIc{from{opacity:0;transform:scale(.5) rotate(-12deg)}}
+@keyframes scoIn{from{opacity:0;transform:scale(.6)}}
+@keyframes scoDraw{from{stroke-dashoffset:100}}
 @keyframes rowIn{from{opacity:0;transform:translateX(-10px)}}
 @media (max-width:640px){.run-c{margin-top:14px;padding:24px 20px 18px;border-radius:22px}}
 /* check page link under the hero; the homepage's promo card for the check */
@@ -1749,7 +1784,7 @@ function checkHead() {
   return '<section class="hero chk' + en + '" id="check" aria-labelledby="heroH">'
     + '<div class="hero-tx"><p class="eyebrow">Free contractor check · California</p>'
     + '<h1 id="heroH">Got a quote? <em>Check the contractor</em> before you sign.</h1>'
-    + '<p class="lede">Type the business name or license number from their quote, truck or card. See their license, insurance, bond and permit history in seconds.</p>'
+    + '<p class="lede">Type the business name or license number from their quote, truck or card. Get a score out of 100, with their license, insurance, bond and permit history behind it.</p>'
     + '<form class="lc-f" onsubmit="return BPM.lic(this)" role="search"><label class="sr" for="lcq">Business name or license number</label><span class="ms">search</span><input id="lcq" name="q" autocomplete="off" enterkeyhint="search" maxlength="80" placeholder="Business name or license #" value="' + esc(LC.q) + '"><button class="btn mint" type="submit">Check</button></form>'
     + '<ul class="hero-pts"><li><span class="ms">check</span>' + HOME_N.lic + ' California licenses</li><li><span class="ms">check</span>' + HOME_N.permits + ' permit records</li><li><span class="ms">check</span>Free, no account</li></ul>'
     + '<p class="hero-alt">No quote yet? <a class="linkb" href="/" onclick="return BPM.home(event)">Find a licensed pro on the map<span class="ms">arrow_forward</span></a></p>'
@@ -1785,8 +1820,8 @@ function homeFoot() {
 }
 /* the check page, below the check box */
 function checkFoot() {
-  var shows = [['verified', 'License status', 'Active or not, when it expires and the kinds of work it covers.'],
-    ['health_and_safety', 'Insurance and bond', 'Whether workers\' comp and the contractor bond are on file with the state.'],
+  var shows = [['speed', 'A score out of 100', 'One number for the whole public record, with the points shown for every part.'],
+    ['verified', 'License, insurance and bond', 'Active or not, when it expires, and whether workers\' comp and the bond are on file.'],
     ['description', 'Permit history', 'How many permits they\'ve pulled, how many were on homes and how recent.'],
     ['quiz', 'Things to ask', 'Anything worth a question before you sign, in plain words.']];
   var steps = [['search', 'Type their name', 'Or the license number from their quote, truck or business card.'],
@@ -1875,7 +1910,7 @@ function loadReport(id) {
    steps of the check ticking off while the record loads, then the report comes in piece by piece. Once per
    contractor per visit; reduced-motion visitors go straight to the report. */
 var RUN = {};
-var RUN_STEPS = [['State license list', 'Status, expiration and the work it covers'], ['Workers\' comp and bond', 'What\'s on file with the state'], ['Permit records', 'City and county permits under this license'], ['Putting the report together', 'Anything worth asking before you sign']];
+var RUN_STEPS = [['State license list', 'Status, expiration and the work it covers'], ['Workers\' comp and bond', 'What\'s on file with the state'], ['Permit records', 'City and county permits under this license'], ['Working out the score', 'And anything worth asking before you sign']];
 function runGate(id, base, crumb) {
   var r = RUN[id];
   if (r && r.fin) return false;
@@ -1923,29 +1958,92 @@ function runTick(id) {
 }
 /* what the public record says, one line each. ok: fine. ask: worth a question before signing. stop: sort this out
    first. note: for information. Only facts from the state's list and permit records, each with where it comes from. */
-function repChecks(p) {
+/* ---------- the BuilderPro Score (2026-12-17, owner: "Give a score too like a rating maybe build a rating
+   system"). 0 to 100, worked out the same way for every licensed contractor and only from the public facts the
+   report already shows: the license, how long they've held it, workers' comp, the bond, permit records and
+   homeowner reviews here. What we can't see is never held against anyone: no permits in the three areas we
+   have, or no reviews yet, counts as the middle of that part. It scores the public record, never the quality
+   of anyone's work, and nobody can pay to change it. The points sit next to each fact in the report, and
+   BPM.scoreHow() tells the homeowner exactly this. Spread checked against the whole license list: nearly
+   everyone is active and bonded, so years licensed, workers' comp and permits do the separating. ---------- */
+var BS = [['lic', 25, 'verified', 'License in good standing', 'Full points for an active license. Fewer if it expires within 60 days, none if it shows as expired.'],
+  ['yrs', 25, 'workspace_premium', 'Years licensed', 'More years with a California license earn more, up to 25 years.'],
+  ['wc', 15, 'health_and_safety', 'Workers\' comp', 'Full points when workers\' comp insurance is on file with the state. About half when they\'re exempt because they have no employees.'],
+  ['bond', 10, 'shield', 'Contractor bond', 'Full points when the bond California requires is on file.'],
+  ['permits', 15, 'description', 'Permit record', 'More permits on record, and recent ones, earn more. No permits in the areas we cover counts as the middle, not zero.'],
+  ['rev', 10, 'star', 'Homeowner reviews', 'Reviews left here by homeowners. No reviews yet counts as the middle, not zero.']];
+var BSMAX = {}; BS.forEach(function (b) { BSMAX[b[0]] = b[1]; });
+function bscore(p, rvd) {
+  if (!p || p.kind === 'm' || !p.lic) return null;
+  var rn = rvd && rvd.n ? +rvd.n : +p.count || 0, ra = rvd && rvd.n ? +rvd.avg : +p.rating || 0, key = rn + ':' + ra + ':' + (p.facts ? 1 : 0);
+  if (p._bk === key && p._bs) return p._bs;
+  var exp = p.expires ? new Date(p.expires + 'T12:00:00') : null, now = Date.now(), ok = exp && !isNaN(exp);
+  var expired = !!(ok && exp < now), soon = !!(ok && !expired && exp - now < 60 * 864e5);
+  var F = p.facts && +p.facts.permits ? p.facts : null, yrs = Math.max(0, +p.years || 0), pt = {}, mid = {};
+  pt.lic = expired ? 0 : soon ? 18 : 25;
+  pt.yrs = Math.round(5 + 20 * Math.sqrt(Math.min(yrs, 25) / 25));  /* a brand-new license alone never drops below "limited record" */
+  pt.wc = p.workers ? 15 : 8;
+  pt.bond = p.bonded ? 10 : 0;
+  if (F) pt.permits = Math.min(15, Math.round(7 + 6 * Math.min(1, Math.log(1 + +F.permits) / Math.log(151)) + (+F.recent > 0 ? 2 : 0))); else { pt.permits = 7; mid.permits = 1; }
+  if (rn) pt.rev = Math.max(0, Math.min(10, Math.round((10 + ra * 2 * rn) / (2 + rn)))); else { pt.rev = 5; mid.rev = 1; }
+  var sum = 0; BS.forEach(function (b) { sum += pt[b[0]]; });
+  var sc = expired ? Math.min(sum, 40) : sum;
+  var label = expired ? 'License not current' : sc >= 90 ? 'Excellent record' : sc >= 80 ? 'Strong record' : sc >= 70 ? 'Good record' : sc >= 60 ? 'Limited record' : 'Needs a closer look';
+  p._bk = key; p._bs = { s: sc, pt: pt, mid: mid, cap: expired && sum > 40, label: label, t: sc >= 80 ? 'hi' : sc >= 70 ? 'mid' : 'lo' };
+  return p._bs;
+}
+function scoreChip(p) {
+  var b = bscore(p); if (!b) return '';
+  return '<span class="bsc t-' + b.t + '" title="BuilderPro Score: ' + b.s + ' out of 100 (' + b.label + ')"><span>Score</span><b>' + b.s + '</b></span>';
+}
+function scoreDial(b, id) {
+  return '<div class="sco t-' + b.t + '" style="--s:' + b.s + '" role="img" aria-label="BuilderPro Score: ' + b.s + ' out of 100. ' + b.label + '.">'
+    + '<svg viewBox="0 0 80 80" aria-hidden="true"><circle class="sco-t" cx="40" cy="40" r="34"/><circle class="sco-v" cx="40" cy="40" r="34" pathLength="100"/></svg>'
+    + '<span class="sco-n" aria-hidden="true"><span class="sco-b"' + (id ? ' id="' + id + '"' : '') + '>' + b.s + '</span><small>out of 100</small></span></div>';
+}
+/* the number counts up while the ring draws, the first time a report is shown */
+function scoreCount(to) {
+  var el = document.getElementById('scoN'); if (!el || CALM || !window.requestAnimationFrame) return;
+  var t0 = 0, wait = 500, dur = 1150; el.textContent = '0';
+  var step = function (t) {
+    if (!el.isConnected) return; if (!t0) t0 = t;
+    var k = Math.min(1, Math.max(0, (t - t0 - wait) / dur)); k = 1 - Math.pow(1 - k, 3);
+    el.textContent = String(Math.round(to * k)); if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+BPM.scoreHow = function () {
+  openDlg('How the BuilderPro Score works', '<div class="mhow"><p>Every licensed contractor gets a score from 0 to 100. It\'s worked out the same way for everyone, from public records you can check yourself. The points for each part are shown in the report.</p><ul>'
+    + BS.map(function (b) { return '<li><span class="ms">' + b[2] + '</span><div><b>' + b[3] + ' · up to ' + b[1] + ' points</b><span>' + b[4] + '</span></div></li>'; }).join('')
+    + '</ul><div class="bands"><span><b>90 to 100</b> Excellent record</span><span><b>80 to 89</b> Strong record</span><span><b>70 to 79</b> Good record</span><span><b>60 to 69</b> Limited record</span><span><b>Under 60</b> Needs a closer look</span></div>'
+    + '<p class="fine">A lower score often just means a newer license with less history. A license that shows as expired holds the score at 40 or less. The score rates the public record, not the quality of anyone\'s work, and complaints and legal actions aren\'t in this data. Nobody can pay to change a score.</p></div>', { focus: '.dlg-x' });
+};
+function repChecks(p, rvd) {
   var c = [], exp = p.expires ? new Date(p.expires + 'T12:00:00') : null, now = Date.now(), F = p.facts && +p.facts.permits ? p.facts : null;
   var mon = function (d) { return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); };
-  var add = function (s, ic, b, d) { c.push({ s: s, ic: ic, b: b, d: d }); };
-  if (exp && !isNaN(exp) && exp < now) add('stop', 'event_busy', 'License shows as expired', 'The state\'s list shows it expired on ' + mon(exp) + '. Ask for proof it was renewed before you sign or pay anything.');
-  else if (exp && !isNaN(exp) && exp - now < 60 * 864e5) add('ask', 'event_upcoming', 'Active license #' + esc(p.lic) + ', expiring soon', 'It expires on ' + mon(exp) + '. Ask if they\'ve renewed it, since your job may run past that date.');
-  else add('ok', 'verified', 'Active license #' + esc(p.lic), exp && !isNaN(exp) ? 'Good through ' + mon(exp) + '.' : 'On the state board\'s list of active licenses.');
-  if (p.years >= 2) add('ok', 'workspace_premium', 'Licensed since ' + esc(String(p.since).slice(0, 4)), p.years + ' years with a California license.');
-  else add('ask', 'workspace_premium', 'Newly licensed' + (p.since ? ' (' + esc(String(p.since).slice(0, 4)) + ')' : ''), 'Less of a track record under this license. Ask for references from recent jobs.');
-  if (p.workers) add('ok', 'health_and_safety', 'Workers\' comp insurance on file', 'It covers their crew if someone is hurt working at your home.');
-  else add('ask', 'health_and_safety', 'No workers\' comp on file', (p.wc === 'exempt' ? 'They told the state they have no employees. ' : '') + 'That\'s normal for someone who works alone. If a crew shows up, ask who covers them.');
-  if (p.bonded) add('ok', 'shield', 'Contractor bond on file', 'California requires every licensed contractor to carry one.');
-  else add('ask', 'shield', 'No contractor bond listed', 'California requires one. Ask for proof of their bond.');
-  if (F) add('ok', 'description', (+F.permits).toLocaleString('en-US') + (+F.permits === 1 ? ' permit' : ' permits') + ' on record' + (+F.homes ? ', ' + (+F.homes).toLocaleString('en-US') + ' on homes' : ''), 'From city and county permit records. Details are below.');
-  else add('note', 'description', 'No permits in the records we have', 'We have the City of Los Angeles, San Diego County and Marin County. Small repairs often don\'t need a permit.');
+  var add = function (s, ic, b, d, k) { c.push({ s: s, ic: ic, b: b, d: d, k: k || '' }); };
+  if (exp && !isNaN(exp) && exp < now) add('stop', 'event_busy', 'License shows as expired', 'The state\'s list shows it expired on ' + mon(exp) + '. Ask for proof it was renewed before you sign or pay anything.', 'lic');
+  else if (exp && !isNaN(exp) && exp - now < 60 * 864e5) add('ask', 'event_upcoming', 'Active license #' + esc(p.lic) + ', expiring soon', 'It expires on ' + mon(exp) + '. Ask if they\'ve renewed it, since your job may run past that date.', 'lic');
+  else add('ok', 'verified', 'Active license #' + esc(p.lic), exp && !isNaN(exp) ? 'Good through ' + mon(exp) + '.' : 'On the state board\'s list of active licenses.', 'lic');
   var tr = String(p.trade || '').split(' · ').filter(Boolean);
-  if (tr.length) add('note', 'construction', 'Licensed for ' + esc(tr.join(' and ').toLowerCase()), 'Make sure your job is the kind of work this license covers.');
+  if (tr.length && !/^licensed contractor$/i.test(tr.join(''))) add('note', 'construction', 'Licensed for ' + esc(tr.join(' and ').toLowerCase()), 'Make sure your job is the kind of work this license covers.');
+  if (p.years >= 2) add('ok', 'workspace_premium', 'Licensed since ' + esc(String(p.since).slice(0, 4)), p.years + ' years with a California license.', 'yrs');
+  else add('ask', 'workspace_premium', 'Newly licensed' + (p.since ? ' (' + esc(String(p.since).slice(0, 4)) + ')' : ''), 'Less of a track record under this license. Ask for references from recent jobs.', 'yrs');
+  if (p.workers) add('ok', 'health_and_safety', 'Workers\' comp insurance on file', 'It covers their crew if someone is hurt working at your home.', 'wc');
+  else add('ask', 'health_and_safety', 'No workers\' comp on file', (p.wc === 'exempt' ? 'They told the state they have no employees. ' : '') + 'That\'s normal for someone who works alone. If a crew shows up, ask who covers them.', 'wc');
+  if (p.bonded) add('ok', 'shield', 'Contractor bond on file', 'California requires every licensed contractor to carry one.', 'bond');
+  else add('ask', 'shield', 'No contractor bond listed', 'California requires one. Ask for proof of their bond.', 'bond');
+  if (F) add('ok', 'description', (+F.permits).toLocaleString('en-US') + (+F.permits === 1 ? ' permit' : ' permits') + ' on record' + (+F.homes ? ', ' + (+F.homes).toLocaleString('en-US') + ' on homes' : ''), 'From city and county permit records. Details are below.', 'permits');
+  else add('note', 'description', 'No permits in the records we have', 'We have the City of Los Angeles, San Diego County and Marin County. Small repairs often don\'t need a permit, so this part sits in the middle.', 'permits');
+  var rn = rvd && rvd.n ? +rvd.n : +p.count || 0, ra = rvd && rvd.n ? +rvd.avg : +p.rating || 0;
+  if (rn) add('ok', 'star', (+ra).toFixed(1) + ' stars from ' + rn + (rn === 1 ? ' homeowner' : ' homeowners') + ' here', 'Reviews left on BuilderPro. They\'re further down.', 'rev');
+  else add('note', 'star', 'No homeowner reviews here yet', 'Nothing to count either way, so this part sits in the middle.', 'rev');
   return c;
 }
 function drawReport(p, id, rvd, crumb) {
   var name = p.name || 'Contractor', sid = qid(id), tel = String(p.phone || '').replace(/[^\d+]/g, ''), city = p.city ? title(p.city) + ', CA' : '', on = savedHas(id);
   document.title = name + ' · Contractor check · BuilderPro';
-  var C = repChecks(p), asks = C.filter(function (x) { return x.s === 'ask'; }).length, stop = C.some(function (x) { return x.s === 'stop'; });
+  var B = bscore(p, rvd), C = repChecks(p, rvd), asks = C.filter(function (x) { return x.s === 'ask'; }).length, stop = C.some(function (x) { return x.s === 'stop'; });
   var v = stop ? ['stop', 'gpp_maybe', 'Sort out the license first', 'The state\'s list doesn\'t show an active license right now. Don\'t sign or pay until they show you it\'s current.']
     : asks ? ['ask', 'help', asks === 1 ? 'Checks out, with 1 thing to ask about' : asks + ' things to ask about before you sign', asks === 1 ? 'It isn\'t a deal-breaker by itself. Ask, and get the answer in writing.' : 'None of these is a deal-breaker by itself. Ask, and get the answers in writing.']
     : ['ok', 'verified_user', 'Checks out', 'Active license, with workers\' comp and a bond on file. Nothing to flag in the public records we have.'];
@@ -1959,10 +2057,12 @@ function drawReport(p, id, rvd, crumb) {
   var asOf = p.asOf ? new Date(p.asOf + 'T12:00:00') : null;
   var rev = S.reveal === id; S.reveal = '';
   var h = '<div class="wrap pf crep' + (rev ? ' in' : '') + '">' + crumb + '<div class="pf-h"><p class="eyebrow">Contractor check</p><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div></div>'
-    + '<div class="vd ' + v[0] + '"><span class="vd-ic"><span class="ms">' + v[1] + '</span></span><div><b>' + v[2] + '</b><span class="s">' + v[3] + '</span></div></div>'
+    + '<div class="vd ' + v[0] + '">' + (B ? scoreDial(B, 'scoN') : '<span class="vd-ic"><span class="ms">' + v[1] + '</span></span>') + '<div><b>' + v[2] + '</b><span class="s">' + v[3] + '</span>'
+    + (B ? '<span class="sco-l"><em>' + B.label + '</em><button type="button" class="linkb" onclick="BPM.scoreHow()">How the score works</button></span>' : '') + '</div></div>'
     + '<div class="acts">' + acts + '</div><div class="pf-b"><div>'
-    + '<div class="sx"><h2>What the public record shows</h2><ul class="rck">' + C.map(function (x) { return '<li class="k-' + x.s + '"><span class="ms">' + (x.s === 'ok' ? 'check_circle' : x.s === 'note' ? 'info' : x.s === 'stop' ? 'error' : 'help') + '</span><div><b>' + x.b + '</b><span>' + x.d + '</span></div>' + (x.s === 'ask' ? '<i>Ask</i>' : '') + '</li>'; }).join('') + '</ul>'
-    + '<p class="muted">License facts: California Contractors State License Board' + (asOf && !isNaN(asOf) ? ', as of ' + asOf.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '') + '. This is a summary of public records, not a recommendation. Complaints and legal actions aren\'t in this data'
+    + '<div class="sx"><h2>What the public record shows</h2><ul class="rck">' + C.map(function (x) { return '<li class="k-' + x.s + '"><span class="ms">' + (x.s === 'ok' ? 'check_circle' : x.s === 'note' ? 'info' : x.s === 'stop' ? 'error' : 'help') + '</span><div><b>' + x.b + '</b><span>' + x.d + '</span></div>' + (x.s === 'ask' || (B && x.k) ? '<span class="rr">' + (x.s === 'ask' ? '<i>Ask</i>' : '') + (B && x.k ? '<span class="rpt"><b>' + B.pt[x.k] + '</b>/' + BSMAX[x.k] + (B.mid[x.k] ? '<small>middle</small>' : '') + '</span>' : '') + '</span>' : '') + '</li>'; }).join('')
+    + (B ? '<li class="k-sum"><span class="ms">workspace_premium</span><div><b>BuilderPro Score: ' + B.label.toLowerCase() + '</b><span>' + (B.cap ? 'Held at 40 while the license shows as expired. ' : '') + '<button type="button" class="linkb" onclick="BPM.scoreHow()">How the score works</button></span></div><span class="rpt"><b>' + B.s + '</b>/100</span></li>' : '') + '</ul>'
+    + '<p class="muted">License facts: California Contractors State License Board' + (asOf && !isNaN(asOf) ? ', as of ' + asOf.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '') + '. This is a summary of public records, not a recommendation, and the score rates the record, not their work. Complaints and legal actions aren\'t in this data'
     + (p.check ? ': <a href="' + esc(p.check) + '" target="_blank" rel="noopener" data-t="license_click" data-pro="' + esc(id) + '">see them on the state board\'s site</a>.' : '.') + '</p></div>'
     + permitsHtml(p)
     + reviewsHtml(id, rvd);
@@ -1975,6 +2075,7 @@ function drawReport(p, id, rvd, crumb) {
     + '<div class="sx"><div class="claim"><span class="ms">storefront</span><div><b>Is this your business?</b><span>Claim this listing free to add your details and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>'
     + '</div>' + repPanel(p) + '</div></div>' + mobileBar(p, false);
   $('main').innerHTML = h;
+  if (rev && B) scoreCount(B.s);
   drawTray();
 }
 function repPanel(p) {
@@ -2131,6 +2232,7 @@ function filtered() {
   if (f.area) L = L.filter(function (p) { return p.match === 'area'; });
   if (S.sort === 'match' && matchOn()) L.sort(function (a, b) { return mscore(b).s - mscore(a).s || a.at - b.at; });
   else if (S.sort === 'best') L.sort(function (a, b) { return a.kind !== b.kind ? (a.kind === 'm' ? -1 : 1) : a.kind === 'm' ? 0 : fit(b) - fit(a) || a.at - b.at; });
+  else if (S.sort === 'score') L.sort(function (a, b) { var x = bscore(a), y = bscore(b); return (y ? y.s : -1) - (x ? x.s : -1); });
   else if (S.sort === 'years') L.sort(function (a, b) { return (b.years || 0) - (a.years || 0); });
   else if (S.sort === 'near') L.sort(function (a, b) { var x = miles(a), y = miles(b); return (x == null ? 1e9 : x) - (y == null ? 1e9 : y); });
   else if (S.sort === 'rating') L.sort(function (a, b) { return (b.rating || 0) - (a.rating || 0) || (b.count || 0) - (a.count || 0); });
@@ -2452,7 +2554,7 @@ function card(p, i) {
     : '<button type="button" class="btn line sm" onclick="BPM.open(\'' + id + '\')"><span class="ms">fact_check</span>See report</button>';
   var call = !m && tel ? '<a class="ib call" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(p.id) + '" aria-label="Call ' + esc(p.name) + '"><span class="ms">call</span></a>' : '';
   return '<article class="row lr" data-id="' + esc(p.id) + '" style="--i:' + Math.min(i || 0, 10) + '">'
-    + '<div class="rb">' + (matchOn() && S.sort === 'match' && S.num[p.id] === 1 ? '<span class="topm"><span class="ms">workspace_premium</span>Top match for your job</span>' : '') + '<div class="lr-t"><h3 class="nh"><button type="button" class="nm" onclick="BPM.open(\'' + id + '\')">' + esc(p.name) + '</button></h3>' + (matchOn() ? scoreTag(p) : rate) + '</div>'
+    + '<div class="rb">' + (matchOn() && S.sort === 'match' && S.num[p.id] === 1 ? '<span class="topm"><span class="ms">workspace_premium</span>Top match for your job</span>' : '') + '<div class="lr-t"><h3 class="nh"><button type="button" class="nm" onclick="BPM.open(\'' + id + '\')">' + esc(p.name) + '</button></h3>' + (matchOn() ? scoreTag(p) : m ? rate : '<span class="lr-r">' + rate + scoreChip(p) + '</span>') + '</div>'
     + where + (matchOn() ? matchLine(p) : '<div class="fx">' + badge + facts.map(function (f) { return '<span>' + f + '</span>'; }).join('') + '</div>') + '</div>'
     + '<div class="ra">' + main + '<div class="ra-s">' + call + '<button type="button" class="ib' + (savedHas(p.id) ? ' on' : '') + '" onclick="BPM.save(\'' + id + '\')" aria-pressed="' + savedHas(p.id) + '" aria-label="Save ' + esc(p.name) + '"><span class="ms">favorite</span></button>' + cmpBtn(p) + '</div></div>'
     + '</article>';
@@ -2514,10 +2616,12 @@ BPM.cmpOpen = function () {
   T('filter', { q: 'compare:' + L.length });
   var yrs = Math.max.apply(null, L.map(function (p) { return p.years || 0; })), rt = Math.max.apply(null, L.map(function (p) { return p.count ? p.rating : 0; }));
   var near = Math.min.apply(null, L.map(function (p) { var d = miles(p); return d == null ? 1e9 : d; }));
+  var bsMax = Math.max.apply(null, L.map(function (p) { var b = bscore(p); return b ? b.s : -1; }));
   var best = function (on) { return on ? ' <span class="best">Best</span>' : ''; };
   var yes = function (v, t, n) { return v ? '<span class="y"><span class="ms">check_circle</span>' + t + '</span>' : '<span class="n">' + n + '</span>'; };
   var rows = [
     ['', function (p) { return '<button type="button" class="cmp-h" onclick="BPM.close();BPM.open(\'' + qid(p.id) + '\')"><span class="cmp-ph">' + cover(p) + '</span><b>' + esc(p.name) + '</b></button>'; }],
+    ['Score', function (p) { var b = bscore(p); return b ? scoreChip(p) + '<small>' + b.label + '</small>' + best(b.s === bsMax && L.filter(function (x) { return bscore(x); }).length > 1 && L.filter(function (x) { var y = bscore(x); return y && y.s === bsMax; }).length === 1) : '<span class="n">Not scored</span>'; }],
     ['Reviews', function (p) { return p.count ? '<span class="st"><span class="ms">star</span>' + p.rating.toFixed(1) + '</span> (' + p.count + ')' + best(L.length > 1 && p.rating === rt && L.filter(function (x) { return x.count && x.rating === rt; }).length === 1) : '<span class="n">No reviews yet</span>'; }],
     ['Distance', function (p) { var d = miles(p); return (miTxt(p) || '<span class="n">Not known</span>') + best(d != null && d === near && near < 1e9 && L.filter(function (x) { return miles(x) === near; }).length === 1); }],
     ['License', function (p) { if (p.kind === 'm') return p.verified ? yes(1, 'Verified #' + esc(p.lic), '') : p.lic ? '#' + esc(p.lic) + '<small>Number they gave us</small>' : '<span class="n">Ask for it</span>';
@@ -2579,7 +2683,7 @@ function drawResults() {
     if (S.tools) {
       var chips = [['area', 'location_on', 'In ' + (/^\d{5}$/.test(S.near) ? S.near : 'your area')], ['wc', 'health_and_safety', 'Workers\' comp'], ['bond', 'shield', 'Bonded'], ['yrs', 'workspace_premium', '10+ years licensed']];
       tools = '<div class="tools-row" role="group" aria-label="Filters">' + chips.map(function (c) { return '<button type="button" class="chip' + (S.f[c[0]] ? ' on' : '') + '" aria-pressed="' + !!S.f[c[0]] + '" onclick="BPM.filter(\'' + c[0] + '\')"><span class="ms">' + c[1] + '</span>' + esc(c[2]) + '</button>'; }).join('')
-        + '<label class="sort"><span class="sr">Sort</span><select onchange="BPM.sortBy(this.value)">' + (matchOn() ? '<option value="match"' + (S.sort === 'match' ? ' selected' : '') + '>Your match score</option>' : '') + '<option value="best"' + (S.sort === 'best' ? ' selected' : '') + '>Best match</option><option value="near"' + (S.sort === 'near' ? ' selected' : '') + '>Closest first</option><option value="years"' + (S.sort === 'years' ? ' selected' : '') + '>Most experienced</option><option value="rating"' + (S.sort === 'rating' ? ' selected' : '') + '>Top rated</option></select><span class="ms">expand_more</span></label></div>';
+        + '<label class="sort"><span class="sr">Sort</span><select onchange="BPM.sortBy(this.value)">' + (matchOn() ? '<option value="match"' + (S.sort === 'match' ? ' selected' : '') + '>Your match score</option>' : '') + '<option value="best"' + (S.sort === 'best' ? ' selected' : '') + '>Best match</option><option value="score"' + (S.sort === 'score' ? ' selected' : '') + '>Highest score</option><option value="near"' + (S.sort === 'near' ? ' selected' : '') + '>Closest first</option><option value="years"' + (S.sort === 'years' ? ' selected' : '') + '>Most experienced</option><option value="rating"' + (S.sort === 'rating' ? ' selected' : '') + '>Top rated</option></select><span class="ms">expand_more</span></label></div>';
     }
     list = L;
     var show = L.slice(0, S.shown), mem = show.filter(function (p) { return p.kind === 'm'; }), lic = show.filter(function (p) { return p.kind === 'l'; });
