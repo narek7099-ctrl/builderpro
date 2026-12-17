@@ -1,6 +1,8 @@
 // cc-requests: client requests for the Command Center (an ADMIN_EMAILS login).
 //   { op: "list" }        open requests (cancellations, website add-ons, phone numbers,
 //                         failed setups...), Enterprise clients first (priority support)
+//                         plus homeowner quote requests from the website (kind quote_request, id "q:<uuid>",
+//                         table market_quote_requests): the owner phones contractors by hand
 //   { op: "done", id }    mark one handled
 //   { op: "listing", id, action: "restore"|"hide" }   a Find a Pro report (kind listing_report):
 //                         put the reported listing back, or keep it hidden; either way the report is handled
@@ -20,6 +22,10 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (!(await admin(req))) return json({ ok: false, error: "not authorized" }, 403);
   const b = await req.json().catch(() => ({}));
+  if (b.op === "done" && /^q:[0-9a-f-]{36}$/i.test(String(b.id ?? ""))) {
+    const r = await sb(`market_quote_requests?id=eq.${String(b.id).slice(2)}`, { method: "PATCH", body: JSON.stringify({ status: "done", handled_at: new Date().toISOString() }) });
+    return json({ ok: r.ok });
+  }
   if (b.op === "done") {
     const r = await sb(`support_requests?id=eq.${encodeURIComponent(String(b.id ?? ""))}`, { method: "PATCH", body: JSON.stringify({ status: "done", handled_at: new Date().toISOString() }) });
     return json({ ok: r.ok });
@@ -42,5 +48,13 @@ Deno.serve(async (req) => {
   // deno-lint-ignore no-explicit-any
   const data = (Array.isArray(rows) ? rows : []).map((x: any) => { const a: any = by.get(x.owner) ?? {}; return { ...x, business: a.business ?? "", plan: a.plan ?? "", priority: a.plan === "enterprise" }; })
     .sort((p, q) => Number(q.priority) - Number(p.priority));
-  return json({ ok: true, data });
+  // homeowner quote requests go first: someone is waiting on a call back
+  const qr = await (await sb("market_quote_requests?status=eq.open&select=id,at,name,phone,email,zip,job,details,about_lic&order=at.desc&limit=100")).json();
+  // deno-lint-ignore no-explicit-any
+  const quotes = (Array.isArray(qr) ? qr : []).map((x: any) => ({
+    id: `q:${x.id}`, kind: "quote_request", created_at: x.at, email: x.email ?? "", phone: x.phone ?? "", business: `${x.name ?? ""} · ${x.zip ?? ""}`, plan: "", priority: false,
+    subject: `Quotes: ${x.job ?? ""}`,
+    body: [`${x.job ?? ""} · ZIP ${x.zip ?? ""}`, x.details ? String(x.details) : "", x.about_lic ? `Came from the check on license #${x.about_lic}` : ""].filter(Boolean).join("\n"),
+  }));
+  return json({ ok: true, data: [...quotes, ...data] });
 });
