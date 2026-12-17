@@ -698,3 +698,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-17 home page gets search + map section back, black cards made light: restore to 4320b87
 - 2026-12-17 home back to search + map, contractor check on its own page (check.html): restore to 420284b
 - 2026-12-17 BuilderPro Score (0-100) on reports, rows and compare: restore to eb42110
+- 2026-12-17 slim home (one line + results), company pages with See report, match as pages, search by business name/typos/license number: restore to 98daf1d
