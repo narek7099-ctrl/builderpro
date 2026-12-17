@@ -696,3 +696,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-17 contractor check front door, report pages, quote requests, photo-free search rows: restore to 80447d5
 - 2026-12-17 report loading screen and staged reveal: restore to 60cc475
 - 2026-12-17 home page gets search + map section back, black cards made light: restore to 4320b87
+- 2026-12-17 home back to search + map, contractor check on its own page (check.html): restore to 420284b

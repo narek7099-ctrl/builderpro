@@ -15,13 +15,13 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BuilderPro · Check a California contractor before you sign</title>
-<meta name="description" content="Got a quote? Check the contractor first. Free report on any California contractor: license status, workers' comp, bond and permit history from public records. Then compare quotes from licensed pros near you.">
+<title>BuilderPro · Find a licensed contractor near you</title>
+<meta name="description" content="Search licensed contractors near you: roofers, plumbers, electricians, HVAC, remodelers and more. Compare license, insurance and permit history, check any contractor before you sign, and get free quotes. Free for homeowners.">
 <link rel="canonical" href="https://builderpro-os.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BuilderPro">
-<meta property="og:title" content="Check a California contractor before you sign · BuilderPro">
-<meta property="og:description" content="Free report on any California contractor: license, insurance, bond and permit history from public records.">
+<meta property="og:title" content="BuilderPro · Find a licensed contractor near you">
+<meta property="og:description" content="Search licensed pros near you on the map, check any contractor before you sign, and get free quotes. Free for homeowners.">
 <meta property="og:url" content="https://builderpro-os.com/">
 <meta property="og:image" content="https://builderpro-os.com/assets/og/default.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -1388,41 +1388,16 @@ html.lenis,html.lenis body{height:auto}
 @keyframes vdIc{from{opacity:0;transform:scale(.5) rotate(-12deg)}}
 @keyframes rowIn{from{opacity:0;transform:translateX(-10px)}}
 @media (max-width:640px){.run-c{margin-top:14px;padding:24px 20px 18px;border-radius:22px}}
-/* homepage: find a pro (search, top pros, map) */
+/* check page link under the hero; the homepage's promo card for the check */
 .hero-alt{margin:16px 0 0;font-size:14.5px;color:var(--ink2)}
 .hero-alt .linkb{color:var(--em)}
-.hfind-h{display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap;margin-bottom:14px}
-.hfind-h h2{margin:0}
-.hfind-h p{margin:0;font-size:14.5px;color:var(--mut)}
-.hfind .hsq{margin:0 0 12px}
-.hfind .hsq .sq{margin:0}
-.hfind .jobs{display:flex;flex-wrap:wrap;gap:8px}
-.hfind .job{flex:none;width:auto;min-height:0;display:inline-flex;flex-direction:row;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px}
-.hfind .job .ji{width:28px;height:28px;border-radius:50%;margin:0}
-.hfind .job .ji .ms{font-size:17px}
-.hfind .job .jl{font-size:14px;font-weight:600;white-space:nowrap}
-.hfind .job .ja{display:none}
-.hfind-g{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);gap:22px;align-items:stretch;margin-top:18px}
-.hfind-l{min-width:0;display:flex;flex-direction:column}
-.hfind-n{display:flex;align-items:center;gap:5px;margin:0 0 10px;font-size:14px;color:var(--mut)}
-.hfind-n .ms{font-size:17px;color:var(--em)}
-.hfind-n b{color:var(--ink);font-weight:650}
-.hfind-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.hfind-m{position:relative;min-height:440px;border-radius:22px;overflow:hidden;background:#E6ECEC;border:1px solid var(--g-rim);box-shadow:var(--g-sh)}
-.hfind-m .mapbox{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.hfind-tap{all:unset;position:absolute;inset:0;z-index:5;cursor:pointer;display:flex;align-items:flex-start;justify-content:flex-end;padding:12px;box-sizing:border-box}
-.hfind-m:has(.hfind-tap) .maplibregl-ctrl-group{display:none}
-.hpg .sn{background:var(--em)}
-.hfind-tap>span{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;background:#fff;box-shadow:0 8px 22px -10px rgba(21,24,28,.45);font-size:14.5px;font-weight:650;color:var(--ink0)}
-.hfind-tap .ms{font-size:19px;color:var(--em)}
-@media (max-width:980px){.hfind-g{grid-template-columns:minmax(0,1fr)}.hfind-m{order:-1;min-height:0;height:300px}}
-@media (max-width:640px){
-  .hfind-h p{font-size:13.5px}
-  .hfind .jobs{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
-  .hfind .jobs::-webkit-scrollbar{display:none}
-  .hfind-m{height:230px;border-radius:18px}
-  .hfind-a .btn{flex:1 1 100%}
-}
+.hero-alt a.linkb{text-decoration:none}
+.sn{background:var(--em)}
+.ckp{display:flex;align-items:center;gap:22px}
+.ckp .lc-hd{flex:1;min-width:0}
+.ckp .btn{flex:none;height:48px;padding:0 22px;gap:6px}
+.ckp .btn .ms{font-size:19px}
+@media (max-width:640px){.ckp{flex-direction:column;align-items:stretch;gap:16px}.ckp .btn{justify-content:center}}
 </style>
 <!--seo-->
 <meta property="og:site_name" content="BuilderPro">
@@ -1439,8 +1414,8 @@ html.lenis,html.lenis body{height:auto}
 <footer class="ft">
   <div class="wrap">
     <div class="ft-g">
-      <div><span class="ft-brand"><img src="/assets/brand/logo-mark-64.png" alt="" width="24" height="24">BuilderPro</span><p>Check any California contractor before you sign. Free for homeowners, and no account needed.</p></div>
-      <nav aria-label="Homeowners"><b>Homeowners</b><a href="/">Check a contractor</a><a href="/?near=Los+Angeles">Search pros</a><a href="/?view=saved">Saved pros</a><a href="/ca/">Pros by city</a><a href="/app.html#my">My projects</a></nav>
+      <div><span class="ft-brand"><img src="/assets/brand/logo-mark-64.png" alt="" width="24" height="24">BuilderPro</span><p>Find a licensed contractor in California, and check any contractor before you sign. Free for homeowners, and no account needed.</p></div>
+      <nav aria-label="Homeowners"><b>Homeowners</b><a href="/">Search pros</a><a href="/check.html">Check a contractor</a><a href="/?view=saved">Saved pros</a><a href="/ca/">Pros by city</a><a href="/app.html#my">My projects</a></nav>
       <nav aria-label="Contractors"><b>Contractors</b><a href="/contractors.html" data-t="pro_cta">For contractors</a><a href="/contractors-how-it-works.html" data-t="pro_cta">How it works</a><a href="/contractors-pricing.html" data-t="pro_cta">Pricing</a><a href="/app.html">Contractor log in</a></nav>
       <nav aria-label="Company"><b>BuilderPro</b><a href="mailto:support@builderpro-os.com">Contact us</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="tel:+18184531111">818-453-1111</a></nav>
     </div>
@@ -1621,12 +1596,15 @@ function parse() {
   S.near = (u.get('near') || '').slice(0, 60);
   S.id = (u.get('id') || '').slice(0, 60);
   /* the homepage IS the results screen: no search yet means pros near the visitor's last place (or Los Angeles) */
-  S.view = u.get('view') === 'saved' ? 'saved' : 'results';
+  /* the contractor check has its own page (check.html, the same app) */
+  var onCheck = /\/check(\.html)?\/?$/.test(location.pathname) && !u.has('s') && !u.has('near') && !u.has('id');
+  S.view = u.get('view') === 'saved' ? 'saved' : onCheck ? 'check' : 'results';
   S.home = S.view === 'results' && !(u.has('s') || u.has('near'));
   S.nearGuess = false;
   if (S.home) { var hn = ls.get('bpm_near'); S.near = hn || HOME_NEAR; S.nearGuess = !hn; }
 }
 function href(o) {
+  if (o.check) return '/check.html';
   var u = new URLSearchParams();
   if (o.view === 'saved') u.set('view', 'saved');
   else if (o.home) {}
@@ -1652,13 +1630,13 @@ var narrow = function () { return window.innerWidth <= 980; };
 function drawTop() {
   var mid = '';
   if (S.view === 'results' && !S.id) {
-    if (S.home) mid = '';
+    if (narrow() && S.home) mid = '';
     else if (narrow()) mid = '<button type="button" class="mini" onclick="BPM.searchSheet()" aria-label="Change search"><span class="ms">search</span><b>' + esc(S.q ? title(S.q) : 'Any pro') + '</b><small><span class="ms">location_on</span>' + esc(S.near || 'Where?') + '</small></button>';
     else mid = searchBox('ts', 'hd');
   }
   /* no Sign up button: nobody needs an account here (log in is only for people who made one) */
   var right = '<button type="button" class="tl ai" onclick="BPM.match()" aria-label="AI match: find the best pro for your job"><span class="ms">auto_awesome</span><span class="hide-m">AI match</span></button>'
-    + (S.home && !S.id ? '' : '<button type="button" class="tl hide-m" onclick="BPM.toCheck()"><span class="ms">verified_user</span>Check a contractor</button>')
+    + (S.view === 'check' && !S.id ? '<a class="tl hide-m" href="/" onclick="return BPM.home(event)"><span class="ms">map</span>Find a pro</a>' : '<a class="tl hide-m" href="/check.html" onclick="return BPM.goCheck(event)"><span class="ms">verified_user</span>Check a contractor</a>')
     + '<a class="tl' + (mid ? ' hide-m' : '') + '" href="/contractors.html" data-t="pro_cta">For contractors</a>'
     + (S.saved.length ? '<button type="button" class="tl saved-n" onclick="BPM.saved()" aria-label="Saved pros (' + S.saved.length + ')"><span class="ms">favorite</span><span class="hide-m">Saved</span><i>' + S.saved.length + '</i></button>' : '');
   if (S.session) right += '<button type="button" class="av" onclick="BPM.menu(event)" aria-haspopup="menu" aria-expanded="' + !!S.menu + '" aria-label="Your account">' + esc(initials(meta().full_name || (S.session.user.email || '?'))) + '</button>';
@@ -1752,13 +1730,30 @@ var JOBS = [['roofing', 'Roof leak or repair', 'roofing'], ['plumbing', 'Leak, c
 var HOME_N = { lic: '229,000', permits: '1.7 million' };   // public.ca_licenses and public.pro_facts, counted 2026-12-17
 function homeHead() {
   var en = !S.heroShown && !CALM ? ' enter' : ''; S.heroShown = true;
+  var jobs = JOBS.map(function (j, i) { var t = TINT[catIdx(j[0])]; return '<button type="button" class="job t' + t + '" style="--i:' + i + '" data-pre="' + esc(j[0]) + '" onclick="BPM.cat(\'' + j[0] + '\')"><span class="ji"><span class="ms">' + j[2] + '</span></span><span class="jl">' + j[1] + '</span><span class="ms ja">arrow_forward</span></button>'; }).join('');
+  return '<section class="hero' + en + '" aria-labelledby="heroH">'
+    + '<div class="hero-tx"><p class="eyebrow">California contractor directory</p>'
+    + '<h1 id="heroH">Find a contractor <em>you can trust</em></h1>'
+    + '<p class="lede">Check any pro\'s license, insurance and permit history before you call. No account needed, and your number is never sold.</p>'
+    + (narrow() ? '<div class="hsq">' + searchBox('hs', 'big').replace(' autofocus', '') + '</div>' : '')
+    + '<div class="hero-acts"><button type="button" class="btn ink" onclick="BPM.match()"><span class="ms">auto_awesome</span>Find my best match</button><a class="btn ghost" href="/check.html" onclick="return BPM.goCheck(event)"><span class="ms">verified_user</span>Check a contractor</a></div>'
+    + '<ul class="hero-facts" aria-label="On every profile">'
+    + [['License status'], ['Workers\' comp'], ['Contractor bond'], ['Permit history'], ['Homeowner reviews']]
+        .map(function (x) { return '<li><span class="ms">check</span>' + x[0] + '</li>'; }).join('')
+    + '</ul></div>'
+    + '</section>'
+    + '<section class="jobs-s' + en + '" aria-labelledby="jobsH"><h2 id="jobsH">What needs doing?</h2><div class="jobs">' + jobs + '</div></section>';
+}
+/* the check page's top: the check box and its results */
+function checkHead() {
+  var en = !S.heroShown && !CALM ? ' enter' : ''; S.heroShown = true;
   return '<section class="hero chk' + en + '" id="check" aria-labelledby="heroH">'
     + '<div class="hero-tx"><p class="eyebrow">Free contractor check · California</p>'
     + '<h1 id="heroH">Got a quote? <em>Check the contractor</em> before you sign.</h1>'
     + '<p class="lede">Type the business name or license number from their quote, truck or card. See their license, insurance, bond and permit history in seconds.</p>'
     + '<form class="lc-f" onsubmit="return BPM.lic(this)" role="search"><label class="sr" for="lcq">Business name or license number</label><span class="ms">search</span><input id="lcq" name="q" autocomplete="off" enterkeyhint="search" maxlength="80" placeholder="Business name or license #" value="' + esc(LC.q) + '"><button class="btn mint" type="submit">Check</button></form>'
     + '<ul class="hero-pts"><li><span class="ms">check</span>' + HOME_N.lic + ' California licenses</li><li><span class="ms">check</span>' + HOME_N.permits + ' permit records</li><li><span class="ms">check</span>Free, no account</li></ul>'
-    + '<p class="hero-alt">No quote yet? <button type="button" class="linkb" onclick="BPM.toFind()">Find a licensed pro near you<span class="ms">arrow_downward</span></button></p>'
+    + '<p class="hero-alt">No quote yet? <a class="linkb" href="/" onclick="return BPM.home(event)">Find a licensed pro on the map<span class="ms">arrow_forward</span></a></p>'
     + '</div></section>'
     + '<div id="lcOut" class="lc-out" aria-live="polite">' + lcOut() + '</div>';
 }
@@ -1768,19 +1763,38 @@ function tradeRow() {
   return '<nav class="trow" aria-label="Trades"><button type="button" class="chip' + (!S.q ? ' on' : '') + '" onclick="BPM.cat(\'\')"><span class="ms">apps</span>All pros</button>'
     + CATS.map(function (c) { return '<button type="button" class="chip' + (on(c) ? ' on' : '') + '" data-pre="' + esc(c[0]) + '" onclick="BPM.cat(\'' + c[0] + '\')"><span class="ms">' + c[2] + '</span>' + c[1] + '</button>'; }).join('') + '</nav>';
 }
-function homeFoot(find) {
+/* "Got a quote already?": the homepage's way into the contractor check (its own page, check.html) */
+function checkPromo() {
+  return '<section class="hsec lc"><div class="lc-card ckp"><div class="lc-hd"><span class="lc-badge"><span class="ms">verified_user</span></span><div><p class="eyebrow">Free contractor check</p><h2>Got a quote already? Check the contractor first.</h2><p>Type their name or license number and see their license, insurance, bond and permit history from public records before you sign.</p></div></div>'
+    + '<a class="btn mint" href="/check.html" onclick="return BPM.goCheck(event)">Check a contractor<span class="ms">arrow_forward</span></a></div></section>';
+}
+function homeFoot() {
+  var steps = [['search', 'Tell us the job', 'Pick what needs doing, or search any trade near your ZIP.'],
+    ['fact_check', 'Compare the facts', 'License, workers\' comp, bond, years in business and permit history, side by side.'],
+    ['call', 'Call or get quotes', 'Call a pro yourself, or ask us for quotes from up to 3 licensed pros. Your number is never sold.']];
+  var vs = [['Make an account first', 'Never', 'Usually'], ['Your number sold to several contractors', 'Never', 'Often'], ['License, workers\' comp and bond shown', 'For every pro', 'Rarely'], ['Call the contractor directly', 'Yes', 'Through the site']];
+  return checkPromo()
+    + '<section class="hsec how"><h2>How it works</h2><ol class="steps">' + steps.map(function (x, i) { return '<li><span class="sn">' + (i + 1) + '</span><span class="ms">' + x[0] + '</span><h3>' + x[1] + '</h3><p>' + x[2] + '</p></li>'; }).join('') + '</ol></section>'
+    + '<section class="hsec"><h2>Not another lead site</h2><div class="vs" role="table" aria-label="BuilderPro compared with lead-selling sites"><div class="vs-r vs-h" role="row"><span role="columnheader"></span><span role="columnheader" class="us">BuilderPro</span><span role="columnheader">Lead-selling sites</span></div>'
+    + vs.map(function (r) { return '<div class="vs-r" role="row"><span role="rowheader">' + r[0] + '</span><span role="cell" class="us"><span class="ms">check</span>' + r[1] + '</span><span role="cell" class="them">' + r[2] + '</span></div>'; }).join('') + '</div></section>'
+    + '<section class="hsec">' + quoteCta('') + '</section>'
+    + '<section class="hsec"><div class="duo">'
+    + '<div class="feat"><div><small>For homeowners</small><h3>Your project, all in one place</h3><p>Hire a pro on BuilderPro and you get a private page for the job: the schedule, photos as the work goes, the agreement and payments.</p><div class="acts">' + (S.session ? '<a class="btn line sm" href="/app.html#my">My projects</a>' : '<button type="button" class="btn line sm" onclick="BPM.quoteReq()">Get quotes</button>') + '</div></div></div>'
+    + '<div class="feat c"><div><small>For contractors</small><h3>Homeowners near you are searching</h3><p>Get your free listing so they can find you and send you jobs, with no fee per lead. Or run your whole business on BuilderPro.</p><div class="acts"><a class="btn mint sm" href="/contractors.html" data-t="pro_cta">See how it works</a><a class="btn line sm" href="/app.html">Contractor log in</a></div></div></div>'
+    + '</div></section>'
+    + (POP.length ? '<section class="hsec"><h2>Popular in California</h2><nav class="pop" aria-label="Popular searches">' + POP.map(function (x) { return '<a href="' + x[0] + '">' + esc(x[1]) + '</a>'; }).join('') + '</nav></section>' : '');
+}
+/* the check page, below the check box */
+function checkFoot() {
   var shows = [['verified', 'License status', 'Active or not, when it expires and the kinds of work it covers.'],
     ['health_and_safety', 'Insurance and bond', 'Whether workers\' comp and the contractor bond are on file with the state.'],
     ['description', 'Permit history', 'How many permits they\'ve pulled, how many were on homes and how recent.'],
     ['quiz', 'Things to ask', 'Anything worth a question before you sign, in plain words.']];
-  var jobs = JOBS.map(function (j, i) { var t = TINT[catIdx(j[0])]; return '<button type="button" class="job t' + t + '" style="--i:' + i + '" data-pre="' + esc(j[0]) + '" onclick="BPM.cat(\'' + j[0] + '\')"><span class="ji"><span class="ms">' + j[2] + '</span></span><span class="jl">' + j[1] + '</span><span class="ms ja">arrow_forward</span></button>'; }).join('');
   var steps = [['search', 'Type their name', 'Or the license number from their quote, truck or business card.'],
     ['fact_check', 'Read the report', 'License, insurance, bond and permit history from public records, with anything worth asking about.'],
     ['handshake', 'Hire, or compare', 'Sign with confidence, or ask us for quotes from licensed pros near you.']];
   var vs = [['Make an account first', 'Never', 'Usually'], ['Your number sold to several contractors', 'Never', 'Often'], ['License, workers\' comp and bond shown', 'For every pro', 'Rarely'], ['Call the contractor directly', 'Yes', 'Through the site']];
-  return '<section class="hsec hfind" id="find" aria-labelledby="findH"><div class="hfind-h"><h2 id="findH">Or find a licensed pro near you</h2><p>Search by trade and ZIP code. Every pin on the map is a contractor with an active California license.</p></div>'
-    + '<div class="hsq">' + searchBox('hs', 'big').replace(' autofocus', '') + '</div><div class="jobs">' + jobs + '</div>'
-    + '<div class="hfind-g" id="findBody">' + find + '</div></section>'
+  return ''
     + '<section class="hsec"><h2>What the check shows</h2><div class="shw">' + shows.map(function (x) { return '<div><span class="ms">' + x[0] + '</span><h3>' + x[1] + '</h3><p>' + x[2] + '</p></div>'; }).join('') + '</div>'
     + '<p class="src">From the California Contractors State License Board, and city and county permit records (City of Los Angeles, San Diego County and Marin County).</p></section>'
     + '<section class="hsec">' + quoteCta('') + '</section>'
@@ -1790,42 +1804,21 @@ function homeFoot(find) {
     + '<section class="hsec"><div class="duo">'
     + '<div class="feat"><div><small>For homeowners</small><h3>Your project, all in one place</h3><p>Hire a pro on BuilderPro and you get a private page for the job: the schedule, photos as the work goes, the agreement and payments.</p><div class="acts">' + (S.session ? '<a class="btn line sm" href="/app.html#my">My projects</a>' : '<button type="button" class="btn line sm" onclick="BPM.quoteReq()">Get quotes</button>') + '</div></div></div>'
     + '<div class="feat c"><div><small>For contractors</small><h3>Homeowners are checking you</h3><p>Claim your free listing so they see your side: your details, your reviews and a way to ask you for a quote. No fee per lead.</p><div class="acts"><a class="btn mint sm" href="/contractors.html" data-t="pro_cta">See how it works</a><a class="btn line sm" href="/app.html">Contractor log in</a></div></div></div>'
-    + '</div></section>'
-    + (POP.length ? '<section class="hsec"><h2>Popular in California</h2><nav class="pop" aria-label="Popular searches">' + POP.map(function (x) { return '<a href="' + x[0] + '">' + esc(x[1]) + '</a>'; }).join('') + '</nav></section>' : '');
+    + '</div></section>';
 }
 /* "Need quotes to compare?": on the homepage and at the bottom of every report */
 function quoteCta(lic) {
   return '<div class="qcta"><div><p class="eyebrow">Free</p><h2>Need quotes to compare?</h2><p>Tell us the job. We\'ll reach out to up to 3 licensed, insured pros near you. Your number is never sold.</p></div>'
     + '<button type="button" class="btn mint" onclick="BPM.quoteReq(\'' + esc(String(lic || '').replace(/\D/g, '')) + '\')">Get quotes</button></div>';
 }
-/* the homepage's "find a pro" block: the best few pros near the visitor next to the map. The full list is one
-   tap away ("See all"); the map here doesn't zoom on scroll so the page keeps scrolling over it. */
-function homeFind() {
-  var all = S.res || [], near = S.near || HOME_NEAR, list = [], left;
-  S.num = {};
-  if (S.busy || (!S.res && !S.err)) left = '<div aria-busy="true"><div class="skel" style="height:104px;border-radius:20px;margin-bottom:10px"></div><div class="skel" style="height:104px;border-radius:20px;margin-bottom:10px"></div><div class="skel" style="height:104px;border-radius:20px"></div></div>';
-  else if (S.err || !all.length) left = '<div class="empty"><h2>' + (S.err ? 'The list couldn\'t load' : 'No pros found near ' + esc(near)) + '</h2><p>' + (S.err ? 'Check your connection and try again.' : 'Try a nearby city or ZIP code in the search box above.') + '</p>' + (S.err ? '<button type="button" class="btn mint" onclick="BPM.retry()">Try again</button>' : '') + '</div>';
-  else {
-    list = filtered(); list.forEach(function (p, i) { S.num[p.id] = i + 1; });
-    left = '<div class="list">' + list.slice(0, narrow() ? 3 : 4).map(card).join('') + '</div>'
-      + '<div class="hfind-a"><button type="button" class="btn mint" onclick="BPM.cat(\'\')">See all ' + list.length + ' pros near ' + esc(near) + '</button><button type="button" class="btn ghost" onclick="BPM.match()"><span class="ms">auto_awesome</span>Find my best match</button></div>';
-  }
-  return { list: list, html: '<div class="hfind-l"><p class="hfind-n"><span class="ms">location_on</span>Near <b>' + esc(near) + '</b>' + (list.length ? ' · ' + list.length + ' pros' : '') + '</p>' + left + '</div>'
-    + '<div class="hfind-m" id="mapSlot">' + (narrow() ? '<button type="button" class="hfind-tap" onclick="BPM.homeMap()" aria-label="Open the map"><span><span class="ms">map</span>Open the map</span></button>' : '') + '</div>' };
-}
-function drawHome() {
-  document.title = 'BuilderPro · Check a California contractor before you sign';
-  var f = homeFind(), fb = $('findBody');
+/* the contractor check's own page (check.html): the check box, what a report shows, quotes */
+function drawCheck() {
+  document.title = 'Check a California contractor before you sign · BuilderPro';
   if (MAP.el && MAP.el.parentNode) MAP.el.parentNode.removeChild(MAP.el);
-  /* already on the homepage: only the pros and the map change, so the check box keeps what's typed in it */
-  if (fb && document.querySelector('main > .hpg')) fb.innerHTML = f.html;
-  else $('main').innerHTML = '<div class="page hpg">' + homeHead() + homeFoot(f.html) + '</div>'
-    + '<div class="qbar"><button type="button" class="btn ink" onclick="BPM.toCheck()"><span class="ms">verified_user</span>Check a contractor</button><button type="button" class="btn ghost" onclick="BPM.quoteReq()"><span class="ms">request_quote</span>Get quotes</button></div>';
-  mapMount(f.list);
+  $('main').innerHTML = '<div class="page hpg">' + checkHead() + checkFoot() + '</div>';
   drawTray();
 }
-BPM.toFind = function () { var e = $('find'); if (e) jump(e.getBoundingClientRect().top + window.scrollY - 84); };
-BPM.homeMap = function () { go({ q: '', near: S.near || HOME_NEAR }); setTimeout(function () { BPM.mapToggle(true); }, 80); };
+BPM.goCheck = function (e) { if (e && (e.metaKey || e.ctrlKey)) return true; S.menu = false; go({ check: true }); return false; };
 
 /* ---------- the license check: a license number or a business name -> what the state board's list says ---------- */
 var CA_LABEL = { A: 'General engineering', B: 'General building', B2: 'Residential remodeling', C2: 'Insulation', C4: 'Boilers', C5: 'Framing', C6: 'Cabinets & millwork', C7: 'Low voltage', C8: 'Concrete', C9: 'Drywall', C10: 'Electrical', C11: 'Elevators', C12: 'Grading & paving',
@@ -1863,7 +1856,7 @@ BPM.lic = function (f) {
   rpc('market_license_check', { q: q }).then(function (d) {
     LC.busy = false; LC.rows = Array.isArray(d) ? d : [];
     /* a license number has one answer: go straight to its report */
-    if (/^\d+$/.test(q) && LC.rows.length === 1 && S.home && !S.id) { var p = lcPro(LC.rows[0]); LC.rows = null; LC.q = ''; return BPM.open(p.id); }
+    if (/^\d+$/.test(q) && LC.rows.length === 1 && S.view === 'check' && !S.id) { var p = lcPro(LC.rows[0]); LC.rows = null; LC.q = ''; return BPM.open(p.id); }
     var o = $('lcOut'); if (o) { o.innerHTML = lcOut(); if (narrow() && o.firstChild) o.scrollIntoView({ block: 'nearest', behavior: CALM ? 'auto' : 'smooth' }); }
   });
   return false;
@@ -2037,7 +2030,7 @@ BPM.quoteReqGo = function (f, lic) {
 /* the phone's quote bar shows once the hero has scrolled away */
 window.addEventListener('scroll', function () { var h = document.querySelector('.hero'); document.body.classList.toggle('past', !!h && h.getBoundingClientRect().bottom < 0); }, { passive: true });
 BPM.toCheck = function () {
-  if (!S.home || S.id) { go({}); setTimeout(BPM.toCheck, 60); return; }
+  if (S.view !== 'check' || S.id) { go({ check: true }); setTimeout(BPM.toCheck, 60); return; }
   var c = $('check'); if (!c) return;
   jump(0);
   setTimeout(function () { var i = $('lcq'); if (i) try { i.focus({ preventScroll: true }); } catch (e) {} }, CALM ? 0 : 250);
@@ -2571,7 +2564,6 @@ function resHead(all, what, n) {
 }
 BPM.lay = function (k) { if (S.lay === k) return; S.lay = k; ls.set('bpm_view', k); T('filter', { q: 'layout:' + k }); if (S.mapOn) { S.mapOn = false; document.body.classList.remove('mapon'); } S.anim = true; drawResults(); jump(0); };
 function drawResults() {
-  if (S.home) return drawHome();
   var what = S.q ? title(S.q) : 'Contractors';
   document.title = S.home ? 'BuilderPro · Find a licensed contractor near you' : what + (S.near ? ' near ' + S.near : '') + ' · BuilderPro';
   S.num = {};
@@ -2604,6 +2596,7 @@ function drawResults() {
       + (L.length > S.shown ? '<div class="morebar"><button type="button" class="btn line" onclick="BPM.more()">More results</button></div>' : '')
       + (all.some(function (p) { return p.kind === 'l'; }) ? '<p class="note"><span class="ms">info</span><span>Licensed contractors come from the California Contractors State License Board\'s public list; reviews are from homeowners on BuilderPro. Map pins show each pro\'s ZIP area, not their address. Check a license before you hire.</span></p>' : '');
   }
+  if (S.home) left = homeHead() + left + homeFoot();
   var anim = S.anim && !CALM; S.anim = false;
   var grid = S.lay === 'grid';
   m.innerHTML = tabs(all) + '<div class="page"><div class="res' + (grid ? ' nomap' : '') + (anim ? ' anim' : '') + '"><div class="res-l">' + left + '</div>' + (grid ? '' : '<div class="res-m" id="mapSlot"></div>') + '</div></div>'
@@ -2672,14 +2665,13 @@ function loadGL() {
 var GREY = { version: 8, sources: { g: { type: 'raster', tileSize: 256, maxzoom: 16, attribution: 'Tiles &copy; Esri', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}'] },
   l: { type: 'raster', tileSize: 256, maxzoom: 16, tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}'] } },
   layers: [{ id: 'g', type: 'raster', source: 'g' }, { id: 'l', type: 'raster', source: 'l' }] };
-function mapMode() { if (!MAP.gl) return; try { if (S.home && !S.id) MAP.gl.scrollZoom.disable(); else MAP.gl.scrollZoom.enable(); } catch (e) {} }
 function mapMount(list) {
   var slot = $('mapSlot'); if (!slot) return;
   MAP.list = list || [];
   if (!MAP.el) { MAP.el = document.createElement('div'); MAP.el.className = 'mapbox'; }
   slot.appendChild(MAP.el);
   if (!MAP.list.length) { if (!MAP.gl) slot.insertAdjacentHTML('beforeend', '<div class="map-msg">' + (S.busy ? 'Finding pros…' : '') + '</div>'); }
-  if (MAP.gl) { mapMode(); MAP.gl.resize(); drawPins(); return; }
+  if (MAP.gl) { MAP.gl.resize(); drawPins(); return; }
   if (!MAP.list.length && !S.busy) return;
   Promise.all([loadGL(), loadZips()]).then(function () {
     if (MAP.gl || !window.maplibregl) return;
@@ -2694,7 +2686,7 @@ function mapMount(list) {
     gl.on('zoom', zl); gl.on('load', zl); gl.on('moveend', declutter);
     gl.on('click', function (e) { if (!e.originalEvent || !e.originalEvent.target.closest('.pin,.hpop')) pickPin(''); });
     var m = document.querySelector('#mapSlot .map-msg'); if (m) m.remove();
-    mapMode(); drawPins();
+    drawPins();
   }, function () { var s = $('mapSlot'); if (s && !s.querySelector('.map-msg')) s.insertAdjacentHTML('beforeend', '<div class="map-msg">The map couldn\'t load.</div>'); });
 }
 /* OpenFreeMap's "liberty" map, recolored to read like Google Maps: white streets, soft yellow freeways,
@@ -2895,10 +2887,10 @@ document.addEventListener('mouseover', function (e) {
 /* ---------- a pro's page ---------- */
 var PRO = {};
 function findPro(id) { return (S.res || []).filter(function (p) { return p.id === id; })[0] || S.saved.filter(function (p) { return p.id === id; })[0] || LC.pros[id] || null; }
-BPM.open = function (id) { if (S.view === 'results') T('result_click', { pro: id, q: S.q, near: S.near }); S.scroll = window.scrollY; if (S.mapOn) BPM.mapToggle(false); go({ q: S.view === 'saved' ? null : S.q, near: S.view === 'saved' ? null : S.near, view: S.view === 'saved' ? 'saved' : '', home: S.view !== 'saved' && S.home, id: id }); };
+BPM.open = function (id) { if (S.view === 'results') T('result_click', { pro: id, q: S.q, near: S.near }); S.scroll = window.scrollY; if (S.mapOn) BPM.mapToggle(false); go({ q: S.view === 'saved' ? null : S.q, near: S.view === 'saved' ? null : S.near, view: S.view === 'saved' ? 'saved' : '', home: S.view === 'check' || (S.view !== 'saved' && S.home), id: id }); };
 BPM.back = function () {
   if (history.length > 1 && S.cameFromList) { history.back(); return; }
-  go(S.view === 'saved' ? { view: 'saved' } : S.home ? {} : S.q || S.near ? { q: S.q, near: S.near } : {});
+  go(S.view === 'saved' ? { view: 'saved' } : S.fromCheck ? { check: true } : S.home ? {} : S.q || S.near ? { q: S.q, near: S.near } : {});
 };
 function drawProfile() {
   var id = S.id, base = findPro(id), m = $('main');
@@ -2912,7 +2904,7 @@ function drawProfile() {
   var full = member ? PRO[id] : null;
   if (!member && !RV[id]) loadReviews(id);
   var rvd = !member && RV[id] && !RV[id].loading ? RV[id] : null;
-  var crumb = '<button type="button" class="crumb" onclick="BPM.back()"><span class="ms">arrow_back</span>' + (S.view === 'saved' ? 'Saved pros' : S.home ? 'Check another contractor' : S.q || S.near ? 'Results for ' + esc((S.q || 'pros').toLowerCase()) + (S.near ? ' near ' + esc(S.near) : '') : 'Search') + '</button>';
+  var crumb = '<button type="button" class="crumb" onclick="BPM.back()"><span class="ms">arrow_back</span>' + (S.view === 'saved' ? 'Saved pros' : S.fromCheck ? 'Check another contractor' : S.home ? 'All pros near ' + esc(S.near) : S.q || S.near ? 'Results for ' + esc((S.q || 'pros').toLowerCase()) + (S.near ? ' near ' + esc(S.near) : '') : 'Search') + '</button>';
   var gone = function (t) { m.innerHTML = '<div class="wrap pf">' + crumb + '<div class="empty"><h2>' + esc(t) + '</h2>' + (isCa ? '<p>That license number isn\'t on the state\'s active list we have. Check the number, or search by business name.</p><button type="button" class="btn mint" onclick="BPM.toCheck()">Check a contractor</button>' : '<p>Search again to see who works near you.</p><button type="button" class="btn mint" onclick="BPM.searchSheet()">Search</button>') + '</div></div>'; };
   var isCa = /^ca:\d{3,8}$/.test(id);
   if (isCa) loadReport(id);
@@ -3277,6 +3269,8 @@ function route(fresh) {
   var prevKey = S.q + '|' + S.near, prevId = S.id, prevView = S.view;
   parse();
   S.cameFromList = !!(S.id && !prevId && fresh);
+  /* a report opened from the check page, or from a shared link, goes back to the check */
+  if (S.id && !prevId) S.fromCheck = prevView === 'check' || (S.vk == null && S.home && /^ca:/.test(S.id)); else if (!S.id) S.fromCheck = false;
   if (!S.id) S.viewed = '';
   if (S.near && !S.nearGuess) ls.set('bpm_near', S.near);
   var onRes = S.view === 'results' && !S.id;
@@ -3285,6 +3279,7 @@ function route(fresh) {
   drawTop();
   closeDlg(true);
   if (S.view === 'saved' && !S.id) drawSaved();
+  else if (S.view === 'check' && !S.id) drawCheck();
   else {
     var need = (S.q || S.near) && (S.lastKey !== S.q + '|' + S.near) && !S.busy;
     if (S.id) { if (need && !S.home && !/^[0-9a-f-]{36}$/i.test(S.id)) search(); drawProfile(); }
