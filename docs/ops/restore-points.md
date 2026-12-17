@@ -701,3 +701,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-17 slim home (one line + results), company pages with See report, match as pages, search by business name/typos/license number: restore to 98daf1d
 - 2026-12-17 compare without initials frames, light compare bar and Map button: restore to 7074228
 - 2026-12-17 no black on results and match: light selected pills, Match me, filter count, match bar, score chip: restore to e7285a2
+- 2026-12-17 compare becomes a multi-page comparison report: restore to 7c883e4
