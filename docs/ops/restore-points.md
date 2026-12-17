@@ -693,3 +693,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-16 find-a-pro native scrolling (no Lenis, no blur bars, no fixed backgrounds): restore to d1fae25
 - 2026-12-16 find-a-pro declutter (no trade icon bar, no match banner): restore to b925368
 - 2026-12-17 find-a-pro trust without photos (permit record tiles + profile record banner): restore to d28e3c7
+- 2026-12-17 contractor check front door, report pages, quote requests, photo-free search rows: restore to 80447d5

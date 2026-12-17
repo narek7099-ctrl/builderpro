@@ -776,7 +776,7 @@ async function viewAccounts(){
       +'<td class="muted">'+esc(String(x.created_at).slice(0,10))+'</td></tr>'}).join('')+'</tbody></table>':'<span class="muted">No accounts yet. They appear here when contractors start a free trial on the website.</span>';
 }
 /* Requests that need a person, on their own page */
-function viewReqsPage(){ (el('view')||NOEL).innerHTML='<h2>Requests</h2><p class="muted" style="margin:-8px 0 14px;font-size:13px">Cancellations, website add-ons, phone numbers, walkthroughs and tasks the AI team left for you.</p><div class="card" id="reqC">Loading requests…</div>'; viewReqs(); }
+function viewReqsPage(){ (el('view')||NOEL).innerHTML='<h2>Requests</h2><p class="muted" style="margin:-8px 0 14px;font-size:13px">Homeowner quote requests, cancellations, website add-ons, phone numbers, walkthroughs and tasks the AI team left for you.</p><div class="card" id="reqC">Loading requests…</div>'; viewReqs(); }
 /* System: the morning health check, backups, and the paused HighLevel tools */
 function viewSystem(){
   (el('view')||NOEL).innerHTML='<h2>Health</h2><div class="card" id="hcC" style="margin-bottom:14px">Loading system health…</div>'
@@ -821,7 +821,7 @@ async function viewHealth(){var r=await call('health-check',{op:'status'});hcDra
 async function hcRun(b){b.disabled=true;b.innerHTML='<i class="ti ti-loader-2"></i> Checking…';var r=await call('health-check',{op:'run'});if(!r||r.ok===false){b.disabled=false;b.textContent='Check now';alert((r&&r.error)||'Failed');return}var s=await call('health-check',{op:'status'});hcDraw(r.data,s&&s.week,'');}
 /* Client requests that need a person: cancellations (already done in Stripe), website
    add-ons to build, phone numbers, failed setups. Enterprise first (priority support). */
-var REQKIND={walkthrough:['Wants a walkthrough','ti-calendar-event'],cancel:['Cancelled','ti-door-exit'],cancel_undone:['Kept their plan','ti-arrow-back-up'],website_addon:['Build a website','ti-world'],phone:['Phone number','ti-phone'],setup_failed:['Setup failed','ti-alert-triangle'],billing:['Billing','ti-receipt'],'account-delete':['Delete account','ti-trash'],listing_report:['Find a Pro report','ti-flag']};
+var REQKIND={walkthrough:['Wants a walkthrough','ti-calendar-event'],cancel:['Cancelled','ti-door-exit'],cancel_undone:['Kept their plan','ti-arrow-back-up'],website_addon:['Build a website','ti-world'],phone:['Phone number','ti-phone'],setup_failed:['Setup failed','ti-alert-triangle'],billing:['Billing','ti-receipt'],'account-delete':['Delete account','ti-trash'],listing_report:['Find a Pro report','ti-flag'],quote_request:['Homeowner wants quotes','ti-home-search']};
 async function viewReqs(){
   var r=await call('cc-requests',{op:'list'}); var d=(r&&r.data)||[];
   (el('reqC')||NOEL).innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b>Requests</b><span class="muted" style="font-size:12px">'+(r&&r.ok===false?'':d.length?d.length+' open':'all handled')+'</span></div>'
@@ -830,7 +830,7 @@ async function viewReqs(){
       return '<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)"><i class="ti '+k[1]+'" style="font-size:18px;margin-top:2px"></i>'
         +'<div style="flex:1;min-width:0"><div style="font-size:13px"><b>'+esc(k[0])+'</b>'+(x.priority?' <span class="st warn" style="font-size:11px">Priority</span>':'')+' · '+esc(x.business||x.email||'')+'</div>'
         +'<div class="muted" style="font-size:12px;white-space:pre-wrap;margin-top:2px">'+esc(String(x.body||x.subject||'').slice(0,300))+'</div>'
-        +'<div class="muted" style="font-size:11px;margin-top:2px">'+esc(String(x.created_at).slice(0,16).replace('T',' '))+(x.email?' · '+esc(x.email):'')+'</div></div>'
+        +'<div class="muted" style="font-size:11px;margin-top:2px">'+esc(String(x.created_at).slice(0,16).replace('T',' '))+(x.email?' · '+esc(x.email):'')+(x.phone?' · <a href="tel:'+esc(String(x.phone).replace(/[^\d+]/g,''))+'">'+esc(x.phone)+'</a>':'')+'</div></div>'
         +(x.kind==='listing_report'?'<div style="display:flex;flex-direction:column;gap:6px;flex:0 0 auto"><button class="btn" style="padding:4px 10px;font-size:12px" onclick="reqListing(\''+esc(x.id)+'\',\'restore\',this)">'+(/^Hidden/.test(x.subject||'')?'Restore listing':'Looks fine')+'</button><button class="btn" style="padding:4px 10px;font-size:12px" onclick="reqListing(\''+esc(x.id)+'\',\'hide\',this)">'+(/^Hidden/.test(x.subject||'')?'Keep hidden':'Hide listing')+'</button></div>'
           :'<button class="btn" style="padding:4px 10px;font-size:12px;flex:0 0 auto" onclick="reqDone(\''+esc(x.id)+'\',this)">Done</button>')+'</div>'}).join('')+'</div>'
       :'<div class="muted" style="font-size:13px;margin-top:6px">Nothing waiting on you.</div>');
