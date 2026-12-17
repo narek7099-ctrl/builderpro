@@ -125,6 +125,18 @@ def build():
         assert 'var HOME_SNAP = null/*home*/;' in s
         s = s.replace('var HOME_SNAP = null/*home*/;', 'var HOME_SNAP = %s;' % hs, 1)
         print('index.html: the contractor search (site/market.html); contractor homepage kept at preview.html')
+        # the contractor check's own page (2026-12-17): the same app, opened on its check view, with its own head
+        chk = s
+        for a, b in (('<title>BuilderPro · Find a licensed contractor near you</title>', '<title>Check a California contractor before you sign · BuilderPro</title>'),
+                     ('<link rel="canonical" href="https://builderpro-os.com/">', '<link rel="canonical" href="https://builderpro-os.com/check.html">'),
+                     ('<meta property="og:url" content="https://builderpro-os.com/">', '<meta property="og:url" content="https://builderpro-os.com/check.html">'),
+                     ('<meta property="og:title" content="BuilderPro · Find a licensed contractor near you">', '<meta property="og:title" content="Check a California contractor before you sign · BuilderPro">')):
+            assert chk.count(a) == 1, a
+            chk = chk.replace(a, b)
+        chk, n_d = re.subn(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Got a quote? Check the contractor first. Free report on any California contractor: license status, workers\' comp, bond and permit history from public records.">', chk, count=1)
+        chk, n_o = re.subn(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Free report on any California contractor: license, insurance, bond and permit history from public records.">', chk, count=1)
+        assert n_d == 1 and n_o == 1
+        io.open(os.path.join(ROOT, 'check.html'), 'w', encoding='utf-8').write(chk)
     elif os.path.exists(os.path.join(ROOT, 'site', 'COMING_SOON')):
         full = s.replace('<head>\n', '<head>\n<meta name="robots" content="noindex">\n', 1)
         io.open(os.path.join(ROOT, 'preview.html'), 'w', encoding='utf-8').write(full)
