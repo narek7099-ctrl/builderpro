@@ -1344,6 +1344,52 @@ html.lenis,html.lenis body{height:auto}
   .vd b{font-size:20px}
   .row.lr{grid-template-columns:minmax(0,1fr);padding:14px}
 }
+/* running the check, then the report coming in */
+.run-c{max-width:520px;margin:clamp(18px,5vh,56px) auto 40px;padding:30px 30px 24px;border-radius:26px;background:rgba(255,255,255,.86);border:1px solid rgba(21,24,28,.07);box-shadow:0 30px 60px -40px rgba(21,24,28,.35);text-align:center;animation:pop .4s cubic-bezier(.2,.8,.2,1) both}
+.run-c.out{animation:runOut .23s ease-in both}
+@keyframes runOut{to{opacity:0;transform:translateY(-8px) scale(.985)}}
+.run-ic{position:relative;display:grid;place-items:center;width:64px;height:64px;margin:0 auto 14px;border-radius:21px;background:linear-gradient(135deg,#D9F2E7,#E9F6F1)}
+.run-ic .ms{font-size:32px;color:var(--em);font-variation-settings:'FILL' 1}
+.run-ic i{position:absolute;inset:-7px;border-radius:27px;border:2px solid rgba(11,138,105,.35);animation:runPulse 1.5s ease-out infinite}
+@keyframes runPulse{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.18)}}
+.run-c .eyebrow{margin:0 0 6px;color:var(--em)}
+.run-c h1{margin:0;font-family:var(--disp);font-size:clamp(22px,3vw,28px);line-height:1.15;letter-spacing:-.03em;font-weight:600;color:var(--ink0);overflow-wrap:anywhere}
+.run-s{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.run-bar{height:5px;margin:20px 0 6px;border-radius:99px;background:rgba(21,24,28,.07);overflow:hidden}
+.run-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2FCB98,var(--em));transform:scaleX(.06);transform-origin:left;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.run-l{list-style:none;margin:0;padding:0;text-align:left}
+.run-l li{display:flex;gap:13px;align-items:center;padding:12px 2px;border-top:1px solid rgba(21,24,28,.06);opacity:.42;transition:opacity .3s}
+.run-l li:first-child{border-top:0}
+.run-l li.r-on,.run-l li.r-done{opacity:1}
+.run-l b{display:block;font-size:15.5px;font-weight:620;color:var(--ink0)}
+.run-l li>div>span{display:block;font-size:13.5px;color:var(--mut)}
+.run-d{position:relative;flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid rgba(21,24,28,.14);transition:background .25s,border-color .25s}
+.run-d i{position:absolute;inset:-2px;border-radius:50%;border:2px solid transparent;border-top-color:var(--em);border-right-color:var(--em);opacity:0}
+.run-d .ms{font-size:17px;color:#fff;opacity:0;transform:scale(.4);font-variation-settings:'wght' 700}
+.run-l li.r-on .run-d{border-color:rgba(11,138,105,.18)}
+.run-l li.r-on .run-d i{opacity:1;animation:spin .7s linear infinite}
+.run-l li.r-done .run-d{background:var(--em);border-color:var(--em)}
+.run-l li.r-done .run-d .ms{opacity:1;transform:none;transition:opacity .2s,transform .32s cubic-bezier(.2,1.7,.4,1)}
+@media (prefers-reduced-motion:no-preference){
+  .crep.in .pf-h{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+  .crep.in .vd{animation:vdIn .55s cubic-bezier(.2,.9,.2,1) .1s both}
+  .crep.in .vd-ic{animation:vdIc .5s cubic-bezier(.2,1.6,.4,1) .32s both}
+  .crep.in .acts{animation:rise .45s cubic-bezier(.2,.8,.2,1) .26s both}
+  .crep.in .pf-b>div>.sx:first-child>h2{animation:rise .45s cubic-bezier(.2,.8,.2,1) .36s both}
+  .crep.in .rck{animation:unroll 1s cubic-bezier(.3,.6,.3,1) .4s both}
+  .crep.in .rck li{animation:rowIn .45s cubic-bezier(.2,.8,.2,1) both}
+  .crep.in .rck li:nth-child(1){animation-delay:.46s}.crep.in .rck li:nth-child(2){animation-delay:.56s}.crep.in .rck li:nth-child(3){animation-delay:.66s}
+  .crep.in .rck li:nth-child(4){animation-delay:.76s}.crep.in .rck li:nth-child(5){animation-delay:.86s}.crep.in .rck li:nth-child(6){animation-delay:.96s}
+  .crep.in .rck li:nth-child(n+7){animation-delay:1.06s}
+  .crep.in .pf-b>div>.sx:first-child>.muted{animation:fade .4s ease 1.1s both}
+  .crep.in .pf-b>div>.sx:nth-child(n+2){animation:rise .5s cubic-bezier(.2,.8,.2,1) 1.05s both}
+  .crep.in .panel{animation:rise .5s cubic-bezier(.2,.8,.2,1) .5s both}
+}
+@keyframes unroll{from{clip-path:inset(0 0 100% 0 round 18px)}to{clip-path:inset(0 0 0 0 round 18px)}}
+@keyframes vdIn{from{opacity:0;transform:translateY(12px) scale(.975)}}
+@keyframes vdIc{from{opacity:0;transform:scale(.5) rotate(-12deg)}}
+@keyframes rowIn{from{opacity:0;transform:translateX(-10px)}}
+@media (max-width:640px){.run-c{margin-top:14px;padding:24px 20px 18px;border-radius:22px}}
 </style>
 <!--seo-->
 <meta property="og:site_name" content="BuilderPro">
@@ -1777,6 +1823,56 @@ function loadReport(id) {
     if (S.id === id) drawProfile();
   });
 }
+/* "Running the check": a report never just appears. The first time a report opens, the page shows the
+   steps of the check ticking off while the record loads, then the report comes in piece by piece. Once per
+   contractor per visit; reduced-motion visitors go straight to the report. */
+var RUN = {};
+var RUN_STEPS = [['State license list', 'Status, expiration and the work it covers'], ['Workers\' comp and bond', 'What\'s on file with the state'], ['Permit records', 'City and county permits under this license'], ['Putting the report together', 'Anything worth asking before you sign']];
+function runGate(id, base, crumb) {
+  var r = RUN[id];
+  if (r && r.fin) return false;
+  if (!r) {
+    if (CALM) { RUN[id] = { fin: true }; return false; }
+    r = RUN[id] = { n: 0, t0: Date.now() };
+    setTimeout(function () { runTick(id); }, 600);
+  }
+  var cur = $('run');
+  if (!cur || cur.getAttribute('data-id') !== id) {
+    var rep = REP[id], nm = (rep && rep.name) || (base && base.name) || '';
+    document.title = (nm ? nm + ' · ' : '') + 'Contractor check · BuilderPro';
+    $('main').innerHTML = '<div class="wrap pf run" id="run" data-id="' + esc(id) + '">' + crumb
+      + '<div class="run-c" role="status" aria-live="polite"><div class="run-ic"><i></i><span class="ms">verified_user</span></div>'
+      + '<p class="eyebrow">Running the check</p><h1>' + (nm ? esc(nm) : 'License #' + esc(id.slice(3))) + '</h1>'
+      + '<p class="run-s">' + (nm ? 'License #' + esc(id.slice(3)) + ' · ' : '') + 'California public records</p>'
+      + '<div class="run-bar" aria-hidden="true"><i></i></div><ul class="run-l">'
+      + RUN_STEPS.map(function (x) { return '<li><span class="run-d" aria-hidden="true"><i></i><span class="ms">check</span></span><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div></li>'; }).join('')
+      + '</ul></div></div>';
+    drawTray();
+  }
+  runPaint(id);
+  return true;
+}
+function runPaint(id) {
+  var el = $('run'), r = RUN[id]; if (!el || !r) return;
+  var li = el.querySelectorAll('.run-l li');
+  for (var i = 0; i < li.length; i++) { var c = i < r.n ? 'r-done' : i === r.n ? 'r-on' : ''; if (li[i].className !== c) li[i].className = c; }
+  var bar = el.querySelector('.run-bar i'); if (bar) bar.style.transform = 'scaleX(' + Math.min(1, (r.n + .4) / 4) + ')';
+  var rep = REP[id], h = el.querySelector('h1');
+  if (rep && rep.name && h && h.textContent !== rep.name) { h.textContent = rep.name; var sub = el.querySelector('.run-s'); if (sub) sub.textContent = 'License #' + id.slice(3) + ' · California public records'; }
+}
+function runTick(id) {
+  var r = RUN[id]; if (!r || r.fin) return;
+  if (S.id !== id) { delete RUN[id]; return; }   /* left mid-check: it plays again next time */
+  var rep = REP[id], ready = rep && !rep.loading, rv = RV[id] && !RV[id].loading, late = Date.now() - r.t0 > 6000, adv = false;
+  if (ready && rep.err) { r.fin = true; drawProfile(); return; }
+  if (r.n < 3) { r.n++; adv = true; } else if (ready && (rv || late)) r.n = 4;
+  runPaint(id);
+  if (r.n < 4) { setTimeout(function () { runTick(id); }, adv ? 520 : 160); return; }
+  setTimeout(function () {
+    var c = document.querySelector('#run .run-c'); if (c) c.classList.add('out');
+    setTimeout(function () { if (S.id !== id) { delete RUN[id]; return; } r.fin = true; S.reveal = id; drawProfile(); }, 230);
+  }, 400);
+}
 /* what the public record says, one line each. ok: fine. ask: worth a question before signing. stop: sort this out
    first. note: for information. Only facts from the state's list and permit records, each with where it comes from. */
 function repChecks(p) {
@@ -1813,7 +1909,8 @@ function drawReport(p, id, rvd, crumb) {
     + '<button type="button" class="act' + (on ? ' on' : '') + '" onclick="BPM.save(\'' + sid + '\')" aria-pressed="' + on + '"><span class="ms">favorite</span>' + (on ? 'Saved' : 'Save') + '</button>'
     + '<button type="button" class="act" onclick="BPM.review(\'' + sid + '\')"><span class="ms">rate_review</span>' + (rvd && rvd.mine ? 'Edit your review' : 'Write a review') + '</button>';
   var asOf = p.asOf ? new Date(p.asOf + 'T12:00:00') : null;
-  var h = '<div class="wrap pf crep">' + crumb + '<div class="pf-h"><p class="eyebrow">Contractor check</p><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div></div>'
+  var rev = S.reveal === id; S.reveal = '';
+  var h = '<div class="wrap pf crep' + (rev ? ' in' : '') + '">' + crumb + '<div class="pf-h"><p class="eyebrow">Contractor check</p><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div></div>'
     + '<div class="vd ' + v[0] + '"><span class="vd-ic"><span class="ms">' + v[1] + '</span></span><div><b>' + v[2] + '</b><span class="s">' + v[3] + '</span></div></div>'
     + '<div class="acts">' + acts + '</div><div class="pf-b"><div>'
     + '<div class="sx"><h2>What the public record shows</h2><ul class="rck">' + C.map(function (x) { return '<li class="k-' + x.s + '"><span class="ms">' + (x.s === 'ok' ? 'check_circle' : x.s === 'note' ? 'info' : x.s === 'stop' ? 'error' : 'help') + '</span><div><b>' + x.b + '</b><span>' + x.d + '</span></div>' + (x.s === 'ask' ? '<i>Ask</i>' : '') + '</li>'; }).join('') + '</ul>'
@@ -2763,6 +2860,7 @@ function drawProfile() {
   var isCa = /^ca:\d{3,8}$/.test(id);
   if (isCa) loadReport(id);
   var rep = isCa && REP[id] && !REP[id].loading && !REP[id].err ? REP[id] : null;
+  if (isCa && runGate(id, base, crumb)) return;
   if (!member && !base && !rep) {
     if (S.busy || (isCa && REP[id] && REP[id].loading)) { m.innerHTML = '<div class="wrap pf"><div class="skel" style="height:34px;width:40%;margin:20px 0"></div><div class="skel" style="height:220px"></div></div>'; return; }
     return gone(isCa ? 'We couldn\'t find that license' : 'We couldn\'t find that pro');
