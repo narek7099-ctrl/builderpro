@@ -17,6 +17,10 @@
 //        rest of the LA row alone; "la2" (LA certificate-of-occupancy permits after May 2023) and
 //        "sf" (San Francisco) rows are whole rows. Gate: header x-import-key, whose SHA-256 must
 //        equal ai_config.permit_import_sha. That row is '' (off) except while a load is running.
+//   { op:"putx", kind:"insp"|"solar", rows:[...] }   up to 2,000 rows   -> { ok, upserted }
+//        Other small per-license records worked out off-line (tools/permit-inspections.py,
+//        tools/solar-installs.py) into public.pro_extra: { lic, ...numbers, dates, small count maps }.
+//        Same one-time import key as "put".
 //
 //   la     LA City LADBS permits 2013-01..2023-05   data.lacity.org/resource/hbkd-qubn
 //   sdc    San Diego County (unincorporated) permit contractors, updated daily
@@ -319,6 +323,51 @@ async function put(b: Row) {
   return json({ ok: true, src, upserted: rows.length });
 }
 
+/* ------------------------------------------------------------ putx */
+// Small per-license records of other kinds (inspections, solar installs...) into public.pro_extra.
+// Only plain facts get through: whole or decimal numbers, dates, and small label -> count maps.
+const X_KIND = new Set(["insp", "solar"]);
+export function cleanExtra(kind: string, r: Row, now: string): Row | null {
+  const lic = String(r?.lic ?? "");
+  if (!/^[1-9]\d{2,7}$/.test(lic)) return null;
+  const data: Row = {};
+  let keys = 0;
+  for (const [k, v] of Object.entries(r ?? {})) {
+    if (k === "lic" || keys >= 16 || !/^[a-z][a-z0-9_]{0,15}$/.test(k)) continue;
+    if (typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1e10) data[k] = Math.round(v * 100) / 100;
+    else if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)) data[k] = v;
+    else if (v && typeof v === "object" && !Array.isArray(v)) {
+      const m: Record<string, number> = {};
+      for (const [label, n] of Object.entries(v as Row).slice(0, 8)) {
+        const t = String(label).replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, 40);
+        if (t && whole(n) > 0) m[t] = whole(n);
+      }
+      if (!Object.keys(m).length) continue;
+      data[k] = m;
+    } else continue;
+    keys++;
+  }
+  return keys ? { lic, kind, data, updated_at: now } : null;
+}
+async function putx(b: Row) {
+  const kind = String(b.kind ?? "");
+  if (!X_KIND.has(kind)) return json({ ok: false, error: "kind must be insp or solar" }, 400);
+  if (!Array.isArray(b.rows) || b.rows.length > 2000) return json({ ok: false, error: "rows: up to 2000" }, 400);
+  const now = new Date().toISOString();
+  const seen = new Set<string>();
+  const rows = (b.rows as Row[]).map((r) => cleanExtra(kind, r, now)).filter((r): r is Row => !!r && !seen.has(String(r.lic)) && !!seen.add(String(r.lic)));
+  if (!rows.length) return json({ ok: true, kind, upserted: 0 });
+  const r = await rest("pro_extra?on_conflict=lic,kind", {
+    method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(rows),
+  });
+  if (!r.ok) {
+    const t = (await r.text()).slice(0, 300);
+    console.error("pro-facts putx", kind, r.status, t);
+    return json({ ok: false, kind, error: `upsert failed: ${r.status} ${t}` }, 502);
+  }
+  return json({ ok: true, kind, upserted: rows.length });
+}
+
 async function status() {
   const rows: Row = {};
   for (const s of [...Object.keys(SOURCES), "la2", "sf"]) {
@@ -334,9 +383,10 @@ Deno.serve(async (req) => {
   if (!cron && !(await importAllowed(req))) return json({ ok: false, error: "unauthorized" }, 401);
   let b: Row = {};
   try { b = await req.json(); } catch { return json({ ok: false, error: "Bad request" }, 400); }
-  if (!cron && b.op !== "put") return json({ ok: false, error: "unauthorized" }, 401);   // the import key only loads rows
+  if (!cron && b.op !== "put" && b.op !== "putx") return json({ ok: false, error: "unauthorized" }, 401);   // the import key only loads rows
   try {
     if (b.op === "put") return await put(b);
+    if (b.op === "putx") return await putx(b);
     if (b.op === "sync") return await sync(b);
     if (b.op === "status") return await status();
     return json({ ok: false, error: "Unknown op" }, 400);

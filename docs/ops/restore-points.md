@@ -707,3 +707,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-18 map strip on report and company pages: restore to 1883c52
 - 2026-12-18 report map draggable, map off the company page: restore to bfd06a0
 - 2026-12-18 samples off, permit sign-off and linked licenses in reports: restore to 1ef9625
+- 2026-12-18 inspection results, public works bans, score inputs: restore to 44adb55
