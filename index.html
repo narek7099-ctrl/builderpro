@@ -1320,6 +1320,31 @@ html.lenis,html.lenis body{height:auto}
 .run-l li.r-on .run-d i{opacity:1;animation:spin .7s linear infinite}
 .run-l li.r-done .run-d{background:var(--em);border-color:var(--em)}
 .run-l li.r-done .run-d .ms{opacity:1;transform:none;transition:opacity .2s,transform .32s cubic-bezier(.2,1.7,.4,1)}
+/* the map band on a report or company page */
+.locb{position:relative;height:210px;margin-top:18px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#F5F4F1;isolation:isolate}
+.locb[hidden]{display:none}
+.locmap{position:absolute;inset:0;width:100%;height:100%}
+.locmap .maplibregl-canvas{outline:0}
+.locmap .maplibregl-ctrl-attrib{font-size:10px}
+.locb-c{position:absolute;z-index:2;left:12px;bottom:12px;max-width:calc(100% - 64px);display:flex;align-items:center;gap:9px;padding:9px 14px 9px 10px;border-radius:16px;background:rgba(255,255,255,.94);border:1px solid rgba(21,24,28,.08);box-shadow:0 4px 16px rgba(31,33,37,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.locb-c>.ms{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mint-s);color:var(--em);font-size:19px;font-variation-settings:'FILL' 1}
+.locb-c>div{min-width:0}
+.locb-c b{display:block;font-size:14.5px;line-height:1.25;font-weight:650;color:var(--ink0)}
+.locb-c small{display:block;margin-top:1px;font-size:12.5px;line-height:1.3;color:var(--mut)}
+.locdot{position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--mint-d);border:2.5px solid #fff;box-shadow:0 1px 4px rgba(31,33,37,.35)}
+.locdot i{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;background:rgba(22,199,154,.16);border:1.5px solid rgba(11,138,105,.38);opacity:0;transform:scale(.2);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.9,.2,1);pointer-events:none}
+.locmap.there .locdot i{opacity:1;transform:none}
+@media(max-width:640px){
+  .locb{height:158px;margin-top:14px;border-radius:20px}
+  .locb-c{left:10px;bottom:10px;padding:7px 12px 7px 8px;border-radius:14px}
+  .locb-c>.ms{width:28px;height:28px;font-size:17px}
+  .locb-c b{font-size:13.5px}.locb-c small{font-size:12px}
+  .locdot i{width:104px;height:104px;margin:-52px 0 0 -52px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .crep.in .locb{animation:rise .5s cubic-bezier(.2,.8,.2,1) .05s both}
+}
+@media (prefers-reduced-motion:reduce){.locdot i{transition:none}}
 @media (prefers-reduced-motion:no-preference){
   .crep.in .pf-h{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
   .crep.in .vd{animation:vdIn .55s cubic-bezier(.2,.9,.2,1) .1s both}
@@ -2334,6 +2359,7 @@ var REP = {};
 function fmtTel(s) { var d = String(s || '').replace(/\D/g, '').slice(-10); return d.length === 10 ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : String(s || ''); }
 function loadReport(id) {
   if (REP[id]) return; REP[id] = { loading: true };
+  loadZips(); loadGL().catch(function () {});
   rpc('market_contractor_report', { p_lic: id.slice(3) }).then(function (r) {
     if (!r || !r.lic) REP[id] = { err: true };
     else { var p = Object.assign({}, lcPro(r)); p.phone = fmtTel(r.phone); p.zip = r.zip || ''; p.wc = r.wc || ''; p.facts = r.facts || null; p.asOf = r.as_of || ''; p.more = r.more || null; p.dba = r.dba ? title(r.dba) : ''; p.classes = r.classes || []; REP[id] = p; }
@@ -2564,7 +2590,7 @@ function drawReport(p, id, rvd, crumb) {
   fold('tips', 'contract', 'Before you hire', 'California\'s rules on deposits, contracts and cancelling', bare(hireTips(p, false)));
   fold('sources', 'fact_check', 'Where this comes from', 'State license file' + (dMon(p.asOf) ? ', ' + dMon(p.asOf) : '') + ' · permit records · reviews', bare(sourcesHtml(p, id)));
   var wq = name + (p.city ? ' ' + title(p.city) : '') + ' CA';
-  var h = '<div class="wrap pf crep' + (rev ? ' in' : '') + '">' + crumb + '<div class="pf-h"><p class="eyebrow">Contractor check</p><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div></div>'
+  var h = '<div class="wrap pf crep' + (rev ? ' in' : '') + '">' + crumb + '<div class="pf-h"><p class="eyebrow">Contractor check</p><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div></div>' + locHtml(p, id)
     + '<div class="vd ' + v[0] + '">' + (B ? scoreDial(B, 'scoN') : '<span class="vd-ic"><span class="ms">' + v[1] + '</span></span>') + '<div><b>' + v[2] + '</b><span class="s">' + v[3] + '</span>'
     + (B ? '<span class="sco-l"><em>' + B.label + '</em><button type="button" class="linkb" onclick="BPM.scoreHow()">How the score works</button></span>' : '') + '</div></div>'
     + '<div class="acts">' + acts + '</div><div class="pf-b"><div>'
@@ -2579,6 +2605,7 @@ function drawReport(p, id, rvd, crumb) {
     + '</div>' + repPanel(p) + '</div></div>' + mobileBar(p, false);
   $('main').innerHTML = h;
   if (rev && B) scoreCount(B.s);
+  locMount(p, id, 'r');
   drawTray();
 }
 function repPanel(p) {
@@ -3634,6 +3661,72 @@ function spot(p) {
   var a = rnd(p.id + 'a') * Math.PI * 2, r = Math.sqrt(rnd(p.id + 'r'));
   return [z[1] + Math.cos(a) * r * .024, z[0] + Math.sin(a) * r * .019];
 }
+/* The map band at the top of a report or company page. It opens zoomed out over California and flies in to
+   where the contractor is based, the way the dashboard's job map opens on a job. The state's list only has a
+   city and a ZIP, so the dot sits on the middle of the ZIP with a ring for "around here", and the band says
+   so. No street address is shown or sent anywhere. One map is kept and moved between pages. */
+var LOC = { el: null, gl: null, mk: null, key: '', seen: {} };
+var LOC_ZOOM = 11.3;
+function locFar(p) {
+  var n = (S.near && !S.nearGuess ? S.near : '') || ls.get('bpm_near') || '', z = MAP.zips || {}, a = z[n], b = z[p.zip];
+  if (!/^\d{5}$/.test(n) || !a || !b) return '';
+  if (n === p.zip) return 'In your ZIP, ' + n;
+  var r = Math.PI / 180, dl = (b[0] - a[0]) * r, dn = (b[1] - a[1]) * r;
+  var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dn / 2) * Math.sin(dn / 2);
+  var d = 3959 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+  return d < 1 ? 'Under a mile from ' + n : 'About ' + Math.round(d) + (Math.round(d) === 1 ? ' mile from ' : ' miles from ') + n;
+}
+function locHtml(p, id) {
+  var z = String(p.zip || '');
+  if (!/^\d{5}$/.test(z) || (MAP.zips && !MAP.zips[z])) return '';
+  var far = locFar(p);
+  return '<div class="locb" id="locSlot" data-id="' + esc(id) + '"><div class="locb-c"><span class="ms" aria-hidden="true">location_on</span><div><b>Based in ' + (p.city ? esc(title(p.city)) + ', CA ' : '') + esc(z) + '</b>'
+    + '<small><span id="locFar"' + (far ? '' : ' hidden') + '>' + esc(far) + (far ? ' · ' : '') + '</span>Shows the area, not a street address</small></div></div></div>';
+}
+function locMount(p, id, kind) {
+  var slot = $('locSlot'); if (!slot) return;
+  var live = function () { var s = $('locSlot'); return s && s.getAttribute('data-id') === id ? s : null; };
+  var hide = function () { var s = live(); if (s) s.hidden = true; };
+  if (!LOC.el) { LOC.el = document.createElement('div'); LOC.el.className = 'locmap'; LOC.el.setAttribute('role', 'img'); }
+  LOC.el.setAttribute('aria-label', 'Map of the area around ' + (p.city ? title(p.city) + ', California ' : 'ZIP ') + p.zip);
+  slot.insertBefore(LOC.el, slot.firstChild);
+  Promise.all([loadGL(), loadZips()]).then(function () {
+    if (!live()) return;
+    var z = MAP.zips[p.zip]; if (!z || !window.maplibregl) return hide();
+    var at = [z[1], z[0]], key = id + '|' + kind, far = locFar(p), f = $('locFar');
+    /* the opening view: the state, leaning toward their part of it so the dot is in the picture from the start */
+    var wide = { center: [(at[0] - 119.4) / 2, (at[1] + 37.2) / 2], zoom: LOC.el.clientWidth < 520 ? 3.8 : 4.2 };
+    var tidy = function () { var a = LOC.el.querySelector('.maplibregl-ctrl-attrib'); if (a) { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } };
+    if (f && far && f.hidden) { f.textContent = far + ' · '; f.hidden = false; }
+    if (LOC.gl && LOC.key === key) { LOC.gl.resize(); return; }
+    var fresh = !LOC.gl, gl;
+    try {
+      if (fresh) {
+        gl = LOC.gl = new maplibregl.Map({ container: LOC.el, style: 'https://tiles.openfreemap.org/styles/liberty', center: wide.center, zoom: wide.zoom, interactive: false, attributionControl: { compact: true } });
+        var ok = false; gl.on('load', function () { ok = true; gTone(gl); tidy(); });
+        var swap = function () { if (ok) return; ok = true; try { gl.setStyle(GREY); } catch (e) {} };
+        gl.on('error', function () { if (!ok) swap(); });
+        setTimeout(swap, 8000);
+        var d = document.createElement('div'); d.className = 'locdot'; d.innerHTML = '<i></i>';
+        LOC.mk = new maplibregl.Marker({ element: d, anchor: 'center' }).setLngLat(at).addTo(gl);
+      } else { gl = LOC.gl; gl.stop(); gl.resize(); LOC.mk.setLngLat(at); }
+    } catch (e) { LOC.gl = null; return hide(); }
+    LOC.key = key;
+    var there = function () { tidy(); if (LOC.key === key) LOC.el.classList.add('there'); };
+    /* seen this page already, or reduced motion: no flight, just the place */
+    if (CALM || LOC.seen[key]) { gl.jumpTo({ center: at, zoom: LOC_ZOOM }); there(); LOC.seen[key] = 1; return; }
+    LOC.seen[key] = 1;
+    LOC.el.classList.remove('there');
+    gl.jumpTo(wide);
+    var gone = false, fly = function () {
+      if (gone || LOC.key !== key) return; gone = true;
+      gl.once('moveend', there);
+      gl.flyTo({ center: at, zoom: LOC_ZOOM, duration: 2600, curve: 1.25, essential: true });
+    };
+    /* wait for the first map picture so the flight has something to fly over, but never long */
+    if (fresh) { gl.once('load', function () { setTimeout(fly, 250); }); setTimeout(fly, 1600); } else setTimeout(fly, 450);
+  }, hide);
+}
 function drawPins() {
   var gl = MAP.gl; if (!gl) return;
   Object.keys(MAP.marks).forEach(function (k) { MAP.marks[k].remove(); }); MAP.marks = {};
@@ -3911,7 +4004,7 @@ function drawCompany(p, id, rvd, crumb) {
     + '<div class="ckt-t"><b>How does ' + esc(name) + ' check out?</b><span>See their BuilderPro Score out of 100, with the license, insurance, bond and permit history behind it.</span></div>'
     + '<button type="button" class="btn mint" onclick="BPM.seeReport()">See report<span class="ms">arrow_forward</span></button></div>';
   var wq = name + (p.city ? ' ' + title(p.city) : '') + ' CA';
-  var h = '<div class="wrap pf cpg">' + crumb + '<div class="pf-h"><p class="eyebrow">' + (p.off ? 'California contractor license' : 'Licensed California contractor') + '</p><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div></div>'
+  var h = '<div class="wrap pf cpg">' + crumb + '<div class="pf-h"><p class="eyebrow">' + (p.off ? 'California contractor license' : 'Licensed California contractor') + '</p><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div></div>' + locHtml(p, id)
     + '<div class="acts">' + acts + '</div><div class="pf-b"><div>' + susp
     + '<div class="sx">' + teaser + '</div>'
     + '<div class="sx"><h2>About</h2><div class="cfx">' + fx.join('') + '</div><p class="muted">From the California Contractors State License Board\'s public list.</p></div>'
@@ -3927,6 +4020,7 @@ function drawCompany(p, id, rvd, crumb) {
     + '<div class="fine"><span class="ms">lock</span>Free, and no account needed.</div></div></aside></div></div>'
     + '<div class="mbar"><div><b>Check before you hire</b><span>Score, license, insurance, permits</span></div><button type="button" class="btn mint sm" onclick="BPM.seeReport()">See report</button></div>';
   $('main').innerHTML = h;
+  locMount(p, id, 'c');
   drawTray();
 }
 /* ---------- homeowners' reviews of a licensed pro (no account needed) ---------- */
