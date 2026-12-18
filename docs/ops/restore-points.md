@@ -704,3 +704,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-17 compare becomes a multi-page comparison report: restore to 7c883e4
 - 2026-12-18 fuller state license record on reports (insurer, bond, discipline flags, suspensions, history), Google rating lookup (off until a key is saved): restore to 3eec737
 - 2026-12-18 report page redesign (answers first, ask list, full record behind taps): restore to c64bf4d
+- 2026-12-18 map strip on report and company pages: restore to 1883c52
