@@ -9,7 +9,14 @@
 //        license groups per call starting at offset; when there are more,
 //        next_offset says where the next call starts. Every source fits in one
 //        page today.
-//   { op:"status" } -> { ok, rows:{ la, sdc, marin } }
+//   { op:"status" } -> { ok, rows:{ la, sdc, marin, la2, sf } }
+//   { op:"put", src:"la"|"la2"|"sf", rows:[...] }   up to 2,000 rows   -> { ok, upserted }
+//        Rows worked out off-line by tools/permit-outcomes.py, which joins each city's permit-status
+//        tables to the permits that name a license (too big to join inside this function).
+//        src "la" rows carry only the outcome counts { lic, done, judged, expired } and leave the
+//        rest of the LA row alone; "la2" (LA certificate-of-occupancy permits after May 2023) and
+//        "sf" (San Francisco) rows are whole rows. Gate: header x-import-key, whose SHA-256 must
+//        equal ai_config.permit_import_sha. That row is '' (off) except while a load is running.
 //
 //   la     LA City LADBS permits 2013-01..2023-05   data.lacity.org/resource/hbkd-qubn
 //   sdc    San Diego County (unincorporated) permit contractors, updated daily
@@ -18,7 +25,7 @@
 //   marin  Marin County permits   data.marincounty.gov/resource/mkbn-caye
 //
 // Not public: the caller is pg_cron (x-cron-key = ai_config.cron_key) or carries
-// the service role key. Deployed with verify_jwt on.
+// the service role key; "put" needs the one-time import key instead. Deployed with verify_jwt on.
 // No AI, no texts, no emails, nothing paid: three free open-data APIs and our own database.
 
 const SB_URL = Deno.env.get("SUPABASE_URL") ?? "";
@@ -45,6 +52,19 @@ async function allowed(req: Request): Promise<boolean> {
   if (!key) return false;
   const cfg: Row[] = await rest("ai_config?key=eq.cron_key&select=value").then((r) => r.ok ? r.json() : []).catch(() => []);
   return same(key, String(cfg[0]?.value ?? ""));
+}
+
+async function sha256(s: string): Promise<string> {
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(h)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+// the off-line loader's one-time key: armed only while ai_config.permit_import_sha holds its hash
+async function importAllowed(req: Request): Promise<boolean> {
+  const key = req.headers.get("x-import-key") ?? "";
+  if (key.length < 32) return false;
+  const cfg: Row[] = await rest("ai_config?key=eq.permit_import_sha&select=value").then((r) => r.ok ? r.json() : []).catch(() => []);
+  const want = String(cfg[0]?.value ?? "");
+  return /^[0-9a-f]{64}$/.test(want) && same(await sha256(key), want);
 }
 
 /* ------------------------------------------------------------ licenses */
@@ -255,9 +275,53 @@ async function sync(b: Row) {
   return json(out);
 }
 
+/* ------------------------------------------------------------ put */
+const PUT_SRC = new Set(["la", "la2", "sf"]);
+const whole = (v: unknown, max = 10000000) => { const n = Number(v); return Number.isFinite(n) && n >= 0 && n <= max ? Math.round(n) : 0; };
+export function cleanPut(src: string, r: Row, now: string): Row | null {
+  const lic = String(r?.lic ?? "");
+  if (!/^[1-9]\d{2,7}$/.test(lic)) return null;
+  const judged = whole(r.judged), done = Math.min(whole(r.done), judged), expired = Math.min(whole(r.expired), judged - done);
+  const out: Row = { lic, src, judged, done, expired };
+  if (src === "la") return out;                       // outcome counts only: the rest of the LA row stays as it is
+  const kinds: Record<string, number> = {};
+  if (r.kinds && typeof r.kinds === "object" && !Array.isArray(r.kinds)) {
+    for (const [k, n] of Object.entries(r.kinds as Row).slice(0, 8)) {
+      const label = String(k).replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, 40);
+      if (label && whole(n) > 0) kinds[label] = whole(n);
+    }
+  }
+  const permits = whole(r.permits);
+  if (!permits) return null;
+  return {
+    ...out, permits, homes: Math.min(whole(r.homes), permits), recent: Math.min(whole(r.recent), permits),
+    first_on: day(r.first_on) || null, last_on: day(r.last_on) || null,
+    avg_value: r.avg_value === null || r.avg_value === undefined || !(Number(r.avg_value) > 0) ? null : whole(r.avg_value, 1000000000),
+    kinds, updated_at: now,
+  };
+}
+async function put(b: Row) {
+  const src = String(b.src ?? "");
+  if (!PUT_SRC.has(src)) return json({ ok: false, error: "src must be la, la2 or sf" }, 400);
+  if (!Array.isArray(b.rows) || b.rows.length > 2000) return json({ ok: false, error: "rows: up to 2000" }, 400);
+  const now = new Date().toISOString();
+  const seen = new Set<string>();
+  const rows = (b.rows as Row[]).map((r) => cleanPut(src, r, now)).filter((r): r is Row => !!r && !seen.has(String(r.lic)) && !!seen.add(String(r.lic)));
+  if (!rows.length) return json({ ok: true, src, upserted: 0 });
+  const r = await rest("pro_permits?on_conflict=lic,src", {
+    method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(rows),
+  });
+  if (!r.ok) {
+    const t = (await r.text()).slice(0, 300);
+    console.error("pro-facts put", src, r.status, t);
+    return json({ ok: false, src, error: `upsert failed: ${r.status} ${t}` }, 502);
+  }
+  return json({ ok: true, src, upserted: rows.length });
+}
+
 async function status() {
   const rows: Row = {};
-  for (const s of Object.keys(SOURCES)) {
+  for (const s of [...Object.keys(SOURCES), "la2", "sf"]) {
     const r = await rest(`pro_permits?src=eq.${s}&select=lic`, { method: "HEAD", headers: { Prefer: "count=exact", Range: "0-0" } });
     rows[s] = Number((r.headers.get("content-range") ?? "").split("/")[1]) || 0;
   }
@@ -266,10 +330,13 @@ async function status() {
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ ok: false, error: "POST only" }, 405);
-  if (!(await allowed(req))) return json({ ok: false, error: "unauthorized" }, 401);
+  const cron = await allowed(req);
+  if (!cron && !(await importAllowed(req))) return json({ ok: false, error: "unauthorized" }, 401);
   let b: Row = {};
   try { b = await req.json(); } catch { return json({ ok: false, error: "Bad request" }, 400); }
+  if (!cron && b.op !== "put") return json({ ok: false, error: "unauthorized" }, 401);   // the import key only loads rows
   try {
+    if (b.op === "put") return await put(b);
     if (b.op === "sync") return await sync(b);
     if (b.op === "status") return await status();
     return json({ ok: false, error: "Unknown op" }, 400);
