@@ -142,7 +142,12 @@
 #                 Cancel, Cancelled, In Process   the inspection was not carried out
 #                 Completed (5 rows), blank
 #     The county has no separate "not ready" or "no access" result: whatever it books that
-#     way is inside Fail (30% of all 199 - FINAL results are Fail).
+#     way is inside Fail (30% of all 199 - FINAL results are Fail). It has no "partial approval"
+#     either, and on big phased jobs the progress visits are booked as Fail: one commercial
+#     permit carries 1,192 Fail and 31 Pass. So two kinds of permit are left out whole:
+#       commercial permits (type COMPRI, COMACC, COMALT...: 46% to 68% Pass against 72% to 76%
+#       on home permits, a difference in the job, not in the contractor)
+#       any permit with more than 100 Pass/Fail results (a few dozen, 4% to 42% Pass)
 #
 #   --src marin   Marin County, data.marincounty.gov, yfwm-p533 "Building Permit Inspection"
 #     (about 187,000 rows, inspections since 2014, edited daily; licensed ODbL, attribution
@@ -260,6 +265,8 @@ COUNTY = {
                 "not carried out": ["Cancel", "Cancelled", "In Process", ""]},
         "by": "permit_number_year",
         "part": lambda p: _YEAR.match(p).group(1) if _YEAR.match(p) else "other",
+        "skip": lambda p, n: ("commercial permit" if re.match(r"^PDS\d{4}-COM", p, re.ASCII)
+                              else "more than 100 results on one permit" if n > 100 else ""),
     },
     "marin": {
         "host": MARIN_HOST, "ds": "yfwm-p533", "permit": "permit_tracking_id", "result": "inspection_result",
@@ -704,6 +711,19 @@ def build_county(root, cfg, src):
         if last > rec[3]:
             rec[3] = last
 
+    left = {}       # why a whole permit is left out -> [permits, ok, fix]
+    if c.get("skip"):
+        for p in list(per_permit):
+            why = c["skip"](p, per_permit[p][0] + per_permit[p][1])
+            if why:
+                rec = per_permit.pop(p)
+                w = left.setdefault(why, [0, 0, 0])
+                w[0] += 1
+                w[1] += rec[0]
+                w[2] += rec[1]
+        for why, w in sorted(left.items()):
+            log("left out, %s: %d permits, %d ok, %d fix" % (why, w[0], w[1], w[2]))
+
     aggs = {}       # license -> [ok, fix, permits, first, last, 0]   (same layout as Los Angeles)
     for p, rec in per_permit.items():
         for lic in lic_of[p]:
@@ -748,6 +768,7 @@ def build_county(root, cfg, src):
                 "ok_or_fix_rows": y[3], "ok_or_fix_with_license": y[4]}
             for k, y in sorted(by_part.items())},
         "permit_license_map": map_info,
+        "permits_left_out": {why: {"permits": w[0], "ok": w[1], "fix": w[2]} for why, w in sorted(left.items())},
         "permits_counted": len(per_permit),
         "ok_on_counted_permits": sum(v[0] for v in per_permit.values()),
         "fix_on_counted_permits": sum(v[1] for v in per_permit.values()),

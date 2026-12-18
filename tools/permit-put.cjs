@@ -6,8 +6,9 @@
  *   2. Arm the loader: put the SHA-256 of a long random key in public.ai_config (key 'permit_import_sha').
  *      --make-key writes a new key to the file named by PERMIT_KEY_FILE and prints only its SHA-256.
  *   3. PERMIT_KEY_FILE=<that file> node tools/permit-put.cjs la out-la.ndjson [--dry]
- *      (src is la, la2 or sf; "la" rows only carry the outcome counts and leave the rest of the LA row alone)
- *      Other records go to public.pro_extra the same way: node tools/permit-put.cjs x:insp out-insp.ndjson
+ *      (src is la, la2, sf or sdc; "la" and "sdc" rows only carry the outcome counts and leave the rest of the row alone)
+ *      Other records go to public.pro_extra the same way: node tools/permit-put.cjs x:insp out-insp.ndjson,
+ *      x:insp_sdc out-insp-sdc.ndjson, x:insp_marin out-insp-marin.ndjson
  *      (rows are { lic, ...facts }; tools/permit-inspections.py writes them).
  *   4. Disarm: set that ai_config value back to ''.
  */
@@ -24,8 +25,8 @@ if (process.argv.includes('--make-key')) {
 }
 const [SRC, FILE] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const DRY = process.argv.includes('--dry');
-const XKIND = /^x:(insp|solar)$/.test(SRC || '') ? SRC.slice(2) : '';
-if ((!XKIND && !['la', 'la2', 'sf'].includes(SRC)) || !FILE) { console.error('usage: node tools/permit-put.cjs la|la2|sf|x:insp|x:solar rows.ndjson [--dry]'); process.exit(1); }
+const XKIND = /^x:(insp|insp_sdc|insp_marin)$/.test(SRC || '') ? SRC.slice(2) : '';
+if ((!XKIND && !['la', 'la2', 'sf', 'sdc'].includes(SRC)) || !FILE) { console.error('usage: node tools/permit-put.cjs la|la2|sf|sdc|x:insp|x:insp_sdc|x:insp_marin rows.ndjson [--dry]'); process.exit(1); }
 const KEY = !DRY && KEYFILE ? fs.readFileSync(KEYFILE, 'utf8').trim() : '';
 if (!DRY && !KEY) { console.error('set PERMIT_KEY_FILE'); process.exit(1); }
 // the gateway wants the site's public key (the same one the site ships in app.html)
