@@ -11,7 +11,7 @@
 #
 # HOW TO RUN
 #   python3 tools/permit-outcomes.py --src all --dir /some/work/folder
-#   --src la | la2 | sf | all     which source(s) to build
+#   --src la | la2 | sf | sdc | all   which source(s) to build
 #   --dir                         where page caches (DIR/cache) and outputs (DIR/out-*.ndjson) go
 #   --today YYYY-MM-DD            the "as of" date (default: today)
 #   --purge-cache                 delete a source's cached pages after its output is written
@@ -79,6 +79,37 @@
 #        Value = revised_cost if > 0 else estimated_cost, building permits only, values
 #        above 50,000,000 ignored.
 #
+#   sdc  San Diego County, unincorporated area (data.sandiegocounty.gov), outcomes only. Both
+#        files are replaced by the county every night, so the tool notes each file's version
+#        (row count + newest :updated_at) and stops if it changes while pages are downloaded.
+#        Permit -> license from 4ju2-mf55 "Building Permits - Contractors" (columns
+#        permit_number, contractor_license_number, contractor_license_state), read the way
+#        pro-facts reads it: permit numbers that start with PDS, license state CA or blank.
+#        Latest status per permit from beua-23q8 "Building Permits - Status History" (columns
+#        permit_number, status, status_date, mapped_status, status_id): the row with the
+#        latest status_date, and the highest status_id when two rows share a date.
+#        The county's own mapped_status decides:
+#          done    = Permit Finaled    (status Completed)
+#          expired = Permit Expired    (Issued Expired, Issued Invalid Expired)
+#          open    = Permit Issued, Inspection Phase   (Issued, Issued About to Expire)
+#          left out: Application Expired (PC Expired, PC Invalid Expired: the plan check ran
+#                    out before a permit was issued), In Review (Open, PC About to Expire,
+#                    Issued in Plan Change) and Other. "Other" holds the plan-check records
+#                    whose Completed only means the plan check is over (tract and master plan
+#                    checks), the old system's codes (OPEN, DONE, ISSUED, EXPR, which nearly
+#                    always sit next to a modern row with the same date), a bare Expired, and
+#                    cancelled / void / withdrawn / suspended / revoked permits.
+#        Issue date = the first Permit Issued row of the permit. A permit with no such row
+#        (most permits of 2005-2009 only have their final rows) is taken to be 2+ years old
+#        when the year in its number (PDS2019-RESALT-001234) is at least 3 years before
+#        --today's year; otherwise it is not judged.
+#        The status history starts in 2005: every permit numbered 2005 or later has status
+#        rows, but only 1% to 57% of the permits numbered 1987-2004 do (the ones whose status
+#        changed after 2004), so permits numbered before 2005 are never judged.
+#        stats-sdc.json shows what they would have added.
+#        Row: {"lic","src":"sdc","judged","done","expired"} for every license with at least
+#        one judged permit.
+#
 # Full row (la2, sf):
 #   {"lic","src","permits","homes","recent","first_on","last_on","avg_value","kinds",
 #    "done","judged","expired"}
@@ -108,6 +139,7 @@ UA = "permit-outcomes/1.0 (python-urllib)"
 
 LA_HOST = "data.lacity.org"
 SF_HOST = "data.sf.gov"
+SDC_HOST = "data.sandiegocounty.gov"
 
 LA_STATUS_SETS = ["pi9x-tg5x", "ysqd-apz7", "67is-svtd", "dyxf-7hc4", "yaaf-cyfa", "5m3t-xjex"]
 LA_BUCKET = {
@@ -117,6 +149,14 @@ LA_BUCKET = {
     "Issued": "open", "Intent to Revoke": "open",
 }
 LA2_FROM = "2023-05-20"
+
+SDC_CONTRACTORS = "4ju2-mf55"
+SDC_CONTRACTOR_COLS = ["permit_number", "contractor_license_number", "contractor_license_state"]
+SDC_STATUS = "beua-23q8"
+SDC_ISSUED = "Permit Issued"
+SDC_BUCKET = {"Permit Finaled": "done", "Permit Expired": "expired",
+              "Permit Issued": "open", "Inspection Phase": "open"}
+SDC_FROM_YEAR = 2005                # the status history is complete from this permit-number year on
 
 SF_BUCKET = {"complete": "done", "expired": "expired", "issued": "open", "reinstated": "open"}
 SF_ISSUED_STATUS = {"issued", "complete", "expired", "reinstated"}
@@ -293,6 +333,42 @@ class Table:
         self.read = n
         if n != self.total:
             log("  WARNING %s: read %d rows, the API counted %d" % (self.ds, n, self.total))
+
+
+def fingerprint(host, ds):
+    """The version of a dataset: its row count and its newest :updated_at."""
+    r = json.loads(http_get(host, "/resource/%s.json" % ds, {"$select": "count(*) as n, max(:updated_at) as u"}))[0]
+    return {"rows": int(r["n"]), "updated_at": r.get("u") or ""}
+
+
+def download_whole(t):
+    """Table.download() for a file its owner replaces or edits every day: all pages must come
+    from one version. The version is kept in file.json next to the pages; a complete cache is
+    reused as it is, a half-downloaded one is only continued while the version is the same."""
+    meta = os.path.join(t.dir, "file.json")
+    stale = RuntimeError("%s/%s changed while it was being downloaded; delete %s and run again" % (t.host, t.ds, t.dir))
+    fresh = not os.path.exists(meta)
+    if fresh:
+        if os.listdir(t.dir):
+            raise RuntimeError("cache in %s was made without a version note; delete it" % t.dir)
+        ver = fingerprint(t.host, t.ds)
+        fd, tmp = tempfile.mkstemp(dir=t.dir, suffix=".part")
+        with os.fdopen(fd, "w") as f:
+            json.dump(ver, f)
+        os.replace(tmp, meta)
+    else:
+        ver = json.load(open(meta))
+    n = t._count()
+    if n != ver["rows"]:
+        raise stale
+    missing = any(not os.path.exists(t._page(o)) for o in range(0, max(n, 1), LIMIT))
+    if missing and not fresh and fingerprint(t.host, t.ds) != ver:
+        raise stale
+    t.download()
+    if missing and fingerprint(t.host, t.ds) != ver:
+        raise stale
+    t.file = ver
+    return t
 
 
 # ------------------------------------------------------------------ aggregation
@@ -634,12 +710,170 @@ def build_sf(root, cfg):
     write_out(root, src, [aggs[l].full(l, src) for l in sorted(aggs, key=lic_sort)], stats)
 
 
-BUILD = {"la": build_la, "la2": build_la2, "sf": build_sf}
+# ------------------------------------------------------------------ sdc
+_SDC_NUM = re.compile(r"^PDS(\d{4})-", re.ASCII)
+
+
+def sdc_permit(raw):
+    return (raw or "").strip().upper()
+
+
+def sdc_licenses(root):
+    """San Diego County permit -> list of licenses (an empty list: the permit is in the
+    contractors file but has no usable California license). Also used by permit-inspections.py."""
+    t = download_whole(Table(root, "sdc", SDC_HOST, SDC_CONTRACTORS, SDC_CONTRACTOR_COLS))
+    permits = {}
+    info = {"contractor_rows": 0, "rows_with_permit_number_not_starting_PDS": 0, "rows_with_other_license_state": 0,
+            "rows_without_usable_license": 0, "duplicate_permit_license_rows": 0}
+    for r in t.rows():
+        info["contractor_rows"] += 1
+        p = sdc_permit(r["permit_number"])
+        if not _SDC_NUM.match(p):
+            info["rows_with_permit_number_not_starting_PDS"] += 1
+            continue
+        rec = permits.get(p)
+        if rec is None:
+            rec = permits[p] = []
+        if (r["contractor_license_state"] or "").strip().upper() not in ("", "CA"):
+            info["rows_with_other_license_state"] += 1
+            continue
+        lic = norm_lic(r["contractor_license_number"])
+        if not lic:
+            info["rows_without_usable_license"] += 1
+        elif lic in rec:
+            info["duplicate_permit_license_rows"] += 1
+        else:
+            rec.append(sys.intern(lic))
+    info["permits"] = len(permits)
+    info["permits_with_usable_license"] = sum(1 for v in permits.values() if v)
+    info["permits_with_two_or_more_licenses"] = sum(1 for v in permits.values() if len(v) > 1)
+    info["contractors_file"] = t.file
+    return permits, info
+
+
+def build_sdc(root, cfg):
+    src = "sdc"
+    permits, info = sdc_licenses(root)
+    hist = download_whole(Table(root, src, SDC_HOST, SDC_STATUS,
+                                ["permit_number", "status", "status_date", "mapped_status", "status_id"]))
+    log("sdc: %(contractor_rows)d contractor rows, %(permits)d permits, %(permits_with_usable_license)d with a usable license" % info)
+
+    last = {}                       # permit -> (status_date, status_id, status, mapped_status)   latest wins
+    issued = {}                     # permit -> day of its first "Permit Issued" row
+    rows_of = {}                    # (status, mapped_status) -> rows in the file
+    status_rows = 0
+    for r in hist.rows():
+        status_rows += 1
+        key = (sys.intern((r["status"] or "").strip()), sys.intern((r["mapped_status"] or "").strip()))
+        rows_of[key] = rows_of.get(key, 0) + 1
+        p = sdc_permit(r["permit_number"])
+        try:
+            sid = int(r["status_id"])
+        except (TypeError, ValueError):
+            sid = -1
+        new = (r["status_date"] or "", sid) + key
+        old = last.get(p)
+        if old is None or new[:2] > old[:2]:
+            last[p] = new
+        if key[1] == SDC_ISSUED:
+            d = valid_day(day(r["status_date"]), cfg)
+            if d and (p not in issued or d < issued[p]):
+                issued[p] = d
+
+    old_year = int(cfg["today"][:4]) - 3    # a permit numbered this year or earlier is 2+ years old
+    latest_all, latest_lic = {}, {}         # (status, mapped_status) -> permits whose latest row it is
+    for st in last.values():
+        latest_all[st[2:]] = latest_all.get(st[2:], 0) + 1
+
+    aggs, by_year = {}, {}
+    age = {"first Permit Issued row": 0, "year in the permit number": 0, "not 2+ years old": 0}
+    early = {"permits": 0, "with_status": 0, "done": 0, "expired": 0, "open": 0}
+    with_lic = with_status = late = late_status = 0
+    for p, lics in permits.items():
+        if not lics:
+            continue
+        with_lic += 1
+        year = int(_SDC_NUM.match(p).group(1))
+        st = last.get(p)
+        y = by_year.setdefault(str(year), [0, 0])
+        y[0] += 1
+        bucket = ""
+        if st:
+            with_status += 1
+            y[1] += 1
+            latest_lic[st[2:]] = latest_lic.get(st[2:], 0) + 1
+            bucket = SDC_BUCKET.get(st[3], "")
+        when = issued.get(p, "")
+        aged = (when <= cfg["judged_to"]) if when else (year <= old_year)
+        if year < SDC_FROM_YEAR:
+            early["permits"] += 1
+            if st:
+                early["with_status"] += 1
+            if bucket and aged:
+                early[bucket] += 1
+            bucket = ""
+        else:
+            late += 1
+            if st:
+                late_status += 1
+            if bucket:
+                age["not 2+ years old" if not aged else "first Permit Issued row" if when else "year in the permit number"] += 1
+        for lic in lics:
+            a = aggs.get(lic)
+            if a is None:
+                a = aggs[lic] = Agg()
+            a.permits += 1
+            if bucket and aged:
+                a.judged += 1
+                if bucket == "done":
+                    a.done += 1
+                elif bucket == "expired":
+                    a.expired += 1
+
+    def why(key):
+        b = SDC_BUCKET.get(key[1])
+        if b:
+            return b
+        if key[1] == "Application Expired":
+            return "left out (plan check expired, no permit issued)"
+        if key[1] == "In Review":
+            return "left out (in review)"
+        if key[0] == "Completed":
+            return "left out (plan-check record, Completed is not a sign-off)"
+        return "left out (old code, cancelled or unclear)"
+
+    info.update({
+        "status_file": hist.file, "status_rows": status_rows, "permits_in_status_history": len(last),
+        "permits_with_license": with_lic, "permits_with_license_and_status": with_status,
+        "share_of_permits_with_status": round(with_status / with_lic, 4) if with_lic else None,
+        "permits_with_license_numbered_%d_or_later" % SDC_FROM_YEAR: late,
+        "share_with_status_numbered_%d_or_later" % SDC_FROM_YEAR: round(late_status / late, 4) if late else None,
+        "status_coverage_by_permit_number_year": {k: {"permits": v[0], "with_status": v[1], "share": round(v[1] / v[0], 4)}
+                                                  for k, v in sorted(by_year.items())},
+        "mapping": SDC_BUCKET,
+        "status_table": [{"status": k[0], "mapped_status": k[1], "bucket": why(k), "rows": n,
+                          "latest_status_of_permits": latest_all.get(k, 0),
+                          "latest_status_of_permits_with_license": latest_lic.get(k, 0)}
+                         for k, n in sorted(rows_of.items(), key=lambda kv: -kv[1])],
+        "age_of_permits_with_a_done_expired_or_open_status": age,
+        "judged_rule": "issued on or before %s by the first Permit Issued row; with no such row, "
+                       "permit number year %d or earlier" % (cfg["judged_to"], old_year),
+        "numbered_before_%d_not_judged" % SDC_FROM_YEAR: early,
+        "counts_note": "permits, judged, done and expired are summed over licenses; "
+                       "a permit listed under two licenses is in both",
+    })
+    stats = summarize(src, aggs, info)
+    keep = [l for l in sorted(aggs, key=lic_sort) if aggs[l].judged > 0]
+    write_out(root, src, [{"lic": l, "src": src, "judged": aggs[l].judged, "done": aggs[l].done,
+                           "expired": aggs[l].expired} for l in keep], stats)
+
+
+BUILD = {"la": build_la, "la2": build_la2, "sf": build_sf, "sdc": build_sdc}
 
 
 def main():
     ap = argparse.ArgumentParser(description="Permit outcomes per California contractor license (see the header of this file).")
-    ap.add_argument("--src", choices=["la", "la2", "sf", "all"], default="all")
+    ap.add_argument("--src", choices=["la", "la2", "sf", "sdc", "all"], default="all")
     ap.add_argument("--dir", default=os.environ.get("PERMIT_OUTCOMES_DIR") or os.path.join(tempfile.gettempdir(), "permit-outcomes"))
     ap.add_argument("--today", default=datetime.date.today().isoformat())
     ap.add_argument("--purge-cache", action="store_true")
@@ -650,7 +884,7 @@ def main():
     os.makedirs(a.dir, exist_ok=True)
     log("as of %(today)s: judged = issued on or before %(judged_to)s, recent = issued on or after %(recent_from)s" % cfg)
     failed = []
-    for s in (["la", "la2", "sf"] if a.src == "all" else [a.src]):
+    for s in (["la", "la2", "sf", "sdc"] if a.src == "all" else [a.src]):
         try:
             BUILD[s](a.dir, cfg)
             if a.purge_cache:

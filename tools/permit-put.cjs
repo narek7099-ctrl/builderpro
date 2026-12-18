@@ -7,6 +7,8 @@
  *      --make-key writes a new key to the file named by PERMIT_KEY_FILE and prints only its SHA-256.
  *   3. PERMIT_KEY_FILE=<that file> node tools/permit-put.cjs la out-la.ndjson [--dry]
  *      (src is la, la2 or sf; "la" rows only carry the outcome counts and leave the rest of the LA row alone)
+ *      Other records go to public.pro_extra the same way: node tools/permit-put.cjs x:insp out-insp.ndjson
+ *      (rows are { lic, ...facts }; tools/permit-inspections.py writes them).
  *   4. Disarm: set that ai_config value back to ''.
  */
 const fs = require('fs');
@@ -22,7 +24,8 @@ if (process.argv.includes('--make-key')) {
 }
 const [SRC, FILE] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const DRY = process.argv.includes('--dry');
-if (!['la', 'la2', 'sf'].includes(SRC) || !FILE) { console.error('usage: node tools/permit-put.cjs la|la2|sf rows.ndjson [--dry]'); process.exit(1); }
+const XKIND = /^x:(insp|solar)$/.test(SRC || '') ? SRC.slice(2) : '';
+if ((!XKIND && !['la', 'la2', 'sf'].includes(SRC)) || !FILE) { console.error('usage: node tools/permit-put.cjs la|la2|sf|x:insp|x:solar rows.ndjson [--dry]'); process.exit(1); }
 const KEY = !DRY && KEYFILE ? fs.readFileSync(KEYFILE, 'utf8').trim() : '';
 if (!DRY && !KEY) { console.error('set PERMIT_KEY_FILE'); process.exit(1); }
 // the gateway wants the site's public key (the same one the site ships in app.html)
@@ -30,8 +33,8 @@ const ANON = /var BP_ANON="([^"]+)"/.exec(fs.readFileSync(path.join(__dirname, '
 const URL_ = process.env.PERMIT_PUT_URL || 'https://ttzwzouhiwdwamuimhpo.supabase.co/functions/v1/pro-facts';
 
 (async () => {
-  const rows = fs.readFileSync(FILE, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => r.src === SRC);
-  const tot = rows.reduce((a, r) => { a.judged += r.judged || 0; a.done += r.done || 0; a.expired += r.expired || 0; a.permits += r.permits || 0; return a; }, { judged: 0, done: 0, expired: 0, permits: 0 });
+  const rows = fs.readFileSync(FILE, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => XKIND ? !!r.lic : r.src === SRC);
+  const tot = rows.reduce((a, r) => { a.judged += r.judged || 0; a.done += r.done || 0; a.expired += r.expired || 0; a.permits += r.permits || 0; a.n += r.n || 0; return a; }, { judged: 0, done: 0, expired: 0, permits: 0, n: 0 });
   console.log(SRC, rows.length, 'licenses', JSON.stringify(tot));
   if (DRY) { console.log(rows.slice(0, 3)); return; }
   let sent = 0;
@@ -39,7 +42,7 @@ const URL_ = process.env.PERMIT_PUT_URL || 'https://ttzwzouhiwdwamuimhpo.supabas
     const batch = rows.slice(i, i + 1000);
     for (let attempt = 0; ; attempt++) {
       try {
-        const r = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON, 'x-import-key': KEY }, body: JSON.stringify({ op: 'put', src: SRC, rows: batch }) });
+        const r = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON, 'x-import-key': KEY }, body: JSON.stringify(XKIND ? { op: 'putx', kind: XKIND, rows: batch } : { op: 'put', src: SRC, rows: batch }) });
         const d = await r.json().catch(() => ({}));
         if (r.ok && d.ok) { sent += d.upserted; break; }
         if (r.status === 401 || r.status === 400) { console.error('refused', r.status, JSON.stringify(d)); process.exit(1); }
