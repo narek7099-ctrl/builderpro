@@ -705,3 +705,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-18 fuller state license record on reports (insurer, bond, discipline flags, suspensions, history), Google rating lookup (off until a key is saved): restore to 3eec737
 - 2026-12-18 report page redesign (answers first, ask list, full record behind taps): restore to c64bf4d
 - 2026-12-18 map strip on report and company pages: restore to 1883c52
+- 2026-12-18 report map draggable, map off the company page: restore to bfd06a0
