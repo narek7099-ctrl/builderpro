@@ -1537,6 +1537,88 @@ html.lenis,html.lenis body{height:auto}
 @media(max-width:640px){
   .rhx li{grid-template-columns:minmax(0,1fr);gap:1px;padding-bottom:16px}
 }
+/* the report page, second design (2026-12-18): the verdict, the homeowner's questions answered in plain words,
+   what to ask, then the paperwork one tap away */
+.crep .vd{gap:24px;padding:26px 28px;border-radius:26px}
+.crep .vd .sco{width:108px;height:108px}
+.crep .vd .sco-b{font-size:38px}
+.crep .vd .sco-n small{margin-top:4px;font-size:11.5px}
+.crep .vd b{font-size:clamp(25px,3vw,32px);text-wrap:balance}
+.crep .vd .s{margin-top:6px;max-width:60ch;font-size:15.5px;line-height:1.5}
+.crep .sco-l{margin-top:12px}
+.crep .pf-b{margin-top:30px}
+.crep .pf-b>div{min-width:0}
+.r2-a h2,.r2-full h2{font-family:var(--disp);font-size:21px;font-weight:600;letter-spacing:-.025em}
+.r2-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.r2-q{display:flex;gap:12px;align-items:flex-start;padding:17px 0;border-top:1px solid var(--line)}
+.r2-q:nth-child(-n+2){border-top:0;padding-top:2px}
+.r2-q>.ms{flex:none;margin-top:20px;font-size:22px;font-variation-settings:'FILL' 1}
+.r2-q.k-ok>.ms{color:var(--em)}
+.r2-q.k-ask>.ms,.r2-q.k-stop>.ms{color:var(--amber)}
+.r2-q.k-note>.ms{color:var(--mut2);font-variation-settings:'FILL' 0}
+.r2-q>div{min-width:0}
+.r2-q small{display:block;font-size:13px;color:var(--mut)}
+.r2-q b{display:block;margin-top:2px;font-family:var(--disp);font-size:20px;line-height:1.2;font-weight:600;letter-spacing:-.025em;color:var(--ink0);text-wrap:balance}
+.r2-q.k-ask b,.r2-q.k-stop b{color:var(--amber)}
+.r2-q>div>span{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:var(--ink2)}
+.r2-a .muted{margin-top:14px}
+.r2-ask{padding:20px 22px 18px;border-radius:22px;background:var(--amber-s);border:1px solid #F1DDB4}
+.r2-ask h2{display:flex;align-items:center;gap:9px;margin:0 0 4px;font-family:var(--disp);font-size:20px;font-weight:600;letter-spacing:-.025em}
+.r2-ask h2 .ms{font-size:22px;color:var(--amber)}
+.r2-ask ol{list-style:none;margin:0;padding:0;counter-reset:r2q}
+.r2-ask li{position:relative;padding:13px 0 13px 40px;border-top:1px solid rgba(154,101,18,.16);counter-increment:r2q}
+.r2-ask li:first-child{border-top:0}
+.r2-ask li::before{content:counter(r2q);position:absolute;left:0;top:13px;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#fff;border:1px solid #F1DDB4;font-size:13px;font-weight:700;color:var(--amber);font-variant-numeric:tabular-nums}
+.r2-ask li b{display:block;font-size:15.5px;font-weight:620;color:var(--ink0)}
+.r2-ask li span{display:block;margin-top:2px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.sx .r2-ask p{margin:4px 0 0 40px;font-size:13.5px;font-weight:600;color:var(--amber)}
+.r2-acc{border:1px solid rgba(21,24,28,.08);border-radius:20px;background:rgba(255,255,255,.8);overflow:hidden}
+.r2-d{border-top:1px solid rgba(21,24,28,.07)}
+.r2-d:first-child{border-top:0}
+.r2-d summary{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;list-style:none;transition:background .2s ease;-webkit-tap-highlight-color:transparent}
+.r2-d summary::-webkit-details-marker{display:none}
+.r2-d summary:hover{background:rgba(11,138,105,.05)}
+.r2-d summary:focus-visible{outline:2px solid var(--em);outline-offset:-2px}
+.r2-d summary>.ms:first-child{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--mint-s);color:var(--mint-d);font-size:20px}
+.r2-dt{flex:1;min-width:0}
+.r2-dt b{display:block;font-size:15.5px;font-weight:620;color:var(--ink0)}
+.r2-dt small{display:block;margin-top:1px;font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r2-ch{flex:none;color:var(--mut2);transition:transform .25s var(--ease)}
+.r2-d[open] .r2-ch{transform:rotate(180deg)}
+.r2-d[open]>summary{background:rgba(11,138,105,.04)}
+.r2-dc{padding:14px 16px 20px}
+.r2-dc .rck{border:0;border-radius:0;background:none}
+.r2-dc .rck li{padding-left:0;padding-right:0}
+.r2-dc .rck li:first-child{padding-top:2px}
+.r2-dc .tips{margin-top:0}
+.crep.in .r2-dc .rck,.crep.in .r2-dc .rck li{animation:none}
+.r2-pts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.r2-pts li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(70px,1fr) 50px;align-items:center;gap:14px;font-size:14.5px;color:var(--ink)}
+.r2-pts li>span:first-child small{margin-left:7px;font-size:11.5px;color:var(--mut)}
+.r2-pts i{display:block;height:6px;border-radius:999px;background:rgba(21,24,28,.08);overflow:hidden}
+.r2-pts em{display:block;height:100%;border-radius:999px;background:var(--em)}
+.r2-pts .rpt b{font-size:15.5px;font-weight:700;color:var(--ink0)}
+@media (prefers-reduced-motion:no-preference){
+  .crep.in .r2-q{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+  .crep.in .r2-q:nth-child(1){animation-delay:.44s}.crep.in .r2-q:nth-child(2){animation-delay:.52s}.crep.in .r2-q:nth-child(3){animation-delay:.6s}
+  .crep.in .r2-q:nth-child(4){animation-delay:.68s}.crep.in .r2-q:nth-child(5){animation-delay:.76s}.crep.in .r2-q:nth-child(6){animation-delay:.84s}
+}
+@media(max-width:640px){
+  .crep .vd{gap:14px;padding:18px;border-radius:22px}
+  .crep .vd .sco{width:82px;height:82px}
+  .crep .vd .sco-b{font-size:29px}
+  .crep .vd .sco-n small{font-size:10px;margin-top:2px}
+  .crep .vd b{font-size:22px}
+  .crep .vd .s{font-size:14.5px}
+  .r2-g{grid-template-columns:minmax(0,1fr)}
+  .r2-q:nth-child(2){border-top:1px solid var(--line);padding-top:17px}
+  .r2-q b{font-size:19px}
+  .r2-ask{padding:16px 16px 14px}
+  .r2-d summary{gap:12px;padding:13px 14px}
+  .r2-dc{padding:12px 14px 18px}
+  .r2-pts li{grid-template-columns:minmax(0,1fr) 50px;gap:6px 12px}
+  .r2-pts i{grid-column:1/-1;grid-row:2}
+}
 </style>
 <!--seo-->
 <meta property="og:site_name" content="BuilderPro">
@@ -2407,10 +2489,46 @@ function repChecks(p, rvd) {
   else add('note', 'star', 'No homeowner reviews here yet', 'Nothing to count either way, so this part sits in the middle.', 'rev');
   return c;
 }
+/* the homeowner's questions, answered in plain words, for the top of the report (2026-12-18, owner: "make it
+   cleaner and design it differently with things homeowners would care about to stand out"). Each answer is one
+   of the facts repChecks works from, said the way a homeowner would ask it. */
+function repAnswers(p) {
+  var m = p.more || {}, fl = recFlags(p), now = Date.now(), exp = dAt(p.expires), F = p.facts && +p.facts.permits ? p.facts : null, a = [];
+  var add = function (s, q, v, d) { a.push({ s: s, q: q, v: v, d: d || '' }); };
+  var q1 = 'Is the license active?';
+  if (fl.off) add('stop', q1, 'No, it shows as suspended', (fl.why ? 'The state says ' + fl.why + '. ' : '') + 'Check today\'s status with the state board.');
+  else if (exp && exp < now) add('stop', q1, 'It shows as expired', 'Expired ' + dLong(p.expires) + '. Ask for proof it was renewed.');
+  else if (fl.inactive) add('ask', q1, 'It shows as inactive', 'Made inactive ' + dLong(fl.inactive) + '. Check today\'s status with the state board.');
+  else if (exp && exp - now < 60 * 864e5 && !fl.renew) add('ask', q1, 'Yes, but it expires soon', 'Expires ' + dLong(p.expires) + '. Ask if they\'ve renewed.');
+  else add('ok', q1, 'Yes', exp ? 'Good through ' + dLong(p.expires) + '.' : 'On the state board\'s active list.');
+  var q2 = 'Any trouble with the state board?', t = [];
+  if (fl.dbOpen) t.push('A disciplinary bond'); else if (fl.db) t.push('A past disciplinary bond');
+  if (fl.prob) t.push('Probation'); if (fl.pcase) t.push('A pending case or citation'); if (fl.psusp) t.push('A pending suspension'); if (fl.pend.length) t.push('A pending item');
+  if (fl.off) add('stop', q2, 'The license is suspended', 'A suspended license can\'t take on work.');
+  else if (t.length) add(t.length === 1 && fl.db && !fl.dbOpen ? 'note' : 'ask', q2, t[0] + (t.length > 1 ? ', and ' + (t.length - 1) + ' more' : ''), 'On the state\'s file. What to ask is just below.');
+  else add('ok', q2, 'Nothing flagged', 'No suspension, discipline, probation or pending case on the state\'s file.');
+  var q3 = 'What if a worker is hurt at your home?', ins = m.wc_co && /insurance/i.test(m.wc_type || '') ? esc(coName(m.wc_co)) : '';
+  if (p.wc === 'none') add('ask', q3, 'No current coverage on file', 'Ask for a current workers\' comp certificate before a crew starts.');
+  else if (p.workers && fl.wcPend) add('ask', q3, 'Covered, but check it\'s current', 'The state shows the policy needs renewing. Ask for a current certificate.');
+  else if (p.workers) add('ok', q3, 'Covered by workers\' comp', ins ? ins + (m.wc_to ? ', through ' + dMon(m.wc_to) : '') + '.' : 'On file with the state.');
+  else add('ask', q3, 'No employees on file', 'So no workers\' comp. Normal for someone who works alone. If a crew shows up, ask who covers them.');
+  var q4 = 'Is there a bond?';
+  if (p.bonded) add('ok', q4, (m.cb_amount ? usd(m.cb_amount) + ' bond' : 'Bond') + ' on file', m.cb_co ? esc(coName(m.cb_co)) + '.' : 'California requires one.');
+  else add('ask', q4, 'None listed', 'California requires one. Ask for proof.');
+  var q5 = 'How long have they been licensed?';
+  if (p.years >= 2) add('ok', q5, p.years + ' years', 'Since ' + esc(String(p.since).slice(0, 4)) + '.');
+  else add('ask', q5, 'Newly licensed', (p.since ? 'Since ' + esc(String(p.since).slice(0, 4)) + '. ' : '') + 'Ask for references from recent jobs.');
+  var q6 = 'Do they pull permits?';
+  if (F) add('ok', q6, (+F.permits).toLocaleString('en-US') + (+F.permits === 1 ? ' permit' : ' permits') + ' on record', (+F.homes ? (+F.homes).toLocaleString('en-US') + ' on homes' : 'City and county records') + (dMon(F.last) ? ', latest ' + dMon(F.last) : '') + '.');
+  else add('note', q6, 'None in our records', 'We have Los Angeles, San Diego County and Marin County so far. Small repairs often don\'t need one.');
+  return a;
+}
+BPM.repOpen = function (el, k) { if (el && el.open) T('filter', { q: 'report:open:' + k }); };
 function drawReport(p, id, rvd, crumb) {
-  var name = p.name || 'Contractor', sid = qid(id), tel = String(p.phone || '').replace(/[^\d+]/g, ''), city = p.city ? title(p.city) + ', CA' : '', on = savedHas(id);
+  var name = p.name || 'Contractor', sid = qid(id), tel = String(p.phone || '').replace(/[^\d+]/g, ''), city = p.city ? title(p.city) + ', CA' : '', on = savedHas(id), m = p.more || {};
   document.title = name + ' · Contractor check · BuilderPro';
-  var B = bscore(p, rvd), C = repChecks(p, rvd), asks = C.filter(function (x) { return x.s === 'ask'; }).length, stop = C.some(function (x) { return x.s === 'stop'; });
+  var B = bscore(p, rvd), C = repChecks(p, rvd), A = repAnswers(p), Q = C.filter(function (x) { return x.s === 'ask' || x.s === 'stop'; });
+  var asks = C.filter(function (x) { return x.s === 'ask'; }).length, stop = C.some(function (x) { return x.s === 'stop'; });
   var v = stop && p.off ? ['stop', 'gpp_maybe', 'License shows as suspended', 'The state\'s file lists this license as suspended. Don\'t sign or pay until the state board\'s site shows it as active again.']
     : stop ? ['stop', 'gpp_maybe', 'Sort out the license first', 'The state\'s list doesn\'t show an active license right now. Don\'t sign or pay until they show you it\'s current.']
     : asks ? ['ask', 'help', asks === 1 ? 'Checks out, with 1 thing to ask about' : asks + ' things to ask about before you sign', asks === 1 ? 'It isn\'t a deal-breaker by itself. Ask, and get the answer in writing.' : 'None of these is a deal-breaker by itself. Ask, and get the answers in writing.']
@@ -2424,23 +2542,38 @@ function drawReport(p, id, rvd, crumb) {
     + '<button type="button" class="act" onclick="BPM.review(\'' + sid + '\')"><span class="ms">rate_review</span>' + (rvd && rvd.mine ? 'Edit your review' : 'Write a review') + '</button>';
   var rev = S.reveal === id; S.reveal = '';
   loadGoogle(id);
+  var IC = { ok: 'check_circle', ask: 'help', stop: 'error', note: 'info' };
+  /* 1. the answers */
+  var answers = '<div class="sx r2-a"><h2>What you need to know</h2><div class="r2-g">' + A.map(function (x) {
+    return '<div class="r2-q k-' + x.s + '"><span class="ms" aria-hidden="true">' + IC[x.s] + '</span><div><small>' + x.q + '</small><b>' + x.v + '</b>' + (x.d ? '<span>' + x.d + '</span>' : '') + '</div></div>';
+  }).join('') + '</div><p class="muted">From public records' + (dLong(p.asOf) ? ', with the state license file dated ' + dLong(p.asOf) : '') + '. A summary, not a recommendation.</p></div>';
+  /* 2. what to ask them */
+  var ask = Q.length ? '<div class="sx"><div class="r2-ask"><h2><span class="ms" aria-hidden="true">forum</span>Ask before you sign</h2><ol>' + Q.map(function (x) { return '<li><b>' + x.b + '</b><span>' + x.d.replace(' Points are held back for what the state board has flagged below.', '') + '</span></li>'; }).join('') + '</ol><p>Get the answers in writing.</p></div></div>' : '';
+  /* 3. the paperwork, one tap away */
+  var acc = [], bare = function (s) { return String(s || '').replace(/^<div class="sx"><h2>[^<]*<\/h2>/, '').replace(/<\/div>$/, ''); };
+  var fold = function (k, ic, t, sum, body) { if (body) acc.push('<details class="r2-d" ontoggle="BPM.repOpen(this,\'' + k + '\')"><summary><span class="ms" aria-hidden="true">' + ic + '</span><span class="r2-dt"><b>' + t + '</b><small>' + sum + '</small></span><span class="ms r2-ch" aria-hidden="true">expand_more</span></summary><div class="r2-dc">' + body + '</div></details>'); };
+  var F = p.facts && +p.facts.permits ? p.facts : null;
+  if (B) fold('score', 'speed', 'How the score adds up', B.s + ' out of 100 · ' + B.label, '<ul class="r2-pts">' + BS.map(function (b) {
+    return '<li><span>' + b[3] + (B.mid[b[0]] ? '<small>middle</small>' : '') + '</span><i aria-hidden="true"><em style="width:' + Math.round(100 * B.pt[b[0]] / b[1]) + '%"></em></i><span class="rpt"><b>' + B.pt[b[0]] + '</b>/' + b[1] + '</span></li>';
+  }).join('') + '</ul><p class="muted">' + (B.cap ? 'Held at 40 while the license shows as ' + (B.off ? 'suspended' : 'expired') + '. ' : '') + (B.held ? 'Points are held back in the license part for what the state board has flagged. ' : '')
+    + '“Middle” means we have nothing to count either way. The score rates the public record, not their work, and nobody can pay to change it. <button type="button" class="linkb" onclick="BPM.scoreHow()">How the score works</button></p>');
+  fold('insurance', 'shield', 'Insurance and bond on file', [p.wc === 'none' ? 'No current workers\' comp' : p.workers ? (m.wc_co && /insurance/i.test(m.wc_type || '') ? esc(coName(m.wc_co)) : 'Workers\' comp on file') : 'No employees, so no workers\' comp', p.bonded ? (m.cb_amount ? usd(m.cb_amount) + ' bond' : 'Bond on file') : 'No bond listed'].join(' · '), bare(recordHtml(p)));
+  fold('history', 'history', 'License history', p.since ? 'From ' + esc(String(p.since).slice(0, 4)) + ' to today' : 'Dates from the state file', bare(historyHtml(p)));
+  fold('permits', 'description', 'Permit history', F ? (+F.permits).toLocaleString('en-US') + ' on record' + (+F.homes ? ' · ' + (+F.homes).toLocaleString('en-US') + ' on homes' : '') : 'None in the records we have', bare(permitsHtml(p)));
+  fold('tips', 'contract', 'Before you hire', 'California\'s rules on deposits, contracts and cancelling', bare(hireTips(p, false)));
+  fold('sources', 'fact_check', 'Where this comes from', 'State license file' + (dMon(p.asOf) ? ', ' + dMon(p.asOf) : '') + ' · permit records · reviews', bare(sourcesHtml(p, id)));
+  var wq = name + (p.city ? ' ' + title(p.city) : '') + ' CA';
   var h = '<div class="wrap pf crep' + (rev ? ' in' : '') + '">' + crumb + '<div class="pf-h"><p class="eyebrow">Contractor check</p><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div></div>'
     + '<div class="vd ' + v[0] + '">' + (B ? scoreDial(B, 'scoN') : '<span class="vd-ic"><span class="ms">' + v[1] + '</span></span>') + '<div><b>' + v[2] + '</b><span class="s">' + v[3] + '</span>'
     + (B ? '<span class="sco-l"><em>' + B.label + '</em><button type="button" class="linkb" onclick="BPM.scoreHow()">How the score works</button></span>' : '') + '</div></div>'
     + '<div class="acts">' + acts + '</div><div class="pf-b"><div>'
-    + '<div class="sx"><h2>What the public record shows</h2><ul class="rck">' + C.map(function (x) { return '<li class="k-' + x.s + '"><span class="ms">' + (x.s === 'ok' ? 'check_circle' : x.s === 'note' ? 'info' : x.s === 'stop' ? 'error' : 'help') + '</span><div><b>' + x.b + '</b><span>' + x.d + '</span></div>' + (x.s === 'ask' || (B && x.k) ? '<span class="rr">' + (x.s === 'ask' ? '<i>Ask</i>' : '') + (B && x.k ? '<span class="rpt"><b>' + B.pt[x.k] + '</b>/' + BSMAX[x.k] + (B.mid[x.k] ? '<small>middle</small>' : '') + '</span>' : '') + '</span>' : '') + '</li>'; }).join('')
-    + (B ? '<li class="k-sum"><span class="ms">workspace_premium</span><div><b>BuilderPro Score: ' + B.label.toLowerCase() + '</b><span>' + (B.cap ? 'Held at 40 while the license shows as ' + (B.off ? 'suspended' : 'expired') + '. ' : '') + '<button type="button" class="linkb" onclick="BPM.scoreHow()">How the score works</button></span></div><span class="rpt"><b>' + B.s + '</b>/100</span></li>' : '') + '</ul>'
-    + '<p class="muted">A summary of public records' + (dLong(p.asOf) ? ', with the state license file dated ' + dLong(p.asOf) : '') + '. It isn\'t a recommendation, and the score rates the record, not their work.</p></div>'
-    + recordHtml(p) + historyHtml(p)
-    + permitsHtml(p)
-    + reviewsHtml(id, rvd);
-  var wq = name + (p.city ? ' ' + title(p.city) : '') + ' CA';
-  h += '<div class="sx"><div id="grBox" data-id="' + esc(id) + '">' + googleHtml(id) + '</div><div class="xrv"><span class="ms">travel_explore</span><div><b>See what others say</b><span>Look up their reviews on other sites before you hire.</span></div>'
+    + answers + ask
+    + '<div class="sx r2-full"><h2>The full record</h2><div class="r2-acc">' + acc.join('') + '</div></div>'
+    + reviewsHtml(id, rvd)
+    + '<div class="sx"><div id="grBox" data-id="' + esc(id) + '">' + googleHtml(id) + '</div><div class="xrv"><span class="ms">travel_explore</span><div><b>See what others say</b><span>Look up their reviews on other sites before you hire.</span></div>'
     + '<a class="btn line sm" target="_blank" rel="noopener nofollow" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(wq) + '">Google</a>'
     + '<a class="btn line sm" target="_blank" rel="noopener nofollow" href="https://www.yelp.com/search?find_desc=' + encodeURIComponent(name) + '&find_loc=' + encodeURIComponent((p.city ? title(p.city) + ', ' : '') + 'CA') + '">Yelp</a></div></div>'
     + '<div class="sx">' + quoteCta(p.lic) + '</div>'
-    + hireTips(p, false)
-    + sourcesHtml(p, id)
     + '<div class="sx"><div class="claim"><span class="ms">storefront</span><div><b>Is this your business?</b><span>Claim this listing free to add your details and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>'
     + '</div>' + repPanel(p) + '</div></div>' + mobileBar(p, false);
   $('main').innerHTML = h;
