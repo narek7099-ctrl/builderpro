@@ -1308,6 +1308,18 @@ html.lenis,html.lenis body{height:auto}
 .run-l li.r-on .run-d i{opacity:1;animation:spin .7s linear infinite}
 .run-l li.r-done .run-d{background:var(--em);border-color:var(--em)}
 .run-l li.r-done .run-d .ms{opacity:1;transform:none;transition:opacity .2s,transform .32s cubic-bezier(.2,1.7,.4,1)}
+/* permit sign-off: one bar (signed off / expired / open) and its key */
+.pso{margin-top:18px;padding:16px 18px;border:1px solid rgba(21,24,28,.08);border-radius:18px;background:rgba(255,255,255,.8)}
+.pso h3{margin:0 0 12px;font-size:15.5px;font-weight:650;color:var(--ink0)}
+.pso-b{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#E3E8EE}
+.pso-b i{display:block;background:var(--em);min-width:2px}
+.pso-b em{display:block;background:#D9A441;margin-left:2px}
+.pso ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14.5px;color:var(--ink2)}
+.pso li{display:flex;align-items:center;gap:7px}
+.pso li b{display:inline;font-weight:650;color:var(--ink0)}
+.pso-k{flex:none;width:10px;height:10px;border-radius:3px;background:#E3E8EE}
+.pso-k.k1{background:var(--em)}.pso-k.k2{background:#D9A441}
+.pso .muted{margin:10px 0 0}
 /* the map band on a report or company page */
 .locb{position:relative;height:210px;margin-top:18px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#F5F4F1;isolation:isolate}
 .locb[hidden]{display:none}
@@ -2170,7 +2182,7 @@ function checkFoot() {
   var vs = [['Make an account first', 'Never', 'Usually'], ['Your number sold to several contractors', 'Never', 'Often'], ['License, workers\' comp and bond shown', 'For every pro', 'Rarely'], ['Call the contractor directly', 'Yes', 'Through the site']];
   return ''
     + '<section class="hsec"><h2>What the check shows</h2><div class="shw">' + shows.map(function (x) { return '<div><span class="ms">' + x[0] + '</span><h3>' + x[1] + '</h3><p>' + x[2] + '</p></div>'; }).join('') + '</div>'
-    + '<p class="src">From the California Contractors State License Board, and city and county permit records (City of Los Angeles, San Diego County and Marin County).</p></section>'
+    + '<p class="src">From the California Contractors State License Board, and city and county permit records (City of Los Angeles, San Francisco, San Diego County and Marin County).</p></section>'
     + '<section class="hsec">' + quoteCta('') + '</section>'
     + '<section class="hsec how"><h2>How it works</h2><ol class="steps">' + steps.map(function (x, i) { return '<li><span class="sn">' + (i + 1) + '</span><span class="ms">' + x[0] + '</span><h3>' + x[1] + '</h3><p>' + x[2] + '</p></li>'; }).join('') + '</ol></section>'
     + '<section class="hsec"><h2>Not another lead site</h2><div class="vs" role="table" aria-label="BuilderPro compared with lead-selling sites"><div class="vs-r vs-h" role="row"><span role="columnheader"></span><span role="columnheader" class="us">BuilderPro</span><span role="columnheader">Lead-selling sites</span></div>'
@@ -2307,7 +2319,7 @@ function historyHtml(p) {
 function sourcesHtml(p, id) {
   var asOf = dLong(p.asOf), li = [], f = function (ic, b, s) { li.push('<li class="k-note"><span class="ms">' + ic + '</span><div><b>' + b + '</b><span>' + s + '</span></div></li>'); };
   f('badge', 'State license record', 'California Contractors State License Board' + (asOf ? ', file dated ' + asOf : '') + ': status, the work the license covers, workers\' comp, bonds and anything the board has flagged.');
-  f('description', 'Permit records', 'City of Los Angeles (2013 to May 2023), San Diego County and Marin County. More areas are on the way.');
+  f('description', 'Permit records', 'City of Los Angeles, San Francisco, San Diego County and Marin County, with whether the city signed the work off where the city publishes it. More areas are on the way.');
   f('star', 'Homeowner reviews', 'Left here on BuilderPro by homeowners. A Google rating, when one is shown, comes from Google Maps and isn\'t part of the score.');
   f('visibility_off', 'Not in this report', 'The details of complaints, citations and court cases, and liability insurance.'
     + (p.check ? ' <a href="' + esc(p.check) + '" target="_blank" rel="noopener" data-t="license_click" data-pro="' + esc(id) + '">See them on the state board\'s site</a>.' : ''));
@@ -2344,7 +2356,7 @@ function loadReport(id) {
   loadZips(); loadGL().catch(function () {});
   rpc('market_contractor_report', { p_lic: id.slice(3) }).then(function (r) {
     if (!r || !r.lic) REP[id] = { err: true };
-    else { var p = Object.assign({}, lcPro(r)); p.phone = fmtTel(r.phone); p.zip = r.zip || ''; p.wc = r.wc || ''; p.facts = r.facts || null; p.asOf = r.as_of || ''; p.more = r.more || null; p.dba = r.dba ? title(r.dba) : ''; p.classes = r.classes || []; REP[id] = p; }
+    else { var p = Object.assign({}, lcPro(r)); p.phone = fmtTel(r.phone); p.zip = r.zip || ''; p.wc = r.wc || ''; p.facts = r.facts || null; p.asOf = r.as_of || ''; p.more = r.more || null; p.dba = r.dba ? title(r.dba) : ''; p.classes = r.classes || []; p.linked = r.linked || null; p.peers = r.peers || null; REP[id] = p; }
     if (S.id === id) drawProfile(); else cmpPing();
   });
 }
@@ -2460,6 +2472,25 @@ BPM.scoreHow = function () {
     + '</ul><div class="bands"><span><b>90 to 100</b> Excellent record</span><span><b>80 to 89</b> Strong record</span><span><b>70 to 79</b> Good record</span><span><b>60 to 69</b> Limited record</span><span><b>Under 60</b> Needs a closer look</span></div>'
     + '<p class="fine">A lower score often just means a newer license with less history. A license that shows as expired or suspended holds the score at 40 or less. The score rates the public record, not the quality of anyone\'s work. The state\'s file lists disciplinary bonds, probation and pending cases, but not the details of complaints, citations or court cases. Nobody can pay to change a score.</p></div>', { focus: '.dlg-x' });
 };
+/* how long they've held the license next to everyone else with the same class (their specialty when they have
+   one, otherwise the general class): "longer than 83% of the 5,523 roofing licenses in California" */
+function peerLine(p) {
+  var P = (p.peers || []).filter(function (x) { return x && +x.n >= 50 && CA_LABEL[x.cls]; }); if (!P.length) return '';
+  var sp = P.filter(function (x) { return /^C\d/.test(x.cls); }), pick = (sp.length ? sp : P).slice().sort(function (a, b) { return b.n - a.n; })[0];
+  var pct = Math.round(100 * pick.newer / pick.n), what = 'the ' + (+pick.n).toLocaleString('en-US') + ' ' + CA_LABEL[pick.cls].replace(/^[A-Z](?=[a-z])/, function (c) { return c.toLowerCase(); }) + ' licenses in California';
+  if (pct >= 60) return 'Longer than ' + Math.min(pct, 99) + '% of ' + what + '.';
+  if (pct <= 20) return 'Newer than most: ' + Math.min(100 - pct, 99) + '% of ' + what + ' are older.';
+  return '';
+}
+/* other licenses the state lists with the same phone number (1 to 5 of them; more than that is an agent's number) */
+function linkedHtml(p) {
+  var L = p.linked || []; if (!L.length) return '';
+  var bad = L.filter(function (x) { return x.off; }).length;
+  return '<div class="sx"><h2>Other licenses on the same phone number</h2><ul class="rck">' + L.map(function (x) {
+    return '<li class="k-' + (x.off ? 'ask' : 'note') + '"><span class="ms">' + (x.off ? 'help' : 'badge') + '</span><div><b>' + esc(title(x.name || 'License #' + x.lic)) + '</b><span>License #' + esc(x.lic) + (x.city ? ' · ' + esc(title(x.city)) : '')
+      + (x.issued ? ' · since ' + esc(String(x.issued).slice(0, 4)) : '') + ' · ' + (x.off ? 'shows as suspended' : 'in good standing') + '. <button type="button" class="linkb" onclick="BPM.open(\'ca:' + esc(String(x.lic).replace(/\D/g, '')) + '\',1)">See its report</button></span></div></li>';
+  }).join('') + '</ul><p class="muted">From the state license file. A shared number often just means the same owner runs more than one company' + (bad ? ', but it is worth asking how they are connected' : '') + '. It doesn\'t change the score.</p></div>';
+}
 function repChecks(p, rvd) {
   var c = [], exp = p.expires ? new Date(p.expires + 'T12:00:00') : null, now = Date.now(), F = p.facts && +p.facts.permits ? p.facts : null, m = p.more || {}, fl = recFlags(p);
   var mon = function (d) { return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); };
@@ -2492,7 +2523,12 @@ function repChecks(p, rvd) {
   if (p.bonded) add('ok', 'shield', 'Contractor bond on file', (m.cb_amount ? 'A ' + usd(m.cb_amount) + ' bond. ' : '') + 'California requires every licensed contractor to carry one.', 'bond');
   else add('ask', 'shield', 'No contractor bond listed', 'California requires one. Ask for proof of their bond.', 'bond');
   if (F) add('ok', 'description', (+F.permits).toLocaleString('en-US') + (+F.permits === 1 ? ' permit' : ' permits') + ' on record' + (+F.homes ? ', ' + (+F.homes).toLocaleString('en-US') + ' on homes' : ''), 'From city and county permit records. Details are below.', 'permits');
-  else add('note', 'description', 'No permits in the records we have', 'We have the City of Los Angeles, San Diego County and Marin County. Small repairs often don\'t need a permit, so this part sits in the middle.', 'permits');
+  else add('note', 'description', 'No permits in the records we have', 'We have the City of Los Angeles, San Francisco, San Diego County and Marin County. Small repairs often don\'t need a permit, so this part sits in the middle.', 'permits');
+  var so = signoff(F);
+  if (so && so.ask) add('ask', 'event_busy', so.x.toLocaleString('en-US') + ' of ' + so.j.toLocaleString('en-US') + ' older permits expired with no sign-off', 'A permit expires when nobody calls for the last inspection. Ask them to see your job through the final inspection, and hold the last payment until it passes.', 'signoff');
+  var lk = (p.linked || []).filter(function (x) { return x.off; });
+  if (lk.length) add('ask', 'link', lk.length === 1 ? 'Another license on their phone number shows as suspended' : lk.length + ' other licenses on their phone number show as suspended',
+    'The state lists the same phone number on license #' + lk.map(function (x) { return esc(x.lic); }).join(', #') + '. A shared number doesn\'t prove a link, so ask how the businesses are connected.', 'link');
   var rn = rvd && rvd.n ? +rvd.n : +p.count || 0, ra = rvd && rvd.n ? +rvd.avg : +p.rating || 0;
   if (rn) add('ok', 'star', (+ra).toFixed(1) + ' stars from ' + rn + (rn === 1 ? ' homeowner' : ' homeowners') + ' here', 'Reviews left on BuilderPro. They\'re further down.', 'rev');
   else add('note', 'star', 'No homeowner reviews here yet', 'Nothing to count either way, so this part sits in the middle.', 'rev');
@@ -2525,11 +2561,15 @@ function repAnswers(p) {
   if (p.bonded) add('ok', q4, (m.cb_amount ? usd(m.cb_amount) + ' bond' : 'Bond') + ' on file', m.cb_co ? esc(coName(m.cb_co)) + '.' : 'California requires one.');
   else add('ask', q4, 'None listed', 'California requires one. Ask for proof.');
   var q5 = 'How long have they been licensed?';
-  if (p.years >= 2) add('ok', q5, p.years + ' years', 'Since ' + esc(String(p.since).slice(0, 4)) + '.');
+  var pl = peerLine(p);
+  if (p.years >= 2) add('ok', q5, p.years + ' years', 'Since ' + esc(String(p.since).slice(0, 4)) + '.' + (pl ? ' ' + pl : ''));
   else add('ask', q5, 'Newly licensed', (p.since ? 'Since ' + esc(String(p.since).slice(0, 4)) + '. ' : '') + 'Ask for references from recent jobs.');
   var q6 = 'Do they pull permits?';
   if (F) add('ok', q6, (+F.permits).toLocaleString('en-US') + (+F.permits === 1 ? ' permit' : ' permits') + ' on record', (+F.homes ? (+F.homes).toLocaleString('en-US') + ' on homes' : 'City and county records') + (dMon(F.last) ? ', latest ' + dMon(F.last) : '') + '.');
-  else add('note', q6, 'None in our records', 'We have Los Angeles, San Diego County and Marin County so far. Small repairs often don\'t need one.');
+  var so = signoff(F), q7 = 'Did inspectors sign their work off?';
+  if (so && so.ask) add('ask', q7, so.x.toLocaleString('en-US') + ' of ' + so.j.toLocaleString('en-US') + ' permits expired', 'They expired with no final sign-off. Ask them to see your job through the last inspection.');
+  else if (so) add(so.pct >= 70 ? 'ok' : 'note', q7, so.d.toLocaleString('en-US') + ' of ' + so.j.toLocaleString('en-US') + ' permits', 'Signed off by a city inspector, counting permits two or more years old.');
+  if (!F) add('note', q6, 'None in our records', 'We have Los Angeles, San Francisco, San Diego County and Marin County so far. Small repairs often don\'t need one.');
   return a;
 }
 BPM.repOpen = function (el, k) { if (el && el.open) T('filter', { q: 'report:open:' + k }); };
@@ -2568,6 +2608,8 @@ function drawReport(p, id, rvd, crumb) {
     + '“Middle” means we have nothing to count either way. The score rates the public record, not their work, and nobody can pay to change it. <button type="button" class="linkb" onclick="BPM.scoreHow()">How the score works</button></p>');
   fold('insurance', 'shield', 'Insurance and bond on file', [p.wc === 'none' ? 'No current workers\' comp' : p.workers ? (m.wc_co && /insurance/i.test(m.wc_type || '') ? esc(coName(m.wc_co)) : 'Workers\' comp on file') : 'No employees, so no workers\' comp', p.bonded ? (m.cb_amount ? usd(m.cb_amount) + ' bond' : 'Bond on file') : 'No bond listed'].join(' · '), bare(recordHtml(p)));
   fold('history', 'history', 'License history', p.since ? 'From ' + esc(String(p.since).slice(0, 4)) + ' to today' : 'Dates from the state file', bare(historyHtml(p)));
+  var LK = p.linked || [], lkBad = LK.filter(function (x) { return x.off; }).length;
+  if (LK.length) fold('linked', 'link', 'Other licenses on the same phone number', LK.length + (LK.length === 1 ? ' other license' : ' other licenses') + (lkBad ? ' · ' + lkBad + ' suspended' : ' · in good standing'), bare(linkedHtml(p)));
   fold('permits', 'description', 'Permit history', F ? (+F.permits).toLocaleString('en-US') + ' on record' + (+F.homes ? ' · ' + (+F.homes).toLocaleString('en-US') + ' on homes' : '') : 'None in the records we have', bare(permitsHtml(p)));
   fold('tips', 'contract', 'Before you hire', 'California\'s rules on deposits, contracts and cancelling', bare(hireTips(p, false)));
   fold('sources', 'fact_check', 'Where this comes from', 'State license file' + (dMon(p.asOf) ? ', ' + dMon(p.asOf) : '') + ' · permit records · reviews', bare(sourcesHtml(p, id)));
@@ -3049,7 +3091,7 @@ function drawMatch() {
   if (f) try { f.focus({ preventScroll: true }); if (p === 'zip') f.select(); } catch (e) {}
 }
 BPM.matchHow = function () {
-  var rows = [['description', 'Permits on record', 'How many building permits they\'ve pulled for this kind of work in the city and county records we have (Los Angeles, San Diego County and Marin County so far), how recent they are, and how many were on homes. If we have no records for them yet, this counts as unknown, not as zero.'],
+  var rows = [['description', 'Permits on record', 'How many building permits they\'ve pulled for this kind of work in the city and county records we have (Los Angeles, San Francisco, San Diego County and Marin County so far), how recent they are, and how many were on homes. If we have no records for them yet, this counts as unknown, not as zero.'],
     ['workspace_premium', 'Years licensed', 'From the California license board. Counts up to 20 years.'],
     ['health_and_safety', 'Insurance and bond', 'Workers\' comp and the contractor bond on file with the license board.'],
     ['location_on', 'Distance', 'From your ZIP to theirs. Counts more when you need someone right away.'],
@@ -3061,19 +3103,36 @@ BPM.matchHow = function () {
     + '</ul><p class="fine">Nobody pays to rank higher. A license that expires soon lowers the score. A score is a starting point: always check the license and get the scope and price in writing.</p></div>', { focus: '.dlg-x' });
 };
 /* a licensed pro's permit history, from city and county records */
+/* where our permit records come from, and the sign-off numbers ("judged" = permits issued 2+ years ago
+   with a clear status; "done" = signed off by the city; "expired" = expired with no sign-off) */
+var PSRC = { la: 'City of Los Angeles', la2: 'City of Los Angeles', sf: 'San Francisco', sdc: 'San Diego County', marin: 'Marin County' };
+var PKIND = { 'Bldg-Alter/Repair': 'Alterations and repairs', 'Bldg-New': 'New buildings', 'Bldg-Addition': 'Additions', 'Bldg-Demolition': 'Demolition', 'Nonbldg-New': 'Other structures', 'Nonbldg-Alter/Repair': 'Repairs to other structures', 'Nonbldg-Addition': 'Additions to other structures', 'Nonbldg-Demolition': 'Demolition', 'Swimming-Pool/Spa': 'Pools and spas' };
+function kindName(k) { return PKIND[k] || k; }
+function andList(a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join(''); }
+function srcNames(a) { var o = []; (a || []).forEach(function (x) { var n = PSRC[x] || x; if (o.indexOf(n) < 0) o.push(n); }); return o; }
+var PO_MIN = 5, PO_ASK_MIN = 10, PO_ASK = 1 / 3;   /* ask when a third or more expired: about 1 in 10 San Francisco contractors, fewer in Los Angeles */
+function signoff(F) {
+  var j = F ? +F.judged || 0 : 0; if (j < PO_MIN) return null;
+  var d = +F.done || 0, x = +F.expired || 0;
+  return { j: j, d: d, x: x, pct: Math.round(100 * d / j), ask: j >= PO_ASK_MIN && x / j >= PO_ASK };
+}
 function permitsHtml(p) {
   var F = p.facts;
-  if (!F || !F.permits) return p.kind === 'l' ? '<div class="sx"><h2>Permit history</h2><p class="muted">No permits under this license in the city and county records we have so far (Los Angeles, San Diego County and Marin County).</p></div>' : '';
+  if (!F || !F.permits) return p.kind === 'l' ? '<div class="sx"><h2>Permit history</h2><p class="muted">No permits under this license in the city and county records we have so far (Los Angeles, San Francisco, San Diego County and Marin County).</p></div>' : '';
   var y0 = F.first ? String(F.first).slice(0, 4) : '', y1 = F.last ? String(F.last).slice(0, 4) : '';
   var kinds = Object.keys(F.kinds || {}).filter(function (k) { return /[a-z]{3}/.test(k) && !/^older permit$/i.test(k); }).sort(function (a, b) { return F.kinds[b] - F.kinds[a]; }).slice(0, 6);
-  var src = (F.src || []).map(function (x) { return { la: 'City of Los Angeles', sdc: 'San Diego County', marin: 'Marin County' }[x] || x; });
+  var src = srcNames(F.src), so = signoff(F);
   var st = function (n, l) { return '<div><b>' + n + '</b><span>' + l + '</span></div>'; };
   return '<div class="sx"><h2>Permit history</h2><div class="pst">'
     + st((+F.permits).toLocaleString('en-US'), 'permits on record') + st((+F.homes || 0).toLocaleString('en-US'), 'on homes')
-    + ((F.src || []).some(function (x) { return x !== 'la'; }) ? st((+F.recent || 0).toLocaleString('en-US'), 'in the last 3 years') : F.last ? st(new Date(F.last + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }), 'latest in our records') : '')
+    + ((F.src || []).some(function (x) { return x !== 'la'; }) && +F.recent ? st((+F.recent || 0).toLocaleString('en-US'), 'in the last 3 years') : F.last ? st(new Date(F.last + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }), 'latest in our records') : '')
     + (F.avg && +F.avg <= 300000 ? st('$' + Math.round(+F.avg).toLocaleString('en-US'), 'average permit value') : '') + '</div>'
-    + (kinds.length ? '<div class="tags">' + kinds.map(function (k) { return '<span>' + esc(k) + ' · ' + (+F.kinds[k]).toLocaleString('en-US') + '</span>'; }).join('') + '</div>' : '')
-    + '<p class="muted">' + (y0 ? 'From ' + esc(y0) + (y1 && y1 !== y0 ? ' to ' + esc(y1) : '') + ', in ' : 'In ') + esc(src.join(', ') || 'public records') + ' permit records. Permits show permitted work only: many small repairs don\'t need one.</p></div>';
+    + (kinds.length ? '<div class="tags">' + kinds.map(function (k) { return '<span>' + esc(kindName(k)) + ' · ' + (+F.kinds[k]).toLocaleString('en-US') + '</span>'; }).join('') + '</div>' : '')
+    + (so ? '<div class="pso"><h3>Did the city sign the work off?</h3><div class="pso-b" role="img" aria-label="' + so.d + ' of ' + so.j + ' older permits signed off"><i style="width:' + (100 * so.d / so.j).toFixed(1) + '%"></i><em style="width:' + (100 * so.x / so.j).toFixed(1) + '%"></em></div>'
+      + '<ul><li><span class="pso-k k1"></span><b>' + so.d.toLocaleString('en-US') + '</b> signed off by an inspector</li>' + (so.x ? '<li><span class="pso-k k2"></span><b>' + so.x.toLocaleString('en-US') + '</b> expired with no sign-off</li>' : '')
+      + (so.j - so.d - so.x > 0 ? '<li><span class="pso-k k3"></span><b>' + (so.j - so.d - so.x).toLocaleString('en-US') + '</b> still open</li>' : '') + '</ul>'
+      + '<p class="muted">Out of ' + so.j.toLocaleString('en-US') + ' permits issued two or more years ago. Signed off means a city inspector passed the finished work. A permit expires when nobody calls for the last inspection, which happens on small jobs too.</p></div>' : '')
+    + '<p class="muted">' + (y0 ? 'From ' + esc(y0) + (y1 && y1 !== y0 ? ' to ' + esc(y1) : '') + ', in ' : 'In ') + esc(andList(src) || 'public records') + ' permit records. Permits show permitted work only: many small repairs don\'t need one.</p></div>';
 }
 function savedHas(id) { return S.saved.some(function (x) { return x.id === id; }); }
 function kfmt(n) { n = +n || 0; return n >= 10000 ? Math.round(n / 1000) + 'k' : n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n); }
@@ -3407,13 +3466,14 @@ function drawCompare() {
     row('First and latest', 'In the records we have', cell(function (p) { var F = fPer(p); if (!F) return no('—'); var a = F.first ? String(F.first).slice(0, 4) : '', b = mon(F.last); return (a || b) ? esc(a) + (a && b ? ' to ' : '') + esc(b) : no('Not dated'); }));
     if (L.some(function (p) { var F = fPer(p); return F && (F.src || []).some(function (x) { return x !== 'la'; }); })) row('In the last 3 years', '', cell(function (p) { var F = fPer(p); return F && (F.src || []).some(function (x) { return x !== 'la'; }) ? num(F.recent) : no('—'); }));
     if (L.some(function (p) { var F = fPer(p); return F && +F.avg > 0 && +F.avg <= 300000; })) row('Average permit value', '', cell(function (p) { var F = fPer(p); return F && +F.avg > 0 && +F.avg <= 300000 ? '$' + num(Math.round(+F.avg)) : no('—'); }));
+    if (L.some(function (p) { return signoff(fPer(p)); })) row('Signed off by the city', 'Permits two or more years old', cell(function (p) { var so = signoff(fPer(p)); return so ? '<b>' + so.pct + '%</b> <small>' + num(so.d) + ' of ' + num(so.j) + '</small>' + (so.x ? '<br><small>' + num(so.x) + ' expired</small>' : '') : no('—'); }));
     row('Most common work', '', cell(function (p) {
       var F = fPer(p); if (!F) return no('—');
       var k = Object.keys(F.kinds || {}).filter(function (x) { return /[a-z]{3}/.test(x) && !/^older permit$/i.test(x); }).sort(function (a, b) { return F.kinds[b] - F.kinds[a]; }).slice(0, 3);
-      return k.length ? '<span class="sbs-ls">' + k.map(function (x) { return esc(x) + ' <small>' + num(F.kinds[x]) + '</small>'; }).join('<br>') + '</span>' : no('Not listed');
+      return k.length ? '<span class="sbs-ls">' + k.map(function (x) { return esc(kindName(x)) + ' <small>' + num(F.kinds[x]) + '</small>'; }).join('<br>') + '</span>' : no('Not listed');
     }));
-    row('Records from', '', cell(function (p) { var F = fPer(p); return F ? esc((F.src || []).map(function (x) { return { la: 'City of Los Angeles', sdc: 'San Diego County', marin: 'Marin County' }[x] || x; }).join(', ') || 'Public records') : no('—'); }));
-    extra = '<div class="sx"><p class="muted">We have permit records for the City of Los Angeles, San Diego County and Marin County so far. Permits show permitted work only: many small repairs don\'t need one, and a contractor who works elsewhere may have none here. That\'s why no permits counts as the middle of the score, not zero.</p></div>';
+    row('Records from', '', cell(function (p) { var F = fPer(p); return F ? esc(srcNames(F.src).join(', ') || 'Public records') : no('—'); }));
+    extra = '<div class="sx"><p class="muted">We have permit records for the City of Los Angeles, San Francisco, San Diego County and Marin County so far. Permits show permitted work only: many small repairs don\'t need one, and a contractor who works elsewhere may have none here. That\'s why no permits counts as the middle of the score, not zero.</p></div>';
   } else {
     sub = 'What homeowners say here, how far away they are and how to reach them.';
     L.forEach(function (p) { if (p.kind === 'l' && !p.wait) loadGoogle(p.id); });
@@ -3466,6 +3526,8 @@ function tabs(all) {
    then one quiet row: All / Free quotes / Licensed and Filters */
 function seg(all) {
   var nm = all.filter(function (p) { return p.kind === 'm'; }).length, nl = all.length - nm;
+  /* nobody takes quotes online in this list: every row is a licensed pro, so there is nothing to switch between */
+  if (!nm && (S.tab || 'all') === 'all') return '';
   var t = function (k, label, n) { var on = !S.mapOn && (S.tab || 'all') === k; return '<button type="button" class="tab sg' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="BPM.tab(\'' + k + '\')">' + label + (n ? ' <span class="n">' + n + '</span>' : '') + '</button>'; };
   return '<div class="rseg" role="group" aria-label="Show">' + t('all', 'All', null) + t('bp', 'Free quotes', nm) + t('lic', 'Licensed', nl) + '</div>';
 }
