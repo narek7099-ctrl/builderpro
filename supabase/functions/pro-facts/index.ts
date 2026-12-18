@@ -10,16 +10,17 @@
 //        next_offset says where the next call starts. Every source fits in one
 //        page today.
 //   { op:"status" } -> { ok, rows:{ la, sdc, marin, la2, sf } }
-//   { op:"put", src:"la"|"la2"|"sf", rows:[...] }   up to 2,000 rows   -> { ok, upserted }
+//   { op:"put", src:"la"|"la2"|"sf"|"sdc", rows:[...] }   up to 2,000 rows   -> { ok, upserted }
 //        Rows worked out off-line by tools/permit-outcomes.py, which joins each city's permit-status
 //        tables to the permits that name a license (too big to join inside this function).
-//        src "la" rows carry only the outcome counts { lic, done, judged, expired } and leave the
-//        rest of the LA row alone; "la2" (LA certificate-of-occupancy permits after May 2023) and
+//        src "la" and "sdc" rows carry only the outcome counts { lic, done, judged, expired } and leave
+//        the rest of the row alone; "la2" (LA certificate-of-occupancy permits after May 2023) and
 //        "sf" (San Francisco) rows are whole rows. Gate: header x-import-key, whose SHA-256 must
 //        equal ai_config.permit_import_sha. That row is '' (off) except while a load is running.
-//   { op:"putx", kind:"insp"|"solar", rows:[...] }   up to 2,000 rows   -> { ok, upserted }
-//        Other small per-license records worked out off-line (tools/permit-inspections.py,
-//        tools/solar-installs.py) into public.pro_extra: { lic, ...numbers, dates, small count maps }.
+//   { op:"putx", kind:"insp"|"insp_sdc"|"insp_marin", rows:[...] }   up to 2,000 rows   -> { ok, upserted }
+//        Other small per-license records worked out off-line (tools/permit-inspections.py: inspection
+//        results for Los Angeles, San Diego County and Marin County) into public.pro_extra:
+//        { lic, ...numbers, dates, small count maps }. ("solar" is reserved and not loaded.)
 //        Same one-time import key as "put".
 //
 //   la     LA City LADBS permits 2013-01..2023-05   data.lacity.org/resource/hbkd-qubn
@@ -280,14 +281,15 @@ async function sync(b: Row) {
 }
 
 /* ------------------------------------------------------------ put */
-const PUT_SRC = new Set(["la", "la2", "sf"]);
+const PUT_SRC = new Set(["la", "la2", "sf", "sdc"]);
+const PUT_COUNTS_ONLY = new Set(["la", "sdc"]);   // their rows come from "sync"; "put" only adds the outcome counts
 const whole = (v: unknown, max = 10000000) => { const n = Number(v); return Number.isFinite(n) && n >= 0 && n <= max ? Math.round(n) : 0; };
 export function cleanPut(src: string, r: Row, now: string): Row | null {
   const lic = String(r?.lic ?? "");
   if (!/^[1-9]\d{2,7}$/.test(lic)) return null;
   const judged = whole(r.judged), done = Math.min(whole(r.done), judged), expired = Math.min(whole(r.expired), judged - done);
   const out: Row = { lic, src, judged, done, expired };
-  if (src === "la") return out;                       // outcome counts only: the rest of the LA row stays as it is
+  if (PUT_COUNTS_ONLY.has(src)) return out;           // outcome counts only: the rest of the row stays as it is
   const kinds: Record<string, number> = {};
   if (r.kinds && typeof r.kinds === "object" && !Array.isArray(r.kinds)) {
     for (const [k, n] of Object.entries(r.kinds as Row).slice(0, 8)) {
@@ -306,7 +308,7 @@ export function cleanPut(src: string, r: Row, now: string): Row | null {
 }
 async function put(b: Row) {
   const src = String(b.src ?? "");
-  if (!PUT_SRC.has(src)) return json({ ok: false, error: "src must be la, la2 or sf" }, 400);
+  if (!PUT_SRC.has(src)) return json({ ok: false, error: "src must be la, la2, sf or sdc" }, 400);
   if (!Array.isArray(b.rows) || b.rows.length > 2000) return json({ ok: false, error: "rows: up to 2000" }, 400);
   const now = new Date().toISOString();
   const seen = new Set<string>();
@@ -326,7 +328,7 @@ async function put(b: Row) {
 /* ------------------------------------------------------------ putx */
 // Small per-license records of other kinds (inspections, solar installs...) into public.pro_extra.
 // Only plain facts get through: whole or decimal numbers, dates, and small label -> count maps.
-const X_KIND = new Set(["insp", "solar"]);
+const X_KIND = new Set(["insp", "insp_sdc", "insp_marin", "solar"]);
 export function cleanExtra(kind: string, r: Row, now: string): Row | null {
   const lic = String(r?.lic ?? "");
   if (!/^[1-9]\d{2,7}$/.test(lic)) return null;
@@ -351,7 +353,7 @@ export function cleanExtra(kind: string, r: Row, now: string): Row | null {
 }
 async function putx(b: Row) {
   const kind = String(b.kind ?? "");
-  if (!X_KIND.has(kind)) return json({ ok: false, error: "kind must be insp or solar" }, 400);
+  if (!X_KIND.has(kind)) return json({ ok: false, error: "unknown kind" }, 400);
   if (!Array.isArray(b.rows) || b.rows.length > 2000) return json({ ok: false, error: "rows: up to 2000" }, 400);
   const now = new Date().toISOString();
   const seen = new Set<string>();

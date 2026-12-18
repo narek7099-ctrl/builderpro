@@ -708,3 +708,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-18 report map draggable, map off the company page: restore to bfd06a0
 - 2026-12-18 samples off, permit sign-off and linked licenses in reports: restore to 1ef9625
 - 2026-12-18 inspection results, public works bans, score inputs: restore to 44adb55
+- 2026-12-18 reports: San Diego County sign-off, San Diego and Marin inspection results (20261218g): restore to bcd2c20

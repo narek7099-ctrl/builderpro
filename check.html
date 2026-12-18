@@ -1323,6 +1323,7 @@ html.lenis,html.lenis body{height:auto}
 /* permit sign-off: one bar (signed off / expired / open) and its key */
 .pso{margin-top:18px;padding:16px 18px;border:1px solid rgba(21,24,28,.08);border-radius:18px;background:rgba(255,255,255,.8)}
 .pso h3{margin:0 0 12px;font-size:15.5px;font-weight:650;color:var(--ink0)}
+.pso h3 small{font-size:13.5px;font-weight:500;color:var(--ink2)}
 .pso-b{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#E3E8EE}
 .pso-b i{display:block;background:var(--em);min-width:2px}
 .pso-b em{display:block;background:#D9A441;margin-left:2px}
@@ -2201,7 +2202,7 @@ function checkFoot() {
   var vs = [['Make an account first', 'Never', 'Usually'], ['Your number sold to several contractors', 'Never', 'Often'], ['License, workers\' comp and bond shown', 'For every pro', 'Rarely'], ['Call the contractor directly', 'Yes', 'Through the site']];
   return ''
     + '<section class="hsec"><h2>What the check shows</h2><div class="shw">' + shows.map(function (x) { return '<div><span class="ms">' + x[0] + '</span><h3>' + x[1] + '</h3><p>' + x[2] + '</p></div>'; }).join('') + '</div>'
-    + '<p class="src">From the California Contractors State License Board, city and county permit and inspection records (City of Los Angeles, San Francisco, San Diego County and Marin County), and the state Labor Commissioner.</p></section>'
+    + '<p class="src">From the California Contractors State License Board, city and county permit and inspection records (City of Los Angeles, San Francisco, San Diego County and Marin County), and the state Labor Commissioner. Marin County permit data is used under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>.</p></section>'
     + '<section class="hsec">' + quoteCta('') + '</section>'
     + '<section class="hsec how"><h2>How it works</h2><ol class="steps">' + steps.map(function (x, i) { return '<li><span class="sn">' + (i + 1) + '</span><span class="ms">' + x[0] + '</span><h3>' + x[1] + '</h3><p>' + x[2] + '</p></li>'; }).join('') + '</ol></section>'
     + '<section class="hsec"><h2>Not another lead site</h2><div class="vs" role="table" aria-label="BuilderPro compared with lead-selling sites"><div class="vs-r vs-h" role="row"><span role="columnheader"></span><span role="columnheader" class="us">BuilderPro</span><span role="columnheader">Lead-selling sites</span></div>'
@@ -2282,15 +2283,31 @@ function dMon(s) { var d = dAt(s); return d ? d.toLocaleDateString('en-US', { mo
 function usd(n) { return '$' + Math.round(+n || 0).toLocaleString('en-US'); }
 function coName(s) { return title(s).replace(/\b(Of|And|The|For)\b/g, function (m, w, i) { return i ? m.toLowerCase() : m; }); }
 /* ---------- more public records (2026-12-18, owner: "keep pushing it further more data more stuff to add on to
-   the ratings"). p.extra.insp: City of Los Angeles inspection results on their permits (n = approvals + corrections
+   the ratings"). p.extra.insp / insp_sdc / insp_marin: City of Los Angeles, San Diego County and Marin County inspection results on their permits (n = approvals + corrections
    or not ready; one visit can write several results, and a re-inspection counts again). p.extra.solar: solar systems the state's grid-connection file lists under their license.
    p.flags: dated public actions that aren't in the license file; today only "debar", a ban from public-works
    jobs by the state Labor Commissioner. All three come with the report and are absent everywhere else. ---------- */
-var IN_MIN = 10, IN_ASK_MIN = 20, IN_LOW = .55, IN_HIGH = .72, IN_TYP = [.64, .81];   /* shares of results that were approvals among the 20,319 Los Angeles licenses with 20+ results: the lowest tenth, the median, and the middle half */
+var IN_MIN = 10, IN_ASK_MIN = 20, IN_ASK_PERMITS = 5;   /* show from 10 results; judge from 20, and call it low only across 5+ permits (one hard job isn't a pattern) */
+/* per area: its name, how to say "its contractors", then the shares of results that were approvals among its
+   licenses with 20+ results: the lowest tenth, the median, and the middle half. Each area writes results its own
+   way (San Diego's "fail" takes in "not ready"; Marin files "not ready" apart, so its shares run high), so a
+   contractor is only ever set against the same area. The last piece is a note for the area, when it needs one. */
+var IN_AREA = { insp: ['City of Los Angeles', 'Los Angeles', .55, .72, .64, .81], insp_sdc: ['San Diego County', 'San Diego County', .54, .72, .63, .80, ' Commercial permits aren\'t counted here: the county books progress visits on big jobs as fails.'], insp_marin: ['Marin County', 'Marin County', .84, .95, .91, .99] };
+function inspAll(p) {
+  var E = (p && p.extra) || {}, out = [];
+  Object.keys(IN_AREA).forEach(function (k) {
+    var x = E[k], n = x ? +x.n || 0 : 0, A = IN_AREA[k]; if (n < IN_MIN) return;
+    var ok = Math.min(+x.ok || 0, n), r = ok / n;
+    out.push({ k: k, where: A[0], who: A[1], more: A[6] || '', typ: [Math.round(100 * A[4]), Math.round(100 * A[5])], n: n, ok: ok, fix: n - ok, pct: Math.round(100 * r), low: n >= IN_ASK_MIN && (+x.permits || 0) >= IN_ASK_PERMITS && r < A[2], high: n >= IN_ASK_MIN && r >= A[3], permits: +x.permits || 0, first: x.first_on || '', last: x.last_on || '' });
+  });
+  return out.sort(function (a, b) { return b.n - a.n; });
+}
+/* the one to lead with: the area where they fall behind nine in ten contractors when there is one, otherwise the
+   area with the most results */
 function inspOf(p) {
-  var x = p && p.extra && p.extra.insp, n = x ? +x.n || 0 : 0; if (n < IN_MIN) return null;
-  var ok = Math.min(+x.ok || 0, n), r = ok / n;
-  return { n: n, ok: ok, fix: n - ok, pct: Math.round(100 * r), low: n >= IN_ASK_MIN && r < IN_LOW, high: n >= IN_ASK_MIN && r >= IN_HIGH, permits: +x.permits || 0, first: x.first_on || '', last: x.last_on || '' };
+  var a = inspAll(p); if (!a.length) return null;
+  var lo = a.filter(function (x) { return x.low; })[0];
+  return Object.assign({}, lo || a[0], { low: !!lo, high: !lo && a[0].high, areas: a });
 }
 function solarOf(p) { var x = p && p.extra && p.extra.solar; return x && +x.n >= 1 ? x : null; }
 function debarOf(p) {
@@ -2358,8 +2375,8 @@ function historyHtml(p) {
 function sourcesHtml(p, id) {
   var asOf = dLong(p.asOf), li = [], f = function (ic, b, s) { li.push('<li class="k-note"><span class="ms">' + ic + '</span><div><b>' + b + '</b><span>' + s + '</span></div></li>'); };
   f('badge', 'State license record', 'California Contractors State License Board' + (asOf ? ', file dated ' + asOf : '') + ': status, the work the license covers, workers\' comp, bonds and anything the board has flagged.');
-  f('description', 'Permit records', 'City of Los Angeles, San Francisco, San Diego County and Marin County, with whether the city signed the work off where the city publishes it. More areas are on the way.');
-  if (inspOf(p)) f('fact_check', 'Inspection results', 'City of Los Angeles building inspections on the permits that name this license, for permits pulled from 2013 to mid-2023.');
+  f('description', 'Permit records', 'City of Los Angeles, San Francisco, San Diego County and Marin County, with whether an inspector signed the work off where that\'s published. More areas are on the way.' + (hasMarin(p) ? ' ' + ODBL : ''));
+  if (inspOf(p)) f('fact_check', 'Inspection results', andList(inspOf(p).areas.map(function (a) { return a.where; })) + ' building inspections on the permits that name this license.');
   if (solarOf(p)) f('solar_power', 'Solar installs', 'California\'s public record of solar systems connected to PG&amp;E, Southern California Edison and SDG&amp;E, listed under the installer\'s license number.');
   f('gavel', 'Public works bans', 'The state Labor Commissioner\'s list of contractors barred from public works jobs, checked ' + 'December 18, 2026' + '.');
   f('star', 'Homeowner reviews', 'Left here on BuilderPro by homeowners. A Google rating, when one is shown, comes from Google Maps and isn\'t part of the score.');
@@ -2466,7 +2483,7 @@ var BS = [['lic', 25, 'verified', 'License in good standing', 'Full points for a
   ['yrs', 25, 'workspace_premium', 'Years licensed', 'More years with a California license earn more, up to 25 years.'],
   ['wc', 15, 'health_and_safety', 'Workers\' comp', 'Full points when workers\' comp insurance is on file with the state. About half when they\'re exempt because they have no employees. None when the state says there\'s no current coverage.'],
   ['bond', 10, 'shield', 'Contractor bond', 'Full points when the bond California requires is on file.'],
-  ['permits', 15, 'description', 'Permits and inspections', 'More permits on record, and recent ones, earn more. Where a city publishes how the work turned out, work that inspectors signed off earns a little more, and many expired permits or far more corrections than most earns less. No permits in the areas we cover counts as the middle, not zero.'],
+  ['permits', 15, 'description', 'Permits and inspections', 'More permits on record, and recent ones, earn more. Where a city or county publishes how the work turned out, work that inspectors signed off earns a little more, and many expired permits or far more corrections than most earns less. No permits in the areas we cover counts as the middle, not zero.'],
   ['rev', 10, 'star', 'Homeowner reviews', 'Reviews left here by homeowners. No reviews yet counts as the middle, not zero.']];
 var BSMAX = {}; BS.forEach(function (b) { BSMAX[b[0]] = b[1]; });
 function bscore(p, rvd) {
@@ -2579,7 +2596,7 @@ function repChecks(p, rvd) {
   else if (solarOf(p)) add('ok', 'solar_power', (+solarOf(p).n).toLocaleString('en-US') + (+solarOf(p).n === 1 ? ' solar system' : ' solar systems') + ' on record', 'From the state\'s record of solar systems connected to the grid. Details are below.', 'permits');
   else add('note', 'description', 'No permits in the records we have', 'We have the City of Los Angeles, San Francisco, San Diego County and Marin County. Small repairs often don\'t need a permit, so this part sits in the middle.', 'permits');
   var ins = inspOf(p);
-  if (ins && ins.low) add('ask', 'rule', ins.fix.toLocaleString('en-US') + ' of ' + ins.n.toLocaleString('en-US') + ' inspection results weren\'t approvals', 'The inspector asked for corrections, or the work wasn\'t ready when they came. That happens on every job, but this is more often than nine in ten Los Angeles contractors. Ask how they get work ready for inspection, and tie payments to inspections that pass.', 'insp');
+  if (ins && ins.low) add('ask', 'rule', ins.fix.toLocaleString('en-US') + ' of ' + ins.n.toLocaleString('en-US') + ' inspection results weren\'t approvals', 'The inspector asked for corrections, or the work wasn\'t ready when they came. That happens on every job, but this is more often than nine in ten ' + ins.who + ' contractors. Ask how they get work ready for inspection, and tie payments to inspections that pass.', 'insp');
   var so = signoff(F);
   if (so && so.ask) add('ask', 'event_busy', so.x.toLocaleString('en-US') + ' of ' + so.j.toLocaleString('en-US') + ' older permits expired with no sign-off', 'A permit expires when nobody calls for the last inspection. Ask them to see your job through the final inspection, and hold the last payment until it passes.', 'signoff');
   var lk = (p.linked || []).filter(function (x) { return x.off; });
@@ -2628,10 +2645,10 @@ function repAnswers(p) {
   if (F) add('ok', q6, (+F.permits).toLocaleString('en-US') + (+F.permits === 1 ? ' permit' : ' permits') + ' on record', (+F.homes ? (+F.homes).toLocaleString('en-US') + ' on homes' : 'City and county records') + (dMon(F.last) ? ', latest ' + dMon(F.last) : '') + '.' + (sol ? ' Plus ' + solN + ' connected to the grid.' : ''));
   var so = signoff(F), q7 = 'Did inspectors sign their work off?';
   if (so && so.ask) add('ask', q7, so.x.toLocaleString('en-US') + ' of ' + so.j.toLocaleString('en-US') + ' permits expired', 'They expired with no final sign-off. Ask them to see your job through the last inspection.');
-  else if (so) add(so.pct >= 70 ? 'ok' : 'note', q7, so.d.toLocaleString('en-US') + ' of ' + so.j.toLocaleString('en-US') + ' permits', 'Signed off by a city inspector, counting permits two or more years old.');
+  else if (so) add(so.pct >= 70 ? 'ok' : 'note', q7, so.d.toLocaleString('en-US') + ' of ' + so.j.toLocaleString('en-US') + ' permits', 'Signed off by a city or county inspector, counting permits two or more years old.');
   var iv = inspOf(p), q8 = 'How do their inspections go?';
-  if (iv && iv.low) add('ask', q8, 'More corrections than most', 'Only ' + iv.ok.toLocaleString('en-US') + ' of ' + iv.n.toLocaleString('en-US') + ' City of Los Angeles inspection results were approvals. Ask how they get work ready for inspection.');
-  else if (iv) add(iv.pct >= Math.round(100 * IN_TYP[0]) ? 'ok' : 'note', q8, iv.pct + '% approved', iv.ok.toLocaleString('en-US') + ' of ' + iv.n.toLocaleString('en-US') + ' City of Los Angeles inspection results. Most contractors land between ' + Math.round(100 * IN_TYP[0]) + '% and ' + Math.round(100 * IN_TYP[1]) + '%.');
+  if (iv && iv.low) add('ask', q8, 'More corrections than most', iv.ok.toLocaleString('en-US') + ' of ' + iv.n.toLocaleString('en-US') + ' ' + iv.where + ' inspection results were approvals, fewer than nine in ten contractors there. Ask how they get work ready for inspection.');
+  else if (iv) add(iv.pct >= iv.typ[0] ? 'ok' : 'note', q8, iv.pct + '% approved', iv.ok.toLocaleString('en-US') + ' of ' + iv.n.toLocaleString('en-US') + ' ' + iv.where + ' inspection results. Most contractors there land between ' + iv.typ[0] + '% and ' + iv.typ[1] + '%.');
   if (!F && sol) add('ok', 'What work is on record?', solN, 'Connected to the grid in California' + (dMon(sol.last_on) ? ', latest ' + dMon(sol.last_on) : '') + '. No building permits in the areas we cover.');
   else if (!F) add('note', q6, 'None in our records', 'We have Los Angeles, San Francisco, San Diego County and Marin County so far. Small repairs often don\'t need one.');
   return a;
@@ -3171,12 +3188,15 @@ BPM.matchHow = function () {
 /* a licensed pro's permit history, from city and county records */
 /* where our permit records come from, and the sign-off numbers ("judged" = permits issued 2+ years ago
    with a clear status; "done" = signed off by the city; "expired" = expired with no sign-off) */
+/* Marin County publishes its permit data under the Open Database License, which asks for this notice wherever it's shown */
+var ODBL = 'Contains information from the County of Marin\'s building permit data, which is made available here under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License (ODbL)</a>.';
+function hasMarin(p) { var F = p && p.facts; return !!((F && (F.src || []).indexOf('marin') >= 0) || (p && p.extra && p.extra.insp_marin)); }
 var PSRC = { la: 'City of Los Angeles', la2: 'City of Los Angeles', sf: 'San Francisco', sdc: 'San Diego County', marin: 'Marin County' };
 var PKIND = { 'Bldg-Alter/Repair': 'Alterations and repairs', 'Bldg-New': 'New buildings', 'Bldg-Addition': 'Additions', 'Bldg-Demolition': 'Demolition', 'Nonbldg-New': 'Other structures', 'Nonbldg-Alter/Repair': 'Repairs to other structures', 'Nonbldg-Addition': 'Additions to other structures', 'Nonbldg-Demolition': 'Demolition', 'Swimming-Pool/Spa': 'Pools and spas' };
 function kindName(k) { return PKIND[k] || k; }
 function andList(a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join(''); }
 function srcNames(a) { var o = []; (a || []).forEach(function (x) { var n = PSRC[x] || x; if (o.indexOf(n) < 0) o.push(n); }); return o; }
-var PO_MIN = 5, PO_ASK_MIN = 10, PO_ASK = 1 / 3;   /* ask when a third or more expired: about 1 in 10 San Francisco contractors, fewer in Los Angeles */
+var PO_MIN = 5, PO_ASK_MIN = 10, PO_ASK = 1 / 3;   /* ask when a third or more expired: about 1 in 10 San Francisco contractors, 1 in 7 in San Diego County, fewer in Los Angeles */
 function signoff(F) {
   var j = F ? +F.judged || 0 : 0; if (j < PO_MIN) return null;
   var d = +F.done || 0, x = +F.expired || 0;
@@ -3194,14 +3214,14 @@ function permitsHtml(p) {
     + ((F.src || []).some(function (x) { return x !== 'la'; }) && +F.recent ? st((+F.recent || 0).toLocaleString('en-US'), 'in the last 3 years') : F.last ? st(new Date(F.last + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }), 'latest in our records') : '')
     + (F.avg && +F.avg <= 300000 ? st('$' + Math.round(+F.avg).toLocaleString('en-US'), 'average permit value') : '') + '</div>'
     + (kinds.length ? '<div class="tags">' + kinds.map(function (k) { return '<span>' + esc(kindName(k)) + ' · ' + (+F.kinds[k]).toLocaleString('en-US') + '</span>'; }).join('') + '</div>' : '')
-    + (so ? '<div class="pso"><h3>Did the city sign the work off?</h3><div class="pso-b" role="img" aria-label="' + so.d + ' of ' + so.j + ' older permits signed off"><i style="width:' + (100 * so.d / so.j).toFixed(1) + '%"></i><em style="width:' + (100 * so.x / so.j).toFixed(1) + '%"></em></div>'
+    + (so ? '<div class="pso"><h3>Did inspectors sign the work off?</h3><div class="pso-b" role="img" aria-label="' + so.d + ' of ' + so.j + ' older permits signed off"><i style="width:' + (100 * so.d / so.j).toFixed(1) + '%"></i><em style="width:' + (100 * so.x / so.j).toFixed(1) + '%"></em></div>'
       + '<ul><li><span class="pso-k k1"></span><b>' + so.d.toLocaleString('en-US') + '</b> signed off by an inspector</li>' + (so.x ? '<li><span class="pso-k k2"></span><b>' + so.x.toLocaleString('en-US') + '</b> expired with no sign-off</li>' : '')
       + (so.j - so.d - so.x > 0 ? '<li><span class="pso-k k3"></span><b>' + (so.j - so.d - so.x).toLocaleString('en-US') + '</b> still open</li>' : '') + '</ul>'
-      + '<p class="muted">Out of ' + so.j.toLocaleString('en-US') + ' permits issued two or more years ago. Signed off means a city inspector passed the finished work. A permit expires when nobody calls for the last inspection, which happens on small jobs too.</p></div>' : '')
-    + (ins ? '<div class="pso"><h3>How did the inspections go?</h3><div class="pso-b" role="img" aria-label="' + ins.ok + ' of ' + ins.n + ' inspection results were approvals"><i style="width:' + (100 * ins.ok / ins.n).toFixed(1) + '%"></i><em style="width:' + (100 * ins.fix / ins.n).toFixed(1) + '%"></em></div>'
+      + '<p class="muted">Out of ' + so.j.toLocaleString('en-US') + ' permits issued two or more years ago. Signed off means a city or county inspector passed the finished work. A permit expires when nobody calls for the last inspection, which happens on small jobs too.</p></div>' : '')
+    + inspAll(p).map(function (ins, i, all) { return '<div class="pso"><h3>How did the inspections go?' + (all.length > 1 ? '<small> · ' + ins.where + '</small>' : '') + '</h3><div class="pso-b" role="img" aria-label="' + ins.ok + ' of ' + ins.n + ' inspection results were approvals"><i style="width:' + (100 * ins.ok / ins.n).toFixed(1) + '%"></i><em style="width:' + (100 * ins.fix / ins.n).toFixed(1) + '%"></em></div>'
       + '<ul><li><span class="pso-k k1"></span><b>' + ins.ok.toLocaleString('en-US') + '</b> approvals</li>' + (ins.fix ? '<li><span class="pso-k k2"></span><b>' + ins.fix.toLocaleString('en-US') + '</b> corrections or not ready</li>' : '') + '</ul>'
-      + '<p class="muted">City of Los Angeles inspection results' + (ins.permits ? ' on ' + ins.permits.toLocaleString('en-US') + ' of their permits' : '') + (ins.first && ins.last ? ', ' + esc(String(ins.first).slice(0, 4)) + ' to ' + esc(String(ins.last).slice(0, 4)) : '') + '. One visit can cover several items, and a re-inspection counts again. Corrections are a normal part of building: the inspector asks for a fix and comes back. Most Los Angeles contractors land between ' + Math.round(100 * IN_TYP[0]) + '% and ' + Math.round(100 * IN_TYP[1]) + '% approved.</p></div>' : '')
-    + '<p class="muted">' + (y0 ? 'From ' + esc(y0) + (y1 && y1 !== y0 ? ' to ' + esc(y1) : '') + ', in ' : 'In ') + esc(andList(src) || 'public records') + ' permit records. Permits show permitted work only: many small repairs don\'t need one.</p></div>';
+      + '<p class="muted">' + ins.where + ' inspection results' + (ins.permits ? ' on ' + ins.permits.toLocaleString('en-US') + ' of their permits' : '') + (ins.first && ins.last ? ', ' + esc(String(ins.first).slice(0, 4)) + ' to ' + esc(String(ins.last).slice(0, 4)) : '') + '. One visit can cover several items, and a re-inspection counts again. Corrections are a normal part of building: the inspector asks for a fix and comes back. Most ' + ins.who + ' contractors land between ' + ins.typ[0] + '% and ' + ins.typ[1] + '% approved.' + ins.more + '</p></div>'; }).join('')
+    + '<p class="muted">' + (y0 ? 'From ' + esc(y0) + (y1 && y1 !== y0 ? ' to ' + esc(y1) : '') + ', in ' : 'In ') + esc(andList(src) || 'public records') + ' permit records. Permits show permitted work only: many small repairs don\'t need one.' + (hasMarin(p) ? ' ' + ODBL : '') + '</p></div>';
 }
 /* solar systems the state's grid-connection file lists under the license. OFF: nothing is loaded. The file's
    site (californiadgstats.ca.gov) has terms of use that forbid extracting or showing its content for anything but
@@ -3551,8 +3571,8 @@ function drawCompare() {
     row('First and latest', 'In the records we have', cell(function (p) { var F = fPer(p); if (!F) return no('—'); var a = F.first ? String(F.first).slice(0, 4) : '', b = mon(F.last); return (a || b) ? esc(a) + (a && b ? ' to ' : '') + esc(b) : no('Not dated'); }));
     if (L.some(function (p) { var F = fPer(p); return F && (F.src || []).some(function (x) { return x !== 'la'; }); })) row('In the last 3 years', '', cell(function (p) { var F = fPer(p); return F && (F.src || []).some(function (x) { return x !== 'la'; }) ? num(F.recent) : no('—'); }));
     if (L.some(function (p) { var F = fPer(p); return F && +F.avg > 0 && +F.avg <= 300000; })) row('Average permit value', '', cell(function (p) { var F = fPer(p); return F && +F.avg > 0 && +F.avg <= 300000 ? '$' + num(Math.round(+F.avg)) : no('—'); }));
-    if (L.some(function (p) { return signoff(fPer(p)); })) row('Signed off by the city', 'Permits two or more years old', cell(function (p) { var so = signoff(fPer(p)); return so ? '<b>' + so.pct + '%</b> <small>' + num(so.d) + ' of ' + num(so.j) + '</small>' + (so.x ? '<br><small>' + num(so.x) + ' expired</small>' : '') : no('—'); }));
-    if (L.some(function (p) { return inspOf(p); })) row('Inspection results approved', 'City of Los Angeles', cell(function (p) { var i = inspOf(p); return i ? '<b>' + i.pct + '%</b> <small>' + num(i.ok) + ' of ' + num(i.n) + '</small>' : no('—'); }));
+    if (L.some(function (p) { return signoff(fPer(p)); })) row('Signed off by inspectors', 'Permits two or more years old', cell(function (p) { var so = signoff(fPer(p)); return so ? '<b>' + so.pct + '%</b> <small>' + num(so.d) + ' of ' + num(so.j) + '</small>' + (so.x ? '<br><small>' + num(so.x) + ' expired</small>' : '') : no('—'); }));
+    if (L.some(function (p) { return inspOf(p); })) row('Inspection results approved', 'Typical differs by area', cell(function (p) { var i = inspOf(p); return i ? '<b>' + i.pct + '%</b> <small>' + num(i.ok) + ' of ' + num(i.n) + '</small><br><small>' + esc(i.where) + ', typical ' + i.typ[0] + ' to ' + i.typ[1] + '%</small>' : no('—'); }));
     if (L.some(function (p) { return solarOf(p); })) row('Solar systems connected', 'Statewide', cell(function (p) { var x = solarOf(p); return x ? num(x.n) + (+x.recent ? '<small>' + num(x.recent) + ' in the last 3 years</small>' : '') : no('—'); }));
     row('Most common work', '', cell(function (p) {
       var F = fPer(p); if (!F) return no('—');
@@ -3560,7 +3580,7 @@ function drawCompare() {
       return k.length ? '<span class="sbs-ls">' + k.map(function (x) { return esc(kindName(x)) + ' <small>' + num(F.kinds[x]) + '</small>'; }).join('<br>') + '</span>' : no('Not listed');
     }));
     row('Records from', '', cell(function (p) { var F = fPer(p); return F ? esc(srcNames(F.src).join(', ') || 'Public records') : no('—'); }));
-    extra = '<div class="sx"><p class="muted">We have permit records for the City of Los Angeles, San Francisco, San Diego County and Marin County so far. Permits show permitted work only: many small repairs don\'t need one, and a contractor who works elsewhere may have none here. That\'s why no permits counts as the middle of the score, not zero.</p></div>';
+    extra = '<div class="sx"><p class="muted">We have permit records for the City of Los Angeles, San Francisco, San Diego County and Marin County so far. Permits show permitted work only: many small repairs don\'t need one, and a contractor who works elsewhere may have none here. That\'s why no permits counts as the middle of the score, not zero.' + (L.some(hasMarin) ? ' ' + ODBL : '') + '</p></div>';
   } else {
     sub = 'What homeowners say here, how far away they are and how to reach them.';
     L.forEach(function (p) { if (p.kind === 'l' && !p.wait) loadGoogle(p.id); });
