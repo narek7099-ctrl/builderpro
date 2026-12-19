@@ -10,7 +10,9 @@
  *      Other records go to public.pro_extra the same way: node tools/permit-put.cjs x:insp out-insp.ndjson,
  *      x:insp_sdc out-insp-sdc.ndjson, x:insp_marin out-insp-marin.ndjson
  *      (rows are { lic, ...facts }; tools/permit-inspections.py writes them), and x:act out-activity.ndjson
- *      (tools/permit-activity.py). The state board's revoked-license rows { lic, name, on, src } go to
+ *      (tools/permit-activity.py), or x:act out-activity2.ndjson once tools/permit-jobs.py has added the
+ *      kinds of jobs, job sizes and latest permit date to the same rows (an upload replaces the whole row,
+ *      so always send the fuller file). The state board's revoked-license rows { lic, name, on, src } go to
  *      public.pro_revoked: node tools/permit-put.cjs r:revoked out-revoked.ndjson
  *   4. Disarm: set that ai_config value back to ''.
  */
