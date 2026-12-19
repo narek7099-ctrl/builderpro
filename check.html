@@ -1337,7 +1337,6 @@ html.lenis,html.lenis body{height:auto}
 @media (min-width:1181px){
   .row.lr .ra-s a.ib.call{display:none}   /* a phone link is no use on a desk; their number is on their page */
 }
-@media (min-width:1181px) and (max-width:1559px){.rst-c{display:none}}
 @media (max-width:1180px){
   /* stacked: who and where, the facts in a strip, then the actions as one bar */
   .row.lr{grid-template-columns:minmax(0,1fr);gap:0;padding:16px 16px 0;align-items:stretch}
@@ -1379,6 +1378,133 @@ html.lenis,html.lenis body{height:auto}
   .rseg .tab,.rbar .tab.tools,.rbar .tab.mkb{height:38px;padding:0 15px;font-size:14px}
   .rh h1,.rh h2{font-size:26px}
   .row.lr .nm{font-size:16.5px}
+}
+/* ---------- listing rows, 2026-12-19 (owner: "make the listing rows look better for the map ... less vibe coded
+   more like the contractor website"). The same panel recipe as the contractors site: a soft white panel with a
+   white rim, tight gaps, one accent. Name, what and where, then what the state confirms; the two numbers in
+   ruled columns; Save and Compare as real controls. ---------- */
+.list{gap:8px}
+.row.lr{border-radius:16px;background:linear-gradient(180deg,#fff,rgba(255,255,255,.9));border:1px solid #fff;box-shadow:0 1px 2px rgba(21,24,28,.04),0 14px 30px -26px rgba(14,60,48,.42);transition:border-color .25s,box-shadow .35s var(--glide),background .25s}
+.row.lr::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;background:var(--em);transform:scaleY(0);transition:transform .35s var(--glide)}
+.row.lr.hl::before{transform:none}
+.row.lr.hl{border-color:rgba(11,138,105,.32);background:linear-gradient(180deg,#fff,#F2FAF6);box-shadow:0 1px 2px rgba(21,24,28,.04),0 18px 36px -24px rgba(14,60,48,.5)}
+@media (hover:hover){
+  .row.lr:hover{transform:none;border-color:rgba(11,138,105,.24);box-shadow:0 1px 2px rgba(21,24,28,.04),0 18px 36px -24px rgba(14,60,48,.5)}
+  .row.lr.go:hover::before{transform:none}
+  .row.lr.go:hover .nm::after{opacity:1;transform:none}
+}
+.row.lr .nm{font-size:17.5px;line-height:1.2;letter-spacing:-.024em}
+.row.lr.go .nm::after{content:"arrow_forward";display:inline-block;margin-left:6px;font-family:'Material Symbols Rounded';font-weight:500;font-size:17px;line-height:1;letter-spacing:0;vertical-align:-3px;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';color:var(--em);opacity:0;transform:translateX(-5px);transition:opacity .25s,transform .35s var(--glide)}
+.row.lr .nm:focus-visible{outline:2px solid rgba(11,138,105,.5);outline-offset:3px;border-radius:4px}
+.row.lr .m{margin-top:5px;font-size:14px;line-height:1.35;color:var(--mut);gap:3px 6px}
+.rb .m .mi.z{display:inline-flex;align-items:center;height:21px;margin-left:3px;padding:0 9px;border-radius:999px;background:var(--mint-s);color:#075E48;font-size:12px;font-weight:600;letter-spacing:.005em;white-space:nowrap}
+.rst-n b{font-size:18px;letter-spacing:-.03em}
+.rst-n span{margin-top:3px;font-size:12.5px}
+.rst-c li{font-size:13px;color:var(--ink2)}
+.rst-c .ms{font-size:15px}
+.row.lr .cmpk .ms{font-variation-settings:'wght' 500}
+.count .vfy{display:inline-flex;align-items:center;gap:5px;vertical-align:bottom}
+.count .vfy .ms{font-size:16px;color:var(--em)}
+@media (min-width:1181px){
+  /* the row is a grid: the facts strip dissolves into it so the checks can sit under the name as a third line
+     while the two numbers stay in their columns on the right */
+  .row.lr{grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-rows:auto auto;gap:0;align-items:center;padding:15px 12px 15px 20px}
+  .row.lr .rb{grid-column:1;grid-row:1;padding-right:18px}
+  .fx.rst{display:contents}
+  .rst-c{display:flex;flex-wrap:wrap;gap:3px 14px;grid-column:1;grid-row:2;width:auto;min-height:0;margin:9px 0 0;padding:0 18px 0 0;border:0}
+  .rst-c:empty{display:none}
+  .rst-n{grid-row:1/3;width:92px;padding:3px 0 3px 16px}
+  .rst-n.e{border-left-color:transparent}
+  .rst-n:nth-child(1){grid-column:2}
+  .rst-n:nth-child(2){grid-column:3}
+  .fx.rst .pl{grid-column:2/4;grid-row:1/3;margin:0 14px}
+  .row.lr .ra{grid-column:4;grid-row:1/3;gap:6px;padding-left:10px}
+  .ra-s{gap:6px}
+  .row.lr .ra .ib{width:36px;height:36px;border-radius:50%;color:var(--mut2)}
+  .row.lr .ra .ib:hover{background:var(--mint-s);color:#075E48}
+  .row.lr .ra .ib.on{color:var(--em)}
+  .row.lr .cmpk{height:34px;padding:0 13px 0 9px;gap:4px;border:1px solid rgba(21,24,28,.11);background:#fff;font-size:13px;font-weight:600;color:var(--ink2);transition:border-color .2s,background .2s,color .2s}
+  .row.lr .cmpk .ms{font-size:17px;color:var(--mut)}
+  .row.lr .cmpk:hover{background:#fff;border-color:rgba(11,138,105,.45);color:#075E48}
+  .row.lr .cmpk:hover .ms{color:var(--em)}
+  .row.lr .cmpk.on{background:var(--mint-s);border-color:rgba(11,138,105,.4);color:#075E48}
+  .row.lr .cmpk.on .ms{color:var(--em)}
+}
+@media (min-width:1181px) and (max-width:1339px){
+  /* the narrowest list column beside the map: slimmer number columns and an icon-only Save */
+  .rst-n{width:84px;padding-left:13px}
+  .row.lr{padding-left:18px}
+}
+@media (max-width:1180px){
+  .list{gap:10px}
+  .row.lr{border-radius:18px}
+  .row.lr::before{display:none}
+  .row.lr .cmpk .ms{font-size:19px}
+}
+/* ---------- the look pass, 2026-12-19 (same owner note): the panel recipe from the contractors site, used
+   for the search header and "How it works"; light map labels; small fixes ---------- */
+.row.lr.go .nm::after{width:0;margin-left:0;text-indent:6px;overflow:visible}   /* takes no room: a long name never wraps for it */
+.rst-n.e{border-left-color:transparent}
+.count .vfy{display:inline}
+/* search header */
+.rh-tag{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:13.5px;font-weight:560;letter-spacing:-.005em;color:var(--ink2)}
+.rh-ti{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:linear-gradient(180deg,#12B487,#0B8A69);box-shadow:0 6px 14px -8px rgba(11,138,105,.9),inset 0 1px 0 rgba(255,255,255,.3)}
+.rh-ti .ms{font-size:16px;color:#fff;font-variation-settings:'FILL' 1}
+@media (min-width:981px){
+  .rh{position:relative;align-items:flex-end;margin:14px 0 10px;padding:20px 20px 20px 22px;border-radius:20px;border:1px solid #fff;overflow:hidden;
+    background:radial-gradient(120% 140% at 0% 0%,rgba(214,243,232,.75),transparent 46%),radial-gradient(90% 120% at 100% 100%,rgba(226,240,246,.7),transparent 52%),linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.72));
+    box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(21,24,28,.03),0 22px 44px -36px rgba(14,60,48,.5)}
+  .hline+.rh{margin-top:12px}
+  .rh h1,.rh h2{font-size:clamp(30px,2.5vw,38px);letter-spacing:-.045em;line-height:1.02}
+  .rh .count{margin-top:10px}
+  .res-m{border-radius:20px;border:1px solid #fff;box-shadow:0 1px 2px rgba(21,24,28,.03),0 22px 44px -36px rgba(14,60,48,.5)}
+  .tools-row{margin-bottom:10px}
+}
+.rh .hline{margin:0 0 12px;font-size:14.5px;font-weight:400;letter-spacing:0}
+@media (max-width:980px){
+  .rh-tag:not(.hline){display:none}   /* a phone keeps the header to the headline and the count */
+  .rh .hline{align-items:flex-start;margin-bottom:10px}
+  .rh .hline .rh-ti{width:24px;height:24px;border-radius:8px;margin-top:-2px}
+  .rh .hline .rh-ti .ms{font-size:14px}
+}
+/* how it works: three numbered panels */
+.steps{gap:8px;margin-top:14px}
+.steps::before{display:none}
+.steps li{padding:18px 18px 20px;border-radius:16px;border:1px solid #fff;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.74));box-shadow:0 1px 2px rgba(21,24,28,.03),0 16px 32px -28px rgba(14,60,48,.42)}
+.steps .sn{display:block;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;font:600 12px/1 var(--disp);letter-spacing:.08em;color:var(--em)}
+.steps li>.ms{position:absolute;top:14px;right:14px;left:auto;font-size:20px;color:var(--mut2)}
+.steps h3{margin:22px 0 6px;font-size:17px;letter-spacing:-.025em}
+.steps p{font-size:14px;line-height:1.5;max-width:none}
+@media (max-width:980px){
+  .steps{gap:8px}
+  .steps li{padding:16px 16px 18px}
+  .steps li:not(:last-child)::before{display:none}
+  .steps .sn{position:static}
+  .steps li>.ms{display:block}
+  .steps h3{margin-top:16px}
+}
+/* "What the check shows": one panel ruled into four cells, not a pile of little cards */
+.shw{gap:0;border-radius:20px;border:1px solid #fff;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.76));box-shadow:0 1px 2px rgba(21,24,28,.03),0 18px 36px -30px rgba(14,60,48,.42);overflow:hidden}
+.shw>div{padding:22px 20px 24px;border:0;border-radius:0;background:none;box-shadow:-1px -1px 0 rgba(21,24,28,.07)}
+.shw .ms{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--mint-s);font-size:20px;color:var(--em)}
+.shw h3{margin:14px 0 5px}
+@media (max-width:640px){.shw>div{padding:16px 16px 18px}}
+/* the map's hover label: light, like everything else */
+.pin.pb .gl,.pin.pd .gl{background:rgba(255,255,255,.97);color:var(--ink0);border:1px solid rgba(11,138,105,.28);box-shadow:0 10px 24px -12px rgba(14,60,48,.55)}
+.pin.pb .gl small,.pin.pd .gl small{color:var(--mut)}
+/* a toast sits above the compare bar, not on it */
+body.cmpon .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
+/* the narrowest desktop list beside the map: Compare keeps its place as a round button */
+@media (min-width:1181px) and (max-width:1339px){
+  .row.lr .cmpk{width:34px;padding:0;justify-content:center;font-size:0;gap:0}
+  .row.lr .cmpk .ms{font-size:18px}
+}
+/* 320px phones: the top bar fits, and a row's checks drop under its numbers */
+@media (max-width:359px){
+  .fx.rst{flex-wrap:wrap;row-gap:10px}
+  .rst-c{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:3px 14px;min-height:0}
+  .top-r .tl.fc{display:none}   /* "For contractors" stays in the footer */
+  .mbar{gap:8px}.mbar .btn.sm{padding:0 12px}
 }
 /* the report's date line, and the report on paper */
 .rstamp{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--mut)}
@@ -1468,6 +1594,17 @@ html.lenis,html.lenis body{height:auto}
 .run-l li.r-on .run-d i{opacity:1;animation:spin .7s linear infinite}
 .run-l li.r-done .run-d{background:var(--em);border-color:var(--em)}
 .run-l li.r-done .run-d .ms{opacity:1;transform:none;transition:opacity .2s,transform .32s cubic-bezier(.2,1.7,.4,1)}
+.run-go{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:10px 0 2px;padding:12px 12px 12px 18px;border-radius:18px;background:linear-gradient(135deg,#E3F5EC,#EEF8F3);border:1px solid rgba(11,138,105,.16);animation:runGo .5s cubic-bezier(.2,.8,.2,1) both}
+.run-go[hidden]{display:none}
+@keyframes runGo{from{opacity:0;transform:translateY(8px)}}
+.run-gn{flex:1;min-width:0;margin:0;font-size:14px;line-height:1.35;font-weight:560;color:#075E48}
+.run-btn{all:unset;box-sizing:border-box;flex:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px 0 22px;border-radius:999px;font-family:var(--disp);font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:#fff;background:linear-gradient(180deg,#12B487,#0B8A69);box-shadow:0 12px 24px -12px rgba(11,138,105,.85),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.run-btn .ms{font-size:19px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.run-btn:hover{transform:translateY(-1px);box-shadow:0 16px 28px -12px rgba(11,138,105,.9),inset 0 1px 0 rgba(255,255,255,.28)}
+.run-btn:hover .ms{transform:translateX(3px)}
+.run-btn:active{transform:scale(.98)}
+.run-btn:focus-visible{outline:2px solid rgba(11,138,105,.42);outline-offset:3px}
+@media (max-width:480px){.run-go{flex-direction:column;align-items:stretch;gap:10px;padding:14px}.run-gn{text-align:center}.run-btn{width:100%}}
 .run-f{display:flex;align-items:center;gap:7px;margin:10px 0 0;padding-top:12px;border-top:1px solid rgba(21,24,28,.07);font-size:12.5px;color:var(--mut)}
 .run-f .ms{font-size:16px;color:var(--mut2)}
 /* permit sign-off: one bar (signed off / expired / open) and its key */
@@ -2189,7 +2326,7 @@ function drawTop() {
   /* no Sign up button: nobody needs an account here (log in is only for people who made one) */
   var right = '<button type="button" class="tl ai" onclick="BPM.match()" aria-label="AI match: find the best pro for your job"><span class="ms">auto_awesome</span><span class="hide-m">AI match</span></button>'
     + (S.view === 'check' && !S.id ? '<a class="tl hide-m" href="/" onclick="return BPM.home(event)"><span class="ms">map</span>Find a pro</a>' : '<a class="tl hide-m ck" href="/check.html" onclick="return BPM.goCheck(event)" aria-label="Check a contractor"><span class="ms">verified_user</span><span class="tx">Check a contractor</span></a>')
-    + '<a class="tl' + (mid ? ' hide-m hide-t' : '') + '" href="/contractors.html" data-t="pro_cta">For contractors</a>'
+    + '<a class="tl fc' + (mid ? ' hide-m hide-t' : '') + '" href="/contractors.html" data-t="pro_cta">For contractors</a>'
     + (S.saved.length ? '<button type="button" class="tl saved-n" onclick="BPM.saved()" aria-label="Saved pros (' + S.saved.length + ')"><span class="ms">favorite</span><span class="hide-m">Saved</span><i>' + S.saved.length + '</i></button>' : '');
   if (S.session) right += '<button type="button" class="av" onclick="BPM.menu(event)" aria-haspopup="menu" aria-expanded="' + !!S.menu + '" aria-label="Your account">' + esc(initials(meta().full_name || (S.session.user.email || '?'))) + '</button>';
   else right += '<button type="button" class="tl" onclick="BPM.auth(\'in\')" aria-label="Log in"><span class="ms su-i" style="display:inline-block">person</span><span class="hide-m">Log in</span></button>';
@@ -2336,6 +2473,10 @@ function homeHead() {
      show results to encourage immediate action": no hero and no job tiles, one line and then the list */
   return '<p class="hline" id="heroH"><span class="ms">verified_user</span><span><b>Find a contractor you can trust.</b> Every license is checked with the state.</span></p>';
 }
+/* the same line as the caption of the list's header panel, once there are results to head */
+function homeTag() {
+  return '<p class="hline rh-tag" id="heroH"><span class="rh-ti" aria-hidden="true"><span class="ms">verified_user</span></span><span><b>Find a contractor you can trust.</b> Every license is checked with the state.</span></p>';
+}
 function checkHead() {
   var en = !S.heroShown && !CALM ? ' enter' : ''; S.heroShown = true;
   return '<section class="hero chk' + en + '" id="check" aria-labelledby="heroH">'
@@ -2365,7 +2506,7 @@ function homeFoot() {
     ['call', 'Call or get quotes', 'Call a pro yourself, or ask us for quotes from up to 3 licensed pros. Your number is never sold.']];
   var vs = [['Make an account first', 'Never', 'Usually'], ['Your number sold to several contractors', 'Never', 'Often'], ['License, workers\' comp and bond shown', 'For every pro', 'Rarely'], ['Call the contractor directly', 'Yes', 'Through the site']];
   return checkPromo()
-    + '<section class="hsec how"><h2>How it works</h2><ol class="steps">' + steps.map(function (x, i) { return '<li><span class="sn">' + (i + 1) + '</span><span class="ms">' + x[0] + '</span><h3>' + x[1] + '</h3><p>' + x[2] + '</p></li>'; }).join('') + '</ol></section>'
+    + '<section class="hsec how"><h2>How it works</h2><ol class="steps">' + steps.map(function (x, i) { return '<li><span class="sn">0' + (i + 1) + '</span><span class="ms" aria-hidden="true">' + x[0] + '</span><h3>' + x[1] + '</h3><p>' + x[2] + '</p></li>'; }).join('') + '</ol></section>'
     + '<section class="hsec"><h2>Not another lead site</h2><div class="vs" role="table" aria-label="BuilderPro compared with lead-selling sites"><div class="vs-r vs-h" role="row"><span role="columnheader"></span><span role="columnheader" class="us">BuilderPro</span><span role="columnheader">Lead-selling sites</span></div>'
     + vs.map(function (r) { return '<div class="vs-r" role="row"><span role="rowheader">' + r[0] + '</span><span role="cell" class="us"><span class="ms">check</span>' + r[1] + '</span><span role="cell" class="them">' + r[2] + '</span></div>'; }).join('') + '</div></section>'
     + '<section class="hsec">' + quoteCta('') + '</section>'
@@ -2389,7 +2530,7 @@ function checkFoot() {
     + '<section class="hsec"><h2>What the check shows</h2><div class="shw">' + shows.map(function (x) { return '<div><span class="ms">' + x[0] + '</span><h3>' + x[1] + '</h3><p>' + x[2] + '</p></div>'; }).join('') + '</div>'
     + '<p class="src">From the California Contractors State License Board, city and county permit and inspection records (City of Los Angeles, San Francisco, San Diego County and Marin County), and the state Labor Commissioner. Marin County permit data is used under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>.</p></section>'
     + '<section class="hsec">' + quoteCta('') + '</section>'
-    + '<section class="hsec how"><h2>How it works</h2><ol class="steps">' + steps.map(function (x, i) { return '<li><span class="sn">' + (i + 1) + '</span><span class="ms">' + x[0] + '</span><h3>' + x[1] + '</h3><p>' + x[2] + '</p></li>'; }).join('') + '</ol></section>'
+    + '<section class="hsec how"><h2>How it works</h2><ol class="steps">' + steps.map(function (x, i) { return '<li><span class="sn">0' + (i + 1) + '</span><span class="ms" aria-hidden="true">' + x[0] + '</span><h3>' + x[1] + '</h3><p>' + x[2] + '</p></li>'; }).join('') + '</ol></section>'
     + '<section class="hsec"><h2>Not another lead site</h2><div class="vs" role="table" aria-label="BuilderPro compared with lead-selling sites"><div class="vs-r vs-h" role="row"><span role="columnheader"></span><span role="columnheader" class="us">BuilderPro</span><span role="columnheader">Lead-selling sites</span></div>'
     + vs.map(function (r) { return '<div class="vs-r" role="row"><span role="rowheader">' + r[0] + '</span><span role="cell" class="us"><span class="ms">check</span>' + r[1] + '</span><span role="cell" class="them">' + r[2] + '</span></div>'; }).join('') + '</div></section>'
     + '<section class="hsec"><div class="duo">'
@@ -2621,14 +2762,15 @@ function loadReport(id) {
 var RUN = {};
 var RUN_STEPS = [['State license record', 'Status, expiration and the work it covers'], ['Discipline and revoked lists', 'The state board\'s file and its monthly lists'], ['Workers\' comp and bond', 'What\'s on file with the state'], ['Permit records', 'City and county permits under this license'], ['Inspections and sign-off', 'How their work did with inspectors'], ['Working out the score', 'And anything worth asking before you sign']];
 /* the card both loading screens share: the report's and the comparison's */
-function runCard(key, crumb, ic, eb, h1, sub, subId, steps) {
+function runCard(key, crumb, ic, eb, h1, sub, subId, steps, go) {
   return '<div class="wrap pf run" id="run" data-id="' + esc(key) + '">' + crumb
     + '<div class="run-c" role="status" aria-live="polite"><div class="run-top"><div class="run-ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="run-rt" cx="40" cy="40" r="35"/><circle class="run-rv" cx="40" cy="40" r="35" pathLength="100"/></svg>'
     + '<span class="run-ic"><i></i><span class="ms" aria-hidden="true">' + ic + '</span></span></div>'
     + '<div class="run-h"><p class="eyebrow"><span class="run-eb">' + eb + '</span><span class="run-pct" aria-hidden="true">0%</span></p><h1>' + h1 + '</h1>'
     + '<p class="run-s"' + (subId ? ' id="' + subId + '"' : '') + '>' + sub + '</p></div></div><ul class="run-l">'
     + steps.map(function (x) { return '<li><span class="run-d" aria-hidden="true"><i></i><span class="ms">check</span></span><div><b>' + x[0] + '</b><span data-s="' + esc(x[1]) + '">' + x[1] + '</span></div></li>'; }).join('')
-    + '</ul><p class="run-f"><span class="ms" aria-hidden="true">lock</span>Public records only. Nobody can pay to change a report.</p></div></div>';
+    + '</ul><div class="run-go" hidden><p class="run-gn"></p><button type="button" class="run-btn" onclick="BPM.runGo()">' + (go || 'See report') + '<span class="ms" aria-hidden="true">arrow_forward</span></button></div>'
+    + '<p class="run-f"><span class="ms" aria-hidden="true">lock</span>Public records only. Nobody can pay to change a report.</p></div></div>';
 }
 /* what a step found, in the report's own words: [text, 1 when it's something to ask about]. Null leaves the
    step's plain line in place (nothing loaded yet, or nothing to say). */
@@ -2679,10 +2821,49 @@ function runPaint(id) {
   if (r.n >= N && !el.querySelector('.run-c.fin')) {
     var card = el.querySelector('.run-c'), ic = el.querySelector('.run-ic .ms'), eb = el.querySelector('.run-eb');
     if (card) card.classList.add('fin'); if (ic) ic.textContent = 'check'; if (eb) eb.textContent = r.done || 'Report ready';
+    var go = el.querySelector('.run-go'), gn = el.querySelector('.run-gn'), gb = el.querySelector('.run-btn');
+    if (go) {
+      if (gn) gn.textContent = runNote(id, r, el);
+      go.hidden = false;
+      /* on a short phone screen the button can land below the fold: bring it into view, and let Enter open it */
+      setTimeout(function () {
+        if (!gb || !gb.isConnected) return;
+        try { gb.focus({ preventScroll: true, focusVisible: false }); } catch (e) {}
+        try { var b = gb.getBoundingClientRect(); if (b.bottom > window.innerHeight - 12) gb.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+      }, 420);
+    }
   }
   var rep = REP[id], h = el.querySelector('h1');
   if (!r.cmp && rep && rep.name && h && h.textContent !== rep.name) { h.textContent = rep.name; var sub = el.querySelector('.run-s'); if (sub) sub.textContent = 'License #' + id.slice(3) + ' · California public records'; }
 }
+/* the line beside the button: how many steps ran and, on a report, how many came back with something to ask */
+function runNote(id, r, el) {
+  var N = r.N || 0, w = el.querySelectorAll('.run-l span.got.w').length, n = N + ' of ' + N;
+  if (r.cmp) return n + ' steps done';
+  var rp = REP[id];
+  if (rp && rp.rvOff) return 'This license is revoked. The report has the details.';
+  return n + ' checks done' + (w ? ' · ' + w + (w === 1 ? ' thing' : ' things') + ' to ask about' : '');
+}
+/* "See report": the loading card steps aside and the report (or the comparison) comes in */
+BPM.runGo = function () {
+  var el = $('run'), key = el && el.getAttribute('data-id'), r = key && RUN[key];
+  if (!r || !r.ready || r.fin || r.going) return;
+  r.going = true;
+  var c = el.querySelector('.run-c'); if (c) c.classList.add('out');
+  setTimeout(function () {
+    r.going = false;
+    if (r.cmp) {
+      if (S.view !== 'compare' || S.id || cmpKey() !== key) { delete RUN[key]; return; }
+      r.fin = true; S.reveal = key;
+      /* the check has run for each of them, so their own reports open without running it again */
+      S.cids.forEach(function (id) { if (cmpIsCa(id) && REP[id] && !REP[id].loading) RUN[id] = { fin: true }; });
+      drawCompare();
+    } else {
+      if (S.id !== key || !S.rep) { delete RUN[key]; return; }
+      r.fin = true; S.reveal = key; drawProfile();
+    }
+  }, 230);
+};
 /* the percentage counts up to where the ring is going */
 function runPct(el, to) {
   if (!el) return; var from = parseInt(el.textContent, 10) || 0;
@@ -2697,7 +2878,7 @@ function runPct(el, to) {
   requestAnimationFrame(step);
 }
 function runTick(id) {
-  var r = RUN[id]; if (!r || r.fin) return;
+  var r = RUN[id]; if (!r || r.fin || r.ready) return;
   if (S.id !== id || !S.rep) { delete RUN[id]; return; }   /* left mid-check: it plays again next time */
   var rep = REP[id], ready = rep && !rep.loading, rv = RV[id] && !RV[id].loading, late = Date.now() - r.t0 > 6500, adv = false, N = r.N;
   if (ready && rep.err) { r.fin = true; drawProfile(); return; }
@@ -2706,10 +2887,7 @@ function runTick(id) {
   if (r.n < N - 1) { if (ready) { r.n++; adv = true; } } else if (ready && (rv || late)) r.n = N;
   runPaint(id);
   if (r.n < N) { setTimeout(function () { runTick(id); }, adv ? (r.n === N - 1 ? 460 : 350) : 150); return; }
-  setTimeout(function () {
-    var c = document.querySelector('#run .run-c'); if (c) c.classList.add('out');
-    setTimeout(function () { if (S.id !== id || !S.rep) { delete RUN[id]; return; } r.fin = true; S.reveal = id; drawProfile(); }, 230);
-  }, 520);
+  r.ready = true;   /* every step is ticked: the card now waits on its "See report" button (BPM.runGo) */
 }
 /* what the public record says, one line each. ok: fine. ask: worth a question before signing. stop: sort this out
    first. note: for information. Only facts from the state's list and permit records, each with where it comes from. */
@@ -3681,7 +3859,7 @@ function rateLine(p) {
 function card(p, i) {
   var id = qid(p.id), tel = String(p.phone || '').replace(/[^\d+]/g, ''), m = p.kind === 'm', mt = miTxt(p);
   var rate = p.rating && p.count ? '<span class="rt"><span class="ms">star</span><b>' + p.rating.toFixed(1) + '</b><i>(' + p.count + ')</i></span>' : '';
-  var where = '<div class="m"><span>' + esc(String(p.trade).split(' · ')[0]) + '</span>' + (p.city ? '<span class="d">·</span><span>' + esc(title(p.city)) + '</span>' : '') + (mt ? '<span class="d">·</span><span class="mi">' + mt + '</span>' : '') + '</div>';
+  var where = '<div class="m"><span>' + esc(String(p.trade).split(' · ')[0]) + '</span>' + (p.city ? '<span class="d">·</span><span>' + esc(title(p.city)) + '</span>' : '') + (mt ? (/^In your/.test(mt) ? '<span class="mi z">' + mt + '</span>' : '<span class="d">·</span><span class="mi">' + mt + '</span>') : '') + '</div>';
   /* the facts sit in columns that line up from row to row (2026-12-19): years licensed, permits on homes, then
      the two things the state confirms. An empty column keeps its place on wide screens so the rest stay in line. */
   var F = p.facts && +p.facts.permits ? p.facts : null;
@@ -3731,26 +3909,32 @@ S.cmp = [];
 var inCmp = function (id) { return S.cmp.some(function (x) { return x.id === id; }); };
 function cmpBtn(p) {
   var on = inCmp(p.id);
-  return '<button type="button" class="cmpk' + (on ? ' on' : '') + '" data-id="' + esc(p.id) + '" aria-pressed="' + on + '" onclick="BPM.cmp(\'' + qid(p.id) + '\')"><span class="ms">' + (on ? 'check_box' : 'check_box_outline_blank') + '</span>Compare</button>';
+  return '<button type="button" class="cmpk' + (on ? ' on' : '') + '" data-id="' + esc(p.id) + '" aria-pressed="' + on + '" onclick="BPM.cmp(\'' + qid(p.id) + '\')"><span class="ms">' + (on ? 'check' : 'add') + '</span>Compare</button>';
 }
 BPM.cmp = function (id) {
   var p = findPro(id); if (!p) return;
   if (inCmp(id)) S.cmp = S.cmp.filter(function (x) { return x.id !== id; });
   else { S.cmp.push(p); if (S.cmp.length > 3) S.cmp.shift(); }
-  document.querySelectorAll('.cmpk').forEach(function (b) { var on = inCmp(b.getAttribute('data-id')); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.firstChild.textContent = on ? 'check_box' : 'check_box_outline_blank'; });
+  document.querySelectorAll('.cmpk').forEach(function (b) { var on = inCmp(b.getAttribute('data-id')); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.firstChild.textContent = on ? 'check' : 'add'; });
   drawTray();
 };
-BPM.cmpClear = function () { S.cmp = []; BPM.cmp(''); drawTray(); document.querySelectorAll('.cmpk.on').forEach(function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', false); b.firstChild.textContent = 'check_box_outline_blank'; }); };
+BPM.cmpClear = function () { S.cmp = []; BPM.cmp(''); drawTray(); document.querySelectorAll('.cmpk.on').forEach(function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', false); b.firstChild.textContent = 'add'; }); };
 function drawTray() {
   var t = $('cmpTray'), n = S.cmp.length, show = n && S.view === 'results' && !S.id;
   document.body.classList.toggle('cmpon', !!show);
-  if (!show) { if (t) t.remove(); return; }
+  if (!show) { if (t) t.remove(); toastUp(); return; }
   if (!t) { t = document.createElement('div'); t.id = 'cmpTray'; t.className = 'tray'; t.setAttribute('role', 'region'); t.setAttribute('aria-label', 'Compare'); document.body.appendChild(t); }
   /* 2026-12-17, owner: "without the picture frames ... and no black": a light bar with a count and the names */
   t.innerHTML = '<div class="tray-in"><span class="tray-n" aria-hidden="true">' + n + '</span>'
     + '<div class="tray-t"><b>' + (n === 1 ? 'Pick 1 or 2 more to compare' : 'Compare ' + n + ' pros') + '</b><span>' + S.cmp.map(function (p) { return esc(p.name); }).join(', ') + '</span></div>'
     + '<button type="button" class="btn mint sm"' + (n < 2 ? ' disabled' : '') + ' onclick="BPM.cmpOpen()">Compare</button>'
     + '<button type="button" class="tray-x" onclick="BPM.cmpClear()" aria-label="Clear compare"><span class="ms">close</span></button></div>';
+  toastUp();
+}
+/* a toast sits above the compare bar when it's up, whatever height the bar has wrapped to */
+function toastUp() {
+  var d = document.querySelector('.toast'), tr = $('cmpTray'); if (!d) return;
+  d.style.bottom = tr && tr.offsetHeight ? 'calc(' + (tr.offsetHeight + 26) + 'px + env(safe-area-inset-bottom))' : '';
 }
 /* ---------- the comparison report (2026-12-17, owner: "make the compare like more pages, detailed reports").
    Comparing is a report of its own with an address that can be shared: /?view=compare&ids=a,b,c, and a page
@@ -3809,7 +3993,7 @@ function cmpGate(key, L) {
   var cur = $('run');
   if (!cur || cur.getAttribute('data-id') !== key) {
     var names = L.map(function (p) { return p.name; }).filter(Boolean);
-    $('main').innerHTML = runCard(key, cmpCrumb(), 'compare_arrows', 'Building the comparison', S.cids.length + ' contractors, side by side', names.length ? esc(names.join(' · ')) : 'California public records', 'cmpRunS', CP_STEPS);
+    $('main').innerHTML = runCard(key, cmpCrumb(), 'compare_arrows', 'Building the comparison', S.cids.length + ' contractors, side by side', names.length ? esc(names.join(' · ')) : 'California public records', 'cmpRunS', CP_STEPS, 'See comparison');
     drawTray();
   } else {
     var s = $('cmpRunS'), nm = L.map(function (p) { return p.name; }).filter(Boolean).join(' · ');
@@ -3819,22 +4003,13 @@ function cmpGate(key, L) {
   return true;
 }
 function cmpTick(key) {
-  var r = RUN[key]; if (!r || r.fin) return;
+  var r = RUN[key]; if (!r || r.fin || r.ready) return;
   if (S.view !== 'compare' || S.id || cmpKey() !== key) { delete RUN[key]; return; }   /* left mid-way: it plays again next time */
   var ready = cmpReady(), late = Date.now() - r.t0 > 6000, adv = false;
   if (r.n < 3) { r.n++; adv = true; } else if (ready || late) r.n = 4;
   runPaint(key);
   if (r.n < 4) { setTimeout(function () { cmpTick(key); }, adv ? 520 : 160); return; }
-  setTimeout(function () {
-    var c = document.querySelector('#run .run-c'); if (c) c.classList.add('out');
-    setTimeout(function () {
-      if (S.view !== 'compare' || S.id || cmpKey() !== key) { delete RUN[key]; return; }
-      r.fin = true; S.reveal = key;
-      /* the check has run for each of them, so their own reports open without running it again */
-      S.cids.forEach(function (id) { if (cmpIsCa(id) && REP[id] && !REP[id].loading) RUN[id] = { fin: true }; });
-      drawCompare();
-    }, 230);
-  }, 400);
+  r.ready = true;   /* waits on "See comparison" (BPM.runGo) */
 }
 function cmpCrumb() {
   var f = CP.from;
@@ -4072,8 +4247,9 @@ function resHead(all, what, n) {
     : byName ? '<h1>Results for “' + esc(S.q) + '”</h1>'
     : '<h1>' + esc(S.qt ? title(S.qt) + ' pros' : /\b(pros?|contractors?|services?)$/i.test(what) ? title(what) : /^(roofers?|plumbers?|electricians?|painters?|landscapers?|remodelers?)$/i.test(what) ? title(tradeIn(what.toLowerCase()) || what) + ' pros' : title(what) + ' pros') + ' near ' + esc(title(S.near)) + '</h1>';
   var sub = '<p class="count">' + n + (byName ? (n === 1 ? ' result' : ' results') : n === 1 ? ' pro' : ' pros') + (S.qt && !S.home ? ' for “' + esc(what.toLowerCase()) + '”' : '')
-    + (S.home ? ' <span class="d">·</span> <button type="button" class="linkb" onclick="BPM.where()">' + (S.nearGuess ? 'Use your ZIP' : 'Change area') + '</button>' : byName ? ' <span class="d">·</span> closest to ' + esc(title(S.near)) + ' first' : ' <span class="d">·</span> licenses checked with the state') + '</p>';
-  return '<div class="rh"><div class="rh-tx">' + h + sub + '</div>'
+    + (S.home ? ' <span class="d">·</span> <button type="button" class="linkb" onclick="BPM.where()">' + (S.nearGuess ? 'Use your ZIP' : 'Change area') + '</button>' : byName ? ' <span class="d">·</span> closest to ' + esc(title(S.near)) + ' first' : ' <span class="d">·</span> every license checked with the state') + '</p>';
+  var tag = S.home ? homeTag() : '<p class="rh-tag"><span class="rh-ti" aria-hidden="true"><span class="ms">' + (byName ? 'storefront' : 'verified_user') + '</span></span>' + (byName ? 'Businesses by name' : 'Licensed California contractors') + '</p>';
+  return '<div class="rh"><div class="rh-tx">' + tag + h + sub + '</div>'
     + '<div class="rbar">' + seg(all) + (S.home || matchOn() ? '' : '<button type="button" class="tab mkb" onclick="BPM.match()"><span class="ms">auto_awesome</span>Match me</button>') + '<button type="button" class="tab tools' + (S.tools ? ' on' : '') + '" onclick="BPM.tools()" aria-expanded="' + !!S.tools + '"><span class="ms">tune</span><span class="tl-l">Filters</span>' + (nf ? ' <span class="n">' + nf + '</span>' : '') + '</button></div></div>';
 }
 BPM.lay = function (k) { if (S.lay === k) return; S.lay = k; ls.set('bpm_view', k); T('filter', { q: 'layout:' + k }); if (S.mapOn) { S.mapOn = false; document.body.classList.remove('mapon'); } S.anim = true; drawResults(); jump(0); };
@@ -4115,7 +4291,7 @@ function drawResults() {
       + (L.length > S.shown ? '<div class="morebar"><button type="button" class="btn line" onclick="BPM.more()">More results</button></div>' : '')
       + (all.some(function (p) { return p.kind === 'l'; }) ? '<p class="note"><span class="ms">info</span><span>Licensed contractors come from the California Contractors State License Board\'s public list; reviews are from homeowners on BuilderPro. Map pins show each pro\'s ZIP area, not their address. Check a license before you hire.</span></p>' : '');
   }
-  if (S.home) left = homeHead() + left + homeFoot();
+  if (S.home) left = (left.indexOf('<div class="rh">') < 0 ? homeHead() : '') + left + homeFoot();
   var anim = S.anim && !CALM; S.anim = false;
   var grid = S.lay === 'grid';
   m.innerHTML = tabs(all) + '<div class="page"><div class="res' + (grid ? ' nomap' : '') + (anim ? ' anim' : '') + '"><div class="res-l">' + left + '</div>' + (grid ? '' : '<div class="res-m' + (all.length || S.busy || !S.res ? '' : ' mt') + '" id="mapSlot"><button type="button" class="mapx" onclick="BPM.mapToggle()" aria-label="' + (S.mapOn ? 'Back to the list' : 'Open the map full screen') + '"><span class="ms">' + (S.mapOn ? 'close_fullscreen' : 'open_in_full') + '</span></button></div>') + '</div></div>'
@@ -4799,7 +4975,7 @@ BPM.save = function (id) {
   toast(on ? 'Removed from saved' : 'Saved. No account needed');
   if (S.id) drawProfile();
   else if (S.view === 'saved') drawSaved();
-  else if (S.view === 'results') { var b = document.querySelector('.row[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"] .ib'); if (b) { b.classList.toggle('on', !on); b.setAttribute('aria-pressed', String(!on)); } }
+  else if (S.view === 'results') { var b = document.querySelector('.row[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"] .ib.sv, .row.gc[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"] .ib'); if (b) { b.classList.toggle('on', !on); b.setAttribute('aria-pressed', String(!on)); } }
   drawTop();
 };
 BPM.saved = function () { S.menu = false; go({ view: 'saved' }); };
@@ -4836,7 +5012,7 @@ function toast(t, warn) {
   var o = document.querySelector('.toast'); if (o) o.remove();
   var d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status');
   d.innerHTML = '<span class="ms">' + (warn ? 'error' : 'check_circle') + '</span>' + esc(t);
-  document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600);
+  document.body.appendChild(d); toastUp(); setTimeout(function () { d.remove(); }, 2600);
 }
 
 /* ---------- accounts ---------- */

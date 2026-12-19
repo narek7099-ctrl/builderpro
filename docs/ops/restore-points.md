@@ -712,3 +712,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-19 Map on top of phone search, cleaner rows, revoked licenses, work by year and area, records checked, print version (20261219a): restore to 763a7d7
 - 2026-12-19 Phone stat tiles fill the row (20261219b): restore to f6244ae
 - 2026-12-19 Smooth report dropdowns, new loading screen with live findings, How they compare, kinds of jobs and job sizes (20261219c): restore to 60436aa
+- 2026-12-19 See report button on the loading screen, new listing rows and header panel, look pass (20261219d): restore to e79b60eb
