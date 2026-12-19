@@ -1968,6 +1968,61 @@ body.cmpon .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
   .r2-pts li{grid-template-columns:minmax(0,1fr) 50px;gap:6px 12px}
   .r2-pts i{grid-column:1/-1;grid-row:2}
 }
+
+/* ===== p22: website look (2026-12-19). The contractors site's recipe: General Sans for everything, a pale mint
+   page with the moving silk ribbons behind it, white glass panes with a soft mint shine and a bright edge,
+   glossy mint buttons. No live blur on the panes (the website found it dropped the frame rate with the ribbons
+   moving behind); they are a touch more solid instead. ===== */
+:root{
+  --sans:'General Sans','Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  --disp:'General Sans','Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  --gl-shine:radial-gradient(120% 90% at 100% 0%,rgba(11,142,105,.10),transparent 55%),radial-gradient(90% 70% at 0% 100%,rgba(22,199,154,.07),transparent 60%);
+  --gl-fill:linear-gradient(155deg,rgba(255,255,255,.9),rgba(255,255,255,.74) 50%,rgba(247,254,252,.82));
+  --gl-edge:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.35),0 24px 60px -42px rgba(5,67,49,.45);
+  --gl-edge2:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.45),0 28px 60px -34px rgba(5,67,49,.55);
+}
+html body{background:#e9f9f4 radial-gradient(70% 55% at 85% 10%,rgba(11,142,105,.10),transparent 60%) fixed}
+#dlRibbons{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block;will-change:transform;transform:translateZ(0)}
+main,.page{position:relative}
+html body{font-feature-settings:'ss01' 0}
+/* the top bar: no band behind it, the pill is glass like the website's nav */
+html body .top,html body.rs .top,html body.pfv .top{background:linear-gradient(rgba(233,249,244,.7),rgba(233,249,244,0));-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html body .top .top-in{background:linear-gradient(155deg,rgba(255,255,255,.86),rgba(255,255,255,.66));border:1px solid rgba(255,255,255,.8);
+  -webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);box-shadow:inset 0 1px 0 #fff,0 14px 34px -22px rgba(22,25,29,.4)}
+/* the panes */
+html body :is(.row.lr,.run-c,.steps li,.shw,.cfx,.lc-r,.rck,.r2-acc,.sbs-t,.pso,.locb-c,.mp-c,.feat,.vs,.panel,.job,.hero,.lc-card,.qcta,.claim,.dlg,.gmr){
+  background:var(--gl-shine),var(--gl-fill);border:1px solid rgba(255,255,255,.78);box-shadow:var(--gl-edge)}
+html body .row.lr{border-radius:22px}
+@media (hover:hover){html body .row.lr:hover,html body .row.lr.hl{border-color:rgba(255,255,255,.95);box-shadow:var(--gl-edge2)}}
+html body .row.lr.hl{background:radial-gradient(120% 120% at 100% 0%,rgba(11,142,105,.14),transparent 55%),var(--gl-fill)}
+@media (min-width:981px){html body .rh{border-radius:26px;background:var(--gl-shine),var(--gl-fill);border:1px solid rgba(255,255,255,.78);box-shadow:var(--gl-edge)}}
+html body .run-c{border-radius:30px}
+html body .res-m{border:1px solid rgba(255,255,255,.85);box-shadow:var(--gl-edge);border-radius:26px}
+html body .tray-in{background:linear-gradient(155deg,rgba(255,255,255,.92),rgba(255,255,255,.78));border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 18px 40px -20px rgba(5,67,49,.45)}
+/* the cells inside a ruled pane stay clear */
+html body .cfx .cf,html body .shw>div{background:none}
+/* buttons: the website's glossy mint for the main action, frosted outline for the rest */
+html body :is(.btn.mint,.btn.ink,.run-btn,.tl.pri){
+  background:radial-gradient(120% 120% at 30% 0%,rgba(255,255,255,.45),transparent 55%),linear-gradient(180deg,#3ae0b4,#16c79a 55%,#0fae86);
+  color:#16191d;border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(0,90,60,.18),0 10px 26px -12px rgba(22,199,154,.85)}
+html body :is(.btn.mint,.btn.ink,.run-btn,.tl.pri):hover{transform:translateY(-1px);
+  background:radial-gradient(120% 120% at 30% 0%,rgba(255,255,255,.55),transparent 55%),linear-gradient(180deg,#5cebc4,#3ae0b4 50%,#16c79a);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 14px 30px -12px rgba(22,199,154,.95)}
+html body :is(.btn.line,.btn.ghost,.rseg .tab,.rbar .tab.tools,.rbar .tab.mkb,.act){background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 16px -12px rgba(5,67,49,.35)}
+@media (min-width:1181px){html body .row.lr .cmpk:not(.on){background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 16px -12px rgba(5,67,49,.35)}}
+/* the big actions read like the website's: small capitals with an arrow */
+html body :is(.run-btn,.ckt .btn.mint,.panel .cta .btn.mint,.hero .btn.mint,.qcta .btn.mint,.hsec .btn.mint){font-size:12.5px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+/* type: the website's tight display headings */
+html body :is(.rh h1,.pf h1,.hero h1,.hsec h2,.run-c h1){font-weight:600;letter-spacing:-.045em}
+html body .hero h1 em,html body .rh h1 em{color:#0b8e69}
+/* the report's answers sit on a pane, like everything on the website */
+html body .r2-a .r2-g{padding:10px 26px 12px;border-radius:24px;background:var(--gl-shine),var(--gl-fill);border:1px solid rgba(255,255,255,.78);box-shadow:var(--gl-edge)}
+html body .r2-a .r2-g>.r2-q:first-child{border-top:0}
+@media (min-width:641px){html body .r2-a .r2-g>.r2-q:nth-child(2){border-top:0}}
+@media (max-width:640px){html body .r2-a .r2-g{padding:2px 16px 4px;border-radius:20px}}
+@media (prefers-reduced-transparency:reduce){html body :is(.row.lr,.rh,.run-c,.steps li,.shw,.cfx,.panel,.hero){background:#fff}}
+@media print{#dlRibbons{display:none !important}}
 </style>
 </head>
 <body>
@@ -5195,6 +5250,24 @@ var wantMatch = /[?&]match=1\b/.test(location.search);
 if (wantMatch) try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]match=1\b/, '').replace(/^&/, '?') + location.hash); } catch (e) {}
 boot.then(function () { route(false); if (wantMatch) BPM.match(); });
 if (sb) sb.auth.onAuthStateChange(function (ev, s) { if (ev === 'SIGNED_OUT') { S.session = null; S.saved = localSaved(); drawTop(); } else if (ev === 'TOKEN_REFRESHED' && s) S.session = s; });
+})();
+</script>
+<script>
+/* p22: the website's moving background (site/silk.js, the same silk ribbons as the contractors site). It draws in
+   a background thread, starts once the page has loaded, and shows one still frame for people who ask for less motion. */
+(function () {
+  function go() {
+    if (document.getElementById('dlRibbons')) return;
+    var s = window.bpSilk && window.bpSilk(document.body, { waist: 0.36 });
+    if (!s) return;
+    s.canvas.id = 'dlRibbons';
+    window.addEventListener('scroll', function () { s.scroll(window.scrollY || 0); }, { passive: true });
+  }
+  function load() {
+    if (window.bpSilk) return go();
+    var sc = document.createElement('script'); sc.src = '/site/silk.js?v=20261117a'; sc.async = true; sc.onload = go; document.head.appendChild(sc);
+  }
+  if (document.readyState === 'complete') setTimeout(load, 200); else window.addEventListener('load', function () { setTimeout(load, 200); });
 })();
 </script>
 </body>

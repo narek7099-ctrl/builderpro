@@ -713,3 +713,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-19 Phone stat tiles fill the row (20261219b): restore to f6244ae
 - 2026-12-19 Smooth report dropdowns, new loading screen with live findings, How they compare, kinds of jobs and job sizes (20261219c): restore to 60436aa
 - 2026-12-19 See report button on the loading screen, new listing rows and header panel, look pass (20261219d): restore to e79b60eb
+- 2026-12-19 website look on find-a-pro: General Sans, glass panes, silk background (20261219e): restore to ae27517
