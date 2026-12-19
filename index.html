@@ -1324,6 +1324,7 @@ html.lenis,html.lenis body{height:auto}
 /* fact lists (company page "About", "Insurance and bond on file"): one panel ruled into cells, not a pile of little cards */
 .cfx{gap:0;border-radius:20px;background:#fff;border:1px solid rgba(21,24,28,.07);overflow:hidden;box-shadow:0 1px 2px rgba(21,24,28,.03)}
 .cf{padding:16px 18px;border:0;border-radius:0;background:none;box-shadow:-1px -1px 0 rgba(21,24,28,.07)}
+.cf:last-child:nth-child(odd){grid-column:1/-1}
 .cf>.ms{font-size:20px;color:var(--mut2)}
 .cf b{font-size:15.5px;letter-spacing:-.005em}
 .rh{flex-wrap:wrap;align-items:flex-end;gap:14px 18px;margin-bottom:16px}
@@ -1787,6 +1788,14 @@ html.lenis,html.lenis body{height:auto}
   .r2-pts i{grid-column:1/-1;grid-row:2}
 }
 </style>
+<!--seo-->
+<meta property="og:site_name" content="BuilderPro">
+<meta property="og:image" content="https://builderpro-os.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://builderpro-os.com/assets/og/default.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://builderpro-os.com/#org","name":"BuilderPro","url":"https://builderpro-os.com/","logo":"https://builderpro-os.com/assets/brand/logo-mark-256.png","email":"support@builderpro-os.com"},{"@type":"WebSite","@id":"https://builderpro-os.com/#site","url":"https://builderpro-os.com/","name":"BuilderPro","publisher":{"@id":"https://builderpro-os.com/#org"}},{"@type":"SoftwareApplication","@id":"https://builderpro-os.com/#software","name":"BuilderPro OS","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Simple software for growing contractors: Lisa, an AI receptionist that answers every call and text, plus estimates, jobs, invoices and payments.","publisher":{"@id":"https://builderpro-os.com/#org"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","url":"https://builderpro-os.com/#pricing","priceSpecification":{"@type":"UnitPriceSpecification","price":"0","priceCurrency":"USD","unitText":"MONTH"}},{"@type":"Offer","name":"Solo","price":"49","priceCurrency":"USD","url":"https://builderpro-os.com/#pricing","priceSpecification":{"@type":"UnitPriceSpecification","price":"49","priceCurrency":"USD","unitText":"MONTH"}},{"@type":"Offer","name":"Crew","price":"129","priceCurrency":"USD","url":"https://builderpro-os.com/#pricing","priceSpecification":{"@type":"UnitPriceSpecification","price":"129","priceCurrency":"USD","unitText":"MONTH"}}]}]}</script>
+<!--/seo-->
 </head>
 <body>
 <header class="top" id="top"></header>
