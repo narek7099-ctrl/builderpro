@@ -1294,6 +1294,133 @@ html.lenis,html.lenis body{height:auto}
   .rck li{gap:10px}.rck .rpt b{font-size:14.5px}
   .row.lr{grid-template-columns:minmax(0,1fr);padding:14px}
 }
+/* ===== 2026-12-19: the search, tidied to sit beside the contractors site. One quiet surface per row, facts in
+   columns that line up down the list, plain labels instead of pills, and on phones the map leads. ===== */
+.rh h1,.rh h2{font-size:32px;letter-spacing:-.04em;line-height:1.04;text-wrap:balance}
+.rh .count{margin-top:8px;font-size:14.5px}
+.row.lr{grid-template-columns:minmax(0,1fr) auto auto;gap:20px;align-items:center;padding:16px 14px 16px 20px;border-radius:18px;background:#fff;border:1px solid rgba(21,24,28,.07);box-shadow:0 1px 2px rgba(21,24,28,.03)}
+.row.lr:hover{transform:none;border-color:rgba(21,24,28,.16);box-shadow:0 1px 2px rgba(21,24,28,.04),0 16px 32px -24px rgba(14,60,48,.45)}
+.row.lr.hl{border-color:var(--em);box-shadow:0 0 0 1px var(--em),0 16px 32px -24px rgba(14,60,48,.45)}
+.row.lr .nm{font-size:17px;line-height:1.22;letter-spacing:-.022em}
+.row.lr .m{margin-top:4px;font-size:14px;color:var(--mut);gap:2px 6px}
+.row.lr .m .mi{color:var(--ink2)}
+.fx.rst{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:0;margin:0;font-size:13px;color:var(--mut)}
+.rst-n{flex:none;width:84px;padding-left:14px;border-left:1px solid rgba(21,24,28,.08)}
+.rst-n b{display:block;font-family:var(--disp);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--ink0);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rst-n span{display:block;margin-top:2px;font-size:12.5px;line-height:1.25;color:var(--mut);white-space:nowrap}
+.rst-c{flex:none;width:124px;list-style:none;margin:0;padding:1px 0 0 14px;border-left:1px solid rgba(21,24,28,.08);display:grid;gap:3px;align-content:start;min-height:38px}
+.rst-c li{display:flex;align-items:center;gap:5px;font-size:13px;line-height:1.3;color:var(--ink2);white-space:nowrap}
+.rst-c .ms{flex:none;font-size:15px;color:var(--em);font-variation-settings:'wght' 600}
+.fx.rst .pl{margin:0 14px 0 0;align-self:center}
+.row.lr .ra{flex-direction:row;align-items:center;gap:8px}
+.ib-l{display:none}
+.row.lr .ra .ib{width:36px;height:36px;color:var(--mut2);transition:background .2s,color .2s}
+.row.lr .ra .ib:hover{background:rgba(21,24,28,.05);color:var(--ink0)}
+.row.lr .ra .ib.on{color:var(--em)}
+.row.lr .cmpk{height:36px;padding:0 10px 0 8px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mut);transition:background .2s,color .2s}
+.row.lr .cmpk:hover{background:rgba(21,24,28,.05);color:var(--ink0)}
+.row.lr .cmpk.on{background:var(--mint-s);color:#075E48;box-shadow:none}
+.mapx{display:none}
+/* fact lists (company page "About", "Insurance and bond on file"): one panel ruled into cells, not a pile of little cards */
+.cfx{gap:0;border-radius:20px;background:#fff;border:1px solid rgba(21,24,28,.07);overflow:hidden;box-shadow:0 1px 2px rgba(21,24,28,.03)}
+.cf{padding:16px 18px;border:0;border-radius:0;background:none;box-shadow:-1px -1px 0 rgba(21,24,28,.07)}
+.cf>.ms{font-size:20px;color:var(--mut2)}
+.cf b{font-size:15.5px;letter-spacing:-.005em}
+.rh{flex-wrap:wrap;align-items:flex-end;gap:14px 18px;margin-bottom:16px}
+.rh .rbar{flex:none;margin:0 0 1px}
+.rseg .tab,.rbar .tab.tools,.rbar .tab.mkb{height:38px;padding:0 16px;background:#fff;border:1px solid rgba(21,24,28,.1);color:var(--ink0);font-size:14px;font-weight:600}
+.rbar .tab.tools .ms,.rbar .tab.mkb .ms{font-size:18px;color:var(--mut)}
+.rbar .tab.mkb .ms{color:var(--em)}
+@media (min-width:1560px){.res{grid-template-columns:minmax(0,880px) minmax(0,1fr)}}
+@media (min-width:1181px){
+  .row.lr .ra-s a.ib.call{display:none}   /* a phone link is no use on a desk; their number is on their page */
+}
+@media (min-width:1181px) and (max-width:1559px){.rst-c{display:none}}
+@media (max-width:1180px){
+  /* stacked: who and where, the facts in a strip, then the actions as one bar */
+  .row.lr{grid-template-columns:minmax(0,1fr);gap:0;padding:16px 16px 0;align-items:stretch}
+  .fx.rst{margin:14px 0 0;gap:0}
+  .rst-n{width:auto;flex:0 0 auto;min-width:76px;padding:0 16px 0 0;margin-right:16px;border-left:0;border-right:1px solid rgba(21,24,28,.08)}
+  .rst-n.e{display:none}
+  .rst-c{width:auto;flex:1 1 auto;padding-left:0;border-left:0}
+  .row.lr .ra{display:block;margin:14px -16px 0;border-top:1px solid rgba(21,24,28,.07)}
+  .row.lr .ra>.btn{margin:12px 16px}
+  .ra-s{display:flex;gap:0}
+  .row.lr .ra .ib,.row.lr .cmpk{flex:1 1 0;width:auto;height:46px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0;border-radius:0;color:var(--ink2);font-size:14px;font-weight:600}
+  .row.lr .ra-s>*+*{border-left:1px solid rgba(21,24,28,.07)}
+  .row.lr .ra .ib .ms,.row.lr .cmpk .ms{font-size:19px;color:var(--mut)}
+  .row.lr .ra .ib.on .ms,.row.lr .cmpk.on .ms{color:var(--em)}
+  .row.lr .cmpk.on{background:none;color:#075E48}
+  .ib-l{display:inline}
+  .row.lr .ra-s>:first-child{border-bottom-left-radius:17px}.row.lr .ra-s>:last-child{border-bottom-right-radius:17px}
+}
+@media (max-width:980px){
+  .res{gap:0}
+  .res-m{display:block;order:-1;position:relative;top:auto;height:clamp(220px,38vh,330px);height:clamp(220px,38dvh,330px);min-height:0;margin:14px 0 0;border-radius:22px;overflow:hidden;border:1px solid rgba(21,24,28,.08);box-shadow:0 1px 2px rgba(21,24,28,.04),0 22px 44px -32px rgba(14,60,48,.5)}
+  .res-m.mt{display:none}
+  .res-m .maplibregl-ctrl-group{display:none}
+  .mapx{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;top:10px;right:10px;z-index:5;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(21,24,28,.08);color:var(--ink0);box-shadow:0 6px 16px -8px rgba(21,24,28,.35)}
+  .mapx .ms{font-size:20px}
+  .mapx:active{transform:scale(.95)}
+  .mapx:focus-visible{outline:2px solid var(--ink0);outline-offset:2px}
+  body.mapon .res-m{border-radius:0;border:0;box-shadow:none}
+  .mapfab{display:none}
+  body.mapoff .mapfab,body.mapon .mapfab{display:inline-flex}
+  .hline{margin-top:18px}
+  .rh{margin-top:20px}
+  .rh h1,.rh h2{font-size:27px}
+}
+@media (max-width:640px){
+  .rh{flex-direction:column;align-items:stretch;gap:0}
+  .rh .rbar{margin:14px 0 0}
+  .rbar .tab.mkb{margin-left:0}
+  .rseg .tab,.rbar .tab.tools,.rbar .tab.mkb{height:38px;padding:0 15px;font-size:14px}
+  .rh h1,.rh h2{font-size:26px}
+  .row.lr .nm{font-size:16.5px}
+}
+/* the report's date line, and the report on paper */
+.rstamp{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--mut)}
+.rstamp-u{display:none}
+@media print{
+  @page{margin:14mm 12mm}
+  html,body{background:#fff !important}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top,.ft,.tray,.mbar,.crumb,.acts,.locb,.xrv,.qcta,.claim,.toast,#dlg,.r2-ch,.panel .cta,.crep .linkb,#grBox:empty{display:none !important}
+  main{padding-top:0 !important}
+  .crep{max-width:none !important;padding:0 !important}
+  .crep .pf-b{display:block !important}
+  .crep .panel{position:static !important;margin-top:18px;box-shadow:none !important;border:1px solid rgba(21,24,28,.14)}
+  .rstamp-u{display:inline}
+  .crep .pf-h .eyebrow::before{content:'BuilderPro · '}
+  .vd,.r2-q,.pso,.rck li,.r2-ask li,.rhx li,.cf,.pst>div{break-inside:avoid}
+  .r2-d{break-inside:auto}
+  .r2-d>summary{break-after:avoid}
+  .crep .sx:has(#grBox){display:none !important}
+  .ayr-c::after{display:none !important}
+  *{animation:none !important;transition:none !important}
+}
+/* records checked: what we found, on the right of each record */
+.rc-r{float:right;margin:0 0 4px 12px;padding:3px 10px;border-radius:999px;background:var(--mint-s);color:#075E48;font-style:normal;font-size:12.5px;line-height:1.35;font-weight:650;white-space:nowrap}
+.rc-r.w{background:var(--amber-s);color:var(--amber)}
+.rc-r.n{background:rgba(21,24,28,.06);color:var(--mut)}
+/* permits by year: one thin bar a year, the busiest one labelled, lighter where a city's file ends */
+.ayr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:2px;height:132px;margin-top:6px;padding-top:22px;border-bottom:1px solid rgba(21,24,28,.14)}
+.ayr-c{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0;outline:0;cursor:default}
+.ayr-c i{display:block;flex:none;width:100%;max-width:26px;border-radius:4px 4px 0 0;background:var(--em);transition:filter .18s var(--ease)}
+.ayr-c.ay-t{background:rgba(21,24,28,.035);border-radius:4px 4px 0 0}
+.ayr-c.ay-t i{background:repeating-linear-gradient(135deg,rgba(11,138,105,.42) 0 3px,rgba(11,138,105,.16) 3px 6px)}
+.ayr-c b{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);font-size:12px;line-height:1.2;font-weight:700;color:var(--ink0);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ayr-c:hover i,.ayr-c:focus-visible i{filter:brightness(.86)}
+.ayr-c:hover::after,.ayr-c:focus::after{content:attr(data-t);position:absolute;z-index:3;bottom:100%;left:50%;transform:translateX(-50%);padding:5px 9px;border-radius:9px;background:#fff;border:1px solid rgba(21,24,28,.12);box-shadow:0 6px 18px rgba(31,33,37,.14);font-size:12.5px;font-weight:600;color:var(--ink0);white-space:nowrap;pointer-events:none}
+.ayr-c:nth-child(-n+3):hover::after,.ayr-c:nth-child(-n+3):focus::after{left:0;transform:none}
+.ayr-c:nth-last-child(-n+3):hover::after,.ayr-c:nth-last-child(-n+3):focus::after{left:auto;right:0;transform:none}
+.ayr-x{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.awk li>span:first-child small{font-variant-numeric:tabular-nums}
+.awk{margin-top:4px}
+/* the report's map: where they pull the most permits */
+.locb.wk{height:270px}
+.wkdot{border-radius:50%;background:rgba(11,138,105,.24);border:1.5px solid rgba(11,138,105,.7);z-index:0}
+.locmap .locdot{z-index:2}
 /* running the check, then the report coming in */
 .run-c{max-width:520px;margin:clamp(18px,5vh,56px) auto 40px;padding:30px 30px 24px;border-radius:26px;background:rgba(255,255,255,.86);border:1px solid rgba(21,24,28,.07);box-shadow:0 30px 60px -40px rgba(21,24,28,.35);text-align:center;animation:pop .4s cubic-bezier(.2,.8,.2,1) both}
 .run-c.out{animation:runOut .23s ease-in both}
@@ -1660,14 +1787,6 @@ html.lenis,html.lenis body{height:auto}
   .r2-pts i{grid-column:1/-1;grid-row:2}
 }
 </style>
-<!--seo-->
-<meta property="og:site_name" content="BuilderPro">
-<meta property="og:image" content="https://builderpro-os.com/assets/og/default.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:image" content="https://builderpro-os.com/assets/og/default.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://builderpro-os.com/#org","name":"BuilderPro","url":"https://builderpro-os.com/","logo":"https://builderpro-os.com/assets/brand/logo-mark-256.png","email":"support@builderpro-os.com"},{"@type":"WebSite","@id":"https://builderpro-os.com/#site","url":"https://builderpro-os.com/","name":"BuilderPro","publisher":{"@id":"https://builderpro-os.com/#org"}},{"@type":"SoftwareApplication","@id":"https://builderpro-os.com/#software","name":"BuilderPro OS","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Simple software for growing contractors: Lisa, an AI receptionist that answers every call and text, plus estimates, jobs, invoices and payments.","publisher":{"@id":"https://builderpro-os.com/#org"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","url":"https://builderpro-os.com/#pricing","priceSpecification":{"@type":"UnitPriceSpecification","price":"0","priceCurrency":"USD","unitText":"MONTH"}},{"@type":"Offer","name":"Solo","price":"49","priceCurrency":"USD","url":"https://builderpro-os.com/#pricing","priceSpecification":{"@type":"UnitPriceSpecification","price":"49","priceCurrency":"USD","unitText":"MONTH"}},{"@type":"Offer","name":"Crew","price":"129","priceCurrency":"USD","url":"https://builderpro-os.com/#pricing","priceSpecification":{"@type":"UnitPriceSpecification","price":"129","priceCurrency":"USD","unitText":"MONTH"}}]}]}</script>
-<!--/seo-->
 </head>
 <body>
 <header class="top" id="top"></header>
@@ -1877,7 +1996,8 @@ function catIdx(text) {
 }
 var slug = function (s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
 function initials(n) { var w = String(n || '').replace(/\(.*?\)/g, '').trim().split(/\s+/).filter(function (x) { return /[a-z0-9]/i.test(x); }); return ((w[0] || '?').charAt(0) + (w[1] ? w[1].charAt(0) : '')).toUpperCase(); }
-function title(s) { return String(s || '').toLowerCase().replace(/\b([a-z])/g, function (m) { return m.toUpperCase(); }).replace(/\b(Llc|Inc|Hvac|Dba|Ii|Iii|Usa|Ca)\b/g, function (m) { return m.toUpperCase(); }).replace(/\bDBA\b/g, 'dba'); }
+function title(s) { return String(s || '').toLowerCase().replace(/\b([a-z])/g, function (m) { return m.toUpperCase(); }).replace(/\b(Llc|Inc|Hvac|Dba|Ii|Iii|Usa|Ca)\b/g, function (m) { return m.toUpperCase(); }).replace(/\bDBA\b/g, 'dba').replace(/(['\u2019])([A-Z])\b/g, function (m, q, c) { return q + c.toLowerCase(); }); }
+function nmFix(s) { return String(s || 'Contractor').replace(/(['\u2019])([A-Z])\b/g, function (m, q, c) { return q + c.toLowerCase(); }); }   /* "America'S" from the state's file */
 function stars(n) { var s = ''; for (var i = 1; i <= 5; i++) s += '<span class="ms' + (n >= i - .25 ? ' f' : '') + '">star</span>'; return s; }
 
 /* ---------- photo and video slots ----------
@@ -2238,8 +2358,8 @@ function lcYears(d) { var y = d ? new Date().getFullYear() - (+String(d).slice(0
 function lcDate(d) { if (!d) return ''; var x = new Date(d + 'T12:00:00'); return isNaN(x) ? d : x.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
 function lcPro(r) {
   var labels = (r.classes || []).map(function (c) { return CA_LABEL[c] || ''; }).filter(Boolean);
-  var p = { kind: 'l', id: 'ca:' + r.lic, name: title(r.name), trade: labels.slice(0, 2).join(' · ') || 'Licensed contractor', city: r.city || '', state: 'CA', zip: '', years: lcYears(r.issued), since: r.issued ? String(r.issued).slice(0, 4) : '', expires: r.expires || '', issued: r.issued || '', status: r.status || '', off: licOff(r.status),
-    workers: r.wc === 'insured', bonded: !!r.bonded, lic: String(r.lic), phone: '', check: 'https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=' + encodeURIComponent(r.lic), match: '' };
+  var p = { kind: 'l', id: 'ca:' + r.lic, name: title(r.name), trade: labels.slice(0, 2).join(' · ') || (r.status === 'REVOKED' ? 'Contractor license' : 'Licensed contractor'), city: r.city || '', state: 'CA', zip: '', years: lcYears(r.issued), since: r.issued ? String(r.issued).slice(0, 4) : '', expires: r.expires || '', issued: r.issued || '', status: r.status || '', off: licOff(r.status),
+    workers: r.wc === 'insured', bonded: !!r.bonded, lic: String(r.lic), phone: '', check: 'https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=' + encodeURIComponent(r.lic), match: '', rvOn: typeof r.revoked === 'string' ? r.revoked : '', rvOff: r.status === 'REVOKED' };
   LC.pros[p.id] = p; return p;
 }
 function lcOut() {
@@ -2251,8 +2371,8 @@ function lcOut() {
   var n = LC.rows.length;
   return '<div class="lc-list"><p class="lc-n">' + (n === 1 ? '1 match' : n + ' matches') + (n >= 8 ? '. These are the closest 8: add more of the name, or use the license number.' : '') + '</p>' + LC.rows.map(function (r) {
     var p = lcPro(r);
-    return '<button type="button" class="lc-r" onclick="BPM.open(\'' + qid(p.id) + '\', 1)"><span class="lc-r-t"><b>' + esc(p.name) + '</b><span>' + (r.dba ? 'dba ' + esc(title(r.dba)) + ' · ' : '') + esc(title(r.city || '')) + ' · License #' + esc(r.lic) + (p.since ? ' · since ' + esc(p.since) : '') + '</span></span>'
-      + (p.off ? '<span class="lic-ok off"><span class="ms">error</span>Suspended</span>' : '<span class="lic-ok"><span class="ms">verified</span>Active</span>') + '<span class="lc-go">See report<span class="ms">arrow_forward</span></span></button>';
+    return '<button type="button" class="lc-r" onclick="BPM.open(\'' + qid(p.id) + '\', 1)"><span class="lc-r-t"><b>' + esc(p.name) + '</b><span>' + [r.dba ? 'dba ' + esc(title(r.dba)) : '', esc(title(r.city || '')), 'License #' + esc(r.lic), p.rvOn ? 'revoked ' + dMon(p.rvOn) : p.since ? 'since ' + esc(p.since) : ''].filter(Boolean).join(' · ') + '</span></span>'
+      + (p.rvOff ? '<span class="lic-ok off"><span class="ms">error</span>Revoked</span>' : p.off ? '<span class="lic-ok off"><span class="ms">error</span>Suspended</span>' : '<span class="lic-ok"><span class="ms">verified</span>Active</span>') + '<span class="lc-go">See report<span class="ms">arrow_forward</span></span></button>';
   }).join('') + '</div>';
 }
 BPM.lic = function (f) {
@@ -2361,6 +2481,7 @@ function historyHtml(p) {
   else if (p.wc === 'exempt') add(m.wc_from, 'Workers\' comp exemption filed', 'They told the state they have no employees');
   if (/^work comp susp/i.test(p.status || '')) add(m.wc_susp, 'Suspended: no workers\' comp on file', '', 'fl');
   if (fl.psusp) add(fl.psusp, 'Suspension pending', 'Unless what\'s outstanding is fixed first', 'fl');
+  if (p.revoked) (p.revoked.earlier || []).concat([p.revoked.on]).forEach(function (d) { add(d, 'Listed as revoked by the state board', 'On its monthly list of revoked licenses', 'fl'); });
   debarOf(p).all.forEach(function (g) { var end = dAt(g.to);
     add(g.from, 'Barred from public works jobs', 'State Labor Commissioner' + (g.ref ? ', decision ' + esc(g.ref) : '') + (g.stayed ? '. A court has put the order on hold' : ''), 'fl');
     if (end) add(g.to, end < now ? 'Public works ban ended' : 'Public works ban set to end', '', end < now ? '' : 'nx'); });
@@ -2374,16 +2495,22 @@ function historyHtml(p) {
 }
 /* where each part of the report comes from, and what isn't in it */
 function sourcesHtml(p, id) {
-  var asOf = dLong(p.asOf), li = [], f = function (ic, b, s) { li.push('<li class="k-note"><span class="ms">' + ic + '</span><div><b>' + b + '</b><span>' + s + '</span></div></li>'); };
-  f('badge', 'State license record', 'California Contractors State License Board' + (asOf ? ', file dated ' + asOf : '') + ': status, the work the license covers, workers\' comp, bonds and anything the board has flagged.');
-  f('description', 'Permit records', 'City of Los Angeles, San Francisco, San Diego County and Marin County, with whether an inspector signed the work off where that\'s published. More areas are on the way.' + (hasMarin(p) ? ' ' + ODBL : ''));
-  if (inspOf(p)) f('fact_check', 'Inspection results', andList(inspOf(p).areas.map(function (a) { return a.where; })) + ' building inspections on the permits that name this license.');
+  var asOf = dLong(p.asOf), li = [], F = p.facts && +p.facts.permits ? p.facts : null, fl = recFlags(p), DB = debarOf(p), ins = inspOf(p), RVK = p.revoked;
+  /* each record we looked in, and on the right what we found there (w: something to look at, n: nothing to count) */
+  var f = function (ic, b, s, r, k) { li.push('<li class="k-note"><span class="ms">' + ic + '</span><div><b>' + (r ? '<em class="rc-r' + (k ? ' ' + k : '') + '">' + r + '</em>' : '') + b + '</b><span>' + s + '</span></div></li>'); };
+  f('badge', 'State license record', 'California Contractors State License Board' + (asOf ? ', file dated ' + asOf : '') + ': status, the work the license covers, workers\' comp, bonds and anything the board has flagged.',
+    p.gone ? 'Not in the current file' : fl.off ? 'Suspended' : 'Found', p.gone || fl.off ? 'w' : '');
+  f('gpp_bad', 'Revoked licenses', 'The state board\'s monthly lists of revoked licenses, January 2020 to November 2026.'
+    + (RVK && /^https:\/\/www\.cslb\.ca\.gov\//.test(RVK.src || '') ? ' <a href="' + esc(RVK.src) + '" target="_blank" rel="noopener">The list for ' + dMon(RVK.on) + '</a>.' : ''), RVK ? 'Listed ' + dMon(RVK.on) : 'Not listed', RVK ? 'w' : '');
+  f('description', 'Permit records', 'City of Los Angeles, San Francisco, San Diego County and Marin County, with whether an inspector signed the work off where that\'s published. More areas are on the way.' + (hasMarin(p) ? ' ' + ODBL : ''),
+    F ? (+F.permits).toLocaleString('en-US') + (+F.permits === 1 ? ' permit' : ' permits') : 'None found', F ? '' : 'n');
+  if (ins) f('fact_check', 'Inspection results', andList(ins.areas.map(function (a) { return a.where; })) + ' building inspections on the permits that name this license.', ins.areas.reduce(function (s, a) { return s + a.n; }, 0).toLocaleString('en-US') + ' results');
   if (solarOf(p)) f('solar_power', 'Solar installs', 'California\'s public record of solar systems connected to PG&amp;E, Southern California Edison and SDG&amp;E, listed under the installer\'s license number.');
-  f('gavel', 'Public works bans', 'The state Labor Commissioner\'s list of contractors barred from public works jobs, checked ' + 'December 18, 2026' + '.');
+  f('gavel', 'Public works bans', 'The state Labor Commissioner\'s list of contractors barred from public works jobs, checked ' + 'December 18, 2026' + '.', DB.all.length ? 'Listed' : 'Not listed', DB.all.length ? 'w' : '');
   f('star', 'Homeowner reviews', 'Left here on BuilderPro by homeowners. A Google rating, when one is shown, comes from Google Maps and isn\'t part of the score.');
   f('visibility_off', 'Not in this report', 'The details of complaints, citations and court cases, and liability insurance.'
     + (p.check ? ' <a href="' + esc(p.check) + '" target="_blank" rel="noopener" data-t="license_click" data-pro="' + esc(id) + '">See them on the state board\'s site</a>.' : ''));
-  return '<div class="sx"><h2>Where this comes from</h2><ul class="rck">' + li.join('') + '</ul></div>';
+  return '<div class="sx"><h2>Records checked</h2><ul class="rck rcx">' + li.join('') + '</ul></div>';
 }
 /* the rating on Google (2026-12-18, owner: "show the google rating"). Looked up live by the place-rating
    function, only when Google's phone number for the business matches the one on the license, and shown as
@@ -2413,10 +2540,12 @@ var REP = {};
 function fmtTel(s) { var d = String(s || '').replace(/\D/g, '').slice(-10); return d.length === 10 ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : String(s || ''); }
 function loadReport(id) {
   if (REP[id]) return; REP[id] = { loading: true };
-  loadZips(); loadGL().catch(function () {});
-  rpc('market_contractor_report', { p_lic: id.slice(3) }).then(function (r) {
+  loadGL().catch(function () {});
+  Promise.all([rpc('market_contractor_report', { p_lic: id.slice(3) }), loadZips()]).then(function (both) {
+    var r = both[0];
     if (!r || !r.lic) REP[id] = { err: true };
-    else { var p = Object.assign({}, lcPro(r)); p.phone = fmtTel(r.phone); p.zip = r.zip || ''; p.wc = r.wc || ''; p.facts = r.facts || null; p.asOf = r.as_of || ''; p.more = r.more || null; p.dba = r.dba ? title(r.dba) : ''; p.classes = r.classes || []; p.linked = r.linked || null; p.peers = r.peers || null; p.extra = r.extra || null; p.flags = r.flags || null; REP[id] = p; }
+    else { var p = Object.assign({}, lcPro(r)); p.phone = fmtTel(r.phone); p.zip = r.zip || ''; p.wc = r.wc || ''; p.facts = r.facts || null; p.asOf = r.as_of || ''; p.more = r.more || null; p.dba = r.dba ? title(r.dba) : ''; p.classes = r.classes || []; p.linked = r.linked || null; p.peers = r.peers || null; p.extra = r.extra || null; p.flags = r.flags || null;
+      p.revoked = r.revoked && r.revoked.on ? r.revoked : null; p.gone = !!r.gone; p.rvOff = !!(p.revoked && !p.revoked.back); if (p.rvOff) p.off = true; REP[id] = p; }
     if (S.id === id) drawProfile(); else cmpPing();
   });
 }
@@ -2480,7 +2609,7 @@ function runTick(id) {
    of anyone's work, and nobody can pay to change it. The points sit next to each fact in the report, and
    BPM.scoreHow() tells the homeowner exactly this. Spread checked against the whole license list: nearly
    everyone is active and bonded, so years licensed, workers' comp and permits do the separating. ---------- */
-var BS = [['lic', 25, 'verified', 'License in good standing', 'Full points for an active license with nothing flagged by the state. Fewer if it expires within 60 days, if the board lists a disciplinary bond, probation, or a pending case or suspension, or if the state Labor Commissioner has barred them from public works jobs. None if it shows as expired or suspended.'],
+var BS = [['lic', 25, 'verified', 'License in good standing', 'Full points for an active license with nothing flagged by the state. Fewer if it expires within 60 days, if the board lists a disciplinary bond, probation, or a pending case or suspension, if the state Labor Commissioner has barred them from public works jobs, or if the board listed the license as revoked in the past. None if it shows as expired, suspended or revoked.'],
   ['yrs', 25, 'workspace_premium', 'Years licensed', 'More years with a California license earn more, up to 25 years.'],
   ['wc', 15, 'health_and_safety', 'Workers\' comp', 'Full points when workers\' comp insurance is on file with the state. About half when they\'re exempt because they have no employees. None when the state says there\'s no current coverage.'],
   ['bond', 10, 'shield', 'Contractor bond', 'Full points when the bond California requires is on file.'],
@@ -2489,19 +2618,20 @@ var BS = [['lic', 25, 'verified', 'License in good standing', 'Full points for a
 var BSMAX = {}; BS.forEach(function (b) { BSMAX[b[0]] = b[1]; });
 function bscore(p, rvd) {
   if (!p || p.kind === 'm' || !p.lic) return null;
-  var rn = rvd && rvd.n ? +rvd.n : +p.count || 0, ra = rvd && rvd.n ? +rvd.avg : +p.rating || 0, key = rn + ':' + ra + ':' + (p.facts ? 1 : 0) + ':' + (p.more ? 1 : 0) + ':' + (p.extra ? 1 : 0) + ':' + (p.flags ? 1 : 0) + ':' + (p.status || '');
+  var rn = rvd && rvd.n ? +rvd.n : +p.count || 0, ra = rvd && rvd.n ? +rvd.avg : +p.rating || 0, key = rn + ':' + ra + ':' + (p.facts ? 1 : 0) + ':' + (p.more ? 1 : 0) + ':' + (p.extra ? 1 : 0) + ':' + (p.flags ? 1 : 0) + ':' + (p.revoked ? 1 : 0) + ':' + (p.status || '');
   if (p._bk === key && p._bs) return p._bs;
   var exp = p.expires ? new Date(p.expires + 'T12:00:00') : null, now = Date.now(), ok = exp && !isNaN(exp);
   var fl = recFlags(p), off = fl.off, expired = !!(ok && exp < now), soon = !!(ok && !expired && exp - now < 60 * 864e5 && !fl.renew);
   var F = p.facts && +p.facts.permits ? p.facts : null, yrs = Math.max(0, +p.years || 0), pt = {}, mid = {}, held = 0;
-  pt.lic = expired || off ? 0 : soon ? 18 : 25;
+  pt.lic = expired || off || p.rvOff ? 0 : soon ? 18 : 25;
   if (pt.lic) {   /* the most serious thing the board has flagged sets the ceiling for this part */
-    var top = fl.inactive ? 10 : fl.dbOpen ? 12 : fl.prob || fl.pcase || debarOf(p).on ? 15 : fl.psusp ? 18 : fl.db || fl.pend.length ? 20 : 25;
+    var top = fl.inactive ? 10 : fl.dbOpen ? 12 : fl.prob || fl.pcase || debarOf(p).on || p.revoked ? 15 : fl.psusp ? 18 : fl.db || fl.pend.length ? 20 : 25;
     if (top < pt.lic) { pt.lic = top; held = 1; }
   }
   pt.yrs = Math.round(5 + 20 * Math.sqrt(Math.min(yrs, 25) / 25));  /* a brand-new license alone never drops below "limited record" */
   pt.wc = p.wc === 'none' ? 0 : p.workers ? (fl.wcPend ? 10 : 15) : 8;
   pt.bond = p.bonded ? 10 : 0;
+  if (p.rvOff) pt.yrs = pt.wc = pt.bond = 0;   /* a revoked license earns nothing for the license itself */
   /* work on record: permits, or solar systems when the state lists more of those. Where a city publishes how the
      work turned out, it moves this part a little: up to 1 more for work that was signed off and inspections that
      passed, and up to 4 fewer for many expired permits or far more corrections than most. */
@@ -2512,9 +2642,9 @@ function bscore(p, rvd) {
   if (vol) pt.permits = Math.max(0, Math.min(15, Math.round(7 + 6 * Math.min(1, Math.log(1 + vol) / Math.log(151)) + (rec ? 2 : 0)) + q)); else { pt.permits = 7; mid.permits = 1; }
   if (rn) pt.rev = Math.max(0, Math.min(10, Math.round((10 + ra * 2 * rn) / (2 + rn)))); else { pt.rev = 5; mid.rev = 1; }
   var sum = 0; BS.forEach(function (b) { sum += pt[b[0]]; });
-  var down = expired || off, sc = down ? Math.min(sum, 40) : sum;
-  var label = off ? 'License suspended' : expired ? 'License not current' : sc >= 90 ? 'Excellent record' : sc >= 80 ? 'Strong record' : sc >= 70 ? 'Good record' : sc >= 60 ? 'Limited record' : 'Needs a closer look';
-  p._bk = key; p._bs = { s: sc, pt: pt, mid: mid, q: q, cap: down && sum > 40, off: off, held: held, label: label, t: sc >= 80 ? 'hi' : sc >= 70 ? 'mid' : 'lo' };
+  var down = expired || off || p.rvOff, sc = down ? Math.min(sum, 40) : sum;
+  var label = p.rvOff ? 'License revoked' : off ? 'License suspended' : expired ? 'License not current' : sc >= 90 ? 'Excellent record' : sc >= 80 ? 'Strong record' : sc >= 70 ? 'Good record' : sc >= 60 ? 'Limited record' : 'Needs a closer look';
+  p._bk = key; p._bs = { s: sc, pt: pt, mid: mid, q: q, cap: down && sum > 40, off: off, rv: !!p.rvOff, held: held, label: label, t: sc >= 80 ? 'hi' : sc >= 70 ? 'mid' : 'lo' };
   return p._bs;
 }
 function scoreDial(b, id) {
@@ -2564,7 +2694,15 @@ function repChecks(p, rvd) {
   /* f: something the state board itself has flagged on the record */
   var add = function (s, ic, b, d, k, f) { c.push({ s: s, ic: ic, b: b, d: d, k: k || '', f: f ? 1 : 0 }); };
   var DB = debarOf(p), per = function (g) { return 'from ' + dLong(g.from) + (dLong(g.to) ? ' through ' + dLong(g.to) : '') + (g.ref ? ' (decision ' + esc(g.ref) + ')' : ''); };
-  var held = !fl.off && (fl.inactive || fl.db || fl.prob || fl.pcase || fl.psusp || fl.pend.length || DB.on) ? ' Points are held back for what the state has flagged below.' : '';
+  var RVK = p.revoked, rn0 = rvd && rvd.n ? +rvd.n : +p.count || 0, ra0 = rvd && rvd.n ? +rvd.avg : +p.rating || 0;
+  if (p.rvOff && RVK) {   /* revoked, and not back in the state's file: nothing else about the license matters */
+    add('stop', 'gpp_bad', 'License revoked', 'The state board\'s list of revoked licenses shows license #' + esc(p.lic) + ' revoked effective ' + dLong(RVK.on) + '.' + (p.gone ? ' It isn\'t in the board\'s current license file.' : '') + ' Nobody can take on work under a revoked license. If a contractor gave you this number, ask which license they work under today, and check that one. The list doesn\'t give a reason: the state board\'s site has the record.', 'lic', 1);
+    if (RVK.earlier && RVK.earlier.length) add('note', 'history', 'Listed more than once', 'It was also on the board\'s ' + (RVK.earlier.length === 1 ? 'list' : 'lists') + ' dated ' + andList(RVK.earlier.map(dLong)) + '.', '', 1);
+    if (F) add('note', 'description', (+F.permits).toLocaleString('en-US') + (+F.permits === 1 ? ' permit' : ' permits') + ' on record under this license', 'From city and county permit records. Details are below.', 'permits');
+    if (rn0) add('note', 'star', (+ra0).toFixed(1) + ' stars from ' + rn0 + (rn0 === 1 ? ' homeowner' : ' homeowners') + ' here', 'Reviews left on BuilderPro. They\'re further down.', 'rev');
+    return c;
+  }
+  var held = !fl.off && (fl.inactive || fl.db || fl.prob || fl.pcase || fl.psusp || fl.pend.length || DB.on || RVK) ? ' Points are held back for what the state has flagged below.' : '';
   if (fl.off) add('stop', 'error', 'License shows as suspended', 'The state\'s file' + (dLong(p.asOf) ? ' dated ' + dLong(p.asOf) : '') + ' lists license #' + esc(p.lic) + ' as suspended' + (fl.why ? ' because ' + fl.why : fl.label ? ' (the state\'s wording: “' + esc(fl.label) + '”)' : '') + '. A suspended license can\'t take on work. This can be fixed quickly, so check today\'s status on the state board\'s site before you sign or pay anything.', 'lic', 1);
   else if (exp && !isNaN(exp) && exp < now) add('stop', 'event_busy', 'License shows as expired', 'The state\'s list shows it expired on ' + mon(exp) + '. Ask for proof it was renewed before you sign or pay anything.', 'lic');
   else if (exp && !isNaN(exp) && exp - now < 60 * 864e5 && fl.renew) add('ok', 'verified', 'Active license #' + esc(p.lic), 'It expires on ' + mon(exp) + ', and the state shows the renewal has been received.' + held, 'lic');
@@ -2580,6 +2718,7 @@ function repChecks(p, rvd) {
     if (fl.psusp) add('ask', 'event_busy', 'A suspension is pending', 'The state\'s record shows this license is set to be suspended on ' + dLong(fl.psusp) + ' unless what\'s outstanding is fixed first. Ask them what it is.', '', 1);
     if (fl.pend.length) add('ask', 'pending_actions', 'Pending on the state record', 'The state\'s record carries the ' + (fl.pend.length === 1 ? 'note' : 'notes') + ' ' + fl.pend.map(function (x) { return '“' + esc(x) + '”'; }).join(' and ') + '. Ask them what it is, and check the state board\'s site.', '', 1);
   }
+  if (RVK) add('ask', 'gavel', 'On the state\'s revoked list in ' + dMon(RVK.on), 'The state board listed this license as revoked effective ' + dLong(RVK.on) + '. It is in the board\'s current license file today, so it was reinstated or the revocation was put on hold. The list doesn\'t give a reason. Ask what happened, and look up the record on the state board\'s site.', 'rvk', 1);
   if (DB.on) add('ask', 'gavel', 'Barred from public works jobs' + (dLong(DB.on.to) ? ' until ' + dLong(DB.on.to) : ''), 'The state Labor Commissioner has barred this company from bidding or working on public works projects ' + per(DB.on) + '. That usually follows wage or payroll violations on a public job. It doesn\'t stop them working on homes, so ask them what happened.', 'debar', 1);
   else if (DB.stayed) add('note', 'gavel', 'A public works ban that a court has put on hold', 'The state Labor Commissioner ordered this company barred from public works projects ' + per(DB.stayed) + ', and the state\'s list says a court has put that order on hold. Worth asking about.', 'debar', 1);
   else if (DB.past.length) add('note', 'gavel', 'A past ban from public works jobs', 'The state Labor Commissioner barred this company from public works projects ' + per(DB.past[0]) + '. It has ended. Worth asking about.', 'debar', 1);
@@ -2614,7 +2753,14 @@ function repChecks(p, rvd) {
 function repAnswers(p) {
   var m = p.more || {}, fl = recFlags(p), now = Date.now(), exp = dAt(p.expires), F = p.facts && +p.facts.permits ? p.facts : null, a = [];
   var add = function (s, q, v, d) { a.push({ s: s, q: q, v: v, d: d || '' }); };
-  var q1 = 'Is the license active?';
+  var q1 = 'Is the license active?', RVK = p.revoked;
+  if (p.rvOff && RVK) {
+    add('stop', q1, 'No, it was revoked', 'Effective ' + dLong(RVK.on) + ', on the state board\'s list of revoked licenses.');
+    add('stop', 'Can they take on work?', 'Not under this license', 'Ask which license they work under today, and check that number too.');
+    add('note', 'Why was it revoked?', 'The list doesn\'t say', 'The state board prints the license, the name and the date. Its site has the record.');
+    if (F) add('note', 'Did they pull permits?', (+F.permits).toLocaleString('en-US') + (+F.permits === 1 ? ' permit' : ' permits') + ' on record', (dMon(F.last) ? 'Latest ' + dMon(F.last) + '. ' : '') + 'City and county records.');
+    return a;
+  }
   if (fl.off) add('stop', q1, 'No, it shows as suspended', (fl.why ? 'The state says ' + fl.why + '. ' : '') + 'Check today\'s status with the state board.');
   else if (exp && exp < now) add('stop', q1, 'It shows as expired', 'Expired ' + dLong(p.expires) + '. Ask for proof it was renewed.');
   else if (fl.inactive) add('ask', q1, 'It shows as inactive', 'Made inactive ' + dLong(fl.inactive) + '. Check today\'s status with the state board.');
@@ -2622,13 +2768,14 @@ function repAnswers(p) {
   else add('ok', q1, 'Yes', exp ? 'Good through ' + dLong(p.expires) + '.' : 'On the state board\'s active list.');
   var q2 = 'Any trouble with the state?', t = [];
   var DB = debarOf(p);
+  if (RVK) t.push('On the revoked list in ' + String(RVK.on).slice(0, 4));
   if (DB.on) t.push('Barred from public works jobs');
   if (fl.dbOpen) t.push('A disciplinary bond'); else if (fl.db) t.push('A past disciplinary bond');
   if (fl.prob) t.push('Probation'); if (fl.pcase) t.push('A pending case or citation'); if (fl.psusp) t.push('A pending suspension'); if (fl.pend.length) t.push('A pending item');
   if (fl.off) add('stop', q2, 'The license is suspended', 'A suspended license can\'t take on work.');
   else if (t.length) add(t.length === 1 && fl.db && !fl.dbOpen ? 'note' : 'ask', q2, t[0] + (t.length > 1 ? ', and ' + (t.length - 1) + ' more' : ''), 'On the state\'s file. What to ask is just below.');
   else if (DB.stayed || DB.past.length) add('note', q2, DB.stayed ? 'A public works ban, on hold' : 'A past public works ban', 'From the state Labor Commissioner, ' + (DB.stayed ? 'and on hold by a court' : 'ended ' + dMon(DB.past[0].to)) + '. Nothing flagged on the license itself.');
-  else add('ok', q2, 'Nothing flagged', 'No suspension, discipline, probation or pending case on the state\'s file.');
+  else add('ok', q2, 'Nothing flagged', 'No suspension, discipline, probation or pending case on the state\'s file, and not on its revoked lists since 2020.');
   var q3 = 'What if a worker is hurt at your home?', ins = m.wc_co && /insurance/i.test(m.wc_type || '') ? esc(coName(m.wc_co)) : '';
   if (p.wc === 'none') add('ask', q3, 'No current coverage on file', 'Ask for a current workers\' comp certificate before a crew starts.');
   else if (p.workers && fl.wcPend) add('ask', q3, 'Covered, but check it\'s current', 'The state shows the policy needs renewing. Ask for a current certificate.');
@@ -2644,6 +2791,8 @@ function repAnswers(p) {
   var q6 = 'Do they pull permits?';
   var sol = solarOf(p), solN = sol ? (+sol.n).toLocaleString('en-US') + (+sol.n === 1 ? ' solar system' : ' solar systems') : '';
   if (F) add('ok', q6, (+F.permits).toLocaleString('en-US') + (+F.permits === 1 ? ' permit' : ' permits') + ' on record', (+F.homes ? (+F.homes).toLocaleString('en-US') + ' on homes' : 'City and county records') + (dMon(F.last) ? ', latest ' + dMon(F.last) : '') + '.' + (sol ? ' Plus ' + solN + ' connected to the grid.' : ''));
+  var AC = actOf(p), nw = AC ? nearWork(AC) : null;
+  if (nw) add(nw.s, 'Do they work near you?', nw.v, nw.d);
   var so = signoff(F), q7 = 'Did inspectors sign their work off?';
   if (so && so.ask) add('ask', q7, so.x.toLocaleString('en-US') + ' of ' + so.j.toLocaleString('en-US') + ' permits expired', 'They expired with no final sign-off. Ask them to see your job through the last inspection.');
   else if (so) add(so.pct >= 70 ? 'ok' : 'note', q7, so.d.toLocaleString('en-US') + ' of ' + so.j.toLocaleString('en-US') + ' permits', 'Signed off by a city or county inspector, counting permits two or more years old.');
@@ -2660,7 +2809,8 @@ function drawReport(p, id, rvd, crumb) {
   document.title = name + ' · Contractor check · BuilderPro';
   var B = bscore(p, rvd), C = repChecks(p, rvd), A = repAnswers(p), Q = C.filter(function (x) { return x.s === 'ask' || x.s === 'stop'; });
   var asks = C.filter(function (x) { return x.s === 'ask'; }).length, stop = C.some(function (x) { return x.s === 'stop'; });
-  var v = stop && p.off ? ['stop', 'gpp_maybe', 'License shows as suspended', 'The state\'s file lists this license as suspended. Don\'t sign or pay until the state board\'s site shows it as active again.']
+  var v = p.rvOff && p.revoked ? ['stop', 'gpp_bad', 'License revoked', 'The state board lists this license as revoked, effective ' + dLong(p.revoked.on) + '. Don\'t sign with or pay anyone working under this number.']
+    : stop && p.off ? ['stop', 'gpp_maybe', 'License shows as suspended', 'The state\'s file lists this license as suspended. Don\'t sign or pay until the state board\'s site shows it as active again.']
     : stop ? ['stop', 'gpp_maybe', 'Sort out the license first', 'The state\'s list doesn\'t show an active license right now. Don\'t sign or pay until they show you it\'s current.']
     : asks ? ['ask', 'help', asks === 1 ? 'Checks out, with 1 thing to ask about' : asks + ' things to ask about before you sign', asks === 1 ? 'It isn\'t a deal-breaker by itself. Ask, and get the answer in writing.' : 'None of these is a deal-breaker by itself. Ask, and get the answers in writing.']
     : ['ok', 'verified_user', 'Checks out', 'Active license, with workers\' comp and a bond on file. Nothing flagged by the state board in the records we have.'];
@@ -2670,8 +2820,10 @@ function drawReport(p, id, rvd, crumb) {
   var acts = '<button type="button" class="act pri" onclick="BPM.share()"><span class="ms">ios_share</span>Share this report</button>'
     + (tel ? '<a class="act" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(id) + '"><span class="ms">call</span>Call</a>' : '')
     + '<button type="button" class="act' + (on ? ' on' : '') + '" onclick="BPM.save(\'' + sid + '\')" aria-pressed="' + on + '"><span class="ms">favorite</span>' + (on ? 'Saved' : 'Save') + '</button>'
+    + '<button type="button" class="act" onclick="BPM.printRep()"><span class="ms">print</span>Print or save PDF</button>'
     + '<button type="button" class="act" onclick="BPM.review(\'' + sid + '\')"><span class="ms">rate_review</span>' + (rvd && rvd.mine ? 'Edit your review' : 'Write a review') + '</button>';
   var rev = S.reveal === id; S.reveal = '';
+  var stamp = '<p class="rstamp">Report run ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + ' · California public records' + (dLong(p.asOf) ? ' · state license file dated ' + dLong(p.asOf) : '') + '<span class="rstamp-u"> · builderpro-os.com/?id=' + esc(id) + '&amp;rep=1</span></p>';
   loadGoogle(id);
   var IC = { ok: 'check_circle', ask: 'help', stop: 'error', note: 'info' };
   /* 1. the answers */
@@ -2686,19 +2838,21 @@ function drawReport(p, id, rvd, crumb) {
   var F = p.facts && +p.facts.permits ? p.facts : null;
   if (B) fold('score', 'speed', 'How the score adds up', B.s + ' out of 100 · ' + B.label, '<ul class="r2-pts">' + BS.map(function (b) {
     return '<li><span>' + b[3] + (B.mid[b[0]] ? '<small>middle</small>' : '') + '</span><i aria-hidden="true"><em style="width:' + Math.round(100 * B.pt[b[0]] / b[1]) + '%"></em></i><span class="rpt"><b>' + B.pt[b[0]] + '</b>/' + b[1] + '</span></li>';
-  }).join('') + '</ul><p class="muted">' + (B.cap ? 'Held at 40 while the license shows as ' + (B.off ? 'suspended' : 'expired') + '. ' : '') + (B.held ? 'Points are held back in the license part for what the state has flagged. ' : '') + (B.q > 0 ? 'Signed-off work and passed inspections add ' + B.q + ' to the permits part. ' : B.q < 0 ? 'Expired permits or corrections take ' + (-B.q) + ' off the permits part. ' : '')
+  }).join('') + '</ul><p class="muted">' + (B.rv ? 'A revoked license earns nothing for the license, years, insurance and bond parts. ' : B.cap ? 'Held at 40 while the license shows as ' + (B.off ? 'suspended' : 'expired') + '. ' : '') + (B.held ? 'Points are held back in the license part for what the state has flagged. ' : '') + (B.q > 0 ? 'Signed-off work and passed inspections add ' + B.q + ' to the permits part. ' : B.q < 0 ? 'Expired permits or corrections take ' + (-B.q) + ' off the permits part. ' : '')
     + '“Middle” means we have nothing to count either way. The score rates the public record, not their work, and nobody can pay to change it. <button type="button" class="linkb" onclick="BPM.scoreHow()">How the score works</button></p>');
   fold('insurance', 'shield', 'Insurance and bond on file', [p.wc === 'none' ? 'No current workers\' comp' : p.workers ? (m.wc_co && /insurance/i.test(m.wc_type || '') ? esc(coName(m.wc_co)) : 'Workers\' comp on file') : 'No employees, so no workers\' comp', p.bonded ? (m.cb_amount ? usd(m.cb_amount) + ' bond' : 'Bond on file') : 'No bond listed'].join(' · '), bare(recordHtml(p)));
   fold('history', 'history', 'License history', p.since ? 'From ' + esc(String(p.since).slice(0, 4)) + ' to today' : 'Dates from the state file', bare(historyHtml(p)));
   var LK = p.linked || [], lkBad = LK.filter(function (x) { return x.off; }).length;
   if (LK.length) fold('linked', 'link', 'Other licenses on the same phone number', LK.length + (LK.length === 1 ? ' other license' : ' other licenses') + (lkBad ? ' · ' + lkBad + ' suspended' : ' · in good standing'), bare(linkedHtml(p)));
   fold('permits', 'description', 'Permit history', F ? (+F.permits).toLocaleString('en-US') + ' on record' + (+F.homes ? ' · ' + (+F.homes).toLocaleString('en-US') + ' on homes' : '') : 'None in the records we have', bare(permitsHtml(p)));
+  var ACT = actOf(p);
+  if (ACT && ACT.n >= 3) fold('activity', 'bar_chart', 'Work by year and area', 'Busiest in ' + ACT.peak + (ACT.zn > 1 ? ' · ' + ACT.zn.toLocaleString('en-US') + ' ZIP codes' : ACT.zs[0] && ACT.zs[0].name ? ' · ' + esc(ACT.zs[0].name) : ''), activityHtml(p));
   var SOL = solarOf(p);
   if (SOL) fold('solar', 'solar_power', 'Solar installs', (+SOL.n).toLocaleString('en-US') + (+SOL.n === 1 ? ' system' : ' systems') + ' connected' + (dMon(SOL.last_on) ? ' · latest ' + dMon(SOL.last_on) : ''), bare(solarHtml(p)));
   fold('tips', 'contract', 'Before you hire', 'California\'s rules on deposits, contracts and cancelling', bare(hireTips(p, false)));
-  fold('sources', 'fact_check', 'Where this comes from', 'State license file' + (dMon(p.asOf) ? ', ' + dMon(p.asOf) : '') + ' · permits and inspections · reviews', bare(sourcesHtml(p, id)));
+  fold('sources', 'fact_check', 'Records checked', 'State license file' + (dMon(p.asOf) ? ', ' + dMon(p.asOf) : '') + ' · revoked lists · permits and inspections · public works bans', bare(sourcesHtml(p, id)));
   var wq = name + (p.city ? ' ' + title(p.city) : '') + ' CA';
-  var h = '<div class="wrap pf crep' + (rev ? ' in' : '') + '">' + crumb + '<div class="pf-h"><p class="eyebrow">Contractor check</p><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div></div>' + locHtml(p, id)
+  var h = '<div class="wrap pf crep' + (rev ? ' in' : '') + '">' + crumb + '<div class="pf-h"><p class="eyebrow">Contractor check</p><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div>' + stamp + '</div>' + locHtml(p, id)
     + '<div class="vd ' + v[0] + '">' + (B ? scoreDial(B, 'scoN') : '<span class="vd-ic"><span class="ms">' + v[1] + '</span></span>') + '<div><b>' + v[2] + '</b><span class="s">' + v[3] + '</span>'
     + (B ? '<span class="sco-l"><em>' + B.label + '</em><button type="button" class="linkb" onclick="BPM.scoreHow()">How the score works</button></span>' : '') + '</div></div>'
     + '<div class="acts">' + acts + '</div><div class="pf-b"><div>'
@@ -2708,8 +2862,8 @@ function drawReport(p, id, rvd, crumb) {
     + '<div class="sx"><div id="grBox" data-id="' + esc(id) + '">' + googleHtml(id) + '</div><div class="xrv"><span class="ms">travel_explore</span><div><b>See what others say</b><span>Look up their reviews on other sites before you hire.</span></div>'
     + '<a class="btn line sm" target="_blank" rel="noopener nofollow" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(wq) + '">Google</a>'
     + '<a class="btn line sm" target="_blank" rel="noopener nofollow" href="https://www.yelp.com/search?find_desc=' + encodeURIComponent(name) + '&find_loc=' + encodeURIComponent((p.city ? title(p.city) + ', ' : '') + 'CA') + '">Yelp</a></div></div>'
-    + '<div class="sx">' + quoteCta(p.lic) + '</div>'
-    + '<div class="sx"><div class="claim"><span class="ms">storefront</span><div><b>Is this your business?</b><span>Claim this listing free to add your details and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>'
+    + '<div class="sx">' + quoteCta(p.rvOff ? '' : p.lic) + '</div>'
+    + (p.rvOff ? '' : '<div class="sx"><div class="claim"><span class="ms">storefront</span><div><b>Is this your business?</b><span>Claim this listing free to add your details and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>')
     + '</div>' + repPanel(p) + '</div></div>' + mobileBar(p, false);
   $('main').innerHTML = h;
   if (rev && B) scoreCount(B.s);
@@ -2723,7 +2877,7 @@ function repPanel(p) {
   if (p.city) f('location_on', esc(title(p.city)) + ', CA' + (p.zip ? ' ' + esc(p.zip) : ''), '');
   if (p.check) f('open_in_new', '<a href="' + esc(p.check) + '" target="_blank" rel="noopener" data-t="license_click" data-pro="' + esc(p.id) + '">License #' + esc(p.lic) + ' on the state board\'s site</a>', '');
   return '<aside class="panel"><h3>Contact</h3><ul class="facts">' + li.join('') + '</ul>'
-    + '<div class="cta"><button type="button" class="btn mint wide" onclick="BPM.quoteReq(\'' + esc(String(p.lic || '').replace(/\D/g, '')) + '\')">Get quotes to compare</button><div class="fine"><span class="ms">lock</span>Free. We reach out to up to 3 licensed pros near you. Your number is never sold.</div></div></aside>';
+    + '<div class="cta"><button type="button" class="btn mint wide" onclick="BPM.quoteReq(\'' + (p.rvOff ? '' : esc(String(p.lic || '').replace(/\D/g, ''))) + '\')">Get quotes to compare</button><div class="fine"><span class="ms">lock</span>Free. We reach out to up to 3 licensed pros near you. Your number is never sold.</div></div></aside>';
 }
 /* "Get quotes": the homeowner leaves the job and how to reach them (public.market_quote_request). BuilderPro's
    owner sees it in the Command Center and phones contractors by hand. This page texts and emails nobody. */
@@ -2792,7 +2946,7 @@ function norm(d) {
   });
   (d.licensed || []).forEach(function (p) {
     var y = p.since ? new Date().getFullYear() - (+String(p.since).slice(0, 4)) : 0;
-    out.push({ kind: 'l', id: p.id, name: p.name || 'Contractor', trade: p.trade || 'Licensed contractor', city: p.city || '', state: 'CA', zip: p.zip || '', years: y > 0 ? y : 0, since: p.since || '', expires: p.expires || '',
+    out.push({ kind: 'l', id: p.id, name: nmFix(p.name), trade: p.trade || 'Licensed contractor', city: p.city || '', state: 'CA', zip: p.zip || '', years: y > 0 ? y : 0, since: p.since || '', expires: p.expires || '',
       workers: !!p.workers, bonded: !!p.bonded, lic: p.license || '', phone: p.phone || '', check: p.check || '', match: p.match, at: out.length, facts: p.facts || null });
   });
   return out;
@@ -3224,6 +3378,72 @@ function permitsHtml(p) {
       + '<p class="muted">' + ins.where + ' inspection results' + (ins.permits ? ' on ' + ins.permits.toLocaleString('en-US') + ' of their permits' : '') + (ins.first && ins.last ? ', ' + esc(String(ins.first).slice(0, 4)) + ' to ' + esc(String(ins.last).slice(0, 4)) : '') + '. One visit can cover several items, and a re-inspection counts again. Corrections are a normal part of building: the inspector asks for a fix and comes back. Most ' + ins.who + ' contractors land between ' + ins.typ[0] + '% and ' + ins.typ[1] + '% approved.' + ins.more + '</p></div>'; }).join('')
     + '<p class="muted">' + (y0 ? 'From ' + esc(y0) + (y1 && y1 !== y0 ? ' to ' + esc(y1) : '') + ', in ' : 'In ') + esc(andList(src) || 'public records') + ' permit records. Permits show permitted work only: many small repairs don\'t need one.' + (hasMarin(p) ? ' ' + ODBL : '') + '</p></div>';
 }
+/* ---------- work by year and by area (2026-12-19, owner: "continue pushing the carfax further even better go all
+   in"). p.extra.act, from tools/permit-activity.py: y = permits per year of issue, z = the 12 job-site ZIP codes
+   with the most permits, zn = how many ZIP codes in all, s = permits per source. The sources don't cover the same
+   years: the City of Los Angeles file stops in May 2023 and Marin's newer permits rarely name a license. When
+   most of a contractor's permits come from one of those, the years after it are drawn lighter and the note says
+   why, so the end of a file never reads as the end of their work. ---------- */
+var ACT_THIN = { la: [2023, 'The City of Los Angeles publishes this permit file only up to May 2023, so the lighter years are incomplete here, not quieter.'],
+  marin: [2022, 'Marin County\'s newer permits rarely name a license, so the lighter years are incomplete here, not quieter.'] };
+function miB(a, b) {
+  var r = Math.PI / 180, dl = (b[0] - a[0]) * r, dn = (b[1] - a[1]) * r;
+  var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dn / 2) * Math.sin(dn / 2);
+  return 3959 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+}
+function actOf(p) {
+  var x = p && p.extra && p.extra.act; if (!x || !x.y) return null;
+  var yk = Object.keys(x.y).filter(function (k) { return /^(19|20)\d\d$/.test(k) && +x.y[k] > 0; }).sort(); if (!yk.length) return null;
+  var n = +x.n || 0, s = x.s || {}, thin = null;
+  ['la', 'marin'].forEach(function (k) { if (!thin && n && (+s[k] || 0) / n >= .5) thin = ACT_THIN[k]; });
+  var now = new Date().getFullYear(), y0 = +yk[0], yl = +yk[yk.length - 1], y1 = thin ? Math.max(yl, thin[0]) : Math.max(yl, now);
+  var yrs = [], mx = 0, peak = 0;
+  for (var y = y0; y <= y1; y++) { var v = +x.y[y] || 0; yrs.push({ y: y, v: v, thin: !!(thin && y >= thin[0]) }); if (v > mx) { mx = v; peak = y; } }
+  var full = yrs.filter(function (b) { return !b.thin; });
+  var zs = Object.keys(x.z || {}).filter(function (k) { return /^9\d{4}$/.test(k) && +x.z[k] > 0; }).sort(function (a, b) { return x.z[b] - x.z[a] || (a < b ? -1 : 1); })
+    .map(function (k) { var g = MAP.zips && MAP.zips[k]; return { z: k, n: +x.z[k], at: g || null, name: g && g[2] ? String(g[2]) : '' }; });
+  return { n: n, yrs: yrs, max: mx, peak: peak, on: full.filter(function (b) { return b.v > 0; }).length, span: full.length, y0: y0, y1: y1, yf: full.length ? full[full.length - 1].y : y1, thin: thin, zs: zs, zn: Math.max(+x.zn || 0, zs.length) };
+}
+function myZip() { var n = (S.near && !S.nearGuess ? S.near : '') || ls.get('bpm_near') || ''; return /^\d{5}$/.test(n) && MAP.zips && MAP.zips[n] ? n : ''; }
+/* the homeowner's own ZIP against the areas where the contractor pulls the most permits */
+function nearWork(A) {
+  var z = myZip(); if (!z || !A || !A.zs.length) return null;
+  var per = function (n) { return n.toLocaleString('en-US') + (n === 1 ? ' permit' : ' permits'); }, pl = function (q) { return (q.name ? esc(q.name) + ' ' : 'ZIP ') + q.z; };
+  var hit = A.zs.filter(function (q) { return q.z === z; })[0], me = MAP.zips[z], best = null;
+  if (hit) return { s: 'ok', v: 'Yes, in your ZIP code', d: per(hit.n) + ' in ' + z + ', in the records we have.' };
+  A.zs.forEach(function (q) { if (!q.at) return; var d = miB(me, q.at); if (!best || d < best.d) best = { d: d, q: q }; });
+  if (!best) return null;
+  var mi = Math.max(1, Math.round(best.d));
+  if (best.d <= 10) return { s: 'ok', v: 'Yes, close by', d: per(best.q.n) + ' in ' + pl(best.q) + ', about ' + mi + (mi === 1 ? ' mile' : ' miles') + ' from ' + z + '.' };
+  if (best.d <= 30) return { s: 'note', v: 'In your wider area', d: 'The closest of their busiest areas is ' + pl(best.q) + ', about ' + mi + ' miles from ' + z + '.' };
+  return { s: 'note', v: 'Mostly elsewhere', d: 'Their busiest areas are ' + mi.toLocaleString('en-US') + ' miles or more from ' + z + '. Ask if they take jobs near you.' };
+}
+function activityHtml(p) {
+  var A = actOf(p); if (!A) return '';
+  var num = function (n) { return (+n || 0).toLocaleString('en-US'); }, per = function (n) { return num(n) + (+n === 1 ? ' permit' : ' permits'); };
+  var st = function (n, l) { return '<div><b>' + n + '</b><span>' + l + '</span></div>'; };
+  var tiles = st(A.peak, 'busiest year · ' + per(A.max))
+    + (A.span >= 3 ? st(A.on === A.span ? 'Every year' : A.on + ' of ' + A.span + ' years', 'with permits, ' + A.y0 + ' to ' + A.yf) : '')
+    + (A.zn > 1 ? st(num(A.zn), 'ZIP codes worked in') : '');
+  var chart = '';
+  if (A.yrs.length >= 3) {
+    var mid = A.yrs.length >= 9 ? A.yrs[Math.floor((A.yrs.length - 1) / 2)].y : 0;
+    chart = '<div class="pso"><h3>Permits by year</h3><div class="ayr" style="--n:' + A.yrs.length + '" role="img" aria-label="Permits per year from ' + A.y0 + ' to ' + A.y1 + '. The busiest year was ' + A.peak + ', with ' + per(A.max) + '.">'
+      + A.yrs.map(function (b) { return '<div class="ayr-c' + (b.thin ? ' ay-t' : '') + (b.y === A.peak ? ' ay-p' : '') + '" tabindex="0" data-t="' + b.y + ': ' + per(b.v) + '">' + (b.y === A.peak ? '<b>' + num(b.v) + '</b>' : '') + '<i style="height:' + (b.v ? Math.max(3, Math.round(100 * b.v / A.max)) : 0) + '%"></i></div>'; }).join('')
+      + '</div><div class="ayr-x" aria-hidden="true"><span>' + A.y0 + '</span>' + (mid ? '<span>' + mid + '</span>' : '') + '<span>' + A.y1 + '</span></div>'
+      + '<p class="muted">Building permits issued under this license each year, in the records we have.' + (A.thin ? ' ' + A.thin[1] : '') + ' Tap or point at a bar to see its count.</p></div>';
+  }
+  var areas = '';
+  if (A.zs.length) {
+    var top = A.zs.slice(0, 6), mx = top[0].n, nw = nearWork(A);
+    areas = '<div class="pso"><h3>Where they work</h3><ol class="r2-pts awk">' + top.map(function (q) {
+      return '<li><span>' + (q.name ? esc(q.name) + '<small>' + q.z + '</small>' : 'ZIP ' + q.z) + '</span><i aria-hidden="true"><em style="width:' + Math.max(3, Math.round(100 * q.n / mx)) + '%"></em></i><span class="rpt"><b>' + num(q.n) + '</b></span></li>';
+    }).join('') + '</ol><p class="muted">' + (A.zn > top.length ? 'The ' + top.length + ' ZIP codes with the most permits, out of ' + num(A.zn) + ' they have worked in.' : 'Permits by the ZIP code of the job.')
+      + (nw ? ' ' + (nw.v === 'Mostly elsewhere' || nw.v === 'In your wider area' ? '' : 'Near you: ') + nw.d : '') + (/^\d{5}$/.test(p.zip || '') && MAP.zips && MAP.zips[p.zip] ? ' The map at the top shows these areas as circles.' : '') + '</p></div>';
+  }
+  return '<div class="sx"><h2>Work by year and area</h2><div class="pst">' + tiles + '</div>' + chart + areas
+    + '<p class="muted">From ' + esc(andList(srcNames((p.facts && p.facts.src) || [])) || 'city and county') + ' permit records. Permits show permitted work only: many small repairs don\'t need one.' + (hasMarin(p) ? ' ' + ODBL : '') + '</p></div>';
+}
 /* solar systems the state's grid-connection file lists under the license. OFF: nothing is loaded. The file's
    site (californiadgstats.ca.gov) has terms of use that forbid extracting or showing its content for anything but
    the net-metering program, so this stays dark unless the owner gets permission or another source turns up. */
@@ -3262,16 +3482,21 @@ function card(p, i) {
   var id = qid(p.id), tel = String(p.phone || '').replace(/[^\d+]/g, ''), m = p.kind === 'm', mt = miTxt(p);
   var rate = p.rating && p.count ? '<span class="rt"><span class="ms">star</span><b>' + p.rating.toFixed(1) + '</b><i>(' + p.count + ')</i></span>' : '';
   var where = '<div class="m"><span>' + esc(String(p.trade).split(' · ')[0]) + '</span>' + (p.city ? '<span class="d">·</span><span>' + esc(title(p.city)) + '</span>' : '') + (mt ? '<span class="d">·</span><span class="mi">' + mt + '</span>' : '') + '</div>';
-  var badge = m ? '<span class="pl bp"><span class="ms">bolt</span>Free quotes</span>' : '<span class="pl ok"><span class="ms">verified</span>Licensed' + (p.years ? ' ' + p.years + (p.years === 1 ? ' yr' : ' yrs') : '') + '</span>';
-  var F = p.facts && +p.facts.permits ? p.facts : null, hp = F ? (+F.homes ? kfmt(F.homes) + (+F.homes === 1 ? ' home permit' : ' home permits') : kfmt(F.permits) + (+F.permits === 1 ? ' permit' : ' permits')) : '';
-  var facts = (m ? [p.verified ? 'License verified' : '', p.sample ? 'Sample listing' : ''] : [p.workers ? 'Workers\' comp' : '', p.bonded ? 'Bonded' : '', hp]).filter(Boolean);
+  /* the facts sit in columns that line up from row to row (2026-12-19): years licensed, permits on homes, then
+     the two things the state confirms. An empty column keeps its place on wide screens so the rest stay in line. */
+  var F = p.facts && +p.facts.permits ? p.facts : null;
+  var st = function (b, l) { return b ? '<div class="rst-n"><b>' + b + '</b><span>' + l + '</span></div>' : '<div class="rst-n e" aria-hidden="true"></div>'; };
+  var cov = (m ? [p.verified ? 'License verified' : '', p.sample ? 'Sample listing' : ''] : [!p.years ? 'Licensed' : '', p.workers ? 'Workers\' comp' : '', p.bonded ? 'Bonded' : '']).filter(Boolean);
+  var facts = '<div class="fx rst">' + (m ? '<span class="pl bp"><span class="ms">bolt</span>Free quotes</span>' : st(p.years ? p.years + (p.years === 1 ? ' yr' : ' yrs') : '', 'licensed')
+      + st(F ? kfmt(+F.homes || +F.permits) : '', F && +F.homes ? (+F.homes === 1 ? 'home permit' : 'home permits') : F && +F.permits === 1 ? 'permit' : 'permits'))
+    + '<ul class="rst-c">' + cov.map(function (c) { return '<li><span class="ms">check</span>' + c + '</li>'; }).join('') + '</ul></div>';
   var main = m ? '<button type="button" class="btn mint sm" onclick="BPM.quote(\'' + id + '\')">Get a quote</button>'
     : '';   /* licensed pros: the row itself opens their page; the report (and its score) is one step further in */
-  var call = !m && tel ? '<a class="ib call" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(p.id) + '" aria-label="Call ' + esc(p.name) + '"><span class="ms">call</span></a>' : '';
+  var call = !m && tel ? '<a class="ib call" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(p.id) + '" aria-label="Call ' + esc(p.name) + '"><span class="ms">call</span><span class="ib-l" aria-hidden="true">Call</span></a>' : '';
   return '<article class="row lr' + (m ? '' : ' go') + '" data-id="' + esc(p.id) + '" style="--i:' + Math.min(i || 0, 10) + '" onclick="BPM.rowTap(event,\'' + id + '\')">'
     + '<div class="rb">' + (matchOn() && S.sort === 'match' && S.num[p.id] === 1 ? '<span class="topm"><span class="ms">workspace_premium</span>Top match for your job</span>' : '') + '<div class="lr-t"><h3 class="nh"><button type="button" class="nm" onclick="BPM.open(\'' + id + '\')">' + esc(p.name) + '</button></h3>' + (matchOn() ? scoreTag(p) : rate) + '</div>'
-    + where + (matchOn() ? matchLine(p) : '<div class="fx">' + badge + facts.map(function (f) { return '<span>' + f + '</span>'; }).join('') + '</div>') + '</div>'
-    + '<div class="ra">' + main + '<div class="ra-s">' + call + '<button type="button" class="ib' + (savedHas(p.id) ? ' on' : '') + '" onclick="BPM.save(\'' + id + '\')" aria-pressed="' + savedHas(p.id) + '" aria-label="Save ' + esc(p.name) + '"><span class="ms">favorite</span></button>' + cmpBtn(p) + '</div></div>'
+    + where + (matchOn() ? matchLine(p) : '') + '</div>' + (matchOn() ? '' : facts)
+    + '<div class="ra">' + main + '<div class="ra-s">' + call + '<button type="button" class="ib sv' + (savedHas(p.id) ? ' on' : '') + '" onclick="BPM.save(\'' + id + '\')" aria-pressed="' + savedHas(p.id) + '" aria-label="Save ' + esc(p.name) + '"><span class="ms">favorite</span><span class="ib-l" aria-hidden="true">Save</span></button>' + cmpBtn(p) + '</div></div>'
     + '</article>';
 }
 /* the big card (Cards layout): a cover, then the name and rating, what and where, and the one button.
@@ -3575,6 +3800,10 @@ function drawCompare() {
     if (L.some(function (p) { return signoff(fPer(p)); })) row('Signed off by inspectors', 'Permits two or more years old', cell(function (p) { var so = signoff(fPer(p)); return so ? '<b>' + so.pct + '%</b> <small>' + num(so.d) + ' of ' + num(so.j) + '</small>' + (so.x ? '<br><small>' + num(so.x) + ' expired</small>' : '') : no('—'); }));
     if (L.some(function (p) { return inspOf(p); })) row('Inspection results approved', 'Typical differs by area', cell(function (p) { var i = inspOf(p); return i ? '<b>' + i.pct + '%</b> <small>' + num(i.ok) + ' of ' + num(i.n) + '</small><br><small>' + esc(i.where) + ', typical ' + i.typ[0] + ' to ' + i.typ[1] + '%</small>' : no('—'); }));
     if (L.some(function (p) { return solarOf(p); })) row('Solar systems connected', 'Statewide', cell(function (p) { var x = solarOf(p); return x ? num(x.n) + (+x.recent ? '<small>' + num(x.recent) + ' in the last 3 years</small>' : '') : no('—'); }));
+    if (L.some(function (p) { return actOf(p); })) {
+      row('Busiest year', 'In the records we have', cell(function (p) { var A = actOf(p); return A ? '<b>' + A.peak + '</b> <small>' + num(A.max) + (A.max === 1 ? ' permit' : ' permits') + '</small>' : no('—'); }));
+      row('Where they work most', 'By permits', cell(function (p) { var A = actOf(p); return A && A.zs.length ? '<span class="sbs-ls">' + A.zs.slice(0, 3).map(function (q) { return (q.name ? esc(q.name) : 'ZIP') + ' <small>' + q.z + '</small>'; }).join('<br>') + '</span>' : no('—'); }));
+    }
     row('Most common work', '', cell(function (p) {
       var F = fPer(p); if (!F) return no('—');
       var k = Object.keys(F.kinds || {}).filter(function (x) { return /[a-z]{3}/.test(x) && !/^older permit$/i.test(x); }).sort(function (a, b) { return F.kinds[b] - F.kinds[a]; }).slice(0, 3);
@@ -3648,8 +3877,8 @@ function resHead(all, what, n) {
     : '<h1>' + esc(S.qt ? title(S.qt) + ' pros' : /\b(pros?|contractors?|services?)$/i.test(what) ? title(what) : /^(roofers?|plumbers?|electricians?|painters?|landscapers?|remodelers?)$/i.test(what) ? title(tradeIn(what.toLowerCase()) || what) + ' pros' : title(what) + ' pros') + ' near ' + esc(title(S.near)) + '</h1>';
   var sub = '<p class="count">' + n + (byName ? (n === 1 ? ' result' : ' results') : n === 1 ? ' pro' : ' pros') + (S.qt && !S.home ? ' for “' + esc(what.toLowerCase()) + '”' : '')
     + (S.home ? ' <span class="d">·</span> <button type="button" class="linkb" onclick="BPM.where()">' + (S.nearGuess ? 'Use your ZIP' : 'Change area') + '</button>' : byName ? ' <span class="d">·</span> closest to ' + esc(title(S.near)) + ' first' : ' <span class="d">·</span> licenses checked with the state') + '</p>';
-  return '<div class="rh"><div class="rh-tx">' + h + sub + '</div></div>'
-    + '<div class="rbar">' + seg(all) + (S.home || matchOn() ? '' : '<button type="button" class="tab mkb" onclick="BPM.match()"><span class="ms">auto_awesome</span>Match me</button>') + '<button type="button" class="tab tools' + (S.tools ? ' on' : '') + '" onclick="BPM.tools()" aria-expanded="' + !!S.tools + '"><span class="ms">tune</span><span class="tl-l">Filters</span>' + (nf ? ' <span class="n">' + nf + '</span>' : '') + '</button></div>';
+  return '<div class="rh"><div class="rh-tx">' + h + sub + '</div>'
+    + '<div class="rbar">' + seg(all) + (S.home || matchOn() ? '' : '<button type="button" class="tab mkb" onclick="BPM.match()"><span class="ms">auto_awesome</span>Match me</button>') + '<button type="button" class="tab tools' + (S.tools ? ' on' : '') + '" onclick="BPM.tools()" aria-expanded="' + !!S.tools + '"><span class="ms">tune</span><span class="tl-l">Filters</span>' + (nf ? ' <span class="n">' + nf + '</span>' : '') + '</button></div></div>';
 }
 BPM.lay = function (k) { if (S.lay === k) return; S.lay = k; ls.set('bpm_view', k); T('filter', { q: 'layout:' + k }); if (S.mapOn) { S.mapOn = false; document.body.classList.remove('mapon'); } S.anim = true; drawResults(); jump(0); };
 function drawResults() {
@@ -3693,12 +3922,13 @@ function drawResults() {
   if (S.home) left = homeHead() + left + homeFoot();
   var anim = S.anim && !CALM; S.anim = false;
   var grid = S.lay === 'grid';
-  m.innerHTML = tabs(all) + '<div class="page"><div class="res' + (grid ? ' nomap' : '') + (anim ? ' anim' : '') + '"><div class="res-l">' + left + '</div>' + (grid ? '' : '<div class="res-m" id="mapSlot"></div>') + '</div></div>'
+  m.innerHTML = tabs(all) + '<div class="page"><div class="res' + (grid ? ' nomap' : '') + (anim ? ' anim' : '') + '"><div class="res-l">' + left + '</div>' + (grid ? '' : '<div class="res-m' + (all.length || S.busy || !S.res ? '' : ' mt') + '" id="mapSlot"><button type="button" class="mapx" onclick="BPM.mapToggle()" aria-label="' + (S.mapOn ? 'Back to the list' : 'Open the map full screen') + '"><span class="ms">' + (S.mapOn ? 'close_fullscreen' : 'open_in_full') + '</span></button></div>') + '</div></div>'
     + (!S.home && !grid && all.length ? '<button type="button" class="mapfab" onclick="BPM.mapToggle()"><span class="ms">' + (S.mapOn ? 'view_agenda' : 'map') + '</span><span>' + (S.mapOn ? 'List' : 'Map') + '</span></button>' : '')
     + (S.home ? '<div class="qbar"><button type="button" class="btn ink" onclick="BPM.match()"><span class="ms">checklist</span>Best match</button><button type="button" class="btn ghost" onclick="BPM.toCheck()"><span class="ms">verified_user</span>Check a license</button></div>' : '');
   if (!grid) mapMount(list); else if (MAP.el && MAP.el.parentNode) MAP.el.parentNode.removeChild(MAP.el);
   drawTray();
   watchMore();
+  watchBand();
 }
 BPM.tab = function (k) { S.tab = k; S.f.bp = k === 'bp'; S.f.lic = k === 'lic'; S.shown = 12; S.pick = ''; if (S.mapOn) BPM.mapToggle(false); drawResults(); };
 BPM.tools = function () { S.tools = !S.tools; drawResults(); };
@@ -3731,10 +3961,29 @@ function watchMore() {
   MORE_IO.observe(mb);
 }
 BPM.retry = function () { search(); };
+/* On phones the map is a band above the list (2026-12-19, owner: "The map should be on top of the mobile search,
+   cuz i dont want it to just be a list"). In the band one finger scrolls the page and two move the map, so a thumb on
+   the map never traps the page; the corner button opens it full screen, where one finger moves it. Once the band has
+   scrolled away a "Map" button floats over the list. */
+var BAND_IO = null, PHONE = window.matchMedia ? window.matchMedia('(max-width:980px)') : { matches: false };
+function mapHands() {
+  if (!MAP.gl || !MAP.gl.cooperativeGestures) return;
+  try { MAP.gl.cooperativeGestures[PHONE.matches && !S.mapOn ? 'enable' : 'disable'](); } catch (e) {}
+}
+function watchBand() {
+  if (BAND_IO) { BAND_IO.disconnect(); BAND_IO = null; }
+  var slot = $('mapSlot'); document.body.classList.remove('mapoff');
+  if (!slot || !window.IntersectionObserver) return;
+  BAND_IO = new IntersectionObserver(function (es) { if (!S.mapOn) document.body.classList.toggle('mapoff', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }, { rootMargin: '-80px 0px 0px 0px' });
+  BAND_IO.observe(slot);
+}
+if (PHONE.addEventListener) PHONE.addEventListener('change', function () { mapHands(); if (MAP.gl) setTimeout(function () { MAP.gl.resize(); fitPins(); }, 60); });
 BPM.mapToggle = function (v) {
   S.mapOn = v == null ? !S.mapOn : !!v; document.body.classList.toggle('mapon', S.mapOn);
   var b = document.querySelector('.maptab'); if (b) b.classList.toggle('on', S.mapOn);
   var fb = document.querySelector('.mapfab'); if (fb) fb.innerHTML = '<span class="ms">' + (S.mapOn ? 'view_agenda' : 'map') + '</span><span>' + (S.mapOn ? 'List' : 'Map') + '</span>';
+  var mx = document.querySelector('.mapx'); if (mx) { mx.firstChild.textContent = S.mapOn ? 'close_fullscreen' : 'open_in_full'; mx.setAttribute('aria-label', S.mapOn ? 'Back to the list' : 'Open the map full screen'); }
+  mapHands();
   document.querySelectorAll('.tab.sg').forEach(function (x) { x.classList.toggle('on', !S.mapOn && x.getAttribute('onclick').indexOf("'" + (S.tab || 'all') + "'") > 0); });
   if (S.mapOn) jump(0);
   setTimeout(function () { if (MAP.gl) MAP.gl.resize(); fitPins(); }, 30);
@@ -3772,10 +4021,11 @@ function mapMount(list) {
     var gl = MAP.gl = new maplibregl.Map({ container: MAP.el, style: 'https://tiles.openfreemap.org/styles/liberty', center: [-118.3, 34.1], zoom: 9, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, cooperativeGestures: false });
     gl.touchZoomRotate.disableRotation();
     gl.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
-    var ok = false; gl.on('load', function () { ok = true; gTone(gl); });
+    var ok = false; gl.on('load', function () { ok = true; gTone(gl); if (PHONE.matches) { var at = MAP.el.querySelector('.maplibregl-ctrl-attrib'); if (at) { at.classList.remove('maplibregl-compact-show'); at.removeAttribute('open'); } } });
     var swap = function () { if (ok) return; ok = true; try { gl.setStyle(GREY); } catch (e) {} };
     gl.on('error', function () { if (!ok) swap(); });
     setTimeout(swap, 8000);
+    mapHands();
     var zl = function () { MAP.el.classList.toggle('zl', gl.getZoom() >= 13); };
     gl.on('zoom', zl); gl.on('load', zl); gl.on('moveend', declutter);
     gl.on('click', function (e) { if (!e.originalEvent || !e.originalEvent.target.closest('.pin,.hpop')) pickPin(''); });
@@ -3833,8 +4083,20 @@ function locHtml(p, id) {
   var z = String(p.zip || '');
   if (!/^\d{5}$/.test(z) || (MAP.zips && !MAP.zips[z])) return '';
   var far = locFar(p);
-  return '<div class="locb" id="locSlot" data-id="' + esc(id) + '"><div class="locb-c"><span class="ms" aria-hidden="true">location_on</span><div><b>Based in ' + (p.city ? esc(title(p.city)) + ', CA ' : '') + esc(z) + '</b>'
-    + '<small><span id="locFar"' + (far ? '' : ' hidden') + '>' + esc(far) + (far ? ' · ' : '') + '</span>Shows the area, not a street address</small></div></div></div>';
+  return '<div class="locb' + (S.rep && actOf(p) && actOf(p).zs.length ? ' wk' : '') + '" id="locSlot" data-id="' + esc(id) + '"><div class="locb-c"><span class="ms" aria-hidden="true">location_on</span><div><b>Based in ' + (p.city ? esc(title(p.city)) + ', CA ' : '') + esc(z) + '</b>'
+    + '<small><span id="locFar"' + (far ? '' : ' hidden') + '>' + esc(far) + (far ? ' · ' : '') + '</span>' + (S.rep && actOf(p) && actOf(p).zs.length ? 'Circles show where they pull the most permits' : 'Shows the area, not a street address') + '</small></div></div></div>';
+}
+/* the ZIP codes where they pull the most permits, as soft circles sized by how many (report only) */
+function locWork(p, kind) {
+  (LOC.wk || []).forEach(function (m) { try { m.remove(); } catch (e) {} }); LOC.wk = [];
+  var A = kind === 'r' ? actOf(p) : null; if (!A || !LOC.gl || !A.zs.length) return;
+  var mx = A.zs[0].n;
+  A.zs.forEach(function (q) {
+    if (!q.at) return;
+    var d = document.createElement('div'), s = Math.round(12 + 16 * Math.sqrt(q.n / mx)); d.className = 'wkdot'; d.style.width = d.style.height = s + 'px';
+    d.title = (q.name ? q.name + ' ' : '') + q.z + ': ' + q.n.toLocaleString('en-US') + (q.n === 1 ? ' permit' : ' permits');
+    LOC.wk.push(new maplibregl.Marker({ element: d, anchor: 'center' }).setLngLat([q.at[1], q.at[0]]).addTo(LOC.gl));
+  });
 }
 function locMount(p, id, kind) {
   var slot = $('locSlot'); if (!slot) return;
@@ -3849,6 +4111,10 @@ function locMount(p, id, kind) {
     var at = [z[1], z[0]], key = id + '|' + kind, far = locFar(p), f = $('locFar');
     /* the opening view: the state, leaning toward their part of it so the dot is in the picture from the start */
     var slim = LOC.el.clientWidth < 520, wide = { center: [(at[0] - 119.4) / 2, (at[1] + 37.2) / 2], zoom: slim ? 3.8 : 4.2 }, LOC_ZOOM = slim ? 11 : 11.3;
+    /* pull back far enough to take in the areas they work within 20 miles of their base */
+    var WA = kind === 'r' ? actOf(p) : null, reach = 0;
+    if (WA) WA.zs.forEach(function (q) { if (!q.at) return; var d = miB(z, q.at); if (d <= 20 && d > reach) reach = d; });
+    if (reach > 1) LOC_ZOOM = Math.max(8.6, Math.min(LOC_ZOOM, Math.log(78271.517 * Math.cos(at[1] * Math.PI / 180) * Math.max(60, LOC.el.clientHeight / 2 - 26) / (reach * 1609.34)) / Math.LN2));
     var ring = function () { var g = LOC.gl, i = LOC.mk && LOC.mk.getElement().firstChild; if (g && i) i.style.setProperty('--d', Math.max(0, Math.round(2 * LOC_RING / (78271.517 * Math.cos(at[1] * Math.PI / 180) / Math.pow(2, g.getZoom())))) + 'px'); };
     LOC.ring = ring;
     var tidy = function () { var a = LOC.el.querySelector('.maplibregl-ctrl-attrib'); if (a) { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } };
@@ -3868,7 +4134,7 @@ function locMount(p, id, kind) {
         var d = document.createElement('div'); d.className = 'locdot'; d.innerHTML = '<i></i>';
         LOC.mk = new maplibregl.Marker({ element: d, anchor: 'center' }).setLngLat(at).addTo(gl);
       } else { gl = LOC.gl; gl.stop(); gl.resize(); LOC.mk.setLngLat(at); }
-      ring();
+      ring(); locWork(p, kind);
     } catch (e) { LOC.gl = null; return hide(); }
     LOC.key = key;
     var there = function () { tidy(); if (LOC.key === key) LOC.el.classList.add('there'); };
@@ -4087,6 +4353,10 @@ function drawProfile() {
   var nm0 = (rep && rep.name) || (base && base.name) || '';
   var crumbR = (S.fromCheck || S.fromCmp) && !S.fromProfile ? crumb : '<button type="button" class="crumb" onclick="BPM.backRep()"><span class="ms">arrow_back</span>' + (nm0 ? esc(nm0) : 'Company page') + '</button>';
   if (isCa && S.rep && runGate(id, base, crumbR)) return;
+  if (isCa && base && base.rvOff && !rep) {   /* a revoked license waits for its record: there is no company page to show first */
+    if (REP[id] && REP[id].err) return gone('We couldn\'t find that license');
+    m.innerHTML = '<div class="wrap pf"><div class="skel" style="height:34px;width:40%;margin:20px 0"></div><div class="skel" style="height:220px"></div></div>'; return;
+  }
   if (!member && !base && !rep) {
     if (S.busy || (isCa && REP[id] && REP[id].loading)) { m.innerHTML = '<div class="wrap pf"><div class="skel" style="height:34px;width:40%;margin:20px 0"></div><div class="skel" style="height:220px"></div></div>'; return; }
     return gone(isCa ? 'We couldn\'t find that license' : 'We couldn\'t find that pro');
@@ -4097,7 +4367,7 @@ function drawProfile() {
   var name = p.name || 'Contractor', trade = p.trade || '', city = p.city ? title(p.city) + (p.state ? ', ' + p.state : '') : '';
   if (S.viewed !== id) { S.viewed = id; T('profile_view', { pro: id }); }
   var tel = String(p.phone || '').replace(/[^\d+]/g, ''), sid = qid(id);
-  if (!member) return S.rep ? drawReport(p, id, rvd, crumbR) : drawCompany(p, id, rvd, crumb);
+  if (!member) return S.rep || p.rvOff ? drawReport(p, id, rvd, S.rep ? crumbR : crumb) : drawCompany(p, id, rvd, crumb);
   document.title = name + ' · BuilderPro';
   var bp = member && p.builderpro, yl = member && p.yelp;
   var rt = bp && bp.count ? bp : yl && yl.count ? yl : rvd && rvd.n ? { rating: +rvd.avg, count: rvd.n } : (p.rating ? { rating: p.rating, count: p.count } : null);
@@ -4154,6 +4424,8 @@ function drawCompany(p, id, rvd, crumb) {
   fact('construction', 'Licensed for', esc(tr.join(', ')));
   fact('workspace_premium', 'Licensed since', p.since ? esc(String(p.since).slice(0, 4)) + (p.years >= 1 ? ' · ' + p.years + (p.years === 1 ? ' year' : ' years') : '') : '');
   fact('location_on', 'Based in', city ? esc(city) + (p.zip ? ' ' + esc(p.zip) : '') : '');
+  var WA = actOf(p), wn = []; if (WA) WA.zs.forEach(function (q) { if (q.name && wn.indexOf(q.name) < 0 && wn.length < 3) wn.push(q.name); });
+  fact('map', 'Works mostly in', wn.length ? esc(wn.join(', ')) : '');
   fact('call', 'Phone', tel ? '<a href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(id) + '">' + esc(p.phone) + '</a>' : '');
   fact('badge', 'State license', '#' + esc(p.lic));
   fact('storefront', 'Also known as', p.dba ? esc(p.dba) : '');
@@ -4281,6 +4553,15 @@ function mobileBar(p, member) {
   if (member) return '<div class="mbar"><div><b>Free quote, no sign-up</b><span>' + esc(p.name) + '</span></div><button type="button" class="btn mint sm" onclick="BPM.quote(\'' + qid(p.id) + '\')">Request a quote</button></div>';
   return '<div class="mbar"><div><b>Compare before you sign</b><span>Free quotes from licensed pros</span></div><button type="button" class="btn mint sm" onclick="BPM.quoteReq(\'' + esc(String(p.lic || '').replace(/\D/g, '')) + '\')">Get quotes</button></div>';
 }
+/* the report on paper (2026-12-19): every section opens for the print, then closes again */
+BPM.printRep = function () {
+  var ds = [].slice.call(document.querySelectorAll('.crep details.r2-d')), was = ds.map(function (d) { return d.open; });
+  T('filter', { q: 'report:print' });
+  ds.forEach(function (d) { d.open = true; });
+  var back = function () { window.removeEventListener('afterprint', back); ds.forEach(function (d, i) { d.open = was[i]; }); };
+  window.addEventListener('afterprint', back);
+  setTimeout(function () { try { window.print(); } catch (e) { back(); } }, 60);
+};
 BPM.share = function () {
   var u = location.href, t = document.title; T('share', { pro: S.id });
   if (navigator.share) { navigator.share({ title: t, url: u }).catch(function () {}); return; }
