@@ -17,10 +17,13 @@
 //        the rest of the row alone; "la2" (LA certificate-of-occupancy permits after May 2023) and
 //        "sf" (San Francisco) rows are whole rows. Gate: header x-import-key, whose SHA-256 must
 //        equal ai_config.permit_import_sha. That row is '' (off) except while a load is running.
-//   { op:"putx", kind:"insp"|"insp_sdc"|"insp_marin", rows:[...] }   up to 2,000 rows   -> { ok, upserted }
+//   { op:"putx", kind:"insp"|"insp_sdc"|"insp_marin"|"act", rows:[...] }   up to 2,000 rows   -> { ok, upserted }
 //        Other small per-license records worked out off-line (tools/permit-inspections.py: inspection
 //        results for Los Angeles, San Diego County and Marin County) into public.pro_extra:
-//        { lic, ...numbers, dates, small count maps }. ("solar" is reserved and not loaded.)
+//        { lic, ...numbers, dates, small count maps }. "act" is permits per year and per ZIP
+//        code (tools/permit-activity.py). ("solar" is reserved and not loaded.)
+//   { op:"putr", rows:[{ lic, name, on, src }] }   up to 2,000 rows   -> { ok, upserted }
+//        The state board's monthly revoked-license lists into public.pro_revoked.
 //        Same one-time import key as "put".
 //
 //   la     LA City LADBS permits 2013-01..2023-05   data.lacity.org/resource/hbkd-qubn
@@ -327,8 +330,9 @@ async function put(b: Row) {
 
 /* ------------------------------------------------------------ putx */
 // Small per-license records of other kinds (inspections, solar installs...) into public.pro_extra.
-// Only plain facts get through: whole or decimal numbers, dates, and small label -> count maps.
-const X_KIND = new Set(["insp", "insp_sdc", "insp_marin", "solar"]);
+// Only plain facts get through: whole or decimal numbers, dates, and small label -> count maps
+// (up to 40 entries, enough for one count per year since 1990).
+const X_KIND = new Set(["insp", "insp_sdc", "insp_marin", "solar", "act"]);
 export function cleanExtra(kind: string, r: Row, now: string): Row | null {
   const lic = String(r?.lic ?? "");
   if (!/^[1-9]\d{2,7}$/.test(lic)) return null;
@@ -340,7 +344,7 @@ export function cleanExtra(kind: string, r: Row, now: string): Row | null {
     else if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)) data[k] = v;
     else if (v && typeof v === "object" && !Array.isArray(v)) {
       const m: Record<string, number> = {};
-      for (const [label, n] of Object.entries(v as Row).slice(0, 8)) {
+      for (const [label, n] of Object.entries(v as Row).slice(0, 40)) {
         const t = String(label).replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, 40);
         if (t && whole(n) > 0) m[t] = whole(n);
       }
@@ -370,6 +374,40 @@ async function putx(b: Row) {
   return json({ ok: true, kind, upserted: rows.length });
 }
 
+/* ------------------------------------------------------------ putr */
+// The state board's revoked-license lists into public.pro_revoked: license, business name, date, and the
+// list the row was read from. Nothing else is stored.
+const R_SRC = /^https:\/\/www\.cslb\.ca\.gov\/Resources\/Reports\/Revoked\/Revoked\d{6}\.pdf$/;
+export function cleanRevoked(r: Row, now: string): Row | null {
+  const lic = String(r?.lic ?? "");
+  if (!/^[1-9]\d{2,7}$/.test(lic)) return null;
+  const name = String(r?.name ?? "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+  const on = day(r?.on);
+  if (!name || !on) return null;
+  const src = String(r?.src ?? "");
+  const earlier = Array.isArray(r?.earlier) ? (r.earlier as unknown[]).map(day).filter((d) => !!d && d < on).slice(0, 10) : [];
+  return {
+    lic, name, revoked_on: on, src: R_SRC.test(src) ? src : "", times: Math.max(1, Math.min(whole(r?.times_listed ?? r?.times), 50)),
+    earlier, back: r?.stayed === true || r?.back === true, loaded_at: now,
+  };
+}
+async function putr(b: Row) {
+  if (!Array.isArray(b.rows) || b.rows.length > 2000) return json({ ok: false, error: "rows: up to 2000" }, 400);
+  const now = new Date().toISOString();
+  const seen = new Set<string>();
+  const rows = (b.rows as Row[]).map((r) => cleanRevoked(r, now)).filter((r): r is Row => !!r && !seen.has(String(r.lic)) && !!seen.add(String(r.lic)));
+  if (!rows.length) return json({ ok: true, upserted: 0 });
+  const r = await rest("pro_revoked?on_conflict=lic", {
+    method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(rows),
+  });
+  if (!r.ok) {
+    const t = (await r.text()).slice(0, 300);
+    console.error("pro-facts putr", r.status, t);
+    return json({ ok: false, error: `upsert failed: ${r.status} ${t}` }, 502);
+  }
+  return json({ ok: true, upserted: rows.length });
+}
+
 async function status() {
   const rows: Row = {};
   for (const s of [...Object.keys(SOURCES), "la2", "sf"]) {
@@ -385,10 +423,11 @@ Deno.serve(async (req) => {
   if (!cron && !(await importAllowed(req))) return json({ ok: false, error: "unauthorized" }, 401);
   let b: Row = {};
   try { b = await req.json(); } catch { return json({ ok: false, error: "Bad request" }, 400); }
-  if (!cron && b.op !== "put" && b.op !== "putx") return json({ ok: false, error: "unauthorized" }, 401);   // the import key only loads rows
+  if (!cron && b.op !== "put" && b.op !== "putx" && b.op !== "putr") return json({ ok: false, error: "unauthorized" }, 401);   // the import key only loads rows
   try {
     if (b.op === "put") return await put(b);
     if (b.op === "putx") return await putx(b);
+    if (b.op === "putr") return await putr(b);
     if (b.op === "sync") return await sync(b);
     if (b.op === "status") return await status();
     return json({ ok: false, error: "Unknown op" }, 400);
