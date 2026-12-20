@@ -2035,6 +2035,34 @@ html body .r2-a .r2-g>.r2-q:first-child{border-top:0}
 @media (max-width:640px){html body .r2-a .r2-g{padding:2px 16px 4px;border-radius:20px}}
 @media (prefers-reduced-transparency:reduce){html body :is(.row.lr,.rh,.run-c,.steps li,.shw,.cfx,.panel,.hero){background:#fff}}
 @media print{#dlRibbons{display:none !important}}
+
+/* ===== p23: the BuilderPro rating on rows and reports (2026-12-20) ===== */
+.bst{position:relative;display:inline-block;flex:none;line-height:1;white-space:nowrap;vertical-align:middle}
+.bst .ms{font-size:17px;font-variation-settings:'FILL' 1,'wght' 500;letter-spacing:0}
+.bst-0 .ms{color:rgba(21,24,28,.13)}
+.bst-1{position:absolute;inset:0 auto 0 0;overflow:hidden}
+html body .bst-0,html body .bst-1{display:flex;flex-wrap:nowrap}
+html body .bst .ms{display:block;flex:none;width:1em;height:1em;margin:0;line-height:1}
+.bst-1 .ms{color:#E2A33A}
+html body .rst-n.brt b{display:flex;align-items:center;gap:8px}
+html body .rst-n.brt b em{font-style:normal}
+@media (min-width:1181px){
+  html body .row.lr .rst-n.brt{grid-column:2/4;width:184px}
+}
+@media (min-width:1181px) and (max-width:1339px){
+  html body .row.lr .rst-n.brt{width:168px}
+  html body .row.lr .rst-n.brt .bst .ms{font-size:15px}
+}
+@media (max-width:1180px){
+  html body .row.lr .rst-n.brt{min-width:150px}
+}
+@media (max-width:359px){
+  html body .row.lr .rst-n.brt{min-width:0}
+  html body .row.lr .rst-n.brt .bst .ms{font-size:14px}
+}
+.vd-br{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:13.5px;color:var(--mut)}
+.vd-br b{font-family:var(--disp);font-size:16px;font-weight:600;color:var(--ink0);font-variant-numeric:tabular-nums}
+.vd-br i{font-style:normal}
 </style>
 <!--seo-->
 <meta property="og:site_name" content="BuilderPro">
@@ -2531,7 +2559,7 @@ function homeHead() {
 }
 /* the same line as the caption of the list's header panel, once there are results to head */
 function homeTag() {
-  return '<p class="hline rh-tag" id="heroH"><span class="rh-ti" aria-hidden="true"><span class="ms">verified_user</span></span><span><b>Find a contractor you can trust.</b> Every license is checked with the state.</span></p>';
+  return '<p class="hline rh-tag" id="heroH"><span><b>Find a contractor you can trust.</b> Every license is checked with the state.</span></p>';
 }
 function checkHead() {
   var en = !S.heroShown && !CALM ? ' enter' : ''; S.heroShown = true;
@@ -2993,6 +3021,30 @@ function bscore(p, rvd) {
   p._bk = key; p._bs = { s: sc, pt: pt, mid: mid, q: q, cap: down && sum > 40, off: off, rv: !!p.rvOff, held: held, label: label, t: sc >= 80 ? 'hi' : sc >= 70 ? 'mid' : 'lo' };
   return p._bs;
 }
+/* the BuilderPro rating (2026-12-20, owner: "make the cards show their builderpro 1-5 star rating ... combine
+   multiple reviews ... and weigh it"). 1.0 to 5.0 stars, worked out the same way for everyone:
+   - the public record: the BuilderPro Score without its reviews part, divided by 20. It counts like BR_REC reviews,
+     so a few reviews move the rating and many reviews carry it;
+   - each homeowner review left here counts as one (BR_W.bp). More review sources plug in through BR_W, each with
+     its own weight, only where the source's terms allow its ratings to be combined into another rating. Google's
+     and Yelp's terms don't, so their ratings are shown beside this one, with their names on them, never inside it.
+   - an expired, suspended or revoked license holds it at 2.0 or less, whatever the reviews say. */
+var BR_REC = 5, BR_W = { bp: 1 };
+function brate(p, rvd) {
+  var b = bscore(p, rvd); if (!b) return null;
+  var down = /^License (revoked|suspended|not current)/.test(b.label);
+  var rec = b.s - b.pt.rev + 5; if (down) rec = Math.min(rec, 40);
+  var rs = Math.max(1, Math.min(5, rec / 20));
+  var rn = rvd && rvd.n ? +rvd.n : +p.count || 0, ra = rvd && rvd.n ? +rvd.avg : +p.rating || 0, w = rn * BR_W.bp;
+  var r = rn && ra ? (rs * BR_REC + ra * w) / (BR_REC + w) : rs;
+  if (down) r = Math.min(r, 2);
+  r = Math.max(1, Math.min(5, Math.round(r * 10) / 10));
+  return { r: r, n: rn, rec: Math.round(rs * 10) / 10, down: down };
+}
+function bstars(r) {
+  var five = '<span class="ms">star</span><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span>';
+  return '<span class="bst" aria-hidden="true"><span class="bst-0">' + five + '</span><span class="bst-1" style="width:' + (r / 5 * 100).toFixed(1) + '%">' + five + '</span></span>';
+}
 function scoreDial(b, id) {
   return '<div class="sco t-' + b.t + '" style="--s:' + b.s + '" role="img" aria-label="BuilderPro Score: ' + b.s + ' out of 100. ' + b.label + '.">'
     + '<svg viewBox="0 0 80 80" aria-hidden="true"><circle class="sco-t" cx="40" cy="40" r="34"/><circle class="sco-v" cx="40" cy="40" r="34" pathLength="100"/></svg>'
@@ -3013,7 +3065,7 @@ BPM.scoreHow = function () {
   openDlg('How the BuilderPro Score works', '<div class="mhow"><p>Every licensed contractor gets a score from 0 to 100. It\'s worked out the same way for everyone, from public records you can check yourself. The points for each part are shown in the report.</p><ul>'
     + BS.map(function (b) { return '<li><span class="ms">' + b[2] + '</span><div><b>' + b[3] + ' · up to ' + b[1] + ' points</b><span>' + b[4] + '</span></div></li>'; }).join('')
     + '</ul><div class="bands"><span><b>90 to 100</b> Excellent record</span><span><b>80 to 89</b> Strong record</span><span><b>70 to 79</b> Good record</span><span><b>60 to 69</b> Limited record</span><span><b>Under 60</b> Needs a closer look</span></div>'
-    + '<p class="fine">A lower score often just means a newer license with less history. A license that shows as expired or suspended holds the score at 40 or less. The score rates the public record, not the quality of anyone\'s work. The state\'s file lists disciplinary bonds, probation and pending cases, but not the details of complaints, citations or court cases. Nobody can pay to change a score.</p></div>', { focus: '.dlg-x' });
+    + '<p><b>The BuilderPro rating</b> (1 to 5 stars) starts from the public record: the score without its reviews part, divided by 20. Each review homeowners leave here is then mixed in, and the record counts like 5 reviews, so the more reviews there are, the more they decide the rating. An expired, suspended or revoked license holds it at 2 stars or less. Ratings from Google or other sites are shown next to it with their own names, not mixed in.</p><p class="fine">A lower score often just means a newer license with less history. A license that shows as expired or suspended holds the score at 40 or less. The score rates the public record, not the quality of anyone\'s work. The state\'s file lists disciplinary bonds, probation and pending cases, but not the details of complaints, citations or court cases. Nobody can pay to change a score.</p></div>', { focus: '.dlg-x' });
 };
 /* how long they've held the license next to everyone else with the same class (their specialty when they have
    one, otherwise the general class): "longer than 83% of the 5,523 roofing licenses in California" */
@@ -3262,6 +3314,7 @@ function drawReport(p, id, rvd, crumb) {
   var wq = name + (p.city ? ' ' + title(p.city) : '') + ' CA';
   var h = '<div class="wrap pf crep' + (rev ? ' in' : '') + '">' + crumb + '<div class="pf-h"><p class="eyebrow">Contractor check</p><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div>' + stamp + '</div>' + locHtml(p, id)
     + '<div class="vd ' + v[0] + '">' + (B ? scoreDial(B, 'scoN') : '<span class="vd-ic"><span class="ms">' + v[1] + '</span></span>') + '<div><b>' + v[2] + '</b><span class="s">' + v[3] + '</span>'
+    + (B ? (function () { var R = brate(p, rvd); return R ? '<span class="vd-br" role="img" aria-label="BuilderPro rating ' + R.r.toFixed(1) + ' out of 5">' + bstars(R.r) + '<b>' + R.r.toFixed(1) + '</b><i>BuilderPro rating</i></span>' : ''; })() : '')
     + (B ? '<span class="sco-l"><em>' + B.label + '</em><button type="button" class="linkb" onclick="BPM.scoreHow()">How the score works</button></span>' : '') + '</div></div>'
     + '<div class="acts">' + acts + '</div><div class="pf-b"><div>'
     + answers + ask
@@ -3451,7 +3504,7 @@ function filtered() {
   else if (S.sort === 'best') L.sort(function (a, b) { return (b.biz ? 1 : 0) - (a.biz ? 1 : 0) || (a.biz ? bizMi(a) - bizMi(b) : a.kind !== b.kind ? (a.kind === 'm' ? -1 : 1) : a.kind === 'm' ? 0 : fit(b) - fit(a) || a.at - b.at); });
   else if (S.sort === 'years') L.sort(function (a, b) { return (b.years || 0) - (a.years || 0); });
   else if (S.sort === 'near') L.sort(function (a, b) { var x = miles(a), y = miles(b); return (x == null ? 1e9 : x) - (y == null ? 1e9 : y); });
-  else if (S.sort === 'rating') L.sort(function (a, b) { return (b.rating || 0) - (a.rating || 0) || (b.count || 0) - (a.count || 0); });
+  else if (S.sort === 'rating') L.sort(function (a, b) { var x = brate(a), y = brate(b); return (y ? y.r : b.rating || 0) - (x ? x.r : a.rating || 0) || (b.count || 0) - (a.count || 0); });
   return L;
 }
 /* best match for a homeowner: near them, does house work (not highways or tract homes), reviewed, insured, then experience */
@@ -3921,8 +3974,9 @@ function card(p, i) {
   var F = p.facts && +p.facts.permits ? p.facts : null;
   var st = function (b, l) { return b ? '<div class="rst-n"><b>' + b + '</b><span>' + l + '</span></div>' : '<div class="rst-n e" aria-hidden="true"></div>'; };
   var cov = (m ? [p.verified ? 'License verified' : '', p.sample ? 'Sample listing' : ''] : [!p.years ? 'Licensed' : '', p.workers ? 'Workers\' comp' : '', p.bonded ? 'Bonded' : '']).filter(Boolean);
-  var facts = '<div class="fx rst">' + (m ? '<span class="pl bp"><span class="ms">bolt</span>Free quotes</span>' : st(p.years ? p.years + (p.years === 1 ? ' yr' : ' yrs') : '', 'licensed')
-      + st(F ? kfmt(+F.homes || +F.permits) : '', F && +F.homes ? (+F.homes === 1 ? 'home permit' : 'home permits') : F && +F.permits === 1 ? 'permit' : 'permits'))
+  var BR = m ? null : brate(p);
+  var facts = '<div class="fx rst">' + (m ? '<span class="pl bp"><span class="ms">bolt</span>Free quotes</span>' : BR ? '<div class="rst-n brt" role="img" aria-label="BuilderPro rating ' + BR.r.toFixed(1) + ' out of 5"><b>' + bstars(BR.r) + '<em>' + BR.r.toFixed(1) + '</em></b><span>BuilderPro rating</span></div>'
+      : st('', '') + st('', ''))
     + '<ul class="rst-c">' + cov.map(function (c) { return '<li><span class="ms">check</span>' + c + '</li>'; }).join('') + '</ul></div>';
   var main = m ? '<button type="button" class="btn mint sm" onclick="BPM.quote(\'' + id + '\')">Get a quote</button>'
     : '';   /* licensed pros: the row itself opens their page; the report (and its score) is one step further in */
@@ -4304,7 +4358,7 @@ function resHead(all, what, n) {
     : '<h1>' + esc(S.qt ? title(S.qt) + ' pros' : /\b(pros?|contractors?|services?)$/i.test(what) ? title(what) : /^(roofers?|plumbers?|electricians?|painters?|landscapers?|remodelers?)$/i.test(what) ? title(tradeIn(what.toLowerCase()) || what) + ' pros' : title(what) + ' pros') + ' near ' + esc(title(S.near)) + '</h1>';
   var sub = '<p class="count">' + n + (byName ? (n === 1 ? ' result' : ' results') : n === 1 ? ' pro' : ' pros') + (S.qt && !S.home ? ' for “' + esc(what.toLowerCase()) + '”' : '')
     + (S.home ? ' <span class="d">·</span> <button type="button" class="linkb" onclick="BPM.where()">' + (S.nearGuess ? 'Use your ZIP' : 'Change area') + '</button>' : byName ? ' <span class="d">·</span> closest to ' + esc(title(S.near)) + ' first' : ' <span class="d">·</span> every license checked with the state') + '</p>';
-  var tag = S.home ? homeTag() : '<p class="rh-tag"><span class="rh-ti" aria-hidden="true"><span class="ms">' + (byName ? 'storefront' : 'verified_user') + '</span></span>' + (byName ? 'Businesses by name' : 'Licensed California contractors') + '</p>';
+  var tag = S.home ? homeTag() : '<p class="rh-tag">' + (byName ? 'Businesses by name' : 'Licensed California contractors') + '</p>';
   return '<div class="rh"><div class="rh-tx">' + tag + h + sub + '</div>'
     + '<div class="rbar">' + seg(all) + (S.home || matchOn() ? '' : '<button type="button" class="tab mkb" onclick="BPM.match()"><span class="ms">auto_awesome</span>Match me</button>') + '<button type="button" class="tab tools' + (S.tools ? ' on' : '') + '" onclick="BPM.tools()" aria-expanded="' + !!S.tools + '"><span class="ms">tune</span><span class="tl-l">Filters</span>' + (nf ? ' <span class="n">' + nf + '</span>' : '') + '</button></div></div>';
 }
