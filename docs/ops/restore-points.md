@@ -715,3 +715,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-19 See report button on the loading screen, new listing rows and header panel, look pass (20261219d): restore to e79b60eb
 - 2026-12-19 website look on find-a-pro: General Sans, glass panes, silk background (20261219e): restore to ae27517
 - 2026-12-20 BuilderPro star rating on rows and reports, header icon removed (20261220a): restore to 2e77f92
+- 2026-12-20 BuilderPro rating section with sources, Google/Yelp beside it, how it works (20261220b): restore to 5574dd3

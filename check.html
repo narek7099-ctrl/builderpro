@@ -1524,7 +1524,7 @@ body.cmpon .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
   .vd,.r2-q,.pso,.rck li,.r2-ask li,.rhx li,.cf,.pst>div,.cw-r,.jsz>div{break-inside:avoid}
   .r2-d{break-inside:auto}
   .r2-d>summary{break-after:avoid}
-  .crep .sx:has(#grBox){display:none !important}
+  .crep .sx:has(#grBox):not(.brs){display:none !important}
   .ayr-c::after{display:none !important}
   *{animation:none !important;transition:none !important}
 }
@@ -2063,6 +2063,52 @@ html body .rst-n.brt b em{font-style:normal}
 .vd-br{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:13.5px;color:var(--mut)}
 .vd-br b{font-family:var(--disp);font-size:16px;font-weight:600;color:var(--ink0);font-variant-numeric:tabular-nums}
 .vd-br i{font-style:normal}
+
+/* ===== p24: the BuilderPro rating section (2026-12-20) ===== */
+.vd-brs{display:inline-flex;align-items:center;gap:7px}
+.vd-br .linkb{font-size:13.5px}
+a.st.brt-h{color:inherit;text-decoration:none}
+a.st.brt-h:hover span{text-decoration:underline}
+.brs{scroll-margin-top:96px}
+.brs-top{display:flex;align-items:center;gap:16px;margin:6px 0 4px}
+.brs-top>b{font-family:var(--disp);font-size:46px;font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--ink0);font-variant-numeric:tabular-nums}
+.brs-top>div{display:grid;gap:6px}
+.brs-top .bst .ms{font-size:22px}
+.brs-top span{font-size:14px;color:var(--mut)}
+.brs-cap{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#FFF6E5;color:#7A4B00;font-size:14px}
+.brs-cap .ms{font-size:18px;color:#B7791F}
+.brs-k{margin:22px 0 8px;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.brs-l{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.brs-l li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid rgba(21,24,28,.07)}
+.brs-l li:first-child{border-top:0}
+.brs-l li>.ms{font-size:20px;color:var(--em);align-self:start;margin-top:1px}
+.brs-t b{display:block;font-size:15px;color:var(--ink0)}
+.brs-t span{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--mut)}
+.brs-v{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 8px;text-align:right;max-width:190px}
+.brs-v>b{font-family:var(--disp);font-size:18px;font-weight:600;color:var(--ink0);font-variant-numeric:tabular-nums}
+.brs-v>b.na{color:var(--mut);font-weight:500}
+.brs-v .bst .ms{font-size:14px}
+.brs-s{flex:1 1 100%;display:flex;align-items:center;justify-content:flex-end;gap:7px;font-size:12px;color:var(--mut);white-space:nowrap}
+.brs-s i{display:block;width:64px;height:5px;border-radius:9px;background:rgba(21,24,28,.08);overflow:hidden}
+.brs-s em{display:block;height:100%;border-radius:9px;background:var(--em)}
+.brs-x{display:grid;gap:10px}
+.brs-x .gmr{margin:0}
+.xsrc{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.6);border:1px solid rgba(21,24,28,.07)}
+.xsrc b{display:block;font-size:15px;color:var(--ink0)}
+.xsrc span{display:block;font-size:13.5px;line-height:1.4;color:var(--mut)}
+.xsrc .xsrc-l{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font:700 17px/1 var(--sans);color:#fff}
+.xsrc-l.g{background:#fff;color:#4A5563;border:1px solid rgba(21,24,28,.12)}
+.xsrc-l.y{background:#fff;color:#4A5563;border:1px solid rgba(21,24,28,.12)}
+.brs>.muted{margin-top:12px}
+@media (max-width:560px){
+  .brs-l li{grid-template-columns:24px minmax(0,1fr);row-gap:8px}
+  .brs-v{grid-column:2;justify-content:flex-start;text-align:left;max-width:none}
+  .brs-s{justify-content:flex-start}
+  .xsrc{grid-template-columns:34px minmax(0,1fr)}
+  .xsrc .btn{grid-column:2;justify-self:start}
+  .brs-top>b{font-size:40px}
+}
+@media print{.brs .btn,.brs .linkb,.brs-k.ao,.brs-x,.brs-m{display:none !important}}
 </style>
 <!--seo-->
 <meta property="og:site_name" content="BuilderPro">
@@ -2805,11 +2851,12 @@ function sourcesHtml(p, id) {
    Google's number with their name on it: it never feeds the BuilderPro Score. The function answers
    { off: true } until a Google key is saved for it, and the page then asks no more this visit. */
 var GR = {};
-function googleHtml(id) {
-  var g = GR[id]; if (!g || !g.rating) return '';
+function googleHtml(id, q) {
+  var g = GR[id];
+  if (!g || !g.rating) return q ? '<div class="xsrc"><span class="xsrc-l g" aria-hidden="true">G</span><div><b>Google</b><span>' + (g && g.loading ? 'Looking for their Google listing…' : 'We don\'t show their Google rating yet. You can read it on Google Maps.') + '</span></div><a class="btn line sm" target="_blank" rel="noopener nofollow" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '">Look them up</a></div>' : '';
   var url = /^https:\/\/([a-z0-9-]+\.)*google\.com\//i.test(g.url || '') ? g.url : '';
   return '<div class="gmr"><div class="gmr-n"><b>' + (+g.rating).toFixed(1) + '</b><span class="stars s">' + stars(+g.rating) + '</span></div>'
-    + '<div class="gmr-t"><b>Rating on Google</b><span>From ' + (+g.count || 0).toLocaleString('en-US') + (+g.count === 1 ? ' review' : ' reviews') + '. Not part of the BuilderPro Score.</span></div>'
+    + '<div class="gmr-t"><b>Rating on Google</b><span>From ' + (+g.count || 0).toLocaleString('en-US') + (+g.count === 1 ? ' review' : ' reviews') + ' on Google. Not part of the BuilderPro rating or Score.</span></div>'
     + (url ? '<a class="btn line sm" target="_blank" rel="noopener nofollow" href="' + esc(url) + '">Read them</a>' : '') + '<span class="gmr-by" translate="no">Google Maps</span></div>';
 }
 function loadGoogle(id) {
@@ -2818,8 +2865,8 @@ function loadGoogle(id) {
     .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) {
       d = d || {}; if (d.off) GR.off = true;
       GR[id] = +d.rating > 0 && +d.count > 0 ? { rating: +d.rating, count: +d.count, url: String(d.url || '') } : { none: true };
-      if (!GR[id].rating) return;
-      var el = $('grBox'); if (el && el.getAttribute('data-id') === id) el.innerHTML = googleHtml(id);
+      if (!GR[id].rating) { var e0 = $('grBox'); if (e0 && e0.getAttribute('data-id') === id) e0.innerHTML = googleHtml(id, e0.getAttribute('data-q') || ''); return; }
+      var el = $('grBox'); if (el && el.getAttribute('data-id') === id) el.innerHTML = googleHtml(id, el.getAttribute('data-q') || '');
       else if (S.view === 'compare') cmpPing();
     });
 }
@@ -3044,6 +3091,37 @@ function bstars(r) {
   var five = '<span class="ms">star</span><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span>';
   return '<span class="bst" aria-hidden="true"><span class="bst-0">' + five + '</span><span class="bst-1" style="width:' + (r / 5 * 100).toFixed(1) + '%">' + five + '</span></span>';
 }
+/* "BuilderPro rating" on a company's page and report (2026-12-20, owner: "add the reviews to their pages ...
+   explanation of how they work and maybe show where each score came from like 4.5 on google, 4.9 on yelp").
+   The rating, each part it's made of with how much of it that part decides, then the outside sites beside it
+   with their own names on them. Their numbers are shown, never mixed in. */
+function ratingHtml(p, id, rvd) {
+  var R = brate(p, rvd); if (!R) return '';
+  var name = p.name || 'Contractor', wq = name + (p.city ? ' ' + title(p.city) : '') + ' CA';
+  var rn = R.n, ra = rvd && rvd.n ? +rvd.avg : +p.rating || 0, wr = rn * BR_W.bp, tot = BR_REC + wr;
+  var share = function (w) { return Math.round(100 * w / tot); };
+  var src = function (ic, t, d, v, sh) {
+    return '<li><span class="ms">' + ic + '</span><div class="brs-t"><b>' + t + '</b><span>' + d + '</span></div>'
+      + '<div class="brs-v">' + (v ? '<b>' + v.toFixed(1) + '</b>' + bstars(v) : '<b class="na">–</b>') + '<span class="brs-s"><i><em style="width:' + sh + '%"></em></i>' + sh + '% of the rating</span></div></li>';
+  };
+  var lines = src('verified', 'Public record', 'License, workers\' comp, bond and permits from state and city records', R.rec, share(BR_REC))
+    + src('reviews', 'Homeowners on BuilderPro', rn ? rn + (rn === 1 ? ' review' : ' reviews') + ' left here' : 'No reviews yet. <button type="button" class="linkb" onclick="BPM.review(\'' + qid(id) + '\')">Write the first one</button>', rn ? ra : 0, share(wr));
+  var yelp = '<div class="xsrc"><span class="xsrc-l y" aria-hidden="true">y</span><div><b>Yelp</b><span>We don\'t show their Yelp rating yet. You can read it on Yelp.</span></div><a class="btn line sm" target="_blank" rel="noopener nofollow" href="https://www.yelp.com/search?find_desc=' + encodeURIComponent(name) + '&find_loc=' + encodeURIComponent((p.city ? title(p.city) + ', ' : '') + 'CA') + '">Look them up</a></div>';
+  return '<div class="sx brs" id="brs"><div class="rv-h"><h2>BuilderPro rating</h2><button type="button" class="linkb" onclick="BPM.rateHow()">How it works</button></div>'
+    + '<div class="brs-top"><b>' + R.r.toFixed(1) + '</b><div>' + bstars(R.r) + '<span>out of 5, from the public record' + (rn ? ' and ' + rn + (rn === 1 ? ' homeowner review' : ' homeowner reviews') : '') + '</span></div></div>'
+    + (R.down ? '<p class="brs-cap"><span class="ms">error</span>Held at 2 stars or less because the license isn\'t in good standing right now. See the report.</p>' : '')
+    + '<h3 class="brs-k">Where it comes from</h3><ul class="brs-l">' + lines + '</ul>'
+    + '<h3 class="brs-k ao">Also rated on</h3><div class="brs-x"><div id="grBox" data-id="' + esc(id) + '" data-q="' + esc(wq) + '">' + googleHtml(id, wq) + '</div>' + yelp + '</div>'
+    + '<p class="muted brs-m">Ratings from other sites are shown with their names on them. They aren\'t mixed into the BuilderPro rating, because those sites don\'t allow it.</p></div>';
+}
+BPM.rateHow = function () {
+  openDlg('How the BuilderPro rating works', '<div class="mhow"><p>Every licensed contractor gets a rating from 1 to 5 stars, worked out the same way for everyone. Nobody can pay to change it.</p><ul>'
+    + '<li><span class="ms">verified</span><div><b>The public record</b><span>Their BuilderPro Score out of 100, without its reviews part, divided by 20. It covers the license, workers\' comp, the bond and permits, from state and city records. It counts as much as ' + BR_REC + ' reviews.</span></div></li>'
+    + '<li><span class="ms">reviews</span><div><b>Homeowners on BuilderPro</b><span>Each review left here counts as one. With a few reviews, the record decides most of the rating. With many, the reviews do.</span></div></li>'
+    + '<li><span class="ms">error</span><div><b>License problems come first</b><span>A license that shows as expired, suspended or revoked holds the rating at 2 stars or less, whatever the reviews say.</span></div></li>'
+    + '<li><span class="ms">travel_explore</span><div><b>Other sites</b><span>Where we can show a rating from Google or another site, it sits next to ours with that site\'s name on it. It isn\'t mixed in, because those sites don\'t allow their ratings to be combined into another one.</span></div></li></ul>'
+    + '<p class="fine">Reviews are checked, and we remove fake ones. One review per person for each contractor, which they can edit later.</p></div>', { focus: '.dlg-x' });
+};
 function scoreDial(b, id) {
   return '<div class="sco t-' + b.t + '" style="--s:' + b.s + '" role="img" aria-label="BuilderPro Score: ' + b.s + ' out of 100. ' + b.label + '.">'
     + '<svg viewBox="0 0 80 80" aria-hidden="true"><circle class="sco-t" cx="40" cy="40" r="34"/><circle class="sco-v" cx="40" cy="40" r="34" pathLength="100"/></svg>'
@@ -3313,15 +3391,13 @@ function drawReport(p, id, rvd, crumb) {
   var wq = name + (p.city ? ' ' + title(p.city) : '') + ' CA';
   var h = '<div class="wrap pf crep' + (rev ? ' in' : '') + '">' + crumb + '<div class="pf-h"><p class="eyebrow">Contractor check</p><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div>' + stamp + '</div>' + locHtml(p, id)
     + '<div class="vd ' + v[0] + '">' + (B ? scoreDial(B, 'scoN') : '<span class="vd-ic"><span class="ms">' + v[1] + '</span></span>') + '<div><b>' + v[2] + '</b><span class="s">' + v[3] + '</span>'
-    + (B ? (function () { var R = brate(p, rvd); return R ? '<span class="vd-br" role="img" aria-label="BuilderPro rating ' + R.r.toFixed(1) + ' out of 5">' + bstars(R.r) + '<b>' + R.r.toFixed(1) + '</b><i>BuilderPro rating</i></span>' : ''; })() : '')
+    + (B ? (function () { var R = brate(p, rvd); return R ? '<span class="vd-br"><span role="img" aria-label="BuilderPro rating ' + R.r.toFixed(1) + ' out of 5" class="vd-brs">' + bstars(R.r) + '<b>' + R.r.toFixed(1) + '</b></span><a href="#brs" class="linkb" onclick="event.preventDefault();var e=document.getElementById(\'brs\');if(e)e.scrollIntoView({behavior:\'smooth\',block:\'start\'})">BuilderPro rating</a></span>' : ''; })() : '')
     + (B ? '<span class="sco-l"><em>' + B.label + '</em><button type="button" class="linkb" onclick="BPM.scoreHow()">How the score works</button></span>' : '') + '</div></div>'
     + '<div class="acts">' + acts + '</div><div class="pf-b"><div>'
     + answers + ask
     + '<div class="sx r2-full"><h2>The full record</h2><div class="r2-acc">' + acc.join('') + '</div></div>'
+    + ratingHtml(p, id, rvd)
     + reviewsHtml(id, rvd)
-    + '<div class="sx"><div id="grBox" data-id="' + esc(id) + '">' + googleHtml(id) + '</div><div class="xrv"><span class="ms">travel_explore</span><div><b>See what others say</b><span>Look up their reviews on other sites before you hire.</span></div>'
-    + '<a class="btn line sm" target="_blank" rel="noopener nofollow" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(wq) + '">Google</a>'
-    + '<a class="btn line sm" target="_blank" rel="noopener nofollow" href="https://www.yelp.com/search?find_desc=' + encodeURIComponent(name) + '&find_loc=' + encodeURIComponent((p.city ? title(p.city) + ', ' : '') + 'CA') + '">Yelp</a></div></div>'
     + '<div class="sx">' + quoteCta(p.rvOff ? '' : p.lic) + '</div>'
     + (p.rvOff ? '' : '<div class="sx"><div class="claim"><span class="ms">storefront</span><div><b>Is this your business?</b><span>Claim this listing free to add your details and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>')
     + '</div>' + repPanel(p) + '</div></div>' + mobileBar(p, false);
@@ -4893,9 +4969,10 @@ function drawProfile() {
 function drawCompany(p, id, rvd, crumb) {
   var name = p.name || 'Contractor', sid = qid(id), tel = String(p.phone || '').replace(/[^\d+]/g, ''), city = p.city ? title(p.city) + ', CA' : '', on = savedHas(id);
   document.title = name + (city ? ' · ' + city : '') + ' · BuilderPro';
-  var rt = rvd && rvd.n ? { rating: +rvd.avg, count: rvd.n } : (p.rating ? { rating: p.rating, count: p.count } : null);
+  loadGoogle(id);
+  var BRc = brate(p, rvd);
   var tr = String(p.trade || '').split(' · ').filter(function (x) { return x && !/^licensed contractor$/i.test(x); });
-  var meta1 = (rt ? '<span class="st"><span class="ms">star</span>' + (+rt.rating).toFixed(1) + ' <span style="color:var(--mut);font-weight:500">(' + rt.count + ' review' + (rt.count === 1 ? '' : 's') + ')</span></span><span class="d">·</span>' : '')
+  var meta1 = (BRc ? '<a class="st brt-h" href="#brs" onclick="event.preventDefault();var e=document.getElementById(\'brs\');if(e)e.scrollIntoView({behavior:\'smooth\',block:\'start\'})"><span class="ms">star</span>' + BRc.r.toFixed(1) + ' <span style="color:var(--mut);font-weight:500">BuilderPro rating' + (BRc.n ? ' · ' + BRc.n + (BRc.n === 1 ? ' review' : ' reviews') : '') + '</span></a><span class="d">·</span>' : '')
     + '<span>' + esc(tr.join(' · ') || 'Licensed contractor') + '</span>' + (city ? '<span class="d">·</span><span>' + esc(city) + '</span>' : '');
   var acts = (tel ? '<a class="act" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(id) + '"><span class="ms">call</span>Call</a>' : '')
     + '<button type="button" class="act' + (on ? ' on' : '') + '" onclick="BPM.save(\'' + sid + '\')" aria-pressed="' + on + '"><span class="ms">favorite</span>' + (on ? 'Saved' : 'Save') + '</button>'
@@ -4920,10 +4997,8 @@ function drawCompany(p, id, rvd, crumb) {
     + '<div class="acts">' + acts + '</div><div class="pf-b"><div>' + susp
     + '<div class="sx">' + teaser + '</div>'
     + '<div class="sx"><h2>About</h2><div class="cfx">' + fx.join('') + '</div><p class="muted">From the California Contractors State License Board\'s public list.</p></div>'
+    + ratingHtml(p, id, rvd)
     + reviewsHtml(id, rvd)
-    + '<div class="sx"><div class="xrv"><span class="ms">travel_explore</span><div><b>See what others say</b><span>Look up their reviews on other sites before you hire.</span></div>'
-    + '<a class="btn line sm" target="_blank" rel="noopener nofollow" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(wq) + '">Google</a>'
-    + '<a class="btn line sm" target="_blank" rel="noopener nofollow" href="https://www.yelp.com/search?find_desc=' + encodeURIComponent(name) + '&find_loc=' + encodeURIComponent((p.city ? title(p.city) + ', ' : '') + 'CA') + '">Yelp</a></div></div>'
     + '<div class="sx"><div class="claim"><span class="ms">storefront</span><div><b>Is this your business?</b><span>Claim this listing free to add your details, photos and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>'
     + '</div><aside class="panel"><h3>Before you hire</h3><ul class="facts">'
     + '<li><span class="ms ok">fact_check</span><div><b>Run the free check</b><span>A score out of 100 from public records</span></div></li>'
