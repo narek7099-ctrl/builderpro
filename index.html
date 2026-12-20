@@ -2109,6 +2109,41 @@ a.st.brt-h:hover span{text-decoration:underline}
   .brs-top>b{font-size:40px}
 }
 @media print{.brs .btn,.brs .linkb,.brs-k.ao,.brs-x,.brs-m{display:none !important}}
+
+/* ===== p25: a more detailed comparison (2026-12-20) ===== */
+.sbs-w{display:inline-flex;align-self:flex-start;margin-top:8px;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(21,24,28,.05);color:var(--mut)}
+.sbs-w.on{background:var(--mint-s);color:#075E48}
+.sbs-br{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 7px}
+.sbs-br b{white-space:nowrap}
+.sbs-w{white-space:nowrap}
+.sbs-br b{font-family:var(--disp);font-size:17px;font-weight:600;color:var(--ink0);font-variant-numeric:tabular-nums}
+.sbs-br .bst .ms{font-size:15px}
+.sbs-br.big b{font-size:22px}
+.sbs-br.big .bst .ms{font-size:18px}
+.sbs-v .brs-s{justify-content:flex-start;margin-top:6px}
+.sbs-spk{display:flex;align-items:flex-end;gap:3px;height:42px;max-width:180px;padding-bottom:1px;border-bottom:1px solid rgba(21,24,28,.1)}
+.sbs-spk i{flex:1 1 0;min-width:4px;border-radius:3px 3px 0 0;background:rgba(11,142,105,.35)}
+.sbs-spk i.pk{background:var(--em)}
+.sbs-spk i.th{background:repeating-linear-gradient(135deg,rgba(11,142,105,.3) 0 3px,transparent 3px 6px)}
+.sbs-spk+small{display:block;margin-top:5px}
+.sbs-pc{display:block}
+.sbs-pc+.sbs-pc{margin-top:8px}
+.sbs-pick{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:22px 24px;border-radius:24px;background:linear-gradient(155deg,rgba(255,255,255,.92),rgba(236,251,245,.85));border:1px solid rgba(255,255,255,.85);box-shadow:var(--gl-edge,0 10px 30px -20px rgba(21,24,28,.3))}
+.sbs-pick>.ms{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--mint-s);color:var(--em);font-size:24px}
+.sbs-pick .eyebrow{margin:0 0 4px}
+.sbs-pick h2{margin:0 0 6px;font-size:22px}
+.sbs-pick p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.5}
+.sbs-tal{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.sbs-tal li{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:12px;font-size:14px;padding-top:8px;border-top:1px solid rgba(21,24,28,.07)}
+.sbs-tal li span{color:var(--mut)}
+@media (max-width:640px){
+  .sbs-pick{grid-template-columns:1fr;padding:18px}
+  .sbs-tal li{grid-template-columns:1fr;gap:2px}
+  .sbs-spk{height:34px}
+  .sbs-br .bst .ms,.sbs-br.big .bst .ms{font-size:12.5px}
+  .sbs-br.big b{font-size:19px}
+  .sbs-w{font-size:11px;padding:3px 7px}
+}
 </style>
 <!--seo-->
 <meta property="og:site_name" content="BuilderPro">
@@ -2412,7 +2447,7 @@ function parse() {
   var cids = u.get('view') === 'compare' ? (u.get('ids') || '').split(',').map(function (x) { return x.trim(); }).filter(function (x, i, a) { return (/^ca:\d{3,8}$/.test(x) || /^[0-9a-f-]{36}$/i.test(x)) && a.indexOf(x) === i; }).slice(0, 3) : [];
   S.cids = cids.length >= 2 ? cids : [];
   S.view = u.get('view') === 'saved' ? 'saved' : u.get('view') === 'match' ? 'match' : S.cids.length ? 'compare' : onCheck ? 'check' : 'results';
-  S.cp = S.view === 'compare' && /^(score|license|permits|reviews)$/.test(u.get('p') || '') ? u.get('p') : '';
+  S.cp = S.view === 'compare' && /^(rating|score|license|permits|reviews)$/.test(u.get('p') || '') ? u.get('p') : '';
   if (S.view === 'compare') { S.id = ''; S.rep = false; S.q = ''; S.near = ls.get('bpm_near') || ''; }
   /* the match questions: a page each (p), and a later page opened cold starts at the first one */
   S.mp = S.view === 'match' ? (MPAGES.indexOf(u.get('p')) >= 0 ? u.get('p') : 'job') : '';
@@ -4129,7 +4164,7 @@ function toastUp() {
    their whole public record (market_contractor_report) and their reviews here; members show what they've
    told us. Facts only, each with where it comes from. The score appears here because this is a report. */
 var CP = { from: null, zips: false };
-var CPAGES = [['', 'Summary'], ['score', 'Score'], ['license', 'License and insurance'], ['permits', 'Permits'], ['reviews', 'Reviews and contact']];
+var CPAGES = [['', 'Summary'], ['rating', 'Rating'], ['score', 'Score'], ['license', 'License and insurance'], ['permits', 'Permits'], ['reviews', 'Reviews and contact']];
 var CP_STEPS = [['State license list', 'Status, expiration and the work each license covers'], ['Workers\' comp and bond', 'What each one has on file with the state'], ['Permit records', 'City and county permits under each license'], ['Lining them up', 'Scores and the differences worth knowing']];
 function cmpKey() { return 'cmp|' + (S.cids || []).join(','); }
 function cmpPing() { if (S.view === 'compare' && !S.id) drawCompare(); }
@@ -4253,10 +4288,30 @@ function drawCompare() {
   var ldPer = lead(function (p) { return p.wait ? null : fPer(p) ? +fPer(p).permits : 0; });
   var ldRev = lead(function (p) { var r = fRev(p); return r ? r.a : null; });
   var ldNear = lead(function (p) { return p.wait ? null : miles(p); }, true);
+  /* 2026-12-20 (owner: "make the comparison more detailed"): the rating, signed-off work, inspections and the
+     standing against everyone else, plus a tally of who leads on what */
+  var BRT = {}; L.forEach(function (p) { BRT[p.id] = p.wait ? null : brate(p, R[p.id]); });
+  var ldRate = lead(function (p) { return BRT[p.id] ? BRT[p.id].r : null; });
+  var ldSo = lead(function (p) { var so = p.wait ? null : signoff(fPer(p)); return so && so.j >= PO_ASK_MIN ? so.pct : null; });
+  var ldIns = lead(function (p) { var i = p.wait ? null : inspOf(p); return i ? i.pct : null; });
+  var ldRecent = lead(function (p) { var F = fPer(p); return F && (F.src || []).some(function (x) { return x !== 'la'; }) ? +F.recent || 0 : null; });
+  var LEADS = [['BuilderPro rating', ldRate], ['BuilderPro Score', ldScore], ['Years licensed', ldYrs], ['Permits on record', ldPer], ['Recent permits', ldRecent], ['Work signed off', ldSo], ['Inspections approved', ldIns], ['Homeowner reviews', ldRev]];
+  var wins = {}; L.forEach(function (p) { wins[p.id] = []; }); LEADS.forEach(function (x) { if (x[1] && wins[x[1]]) wins[x[1]].push(x[0]); });
+  var nLead = LEADS.filter(function (x) { return x[1]; }).length;
+  var spark = function (p) {
+    var A = actOf(p); if (!A) return null;
+    var ys = A.yrs.slice(-10), mxv = Math.max.apply(null, ys.map(function (b) { return b.v; }).concat([1]));
+    return '<div class="sbs-spk" role="img" aria-label="Permits by year, ' + ys[0].y + ' to ' + ys[ys.length - 1].y + ': ' + ys.map(function (b) { return b.y + ' ' + b.v; }).join(', ') + '">'
+      + ys.map(function (b) { return '<i class="' + (b.thin ? 'th' : '') + (b.y === A.peak ? ' pk' : '') + '" style="height:' + (b.v ? Math.max(8, Math.round(100 * b.v / mxv)) : 3) + '%" title="' + b.y + ': ' + b.v + '"></i>'; }).join('')
+      + '</div><small>' + ys[0].y + ' to ' + ys[ys.length - 1].y + ' · busiest ' + A.peak + '</small>';
+  };
+  var peerPct = function (p) { var pk = p.wait ? null : peerPick(p); return pk && p.years >= 1 ? pk : null; };
+  var permPct = function (p) { var Rk = p.rank, F = fPer(p), area = Rk ? PSRC[Rk.src] || '' : ''; return Rk && F && +Rk.n >= 200 && area ? { pct: Math.round(100 * Rk.below / Rk.n), n: +Rk.n, area: area } : null; };
   var mon = function (s, o) { var d = s ? new Date(String(s).slice(0, 10) + 'T12:00:00') : null; return d && !isNaN(d) ? d.toLocaleDateString('en-US', o || { month: 'short', year: 'numeric' }) : ''; };
   var tradeOf = function (p) { return String(p.trade || '').split(' · ')[0]; };
   var head = function (p) {
-    return '<button type="button" class="sbs-h" onclick="BPM.cmpRep(\'' + qid(p.id) + '\')" aria-label="Open ' + esc(p.name || 'contractor') + '"><b>' + esc(p.name || 'Contractor') + '</b><small>' + esc([tradeOf(p), p.city ? title(p.city) : ''].filter(Boolean).join(' · ')) + (p.sample ? ' · Sample listing' : '') + '</small></button>';
+    return '<button type="button" class="sbs-h" onclick="BPM.cmpRep(\'' + qid(p.id) + '\')" aria-label="Open ' + esc(p.name || 'contractor') + '"><b>' + esc(p.name || 'Contractor') + '</b><small>' + esc([tradeOf(p), p.city ? title(p.city) : ''].filter(Boolean).join(' · ')) + (p.sample ? ' · Sample listing' : '') + '</small>'
+      + (!p.wait && nLead >= 2 ? '<span class="sbs-w' + (wins[p.id].length ? ' on' : '') + '">' + (wins[p.id].length ? 'Leads on ' + wins[p.id].length + ' of ' + nLead : 'Leads on none') + '</span>' : '') + '</button>';
   };
   var foot = function (p, full) {
     var tel = String(p.phone || '').replace(/[^\d+]/g, '');
@@ -4270,6 +4325,10 @@ function drawCompare() {
   var member = function (p) { return p.kind === 'm'; };
   if (pg === '') {
     sub = 'The short version. Each part has a page of its own.';
+    row('BuilderPro rating', 'Out of 5 stars', cell(function (p) {
+      var r = BRT[p.id]; if (!r) return no('Not rated');
+      return '<span class="sbs-br">' + bstars(r.r) + '<b>' + r.r.toFixed(1) + '</b></span>' + best(ldRate === p.id) + '<small>' + (r.n ? 'Record and ' + r.n + (r.n === 1 ? ' review' : ' reviews') : 'From the public record') + '</small>';
+    }));
     row('BuilderPro Score', 'Out of 100', cell(function (p) {
       var b = B[p.id]; if (!b) return '<div class="sbs-ns"><span class="ms">storefront</span><small>BuilderPro member.<br>Scores cover state license records.</small></div>';
       return '<div class="sbs-sc">' + scoreDial(b, 'sbsN' + L.indexOf(p)) + '<span><em>' + b.label + '</em>' + best(ldScore === p.id) + '</span></div>';
@@ -4281,6 +4340,13 @@ function drawCompare() {
     }));
     row('Licensed', '', cell(function (p) { return member(p) ? no('Ask them') : (+p.years >= 1 ? p.years + (p.years === 1 ? ' year' : ' years') : 'Under a year') + best(ldYrs === p.id) + (p.since ? '<small>Since ' + esc(String(p.since).slice(0, 4)) + '</small>' : ''); }));
     row('Permits on record', '', cell(function (p) { var F = fPer(p); return F ? num(F.permits) + best(ldPer === p.id) + (+F.homes ? '<small>' + num(F.homes) + ' on homes</small>' : '') : no(member(p) ? 'Ask them' : 'None in our records'); }));
+    if (L.some(function (p) { return actOf(p); })) row('Permits by year', 'The last 10 years in our records', cell(function (p) { return spark(p) || no(member(p) ? 'Ask them' : 'None in our records'); }));
+    if (L.some(function (p) { return peerPct(p) || permPct(p); })) row('Against other contractors', 'Where they stand', cell(function (p) {
+      var a = peerPct(p), b = permPct(p), t = [];
+      if (a) t.push('Licensed longer than <b>' + Math.min(a.pct, 99) + '%</b><small>of ' + a.what + '</small>');
+      if (b) t.push('More permits than <b>' + Math.min(b.pct, 99) + '%</b><small>of ' + num(b.n) + ' contractors in ' + (/^City/.test(b.area) ? 'the ' : '') + esc(b.area) + '</small>');
+      return t.length ? '<span class="sbs-pc">' + t.join('</span><span class="sbs-pc">') + '</span>' : no('—');
+    }));
     row('Reviews here', '', cell(function (p) { var r = fRev(p); return r ? '<span class="st"><span class="ms">star</span>' + r.a.toFixed(1) + '</span> (' + r.n + ')' + best(ldRev === p.id) : no('None yet'); }));
     if (L.some(function (p) { return miles(p) != null; })) row('Distance', 'From your ZIP to theirs', cell(function (p) { return (miTxt(p) || no('Not known')) + best(ldNear === p.id); }));
     /* what stands out, in words */
@@ -4299,6 +4365,22 @@ function drawCompare() {
     var lic = L.filter(function (p) { return p.kind === 'l' && !p.wait; });
     if (!flagged && lic.length > 1) add('ok', 'verified_user', 'Nothing to flag on ' + (lic.length === n ? (n === 2 ? 'either of them' : 'any of them') : 'the licensed contractors'), 'Each has an active license, with workers\' comp and a bond on file with the state.');
     if (li.length) extra = '<div class="sx"><h2>What stands out</h2><ul class="rck">' + li.join('') + '</ul></div>';
+    var pick = null; if (nLead >= 2) { var top = L.slice().filter(function (p) { return !p.wait && B[p.id]; }).sort(function (a, b) { return wins[b.id].length - wins[a.id].length || (BRT[b.id] ? BRT[b.id].r : 0) - (BRT[a.id] ? BRT[a.id].r : 0) || B[b.id].s - B[a.id].s; }); if (top.length > 1 && wins[top[0].id].length > wins[top[1].id].length) pick = top[0]; }
+    var tall = L.filter(function (p) { return !p.wait; }).map(function (p) { return '<li><b>' + esc(p.name) + '</b><span>' + (wins[p.id].length ? wins[p.id].join(', ') : 'Doesn\'t lead on any part') + '</span></li>'; }).join('');
+    if (nLead >= 2) extra = '<div class="sx"><div class="sbs-pick"><span class="ms">' + (pick ? 'workspace_premium' : 'balance') + '</span><div><p class="eyebrow">On the public record</p><h2>' + (pick ? esc(pick.name) + ' has the strongest record' : 'No clear leader on the record') + '</h2>'
+      + '<p>' + (pick ? 'They lead on ' + wins[pick.id].length + ' of the ' + nLead + ' parts we can compare.' : 'They split the ' + nLead + ' parts we can compare between them.') + ' That rates what\'s on file with the state, cities and counties, and what homeowners say here, not the quality of anyone\'s work. Get a quote from each before you decide.</p>'
+      + '<ul class="sbs-tal">' + tall + '</ul></div></div></div>' + extra;
+  } else if (pg === 'rating') {
+    sub = 'Each BuilderPro rating, the parts it\'s made of, and the ratings other sites show next to it.';
+    L.forEach(function (p) { if (p.kind === 'l' && !p.wait) loadGoogle(p.id); });
+    var ra = function (p) { var d = R[p.id]; return d && d.n ? { a: +d.avg, n: +d.n } : p.count ? { a: +p.rating, n: +p.count } : null; };
+    var bar = function (pct) { return '<span class="brs-s"><i><em style="width:' + pct + '%"></em></i>' + pct + '% of the rating</span>'; };
+    row('BuilderPro rating', 'Out of 5 stars', cell(function (p) { var r = BRT[p.id]; return r ? '<span class="sbs-br big">' + bstars(r.r) + '<b>' + r.r.toFixed(1) + '</b></span>' + best(ldRate === p.id) + (r.down ? '<small>Held at 2 stars or less: the license isn\'t in good standing</small>' : '') : no('Not rated: members are rated by reviews'); }));
+    row('Public record', 'License, insurance, bond and permits', cell(function (p) { var r = BRT[p.id]; if (!r) return no('—'); return '<span class="sbs-br">' + bstars(r.rec) + '<b>' + r.rec.toFixed(1) + '</b></span>' + bar(Math.round(100 * BR_REC / (BR_REC + r.n * BR_W.bp))); }));
+    row('Homeowners on BuilderPro', 'Each review counts as one', cell(function (p) { var r = BRT[p.id], v = ra(p); if (!r) return v ? '<span class="st"><span class="ms">star</span>' + v.a.toFixed(1) + '</span> (' + v.n + ')' : no('No reviews yet'); return v && r.n ? '<span class="sbs-br">' + bstars(v.a) + '<b>' + v.a.toFixed(1) + '</b></span><small>' + v.n + (v.n === 1 ? ' review' : ' reviews') + '</small>' + bar(Math.round(100 * r.n * BR_W.bp / (BR_REC + r.n * BR_W.bp))) : no('No reviews yet') + bar(0); }));
+    row('On Google', 'Shown beside it, not mixed in', cell(function (p) { var g = GR[p.id], wq = (p.name || '') + (p.city ? ' ' + title(p.city) : '') + ' CA'; return g && g.rating ? '<span class="st"><span class="ms">star</span>' + (+g.rating).toFixed(1) + '</span><small>' + (+g.count).toLocaleString('en-US') + (+g.count === 1 ? ' review' : ' reviews') + '</small><span class="gmr-by" translate="no">Google Maps</span>' : '<a class="sbs-a" target="_blank" rel="noopener nofollow" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(wq) + '">Look them up<span class="ms">open_in_new</span></a>'; }));
+    row('On Yelp', 'Shown beside it, not mixed in', cell(function (p) { return '<a class="sbs-a" target="_blank" rel="noopener nofollow" href="https://www.yelp.com/search?find_desc=' + encodeURIComponent(p.name || '') + '&find_loc=' + encodeURIComponent((p.city ? title(p.city) + ', ' : '') + 'CA') + '">Look them up<span class="ms">open_in_new</span></a>'; }));
+    extra = '<div class="sx"><div class="sbs-how"><span class="ms">info</span><div><b>How the rating works</b><span>It starts from the public record, the score without its reviews part divided by 20, which counts as much as ' + BR_REC + ' reviews. Each review left here counts as one, so with many reviews the reviews decide it. Google\'s and Yelp\'s ratings sit next to it with their names on them: those sites don\'t allow their ratings to be mixed into another one.</span></div><button type="button" class="btn line sm" onclick="BPM.rateHow()">How it works</button></div></div>';
   } else if (pg === 'score') {
     sub = 'Where each score comes from. The same six parts for every licensed contractor.';
     BS.forEach(function (b) {
@@ -4320,6 +4402,7 @@ function drawCompare() {
       return yes('Active') + '<small>#' + esc(p.lic) + (ok ? ' · good through ' + mon(p.expires, { month: 'long', day: 'numeric', year: 'numeric' }) : '') + '</small>';
     }));
     row('Licensed since', '', cell(function (p) { return member(p) ? no('Ask them') : (p.since ? esc(String(p.since).slice(0, 4)) : 'Not listed') + best(ldYrs === p.id) + '<small>' + (+p.years >= 1 ? p.years + (p.years === 1 ? ' year' : ' years') + ' with a California license' : 'Under a year') + '</small>'; }));
+    if (L.some(peerPct)) row('Against the same trade', 'Years licensed, statewide', cell(function (p) { var a = peerPct(p); return a ? 'Longer than <b>' + Math.min(a.pct, 99) + '%</b><small>of ' + a.what + '</small>' : no('—'); }));
     row('Licensed for', 'The work the license covers', cell(function (p) {
       if (member(p)) return no('Ask them');
       var t = (p.classes || []).map(function (c) { return CA_LABEL[c] || ''; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
@@ -4349,11 +4432,13 @@ function drawCompare() {
     var none = function (p) { return no(member(p) ? 'Ask them' : 'None in our records'); };
     row('Permits on record', '', cell(function (p) { var F = fPer(p); return F ? '<div class="sbs-pt"><span><b>' + num(F.permits) + '</b>' + best(ldPer === p.id) + '</span><i aria-hidden="true"><em style="width:' + Math.max(4, Math.round(100 * F.permits / mx)) + '%"></em></i></div>' : none(p); }));
     row('On homes', '', cell(function (p) { var F = fPer(p); return F ? num(F.homes) : no('—'); }));
+    if (L.some(function (p) { return actOf(p); })) row('Permits by year', 'The last 10 years in our records', cell(function (p) { return spark(p) || no('—'); }));
+    if (L.some(permPct)) row('Against others in their area', 'By permits on record', cell(function (p) { var b = permPct(p); return b ? 'More than <b>' + Math.min(b.pct, 99) + '%</b><small>of ' + num(b.n) + ' contractors in ' + (/^City/.test(b.area) ? 'the ' : '') + esc(b.area) + '</small>' : no('—'); }));
     row('First and latest', 'In the records we have', cell(function (p) { var F = fPer(p); if (!F) return no('—'); var a = F.first ? String(F.first).slice(0, 4) : '', b = mon(F.last); return (a || b) ? esc(a) + (a && b ? ' to ' : '') + esc(b) : no('Not dated'); }));
     if (L.some(function (p) { var F = fPer(p); return F && (F.src || []).some(function (x) { return x !== 'la'; }); })) row('In the last 3 years', '', cell(function (p) { var F = fPer(p); return F && (F.src || []).some(function (x) { return x !== 'la'; }) ? num(F.recent) : no('—'); }));
     if (L.some(function (p) { var F = fPer(p); return F && +F.avg > 0 && +F.avg <= 300000; })) row('Average permit value', '', cell(function (p) { var F = fPer(p); return F && +F.avg > 0 && +F.avg <= 300000 ? '$' + num(Math.round(+F.avg)) : no('—'); }));
-    if (L.some(function (p) { return signoff(fPer(p)); })) row('Signed off by inspectors', 'Permits two or more years old', cell(function (p) { var so = signoff(fPer(p)); return so ? '<b>' + so.pct + '%</b> <small>' + num(so.d) + ' of ' + num(so.j) + '</small>' + (so.x ? '<br><small>' + num(so.x) + ' expired</small>' : '') : no('—'); }));
-    if (L.some(function (p) { return inspOf(p); })) row('Inspection results approved', 'Typical differs by area', cell(function (p) { var i = inspOf(p); return i ? '<b>' + i.pct + '%</b> <small>' + num(i.ok) + ' of ' + num(i.n) + '</small><br><small>' + esc(i.where) + ', typical ' + i.typ[0] + ' to ' + i.typ[1] + '%</small>' : no('—'); }));
+    if (L.some(function (p) { return signoff(fPer(p)); })) row('Signed off by inspectors', 'Permits two or more years old', cell(function (p) { var so = signoff(fPer(p)); return so ? '<b>' + so.pct + '%</b>' + best(ldSo === p.id) + ' <small>' + num(so.d) + ' of ' + num(so.j) + '</small>' + (so.x ? '<br><small>' + num(so.x) + ' expired</small>' : '') : no('—'); }));
+    if (L.some(function (p) { return inspOf(p); })) row('Inspection results approved', 'Typical differs by area', cell(function (p) { var i = inspOf(p); return i ? '<b>' + i.pct + '%</b>' + best(ldIns === p.id) + ' <small>' + num(i.ok) + ' of ' + num(i.n) + '</small><br><small>' + esc(i.where) + ', typical ' + i.typ[0] + ' to ' + i.typ[1] + '%</small>' : no('—'); }));
     if (L.some(function (p) { return solarOf(p); })) row('Solar systems connected', 'Statewide', cell(function (p) { var x = solarOf(p); return x ? num(x.n) + (+x.recent ? '<small>' + num(x.recent) + ' in the last 3 years</small>' : '') : no('—'); }));
     if (L.some(function (p) { return actOf(p); })) {
       row('Busiest year', 'In the records we have', cell(function (p) { var A = actOf(p); return A ? '<b>' + A.peak + '</b> <small>' + num(A.max) + (A.max === 1 ? ' permit' : ' permits') + '</small>' : no('—'); }));
