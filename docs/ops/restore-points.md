@@ -717,3 +717,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-20 BuilderPro star rating on rows and reports, header icon removed (20261220a): restore to 2e77f92
 - 2026-12-20 BuilderPro rating section with sources, Google/Yelp beside it, how it works (20261220b): restore to 5574dd3
 - 2026-12-20 more detailed comparison: rating page, leads tally, strongest-record pick, permits by year, peer standing (20261220c): restore to cc4fa28
+- 2026-12-21 BuilderPro pick in comparisons, Compare page in the top bar (20261221a): restore to c546b2b

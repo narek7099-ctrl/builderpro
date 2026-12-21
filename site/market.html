@@ -2132,6 +2132,60 @@ a.st.brt-h:hover span{text-decoration:underline}
   .sbs-br.big b{font-size:19px}
   .sbs-w{font-size:11px;padding:3px 7px}
 }
+
+/* ===== p26: the BuilderPro pick and the Compare page (2026-12-20) ===== */
+.sbs-pk{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin-top:8px;padding:4px 10px 4px 8px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.01em;background:linear-gradient(180deg,#12B487,#0B8A69);color:#fff;box-shadow:0 6px 14px -8px rgba(11,138,105,.9);white-space:nowrap}
+.sbs-pk .ms{font-size:15px;font-variation-settings:'FILL' 1}
+.sbs-pk+.sbs-w{margin-left:0;margin-top:6px}
+html body .sbs-t .sbs-v.pk{background:rgba(214,246,234,.55)}
+html body .sbs-t .sbs-v.hd.pk{box-shadow:inset 0 3px 0 var(--em)}
+.sbs-pick{margin:0 0 18px}
+.sbs-pick.on{border:1.5px solid rgba(11,142,105,.35);background:linear-gradient(155deg,rgba(255,255,255,.95),rgba(220,248,236,.9))}
+.sbs-pick.on>.ms{background:linear-gradient(180deg,#12B487,#0B8A69);color:#fff;font-variation-settings:'FILL' 1}
+.sbs-pick.on .eyebrow{color:var(--em)}
+.sbs-pick h2{font-size:24px}
+.sbs-pr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:14px;color:var(--mut)}
+.sbs-pr b{font-family:var(--disp);font-size:17px;font-weight:600;color:var(--ink0)}
+.sbs-pr .bst .ms{font-size:17px}
+.sbs-pr .d{margin:0 4px}
+.sbs-pa{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tl.cmpn.on{color:var(--em)}
+.cs .pf-h h1{max-width:760px}
+.cs-box{margin-top:22px;padding:22px;border-radius:26px;background:var(--gl-shine),var(--gl-fill);border:1px solid rgba(255,255,255,.78);box-shadow:var(--gl-edge)}
+.cs-sl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cs-s{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;min-height:92px;padding:14px;border-radius:18px;border:1.5px dashed rgba(21,24,28,.14);background:rgba(255,255,255,.45)}
+.cs-s.on{border:1.5px solid rgba(11,142,105,.3);background:rgba(255,255,255,.9)}
+.cs-n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:13px;font-weight:700;background:rgba(21,24,28,.06);color:var(--mut)}
+.cs-s.on .cs-n{background:var(--mint-s);color:#075E48}
+.cs-s b{display:block;font-size:15px;line-height:1.3;color:var(--ink0);padding-right:24px}
+.cs-s:not(.on) b{color:var(--mut);font-weight:600}
+.cs-s span{display:block;margin-top:3px;font-size:13px;color:var(--mut)}
+.cs-x{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--mut);cursor:pointer}
+.cs-x:hover{background:rgba(21,24,28,.06);color:var(--ink0)}
+.cs-x .ms{font-size:18px}
+.cs-rt{display:flex !important;align-items:center;gap:6px;margin-top:6px !important;font-size:13px;color:var(--mut)}
+.cs-rt b{display:inline !important;font-size:14px !important;padding:0 !important;color:var(--ink0)}
+.cs-rt .bst .ms{font-size:13px}
+.cs-go{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:16px 0 4px}
+.cs-go .btn[disabled]{opacity:.55;cursor:default}
+.cs-f{margin-top:18px}
+.cs-l{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.cs-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.75);border:1px solid rgba(21,24,28,.07)}
+.cs-i b{display:block;font-size:15px;color:var(--ink0)}
+.cs-i>span{display:block;margin-top:2px;font-size:13px;color:var(--mut)}
+.cs-bad{display:flex !important;align-items:center;gap:5px;margin-top:6px !important;font-size:13px;color:#8A5A00 !important}
+.cs-bad .ms{font-size:16px}
+.cs-alt{display:flex;gap:10px;align-items:flex-start;margin:18px 4px 0;font-size:14px;color:var(--mut)}
+.cs-alt .ms{font-size:20px;color:var(--em)}
+@media (max-width:760px){
+  .cs-sl{grid-template-columns:1fr}
+  .cs-s{min-height:0}
+  .cs-box{padding:16px;border-radius:22px}
+  .cs-r{grid-template-columns:1fr}
+  .cs-r .cs-add{justify-self:start}
+}
+@media (max-width:980px){.top-r .tl.cmpn .tx{display:none}}
+@media (max-width:429px){.top-r .tl.fc{display:none}}   /* the Compare icon takes its place; "For contractors" stays in the footer */
 </style>
 </head>
 <body>
@@ -2141,7 +2195,7 @@ a.st.brt-h:hover span{text-decoration:underline}
   <div class="wrap">
     <div class="ft-g">
       <div><span class="ft-brand"><img src="/assets/brand/logo-mark-64.png" alt="" width="24" height="24">BuilderPro</span><p>Find a licensed contractor in California, and check any contractor before you sign. Free for homeowners, and no account needed.</p></div>
-      <nav aria-label="Homeowners"><b>Homeowners</b><a href="/">Search pros</a><a href="/check.html">Check a contractor</a><a href="/?view=saved">Saved pros</a><a href="/ca/">Pros by city</a><a href="/app.html#my">My projects</a></nav>
+      <nav aria-label="Homeowners"><b>Homeowners</b><a href="/">Search pros</a><a href="/check.html">Check a contractor</a><a href="/?view=compare">Compare contractors</a><a href="/?view=saved">Saved pros</a><a href="/ca/">Pros by city</a><a href="/app.html#my">My projects</a></nav>
       <nav aria-label="Contractors"><b>Contractors</b><a href="/contractors.html" data-t="pro_cta">For contractors</a><a href="/contractors-how-it-works.html" data-t="pro_cta">How it works</a><a href="/contractors-pricing.html" data-t="pro_cta">Pricing</a><a href="/app.html">Contractor log in</a></nav>
       <nav aria-label="Company"><b>BuilderPro</b><a href="mailto:support@builderpro-os.com">Contact us</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="tel:+18184531111">818-453-1111</a></nav>
     </div>
@@ -2426,9 +2480,9 @@ function parse() {
   /* the comparison report: two or three contractors by id, and a page for each part */
   var cids = u.get('view') === 'compare' ? (u.get('ids') || '').split(',').map(function (x) { return x.trim(); }).filter(function (x, i, a) { return (/^ca:\d{3,8}$/.test(x) || /^[0-9a-f-]{36}$/i.test(x)) && a.indexOf(x) === i; }).slice(0, 3) : [];
   S.cids = cids.length >= 2 ? cids : [];
-  S.view = u.get('view') === 'saved' ? 'saved' : u.get('view') === 'match' ? 'match' : S.cids.length ? 'compare' : onCheck ? 'check' : 'results';
+  S.view = u.get('view') === 'saved' ? 'saved' : u.get('view') === 'match' ? 'match' : S.cids.length ? 'compare' : u.get('view') === 'compare' ? 'cmpstart' : onCheck ? 'check' : 'results';
   S.cp = S.view === 'compare' && /^(rating|score|license|permits|reviews)$/.test(u.get('p') || '') ? u.get('p') : '';
-  if (S.view === 'compare') { S.id = ''; S.rep = false; S.q = ''; S.near = ls.get('bpm_near') || ''; }
+  if (S.view === 'compare' || S.view === 'cmpstart') { S.id = ''; S.rep = false; S.q = ''; S.near = ls.get('bpm_near') || ''; }
   /* the match questions: a page each (p), and a later page opened cold starts at the first one */
   S.mp = S.view === 'match' ? (MPAGES.indexOf(u.get('p')) >= 0 ? u.get('p') : 'job') : '';
   if (S.view === 'match') { S.id = ''; S.rep = false; if (!MS.a.q && /^(detail|when|want|zip)$/.test(S.mp)) S.mp = 'job'; }
@@ -2441,7 +2495,7 @@ function href(o) {
   var u = new URLSearchParams();
   if (o.view === 'saved') u.set('view', 'saved');
   else if (o.view === 'match') { u.set('view', 'match'); if (o.p && o.p !== 'job') u.set('p', o.p); }
-  else if (o.view === 'compare') { u.set('view', 'compare'); u.set('ids', (o.ids || []).join(',')); if (o.p) u.set('p', o.p); }
+  else if (o.view === 'compare') { u.set('view', 'compare'); if ((o.ids || []).length) u.set('ids', o.ids.join(',')); if (o.p) u.set('p', o.p); }
   else if (o.home) {}
   else if (o.q != null || o.near != null) { u.set('s', o.q || ''); if (o.near) u.set('near', o.near); }
   if (o.id) { u.set('id', o.id); if (o.rep) u.set('rep', '1'); }
@@ -2471,6 +2525,7 @@ function drawTop() {
   /* no Sign up button: nobody needs an account here (log in is only for people who made one) */
   var right = '<button type="button" class="tl ai" onclick="BPM.match()" aria-label="AI match: find the best pro for your job"><span class="ms">auto_awesome</span><span class="hide-m">AI match</span></button>'
     + (S.view === 'check' && !S.id ? '<a class="tl hide-m" href="/" onclick="return BPM.home(event)"><span class="ms">map</span>Find a pro</a>' : '<a class="tl hide-m ck" href="/check.html" onclick="return BPM.goCheck(event)" aria-label="Check a contractor"><span class="ms">verified_user</span><span class="tx">Check a contractor</span></a>')
+    + '<a class="tl cmpn' + (S.view === 'cmpstart' || S.view === 'compare' ? ' on' : '') + '" href="/?view=compare" onclick="return BPM.goCmp(event)" aria-label="Compare contractors"' + (S.view === 'cmpstart' || S.view === 'compare' ? ' aria-current="page"' : '') + '><span class="ms">compare_arrows</span><span class="tx">Compare</span></a>'
     + '<a class="tl fc' + (mid ? ' hide-m hide-t' : '') + '" href="/contractors.html" data-t="pro_cta">For contractors</a>'
     + (S.saved.length ? '<button type="button" class="tl saved-n" onclick="BPM.saved()" aria-label="Saved pros (' + S.saved.length + ')"><span class="ms">favorite</span><span class="hide-m">Saved</span><i>' + S.saved.length + '</i></button>' : '');
   if (S.session) right += '<button type="button" class="av" onclick="BPM.menu(event)" aria-haspopup="menu" aria-expanded="' + !!S.menu + '" aria-label="Your account">' + esc(initials(meta().full_name || (S.session.user.email || '?'))) + '</button>';
@@ -4119,6 +4174,62 @@ BPM.cmp = function (id) {
   document.querySelectorAll('.cmpk').forEach(function (b) { var on = inCmp(b.getAttribute('data-id')); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.firstChild.textContent = on ? 'check' : 'add'; });
   drawTray();
 };
+/* ---------- the Compare page (2026-12-20, owner: "add compare to the navigation where it's a page where they
+   search contractors and compare"). /?view=compare with no contractors yet: search the state license list by
+   name or license number, add up to 3, then open the comparison report. What's picked is the same list the
+   Compare buttons on the map use, so the two add up. ---------- */
+var CS = { q: '', busy: false, rows: null };
+BPM.goCmp = function (e) { if (e && (e.metaKey || e.ctrlKey)) return true; S.menu = false; go({ view: 'compare' }); return false; };
+BPM.csFind = function (f) {
+  var q = String(f.elements.q.value || '').trim();
+  if (q.length < 3) { f.elements.q.focus(); return false; }
+  CS.q = q; CS.busy = true; CS.rows = null; csOut();
+  T('filter', { q: 'compare page: ' + (/^\d+$/.test(q) ? 'number' : 'name') });
+  rpc('market_license_check', { q: q }).then(function (d) { CS.busy = false; CS.rows = (Array.isArray(d) ? d : []).map(lcPro); csOut(); });
+  return false;
+};
+BPM.csAdd = function (id) {
+  if (!inCmp(id) && S.cmp.length >= 3) { toast('You can compare 3 at a time. Remove one first.'); return; }
+  if (inCmp(id)) S.cmp = S.cmp.filter(function (x) { return x.id !== id; }); else BPM.cmp(id);
+  drawCmpStart(true);
+};
+BPM.csClear = function () { BPM.cmpClear(); drawCmpStart(true); };
+BPM.csGo = function () { if (S.cmp.length >= 2) BPM.cmpOpen(); };
+/* the rating here waits for the full record (permits included), so it's the same number the report shows */
+function csRate(p) { var R0 = REP[p.id]; if (!R0) loadReport(p.id); return R0 && !R0.loading && !R0.err ? brate(Object.assign({}, p, R0)) : null; }
+var CS_WAIT = '<span class="cs-rt"><span class="skel" style="display:inline-block;width:110px;height:12px"></span></span>';
+function csRow(p) {
+  var on = inCmp(p.id), r = p.off || p.rvOff ? null : csRate(p);
+  return '<li class="cs-r"><div class="cs-i"><b>' + esc(p.name) + '</b><span>' + esc([String(p.trade || '').split(' · ')[0], p.city ? title(p.city) : '', 'License #' + p.lic].filter(Boolean).join(' · ')) + '</span>'
+    + (p.off || p.rvOff ? '<span class="cs-bad"><span class="ms">error</span>' + (p.rvOff ? 'License revoked' : 'License not active') + '</span>' : r ? '<span class="cs-rt">' + bstars(r.r) + '<b>' + r.r.toFixed(1) + '</b> BuilderPro rating</span>' : CS_WAIT) + '</div>'
+    + '<button type="button" class="btn ' + (on ? 'mint' : 'line') + ' sm cs-add" aria-pressed="' + on + '" onclick="BPM.csAdd(\'' + qid(p.id) + '\')"><span class="ms">' + (on ? 'check' : 'add') + '</span>' + (on ? 'Added' : 'Add') + '</button></li>';
+}
+function csOut() {
+  var o = $('csOut'); if (!o) return;
+  if (CS.busy) { o.innerHTML = '<div class="lc-wait"><span class="spin" aria-hidden="true"></span>Searching the state board\'s list…</div>'; return; }
+  if (!CS.rows) { o.innerHTML = ''; return; }
+  if (!CS.rows.length) { o.innerHTML = '<div class="lc-none"><span class="ms">error</span><div><b>No license found for “' + esc(CS.q) + '”</b><p>Try part of the business name, or the license number from their quote.</p></div></div>'; return; }
+  o.innerHTML = '<p class="lc-n">' + (CS.rows.length === 1 ? '1 match' : CS.rows.length + ' matches') + '</p><ul class="cs-l">' + CS.rows.map(csRow).join('') + '</ul>';
+}
+function drawCmpStart(keep) {
+  document.title = 'Compare contractors · BuilderPro';
+  var n = S.cmp.length, slots = '';
+  for (var i = 0; i < 3; i++) {
+    var p = S.cmp[i];
+    if (p) { var r = /^ca:/.test(p.id) ? csRate(p) : brate(p); slots += '<li class="cs-s on"><span class="cs-n">' + (i + 1) + '</span><div><b>' + esc(p.name) + '</b><span>' + esc([String(p.trade || '').split(' · ')[0], p.city ? title(p.city) : ''].filter(Boolean).join(' · ')) + '</span>' + (r ? '<span class="cs-rt">' + bstars(r.r) + '<b>' + r.r.toFixed(1) + '</b></span>' : /^ca:/.test(p.id) ? CS_WAIT : '') + '</div><button type="button" class="cs-x" onclick="BPM.csAdd(\'' + qid(p.id) + '\')" aria-label="Remove ' + esc(p.name) + '"><span class="ms">close</span></button></li>'; }
+    else slots += '<li class="cs-s"><span class="cs-n">' + (i + 1) + '</span><div><b>' + (i < 2 ? 'Add a contractor' : 'Add a third (optional)') + '</b><span>Search below by name or license number</span></div></li>';
+  }
+  var go2 = '<div class="cs-go"><button type="button" class="btn mint"' + (n < 2 ? ' disabled' : '') + ' onclick="BPM.csGo()">' + (n < 2 ? 'Add ' + (2 - n) + ' more to compare' : 'Compare ' + n + ' contractors') + '<span class="ms">arrow_forward</span></button>'
+    + (n ? '<button type="button" class="linkb" onclick="BPM.csClear()">Start over</button>' : '') + '</div>';
+  var top = '<ol class="cs-sl">' + slots + '</ol>' + go2;
+  if (keep && $('csTop')) { $('csTop').innerHTML = top; csOut(); return; }
+  $('main').innerHTML = '<div class="wrap pf cs"><div class="pf-h"><p class="eyebrow">Compare contractors</p><h1>Put up to 3 contractors side by side</h1><div class="m"><span>Their BuilderPro rating and score, license, insurance, bond, permits and reviews, page by page, with a BuilderPro pick. Free, and no account needed.</span></div></div>'
+    + '<div class="cs-box"><div id="csTop">' + top + '</div>'
+    + '<form class="lc-f cs-f" onsubmit="return BPM.csFind(this)" role="search"><label class="sr" for="csq">Business name or license number</label><span class="ms">search</span><input id="csq" name="q" autocomplete="off" enterkeyhint="search" maxlength="80" placeholder="Business name or license #" value="' + esc(CS.q) + '"><button class="btn mint" type="submit">Search</button></form>'
+    + '<div id="csOut" class="lc-out" aria-live="polite"></div></div>'
+    + '<p class="cs-alt"><span class="ms">map</span><span>Or find pros near you on the map and tap <b>Compare</b> on any listing. <a class="linkb" href="/" onclick="return BPM.home(event)">Find pros near you</a></span></p></div>';
+  csOut();
+}
 BPM.cmpClear = function () { S.cmp = []; BPM.cmp(''); drawTray(); document.querySelectorAll('.cmpk.on').forEach(function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', false); b.firstChild.textContent = 'add'; }); };
 function drawTray() {
   var t = $('cmpTray'), n = S.cmp.length, show = n && S.view === 'results' && !S.id;
@@ -4147,7 +4258,7 @@ var CP = { from: null, zips: false };
 var CPAGES = [['', 'Summary'], ['rating', 'Rating'], ['score', 'Score'], ['license', 'License and insurance'], ['permits', 'Permits'], ['reviews', 'Reviews and contact']];
 var CP_STEPS = [['State license list', 'Status, expiration and the work each license covers'], ['Workers\' comp and bond', 'What each one has on file with the state'], ['Permit records', 'City and county permits under each license'], ['Lining them up', 'Scores and the differences worth knowing']];
 function cmpKey() { return 'cmp|' + (S.cids || []).join(','); }
-function cmpPing() { if (S.view === 'compare' && !S.id) drawCompare(); }
+function cmpPing() { if (S.view === 'compare' && !S.id) drawCompare(); else if (S.view === 'cmpstart' && !S.id) drawCmpStart(true); }
 function cmpIsCa(id) { return /^ca:\d{3,8}$/.test(id); }
 /* one contractor, as far as it has loaded: { wait } while loading, { err } when it can't be found */
 function cmpPro(id) {
@@ -4214,16 +4325,16 @@ function cmpTick(key) {
 }
 function cmpCrumb() {
   var f = CP.from;
-  return '<button type="button" class="crumb" onclick="BPM.cmpBack()"><span class="ms">arrow_back</span>' + (f ? (f.home ? 'All pros near ' + esc(f.near) : 'Results for ' + esc((f.q || 'pros').toLowerCase()) + (f.near ? ' near ' + esc(f.near) : '')) : 'Find pros') + '</button>';
+  return '<button type="button" class="crumb" onclick="BPM.cmpBack()"><span class="ms">arrow_back</span>' + (f ? (f.start ? 'Back to Compare' : f.home ? 'All pros near ' + esc(f.near) : 'Results for ' + esc((f.q || 'pros').toLowerCase()) + (f.near ? ' near ' + esc(f.near) : '')) : 'Find pros') + '</button>';
 }
 BPM.cmpOpen = function () {
   var L = S.cmp.slice(0, 3); if (L.length < 2) return;
   T('filter', { q: 'compare:' + L.length });
-  CP.from = { q: S.q, near: S.near, home: S.home }; S.scroll = window.scrollY;
+  CP.from = S.view === 'cmpstart' ? { start: 1 } : { q: S.q, near: S.near, home: S.home }; S.scroll = window.scrollY;
   if (S.mapOn) BPM.mapToggle(false);
   go({ view: 'compare', ids: L.map(function (p) { return p.id; }) });
 };
-BPM.cmpBack = function () { var f = CP.from; go(f && !f.home ? { q: f.q, near: f.near } : {}); };
+BPM.cmpBack = function () { var f = CP.from; go(f && f.start ? { view: 'compare' } : f && !f.home ? { q: f.q, near: f.near } : {}); };
 BPM.cmpTo = function (e, pg) {
   if (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return true; e.preventDefault(); }
   if ((S.cp || '') === (pg || '')) return false;
@@ -4278,6 +4389,21 @@ function drawCompare() {
   var LEADS = [['BuilderPro rating', ldRate], ['BuilderPro Score', ldScore], ['Years licensed', ldYrs], ['Permits on record', ldPer], ['Recent permits', ldRecent], ['Work signed off', ldSo], ['Inspections approved', ldIns], ['Homeowner reviews', ldRev]];
   var wins = {}; L.forEach(function (p) { wins[p.id] = []; }); LEADS.forEach(function (x) { if (x[1] && wins[x[1]]) wins[x[1]].push(x[0]); });
   var nLead = LEADS.filter(function (x) { return x[1]; }).length;
+  /* the BuilderPro pick (2026-12-20, owner: "clearly show the builderpro pick"): the one who leads on the most
+     parts; a tie goes to the higher BuilderPro rating, then the higher score. Nobody whose license isn't in good
+     standing, and no pick at all when they tie on every one of those. */
+  var PICK = null, PWHY = '';
+  (function () {
+    var c = L.filter(function (p) { return !p.wait && B[p.id] && BRT[p.id] && !BRT[p.id].down; }); if (c.length < 2 || c.length < L.length) return;
+    var k = function (p) { return [wins[p.id].length, BRT[p.id].r, B[p.id].s]; };
+    c.sort(function (a, b) { var x = k(a), y = k(b); return y[0] - x[0] || y[1] - x[1] || y[2] - x[2]; });
+    var a = k(c[0]), b = k(c[1]);
+    if (a[0] > b[0]) PWHY = 'Leads on ' + a[0] + ' of the ' + nLead + ' parts we can compare';
+    else if (a[1] > b[1]) PWHY = (a[0] ? 'Leads on as many parts as the next one, with' : 'With') + ' a higher BuilderPro rating';
+    else if (a[2] > b[2]) PWHY = 'Same rating, with a higher BuilderPro Score';
+    else return;
+    PICK = c[0];
+  })();
   var spark = function (p) {
     var A = actOf(p); if (!A) return null;
     var ys = A.yrs.slice(-10), mxv = Math.max.apply(null, ys.map(function (b) { return b.v; }).concat([1]));
@@ -4291,6 +4417,7 @@ function drawCompare() {
   var tradeOf = function (p) { return String(p.trade || '').split(' · ')[0]; };
   var head = function (p) {
     return '<button type="button" class="sbs-h" onclick="BPM.cmpRep(\'' + qid(p.id) + '\')" aria-label="Open ' + esc(p.name || 'contractor') + '"><b>' + esc(p.name || 'Contractor') + '</b><small>' + esc([tradeOf(p), p.city ? title(p.city) : ''].filter(Boolean).join(' · ')) + (p.sample ? ' · Sample listing' : '') + '</small>'
+      + (PICK && PICK.id === p.id ? '<span class="sbs-pk"><span class="ms">workspace_premium</span>BuilderPro pick</span>' : '')
       + (!p.wait && nLead >= 2 ? '<span class="sbs-w' + (wins[p.id].length ? ' on' : '') + '">' + (wins[p.id].length ? 'Leads on ' + wins[p.id].length + ' of ' + nLead : 'Leads on none') + '</span>' : '') + '</button>';
   };
   var foot = function (p, full) {
@@ -4299,7 +4426,7 @@ function drawCompare() {
       + (full && tel ? '<a class="btn line sm" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(p.id) + '"><span class="ms">call</span>Call</a>' : '') + '</div>';
   };
   /* rows: [label, small print under the label, cell(p)] */
-  var rows = [], extra = '', sub = '';
+  var rows = [], extra = '', sub = '', pickBox = '';
   var row = function (k, s, f) { rows.push([k, s, f]); };
   var cell = function (f) { return function (p) { return p.wait ? wait : f(p); }; };
   var member = function (p) { return p.kind === 'm'; };
@@ -4345,11 +4472,15 @@ function drawCompare() {
     var lic = L.filter(function (p) { return p.kind === 'l' && !p.wait; });
     if (!flagged && lic.length > 1) add('ok', 'verified_user', 'Nothing to flag on ' + (lic.length === n ? (n === 2 ? 'either of them' : 'any of them') : 'the licensed contractors'), 'Each has an active license, with workers\' comp and a bond on file with the state.');
     if (li.length) extra = '<div class="sx"><h2>What stands out</h2><ul class="rck">' + li.join('') + '</ul></div>';
-    var pick = null; if (nLead >= 2) { var top = L.slice().filter(function (p) { return !p.wait && B[p.id]; }).sort(function (a, b) { return wins[b.id].length - wins[a.id].length || (BRT[b.id] ? BRT[b.id].r : 0) - (BRT[a.id] ? BRT[a.id].r : 0) || B[b.id].s - B[a.id].s; }); if (top.length > 1 && wins[top[0].id].length > wins[top[1].id].length) pick = top[0]; }
     var tall = L.filter(function (p) { return !p.wait; }).map(function (p) { return '<li><b>' + esc(p.name) + '</b><span>' + (wins[p.id].length ? wins[p.id].join(', ') : 'Doesn\'t lead on any part') + '</span></li>'; }).join('');
-    if (nLead >= 2) extra = '<div class="sx"><div class="sbs-pick"><span class="ms">' + (pick ? 'workspace_premium' : 'balance') + '</span><div><p class="eyebrow">On the public record</p><h2>' + (pick ? esc(pick.name) + ' has the strongest record' : 'No clear leader on the record') + '</h2>'
-      + '<p>' + (pick ? 'They lead on ' + wins[pick.id].length + ' of the ' + nLead + ' parts we can compare.' : 'They split the ' + nLead + ' parts we can compare between them.') + ' That rates what\'s on file with the state, cities and counties, and what homeowners say here, not the quality of anyone\'s work. Get a quote from each before you decide.</p>'
-      + '<ul class="sbs-tal">' + tall + '</ul></div></div></div>' + extra;
+    var pr = PICK ? BRT[PICK.id] : null, pl = PICK ? String(PICK.lic || '').replace(/\D/g, '') : '';
+    pickBox = !L.some(function (p) { return p.wait; }) ? '<div class="sbs-pick' + (PICK ? ' on' : '') + '"><span class="ms">' + (PICK ? 'workspace_premium' : 'balance') + '</span><div><p class="eyebrow">' + (PICK ? 'BuilderPro pick' : 'No BuilderPro pick') + '</p>'
+      + '<h2>' + (PICK ? esc(PICK.name) : 'They come out even') + '</h2>'
+      + (PICK ? '<div class="sbs-pr">' + bstars(pr.r) + '<b>' + pr.r.toFixed(1) + '</b><span>BuilderPro rating</span><span class="d">·</span><b>' + B[PICK.id].s + '</b><span>BuilderPro Score</span></div>' : '')
+      + '<p>' + (PICK ? esc(PWHY) + '. ' : 'They tie on the parts we can compare, the rating and the score. ') + 'The pick rates what\'s on file with the state, cities and counties, and what homeowners say here, not the quality of anyone\'s work. Get a quote from more than one before you decide.</p>'
+      + (nLead >= 2 ? '<ul class="sbs-tal">' + tall + '</ul>' : '')
+      + (PICK ? '<div class="sbs-pa"><button type="button" class="btn mint sm" onclick="BPM.cmpRep(\'' + qid(PICK.id) + '\',1)">See their report</button>' + (pl ? '<button type="button" class="btn line sm" onclick="BPM.quoteReq(\'' + esc(pl) + '\')">Get a quote</button>' : '') + '</div>' : '')
+      + '</div></div>' : '';
   } else if (pg === 'rating') {
     sub = 'Each BuilderPro rating, the parts it\'s made of, and the ratings other sites show next to it.';
     L.forEach(function (p) { if (p.kind === 'l' && !p.wait) loadGoogle(p.id); });
@@ -4451,9 +4582,10 @@ function drawCompare() {
   var pi = 0; CPAGES.forEach(function (x, i) { if (x[0] === pg) pi = i; });
   var link = function (x) { return href({ view: 'compare', ids: ids, p: x[0] }); };
   var tabs = '<nav class="sbs-nav" id="sbsNav" aria-label="Pages of this comparison">' + CPAGES.map(function (x) { return '<a href="' + esc(link(x)) + '"' + (x[0] === pg ? ' class="on" aria-current="page"' : '') + ' onclick="return BPM.cmpTo(event,\'' + x[0] + '\')">' + x[1] + '</a>'; }).join('') + '</nav>';
-  var grid = '<div class="sbs-t" style="--n:' + n + '"><div class="sbs-k e hd"></div>' + L.map(function (p) { return '<div class="sbs-v hd"><div>' + head(p) + '</div></div>'; }).join('')
-    + rows.map(function (r) { return '<div class="sbs-k"><span>' + r[0] + '</span>' + (r[1] ? '<small>' + r[1] + '</small>' : '') + '</div>' + L.map(function (p) { return '<div class="sbs-v"><div>' + r[2](p) + '</div></div>'; }).join(''); }).join('')
-    + '<div class="sbs-k e ft"></div>' + L.map(function (p) { return '<div class="sbs-v ft"><div>' + foot(p, pg === '' || pg === 'reviews') + '</div></div>'; }).join('') + '</div>';
+  var pkc = function (p) { return PICK && PICK.id === p.id ? ' pk' : ''; };
+  var grid = '<div class="sbs-t" style="--n:' + n + '"><div class="sbs-k e hd"></div>' + L.map(function (p) { return '<div class="sbs-v hd' + pkc(p) + '"><div>' + head(p) + '</div></div>'; }).join('')
+    + rows.map(function (r) { return '<div class="sbs-k"><span>' + r[0] + '</span>' + (r[1] ? '<small>' + r[1] + '</small>' : '') + '</div>' + L.map(function (p) { return '<div class="sbs-v' + pkc(p) + '"><div>' + r[2](p) + '</div></div>'; }).join(''); }).join('')
+    + '<div class="sbs-k e ft"></div>' + L.map(function (p) { return '<div class="sbs-v ft' + pkc(p) + '"><div>' + foot(p, pg === '' || pg === 'reviews') + '</div></div>'; }).join('') + '</div>';
   var prev = CPAGES[pi - 1], next = CPAGES[pi + 1];
   var nx = '<div class="sbs-nx">' + (prev ? '<a class="btn line" href="' + esc(link(prev)) + '" onclick="return BPM.cmpTo(event,\'' + prev[0] + '\')"><span class="ms">arrow_back</span>' + prev[1] + '</a>' : '<span></span>')
     + (next ? '<a class="btn mint" href="' + esc(link(next)) + '" onclick="return BPM.cmpTo(event,\'' + next[0] + '\')">Next: ' + next[1] + '<span class="ms">arrow_forward</span></a>' : '<a class="btn line" href="' + esc(link(CPAGES[0])) + '" onclick="return BPM.cmpTo(event,\'\')">Back to the summary</a>') + '</div>';
@@ -4463,7 +4595,7 @@ function drawCompare() {
     + '<div class="acts"><button type="button" class="act pri" onclick="BPM.share()"><span class="ms">ios_share</span>Share this comparison</button><button type="button" class="act" onclick="BPM.cmpBack()"><span class="ms">swap_horiz</span>Compare others</button><button type="button" class="act" onclick="BPM.scoreHow()"><span class="ms">help</span>How the score works</button></div>'
     + tabs
     + (gone ? '<p class="sbs-miss"><span class="ms">info</span>' + (gone === 1 ? 'One contractor in this link isn\'t on the lists we have, so it\'s left out.' : gone + ' contractors in this link aren\'t on the lists we have, so they\'re left out.') + '</p>' : '')
-    + grid + extra + nx
+    + (pg === '' ? pickBox : '') + grid + extra + nx
     + '<p class="sbs-fine"><span class="ms">info</span>License facts come from the California Contractors State License Board and permits from city and county records. This is a summary of public records, not a recommendation. Nobody can pay to change what\'s shown here.</p></div>';
   if (rev && !CALM) L.forEach(function (p, i) { if (B[p.id] && pg === '') scoreCount(B[p.id].s, 'sbsN' + i); });
   /* on a phone the tabs scroll sideways: keep the current one in view */
@@ -5410,6 +5542,7 @@ function route(fresh) {
   else if (S.view === 'check' && !S.id) drawCheck();
   else if (S.view === 'match') drawMatch();
   else if (S.view === 'compare') drawCompare();
+  else if (S.view === 'cmpstart') drawCmpStart();
   else {
     var need = (S.q || S.near) && (S.lastKey !== S.q + '|' + S.near) && !S.busy;
     if (S.id) { if (need && !S.home && !/^[0-9a-f-]{36}$/i.test(S.id)) search(); drawProfile(); }
@@ -5419,6 +5552,7 @@ function route(fresh) {
   if (fresh && !CALM && S.vk && S.vk !== vk) { var mn = $('main'); mn.classList.remove('vin'); void mn.offsetWidth; mn.classList.add('vin'); }
   S.vk = vk;
   if (S.view === 'match') { if (prevView !== 'match' || prevMp !== S.mp) jump(0); }
+  else if (S.view === 'cmpstart' && prevView !== 'cmpstart') jump(0);
   else if (S.view === 'compare') {
     /* a new comparison starts at the top; turning a page keeps the tabs in view */
     if (prevView !== 'compare' || prevId || prevCk !== S.cids.join(',')) jump(0);
