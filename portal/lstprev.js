@@ -3,9 +3,9 @@
    (owner, 2026-12-08: "show the actual listing preview so they can see
    what to edit and what to change").
 
-   Two views, the same as homeowners get on builderpro-os.com/#pros:
-     In search    the card in the results (app.html bpPrCard)
-     Full listing the page that opens when they tap it (bpPrDetHtml)
+   Two views, the same as homeowners get on builderpro-os.com (2026-12-21):
+     In search    the row next to the map (site/market.html card)
+     Full listing the company page, /?id=<listing id>
    Built from what is typed in Settings right now, so it changes as you
    type. Tap any part (name, photos, about, services...) to jump to the
    box that changes it; parts that are missing show what to add.
@@ -41,11 +41,6 @@
     };
   }
   function initials(n) { var p = String(n || '').replace(/[^\p{L}\p{N}\s]/gu, ' ').trim().split(/\s+/).filter(Boolean); return ((p[0] || '?').charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase(); }
-  function icon(trade) {
-    var tr = String(trade || '').toLowerCase(), cats = window.BP_PR_CATS || [];
-    var c = cats.filter(function (x) { return tr.indexOf(x[0].toLowerCase().split(' ')[0].replace(/ing$/, '')) >= 0; })[0];
-    return c ? c[1] : 'handyman';
-  }
   function stars(r) { r = Math.max(0, Math.min(5, +r || 0)); return '<span class="lp-stars" style="--p:' + (r / 5 * 100).toFixed(0) + '%" aria-hidden="true">★★★★★</span>'; }
   /* a part of the preview that opens the box that changes it */
   function ed(field, inner, cls, label) {
@@ -64,38 +59,56 @@
       : '<span class="lp-logo"' + (d.color ? ' style="background:' + d.color + '"' : '') + '>' + esc(initials(d.name || 'Your business')) + '</span>';
     return ed('set-logopv', inner, 'lp-ed-logo', 'logo');
   }
-  function cover(d, big) {
-    if (d.photos.length) return ed('st-photos', '<span class="lp-cover' + (big ? ' big' : '') + '"><img src="' + esc(d.photos[0]) + '" alt="">' + (d.photos.length > 1 ? '<span class="lp-pc"><span class="ms">photo_library</span>' + d.photos.length + '</span>' : '') + '</span>', 'lp-ed-block', 'listing photos');
-    return ed('st-photos', '<span class="lp-cover lp-blank' + (big ? ' big' : '') + '"' + (d.color ? ' style="--c:' + d.color + '"' : '') + '><span class="ms">' + icon(d.trade) + '</span><span class="lp-cover-add"><span class="ms">add_photo_alternate</span>Add photos of your work</span></span>', 'lp-ed-block', 'listing photos');
-  }
-  function who(d) {
-    var loc = [d.city, d.state].filter(Boolean).join(', ');
-    return '<span class="lp-who">' + (d.name ? ed('set-cname', '<b>' + esc(d.name) + '</b>', '', 'business name') : missing('set-cname', 'Add your business name', 'business name'))
-      + '<span class="lp-sub">' + (d.trade ? ed('set-ctrade', esc(d.trade), '', 'trade') : missing('set-ctrade', 'Trade', 'trade'))
-      + (loc ? ' · ' + ed('set-caddr', esc(loc), '', 'address') : ' · ' + missing('set-caddr', 'City, ST', 'address (city and state)')) + '</span></span>';
-  }
   function chips(d, n) {
     if (!d.services.length) return missing('set-csvc', 'Add the services you offer', 'services');
     var a = d.services.slice(0, n).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + (d.services.length > n ? '<span class="more">+' + (d.services.length - n) + '</span>' : '');
     return ed('set-csvc', '<span class="lp-svcs">' + a + '</span>', 'lp-ed-block', 'services');
   }
-  /* (2026-12-09) with no phone, the "add a phone" prompt sits on its own line and Get a quote keeps the full row */
-  function btns(d) {
-    return (d.phone ? '' : '<span class="lp-need">' + missing('set-cphone', 'Add a phone so they can call', 'business phone') + '</span>')
-      + '<span class="lp-acts">' + (d.phone ? ed('set-cphone', '<span class="lp-btn"><span class="ms">call</span>Call</span>', '', 'business phone') : '')
-      + '<span class="lp-btn pri"><span class="ms">request_quote</span>Get a quote</span></span>';
+  /* (2026-12-21) the price calculator shows on the listing when the account is live and has calculators
+     (Enterprise, or the calculators add-on), the same rule the website uses (pros edge function) */
+  function calcOn() {
+    var a = window._bpAcct || {};
+    var add = typeof window.bpHasAddon === 'function' ? bpHasAddon('calcs') : !!(((a.profile || {}).addons || {}).calcs);
+    return /^(active|trial)$/.test(String(a.status || '')) && (a.plan === 'enterprise' || add);
   }
+  /* the website and calculator links, as they sit under the name on builderpro-os.com */
+  function links(d) {
+    var out = (calcOn() ? '<span class="lp-lk"><span class="ms">calculate</span>Price calculator</span>' : '')
+      + (d.web ? ed('set-cweb', '<span class="lp-lk"><span class="ms">language</span>' + 'Website' + '</span>', '', 'website') : missing('set-cweb', 'Add your website', 'website'));
+    return '<span class="lp-lks">' + out + '</span>';
+  }
+  function place(d) {
+    var loc = d.city ? d.city : '';
+    return '<span class="lp-sub">' + (d.trade ? ed('set-ctrade', esc(d.trade), '', 'trade') : missing('set-ctrade', 'Trade', 'trade'))
+      + '<i>·</i>' + (loc ? ed('set-caddr', esc(loc), '', 'address') : missing('set-caddr', 'City, ST', 'address (city and state)'))
+      + '<span class="lp-zip">In your ZIP</span></span>';
+  }
+  /* "In search": the row homeowners see next to the map */
   function card(d) {
-    return '<div class="lp-card">' + cover(d) + '<div class="lp-body"><div class="lp-top">' + logoHtml(d) + who(d) + '</div>' + rates(d) + '<div class="lp-meta"><span class="lp-tag"><span class="ms">check_circle</span>Serves your area</span>' + chips(d, 3) + '</div>' + btns(d) + '</div></div>';
+    return '<div class="lp-row"><div class="lp-r-main">'
+      + (d.name ? ed('set-cname', '<b class="lp-nm">' + esc(d.name) + '</b>', '', 'business name') : missing('set-cname', 'Add your business name', 'business name'))
+      + place(d) + rates(d) + links(d)
+      + (d.lic ? ed('set-clic', '<span class="lp-ok"><span class="ms">check</span>License verified</span>', '', 'license') : missing('set-clic', 'Add your license #', 'license'))
+      + '</div><div class="lp-r-side"><span class="lp-fq"><span class="ms">bolt</span>Free quotes</span>'
+      + '<span class="lp-btn pri">Get a quote</span><span class="lp-btn ic" aria-hidden="true"><span class="ms">favorite</span></span><span class="lp-btn"><span class="ms">add</span>Compare</span></div></div>';
   }
+  /* "Full listing": the company page (builderpro-os.com/?id=...) */
   function full(d) {
-    var gal = d.photos.length > 1 ? ed('st-photos', '<span class="lp-gal">' + d.photos.slice(0, 6).map(function (u) { return '<img src="' + esc(u) + '" alt="">'; }).join('') + '</span>', 'lp-ed-block', 'listing photos') : cover(d, true);
-    return '<div class="lp-full">' + gal + '<div class="lp-body"><div class="lp-top">' + logoHtml(d) + who(d) + '</div>' + rates(d, true)
-      + btns(d)
+    var gal = d.photos.length ? ed('st-photos', '<span class="lp-gal n' + Math.min(d.photos.length, 3) + '">' + d.photos.slice(0, 3).map(function (u) { return '<img src="' + esc(u) + '" alt="">'; }).join('') + (d.photos.length > 3 ? '<span class="lp-pc"><span class="ms">photo_library</span>' + d.photos.length + '</span>' : '') + '</span>', 'lp-ed-block', 'listing photos') : '';
+    var acts = '<span class="lp-acts"><span class="lp-btn pri"><span class="ms">request_quote</span>Get a quote</span>'
+      + (d.phone ? ed('set-cphone', '<span class="lp-btn"><span class="ms">call</span>Call</span>', '', 'business phone') : '')
+      + (calcOn() ? '<span class="lp-btn"><span class="ms">calculate</span>Price calculator</span>' : '')
+      + (d.web ? ed('set-cweb', '<span class="lp-btn"><span class="ms">language</span>Website</span>', '', 'website') : '') + '</span>';
+    return '<div class="lp-full">' + gal + '<div class="lp-body"><div class="lp-top">' + logoHtml(d) + '<span class="lp-who">'
+      + (d.name ? ed('set-cname', '<b>' + esc(d.name) + '</b>', '', 'business name') : missing('set-cname', 'Add your business name', 'business name'))
+      + place(d) + '</span></div>' + rates(d, true) + acts
+      + (d.phone ? '' : '<span class="lp-need">' + missing('set-cphone', 'Add a phone so they can call', 'business phone') + '</span>')
+      + (d.web ? '' : '<span class="lp-need">' + missing('set-cweb', 'Add your website', 'website') + '</span>')
+      + (d.photos.length ? '' : '<span class="lp-need">' + missing('st-photos', 'Add photos of your work', 'listing photos') + '</span>')
       + '<h4>About</h4>' + (d.about ? ed('set-cabout', '<p class="lp-about">' + esc(d.about) + '</p>', 'lp-ed-block', 'about') : missing('set-cabout', 'Add a sentence or two about your business', 'about'))
       + '<h4>Services</h4>' + chips(d, 8)
       + '<h4>Where they work</h4>' + (d.area ? ed('set-carea', '<p class="lp-about">' + esc(d.area) + '</p>', 'lp-ed-block', 'service area') : missing('set-carea', 'Add the towns or ZIP codes you serve', 'service area'))
-      + (d.web || d.lic ? '<p class="lp-small">' + (d.web ? ed('set-cweb', '<span class="ms">language</span>' + esc(d.web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')), '', 'website') : '') + (d.lic ? ed('set-clic', '<span class="ms">verified_user</span>Lic. ' + esc(d.lic), '', 'license') : '') + '</p>' : '')
+      + (d.lic ? '<p class="lp-small">' + ed('set-clic', '<span class="ms">verified_user</span>Lic. ' + esc(d.lic), '', 'license') + '</p>' : '')
       + '</div></div>';
   }
   /* what would make it stronger, most useful first */
@@ -106,6 +119,9 @@
     if (!d.about) t.push(['set-cabout', 'Write a line about your business.']);
     if (d.services.length < 3) t.push(['set-csvc', 'List at least 3 services: it’s what homeowners search for.']);
     if (!d.area) t.push(['set-carea', 'Add your service area so nearby homeowners find you.']);
+    if (!d.phone) t.push(['set-cphone', 'Add a phone number so homeowners can call you.']);
+    if (!d.lic) t.push(['set-clic', 'Add your license number so your listing shows License verified.']);
+    if (!d.web) t.push(['set-cweb', 'Add your website: it shows as a link on your listing.']);
     if (!d.logo) t.push(['set-logopv', 'Add your logo.']);
     if (!d.yelp && !((V.srv || {}).bp_count > 0)) t.push(['set-cyelp', 'Link your Yelp page to show your reviews.']);
     return t;
@@ -121,7 +137,7 @@
   }
   function html() {
     var d = data(), s = V.srv || {}, t = tips(d);
-    var link = s.id && s.listed ? '<a class="lp-open" href="/#pros?pro=' + encodeURIComponent(s.id) + '" target="_blank" rel="noopener"><span class="ms">open_in_new</span>Open my real listing</a>' : '';
+    var link = s.id && s.listed ? '<a class="lp-open" href="/?id=' + encodeURIComponent(s.id) + '" target="_blank" rel="noopener"><span class="ms">open_in_new</span>Open my real listing</a>' : '';
     return stats() + '<div class="lp-head"><div><b>Preview</b><span>What homeowners see. Tap any part to change it.</span></div>'
       + '<div class="lp-seg" role="group" aria-label="Preview">' + [['card', 'In search'], ['full', 'Full listing']].map(function (x) { return '<button type="button" data-lp-tab="' + x[0] + '" class="' + (V.tab === x[0] ? 'on' : '') + '" aria-pressed="' + (V.tab === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>'
       + (d.listed ? '' : '<div class="lp-off"><span class="ms">visibility_off</span>Turned off: homeowners can’t see this right now. Switch on “Show my business in Find a Pro” below.</div>')
