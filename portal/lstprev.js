@@ -19,7 +19,7 @@
   'use strict';
   var esc = window.bpEsc || function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var $ = function (id) { return document.getElementById(id); };
-  var V = { tab: 'card', srv: null, stats: null, asked: false, t: 0 };
+  var V = { tab: 'card', srv: null, stats: null, lic: null, asked: false, t: 0 };
   var FIELDS = ['set-cname', 'set-ctrade', 'set-caddr', 'set-carea', 'set-cphone', 'set-cweb', 'set-csvc', 'set-cabout', 'set-cyelp', 'set-clic', 'set-clisted'];
 
   function val(id) { var e = $(id); return e ? String(e.value || '').trim() : ''; }
@@ -83,12 +83,20 @@
       + '<i>·</i>' + (loc ? ed('set-caddr', esc(loc), '', 'address') : missing('set-caddr', 'City, ST', 'address (city and state)'))
       + '<span class="lp-zip">In your ZIP</span></span>';
   }
+  /* (2026-12-21) "License verified" only when the account is connected to a California license in good
+     standing (bp_my_license, the same rule the website uses: ca_licenses.user_id, status CLEAR or ACTIVE).
+     A number typed in Settings alone is not enough. */
+  function verLic() { var L = V.lic; return L && L.lic && /^(CLEAR|ACTIVE)$/i.test(String(L.status || '')) ? String(L.lic) : ''; }
+  function licLine(d) {
+    if (verLic()) return ed('set-calic', '<span class="lp-ok"><span class="ms">check</span>License verified</span>', '', 'license');
+    return d.lic ? '' : missing('set-clic', 'Add your license #', 'license');
+  }
   /* "In search": the row homeowners see next to the map */
   function card(d) {
     return '<div class="lp-row"><div class="lp-r-main">'
       + (d.name ? ed('set-cname', '<b class="lp-nm">' + esc(d.name) + '</b>', '', 'business name') : missing('set-cname', 'Add your business name', 'business name'))
       + place(d) + rates(d) + links(d)
-      + (d.lic ? ed('set-clic', '<span class="lp-ok"><span class="ms">check</span>License verified</span>', '', 'license') : missing('set-clic', 'Add your license #', 'license'))
+      + licLine(d)
       + '</div><div class="lp-r-side"><span class="lp-fq"><span class="ms">bolt</span>Free quotes</span>'
       + '<span class="lp-btn pri">Get a quote</span><span class="lp-btn ic" aria-hidden="true"><span class="ms">favorite</span></span><span class="lp-btn"><span class="ms">add</span>Compare</span></div></div>';
   }
@@ -108,12 +116,13 @@
       + '<h4>About</h4>' + (d.about ? ed('set-cabout', '<p class="lp-about">' + esc(d.about) + '</p>', 'lp-ed-block', 'about') : missing('set-cabout', 'Add a sentence or two about your business', 'about'))
       + '<h4>Services</h4>' + chips(d, 8)
       + '<h4>Where they work</h4>' + (d.area ? ed('set-carea', '<p class="lp-about">' + esc(d.area) + '</p>', 'lp-ed-block', 'service area') : missing('set-carea', 'Add the towns or ZIP codes you serve', 'service area'))
-      + (d.lic ? '<p class="lp-small">' + ed('set-clic', '<span class="ms">verified_user</span>Lic. ' + esc(d.lic), '', 'license') + '</p>' : '')
+      + (verLic() ? '<p class="lp-small">' + ed('set-calic', '<span class="ms">verified_user</span>CA license #' + esc(verLic()) + ' verified', '', 'license') + '</p>' : '<p class="lp-small">' + licLine(d) + '</p>')
       + '</div></div>';
   }
   /* what would make it stronger, most useful first */
   function tips(d) {
     var t = [];
+    if (d.lic && V.lic !== null && !verLic()) t.push(['set-calic', 'Your license isn’t verified yet: the number, name or phone has to match the state’s record. Save, then check the license box.']);
     if (!d.photos.length) t.push(['st-photos', 'Add photos of finished jobs. Listings with photos get picked first.']);
     else if (d.photos.length < 4) t.push(['st-photos', 'Add a few more photos (' + d.photos.length + ' of 10).']);
     if (!d.about) t.push(['set-cabout', 'Write a line about your business.']);
@@ -179,6 +188,7 @@
     if (!V.asked && window.BP_SB && BP_SB.rpc) {
       V.asked = true;
       Promise.resolve(BP_SB.rpc('bp_my_listing')).then(function (r) { V.srv = (r && r.data) || null; setTimeout(function () { V.asked = false; }, 60000); draw(); }, function () { V.asked = false; });
+      Promise.resolve(BP_SB.rpc('bp_my_license')).then(function (r) { if (r && !r.error) { V.lic = (r.data && r.data.linked) || false; draw(); } }, function () {});
       Promise.resolve(BP_SB.rpc('my_listing_stats', { days: 30 })).then(function (r) { if (r && r.data && !r.error) { V.stats = r.data; draw(); } }, function () {});
     }
   }
@@ -193,6 +203,15 @@
   document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('#lp-prev .lp-ed')) { e.preventDefault(); go(e.target.closest('.lp-ed').getAttribute('data-edit')); } });
   /* photos change through their own buttons (app.html bpListPhotosDraw) */
   var hookPhotos = function () {
+    if (typeof window.bpCaLicStatus === 'function' && !window.bpCaLicStatus._lp) {
+      var cl = window.bpCaLicStatus;
+      window.bpCaLicStatus = function () {
+        var r = cl.apply(this, arguments);
+        if (window.BP_SB && BP_SB.rpc) Promise.resolve(BP_SB.rpc('bp_my_license')).then(function (x) { if (x && !x.error) { V.lic = (x.data && x.data.linked) || false; soon(); } }, function () {});
+        return r;
+      };
+      window.bpCaLicStatus._lp = 1;
+    }
     if (typeof window.bpListPhotoDel === 'function' && !window.bpListPhotoDel._lp) {
       ['bpListPhotoDel', 'bpListPhotoMove'].forEach(function (n) { var f = window[n]; if (typeof f !== 'function') return; window[n] = function () { var r = f.apply(this, arguments); soon(); return r; }; window[n]._lp = 1; });
     }
