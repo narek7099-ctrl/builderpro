@@ -421,6 +421,14 @@ async function extras(owner: string): Promise<{ calc: string; book: string; chat
   return { calc, book, chat, assistant: chat ? String(b.assistant_name || "Lisa").slice(0, 40) : "" };
 }
 
+// owners whose account shows a price calculator: live (active or trial) and on Unlimited or with the add-on
+async function calcOwners(ids: string[]): Promise<Set<string>> {
+  const ok = [...new Set(ids.filter((x) => UUID.test(x)))];
+  if (!ok.length) return new Set();
+  const rows = await rest(`accounts?user_id=in.(${ok.join(",")})&select=user_id,plan,status,addons:profile->addons`).then((r) => r.ok ? r.json() : []).catch(() => []);
+  return new Set((Array.isArray(rows) ? rows : []).filter((a: Pro) => ["active", "trial"].includes(String(a.status)) && (a.plan === "enterprise" || !!a.addons?.calcs)).map((a: Pro) => String(a.user_id)));
+}
+
 async function search(b: Pro, req: Request) {
   if (!(await take("pros-search", clientIp(req), 120, 600))) return json({ ok: false, error: "Too many searches. Try again in a few minutes." }, 429);
   const q = clean(b.q, 80), loc = clean(b.loc, 60);
@@ -441,10 +449,13 @@ async function search(b: Pro, req: Request) {
   hits.sort((a, b) => (a.m === b.m ? 0 : a.m === "area" ? -1 : 1) || b.s - a.s || stars(b.p) - stars(a.p));
   const ver = await caVerified(hits.map(({ p }) => String(p.user_id || "")));
   const facts = await caFacts([...Object.values(ver), ...ca.map((c) => String(c.license))]);
+  // their price calculator, on the same terms as the full listing (op "pro"): a live account with calculators
+  const calcOn = await calcOwners(hits.map(({ p }) => String(p.user_id || "")));
+  const calcUrl = (p: Pro) => calcOn.has(String(p.user_id || "")) ? `${SITE}/embed/${calcId(String(p.trade || ""))}.html?u=${p.user_id}&utm_source=find-a-pro` : "";
   // members first; then California licensed contractors who aren't on BuilderPro yet
   return json({
     ok: true,
-    pros: hits.map(({ p, m }) => { const lic = ver[String(p.user_id || "")] || ""; return withFacts({ ...pub(p, m), caLicense: lic }, lic, facts); }),
+    pros: hits.map(({ p, m }) => { const lic = ver[String(p.user_id || "")] || ""; return withFacts({ ...pub(p, m), caLicense: lic, calc: calcUrl(p) }, lic, facts); }),
     licensed: ca.map((c) => withFacts(c, String(c.license), facts)),
   });
 }
