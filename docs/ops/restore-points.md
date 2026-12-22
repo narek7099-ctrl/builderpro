@@ -721,3 +721,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-21 filters in the search bar, no pick box, own photos on the map, compare page live search (20261221b): restore to 1941404
 - 2026-12-21 filter trades, own links, no ribbons on search, listing preview (20261221c): restore to 1c04d6e
 - 2026-12-21 license verified only when matched, in listing preview (20261221d): restore to 0d0ec0a
+- 2026-12-22 new top bar: AI switch, centered search, one-tap filters (20261222a): restore to 6ab6410
