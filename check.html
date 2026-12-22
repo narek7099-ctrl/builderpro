@@ -2291,6 +2291,88 @@ a.pl.lk{display:inline-flex;align-items:center;gap:5px;text-decoration:none;colo
 a.pl.lk .ms{font-size:15px}
 a.pl.lk:hover{border-color:#0B8E69;background:var(--mint-s)}
 a.pl.lk:focus-visible{outline:2px solid #0B8E69;outline-offset:2px}
+/* ===== p29: the top bar (AI switch, white sheet, search in the middle, one-tap filters) ===== */
+:root{--top:76px;--ais:50px}
+body.tc{--top:128px}
+html:has(body.tc){scroll-padding-top:146px}
+html body .top,html body.rs .top,html body.pfv .top{padding:env(safe-area-inset-top) 0 0;background:none}
+html body.tc .top{top:calc(-1*var(--ais))}
+.top-sh{position:relative;background:#fff;border-bottom:1px solid rgba(21,24,28,.09)}
+body.tc .top-sh{border-radius:28px 28px 0 0;box-shadow:0 -10px 30px -18px rgba(5,67,49,.35)}
+html body .top .top-in{display:flex;height:76px;max-width:none;margin:0;padding:0 28px;gap:16px;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body.tc .top .top-in{height:72px}
+.top-ai{box-sizing:border-box;height:calc(var(--ais) + 28px);display:grid;place-items:center;margin-bottom:-28px;padding-bottom:28px;background:linear-gradient(#C3EFE1,#B4E8D7)}
+html body .top .tl.ais{height:40px;padding:0 6px;gap:9px;font-size:15.5px;font-weight:600;color:#0E3B2E;background:none}
+.ais>.ms{font-size:20px}
+.ais-s{position:relative;display:inline-block;flex:none;width:66px;height:28px;margin-left:5px;border-radius:999px;background:rgba(9,84,63,.16);box-shadow:inset 0 1px 3px rgba(5,67,49,.22);transition:background .25s}
+.ais-s i{position:absolute;left:3px;top:3px;width:30px;height:22px;border-radius:999px;background:#fff;box-shadow:0 1px 4px rgba(5,67,49,.35);transition:transform .3s var(--glide)}
+.ais-s em{position:absolute;right:9px;top:0;line-height:28px;font-style:normal;font-size:12.5px;font-weight:600;color:#0E3B2E}
+.ais:hover .ais-s{background:rgba(9,84,63,.24)}
+.ais.on .ais-s{background:#16C79A}
+.ais.on .ais-s i{transform:translateX(30px)}
+.ais.on .ais-s em{right:auto;left:11px}
+.tr-c{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:grid;place-items:center;width:42px;height:42px;margin-left:6px;border-radius:50%;background:#EEF4F2;color:var(--ink0);transition:background .2s}
+.tr-c:hover{background:#E0ECE8}
+.tr-c .ms{font-size:22px}
+.top .av{width:42px;height:42px}
+:is(.tr-c,.qc,.ais,.top .av):focus-visible{outline:2px solid #0B8E69;outline-offset:2px}
+.top .saved-n i{font-style:normal;font-weight:650}
+html body .top .menu{top:66px;right:28px;background:#fff;border-radius:18px;padding:8px}
+/* the search: one floating pill in the middle */
+@media (min-width:981px){
+  html body.tc .top .top-in{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,560px) minmax(max-content,1fr)}
+  body.tc .top-r{justify-self:end}
+}
+html body .top .sq.hd{height:52px;max-width:none;background:#fff;border:1px solid rgba(21,24,28,.1);box-shadow:0 4px 16px -4px rgba(21,24,28,.16)}
+html body .top .sq.hd:is(:hover,:focus-within){box-shadow:0 6px 20px -4px rgba(21,24,28,.22)}
+.top .sq.hd>.ms{display:none}
+.top .sq.hd .qi{padding:0 8px 0 24px;font-weight:550}
+.top .sq.hd .sq-go{width:40px;height:40px;margin-right:6px;background:#16C79A;color:#0E2A22}
+.top .sq.hd .sq-go:hover{background:#2BD6AA}
+.top .sq.hd .sq-go .ms{font-size:21px}
+/* the row of filters */
+.qcs{height:55px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.qcs::-webkit-scrollbar{display:none}
+.qcs-in{display:flex;align-items:center;gap:8px;width:max-content;margin:0 auto;padding:3px 28px 14px;box-sizing:border-box}
+.qc,.qc.sq-f,.qc.mini-f{all:unset;box-sizing:border-box;cursor:pointer;position:relative;flex:none;display:inline-flex;align-items:center;gap:7px;height:38px;margin:0;padding:0 16px;border:1px solid rgba(21,24,28,.13);border-radius:999px;background:#fff;color:var(--ink0);font-size:14px;font-weight:500;white-space:nowrap;transition:border-color .2s,background .2s,transform .2s}
+.qc:hover{border-color:rgba(21,24,28,.42)}
+.qc:active{transform:scale(.97)}
+.qc.on,.qc.sq-f.on,.qc.mini-f.on{border-color:#0B8E69;background:var(--mint-s);color:#075E48;font-weight:600}
+.qc .ms{font-size:18px}
+.qc.sq-f .fl,.qc.mini-f .fl{display:inline}
+.qc.mini-f i{position:static}
+.qd{flex:none;width:1px;height:26px;margin:0 6px;background:rgba(21,24,28,.13)}
+body.mapon .top-ai{display:none}
+body.mapon.tc .top{top:0}
+body.tc .tl.ck .ms{display:none}
+body.tc .tl.ck{color:var(--ink0)}
+.top .sq.hd .sq-loc input{width:136px}
+@media (max-width:1100px){.top .top-in .tl.ck .tx{display:none}body.tc .tl.ck .ms{display:inline-block}}
+@media (max-width:980px){
+  :root{--top:64px}
+  body.tc{--top:118px}
+  html body .top .top-in,html body.tc .top .top-in{height:64px;padding:0 20px;gap:12px}
+  html body .top .mini{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 11px;align-content:center;width:100%;max-width:480px;height:50px;margin:0 auto;padding:0 18px;border:1px solid rgba(21,24,28,.1);border-radius:999px;background:#fff;box-shadow:0 4px 16px -4px rgba(21,24,28,.16)}
+  .top .mini>.ms{grid-row:1/3;align-self:center;font-size:21px;color:#0B8E69}
+  .top .mini b,.top .mini small{min-width:0;margin:0;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .top .mini b{font-size:14.5px}.top .mini small{font-size:12.5px}
+  .qcs{height:54px}.qcs-in{padding:3px 20px 13px}
+}
+@media (max-width:640px){
+  :root{--ais:46px}
+  body.tc .top-sh{border-radius:24px 24px 0 0}
+  html body .top .top-in,html body.tc .top .top-in{padding:0 14px;gap:10px}
+  html body .top .tl.ais{font-size:14px;height:38px}
+  .top .tr-u,.top .av{display:none}
+  .top .tr-c{margin-left:2px}
+  html body .top .menu{top:58px;right:14px}
+  .qcs-in{padding-left:14px;padding-right:14px;gap:7px}
+  .qc,.qc.sq-f,.qc.mini-f{height:37px;padding:0 14px}
+  .qd{margin:0 3px}
+}
+@media (max-width:374px){html body .top .tl.ais{font-size:12.5px;gap:6px;padding:0}.ais-s{width:48px;margin-left:2px}.ais-s i{width:22px}.ais.on .ais-s i{transform:translateX(20px)}.ais-s em{display:none}}
+body.tc .rbar .tab.mkb{display:none}
+@media print{.top-ai,.qcs{display:none}}
 </style>
 <!--seo-->
 <meta property="og:site_name" content="BuilderPro">
@@ -2628,31 +2710,62 @@ function meta() { return S.session && S.session.user && S.session.user.user_meta
 function first() { var n = String(meta().full_name || '').trim(); return n ? n.split(/\s+/)[0] : ''; }
 function homeowner() { return meta().bp_role === 'homeowner'; }
 var narrow = function () { return window.innerWidth <= 980; };
+/* (2026-12-22) laid out like the big booking sites: an AI switch on top, then a white sheet with the logo, the
+   search in the middle and your account on the right, and under it a row with Compare, Filters and one-tap filters.
+   The switch and the chips are for the search pages; every other page gets the sheet alone. */
 function drawTop() {
-  var mid = '';
-  if (S.view === 'results' && !S.id) {
-    if (narrow()) mid = '<button type="button" class="mini" onclick="BPM.searchSheet()" aria-label="Change search"><span class="ms">search</span><b>' + esc(S.q ? title(S.q) : 'Any pro') + '</b><small><span class="ms">location_on</span>' + esc(S.near || 'Where?') + '</small></button>' + fBtn('mini-f');
+  var mid = '', chips = '', strip = '', res = S.view === 'results' && !S.id, old = document.querySelector('.qcs'), sl = old ? old.scrollLeft : 0;
+  var af = document.activeElement, fk = af && af.closest && af.closest('.top') ? af.getAttribute('data-fk') : '';
+  if (res) {
+    if (narrow()) mid = '<button type="button" class="mini" onclick="BPM.searchSheet()" aria-label="Change search"><span class="ms">search</span><b>' + esc(S.q ? title(S.q) : 'Any pro') + '</b><small>' + esc(S.near || 'Where?') + '</small></button>';
     else mid = searchBox('ts', 'hd');
+    var on = matchOn();
+    strip = '<div class="top-ai"><button type="button" class="tl ai ais' + (on ? ' on' : '') + '" role="switch" aria-checked="' + on + '" data-fk="ai" onclick="BPM.aiSwitch()"><span class="ms">auto_awesome</span><span class="ais-t">' + (on ? 'Ranked for your job by AI match' : 'Describe your job and let AI match you') + '</span><span class="ais-s" aria-hidden="true"><i></i><em>' + (on ? 'On' : 'Off') + '</em></span></button></div>';
+    chips = chipRow();
   }
   /* no Sign up button: nobody needs an account here (log in is only for people who made one) */
-  var right = '<button type="button" class="tl ai" onclick="BPM.match()" aria-label="AI match: find the best pro for your job"><span class="ms">auto_awesome</span><span class="hide-m">AI match</span></button>'
+  var cmpOn = S.view === 'cmpstart' || S.view === 'compare';
+  var right = (res ? '' : '<button type="button" class="tl ai" onclick="BPM.match()" aria-label="AI match: find the best pro for your job"><span class="ms">auto_awesome</span><span class="hide-m">AI match</span></button>')
     + (S.view === 'check' && !S.id ? '<a class="tl hide-m" href="/" onclick="return BPM.home(event)"><span class="ms">map</span>Find a pro</a>' : '<a class="tl hide-m ck" href="/check.html" onclick="return BPM.goCheck(event)" aria-label="Check a contractor"><span class="ms">verified_user</span><span class="tx">Check a contractor</span></a>')
-    + '<a class="tl cmpn' + (S.view === 'cmpstart' || S.view === 'compare' ? ' on' : '') + '" href="/?view=compare" onclick="return BPM.goCmp(event)" aria-label="Compare contractors"' + (S.view === 'cmpstart' || S.view === 'compare' ? ' aria-current="page"' : '') + '><span class="ms">compare_arrows</span><span class="tx">Compare</span></a>'
-    + '<a class="tl fc' + (mid ? ' hide-m hide-t' : '') + '" href="/contractors.html" data-t="pro_cta">For contractors</a>'
-    + (S.saved.length ? '<button type="button" class="tl saved-n" onclick="BPM.saved()" aria-label="Saved pros (' + S.saved.length + ')"><span class="ms">favorite</span><span class="hide-m">Saved</span><i>' + S.saved.length + '</i></button>' : '');
+    + (res ? '' : '<a class="tl cmpn' + (cmpOn ? ' on' : '') + '" href="/?view=compare" onclick="return BPM.goCmp(event)" aria-label="Compare contractors"' + (cmpOn ? ' aria-current="page"' : '') + '><span class="ms">compare_arrows</span><span class="tx">Compare</span></a>')
+    + (S.saved.length ? '<button type="button" class="tl saved-n" onclick="BPM.saved()" aria-label="Saved pros (' + S.saved.length + ')"><span class="ms">favorite</span><i>' + S.saved.length + '</i></button>' : '');
   if (S.session) right += '<button type="button" class="av" onclick="BPM.menu(event)" aria-haspopup="menu" aria-expanded="' + !!S.menu + '" aria-label="Your account">' + esc(initials(meta().full_name || (S.session.user.email || '?'))) + '</button>';
-  else right += '<button type="button" class="tl" onclick="BPM.auth(\'in\')" aria-label="Log in"><span class="ms su-i" style="display:inline-block">person</span><span class="hide-m">Log in</span></button>';
+  else right += '<button type="button" class="tr-c tr-u" onclick="BPM.auth(\'in\')" aria-label="Log in" title="Log in"><span class="ms">account_circle</span></button>';
+  right += '<button type="button" class="tr-c mnb" data-fk="menu" onclick="BPM.menu(event)" aria-haspopup="menu" aria-expanded="' + !!S.menu + '" aria-label="Menu"><span class="ms">menu</span></button>';
   var brand = '<a class="brand" href="/" onclick="return BPM.home(event)" aria-label="BuilderPro home"><img src="/assets/brand/logo-mark-64.png" alt="" width="30" height="30"><b' + (mid ? ' class="hide-m"' : S.saved.length ? ' class="hide-xs"' : '') + '>Builder<i>Pro</i></b></a>';
-  $('top').innerHTML = '<div class="page top-in">' + brand + '<div class="top-mid">' + mid + '</div><div class="top-r">' + right + '</div></div>' + (S.menu ? menuHtml() : '');
+  document.body.classList.toggle('tc', res);
+  $('top').innerHTML = strip + '<div class="top-sh"><div class="page top-in">' + brand + '<div class="top-mid">' + mid + '</div><div class="top-r">' + right + '</div></div>' + chips + (S.menu ? menuHtml() : '') + '</div>';
+  var q = document.querySelector('.qcs'); if (q && sl) q.scrollLeft = sl;
+  if (fk) { var x = document.querySelector('.top [data-fk="' + fk + '"]'); if (x) try { x.focus({ preventScroll: true }); } catch (e) {} }
+}
+/* one-tap filters: the same choices as the Filters sheet, so the two always agree */
+function chipRow() {
+  var f = S.f || {}, y = f.yrs === true ? 10 : +f.yrs || 0;
+  var c = function (k, v, lab, on) { return '<button type="button" class="qc' + (on ? ' on' : '') + '" aria-pressed="' + !!on + '" data-fk="' + k + v + '" onclick="BPM.quick(\'' + k + '\',\'' + v + '\')">' + lab + '</button>'; };
+  var mem = f.bp || (S.res || []).some(function (p) { return p.kind === 'm'; });
+  return '<div class="qcs" role="group" aria-label="Compare and filters"><div class="qcs-in">'
+    + '<a class="qc cmpn" href="/?view=compare" onclick="return BPM.goCmp(event)">Compare</a><span class="qd"></span>'
+    + fBtn(narrow() ? 'qc mini-f' : 'qc sq-f') + '<span class="qd"></span>'
+    + (mem ? c('bp', '', 'Free quotes', f.bp) : '')
+    + c('rt', '4.5', 'Rated 4.5+', +f.rt === 4.5) + c('wc', '', 'Workers\' comp', f.wc) + c('bond', '', 'Bonded', f.bond)
+    + c('yrs', '10', '10+ years', y === 10) + c('yrs', '20', '20+ years', y === 20)
+    + c('so', 'near', 'Closest first', S.sort === 'near') + c('so', 'rating', 'Top rated first', S.sort === 'rating') + c('so', 'years', 'Most experienced', S.sort === 'years')
+    + '</div></div>';
 }
 function menuHtml() {
+  var it = function (href, js, ic, lab) { return '<a role="menuitem" href="' + href + '" onclick="return ' + js + '(event)"><span class="ms">' + ic + '</span>' + lab + '</a>'; };
   var h = '<div class="menu" role="menu">' + (first() ? '<small>Signed in as ' + esc(first()) + '</small>' : '');
-  if (homeowner()) h += '<a role="menuitem" href="/app.html#my"><span class="ms">home_work</span>My projects</a>';
-  else h += '<a role="menuitem" href="/app.html"><span class="ms">dashboard</span>Your BuilderPro</a>';
-  h += '<button type="button" role="menuitem" onclick="BPM.saved()"><span class="ms">favorite</span>Saved pros' + (S.saved.length ? ' (' + S.saved.length + ')' : '') + '</button>';
-  if (homeowner()) h += '<a role="menuitem" href="/app.html#my?tab=account"><span class="ms">person</span>Account</a>';
-  h += '<hr><a role="menuitem" href="/contractors.html" data-t="pro_cta"><span class="ms">construction</span>For contractors</a>'
-    + '<button type="button" role="menuitem" onclick="BPM.signOut()"><span class="ms">logout</span>Log out</button></div>';
+  if (S.session) {
+    if (homeowner()) h += '<a role="menuitem" href="/app.html#my"><span class="ms">home_work</span>My projects</a><a role="menuitem" href="/app.html#my?tab=account"><span class="ms">person</span>Account</a>';
+    else h += '<a role="menuitem" href="/app.html"><span class="ms">dashboard</span>Your BuilderPro</a>';
+    h += '<hr>';
+  }
+  h += it('/', 'BPM.home', 'map', 'Find a pro')
+    + '<button type="button" role="menuitem" onclick="BPM.menuMatch()"><span class="ms">auto_awesome</span>AI match</button>'
+    + it('/check.html', 'BPM.goCheck', 'verified_user', 'Check a contractor') + it('/?view=compare', 'BPM.goCmp', 'compare_arrows', 'Compare contractors')
+    + '<button type="button" role="menuitem" onclick="BPM.saved()"><span class="ms">favorite</span>Saved pros' + (S.saved.length ? ' (' + S.saved.length + ')' : '') + '</button>'
+    + '<hr><a role="menuitem" href="/contractors.html" data-t="pro_cta"><span class="ms">construction</span>For contractors</a>'
+    + (S.session ? '<button type="button" role="menuitem" onclick="BPM.signOut()"><span class="ms">logout</span>Log out</button>' : '<button type="button" role="menuitem" onclick="BPM.menuLogin()"><span class="ms">login</span>Log in</button>') + '</div>';
   return h;
 }
 var lastNarrow = narrow();
@@ -2664,13 +2777,12 @@ function searchBox(id, kind) {
     + '<span class="ms" aria-hidden="true">search</span>'
     + '<input class="qi" id="' + id + 'q" name="q" value="' + esc(S.q) + '" placeholder="Trade, job or business name" aria-label="What do you need?" onclick="BPM.sug(this)" oninput="BPM.sug(this)" onkeydown="BPM.sugKey(event,this)" aria-autocomplete="list" aria-controls="' + id + 's"' + (kind === 'big' ? ' autofocus' : '') + '>'
     + '<label class="sq-loc"><span class="ms" aria-hidden="true">location_on</span><span class="sr">ZIP code or city</span><input id="' + id + 'l" name="near" value="' + esc(S.near || ls.get('bpm_near')) + '" placeholder="ZIP or city" autocomplete="postal-code"></label>'
-    + (kind === 'hd' ? fBtn('sq-f') : '')
-    + '<button type="submit" class="sq-go" aria-label="Search"><span class="ms">arrow_forward</span></button>'
+    + '<button type="submit" class="sq-go" aria-label="Search"><span class="ms">' + (kind === 'hd' ? 'search' : 'arrow_forward') + '</span></button>'
     + '<div class="sug" id="' + id + 's" role="listbox" hidden></div></form>';
 }
 function fBtn(cls) {
   var n = fCount();
-  return '<button type="button" class="' + cls + (n ? ' on' : '') + '" onclick="BPM.fsheet()" aria-label="Filters' + (n ? ' (' + n + ' on)' : '') + '" aria-haspopup="dialog"><span class="ms">tune</span><span class="fl">Filters</span>' + (n ? '<i>' + n + '</i>' : '') + '</button>';
+  return '<button type="button" class="' + cls + (n ? ' on' : '') + '" data-fk="fs" onclick="BPM.fsheet()" aria-label="Filters' + (n ? ' (' + n + ' on)' : '') + '" aria-haspopup="dialog"><span class="ms">tune</span><span class="fl">Filters</span>' + (n ? '<i>' + n + '</i>' : '') + '</button>';
 }
 var sugIdx = -1;
 function sugList(v) {
@@ -2737,7 +2849,7 @@ BPM.pick = function (btn) {
 };
 document.addEventListener('click', function (e) {
   document.querySelectorAll('.sug').forEach(function (s) { if (!s.hidden && !s.parentNode.contains(e.target)) s.hidden = true; });
-  if (S.menu && !e.target.closest('.menu') && !e.target.closest('.av')) { S.menu = false; drawTop(); }
+  if (S.menu && !e.target.closest('.menu') && !e.target.closest('.av') && !e.target.closest('.mnb')) { S.menu = false; drawTop(); }
 });
 BPM.submit = function (f) {
   var sp = splitQuery(f.elements.q.value, f.elements.near.value.trim()), q = sp.q, near = sp.near;
@@ -4888,7 +5000,7 @@ BPM.fapply = function () {
 };
 BPM.filter = function (k) { S.f[k] = !S.f[k]; if (S.f[k]) T('filter', { q: k }); S.shown = 12; S.pick = ''; drawTop(); drawResults(); };
 BPM.clearF = function () { var t = S.tab; S.f = { bp: t === 'bp', lic: t === 'lic' }; drawTop(); drawResults(); };
-BPM.sortBy = function (v) { S.sort = v; drawResults(); };
+BPM.sortBy = function (v) { S.sort = v; drawTop(); drawResults(); };
 /* more pros load on their own well before the end of the list, added in place (no redraw, no scroll reset),
    so scrolling never stops at a button. The button stays for keyboards and if the observer can't run. */
 var MORE_IO = null;
@@ -5660,6 +5772,24 @@ function signedIn(s, fresh) {
 }
 BPM.signOut = function () { S.menu = false; if (sb) sb.auth.signOut().then(function () { S.session = null; S.saved = localSaved(); drawTop(); route(false); toast('Logged out'); }); };
 BPM.menu = function (e) { e.stopPropagation(); S.menu = !S.menu; drawTop(); };
+BPM.menuLogin = function () { S.menu = false; drawTop(); BPM.auth('in'); };
+BPM.menuMatch = function () { S.menu = false; drawTop(); BPM.match(); };
+/* the AI switch: on asks about the job, off goes back to the normal order */
+BPM.aiSwitch = function () {
+  if (!matchOn()) return BPM.match();
+  S.ans = null; try { sessionStorage.removeItem('bpm_ans'); } catch (e) {}
+  if (S.sort === 'match') S.sort = 'best';
+  S.shown = 12; drawTop(); drawResults(); jump(0);
+};
+BPM.quick = function (k, v) {
+  var f = S.f, was;
+  if (k === 'so') S.sort = S.sort === v ? (matchOn() ? 'match' : 'best') : v;
+  else if (k === 'bp') { was = f.bp; f.bp = !was; f.lic = false; S.tab = was ? 'all' : 'bp'; }
+  else if (v) { was = f[k] === true ? 10 : +f[k] || 0; f[k] = was === +v ? false : +v; }
+  else f[k] = !f[k];
+  Object.keys(f).forEach(function (x) { if (!f[x]) delete f[x]; });
+  T('filter', { q: 'chip:' + k + v }); S.shown = 12; S.pick = ''; drawTop(); drawResults(); jump(0);
+};
 
 /* ---------- quote requests ---------- */
 /* no account: a name and a phone number are all a pro needs to call back. Kept in this browser for next time. */
