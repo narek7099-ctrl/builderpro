@@ -391,9 +391,10 @@
     var jobList = act.slice().sort(function (a, b) { return (Math.max((+b.estimate || 0) - (+b.collected || 0), 0)) - (Math.max((+a.estimate || 0) - (+a.collected || 0), 0)); }).slice(0, 4);
     var jobs6 = !allows('activejobs') ? '' : '<section class="h6-jobs"><div class="h6-sh"><b>Jobs in progress</b>' + (act.length ? '<span>' + act.length + '</span>' : '') + '<button type="button" onclick="bpNav(\'activejobs\')">See all</button></div>'
       + (jobList.length ? jobList.map(pc).join('') : '<div class="h6-free"><span>No jobs in progress</span><button type="button" onclick="bpMobile.quick(\'activejobs\',\'bpAddJobOpen\')"><span class="ms">add</span>Add a job</button></div>') + '</section>';
+    var su = setupCard();
     el.innerHTML = '<div class="mh2 mh3 mh5 h6">'
       + '<header class="h6-hi"><h1>' + (hiH < 12 ? 'Good morning' : hiH < 17 ? 'Good afternoon' : 'Good evening') + (name ? ', ' + esc(name) : '') + '</h1></header>'
-      + weekCard + acts + setupCard() + tiles + jobs6
+      + (/mh2-setup/.test(su) ? su : '') + weekCard + acts + (/mh2-setup/.test(su) ? '' : su) + tiles + jobs6   /* open setup steps lead the page; folded, one line lower down */
       + (look() === 'sidebar' ? '' : sectionsCard())
       + '</div>';
     /* 2026-12-06: today's weather beside the greeting (portal/weather.js), for where the business is */
@@ -463,8 +464,7 @@
   }
   /* the first week decides whether a new account sticks: the same setup steps as the computer
      dashboard (portal/dash.js), so a phone-only owner sees what is left and can tap straight to it */
-  var setupOpen = false;
-  M.setupToggle = function () { setupOpen = !setupOpen; if (window.bpDashboard) bpDashboard(); };
+  M.setupToggle = function (on) { BPDASH.setupFlip(on); };
   function setupCard() {
     if ((window.bpTeamIsCrew && bpTeamIsCrew()) || (window.bpTeamIsSub && bpTeamIsSub()) || !window.BPDASH || !BPDASH.steps) return '';
     var list = []; try { list = BPDASH.steps(); } catch (e) { return ''; }
@@ -473,12 +473,14 @@
     if (pct === 100) return '';
     try { if (localStorage.getItem('bpSetupHidden') === '1') return ''; } catch (e) {}
     var next = list.filter(function (x) { return x.done === false; })[0];
-    var step = function (x) { return '<button type="button" class="mh2-row" onclick="bpNav(\'' + esc(x.go) + '\')"><span class="ms mh2-sk' + (x.done ? ' ok' : '') + '">' + (x.done ? 'check_circle' : 'radio_button_unchecked') + '</span><span class="mh2-rt"><b>' + esc(x.t) + '</b>' + (x.done ? '' : '<small>' + esc(x.s) + '</small>') + '</span></button>'; };
-    if (!setupOpen) return '<button type="button" class="mh3-setup" onclick="bpMobile.setupToggle()"><span class="mh3-sb"><i style="width:' + pct + '%"></i></span><span><b>Setup ' + done + ' of ' + list.length + '</b>' + (next ? ' · next: ' + esc(next.t) : '') + '</span><span class="ms">chevron_right</span></button>';
-    return '<section class="mh2-card mh2-setup"><div class="mh2-h"><b>Finish setting up</b><span class="mh2-n">' + done + ' of ' + list.length + '</span></div>'
+    var step = function (x) { return '<button type="button" class="mh2-row" onclick="BPDASH.setupGo(\'' + x.k + '\')"><span class="ms mh2-sk' + (x.done ? ' ok' : '') + '">' + (x.done ? 'check_circle' : 'radio_button_unchecked') + '</span><span class="mh2-rt"><b>' + esc(x.t) + '</b>' + (x.done ? '' : '<small>' + esc(x.s) + '</small>') + '</span></button>'; };
+    if (!BPDASH.setupIsOpen(done, list.length)) return '<button type="button" class="mh3-setup" onclick="bpMobile.setupToggle(1)"><span class="mh3-sb"><i style="width:' + pct + '%"></i></span><span><b>Setup ' + done + ' of ' + list.length + '</b>' + (next ? ' · next: ' + esc(next.t) : '') + '</span><span class="ms">chevron_right</span></button>';
+    var rest = list.filter(function (x) { return !x.done; });
+    return '<div role="region" aria-label="Setup" class="mh2-card mh2-setup"><div class="mh2-h"><b>' + (done ? 'Keep going' : 'Let\u2019s get you set up') + '</b><span class="mh2-n">' + done + ' of ' + list.length + '</span></div>'
       + '<div class="mh2-bar"><i style="width:' + pct + '%"></i></div>'
-      + (setupOpen ? list.map(step).join('') : (next ? step(next) : ''))
-      + '<button type="button" class="mh2-more" onclick="bpMobile.setupToggle()">' + (setupOpen ? 'Show less' : 'All ' + list.length + ' steps') + '</button></section>';
+      + rest.map(step).join('')
+      + (next ? '<button type="button" class="mh2-sgo" onclick="BPDASH.setupGo(\'' + next.k + '\')">' + esc(next.b) + '</button>' : '')
+      + '<button type="button" class="mh2-more" onclick="bpMobile.setupToggle(0)">Show less</button></div>';
   }
   /* every section of the software, one tap from Home */
   function appsCard() {

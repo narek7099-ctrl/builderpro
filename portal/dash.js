@@ -17,44 +17,50 @@
   var esc = window.bpEsc;
   var money = function (n) { n = Math.round(+n || 0); return (n < 0 ? '\u2212' : '') + '$' + Math.abs(n).toLocaleString(); };
   var live = function () { return !!(window.BP_LIVE && window.BP_SB); };
-  var D = window.BPDASH = { brain: undefined, calc: undefined, appts: undefined, events: undefined, supply: undefined, leads: undefined, contracts: undefined, unread: undefined, deals: undefined, setupOpen: false };
+  var D = window.BPDASH = { brain: undefined, calc: undefined, appts: undefined, events: undefined, supply: undefined, leads: undefined, contracts: undefined, unread: undefined, deals: undefined, listing: undefined, estN: undefined };
 
   /* ---------- setup: verified, not self-reported ---------- */
-  function isSample(s) { return !!(s && s.connection && s.connection.sample); }
   function steps() {
     var s = (window.bpSettingsGet && bpSettingsGet()) || {}, c = s.company || {};
     var jobs = (window.bpJobsGet && bpJobsGet()) || [];
-    var sup = (window.SP && SP.sup) || [], items = (window.SP && SP.items) || [];
-    var priced = sup.some(function (x) { return !isSample(x) && items.some(function (i) { return i.supplier_id === x.id; }); });
+    var ai = window.BP_AI_NAME || 'Lisa', lk = function (v) { return !!(window.bpLocked && bpLocked(v)); };
+    var L = D.listing, LS = { email: 'Confirm your email to go live. We send you a link.', card: 'Add a card to your trial to go live.', phone: 'Add your business phone to go live.', name: 'Add your business name to go live.', plan: 'Your plan isn\u2019t active, so the listing is hidden.', review: 'BuilderPro is reviewing it.' };
+    /* only what this plan can do, and only what the account's real records can confirm */
     return [
-      { k: 'biz', t: 'Your business details', s: 'Name, trade, phone and address. Everything else is built from these.', done: !!(c.name && c.phone && c.address), go: 'settings' },
-      { k: 'ai', t: 'Publish what ' + (window.BP_AI_NAME || 'Lisa') + ' knows', s: 'Your services, prices and rules, so the receptionist answers like you would.', done: D.brain === undefined ? null : !!(D.brain && D.brain.published_at), go: 'ai' },
-      { k: 'calc', t: 'Set your calculator prices', s: 'The estimator on your website quotes from these.', done: D.calc === undefined ? null : !!D.calc, go: 'calculator' },
-      { k: 'job', t: 'Add your first project', s: 'Photos, schedule and costs live on the project.', done: jobs.length > 0, go: 'activejobs' },
-    ].concat(window.bpGcal && bpGcal.st && bpGcal.st.configured
-      ? [{ k: 'gcal', t: 'Connect Google Calendar', s: 'Your personal events block time so ' + (window.BP_AI_NAME || 'Lisa') + ' never books over them, and your jobs show on your phone.', done: !!bpGcal.st.connected, go: 'calendar' }] : []);
+      { k: 'biz', t: 'Add your business details', s: 'Your name, phone and address go on every estimate and invoice.', done: !!(c.name && c.phone && c.address), go: 'settings', sec: 'business', b: 'Add details' },
+      { k: 'list', t: 'Go live on Find a Pro', s: (L && LS[L.block]) || 'Homeowners nearby can find you and ask for a quote.', done: L === undefined ? null : !!(L && L.listed), go: 'settings', sec: 'listing', b: 'Check listing' },
+      { k: 'job', t: 'Add a job you\u2019re working on', s: 'Photos, dates, crew and money live on the job.', done: jobs.length > 0, go: 'activejobs', b: 'Add a job' },
+      { k: 'est', t: 'Send your first estimate', s: 'Customers can approve it from their phone.', done: D.estN === undefined ? null : D.estN > 0, go: 'estimates', b: 'Start one' }
+    ].concat(lk('lisa') ? [] : [{ k: 'ai', t: 'Teach ' + ai + ' your business', s: 'Check your services, prices and rules, then publish.', done: D.brain === undefined ? null : !!(D.brain && D.brain.published_at), go: 'ai', b: 'Teach ' + ai }],
+      lk('calculator') ? [] : [{ k: 'calc', t: 'Set your calculator prices', s: 'The quote calculator on your website uses these.', done: D.calc === undefined ? null : !!D.calc, go: 'calculator', b: 'Set prices' }],
+      window.bpGcal && bpGcal.st && bpGcal.st.configured
+      ? [{ k: 'gcal', t: 'Connect Google Calendar', s: 'Your own plans block time, so visits never land on top of them.', done: !!bpGcal.st.connected, go: 'calendar', b: 'Connect' }] : []);
   }
+  /* open until most of it is done, then one line; either way it stays how they left it */
+  function setupOpen(done, n) { var v = null; try { v = localStorage.getItem('bpSetupOpen'); } catch (e) {} return v === null ? done < n / 2 : v === '1'; }
+  D.setupGo = function (k) { var x = steps().filter(function (y) { return y.k === k; })[0]; if (!x) return; if (x.sec) window._bpSetSec = x.sec; bpNav(x.go); };
+  D.setupFlip = function (on) { try { localStorage.setItem('bpSetupOpen', on ? '1' : '0'); } catch (e) {} window.bpDashboard(); };
+  D.setupIsOpen = setupOpen;
   function checklist() {
-    var list = steps(), known = list.filter(function (x) { return x.done !== null; });
-    var done = known.filter(function (x) { return x.done; }).length, pct = Math.round(done / list.length * 100);
+    var list = steps(), n = list.length, done = list.filter(function (x) { return x.done; }).length, pct = Math.round(done / n * 100);
     var hidden = false; try { hidden = localStorage.getItem('bpSetupHidden') === '1'; } catch (e) {}
     if (pct === 100 && hidden) return '';
-    if (pct === 100) return '<div class="dash-mini done"><span class="ms">verified</span><span>Set up. Everything is in place.</span><button class="bpx-linkbtn" onclick="BPDASH.hide()">Hide</button></div>';
+    if (pct === 100) return '<div class="dash-mini done"><span class="ms">verified</span><span>You\u2019re all set up.</span><button class="bpx-linkbtn" onclick="BPDASH.hide()">Hide</button></div>';
     var next = list.filter(function (x) { return x.done === false; })[0];
-    /* one line: how far along, what is next, and a way to see the rest */
-    var mini = '<div class="dash-mini"><span class="dash-mini-bar"><i style="width:' + pct + '%"></i></span>'
-      + '<span class="dash-mini-t"><b>Set up ' + pct + '%</b>' + (next ? ' &middot; next: ' + esc(next.t) : '') + '</span>'
-      + (next ? '<button class="bpx-rowbtn primary" onclick="bpNav(\'' + next.go + '\')">Do it</button>' : '')
-      + '<button class="bpx-linkbtn" onclick="BPDASH.setupOpen=!BPDASH.setupOpen;bpDashboard()">' + (D.setupOpen ? 'Fewer' : 'All ' + list.length + ' steps') + '</button></div>';
-    if (!D.setupOpen) return mini;
-    return mini + '<div class="bpx-panel dash-setup"><div class="dash-steps">' + list.map(function (x) {
-        var st = x.done === null ? 'wait' : x.done ? 'ok' : 'todo';
-        return '<div class="dash-step ' + st + '" onclick="bpNav(\'' + x.go + '\')">'
-          + '<span class="dash-tick"><span class="ms">' + (st === 'ok' ? 'check' : st === 'wait' ? 'more_horiz' : '') + '</span></span>'
-          + '<div><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></div>'
-          + (st === 'todo' ? '<span class="dash-go">Do it <span class="ms">arrow_forward</span></span>' : '')
-          + '</div>';
-      }).join('') + '</div></div>';
+    if (!setupOpen(done, n)) return '<div class="dash-mini"><span class="dash-mini-bar"><i style="width:' + pct + '%"></i></span>'
+      + '<span class="dash-mini-t"><b>Setup: ' + done + ' of ' + n + ' done</b>' + (next ? ' &middot; next: ' + esc(next.t) : '') + '</span>'
+      + (next ? '<button class="bpx-rowbtn primary" onclick="BPDASH.setupGo(\'' + next.k + '\')">' + esc(next.b) + '</button>' : '')
+      + '<button class="bpx-linkbtn" onclick="BPDASH.setupFlip(1)">See all steps</button></div>';
+    var name = window.bpFirstName ? bpFirstName() : '';
+    return '<section class="bpx-panel dash-setup" aria-label="Setup"><div class="ds-h"><div><h3>' + (done ? 'Keep going' : 'Let\u2019s get you set up') + (name ? ', ' + esc(name) : '') + '</h3><p>' + done + ' of ' + n + ' done</p></div>'
+      + '<button class="bpx-linkbtn" onclick="BPDASH.setupFlip(0)">Show less</button></div>'
+      + '<div class="ds-bar" role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + done + '">' + list.map(function (x, i) { return '<i' + (i < done ? ' class="on"' : '') + '></i>'; }).join('') + '</div>'
+      + '<div class="ds-list">' + list.map(function (x) {
+        var st = x.done === null ? 'wait' : x.done ? 'ok' : x === next ? 'todo now' : 'todo';
+        return '<button type="button" class="ds-step ' + st + '" onclick="BPDASH.setupGo(\'' + x.k + '\')"><span class="ds-tick">' + (st === 'ok' ? '<span class="ms">check</span>' : '') + '</span>'
+          + '<span class="ds-t"><b>' + esc(x.t) + '</b>' + (st === 'ok' ? '' : '<small>' + esc(x.s) + '</small>') + '</span>'
+          + (x === next ? '<span class="ds-go">' + esc(x.b) + '</span>' : st === 'ok' ? '<span class="ds-done">Done</span>' : '') + '</button>';
+      }).join('') + '</div></section>';
   }
   window.BP_DASH = D;
   D.steps = steps;   /* the phone home (portal/mobile.js) shows the same setup steps */
@@ -1210,6 +1216,8 @@
     var again = function () { if (window._bpCurView === 'dashboard') window.bpDashboard(); };
     var jobs = [];
     if (D.brain === undefined) jobs.push(window.bpAuthApi(window.AI_BRAIN_URL, { op: 'get' }).then(function (r) { D.brain = (r && r.ok && r.brain) || null; }).catch(function () { D.brain = null; }));
+    if (D.listing === undefined && !(window.bpTeamIsCrew && bpTeamIsCrew())) jobs.push(BP_SB.rpc('bp_my_listing').then(function (r) { D.listing = (r && r.data) || null; }, function () { D.listing = null; }));
+    if (D.estN === undefined) jobs.push(BP_SB.from('estimate_options').select('id', { count: 'exact', head: true }).then(function (r) { D.estN = (r && r.count) || 0; }, function () { D.estN = 0; }));
     if (D.calc === undefined) jobs.push(BP_SB.from('calculator_pricing').select('calc_id').limit(1).then(function (r) { D.calc = !!(r && r.data && r.data.length); }).catch(function () { D.calc = false; }));
     if (window.SP && !SP.loaded && SP.load) jobs.push(SP.load().catch(function () {}));
     if (D.events === undefined && window.GHL_CAL_URL) jobs.push(window.bpApi(window.GHL_CAL_URL, { action: 'list', cal: 'inspection' }).then(function (d) {

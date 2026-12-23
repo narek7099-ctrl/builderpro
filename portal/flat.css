@@ -540,10 +540,10 @@
 #bpx#bpx#bpx#bpx .mh3-q:first-child{background:#2355D1;border-color:#2355D1;color:#fff}
 #bpx#bpx#bpx#bpx .mh3-q:first-child .ms{color:#fff}
 #bpx#bpx#bpx#bpx .mh3-q .bp-lk{position:absolute;top:6px;right:6px;font-size:14px;color:#94a3b8}
-#bpx#bpx#bpx#bpx .mh3-setup{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;padding:11px 14px;border-radius:12px;background:#EEF2FC;color:#0b3a7a;font-size:13px;cursor:pointer}
+#bpx#bpx#bpx#bpx .mh3-setup{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;padding:11px 14px;border-radius:16px;background:#fff;color:#1F2125;font-size:14px;box-shadow:0 1px 2px rgba(31,33,37,.05),0 4px 14px rgba(31,33,37,.05);cursor:pointer}
 #bpx#bpx#bpx#bpx .mh3-setup>span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#bpx#bpx#bpx#bpx .mh3-sb{display:block;height:5px;border-radius:9px;background:#D4DEF6;overflow:hidden}
-#bpx#bpx#bpx#bpx .mh3-sb i{display:block;height:100%;background:#2355D1;border-radius:9px}
+#bpx#bpx#bpx#bpx .mh3-sb{display:block;height:5px;border-radius:9px;background:#E2E7EE;overflow:hidden}
+#bpx#bpx#bpx#bpx .mh3-sb i{display:block;height:100%;background:#16C79A;border-radius:9px}
 #bpx#bpx#bpx#bpx .mh3-setup .ms{font-size:18px}
 #bpx#bpx#bpx#bpx .mh3 .mh2-card{margin:0 !important;padding:14px 16px !important;border-radius:16px !important}
 #bpx#bpx#bpx#bpx .mh3 .mh2-n{font-size:12px}

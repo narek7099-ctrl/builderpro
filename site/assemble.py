@@ -53,8 +53,9 @@ bottom = (SITE / 'body-bottom.html').read_text(encoding='utf-8').rstrip('\n').re
 html = html[:a] + bottom + html[b:]
 
 # ---------- head ----------
-fontshare = '<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap">'
-if 'api.fontshare.com' not in html:
+# the app's own typeface on the website too (2026-12-23); this link sits outside the app-only parts, so index.html keeps it
+fontshare = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">'
+if fontshare not in html:
     k = html.index('<link href="https://fonts.googleapis.com/css2?family=Geist')
     html = html[:k] + fontshare + '\n' + html[k:]
 html = re.sub(r'<link rel="stylesheet" href="site/site\.css(\?v=[^"]*)?">(\n<link rel="stylesheet" href="site/present\.css[^"]*">)?',

@@ -243,22 +243,39 @@
       </div>
     </div>
 
-    <!-- RIGHT: the object stage. Two clips: an intro that plays once and a
-         loop that takes over when it ends. If the clips are missing, the
-         live cube stands in. -->
-    <div class="hero_right">
-      <!-- the hero clips only on the homepage: inside the app (/app) this page is hidden, so the
-           clips are not written at all and nothing downloads (2026-11-26) -->
-      <script>window.__bpInApp=/[?&](portal|app)=1/.test(location.search)||(/^\/app(\.html)?\/?$/.test(location.pathname)&&!/^#(home|est|sign|pay|my|pros|find-a-pro|access_token|error)\b|[#&](access_token|error)=/i.test(location.hash));
-      if(!window.__bpInApp)document.write('<video class="hero_video is-intro" id="videoIntro" muted playsinline preload="auto" src="assets/site/hero-intro.mp4?v=20261113c"></video><video class="hero_video is-loop" id="videoLoop" muted playsinline loop preload="auto" src="assets/site/hero-loop.mp4?v=20261113d"></video>');</script>
-      <canvas aria-hidden="true"></canvas>
-      <div class="hero_fallback" aria-hidden="true"><i></i></div>
+    <!-- RIGHT: the software itself (2026-12-23, owner: "make the website match the software more"):
+         the real dashboard with sample data, and the same day on the phone. Lazy, so the app
+         (where this page is hidden) downloads neither. -->
+    <div class="hero_right is-app">
+      <figure class="ha" aria-label="The BuilderPro dashboard on a computer and on a phone, with sample data">
+        <div class="ha-win"><div class="ha-bar" aria-hidden="true"><i></i><i></i><i></i><span>BuilderPro</span></div>
+          <img src="assets/site/portal-dashboard.webp?v=20261216" width="2560" height="1600" alt="The dashboard: today's schedule, a map of jobs, projects won and new leads" loading="lazy" decoding="async"></div>
+        <div class="ha-ph"><img src="assets/site/app/today.webp?v=1" width="780" height="1690" alt="The phone app: the week, today's two jobs and a map" loading="lazy" decoding="async"></div>
+      </figure>
     </div>
 
   </div>
 
 </section>
 
+
+<!-- ===================== 1b. THE APP ===================================
+  Real screens from the app with sample data (assets/site/app, from tools/store-shots). -->
+<section class="section" id="app" data-pill-parent>
+  <div class="stack">
+    <div class="card sec-head-card">
+      <div class="pill"><span class="pill_icon"><span class="pill_dash"></span></span><span class="b-s">Inside the app</span></div>
+      <h2 class="h-m" data-split="heading">Your whole day,<br><span class="accent">on your phone.</span></h2>
+    </div>
+    <div class="ap" tabindex="0" role="group" aria-label="Screens from the BuilderPro app, with sample data">
+      <figure class="card ap-c"><figcaption><b>See today first</b><span>Who you're going to, when, and where each job is.</span></figcaption><div class="ap-s"><img src="assets/site/app/today.webp?v=1" width="780" height="1690" alt="Home: the week, today's jobs with times, and a map" loading="lazy" decoding="async"></div></figure>
+      <figure class="card ap-c"><figcaption><b>Run the job step by step</b><span>Each phase has a date, and one button marks it done.</span></figcaption><div class="ap-s"><img src="assets/site/app/job.webp?v=1" width="780" height="1690" alt="A roof replacement with its next step and the list of phases" loading="lazy" decoding="async"></div></figure>
+      <figure class="card ap-c"><figcaption><b>Send the estimate</b><span>Build it on site. They accept it from their phone.</span></figcaption><div class="ap-s"><img src="assets/site/app/estimate.webp?v=1" width="780" height="1690" alt="An itemized roof replacement estimate ready to send" loading="lazy" decoding="async"></div></figure>
+      <figure class="card ap-c"><figcaption><b>Give them their own page</b><span>Progress, payments, photos and messages in one link.</span></figcaption><div class="ap-s"><img src="assets/site/app/customer.webp?v=1" width="780" height="1690" alt="The customer's page: contract, paid, balance and progress" loading="lazy" decoding="async"></div></figure>
+    </div>
+    <p class="ap-note">Screens from the app, shown with sample data.</p>
+  </div>
+</section>
 
 <!-- ===================== 2. THE SIMPLE ONE =============================
   Why BuilderPro: the other platforms are built for big offices; this one is
@@ -282,7 +299,7 @@
       <div class="card is-blue on-blue sg-col" navbar-logo-color-change>
         <span class="sg-k">BuilderPro</span>
         <ul class="sg-list is-yes">
-          <li><span class="sg-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Lisa answers every call and text, on every plan</li>
+          <li><span class="sg-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Lisa answers every call and text, on every paid plan</li>
           <li><span class="sg-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Built for projects: budgets, payment plans, insurance claims and materials</li>
           <li><span class="sg-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Website calculators and review requests that bring the work in</li>
           <li><span class="sg-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Start free, paid plans from $49. No contracts, no per-tech fees, live in 3 to 4 days</li>
@@ -290,7 +307,7 @@
       </div>
     </div>
     <div class="sg-3">
-      <div class="card sg-p"><span class="sg-n">01</span><b>Answers every call</b><p>A customer calls while you are on a roof. Lisa picks up, answers their questions and books the visit. Other platforms sell this as an add-on; it comes with every BuilderPro plan.</p></div>
+      <div class="card sg-p"><span class="sg-n">01</span><b>Answers every call</b><p>A customer calls while you are on a roof. Lisa picks up, answers their questions and books the visit. Other platforms sell this as an add-on; it comes with every paid plan.</p></div>
       <div class="card sg-p"><span class="sg-n">02</span><b>Built for real projects</b><p>Good, better and best estimates, signed contracts, payment plans and insurance claims on one project card, from the first call to the final payment.</p></div>
       <div class="card sg-p"><span class="sg-n">03</span><b>Brings the work in</b><p>Cost calculators on your website turn visitors into leads, and review requests go out when the job is done. Want a website too? We build and host it for $49 a month.</p></div>
     </div>
@@ -446,7 +463,7 @@
             <!-- one path threads through every step; a dash travels along it -->
             <path class="flow_rail" d="M300 76 H430 Q460 76 460 106 V170 Q460 200 430 200 H170 Q140 200 140 230 V294 Q140 324 170 324 H300" fill="none" stroke="#c9d3df" stroke-width="2"/>
             <path class="flow_dash" d="M300 76 H430 Q460 76 460 106 V170 Q460 200 430 200 H170 Q140 200 140 230 V294 Q140 324 170 324 H300" fill="none" stroke="#006fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="22 900"/>
-            <g font-family="General Sans, Geist, Arial, sans-serif" font-size="14" font-weight="500" filter="url(#flowShadow)">
+            <g font-family="Inter Tight, Geist, Arial, sans-serif" font-size="14" font-weight="500" filter="url(#flowShadow)">
               <!-- step 1: blue -->
               <rect x="40" y="48" width="180" height="56" rx="14" fill="#006fff"/>
               <circle cx="70" cy="76" r="13" fill="rgba(255,255,255,.18)"/><text x="70" y="81" fill="#fff" text-anchor="middle" font-size="12" font-weight="600">1</text>
@@ -473,7 +490,7 @@
               <text x="294" y="329" fill="#fff">Review requested</text>
             </g>
             <!-- the quiet steps that happen on their own -->
-            <g font-family="General Sans, Geist, Arial, sans-serif" font-size="11" font-weight="500" fill="#8a94a3">
+            <g font-family="Inter Tight, Geist, Arial, sans-serif" font-size="11" font-weight="500" fill="#8a94a3">
               <rect x="460" y="60" width="110" height="30" rx="9" fill="#e9edf3"/><text x="515" y="79" text-anchor="middle">Reminder sent</text>
               <rect x="40" y="185" width="110" height="30" rx="9" fill="#e9edf3"/><text x="95" y="204" text-anchor="middle">Crew dispatched</text>
               <rect x="460" y="309" width="110" height="30" rx="9" fill="#e9edf3"/><text x="515" y="328" text-anchor="middle">Profit logged</text>

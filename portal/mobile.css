@@ -564,9 +564,12 @@ html.bp-applock body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #bpx#bpx#bpx#bpx#bpx.bp-m .cal-acts{flex-wrap:wrap}
 #bpx#bpx#bpx#bpx#bpx.bp-m .cal-acts .cal-crewsel{order:9;height:44px;width:100% !important;max-width:none;flex:1 1 100%;margin:0}
 /* phone home: "Finish setting up" card (mobile.js setupCard) */
-#bpx .mh2-setup .mh2-n{color:var(--bl,#2355D1);background:var(--blue-l,#EAEFFB)}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .mh2-setup{padding:18px 16px 8px !important}
+#bpx .mh2-setup .mh2-h{margin:0 0 10px !important}
+#bpx .mh2-setup .mh2-n{color:#0B5F48;background:#E4F6EF}
+#bpx .mh2-sgo{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;min-height:48px;line-height:48px;border-radius:999px;background:#16C79A;color:#1F2125;font-weight:600;font-size:16px;margin-top:10px;cursor:pointer}
 #bpx .mh2-bar{height:6px;border-radius:99px;background:var(--line-2,#EDF0F5);overflow:hidden;margin:2px 0 6px}
-#bpx .mh2-bar i{display:block;height:100%;background:var(--bl,#2355D1);border-radius:99px}
+#bpx .mh2-bar i{display:block;height:100%;background:#16C79A;border-radius:99px}
 #bpx .mh2-sk{font-size:22px;color:#98a2b3;flex:0 0 auto}
 #bpx .mh2-sk.ok{color:#087F61}
 /* app feel (portal/appfeel.js): new-screen fade-up, pull to refresh, offline notice, loading skeleton */

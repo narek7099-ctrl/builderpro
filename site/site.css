@@ -16,7 +16,7 @@
    ========================================================================= */
 
 /* 1. FONT ------------------------------------------------------------------ */
-@import url('https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap");
 
 
 /* 2. TOKENS ---------------------------------------------------------------- */
@@ -52,7 +52,7 @@
 
   --ease-pill:cubic-bezier(.215,.61,.355,1);
   --ease-settle:cubic-bezier(.39,.575,.565,1);
-  --site-font:'General Sans','Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  --site-font:"Inter Tight",'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
 }
 
 /* 3. FLUID ROOT FONT-SIZE ---------------------------------------------------

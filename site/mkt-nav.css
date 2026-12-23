@@ -1,4 +1,4 @@
-@import url("https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap");
 /* ==== The homepage's nav (site/present-nav.html), for the marketing and
    compare pages. Same look; links point back to the homepage. Built into
    each page by tools/mkt_nav.py. ==== */
@@ -95,7 +95,7 @@
    #dlRibbons), each section a pane of frosted glass with a blue shine,
    General Sans headlines with one blue phrase, mint for the main buttons.
    "html body" in front so these win over each page's own <style>. ==== */
-:root{--mint:#16c79a;--mint-hi:#3fe0b6;--mint-lo:#0fa880;--gs:'General Sans','Inter',system-ui,sans-serif;
+:root{--mint:#16c79a;--mint-hi:#3fe0b6;--mint-lo:#0fa880;--gs:"Inter Tight",'Inter',system-ui,sans-serif;
   --glass:linear-gradient(155deg,rgba(255,255,255,.84) 0%,rgba(255,255,255,.6) 48%,rgba(246,250,255,.7) 100%);
   --glass-shine:radial-gradient(120% 90% at 100% 0%,rgba(0,111,255,.10),transparent 55%),radial-gradient(90% 70% at 0% 100%,rgba(22,199,154,.07),transparent 60%);
   --glass-edge:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.35),0 24px 60px -42px rgba(0,40,120,.45)}

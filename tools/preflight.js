@@ -64,7 +64,7 @@ const CHECKS = [
   { page: 'index.html', w: 390, want: async (p) => [['fits a phone (no sideways scroll)', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)]] },
   { page: 'app.html', w: 1366, want: async (p) => [['log-in form is there', await p.evaluate(() => !!document.getElementById('bpxLoginForm') && !!document.getElementById('bpxPassword'))]] },
   { page: 'app.html', w: 390, want: async (p) => [['log-in form fits a phone', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)]] },
-  { page: 'signup.html', w: 1366, want: async (p) => { const t = await p.evaluate(() => document.body.innerText); return [['sign-up shows the plans', /Solo/i.test(t) && /Unlimited/i.test(t) && /Free/.test(t)]]; } },
+  { page: 'signup.html', w: 1366, want: async (p) => { const r = await p.evaluate(() => { const tiles = document.querySelectorAll('#view .tile').length; S.trade = 'Roofing'; show('plan'); return { tiles, t: document.getElementById('view').innerText }; }); return [['sign-up opens on the trades', r.tiles >= 10], ['sign-up shows the plans', /Solo/.test(r.t) && /Crew/.test(r.t) && /Unlimited/.test(r.t) && /Free/.test(r.t)]]; } },
   { page: 'command.html', w: 1366, want: async (p) => [['Command Center log-in is there', await p.evaluate(() => !!document.getElementById('login'))]] },
   { page: 'roof-estimator-tool.html', w: 1366, want: async (p) => [['calculator has inputs', await p.evaluate(() => document.querySelectorAll('input,select,iframe').length > 0)]] },
   { page: 'help.html', w: 1366, want: async () => [] },
