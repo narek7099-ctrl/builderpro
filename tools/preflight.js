@@ -117,12 +117,23 @@ async function tests(port) {
   }
 }
 
+/* ---------- 4. nothing internal on the public site ---------- */
+// main is served at builderpro-os.com, so notes for ourselves stay on the working branch (tools/hide-internal.sh)
+function internal() {
+  if ((process.env.GITHUB_REF_NAME || '') !== 'main' && !process.env.PUBLIC_CHECK) return;
+  console.log('4. No internal notes on the public site');
+  const l = require('child_process').execSync('git ls-files', { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 }).split('\n')
+    .filter((f) => /^docs\/|\.md$|^skills-lock\.json$/.test(f) && !/^\.(claude|agents)\/skills\/|CREDITS\.md$/.test(f));
+  if (l.length) fail(`${l.length} internal file(s) would be public: ${l.slice(0, 5).join(', ')}. Run tools/hide-internal.sh`); else ok('none');
+}
+
 (async () => {
   const s = await serve(), base = `http://127.0.0.1:${s.address().port}`;
   // the older tests are hard-wired to :8771
   const s2 = await new Promise((res) => { const x = http.createServer(s.listeners('request')[0]); x.on('error', () => res(null)); x.listen(8771, () => res(x)); });
   await browser(base);
   await tests(8771);
+  internal();
   s.close(); if (s2) s2.close();
   console.log(fails.length ? `\nPREFLIGHT FAILED: ${fails.length} problem(s)` : '\nPREFLIGHT PASSED');
   process.exit(fails.length ? 1 : 0);
