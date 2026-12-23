@@ -80,7 +80,7 @@ try{ var h0=location.hash||''; window.__bpAuthHash=/access_token=|type=(recovery
 <script>try{if(/[#&](sign=[^&]|est=[a-f0-9]{24,64}|inv=[a-f0-9]{40}|home=[^&]|pay=[A-Za-z0-9._-]{8,140})/i.test(location.hash||'')||/^#(pros|find-a-pro|my)\b/i.test(location.hash||''))document.documentElement.classList.add('bp-signing-boot');}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300,0..1,0&display=block" rel="stylesheet">
 <style>
 /* ==== BuilderPro OS base: tokens the kept components (estimator, Lisa chat,
@@ -135,9 +135,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.mint.css?v=20261223-20261224c">
-<link rel="stylesheet" href="site/present.mint.css?v=20261223-20261224c">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261223-20261224c"}}</script>
+<link rel="stylesheet" href="site/site.mint.css?v=20261223-20261224d">
+<link rel="stylesheet" href="site/present.mint.css?v=20261223-20261224d">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261223-20261224d"}}</script>
 
 
 <style id="bpi-icons">
@@ -218,6 +218,90 @@ html body.dl:not(#x) .card.is-grid-texture:not(.sec-head-card):not(.is-blue){bac
 svg rect[fill="#16191d"],svg rect[fill="#16191D"]{fill:#0A6E53}
 html body.dl:not(#x) .pl-walk .btn{background:#16C79A;color:#0E2A22;border-color:transparent}
 html body.dl:not(#x) :is(.sol_block-top,.sol_block-bot){background-color:#fff;border:1px solid rgba(21,24,28,.09);box-shadow:0 5px 14px -7px rgba(21,24,28,.18)}
+
+/* ===== p35 (2026-12-23, owner: "make the website match the software more"): the app's own look. Its typeface (Inter
+   Tight), grey ground, borderless white cards with its soft shadow, 16px corners, its flat mint button and sentence-case
+   labels, and real screens instead of the glass cube. ===== */
+:root{--radius:16px;--app-sh:0 1px 2px rgba(31,33,37,.05),0 4px 14px rgba(31,33,37,.05);--app-sh2:0 1px 2px rgba(31,33,37,.06),0 24px 60px -28px rgba(31,33,37,.38)}
+html body.dl{background:#EEF1F6;color:#1F2125}
+html body.dl #dlRibbons{opacity:.22}
+html body.dl main .stack{max-width:1360px;margin-left:auto;margin-right:auto;gap:12px}
+html body.dl .section:not(.hero){padding-top:clamp(28px,4vw,56px);padding-left:20px;padding-right:20px}
+html body.dl .section[aria-label="Works with"]{padding-top:0}
+html body.dl :is(.h-l,.h-m,.h-s,.sec-head h2){font-weight:700!important;letter-spacing:-.035em!important}
+html body.dl :is(.h-m,.sec-head h2){font-size:clamp(30px,3.5vw,48px)!important;line-height:1.04!important}
+html body.dl .hero .h-l{font-size:clamp(40px,5.1vw,76px);line-height:.98}
+html body.dl:not(#x) :is(.card:not(.is-blue):not(.is-slate):not(.is-flush):not(.sec-head-card):not(.pl.is-pop),.cs_item,.qa,.calc_head,.calc_card:not(.is-blue),.calc_stage,#models .mw-card,#models>.wrap>p,#estimator .est-carousel,.sol_block-top,.sol_block-bot,.sol_visual){background:#fff;border:0;box-shadow:var(--app-sh)}
+html body.dl:not(#x) :is(.sec-head-card,.sec-head-card.is-outline,#estimator .sec-head,#models .sec-head){padding:0 4px 14px}
+html body.dl:not(#x) :is(.sec-head-card .h-m,.sec-head h2,#estimator .sec-head h2,#models .sec-head h2){margin-top:14px!important}
+html body.dl .is-grid-texture::before{display:none}
+/* section labels: the app's small chip */
+html body.dl .pill{display:inline-flex;height:32px;padding:0 14px;gap:8px;border-radius:999px;background:#fff;box-shadow:var(--app-sh);font-weight:600}
+html body.dl .pill .b-s{font-size:13.5px;font-weight:600;color:#4A5060;white-space:nowrap}
+html body.dl :is(.pill_icon,.is-split-active .pill_icon,.is-blue .pill_icon){position:static;width:8px;height:8px;border-radius:50%;background:#16C79A;box-shadow:none}
+html body.dl .pill_dash{display:none}
+html body.dl .is-blue .pill{background:rgba(255,255,255,.16);box-shadow:none}html body.dl .is-blue .pill .b-s{color:#fff}
+/* buttons as in the app */
+html body.dl:not(#x) :is(.btn,.pnav_cta){font-size:15px;line-height:1.2;font-weight:600;text-transform:none;letter-spacing:-.005em;min-height:44px;padding:0 20px;border-radius:999px;justify-content:center;background-image:none}
+html body.dl:not(#x) :is(.hero_cta-main,.pnav_cta,.btn.is-blue,.btn.js-open-drawer:not(.is-outline),a.btn[href^="signup.html"]:not(.is-outline),.pl-walk .btn,.drawer .btn[type=submit]){background:#16C79A;color:#1F2125;border-color:transparent;box-shadow:0 1px 2px rgba(31,33,37,.08),0 8px 18px -10px rgba(14,120,92,.6)}
+html body.dl:not(#x) :is(.hero_cta-main,.pnav_cta,.btn.is-blue,.btn.js-open-drawer:not(.is-outline),a.btn[href^="signup.html"]:not(.is-outline),.pl-walk .btn,.drawer .btn[type=submit]):hover{background:#12B88D;color:#1F2125}
+html body.dl:not(#x) .btn.is-outline{background:#fff;border-color:#DCE2E9;color:#1F2125;box-shadow:none}html body.dl:not(#x) .btn.is-outline:hover{background:#F7F9FB}
+html body.dl:not(#x) .card.is-blue .btn.btn.btn{background:#fff;color:#1F2125!important;box-shadow:none}
+/* hero: the headline on the page, the software beside it */
+html body.dl .hero_stage{max-width:1400px;margin:0 auto;padding-left:20px;padding-right:0;gap:28px;overflow:hidden;min-height:600px}
+html body.dl .hero_left{width:40%;justify-content:center;gap:22px}
+html body.dl:not(#x) :is(.hero_left-mid,.hero_left-bot){flex:none;background:none;border:0;box-shadow:none;padding:0 0 0 4px;gap:26px;max-height:none}
+html body.dl .hero_left-bot .pill{display:none}
+html body.dl .hero_left-bot p{color:#5B6472;max-width:44ch}
+html body.dl .hero_left{flex-direction:column}
+html body.dl:not(#x) .hero_right.is-app{background:none;border:0;border-radius:0;overflow:visible;box-shadow:none}html body.dl .hero_right.is-app::after{display:none}
+.ha{position:absolute;inset:0;margin:0;display:flex;align-items:center}
+.ha-win{position:relative;width:min(1000px,118%);flex:none;border-radius:16px;overflow:hidden;background:#F7F9FB;box-shadow:0 0 0 1px rgba(31,33,37,.06),var(--app-sh2)}
+.ha-win img,.ha-ph img,.ap-s img{width:100%;height:auto;display:block}
+.ha-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:#fff;border-bottom:1px solid #E6EAF0}
+.ha-bar i{width:9px;height:9px;border-radius:50%;background:#DCE2E9}.ha-bar span{margin:0 auto;transform:translateX(-22px);font-size:12px;font-weight:600;color:#8A94A3}
+.ha-ph{position:absolute;left:-26px;bottom:max(4%,calc(50% - 330px));width:clamp(150px,27%,214px);border-radius:28px;overflow:hidden;border:6px solid #fff;background:#fff;box-shadow:0 0 0 1px rgba(31,33,37,.07),0 26px 50px -22px rgba(31,33,37,.5)}
+/* screens from the app */
+.ap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+html body.dl .ap-c{margin:0;padding:22px 22px 0!important;overflow:hidden;display:flex;flex-direction:column;gap:20px}
+.ap-c b{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em;color:#1F2125}
+.ap-c span{display:block;margin-top:5px;font-size:15px;line-height:1.45;color:#5B6472;min-height:44px}
+.ap-s{height:clamp(330px,33vw,470px);overflow:hidden;border-radius:22px 22px 0 0;background:#EEF1F6;box-shadow:0 0 0 1px rgba(31,33,37,.08),0 -2px 24px -10px rgba(31,33,37,.2)}
+.ap-note{font-size:13px;color:#737D8C;padding:2px 4px}
+.sg-n{display:none!important}
+html body.dl :is(.sg-k,.pl_tag,.pl_rule,.gw-tag){text-transform:none;letter-spacing:-.005em}
+@media (max-width:1180px){.ap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 16px;scroll-padding:20px;scrollbar-width:none}.ap::-webkit-scrollbar{display:none}html body.dl .ap-c{flex:0 0 min(290px,78vw);scroll-snap-align:start}.ap-s{height:400px}}
+@media (max-width:991px){
+  html body.dl .hero_stage{flex-direction:column;height:auto;min-height:0;position:relative;padding:calc(var(--nav-h,72px) + 40px) 20px 34px;gap:30px}
+  html body.dl .hero_left{width:100%;max-width:none;min-height:0}
+  html body.dl:not(#x) .hero_right.is-app{position:relative;left:auto;right:auto;bottom:auto;width:100%;height:auto;aspect-ratio:auto;flex:none}
+  .ha{position:relative;padding:0 0 26px 20px}.ha-win{width:112%}.ha-ph{left:0;bottom:0;width:25%;border-width:4px;border-radius:20px}}
+@media (max-width:767px){
+  html body.dl .section:not(.hero){padding-left:16px;padding-right:16px}
+  html body.dl .hero_stage{padding:calc(62px + 30px) 16px 26px;gap:24px}
+  html body.dl .hero .h-l{font-size:clamp(38px,11.6vw,52px)}
+  html body.dl .hero_cta{gap:10px}
+  .ha{padding:0 0 30px 14px}.ha-win{width:150%}.ha-ph{width:36%;left:0;border-radius:22px}.ha-bar{height:26px}
+  .ap{margin:0 -16px;padding:2px 16px 14px;scroll-padding:16px}}
+html body.dl.dl:not(#x):not(#y) :is(.hero_left-mid,.hero_left-bot){background:none!important;box-shadow:none!important;border:0!important}
+/* the walk-through: one card per step beside a screen that fills its frame */
+html body.dl .logo-tile{background:#fff;border:0;box-shadow:var(--app-sh)}
+@media (min-width:992px){
+  html body.dl .sol_sticky{height:auto;top:calc(var(--nav-h,72px) + 16px);align-self:flex-start}
+  html body.dl .sol_visual{height:calc(100vh - var(--nav-h,72px) - 40px);max-height:680px}
+  html body.dl .sol_block{height:auto;min-height:min(72vh,560px);justify-content:center;gap:0;padding:0 0 0 20px}
+  html body.dl.dl:not(#x):not(#y) :is(.sol_block-top,.sol_block-bot){flex:none!important;height:auto;min-height:0;background:none!important;box-shadow:none!important;border:0!important;padding:0}
+  html body.dl .sol_block-top{gap:18px;justify-content:flex-start}
+  html body.dl .sol_block-top .h-m{font-size:clamp(28px,2.7vw,38px)!important;margin:0}
+  html body.dl .sol_block-bot{margin-top:14px;gap:20px;justify-content:flex-start}
+  html body.dl .sol_block-bot p{color:#5B6472;font-size:17px}
+  html body.dl .sol_visual .sol_shot{inset:28px 0 0 28px!important;width:calc(100% - 28px)!important;height:calc(100% - 28px)!important;max-width:none!important;max-height:none!important}
+}
+html body.dl .sol_shot{object-fit:cover;object-position:left top;border-radius:14px 0 0 0;box-shadow:0 0 0 1px rgba(31,33,37,.07),var(--app-sh2)}
+html body.dl .sol_chip{background:#E4F6EF;color:#0B8E69;border:0;border-radius:12px}
+@media (min-width:992px) and (max-width:1240px){.ha-ph{left:4px;width:26%}html body.dl .hero_stage{gap:36px}}
+html body.dl:not(#x) .hero_right.is-app{container-type:normal}
+html body.dl:not(#x) :is(.sol_block-top,.sol_block-bot){overflow:visible}
 </style>
 <!--seo-->
 <meta property="og:title" content="BuilderPro for contractors. Simple software for growing contractors.">
@@ -776,22 +860,39 @@ html body.dl:not(#x) :is(.sol_block-top,.sol_block-bot){background-color:#fff;bo
       </div>
     </div>
 
-    <!-- RIGHT: the object stage. Two clips: an intro that plays once and a
-         loop that takes over when it ends. If the clips are missing, the
-         live cube stands in. -->
-    <div class="hero_right">
-      <!-- the hero clips only on the homepage: inside the app (/app) this page is hidden, so the
-           clips are not written at all and nothing downloads (2026-11-26) -->
-      <script>window.__bpInApp=/[?&](portal|app)=1/.test(location.search)||(/^\/app(\.html)?\/?$/.test(location.pathname)&&!/^#(home|est|sign|pay|my|pros|find-a-pro|access_token|error)\b|[#&](access_token|error)=/i.test(location.hash));
-      if(!window.__bpInApp)document.write('<video class="hero_video is-intro" id="videoIntro" muted playsinline preload="auto" src="assets/site/hero-intro.mp4?v=20261113c"></video><video class="hero_video is-loop" id="videoLoop" muted playsinline loop preload="auto" src="assets/site/hero-loop.mp4?v=20261113d"></video>');</script>
-      <canvas aria-hidden="true"></canvas>
-      <div class="hero_fallback" aria-hidden="true"><i></i></div>
+    <!-- RIGHT: the software itself (2026-12-23, owner: "make the website match the software more"):
+         the real dashboard with sample data, and the same day on the phone. Lazy, so the app
+         (where this page is hidden) downloads neither. -->
+    <div class="hero_right is-app">
+      <figure class="ha" aria-label="The BuilderPro dashboard on a computer and on a phone, with sample data">
+        <div class="ha-win"><div class="ha-bar" aria-hidden="true"><i></i><i></i><i></i><span>BuilderPro</span></div>
+          <img src="assets/site/portal-dashboard.webp?v=20261216" width="2560" height="1600" alt="The dashboard: today's schedule, a map of jobs, projects won and new leads" loading="lazy" decoding="async"></div>
+        <div class="ha-ph"><img src="assets/site/app/today.webp?v=1" width="780" height="1690" alt="The phone app: the week, today's two jobs and a map" loading="lazy" decoding="async"></div>
+      </figure>
     </div>
 
   </div>
 
 </section>
 
+
+<!-- ===================== 1b. THE APP ===================================
+  Real screens from the app with sample data (assets/site/app, from tools/store-shots). -->
+<section class="section" id="app" data-pill-parent>
+  <div class="stack">
+    <div class="card sec-head-card">
+      <div class="pill"><span class="pill_icon"><span class="pill_dash"></span></span><span class="b-s">Inside the app</span></div>
+      <h2 class="h-m" data-split="heading">Your whole day,<br><span class="accent">on your phone.</span></h2>
+    </div>
+    <div class="ap" tabindex="0" role="group" aria-label="Screens from the BuilderPro app, with sample data">
+      <figure class="card ap-c"><figcaption><b>See today first</b><span>Who you're going to, when, and where each job is.</span></figcaption><div class="ap-s"><img src="assets/site/app/today.webp?v=1" width="780" height="1690" alt="Home: the week, today's jobs with times, and a map" loading="lazy" decoding="async"></div></figure>
+      <figure class="card ap-c"><figcaption><b>Run the job step by step</b><span>Each phase has a date, and one button marks it done.</span></figcaption><div class="ap-s"><img src="assets/site/app/job.webp?v=1" width="780" height="1690" alt="A roof replacement with its next step and the list of phases" loading="lazy" decoding="async"></div></figure>
+      <figure class="card ap-c"><figcaption><b>Send the estimate</b><span>Build it on site. They accept it from their phone.</span></figcaption><div class="ap-s"><img src="assets/site/app/estimate.webp?v=1" width="780" height="1690" alt="An itemized roof replacement estimate ready to send" loading="lazy" decoding="async"></div></figure>
+      <figure class="card ap-c"><figcaption><b>Give them their own page</b><span>Progress, payments, photos and messages in one link.</span></figcaption><div class="ap-s"><img src="assets/site/app/customer.webp?v=1" width="780" height="1690" alt="The customer's page: contract, paid, balance and progress" loading="lazy" decoding="async"></div></figure>
+    </div>
+    <p class="ap-note">Screens from the app, shown with sample data.</p>
+  </div>
+</section>
 
 <!-- ===================== 2. THE SIMPLE ONE =============================
   Why BuilderPro: the other platforms are built for big offices; this one is
@@ -815,7 +916,7 @@ html body.dl:not(#x) :is(.sol_block-top,.sol_block-bot){background-color:#fff;bo
       <div class="card is-blue on-blue sg-col" navbar-logo-color-change>
         <span class="sg-k">BuilderPro</span>
         <ul class="sg-list is-yes">
-          <li><span class="sg-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Lisa answers every call and text, on every plan</li>
+          <li><span class="sg-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Lisa answers every call and text, on every paid plan</li>
           <li><span class="sg-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Built for projects: budgets, payment plans, insurance claims and materials</li>
           <li><span class="sg-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Website calculators and review requests that bring the work in</li>
           <li><span class="sg-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Start free, paid plans from $49. No contracts, no per-tech fees, live in 3 to 4 days</li>
@@ -823,7 +924,7 @@ html body.dl:not(#x) :is(.sol_block-top,.sol_block-bot){background-color:#fff;bo
       </div>
     </div>
     <div class="sg-3">
-      <div class="card sg-p"><span class="sg-n">01</span><b>Answers every call</b><p>A customer calls while you are on a roof. Lisa picks up, answers their questions and books the visit. Other platforms sell this as an add-on; it comes with every BuilderPro plan.</p></div>
+      <div class="card sg-p"><span class="sg-n">01</span><b>Answers every call</b><p>A customer calls while you are on a roof. Lisa picks up, answers their questions and books the visit. Other platforms sell this as an add-on; it comes with every paid plan.</p></div>
       <div class="card sg-p"><span class="sg-n">02</span><b>Built for real projects</b><p>Good, better and best estimates, signed contracts, payment plans and insurance claims on one project card, from the first call to the final payment.</p></div>
       <div class="card sg-p"><span class="sg-n">03</span><b>Brings the work in</b><p>Cost calculators on your website turn visitors into leads, and review requests go out when the job is done. Want a website too? We build and host it for $49 a month.</p></div>
     </div>
@@ -979,7 +1080,7 @@ html body.dl:not(#x) :is(.sol_block-top,.sol_block-bot){background-color:#fff;bo
             <!-- one path threads through every step; a dash travels along it -->
             <path class="flow_rail" d="M300 76 H430 Q460 76 460 106 V170 Q460 200 430 200 H170 Q140 200 140 230 V294 Q140 324 170 324 H300" fill="none" stroke="#c9d3df" stroke-width="2"/>
             <path class="flow_dash" d="M300 76 H430 Q460 76 460 106 V170 Q460 200 430 200 H170 Q140 200 140 230 V294 Q140 324 170 324 H300" fill="none" stroke="#0b8e69" stroke-width="2" stroke-linecap="round" stroke-dasharray="22 900"/>
-            <g font-family="General Sans, Geist, Arial, sans-serif" font-size="14" font-weight="500" filter="url(#flowShadow)">
+            <g font-family="Inter Tight, Geist, Arial, sans-serif" font-size="14" font-weight="500" filter="url(#flowShadow)">
               <!-- step 1: blue -->
               <rect x="40" y="48" width="180" height="56" rx="14" fill="#0b8e69"/>
               <circle cx="70" cy="76" r="13" fill="rgba(255,255,255,.18)"/><text x="70" y="81" fill="#fff" text-anchor="middle" font-size="12" font-weight="600">1</text>
@@ -1006,7 +1107,7 @@ html body.dl:not(#x) :is(.sol_block-top,.sol_block-bot){background-color:#fff;bo
               <text x="294" y="329" fill="#fff">Review requested</text>
             </g>
             <!-- the quiet steps that happen on their own -->
-            <g font-family="General Sans, Geist, Arial, sans-serif" font-size="11" font-weight="500" fill="#8a94a3">
+            <g font-family="Inter Tight, Geist, Arial, sans-serif" font-size="11" font-weight="500" fill="#8a94a3">
               <rect x="460" y="60" width="110" height="30" rx="9" fill="#e9edf3"/><text x="515" y="79" text-anchor="middle">Reminder sent</text>
               <rect x="40" y="185" width="110" height="30" rx="9" fill="#e9edf3"/><text x="95" y="204" text-anchor="middle">Crew dispatched</text>
               <rect x="460" y="309" width="110" height="30" rx="9" fill="#e9edf3"/><text x="515" y="328" text-anchor="middle">Profit logged</text>
@@ -2582,9 +2683,9 @@ function ccSubmit(e){
 }
 </style>
 </body>
-<script src="site/vendor/gsap.min.js?v=20261223-20261224c"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261223-20261224c"></script>
-<script src="site/vendor/SplitText.min.js?v=20261223-20261224c"></script>
-<script src="site/site.js?v=20261223-20261224c"></script>
-<script src="site/present.js?v=20261223-20261224c"></script>
+<script src="site/vendor/gsap.min.js?v=20261223-20261224d"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261223-20261224d"></script>
+<script src="site/vendor/SplitText.min.js?v=20261223-20261224d"></script>
+<script src="site/site.js?v=20261223-20261224d"></script>
+<script src="site/present.js?v=20261223-20261224d"></script>
 </html>

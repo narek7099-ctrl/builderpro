@@ -147,7 +147,7 @@
     var wk = area.querySelector('.h6:not(.ch6) > .h6-week');
     if (wk && !area.querySelector('.bp-hmap') && !area.querySelector('.ch6-clock')) return place(get('ph'), wk);
     /* computer: under the greeting on the dashboard */
-    var top = area.querySelector('.db4 > .db-top');
+    var top = area.querySelector('.db4 > .dash-setup') || area.querySelector('.db4 > .db-top');   /* a new account's setup steps come first */
     if (top && !area.querySelector('.bp-hmap')) place(get('dk'), top);
   }
   /* before the next paint, so a redrawn screen never shows without its map */

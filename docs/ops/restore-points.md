@@ -727,3 +727,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-23 ratings on the map, app look on desktop search (20261224a): restore to a44aa62
 - 2026-12-23 every website page in the search page's white look (20261224b): restore to 129939c
 - 2026-12-23 check, compare and saved pages rebuilt from the search page's pieces (20261224c): restore to 95e9b4e
+- 2026-12-23 contractor site in the app's look, new sign-up, setup steps (20261224d): restore to b9bfef3
