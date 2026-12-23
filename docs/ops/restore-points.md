@@ -724,3 +724,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-22 new top bar: AI switch, centered search, one-tap filters (20261222a): restore to 6ab6410
 - 2026-12-23 logo opening, new sign-in page, AI search bar in place (20261222b): restore to d1adc6c
 - 2026-12-23 phone version of Find a Pro: search pill, trade pictures, swipe rows, tab bar (20261223a): restore to fa639d1
+- 2026-12-23 ratings on the map, app look on desktop search (20261224a): restore to a44aa62
