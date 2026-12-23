@@ -205,3 +205,39 @@ h1,h2,h3,.brand b{font-family:var(--disp)}
 .card,.band,.step,.plan,.addon,.res{background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.74));border-color:rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(22,25,29,.04),0 16px 36px -22px rgba(22,25,29,.24)}
 .card,.step,.plan,.res{border-radius:18px}
 @media (max-width:640px){.top{padding:8px 8px 0}.top .top-in{height:54px;padding:0 6px 0 12px}.top .btn{margin-left:auto}}
+
+/* ---------- 2026-12-23: the search page's look (owner: "i like this theme make it similar across all pages"):
+   white page, a flat white top bar, white cards with a hairline and a soft shadow, the trade pictures ---------- */
+:root{--sans:'General Sans',"Inter Tight",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--edge:rgba(21,24,28,.09);--lift:0 5px 14px -7px rgba(21,24,28,.18)}
+body{background:#fff}
+.brand b{font-weight:600;font-size:20px}.brand i{font-style:normal;color:#0B8E69}
+.top{padding:env(safe-area-inset-top) 0 0;background:#fff;border-bottom:1px solid var(--edge);-webkit-backdrop-filter:none;backdrop-filter:none}
+.top .top-in{height:72px;max-width:none;padding:0 28px;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav{justify-content:flex-end}
+.tl.on{color:#0B8E69}
+.hero h1{font-size:clamp(30px,3.8vw,46px)}
+.card,.band,.step,.plan,.addon,.faq details{background:#fff;border:1px solid var(--edge);box-shadow:var(--lift);border-radius:20px}
+.plan.pop{border:2px solid #0B8E69}
+.btn.line{background:#fff;border-color:rgba(21,24,28,.14);box-shadow:none}.btn.line:hover{background:#F1F7F5}
+.vs div{background:#F6FAF8}
+.sq{height:56px;border:1px solid rgba(21,24,28,.1);box-shadow:0 4px 16px -4px rgba(21,24,28,.16)}
+.sq:focus-within{border-color:rgba(21,24,28,.1);box-shadow:0 6px 20px -4px rgba(21,24,28,.24)}
+.sq button{height:44px;background:#16C79A}
+.res{gap:10px;padding:0;background:none;border:0;box-shadow:none;border-radius:0}
+.it,.it:last-child{padding:18px 22px;border:1px solid var(--edge);border-radius:20px;background:#fff;box-shadow:var(--lift);transition:box-shadow .2s,border-color .2s}
+.it h3 a{color:var(--ink)}
+@media (hover:hover){.it:hover{border-color:rgba(11,142,105,.6);box-shadow:0 0 0 .5px rgba(11,142,105,.6),0 12px 26px -14px rgba(14,60,48,.4)}}
+.ti{flex:none;width:30px;height:30px;display:block}
+.th a{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none}.th a:hover{color:#0B8E69}
+.links a{color:var(--ink2)}.links a:hover{color:#0B8E69}
+.tchips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tchips a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 10px;border:1px solid var(--edge);border-radius:999px;background:#fff;box-shadow:0 2px 6px -3px rgba(21,24,28,.2);color:var(--ink);font-size:14.5px;font-weight:500;text-decoration:none}
+.tchips a:hover{background:#F1F7F5}.tchips .ti{width:24px;height:24px}
+footer.ft{border-top:1px solid var(--edge)}
+@media (max-width:720px){
+  .top .top-in{height:62px;padding:0 14px 0 16px}.brand b{font-size:19px}
+  .sq{height:auto;border-radius:24px}
+  .tchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px -16px 0;padding:2px 16px 8px}.tchips::-webkit-scrollbar{display:none}.tchips a{flex:none}
+  .it,.it:last-child{padding:16px}
+  .links{columns:2 120px;column-gap:16px}
+}

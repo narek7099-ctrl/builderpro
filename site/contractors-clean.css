@@ -1,0 +1,35 @@
+/* The contractor homepage in the search page's look (2026-12-23, owner: "i like this theme make it similar across all
+   pages"): white page, white cards with a hairline and a soft shadow, plain section headings, a flat white top bar.
+   tools/build-home.py puts this at the end of the <head> of contractors.html and preview.html only; the app never sees it. */
+:root{--gutter:.75rem}
+html body.dl{background:#fff}
+html body.dl #dlRibbons{opacity:.4}
+.pnav{top:0;left:0;transform:none;width:100%}
+html body.dl .pnav_bar{height:72px;padding:0 28px;border-radius:0;background:#fff!important;border:0;border-bottom:1px solid rgba(21,24,28,.09);box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.pnav_logo{font-size:20px}
+html body.dl .pnav_panel{border-radius:18px;box-shadow:0 0 0 1px rgba(21,24,28,.06),0 18px 40px -14px rgba(21,24,28,.28)}
+html body.dl :is(.card:not(.is-blue):not(.is-slate):not(.is-flush),.card.is-outline,.hero_left-top,.hero_left-mid,.hero_left-bot,.cs_item,.qa,.calc_head,.calc_card:not(.is-blue),.calc_stage,#models .mw-card,#models>.wrap>p,#estimator .est-carousel,#estimator .est-cdots){
+  background:#fff;border:1px solid rgba(21,24,28,.09);box-shadow:0 5px 14px -7px rgba(21,24,28,.18)}
+/* section headings sit on the page, like the search page's */
+html body.dl:not(#x) :is(.sec-head-card,.sec-head-card.is-outline,#estimator .sec-head,#models .sec-head){background:none;border-color:transparent;box-shadow:none}
+html body.dl:not(#x) .hero_left-mid{background:none;border-color:transparent;box-shadow:none}
+html body.dl .card.pl.is-pop{border:2px solid #0B8E69!important;background:#fff!important;box-shadow:0 14px 34px -18px rgba(14,60,48,.45)!important}
+html body.dl :is(.hero_right,.hero_right.has-video){border:0;box-shadow:none}
+html body.dl:not(#x) .btn.is-outline{background:#fff;border-color:rgba(21,24,28,.16);box-shadow:none}
+html body.dl :is(.gw-plan,.calc_tools){background:#F1F7F5}
+html body.dl .calc{background:#fff}
+html body.dl .calc_tool.is-active{background:#D6F5EA;color:#0E3B2E;box-shadow:0 0 0 1px #0B8E69 inset}
+html body.dl .cs_stat.is-bot{background:#D6F5EA;color:#0E3B2E}html body.dl .cs_stat.is-bot *{color:inherit}
+@media (max-width:767px){html body.dl .pnav_bar{height:62px;padding:0 16px}}
+/* no black: what was dark is soft mint, like the selected states on the search page */
+html body.dl:not(#x) .btn:not(.is-outline):not(.is-blue):not(.is-on-blue):not(.js-open-drawer):not([type=submit]):not([href^="signup.html"]){background:#D6F5EA;color:#0E3B2E;border-color:transparent;box-shadow:none}
+html body.dl:not(#x) .btn:not(.is-outline):not(.is-blue):not(.is-on-blue):not(.js-open-drawer):not([type=submit]):not([href^="signup.html"]):hover{background:#C3EFE1}
+html body.dl:not(#x) .calc_trade.is-active{background:#D6F5EA;color:#0E3B2E;box-shadow:0 0 0 1.5px #0B8E69 inset}html body.dl:not(#x) .calc_trade.is-active span{color:inherit}
+html body.dl:not(#x) .gw.is-top .gw-plan{background:#D6F5EA;color:#0E3B2E}html body.dl:not(#x) .gw.is-top .gw-plan *{color:inherit}
+html body.dl:not(#x) .pl.is-dark .pl_tag{background:#D6F5EA;color:#0E3B2E}
+html body.dl :is(.overlay){background:rgba(16,40,33,.5)}
+html body.dl:not(#x) .card.is-grid-texture:not(.sec-head-card):not(.is-blue){background-color:#fff}
+/* "Review requested" in the drawing, and the walk-through form's button */
+svg rect[fill="#16191d"],svg rect[fill="#16191D"]{fill:#0A6E53}
+html body.dl:not(#x) .pl-walk .btn{background:#16C79A;color:#0E2A22;border-color:transparent}
+html body.dl:not(#x) :is(.sol_block-top,.sol_block-bot){background-color:#fff;border:1px solid rgba(21,24,28,.09);box-shadow:0 5px 14px -7px rgba(21,24,28,.18)}

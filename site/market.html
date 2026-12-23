@@ -2569,6 +2569,24 @@ html body .dlg.au .au-h h2{margin:0;font-size:25px;letter-spacing:-.025em;text-a
 }
 .pc:focus-visible,.pc button:focus-visible,:is(.pj,.tcb,.hs2-a,.tcs-n):focus-visible{outline:2px solid #0B8E69;outline-offset:2px}
 .tcb:focus-visible,.tcs-n:focus-visible{border-radius:999px}
+/* ===== p33: every page in the search page's look: white page, white cards with a hairline and a soft shadow ===== */
+html body,html body.pfv{background:#fff}
+#dlRibbons{opacity:.4}
+@media (max-width:640px){#dlRibbons{opacity:.28}}
+html body:not(.rs) :is(.row.lr,.run-c,.steps li,.shw,.cfx,.lc-r,.rck,.r2-acc,.sbs-t,.pso,.locb-c,.mp-c,.feat,.vs,.panel,.job,.lc-card,.qcta,.claim,.gmr,.cs-box,.xsrc,.rv-empty,.r2-a .r2-g),html body .dlg{
+  background:#fff;border:1px solid rgba(21,24,28,.09);box-shadow:0 5px 14px -7px rgba(21,24,28,.18)}
+html body .dlg{border:0;box-shadow:0 24px 70px -20px rgba(21,24,28,.45)}
+html body:not(.rs) .mp-c.on{border-color:#0B8E69;box-shadow:0 0 0 1px #0B8E69 inset;background:#F1FBF7}
+/* the check page's heading sits on the page, like the search page's */
+html body .hero.chk{background:none;border:0;box-shadow:none}
+html body:not(#x) :is(.btn.line,.btn.ghost,.act){background:#fff;border:1px solid rgba(21,24,28,.14);box-shadow:none}
+@media (hover:hover){
+  html body:not(#x) :is(.btn.line,.btn.ghost,.act):hover{background:#F1F7F5;border-color:rgba(21,24,28,.22)}
+  html body:not(.rs) .mp-c:hover{border-color:rgba(11,142,105,.6);box-shadow:0 0 0 .5px rgba(11,142,105,.6),0 12px 26px -14px rgba(14,60,48,.4)}
+}
+html body .cs-s{background:#F6FAF8}
+.mp-ic.pc-i,.mp-c.on .mp-ic.pc-i{background:#F1F7F5}.mp-ic.pc-i .ti{width:30px;height:30px}
+footer.ft{border-top:1px solid rgba(21,24,28,.09)}
 </style>
 </head>
 <body>
@@ -4432,8 +4450,8 @@ function drawMatch() {
   if (!a.near) a.near = ls.get('bpm_near') || '';   /* opened by its address: the ZIP they last searched */
   document.title = 'Find your best match · BuilderPro';
   var path = mPath(), i = Math.max(0, path.indexOf(p === 'more' ? 'job' : p)), n = path.length;
-  var opt = function (v, label, icon, on) {
-    return '<button type="button" class="mp-c' + (on ? ' on' : '') + '" aria-pressed="' + !!on + '" onclick="BPM.mAns(this,\'' + v + '\')"><span class="mp-ic"><span class="ms">' + icon + '</span></span><span class="mp-t">' + esc(label) + '</span><span class="ms mp-go" aria-hidden="true">check</span></button>';
+  var opt = function (v, label, icon, on, pic) {
+    return '<button type="button" class="mp-c' + (on ? ' on' : '') + '" aria-pressed="' + !!on + '" onclick="BPM.mAns(this,\'' + v + '\')">' + (pic && TI[v] ? '<span class="mp-ic pc-i">' + tIcon(v) + '</span>' : '<span class="mp-ic"><span class="ms">' + icon + '</span></span>') + '<span class="mp-t">' + esc(label) + '</span><span class="ms mp-go" aria-hidden="true">check</span></button>';
   };
   var link = function (to, label, icon) {
     return '<button type="button" class="mp-c mp-l" onclick="BPM.mTo(\'' + to + '\')"><span class="mp-ic"><span class="ms">' + icon + '</span></span><span class="mp-t">' + esc(label) + '</span><span class="ms mp-go on" aria-hidden="true">arrow_forward</span></button>';
@@ -4442,7 +4460,7 @@ function drawMatch() {
   if (p === 'job' || p === 'more') {
     var set = p === 'job' ? MJ : MJ2;
     h = p === 'job' ? 'What do you need help with?' : 'What kind of work is it?';
-    body = '<div class="mp-o t2">' + set.map(function (j) { var on = !a.ai && a.q === j[0]; if (on) has = true; return opt(j[0], j[1], j[2], on); }).join('')
+    body = '<div class="mp-o t2">' + set.map(function (j) { var on = !a.ai && a.q === j[0]; if (on) has = true; return opt(j[0], j[1], j[2], on, 1); }).join('')
       + (p === 'job' ? link('more', 'Something else', 'more_horiz') : link('desc', 'Describe it', 'auto_awesome')) + '</div>'
       + (p === 'job' ? '<button type="button" class="mp-alt" onclick="BPM.mTo(\'desc\')"><span class="ms">auto_awesome</span>Or describe it in your own words</button>' : '');
   } else if (p === 'desc') {
@@ -6368,7 +6386,7 @@ if (sb) sb.auth.onAuthStateChange(function (ev, s) { if (ev === 'SIGNED_OUT') { 
   function load() {
     if (srch() || asked) return; asked = true;
     if (window.bpSilk) return go();
-    var sc = document.createElement('script'); sc.src = '/site/silk.js?v=20261117a'; sc.async = true; sc.onload = go; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = '/site/silk.js?v=20261224b'; sc.async = true; sc.onload = go; document.head.appendChild(sc);
   }
   new MutationObserver(function () { if (S0) S0.active(!srch()); else if (document.readyState === 'complete') load(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   if (document.readyState === 'complete') setTimeout(load, 200); else window.addEventListener('load', function () { setTimeout(load, 200); });

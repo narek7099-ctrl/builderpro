@@ -45,6 +45,15 @@ TRADES = [
     ('fencing', 'Fence contractors', 'fence contractor', 'fencing', ['C13'], 'wood, vinyl and iron fences'),
 ]
 TR = {t[0]: t for t in TRADES}
+def trade_pics():
+    """the search page's trade pictures (var TI in site/market.html), so the city pages use the same ones"""
+    m = io.open(os.path.join(ROOT, 'site', 'market.html'), encoding='utf-8').read()
+    b = m[m.index('var TI = {'):]; b = b[:b.index('\n};')]
+    return {k.strip("'"): v for k, v in re.findall(r"^  ('[^']+'|\w+): '(.*)',?$", b, re.M)}
+PICS = trade_pics()
+def pic(q):
+    d = PICS.get(q); assert d, q
+    return '<svg class="ti" viewBox="0 0 32 32" aria-hidden="true">%s</svg>' % d.replace(' id="hv"', '')
 MIN_N = 5   # fewer licensed than this in a city: no page (too thin to help anyone)
 CA_LABEL = {'A': 'General engineering', 'B': 'General building', 'B2': 'Residential remodeling', 'C2': 'Insulation', 'C4': 'Boilers', 'C5': 'Framing',
     'C6': 'Cabinets & millwork', 'C7': 'Low voltage', 'C8': 'Concrete', 'C9': 'Drywall', 'C10': 'Electrical', 'C11': 'Elevators', 'C12': 'Grading & paving',
@@ -99,7 +108,7 @@ def page(path, title, desc, body, kind='visit', q='', near='', graph=None, nav='
             '<meta property="og:type" content="website">',
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s">' % (E(title), E(desc)),
             '<meta property="og:url" content="%s">' % url,
-            '<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#EEF1F6"><meta name="color-scheme" content="light">',
+            '<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FFFFFF"><meta name="color-scheme" content="light">',
             '<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">',
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
             '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">',
@@ -116,7 +125,7 @@ def page(path, title, desc, body, kind='visit', q='', near='', graph=None, nav='
     navh = ''.join('<a class="tl%s%s" href="%s"%s>%s%s</a>' % (' on' if k == nav else '', ' ai' if k == 'ai' else '', h, ' data-t="pro_cta"' if k in ('pros', 'how', 'price') else '', '<span class="ms">auto_awesome</span>' if k == 'ai' else '', t) for h, t, k in links)
     right = ('<a class="tl hm" href="/app.html">Log in</a><a class="btn mint sm" href="/signup.html?utm_source=contractors-%s" data-t="pro_signup_click">Get your free listing</a>' % nav
              if pro_side else '<a class="tl hm" href="/contractors.html" data-t="pro_cta">For contractors</a><a class="btn mint sm" href="/">Search pros</a>')
-    top = ('<header class="top"><div class="wrap top-in"><a class="brand" href="/"><img src="/assets/brand/logo-mark-64.png" alt="" width="28" height="28"><b>BuilderPro</b></a>'
+    top = ('<header class="top"><div class="wrap top-in"><a class="brand" href="/"><img src="/assets/brand/logo-mark-64.png" alt="" width="28" height="28"><b>Builder<i>Pro</i></b></a>'
            '<nav class="nav" aria-label="Main">%s</nav>%s</div></header>' % (navh, right))
     foot = ('<footer class="ft"><div class="wrap"><div class="ft-g">'
             '<div><span class="ft-brand"><img src="/assets/brand/logo-mark-64.png" alt="" width="24" height="24">BuilderPro</span><p>Find a licensed contractor in California. Free for homeowners, and no account needed.</p></div>'
@@ -309,7 +318,7 @@ def cities_pages(data):
                  '</ul></div></section>') % (E(one), E(cn), E(work))
         body += '<section class="sec"><div class="wrap narrow"><h2>Questions</h2>%s</div></section>' % faq_html(qa)
         if other_trades:
-            body += '<section class="sec"><div class="wrap"><h2>Other pros in %s</h2><nav class="links">%s</nav></div></section>' % (E(cn), ''.join('<a href="/ca/%s/%s/">%s in %s</a>' % (x[0], cs, E(x[1]), E(cn)) for x in other_trades))
+            body += '<section class="sec"><div class="wrap"><h2>Other pros in %s</h2><nav class="tchips">%s</nav></div></section>' % (E(cn), ''.join('<a href="/ca/%s/%s/">%s%s in %s</a>' % (x[0], cs, pic(x[3]), E(x[1]), E(cn)) for x in other_trades))
         if other_cities:
             body += '<section class="sec"><div class="wrap"><h2>%s in other cities</h2><nav class="links">%s</nav></div></section>' % (E(plural), ''.join('<a href="/ca/%s/%s/">%s</a>' % (slug, city_slug(x), E(title_case(x))) for x in other_cities))
         made.append(page(path, '%s in %s, CA · %d licensed · BuilderPro' % (plural, cn, n),
@@ -334,8 +343,8 @@ def cities_pages(data):
     for slug, plural, one, q, cls, work in TRADES:
         cs = [c for c in cities if (slug, c) in pages]
         if cs:
-            body += '<section class="sec" style="padding:18px 0"><div class="wrap"><h2><a href="/ca/%s/" style="color:inherit;text-decoration:none">%s</a></h2><nav class="links">%s</nav></div></section>' % (
-                slug, E(plural), ''.join('<a href="/ca/%s/%s/">%s</a>' % (slug, city_slug(c), E(title_case(c))) for c in cs[:16]))
+            body += '<section class="sec" style="padding:18px 0"><div class="wrap"><h2 class="th"><a href="/ca/%s/">%s%s</a></h2><nav class="links">%s</nav></div></section>' % (
+                slug, pic(q), E(plural), ''.join('<a href="/ca/%s/%s/">%s</a>' % (slug, city_slug(c), E(title_case(c))) for c in cs[:16]))
     made.append(page('ca/index.html', 'Licensed contractors in California by trade and city · BuilderPro',
                      'Find licensed roofers, plumbers, electricians, HVAC and more in California, by city. License, insurance and years in business for every contractor. No account needed.',
                      body, nav='city', graph=[crumb([('BuilderPro', '/'), ('California', '/ca/')])]))
