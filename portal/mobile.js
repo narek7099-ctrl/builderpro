@@ -839,7 +839,7 @@
     if (mv && M.on() && !/viewport-fit/.test(mv.content)) mv.content = mv.content + ', viewport-fit=cover';
     var dark = !!($('bpx') && $('bpx').classList.contains('bpx-dark'));
     var tc = document.querySelector('meta[name="theme-color"]');
-    if (tc && M.on()) tc.content = dark ? '#101216' : '#EEF1F6';
+    if (tc && M.on()) tc.content = !$('bpxApp').classList.contains('on') ? '#ffffff' : dark ? '#101216' : '#EEF1F6';   /* the sign-in page is white */
   }
   if (window.visualViewport) {
     var kbT = 0;
