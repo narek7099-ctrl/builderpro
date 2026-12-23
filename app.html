@@ -9,6 +9,23 @@
    and doesn't jump when a field is tapped, so it feels like an app, not a website */
 (function(){try{var app=/^\/app(\.html)?\/?$/.test(location.pathname)||/[?&](portal|source=app)\b/.test(location.search)||/^#(home|est|sign|pay|my|pros)\b/.test(location.hash)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true||!!window.Capacitor;
 if(app){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover');document.documentElement.classList.add('bp-applock');}}catch(e){}})();</script>
+<!--app-only--><!-- opening the app: one plain white page and only the logo, which rises in (owner, 2026-12-22).
+     It stays until the sign-in page or the app itself is ready, so nothing half-loaded shows. -->
+<script>/* the same test as "open the app" further down */
+if(/[?&](portal|app)=1/.test(location.search)||(/^\/app(\.html)?\/?$/.test(location.pathname)&&!/^#(home|est|sign|pay|my|pros|find-a-pro|access_token|error)\b|[#&](access_token|error)=/i.test(location.hash)))document.documentElement.className+=' bp-intro';</script>
+<style>
+#bpIntro{display:none}
+html.bp-intro,html.bp-intro body{background:#fff !important}
+html.bp-intro #bpIntro{display:grid;place-items:center;position:fixed;inset:0;z-index:2147483000;background:#fff;transition:opacity .38s ease}
+#bpIntro img{display:block;width:92px;height:92px;opacity:0}
+#bpIntro.in img{animation:bpRise .95s cubic-bezier(.16,1,.3,1) both,bpWait 1.8s ease-in-out 1.5s infinite}
+html.bp-intro #bpIntro.out{opacity:0;pointer-events:none}
+#bpIntro.out img{transform:translateY(-14px) scale(1.04);transition:transform .38s ease}
+@keyframes bpWait{50%{opacity:.5}}
+@keyframes bpRise{from{opacity:0;transform:translateY(54px) scale(.82)}55%{opacity:1}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#bpIntro.in img{animation:none;opacity:1}#bpIntro.out img{transform:none}}
+</style>
+<link rel="preload" as="image" href="assets/brand/logo-mark-256.png" fetchpriority="high"><!--/app-only-->
 <script src="portal/errors.js?v=20261118c"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!--app-only--><meta name="robots" content="noindex"><!--/app-only-->
@@ -30,9 +47,11 @@ try{ var h0=location.hash||''; window.__bpAuthHash=/access_token=|type=(recovery
 <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/logo-mark-64.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/logo-mark-32.png">
 <link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
-<!-- iPhone launch screens (logo on white), one per screen size -->
+<!-- launch screens, plain white: the logo then rises in on the same white (a missing size opens black in dark mode).
+     iPad has one for each way it can be held. -->
 <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/app/splash-1320x2868.png">
 <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/app/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/app/splash-1260x2736.png">
 <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/app/splash-1206x2622.png">
 <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/app/splash-1179x2556.png">
 <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/app/splash-1284x2778.png">
@@ -41,7 +60,24 @@ try{ var h0=location.hash||''; window.__bpAuthHash=/access_token=|type=(recovery
 <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/app/splash-1242x2688.png">
 <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="assets/app/splash-828x1792.png">
 <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="assets/app/splash-750x1334.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="assets/app/splash-1488x2266.png">
+<link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="assets/app/splash-2266x1488.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="assets/app/splash-1536x2048.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="assets/app/splash-2048x1536.png">
+<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="assets/app/splash-1620x2160.png">
+<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="assets/app/splash-2160x1620.png">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="assets/app/splash-1640x2360.png">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="assets/app/splash-2360x1640.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="assets/app/splash-1668x2224.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="assets/app/splash-2224x1668.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="assets/app/splash-1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="assets/app/splash-2388x1668.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="assets/app/splash-1668x2420.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="assets/app/splash-2420x1668.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="assets/app/splash-2048x2732.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="assets/app/splash-2732x2048.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="assets/app/splash-2064x2752.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="assets/app/splash-2752x2064.png">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -105,9 +141,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261222-20261222a">
-<link rel="stylesheet" href="site/present.css?v=20261222-20261222a">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261222-20261222a"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261223-20261222b">
+<link rel="stylesheet" href="site/present.css?v=20261223-20261222b">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261223-20261222b"}}</script>
 
 
 <style id="bpi-icons">
@@ -153,6 +189,17 @@ html.bp-standalone .my-inst{display:none !important}
 </style>
 </head>
 <body class="dl">
+<!--app-only--><div id="bpIntro" aria-hidden="true"><img src="assets/brand/logo-mark-256.png" alt="" width="92" height="92" onload="bpIntroIn()" onerror="bpIntroIn()"></div>
+<script>
+var _bpInT=0;
+function bpIntroIn(){ if(_bpInT) return; _bpInT=Date.now(); var i=document.getElementById('bpIntro'); if(i) i.className='in'; }
+/* the sign-in page or the app is ready: let the logo finish rising, then fade to it */
+function bpIntroDone(){
+  var h=document.documentElement, i=document.getElementById('bpIntro'); if(!i||i._x||!h.classList.contains('bp-intro')) return; i._x=1;
+  setTimeout(function(){ i.className='in out'; setTimeout(function(){ h.classList.remove('bp-intro'); i.parentNode.removeChild(i); },400); }, Math.max(0,1050-(_bpInT?Date.now()-_bpInT:0)));
+}
+if(document.documentElement.classList.contains('bp-intro')) setTimeout(bpIntroDone,9000); /* never stuck on the logo */
+</script><!--/app-only-->
 
 <!-- ===== BuilderPro OS logo mark (reusable symbol) ===== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1872,27 +1919,35 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;margin-top:20px;}
 <!-- ===== CLIENT PORTAL ===== -->
 <div id="bpx">
   <!-- login -->
-  <!-- sign in (2026-11-28): white, the website's moving blue-and-mint silk, pill buttons, "Last used" -->
+  <!-- sign in (2026-12-22): white bar, a slow wall of our own home-project posters (tools/posters.py),
+       one white card. Email first, then the password; Google and Apple underneath. -->
   <div class="bpx-auth lg" id="bpxLogin">
-    <div class="lg-sky" id="lgSky" aria-hidden="true"></div>
-    <div class="lg-wrap">
-      <div class="lg-brand"><svg class="bpmark" width="34" height="34" aria-hidden="true"><use href="#bpMark"/></svg><b>BuilderPro</b></div>
+    <div class="lg-wall" aria-hidden="true"><div class="lg-row"><div><img src="assets/app/posters/kitchens.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/pools.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/paint.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/gardens.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/roofs.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/decks.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/tile.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/kitchens.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/pools.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/paint.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/gardens.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/roofs.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/decks.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/tile.svg" alt="" width="200" height="280" decoding="async"></div></div><div class="lg-row"><div><img src="assets/app/posters/doors.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/solar.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/gardens.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/tile.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/patios.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/pools.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/kitchens.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/doors.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/solar.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/gardens.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/tile.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/patios.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/pools.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/kitchens.svg" alt="" width="200" height="280" decoding="async"></div></div><div class="lg-row"><div><img src="assets/app/posters/decks.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/roofs.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/tile.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/patios.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/paint.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/doors.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/solar.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/decks.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/roofs.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/tile.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/patios.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/paint.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/doors.svg" alt="" width="200" height="280" decoding="async"><img src="assets/app/posters/solar.svg" alt="" width="200" height="280" decoding="async"></div></div></div>
+    <header class="lg-top">
+      <a class="lg-brand" href="/" aria-label="BuilderPro home"><svg class="bpmark" width="34" height="34" aria-hidden="true"><use href="#bpMark"/></svg><b>BuilderPro</b></a>
+      <nav><a class="lg-ho" href="/#my" onclick="location.href='/#my';location.reload();return false">Homeowner login</a><a class="lg-tr" href="/signup.html">Start free trial</a></nav>
+    </header>
+    <div class="lg-wrap"><div class="lg-card">
+      <svg class="bpmark lg-mark" width="52" height="52" aria-hidden="true"><use href="#bpMark"/></svg>
       <div id="bpxLoginForm">
         <div class="lg-step" id="lgStart">
+          <h1>Log in or sign up</h1>
+          <label class="lg-sr" for="bpxEmail">Email</label>
+          <input type="email" id="bpxEmail" placeholder="Email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" onkeydown="if(event.key==='Enter')bpLgNext()">
+          <p class="lg-tos">By continuing you agree to our <a href="/terms.html">Terms</a> and <a href="/privacy.html">Privacy Policy</a>.</p>
+          <button type="button" class="lg-pill lg-light" id="lgEmailBtn" onclick="bpLgNext()"><span>Continue</span></button>
+          <div class="lg-or"><span>or</span></div>
           <div id="lgSocial" class="lg-social"></div>
-          <div id="lgLast"></div>
-          <button type="button" class="lg-pill lg-light" id="lgEmailBtn" data-lg-go onclick="bpLgStep(2)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span>Continue with email</span></button>
-          <a class="lg-pill lg-dark" id="lgTrial" href="/signup.html">Start your 14-day free trial</a>
-          <a class="lg-ho" href="/#my" onclick="location.href='/#my';location.reload();return false">Homeowner? See your projects</a>
         </div>
         <div class="lg-step lg-form" id="lgForm" hidden>
-          <div class="lg-fh"><button type="button" class="lg-back" onclick="bpLgStep(1)" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1>Sign in</h1></div><p class="lg-fsub">Welcome back. Use the email you signed up with.</p>
-          <label for="bpxEmail">Email</label>
-          <input type="email" id="bpxEmail" placeholder="you@company.com" autocomplete="username" onkeydown="if(event.key==='Enter')document.getElementById('bpxPassword').focus()">
-          <label for="bpxPassword">Password</label>
-          <div class="bpx-pwrow"><input type="password" id="bpxPassword" placeholder="Your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')bpDoAuth()"><button type="button" class="bpx-eye" aria-label="Show password" aria-pressed="false" onclick="var i=document.getElementById('bpxPassword'),on=i.type==='password';i.type=on?'text':'password';this.setAttribute('aria-pressed',on);this.setAttribute('aria-label',on?'Hide password':'Show password');this.textContent=on?'Hide':'Show'">Show</button></div>
+          <button type="button" class="lg-back" onclick="bpLgStep(1)" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <h1>Enter your password</h1>
+          <p class="lg-fsub"><span id="lgWho"></span><button type="button" onclick="bpLgStep(1)">Change</button></p>
+          <label class="lg-sr" for="bpxPassword">Password</label>
+          <div class="bpx-pwrow"><input type="password" id="bpxPassword" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')bpDoAuth()"><button type="button" class="bpx-eye" aria-label="Show password" aria-pressed="false" onclick="var i=document.getElementById('bpxPassword'),on=i.type==='password';i.type=on?'text':'password';this.setAttribute('aria-pressed',on);this.setAttribute('aria-label',on?'Hide password':'Show password');this.textContent=on?'Hide':'Show'">Show</button></div>
           <button type="button" class="bpx-forgot" id="bpxForgot" onclick="bpForgot()">Forgot password?</button>
-          <button type="button" class="lg-pill lg-light lg-submit" id="bpxSignBtn" onclick="bpDoAuth()">Sign in</button>
+          <button type="button" class="lg-pill lg-light lg-submit" id="bpxSignBtn" onclick="bpDoAuth()">Log in</button>
+          <p class="lg-new">No account yet? <a href="/signup.html" id="lgNew">Start your 14-day free trial</a></p>
         </div>
         <div class="bpx-msg" id="bpxAuthMsg"></div>
       </div>
@@ -1907,8 +1962,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;margin-top:20px;}
         <div class="bpx-msg" id="bpxSetPwMsg"></div>
         <div class="lg-sub">Use at least 8 characters. A mix of words and numbers is strongest.</div>
       </div>
-      <div class="lg-foot"><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of service</a></div>
-    </div>
+      </div></div>
   </div>
   <!-- app: dark sidebar, slim white top bar, section tabs, content (portal/shell.js) -->
   <div class="bpx-app" id="bpxApp">
@@ -2523,13 +2577,15 @@ function bpFriendly(m){if(!m)return 'Something went wrong. Please try again.';if
 function bpOpenPortal(){
   document.getElementById('bpx').classList.add('open');bpSyncLock();
   if(window.bpShell)bpShell.appUrl(true);
-  if(BP_LIVE){BP_SB.auth.getSession().then(function(r){if(r&&r.data&&r.data.session){ if(window._bpNeedPw) bpShowSetPw(r.data.session.user.email); else bpEnterPortal(r.data.session.user.email); }
+  if(BP_LIVE){BP_SB.auth.getSession().then(function(r){if(r&&r.data&&r.data.session){ if(window._bpNeedPw){ bpShowSetPw(r.data.session.user.email); bpIntroDone(); } else bpEnterPortal(r.data.session.user.email); }
     /* offline mode: no signal to renew an expired sign-in, but the person is still signed in on
        this device. Open the app with what's saved; the sign-in renews when the signal returns. */
     else if(navigator.onLine===false||(r&&r.error&&/fetch|network|retry/i.test((r.error.name||'')+' '+(r.error.message||'')))){
       var su=null; try{ var st=JSON.parse(localStorage.getItem('sb-ttzwzouhiwdwamuimhpo-auth-token')||'null'); su=st&&st.user; }catch(e){}
       if(su&&su.email) bpEnterPortal(su.email);
-    }}).catch(function(){});}
+      else bpIntroDone();
+    } else bpIntroDone(); }).catch(function(){ bpIntroDone(); });}
+  else bpIntroDone();
 }
 /* ---- password reset and invitations ----
    The email link signs the person in with a one-time token and lands here.
@@ -2817,6 +2873,7 @@ function bpEnterPortal2(email){
   var landed=(function(){try{if(/[?&]aiteam=/.test(location.search)){history.replaceState(null,'',location.pathname+location.hash);return 'aiteam';}var c=new URLSearchParams(location.search).get('connected');if(c){history.replaceState(null,'',location.pathname+location.hash);return c==='social'?'social':'marketing';}if(/[?&]mail=/.test(location.search))return 'leadsources';}catch(e){}return null;})();
   bpNav(landed||(window.bpTeamHome?bpTeamHome():'dashboard'));
   if(window._bpCurView==='closedeals')window._bpCurView='dashboard';
+  requestAnimationFrame(function(){ requestAnimationFrame(bpIntroDone); });
   /* business settings (company, crews, business number) follow the account, not the device */
   if(window.bpSettingsPull) try{ bpSettingsPull(); }catch(e){}
   bpAcctLoad();
@@ -2848,13 +2905,12 @@ function bpDoAuth(){
   BP_SB.auth.signInWithPassword({email:email,password:pw}).then(function(r){
     if(r.error)throw r.error;try{localStorage.setItem('bpLastEmail',String(r.data.user.email||email).toLowerCase());localStorage.setItem('bpLastMethod','email');}catch(e){}bpEnterPortal(r.data.user.email);
   }).catch(function(e){msg.className='bpx-msg err';msg.textContent=bpFriendly(e&&e.message);})
-  .then(function(){if(btn){btn.disabled=false;btn.textContent='Sign in';}});
+  .then(function(){if(btn){btn.disabled=false;btn.textContent='Log in';}});
 }
-/* sign in (2026-11-28): step 1 picks how, step 2 is the email form. The email used last
-   on this device (saved after a sign-in) gets its own button with a "Last used" badge. */
-function bpLgLast(){ try{ var e=String(localStorage.getItem('bpLastEmail')||''); return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)?e:''; }catch(x){ return ''; } }
-/* Apple and Google show only when they are switched on in Supabase (Authentication > Providers):
-   /auth/v1/settings says which are, so a button never leads to an error page */
+/* sign in (2026-12-22): step 1 asks for the email (or Google / Apple), step 2 for the password.
+   Nobody's saved email is shown on the page; the browser's own autofill still offers it. */
+/* Google and Apple work once they are switched on in Supabase (Authentication > Providers).
+   /auth/v1/settings says which are; until then their button says so instead of opening an error page */
 var _bpLgProv=null;
 function bpLgProviders(){
   if(_bpLgProv) return Promise.resolve(_bpLgProv);
@@ -2866,27 +2922,32 @@ function bpLgProviders(){
     return _bpLgProv;
   }).catch(function(){ return {}; });
 }
-function bpLgLastMethod(){ try{ var m=localStorage.getItem('bpLastMethod')||''; return /^(apple|google|email)$/.test(m)?m:(bpLgLast()?'email':''); }catch(e){ return ''; } }
 var BP_LG_APPLE='<svg class="lg-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.07 1.7-3.07 1.77-3.12-.97-1.41-2.47-1.6-3-1.62-1.27-.13-2.49.75-3.13.75-.65 0-1.64-.73-2.7-.71-1.38.02-2.66.81-3.37 2.05-1.44 2.5-.37 6.2 1.03 8.23.69.99 1.5 2.1 2.57 2.06 1.04-.04 1.43-.67 2.68-.67 1.25 0 1.6.67 2.7.65 1.11-.02 1.81-1.01 2.49-2.01.79-1.15 1.11-2.27 1.13-2.33-.03-.01-2.16-.83-2.17-3.28zM14.32 6.53c.57-.69.95-1.65.85-2.6-.82.03-1.81.55-2.4 1.24-.53.61-.99 1.59-.87 2.53.91.07 1.85-.46 2.42-1.17z"/></svg>';
 function bpLgPaint(){
-  var host=document.getElementById('lgLast'), soc=document.getElementById('lgSocial'), eb=document.getElementById('lgEmailBtn'), tr=document.getElementById('lgTrial'); if(!host) return;
-  var last=bpLgLast(), lm=bpLgLastMethod(), P=_bpLgProv||{}, any=!!(P.apple||P.google);
-  var badge='<em class="lg-badge">Last used</em>';
-  if(soc) soc.innerHTML=(P.apple?'<button type="button" class="lg-pill lg-apple" onclick="bpLgOAuth(\'apple\')">'+BP_LG_APPLE+'<span>Continue with Apple</span>'+(lm==='apple'?badge:'')+'</button>':'')
-    +(P.google?'<button type="button" class="lg-pill lg-google" onclick="bpLgOAuth(\'google\')"><img src="assets/brand/google-g.png" alt="" width="18" height="18"><span>Continue with Google</span>'+(lm==='google'?badge:'')+'</button>':'');
-  var asMe=last&&lm==='email';
-  host.innerHTML=asMe?'<button type="button" class="lg-pill lg-light lg-lastb" onclick="bpLgStep(2,1)"><span class="lg-av">'+bpEsc(last.charAt(0).toUpperCase())+'</span><span class="lg-em">Continue as '+bpEsc(last)+'</span>'+badge+'</button>':'';
-  if(eb){ var prim=!asMe&&!any; eb.classList.toggle('lg-light',prim); eb.classList.toggle('lg-dark',!prim); eb.querySelector('span').textContent=asMe?'Use another email':'Continue with email'; }
-  if(tr){ var quiet=asMe||any; tr.classList.toggle('lg-ghost',quiet); tr.classList.toggle('lg-dark',!quiet); tr.textContent=quiet?'New here? Start a free trial':'Start your 14-day free trial'; }
+  var soc=document.getElementById('lgSocial'); if(!soc||soc.firstChild) return;
+  soc.innerHTML='<button type="button" class="lg-sq" onclick="bpLgOAuth(\'google\')" aria-label="Continue with Google" title="Continue with Google"><img src="assets/brand/google-g.png" alt="" width="22" height="22"></button>'
+    +'<button type="button" class="lg-sq" onclick="bpLgOAuth(\'apple\')" aria-label="Continue with Apple" title="Continue with Apple">'+BP_LG_APPLE+'</button>';
+}
+function bpLgNext(){
+  var em=document.getElementById('bpxEmail'), msg=document.getElementById('bpxAuthMsg');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){ msg.className='bpx-msg err'; msg.textContent=em.value.trim()?'That email doesn’t look right.':'Type your email to continue.'; em.focus(); return; }
+  bpLgStep(2);
 }
 window.bpLgOAuth=function(p){
   if(!window.BP_LIVE||!BP_SB) return;
+  var msg=document.getElementById('bpxAuthMsg'), nm=p==='apple'?'Apple':'Google';
+  bpLgProviders().then(function(P){
+    if(P[p]) return bpLgOAuth2(p);
+    if(msg){ msg.className='bpx-msg err'; msg.textContent=nm+' login isn’t ready yet. Use your email for now.'; }
+  });
+};
+function bpLgOAuth2(p){
   try{ sessionStorage.setItem('bpOAuth',p); }catch(e){}
   var msg=document.getElementById('bpxAuthMsg'); if(msg){ msg.className='bpx-msg'; msg.textContent='Opening '+(p==='apple'?'Apple':'Google')+'…'; }
   Promise.resolve(BP_SB.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+'/app'}})).then(function(r){
     if(r&&r.error) throw r.error;
   }).catch(function(e){ try{ sessionStorage.removeItem('bpOAuth'); }catch(x){} if(msg){ msg.className='bpx-msg err'; msg.textContent=(p==='apple'?'Apple':'Google')+' sign-in isn’t available right now. Use your email instead.'; } });
-};
+}
 /* back from Apple or Google: a brand-new login with no BuilderPro business and no team spot is
    removed again (account-delete takes an empty login away at once), and they are pointed to the
    free trial. Anyone with an account, or invited to a team, goes straight in. */
@@ -2914,39 +2975,27 @@ function bpOAuthGate(email){
     try{ await fetch(BP_URL+'/functions/v1/account-delete',{method:'POST',headers:{'Content-Type':'application/json',apikey:BP_ANON,Authorization:'Bearer '+s.access_token},body:JSON.stringify({confirm:'DELETE'})}); }catch(e){}
     try{ await BP_SB.auth.signOut(); }catch(e){}
     var L=document.getElementById('bpxLogin'); if(L) L.style.display='flex';
-    if(window.bpLgStep) bpLgStep(1);
+    if(window.bpLgStep) bpLgStep(1); bpIntroDone();
     var msg=document.getElementById('bpxAuthMsg'); if(msg){ msg.className='bpx-msg err'; msg.textContent='There’s no BuilderPro account for '+em+' yet. Start your free trial with that email. After that, '+(p==='apple'?'Apple':'Google')+' sign-in works too.'; }
   })();
   return true;
 }
-window.bpLgStep=function(n,useLast){
+window.bpLgStep=function(n){
   var a=document.getElementById('lgStart'), f=document.getElementById('lgForm'), em=document.getElementById('bpxEmail'), pw=document.getElementById('bpxPassword');
   if(!a||!f) return;
   a.hidden=n===2; f.hidden=n!==2;
-  document.getElementById('bpxLogin').classList.toggle('lg-on2',n===2);
-  var msg=document.getElementById('bpxAuthMsg'); if(msg&&n===1){msg.className='bpx-msg';msg.textContent='';}
-  if(n===2){ var last=bpLgLast(); if(useLast&&last){ em.value=last; setTimeout(function(){pw.focus();},60); } else { if(!useLast&&em.value===last) em.value=''; setTimeout(function(){em.focus();},60); } }
-  else { bpLgPaint(); bpLgSilk(); }
+  var msg=document.getElementById('bpxAuthMsg'); if(msg){msg.className='bpx-msg';msg.textContent='';}
+  if(n===2){
+    var v=em.value.trim(); document.getElementById('lgWho').textContent=v;
+    document.getElementById('lgNew').href='/signup.html?'+new URLSearchParams({email:v});
+    pw.focus();
+  } else bpLgPaint();
 };
-/* the website's moving silk (site/silk.js) behind the sign-in screen only: loaded when it shows,
-   resting whenever the screen is hidden (signed in), so the app itself stays plain and fast */
-var _bpLgSilk=null,_bpLgSilkLoading=false;
-function bpLgSilk(){
-  return;   /* 2026-12-06: the sign-in screen is in the app look now, without the website's silk */
-  var L=document.getElementById('bpxLogin'), sky=document.getElementById('lgSky'); if(!L||!sky) return;
-  var shown=function(){ return L.style.display!=='none'&&L.offsetParent!==null; };
-  if(_bpLgSilk){ _bpLgSilk.active(shown()); return; }
-  if(!shown()||_bpLgSilkLoading) return;
-  var go=function(){ if(_bpLgSilk||!window.bpSilk) return; _bpLgSilk=window.bpSilk(sky,{waist:window.innerWidth>900?0.36:0.22}); if(!_bpLgSilk) return;
-    _bpLgSilk.canvas.classList.add('lg-silk'); new MutationObserver(function(){ _bpLgSilk.active(shown()); }).observe(L,{attributes:true,attributeFilter:['style','class']}); };
-  if(window.bpSilk) return go();
-  _bpLgSilkLoading=true; var sc=document.createElement('script'); sc.src='/site/silk.js?v=20261117a'; sc.onload=go; document.head.appendChild(sc);
-}
-document.addEventListener('DOMContentLoaded',function(){ bpLgPaint(); bpLgProviders().then(bpLgPaint); setTimeout(bpLgSilk,300); });
+document.addEventListener('DOMContentLoaded',function(){ bpLgPaint(); bpLgProviders(); });
 function bpForgot(){
   var em=document.getElementById('bpxEmail'),email=em.value.trim(),msg=document.getElementById('bpxAuthMsg'),btn=document.getElementById('bpxForgot');
   var say=function(t,bad){msg.className='bpx-msg'+(bad?' err':'');msg.textContent=t;if(msg.scrollIntoView)msg.scrollIntoView({block:'nearest',behavior:'smooth'});};
-  if(!email||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say('Type your email in the box above, then tap Forgot password again.',true);em.focus();return;}
+  if(!email||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){bpLgStep(1);say('Type your email first, then tap Forgot password on the next step.',true);em.focus();return;}
   if(!BP_LIVE){say('If an account exists for that email, a reset link is on its way.');return;}
   if(btn){btn.disabled=true;btn.textContent='Sending\u2026';}
   var done=function(){if(btn){btn.disabled=false;btn.textContent='Forgot password?';}};
@@ -15782,7 +15831,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=0201eca0cd" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=61a6f722d0" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261202p1"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15848,18 +15897,18 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261208c1"></script>
 <script src="portal/website.js?v=20261208c1"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261222-20261222a"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261222-20261222a"></script>
-<script src="site/vendor/SplitText.min.js?v=20261222-20261222a"></script>
-<script src="site/site.js?v=20261222-20261222a"></script>
-<script src="site/present.js?v=20261222-20261222a"></script>
+<script src="site/vendor/gsap.min.js?v=20261223-20261222b"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261223-20261222b"></script>
+<script src="site/vendor/SplitText.min.js?v=20261223-20261222b"></script>
+<script src="site/site.js?v=20261223-20261222b"></script>
+<script src="site/present.js?v=20261223-20261222b"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261208c1"></script>
 <script src="portal/slidetabs.js?v=20261209a2"></script>
 <script src="portal/motion.js?v=20261208c1"></script>
 <script src="portal/shell.js?v=20261209a1"></script>
-<script src="portal/mobile.js?v=20261209a3"></script>
+<script src="portal/mobile.js?v=20261222b"></script>
 <script src="portal/stpage.js?v=20261208s1"></script>
 <script src="portal/share.js?v=20261208c1"></script>
 <script src="portal/lstprev.js?v=20261221d"></script>

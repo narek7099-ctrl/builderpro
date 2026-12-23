@@ -2361,6 +2361,63 @@ body.tc .tl.ck{color:var(--ink0)}
 @media (max-width:374px){html body .top .tl.ais{font-size:12.5px;gap:6px;padding:0}.ais-s{width:48px;margin-left:2px}.ais-s i{width:22px}.ais.on .ais-s i{transform:translateX(20px)}.ais-s em{display:none}}
 body.tc .rbar .tab.mkb{display:none}
 @media print{.top-ai,.qcs{display:none}}
+/* ===== p30: AI search in place, and the login card ===== */
+.ais-s i .ms{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:700;color:#0B8E69;opacity:0;transition:opacity .2s}
+.ais.on .ais-s i .ms{opacity:1}
+body.aq .top-sh{background:linear-gradient(#fff 20%,#EFF4F2)}
+.aiq{position:relative;width:100%;margin:0}
+.aiq-b{position:relative;display:flex;align-items:center;height:62px;padding:0 7px 0 0;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(11,142,105,.13),0 10px 28px -8px rgba(5,67,49,.26);transition:box-shadow .25s}
+.aiq-b:focus-within{box-shadow:0 0 0 2px #16C79A,0 12px 32px -8px rgba(5,67,49,.32)}
+.aiq-b input{flex:1;min-width:0;height:100%;padding:0 10px 0 28px;border:0;outline:0;background:none;border-radius:999px;font:inherit;font-size:17.5px;font-weight:500;color:var(--ink0)}
+.aiq-ph{position:absolute;left:28px;right:118px;top:0;line-height:62px;overflow:hidden;white-space:nowrap;pointer-events:none;font-size:17.5px;font-weight:500;color:transparent;background:linear-gradient(90deg,#3E5A51,#0B8E69 60%,#16C79A) 0 0/420px 100%;-webkit-background-clip:text;background-clip:text}
+.aiq-ph.in{-webkit-mask:linear-gradient(90deg,#000 42%,transparent 58%) 100% 0/240% 100% no-repeat;mask:linear-gradient(90deg,#000 42%,transparent 58%) 100% 0/240% 100% no-repeat;animation:aiqIn 2.6s linear both}
+.aiq-ph.out{opacity:0;transition:opacity .4s}
+@keyframes aiqIn{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+.aiq-m,.aiq-go{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:grid;place-items:center;border-radius:50%}
+.aiq-m{width:46px;height:46px;margin-right:5px;color:#46544F;transition:background .2s}
+.aiq-m:hover{background:#EEF4F2}
+.aiq-m.on{background:var(--mint-s);color:#0B8E69;animation:aiqMic 1.3s ease-in-out infinite}
+@keyframes aiqMic{50%{box-shadow:0 0 0 7px rgba(22,199,154,.2)}}
+.aiq-m .ms{font-size:25px}
+.aiq-go{width:49px;height:49px;background:linear-gradient(135deg,#2BD6AA,#12B88C);color:#06281F;box-shadow:0 3px 10px -2px rgba(11,142,105,.5);transition:filter .2s,transform .15s}
+.aiq-go:hover{filter:brightness(1.05)}.aiq-go:active{transform:scale(.95)}
+.aiq-go .ms{font-size:26px}.aiq-go svg{width:27px;height:27px}
+.aiq.busy .aiq-go .ms{animation:aiqSpin .9s linear infinite}
+@keyframes aiqSpin{to{transform:rotate(1turn)}}
+:is(.aiq-m,.aiq-go):focus-visible{outline:2px solid #0B8E69;outline-offset:2px}
+.aiq-n{display:flex;align-items:center;gap:14px;height:28px;margin-top:5px;padding:0 28px;font-size:13.5px;color:#46544F}
+.aiq-n label{flex:none;display:flex;align-items:center;gap:4px}
+.aiq-n label .ms{font-size:17px;color:#0B8E69}
+.aiq-n input{width:140px;height:26px;padding:0 4px;border:0;border-bottom:1px solid transparent;outline:0;background:none;font:inherit;font-weight:600;color:var(--ink0);text-overflow:ellipsis}
+.aiq-n input:hover{border-color:rgba(21,24,28,.25)}.aiq-n input:focus{border-color:#0B8E69}
+.aiq-e{line-height:1.15;min-width:0;margin-left:auto;font-weight:600;color:#075E48;text-align:right}
+@media (min-width:981px){
+  html body.tc.aq .top .top-in{height:127px;align-items:start;grid-template-columns:minmax(max-content,1fr) minmax(0,720px) minmax(max-content,1fr)}
+  body.aq .top-in>:is(.brand,.top-r){height:72px}
+  body.aq .top-in .top-mid{padding-top:24px}
+}
+@media (max-width:980px){
+  body.tc.aq{--top:162px}
+  .top-sh>.aiq{box-sizing:border-box;width:auto;max-width:680px;margin:0 auto;padding:0 20px 6px}
+  .aiq-b{height:56px}.aiq-ph{line-height:56px;left:22px;font-size:16.5px;right:104px}
+  .aiq-b input{padding-left:22px;font-size:16.5px}
+  .aiq-go{width:44px;height:44px}.aiq-m{width:42px;height:42px;margin-right:3px}
+  .aiq-n{padding:0 20px}
+}
+@media (max-width:640px){
+  .top-sh>.aiq{padding:0 14px 6px}.aiq-n{padding:0 10px 0 16px;gap:8px;font-size:13px}.aiq-n input{width:104px;font-size:16px;transform-origin:0 50%}
+}
+@media (max-width:374px){.aiq-n input{width:66px}.aiq-e{font-size:12px}}
+/* log in: the same card as the app's sign-in page */
+.dlg.au{width:min(460px,100%);border-radius:30px}
+html body .dlg.au,html body .dlg.au .dlg-h{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+.au-h{display:grid;justify-items:center;gap:10px;margin:2px 0 18px}
+html body .dlg.au .au-h h2{margin:0;font-size:25px;letter-spacing:-.025em;text-align:center}
+.dlg.au .fm input:not([type=checkbox]){height:54px;border-color:#8B9691;border-radius:14px;font-size:16.5px}
+.dlg.au .fm input:focus{border-color:#0B8E69;box-shadow:0 0 0 1px #0B8E69}
+.dlg.au .fm .btn.wide{height:52px;border-radius:13px;background:linear-gradient(90deg,#16C79A,#35D9A6);color:#06281F;font-size:16.5px}
+@media (max-width:640px){.dlg.au{width:100%;border-radius:28px 28px 0 0}}
+@media print{.aiq{display:none}}
 </style>
 </head>
 <body>
@@ -2700,9 +2757,10 @@ function drawTop() {
   if (res) {
     if (narrow()) mid = '<button type="button" class="mini" onclick="BPM.searchSheet()" aria-label="Change search"><span class="ms">search</span><b>' + esc(S.q ? title(S.q) : 'Any pro') + '</b><small>' + esc(S.near || 'Where?') + '</small></button>';
     else mid = searchBox('ts', 'hd');
-    var on = matchOn();
-    strip = '<div class="top-ai"><button type="button" class="tl ai ais' + (on ? ' on' : '') + '" role="switch" aria-checked="' + on + '" data-fk="ai" onclick="BPM.aiSwitch()"><span class="ms">auto_awesome</span><span class="ais-t">' + (on ? 'Ranked for your job by AI match' : 'Describe your job and let AI match you') + '</span><span class="ais-s" aria-hidden="true"><i></i><em>' + (on ? 'On' : 'Off') + '</em></span></button></div>';
-    chips = chipRow();
+    var on = aiOn();
+    strip = '<div class="top-ai"><button type="button" class="tl ai ais' + (on ? ' on' : '') + '" role="switch" aria-checked="' + on + '" data-fk="ai" onclick="BPM.aiSwitch()"><span class="ms">auto_awesome</span><span class="ais-t">' + 'Describe your job and let AI match you' + '</span><span class="ais-s" aria-hidden="true"><i><span class="ms">check</span></i><em>' + (on ? 'On' : 'Off') + '</em></span></button></div>';
+    if (on) { if (narrow()) { mid = ''; chips = aiBox(); } else mid = aiBox(); }
+    else chips = chipRow();
   }
   /* no Sign up button: nobody needs an account here (log in is only for people who made one) */
   var cmpOn = S.view === 'cmpstart' || S.view === 'compare';
@@ -2714,11 +2772,38 @@ function drawTop() {
   else right += '<button type="button" class="tr-c tr-u" onclick="BPM.auth(\'in\')" aria-label="Log in" title="Log in"><span class="ms">account_circle</span></button>';
   right += '<button type="button" class="tr-c mnb" data-fk="menu" onclick="BPM.menu(event)" aria-haspopup="menu" aria-expanded="' + !!S.menu + '" aria-label="Menu"><span class="ms">menu</span></button>';
   var brand = '<a class="brand" href="/" onclick="return BPM.home(event)" aria-label="BuilderPro home"><img src="/assets/brand/logo-mark-64.png" alt="" width="30" height="30"><b' + (mid ? ' class="hide-m"' : S.saved.length ? ' class="hide-xs"' : '') + '>Builder<i>Pro</i></b></a>';
-  document.body.classList.toggle('tc', res);
+  document.body.classList.toggle('tc', res); document.body.classList.toggle('aq', !!(res && on));
   $('top').innerHTML = strip + '<div class="top-sh"><div class="page top-in">' + brand + '<div class="top-mid">' + mid + '</div><div class="top-r">' + right + '</div></div>' + chips + (S.menu ? menuHtml() : '') + '</div>';
   var q = document.querySelector('.qcs'); if (q && sl) q.scrollLeft = sl;
-  if (fk) { var x = document.querySelector('.top [data-fk="' + fk + '"]'); if (x) try { x.focus({ preventScroll: true }); } catch (e) {} }
+  if (fk) { var x = document.querySelector('.top [data-fk="' + fk + '"]'); if (x) try { x.focus({ preventScroll: true }); if (fk === 'aiq') x.setSelectionRange(x.value.length, x.value.length); } catch (e) {} }
+  aiShow();
 }
+/* ---------- AI search: the switch turns the search bar into one big "describe your job" bar ---------- */
+var AIQ = { on: false, text: null, busy: false, i: 0, t: 0, rec: null };
+var AIX = ['My roof leaks after it rains', 'Redo a small bathroom this spring', 'Paint the outside of a two-story house', 'AC blows warm air upstairs', 'Swap grass for drought-friendly plants', 'New electrical panel for an EV charger'];
+var SPEECH = window.SpeechRecognition || window.webkitSpeechRecognition;
+function aiOn() { return AIQ.on || matchOn(); }
+function aiNear() { return S.near || (S.ans && S.ans.near) || ls.get('bpm_near') || ''; }
+function aiBox() {
+  var v = AIQ.text != null ? AIQ.text : matchOn() ? S.ans.desc || '' : '';
+  return '<form class="aiq' + (AIQ.busy ? ' busy' : '') + '" id="aiq" role="search" onsubmit="event.preventDefault();BPM.aiGo(this)" autocomplete="off">'
+    + '<div class="aiq-b"><label class="sr" for="aiqT">Describe your job</label><input id="aiqT" name="desc" data-fk="aiq" maxlength="600" enterkeyhint="search" value="' + esc(v) + '" oninput="BPM.aiType(this)"' + (AIQ.busy ? ' readonly' : '') + '>'
+    + '<span class="aiq-ph" aria-hidden="true"></span>'
+    + (SPEECH ? '<button type="button" class="aiq-m" onclick="BPM.aiMic()" aria-label="Say it instead" title="Say it instead"><span class="ms">mic</span></button>' : '')
+    + '<button type="submit" class="aiq-go" aria-label="Find my match"' + (AIQ.busy ? ' disabled' : '') + '>' + (AIQ.busy ? '<span class="ms">progress_activity</span>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 4.7a6.6 6.6 0 1 0 4 7.6M15.6 15.6 21 21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M18 1.6c.5 2.7 1.7 3.9 4.4 4.4-2.7.5-3.9 1.7-4.4 4.4-.5-2.7-1.7-3.9-4.4-4.4 2.7-.5 3.9-1.7 4.4-4.4Z" fill="currentColor"/></svg>') + '</button></div>'
+    + '<div class="aiq-n"><label><span class="ms" aria-hidden="true">location_on</span><span>Near</span><input name="near" aria-label="ZIP code or city" placeholder="ZIP or city" value="' + esc(aiNear()) + '" autocomplete="postal-code"></label><span class="aiq-e" role="status">' + (AIQ.busy ? 'Reading your job…' : '') + '</span></div></form>';
+}
+/* the examples write themselves in and fade out, one after another, until something is typed */
+function aiShow() {
+  clearTimeout(AIQ.t);
+  var f = $('aiq'), ph = f && f.querySelector('.aiq-ph'); if (!ph) return;
+  if (f.elements.desc.value) { ph.textContent = ''; return; }
+  ph.className = 'aiq-ph'; ph.textContent = AIX[AIQ.i % AIX.length];
+  if (CALM) return;
+  void ph.offsetWidth; ph.classList.add('in');
+  AIQ.t = setTimeout(function () { ph.classList.add('out'); AIQ.t = setTimeout(function () { AIQ.i++; aiShow(); }, 420); }, 4200);
+}
+function aiSay(t) { var e = document.querySelector('.aiq-e'); if (e) e.textContent = t; }
 /* one-tap filters: the same choices as the Filters sheet, so the two always agree */
 function chipRow() {
   var f = S.f || {}, y = f.yrs === true ? 10 : +f.yrs || 0;
@@ -2869,7 +2954,7 @@ BPM.searchSheet = function () {
   openDlg('Search', '<div class="sheet-s">' + searchBox('ss', 'big') + '<button type="button" class="btn mint wide" onclick="BPM.submit(document.getElementById(\'ss\'))">Search</button></div>');
   setTimeout(function () { var i = $('ssq'); if (i) i.focus(); }, 60);
 };
-BPM.home = function (e) { if (e && (e.metaKey || e.ctrlKey)) return true; S.menu = false; go({}); return false; };
+BPM.home = function (e) { if (e && (e.metaKey || e.ctrlKey)) return true; S.menu = false; AIQ.on = false; AIQ.busy = false; AIQ.text = null; go({}); return false; };
 
 /* ---------- the homepage: the results screen, with the home bits around the list ---------- */
 var JOBS = [['roofing', 'Roof leak or repair', 'roofing'], ['plumbing', 'Leak, clog or water heater', 'water_drop'], ['hvac', 'AC or heat not working', 'mode_fan'],
@@ -4034,7 +4119,7 @@ BPM.mAns = function (btn, v) {
   var a = MS.a, p = S.mp || 'job';
   if (p === 'job' || p === 'more') {
     if (a.q !== v || a.ai) a.detail = '';
-    a.q = v; a.ai = false; a.sum = ''; a.size = '';
+    a.q = v; a.ai = false; a.sum = ''; a.size = ''; a.desc = '';
   } else if (p === 'detail') a.detail = v;
   else if (p === 'when') a.when = v;
   else if (p === 'want') a.want = v;
@@ -4053,26 +4138,34 @@ BPM.mRead = function (f) {
   if (desc.length < 3) { err('Write a few words about the job.'); f.elements.desc.focus(); return false; }
   if (a.ai && a.desc === desc && a.q) { mNext('desc'); return false; }
   MS.busy = true; MS.err = ''; a.desc = desc; mSave(); drawMatch();
-  var done = function (r) {
+  readJob(desc, function (r) {
     MS.busy = false;
     if (S.view !== 'match' || S.mp !== 'desc') return;
-    if (r && r.ok && r.q) {
-      a.q = r.q; a.ai = true; a.sum = r.summary || ''; a.size = r.size || ''; a.detail = '';
-      var w = r.when === 'week' ? 'now' : r.when; if (MW.some(function (o) { return o[0] === w; })) a.when = w;
-      var k = (r.want || []).filter(function (x) { return MP.some(function (o) { return o[0] === x; }); })[0]; if (k) a.want = k;
-      mSave(); T('filter', { q: 'match:ai:' + r.q });
-      return mNext('desc');
-    }
-    T('filter', { q: 'match:ai-off' });
-    var pt = (canon(desc).trade) || probTrade(desc) || (desc.split(/\s+/).length <= 3 ? desc.slice(0, 40) : '');
-    if (!pt) { drawMatch(); return err('We couldn\'t read that just now. Go back and pick the closest job instead.'); }
-    a.q = pt; a.ai = false; a.sum = ''; a.size = ''; a.detail = ''; mSave();
-    mTo('detail');
-  };
-  fetch(FN + 'pros', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: BP_ANON, Authorization: 'Bearer ' + BP_ANON }, body: JSON.stringify({ op: 'match_ai', text: desc }), signal: AbortSignal.timeout ? AbortSignal.timeout(25000) : undefined })
-    .then(function (r) { return r.json(); }).then(done).catch(function () { done(null); });
+    if (!readInto(a, r, desc)) { drawMatch(); return err('We couldn\'t read that just now. Go back and pick the closest job instead.'); }
+    mSave();
+    if (a.ai) mNext('desc'); else mTo('detail');
+  });
   return false;
 };
+function readJob(desc, done) {
+  fetch(FN + 'pros', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: BP_ANON, Authorization: 'Bearer ' + BP_ANON }, body: JSON.stringify({ op: 'match_ai', text: desc }), signal: AbortSignal.timeout ? AbortSignal.timeout(25000) : undefined })
+    .then(function (r) { return r.json(); }).catch(function () { return null; }).then(done);
+}
+/* what the AI understood goes into the answers; when it can't be reached, the words themselves name the trade */
+function readInto(a, r, desc) {
+  if (r && r.ok && r.q) {
+    a.q = r.q; a.ai = true; a.sum = r.summary || ''; a.size = r.size || ''; a.detail = '';
+    var w = r.when === 'week' ? 'now' : r.when; if (MW.some(function (o) { return o[0] === w; })) a.when = w;
+    var k = (r.want || []).filter(function (x) { return MP.some(function (o) { return o[0] === x; }); })[0]; if (k) a.want = k;
+    T('filter', { q: 'match:ai:' + r.q });
+    return true;
+  }
+  T('filter', { q: 'match:ai-off' });
+  var pt = (canon(desc).trade) || probTrade(desc) || tradeIn(desc.toLowerCase()) || (desc.split(/\s+/).length <= 3 ? desc.slice(0, 40) : '');
+  if (!pt) return false;
+  a.q = pt; a.ai = false; a.sum = ''; a.size = ''; a.detail = '';
+  return true;
+}
 BPM.mZip = function (f) {
   var v = (f.elements.near.value || '').trim().slice(0, 60);
   if (!v) { var e = $('mpErr'); if (e) e.textContent = 'Add the ZIP code where the job is.'; f.elements.near.focus(); return false; }
@@ -4086,7 +4179,7 @@ function mDone() {
   if (!near) { MS.askZip = true; return mTo('zip'); }
   var dd = (MD[q] || MD[''])[1].filter(function (o) { return o[0] === a.detail; })[0];
   var wl = (MW.filter(function (o) { return o[0] === a.when; })[0] || [])[1] || '';
-  S.ans = { q: q, near: near, size: a.ai ? a.size || '' : dd ? dd[2] : '', when: a.when || '', want: a.want ? [a.want] : [], desc: a.ai ? a.desc || '' : '', job: a.detail || '',
+  S.ans = { q: q, near: near, size: a.ai ? a.size || '' : dd ? dd[2] : '', when: a.when || '', want: a.want ? [a.want] : [], desc: a.desc || '', job: a.detail || '',
     dl: !a.ai && dd ? dd[1] : '', wl: wl, ai: a.ai ? a.sum || ' ' : '' };
   try { sessionStorage.setItem('bpm_ans', JSON.stringify(S.ans)); } catch (e) {}
   if (/^\d{5}$/.test(near)) ls.set('bpm_near', near);
@@ -5695,8 +5788,8 @@ var A = { mode: 'up', why: '', then: null, err: '', busy: false };
 BPM.auth = function (mode, why, then) { S.menu = false; A.mode = mode || 'up'; A.why = why || ''; A.then = then || null; A.err = ''; A.busy = false; drawAuth(); };
 function drawAuth(keep) {
   var up = A.mode === 'up';
-  var body = '<div class="seg" role="tablist"><button type="button" role="tab" aria-selected="' + up + '" class="' + (up ? 'on' : '') + '" onclick="BPM.authMode(\'up\')">Sign up</button><button type="button" role="tab" aria-selected="' + !up + '" class="' + (up ? '' : 'on') + '" onclick="BPM.authMode(\'in\')">Log in</button></div>'
-    + '<h2>' + (up ? 'Create a free account' : 'Welcome back') + '</h2><p>' + esc(A.why || (up ? 'Optional. You can search, call and get quotes without one. An account keeps your saved pros on every device and lets you follow your project once you hire.' : 'Log in to your homeowner account.')) + '</p>'
+  var body = '<div class="au-h"><img src="/assets/brand/logo-mark-128.png" alt="" width="50" height="50"><h2>' + (up ? 'Create your account' : 'Log in or sign up') + '</h2></div><div class="seg" role="tablist"><button type="button" role="tab" aria-selected="' + up + '" class="' + (up ? 'on' : '') + '" onclick="BPM.authMode(\'up\')">Sign up</button><button type="button" role="tab" aria-selected="' + !up + '" class="' + (up ? '' : 'on') + '" onclick="BPM.authMode(\'in\')">Log in</button></div>'
+    + '<p>' + esc(A.why || (up ? 'Optional. You can search, call and get quotes without one. An account keeps your saved pros on every device and lets you follow your project once you hire.' : 'Log in to your homeowner account.')) + '</p>'
     + '<form class="fm" onsubmit="event.preventDefault();BPM.authGo(this)" novalidate>'
     + (up ? '<label>Your name<input name="name" autocomplete="name" required></label>' : '')
     + '<label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>'
@@ -5708,7 +5801,7 @@ function drawAuth(keep) {
     + (up ? '<p class="fine2"><span class="ms">lock</span><span>Free for homeowners. Your details only go to the pros you ask for a quote. By signing up you agree to the <a href="/terms.html" target="_blank">Terms</a> and <a href="/privacy.html" target="_blank">Privacy policy</a>.</span></p>'
       : '<button type="button" class="linkb" onclick="BPM.forgot()">Forgot your password?</button>')
     + '</form><p class="fine2" style="margin-top:18px"><span class="ms">construction</span><span>Are you a contractor? <a href="/app.html">Log in to BuilderPro</a></span></p>';
-  openDlg(up ? 'Sign up' : 'Log in', body);
+  openDlg(up ? 'Sign up' : 'Log in', body, { cls: 'au' });
   if (!keep && up) { var my = me(); keep = { name: my.name || '', email: my.email || '', phone: my.phone || '' }; }
   if (keep) { var f = document.querySelector('#dlg form'); Object.keys(keep).forEach(function (k) { if (f.elements[k]) f.elements[k].value = keep[k]; }); }
 }
@@ -5755,9 +5848,45 @@ BPM.signOut = function () { S.menu = false; if (sb) sb.auth.signOut().then(funct
 BPM.menu = function (e) { e.stopPropagation(); S.menu = !S.menu; drawTop(); };
 BPM.menuLogin = function () { S.menu = false; drawTop(); BPM.auth('in'); };
 BPM.menuMatch = function () { S.menu = false; drawTop(); BPM.match(); };
-/* the AI switch: on asks about the job, off goes back to the normal order */
+BPM.aiType = function (el) { AIQ.text = el.value; aiSay(''); if (!el.value || document.querySelector('.aiq-ph').textContent) aiShow(); };
+BPM.aiMic = function () {
+  if (AIQ.rec) { AIQ.rec.stop(); return; }
+  var r; try { r = new SPEECH(); } catch (e) { return; }
+  AIQ.rec = r; r.lang = 'en-US'; r.interimResults = true;
+  var mark = function (on) { var b = document.querySelector('.aiq-m'); if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); } };
+  r.onresult = function (e) { var t = [].map.call(e.results, function (x) { return x[0].transcript; }).join(''), i = $('aiqT'); if (i) { i.value = t; BPM.aiType(i); } };
+  r.onerror = function (e) { aiSay(/not-allowed|service/.test(e.error) ? 'Allow the microphone to speak your job.' : e.error === 'no-speech' ? 'Didn\'t catch that. Try again.' : ''); };
+  r.onend = function () { AIQ.rec = null; mark(false); var i = $('aiqT'); if (i && i.value) i.focus(); };
+  try { r.start(); mark(true); aiSay('Listening…'); } catch (e) { AIQ.rec = null; }
+};
+BPM.aiGo = function (f) {
+  if (AIQ.busy) return;
+  var d = (f.elements.desc.value || '').trim().slice(0, 600), near = (f.elements.near.value || '').trim().slice(0, 60);
+  if (d.length < 3) { aiSay('Write a few words about the job.'); f.elements.desc.focus(); return; }
+  if (!near) { aiSay('Add the ZIP code where the job is.'); f.elements.near.focus(); return; }
+  if (AIQ.rec) AIQ.rec.stop();
+  /* same words, already read: only the place changed (or nothing did) */
+  var A = S.ans, same = matchOn() && A.desc === d;
+  if (same && String(A.near || '') === near) return;
+  AIQ.text = d;
+  MS.from = ''; MS.busy = false; MS.lock = false; MS.askZip = false; MS.err = '';
+  var a = MS.a = { near: near, desc: d };
+  if (same) { a.q = A.q; a.ai = !!A.ai; a.sum = String(A.ai || '').trim(); a.size = A.size || ''; a.when = A.when; a.want = (A.want || [])[0] || ''; return mDone(); }
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  AIQ.busy = true; drawTop();
+  readJob(d, function (r) {
+    if (!AIQ.busy) return;   /* switched off while it was reading */
+    AIQ.busy = false;
+    if (!readInto(a, r, d)) { drawTop(); return aiSay('Couldn\'t read that. Try “roof repair”.'); }
+    if (S.view !== 'results' || S.id) return drawTop();   /* went somewhere else meanwhile */
+    mDone();
+  });
+};
+/* the AI switch: on opens the big "describe your job" bar in place, off goes back to the normal search */
 BPM.aiSwitch = function () {
-  if (!matchOn()) return BPM.match();
+  if (!aiOn()) { AIQ.on = true; AIQ.text = null; T('filter', { q: 'ai:on' }); drawTop(); var i = $('aiqT'); if (i && !narrow()) i.focus({ preventScroll: true }); return; }
+  var was = matchOn(); AIQ.on = false; AIQ.busy = false; AIQ.text = null; if (AIQ.rec) AIQ.rec.abort();
+  if (!was) return drawTop();
   S.ans = null; try { sessionStorage.removeItem('bpm_ans'); } catch (e) {}
   if (S.sort === 'match') S.sort = 'best';
   S.shown = 12; drawTop(); drawResults(); jump(0);
