@@ -729,3 +729,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-23 check, compare and saved pages rebuilt from the search page's pieces (20261224c): restore to 95e9b4e
 - 2026-12-23 contractor site in the app's look, new sign-up, setup steps (20261224d): restore to b9bfef3
 - 2026-12-23 internal docs taken off the public site, privacy page texting section: restore to 9f6fde9
+- 2026-12-23 quote form wording, solid pop-ups (20261224e): restore to edc2dca

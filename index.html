@@ -2585,6 +2585,8 @@ html body,html body.pfv{background:#fff}
 @media (max-width:640px){#dlRibbons{opacity:.28}}
 html body:not(.rs) :is(.row.lr,.run-c,.steps li,.shw,.cfx,.lc-r,.rck,.r2-acc,.sbs-t,.pso,.locb-c,.mp-c,.feat,.vs,.panel,.job,.lc-card,.qcta,.claim,.gmr,.cs-box,.xsrc,.rv-empty,.r2-a .r2-g),html body .dlg{
   background:#fff;border:1px solid rgba(21,24,28,.09);box-shadow:0 5px 14px -7px rgba(21,24,28,.18)}
+/* pop-up forms are solid white: the see-through look let the page behind show through the text (2026-12-23) */
+html body .dlg:not(.phs):not(.pacc){background:#fff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 html body .dlg{border:0;box-shadow:0 24px 70px -20px rgba(21,24,28,.45)}
 html body:not(.rs) .mp-c.on{border-color:#0B8E69;box-shadow:0 0 0 1px #0B8E69 inset;background:#F1FBF7}
 /* the check page's heading sits on the page, like the search page's */
@@ -4175,7 +4177,7 @@ BPM.quoteReq = function (lic) {
     + '<label class="ck"><input type="checkbox" name="agree"><span>BuilderPro and up to 3 contractors may call or text me about this request<small>Only about this job. Your details are never sold.</small></span></label>'
     + '<div class="err" id="qrErr" role="alert" hidden></div>'
     + '<button type="submit" class="btn mint wide">Send request</button>'
-    + '<p class="fine2"><span class="ms">lock</span><span>By sending this you agree to the <a href="/terms.html" target="_blank">Terms</a>.</span></p></form>');
+    + '<p class="fine2"><span class="ms">lock</span><span>Texts are about this request: message and data rates may apply, reply STOP to stop. By sending this you agree to the <a href="/terms.html" target="_blank">Terms</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</span></p></form>');
 };
 BPM.quoteReqGo = function (f, lic) {
   var b = f.querySelector('button[type=submit]'), err = $('qrErr');
@@ -6417,7 +6419,7 @@ BPM.quote = function (id, more) {
     + '<label class="ck"><input type="checkbox" name="more"' + (more ? ' checked' : '') + '><span>Also ask 2 more pros nearby<small>The same request goes to two other pros who do this work, so you can compare quotes.</small></span></label>'
     + '<div class="err" id="qErr" role="alert" hidden></div>'
     + '<button type="submit" class="btn mint wide">Send request</button>'
-    + '<p class="fine2"><span class="ms">lock</span><span>Your name, phone and email only go to the pros you ask. Never sold. By sending this you agree to the <a href="/terms.html" target="_blank">Terms</a>.</span></p></form>');
+    + '<p class="fine2"><span class="ms">lock</span><span>Your name, phone and email only go to the pros you ask. Never sold. Texts are about this request: message and data rates may apply, reply STOP to stop. By sending this you agree to the <a href="/terms.html" target="_blank">Terms</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</span></p></form>');
 };
 BPM.quoteGo = function (f, id) {
   var b = f.querySelector('button[type=submit]'), err = $('qErr');
