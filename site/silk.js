@@ -59,10 +59,10 @@
       var q = spine(t), M = Math.min(W, H), roll = t * 0.0003 + scr * 0.0012;   /* 2026-11-17: a little livelier (was 0.00022) */
       bz(q, 0.5, P);
       var wx = P[0], wy = P[1];
-      /* colour runs from mint at the waist to blue out at the fans */
+      /* light pages: mint at the waist, paler mint out at the fans (2026-12-23; was blue) */
       var g = ctx.createRadialGradient(wx, wy, 0, wx, wy, Math.max(W, H) * 0.75);
       if (dark) { g.addColorStop(0, 'rgba(190,255,236,1)'); g.addColorStop(0.18, 'rgba(63,224,182,1)'); g.addColorStop(0.55, 'rgba(77,163,255,1)'); g.addColorStop(1, 'rgba(0,111,255,1)'); }
-      else { g.addColorStop(0, 'rgba(22,199,154,1)'); g.addColorStop(0.2, 'rgba(18,180,150,1)'); g.addColorStop(0.55, 'rgba(0,111,255,1)'); g.addColorStop(1, 'rgba(0,90,220,1)'); }
+      else { g.addColorStop(0, 'rgba(22,199,154,1)'); g.addColorStop(0.2, 'rgba(18,180,150,1)'); g.addColorStop(0.55, 'rgba(70,200,160,1)'); g.addColorStop(1, 'rgba(120,215,190,1)'); }
       ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       /* 1. the haze (the out-of-focus aurora): drawn small, blurred and scaled up, so
@@ -75,7 +75,7 @@
         hx.setTransform(f * D, 0, 0, f * D, 0, 0);
         if ('filter' in hx) hx.filter = 'blur(' + Math.round(M * f * 0.05) + 'px)';
         var hg = hx.createRadialGradient(wx, wy, 0, wx, wy, Math.max(W, H) * 0.75);
-        hg.addColorStop(0, dark ? 'rgba(63,224,182,1)' : 'rgba(22,199,154,1)'); hg.addColorStop(0.5, dark ? 'rgba(77,163,255,1)' : 'rgba(0,111,255,1)'); hg.addColorStop(1, 'rgba(0,90,220,1)');
+        hg.addColorStop(0, dark ? 'rgba(63,224,182,1)' : 'rgba(22,199,154,1)'); hg.addColorStop(0.5, dark ? 'rgba(77,163,255,1)' : 'rgba(70,200,160,1)'); hg.addColorStop(1, dark ? 'rgba(0,90,220,1)' : 'rgba(120,215,190,1)');
         hx.strokeStyle = hg; hx.lineCap = 'round';
         for (var hz = 0; hz < 3; hz++) {
           hx.globalAlpha = dark ? [0.05, 0.035, 0.025][hz] : [0.045, 0.03, 0.02][hz];
@@ -124,7 +124,7 @@
              (a gradient stroke had to be worked out pixel by pixel: most of the cost) */
           var mix = Math.min(1, Math.abs(kk - 0.5) * 2.4);
           ctx.strokeStyle = dark ? 'rgb(' + Math.round(63 + (77 - 63) * mix) + ',' + Math.round(224 + (163 - 224) * mix) + ',' + Math.round(182 + (255 - 182) * mix) + ')'
-                                 : 'rgb(' + Math.round(22 + (0 - 22) * mix) + ',' + Math.round(199 + (111 - 199) * mix) + ',' + Math.round(154 + (255 - 154) * mix) + ')';
+                                 : 'rgb(' + Math.round(22 + (96 - 22) * mix) + ',' + Math.round(199 + (206 - 199) * mix) + ',' + Math.round(154 + (176 - 154) * mix) + ')';
           ctx.beginPath(); ctx.moveTo(pts[s1 * 3], pts[s1 * 3 + 1]);   /* chunks overlap by one step, so there is no seam */
           for (var j2 = s1 + 1; j2 <= s2; j2++) ctx.lineTo(pts[j2 * 3], pts[j2 * 3 + 1]);
           ctx.stroke();
@@ -141,7 +141,7 @@
       ctx.globalCompositeOperation = 'source-over';
       for (var e = 0; e < dust.length; e++) {
         var p = dust[e], y = ((p.y - t * 0.0000055 * p.s - scr * 0.00002) % 1 + 1) % 1;
-        ctx.globalAlpha = dark ? 0.35 : 0.28; ctx.fillStyle = dark ? '#9fd8ff' : '#2f80ff';
+        ctx.globalAlpha = dark ? 0.35 : 0.28; ctx.fillStyle = dark ? '#9fd8ff' : '#16c79a';
         ctx.beginPath(); ctx.arc(p.x * W, y * H, p.r, 0, 6.2832); ctx.fill();
       }
       ctx.globalAlpha = 1;

@@ -84,7 +84,7 @@ def build():
         s_site = s
         s = mintify(s.replace('href="site/site.css?', 'href="site/site.mint.css?').replace('href="site/present.css?', 'href="site/present.mint.css?'))
         assert 'site.mint.css' in s and 'present.mint.css' in s
-        s = s.replace('</head>', MINT_EXTRA + '</head>', 1)
+        s = s.replace('</head>', MINT_EXTRA + '<style>\n' + io.open(os.path.join(ROOT, 'site', 'contractors-clean.css'), encoding='utf-8').read() + '</style>\n</head>', 1)
         full = s.replace('<head>\n', '<head>\n<meta name="robots" content="noindex">\n', 1)
         io.open(os.path.join(ROOT, 'preview.html'), 'w', encoding='utf-8').write(full)
         # For contractors (2026-12-14, owner: "our old site with the cube ... for contractors put it here. No like
