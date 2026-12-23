@@ -2430,6 +2430,118 @@ html body .dlg.au .au-h h2{margin:0;font-size:25px;letter-spacing:-.025em;text-a
 .dlg.au .fm .btn.wide{height:52px;border-radius:13px;background:linear-gradient(90deg,#16C79A,#35D9A6);color:#06281F;font-size:16.5px}
 @media (max-width:640px){.dlg.au{width:100%;border-radius:28px 28px 0 0}}
 @media print{.aiq{display:none}}
+/* ===== p31: the phone ===== */
+.pnav,.ph-b,.ph-e{display:none}
+@media (max-width:640px){
+  :root{--ais:0px;--pn:64px}
+  body.tc{--top:124px}
+  html body.rs,html body.rs.hm{background:#fff}
+  body.tc .top-sh,.top-sh{border-radius:0;box-shadow:none}
+  html body.tc .top .top-in.ph{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:8px;height:70px;padding:6px 14px 0}
+  html body.tc.hmp .top .top-in.ph{display:block;padding:10px 22px 0}
+  html body .top .ph .mini{width:100%;max-width:none;height:54px;grid-template-columns:minmax(0,1fr);text-align:center;border-color:rgba(21,24,28,.12);box-shadow:0 5px 18px -5px rgba(21,24,28,.2)}
+  html body .top .ph .mini b{font-size:15px}
+  html body .top .ph .ph-s{display:flex;align-items:center;justify-content:center;gap:9px;height:56px}
+  html body .top .ph .mini:not(.ph-s){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}html body .top .ph .mini>:is(b,small){max-width:100%;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .top .ph .ph-s>.ms{font-size:21px;color:var(--ink0)}
+  .top .ph .ph-s b{font-size:16px;font-weight:600}
+  .ph-b{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:var(--ink0)}
+  .ph-b:active{background:#EEF4F2}.ph-b .ms{font-size:23px}.ph-e{display:block}
+  /* trades, as raised buttons with a small picture */
+  body.tc.hmp{--top:137px}
+  .qcs.tcs{height:66px}
+  .tcs .qcs-in{gap:10px;padding:10px 22px 14px}
+  .tcb{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 11px;border-radius:999px;background:linear-gradient(#FAFBFB,#fff);box-shadow:0 0 0 1px rgba(21,24,28,.07),0 2px 3px rgba(21,24,28,.16);color:var(--ink0);font-size:15px;font-weight:500;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+  .tcb:active,.tcb.on{background:linear-gradient(#EDF3F1,#fff);box-shadow:inset 0 2px 4px rgba(21,24,28,.2),0 0 0 1px rgba(21,24,28,.07)}
+  .tcb:active{transform:scale(.97)}
+  .ti{display:block;flex:none;width:27px;height:27px}
+  body.hmp .top-sh{border-bottom-color:transparent;transition:border-color .2s}
+  body.hmp .top.sc .top-sh{border-bottom-color:rgba(21,24,28,.1)}
+  /* rows that swipe */
+  .hmp-in{padding:14px 0 6px}
+  .hs2{margin:0 0 34px}
+  .hs2-h{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 24px;margin-bottom:14px}
+  .hs2-h h2{margin:0;font-size:20px;font-weight:650;letter-spacing:-.02em;line-height:1.2}
+  .hs2-h p{margin:4px 0 0;font-size:13.5px;color:var(--mut)}.hs2-h .linkb{font-size:13.5px}
+  .hs2-a{all:unset;cursor:pointer;flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#EEF4F2;color:var(--ink0)}
+  .hs2-a .ms{font-size:20px}
+  .hs2-r{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-left:22px;scrollbar-width:none;padding:2px 22px 14px;margin-bottom:-14px}
+  .hs2-r::-webkit-scrollbar{display:none}
+  .hs2-r>*{scroll-snap-align:start;flex:none}
+  .pj{all:unset;box-sizing:border-box;cursor:pointer;flex:none;scroll-snap-align:start;width:126px;display:flex;flex-direction:column}
+  .pj img{display:block;width:126px;height:120px;object-fit:cover;object-position:50% 100%;border-radius:20px;margin-bottom:9px;transition:transform .2s}
+  .pj img.kitchens{object-position:50% 34%}
+  .pj:active img{transform:scale(.97)}
+  .pj b{padding:0 3px;font-size:14.5px;font-weight:600;line-height:1.25;color:var(--ink0)}.pj span{padding:0 3px;font-size:13px;color:var(--mut)}
+  .pc{box-sizing:border-box;width:min(236px,66vw);display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(21,24,28,.09),0 5px 14px -7px rgba(21,24,28,.2);cursor:pointer}
+  .pc-p{height:150px;margin:0}.pc-p img{display:block;width:100%;height:100%;object-fit:cover}
+  .pc-b{flex:1;display:flex;flex-direction:column;padding:13px 15px 15px}
+  .pc-t{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;min-height:32px}
+  .pc-g{padding:5px 11px;border-radius:999px;background:var(--mint-s);color:#075E48;font-size:12.5px;font-weight:650}
+  .pc-h{all:unset;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;margin:-4px -8px -4px 0;border-radius:50%;color:#46544F}
+  .pc-h .ms{font-size:24px}.pc-h.on{color:#0B8E69}.pc-h.on .ms{font-variation-settings:'FILL' 1}
+  .pc h3{margin:0 0 4px;min-height:2.5em;font-size:16px;font-weight:650;letter-spacing:-.01em;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pc h3 button{all:unset;cursor:pointer}
+  .pc p{margin:0;font-size:13.5px;line-height:1.45;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pc-r{display:flex;align-items:center;gap:5px;margin-top:10px;font-size:13px;color:var(--mut)}
+  .pc-r b{font-size:15px;color:var(--ink0)}.pc-r .ms{font-size:17px;color:#E6A23C;font-variation-settings:'FILL' 1}
+  .pc ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px 12px;margin:8px 0 0;padding:0;font-size:12.5px;color:var(--ink2)}
+  .pc li{display:flex;align-items:center;gap:3px}.pc li .ms{font-size:15px;color:#0B8E69}
+  .pc.sk{height:210px;background:linear-gradient(100deg,#EEF4F2 40%,#F8FBFA 50%,#EEF4F2 60%) 0 0/200% 100%;box-shadow:none;animation:skph 1.3s linear infinite}
+  @keyframes skph{from{background-position:120% 0}to{background-position:-60% 0}}
+  .pc button:focus-visible,:is(.pj,.tcb,.hs2-a,.ph-b,.ai2):focus-visible{outline:2px solid #0B8E69;outline-offset:2px;border-radius:14px}
+  .ai2{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:13px;width:calc(100% - 44px);margin:0 22px 34px;padding:16px;border-radius:22px;background:linear-gradient(120deg,#D3F4E8,#EAF9F3);color:#0E3B2E;font-size:14px;line-height:1.35}
+  .ai2>.ms:first-child{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:#0B8E69;font-size:23px}
+  .ai2>span:nth-child(2){flex:1}.ai2 b{display:block;font-size:15.5px}
+  body.hmp .empty{margin:0 22px 34px}
+  /* the tab bar */
+  .pnav{position:fixed;left:0;right:0;bottom:0;z-index:42;display:grid;grid-template-columns:repeat(5,1fr);padding:0 8px env(safe-area-inset-bottom);background:#fff;border-top:1px solid rgba(21,24,28,.11)}
+  .pnav[hidden],body.mapon .pnav{display:none}
+  .pnav>*{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--pn);font-size:11px;font-weight:500;color:#5F6965}
+  .pnav .ms{font-size:27px;font-weight:300}
+  .pnav .on{color:#0B7A5B;font-weight:650}.pnav .on .ms{font-weight:500}
+  .pnav i{position:absolute;top:7px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#16C79A;color:#06281F;font-style:normal;font-size:11px;font-weight:700;line-height:17px;text-align:center}
+  .pnav>:focus-visible{outline:2px solid #0B8E69;outline-offset:-4px;border-radius:14px}
+  body.pn:not(.mapon){padding-bottom:calc(var(--pn) + env(safe-area-inset-bottom))}
+  body.pn:not(.mapon) :is(.tray,.mapfab){bottom:calc(var(--pn) + 12px + env(safe-area-inset-bottom))}
+  body.pn.cmpon:not(.mapon) .mapfab{bottom:calc(var(--pn) + 84px + env(safe-area-inset-bottom))}
+  body.pn .toast{bottom:calc(var(--pn) + 16px + env(safe-area-inset-bottom))}
+  html body .qbar{display:none!important}
+  html body .dlg.pacc,html body .dlg.pacc .dlg-b,html body .dlg.pacc .dlg-h{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+  html body .tray .tray-in{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+  html body .toast{width:max-content;max-width:calc(100vw - 32px);font-size:14px}
+  .top .brand b.hide-xs{display:inline!important}
+  body:not(.tc) main{padding-top:12px}
+  .ss-t button{white-space:nowrap}
+  html body.hmp .pop{columns:2;column-gap:14px;font-size:13px;line-height:1.35}html body.hmp .pop a{padding:6px 0}
+  .top .tl.ai,.top .tl.cmpn,.top .tl.saved-n{display:none}
+  /* the search, full screen */
+  .ov:has(.phs){padding:0}
+  html body .dlg.phs{display:flex;flex-direction:column;width:100%;height:100dvh;max-height:none;overflow:hidden;border-radius:0;background:#F4F8F6;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .dlg.phs .dlg-h{flex:none;padding-top:env(safe-area-inset-top);background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .dlg.phs .dlg-b{flex:1;min-height:0;display:flex;flex-direction:column;padding:0}
+  .ss-t{flex:none;margin:4px 14px 12px;background:#E4ECE9}
+  .ss-t button{display:flex;align-items:center;justify-content:center;gap:6px}.ss-t .ms{font-size:18px}
+  .ss-p{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 14px;padding:20px 18px;border-radius:26px 26px 0 0;background:#fff;box-shadow:0 6px 24px -10px rgba(21,24,28,.22)}
+  html body .ss-p h2{margin:0 0 14px;font-size:24px;letter-spacing:-.025em}
+  .ss-p>p{margin:-6px 0 16px;font-size:14.5px;color:var(--mut)}
+  .dlg.phs .sheet-s .sq{border:1px solid #A9B3AF;box-shadow:none;border-radius:16px;background:#fff}
+  .dlg.phs .sheet-s .sq-go{display:none}
+  .ss-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+  .ss-g button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:92px;padding:10px 4px;border-radius:18px;background:#F4F8F6;font-size:13px;font-weight:550;line-height:1.2;text-align:center;color:var(--ink0)}
+  .ss-g button:active{background:#E3F3EC}.ss-g .ti{width:36px;height:36px}
+  .ss-f{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid rgba(21,24,28,.1);position:relative;z-index:1}
+  .ss-f .btn{height:50px;padding:0 26px;border-radius:14px}
+  .ss-f .linkb{color:var(--ink0);text-decoration:underline;text-underline-offset:3px;font-size:15px}
+  .dlg.phs .aiq-go{display:none}
+  .ss-x{display:grid;gap:8px;margin-top:18px}
+  .ss-x button{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 15px;border-radius:14px;background:#F4F8F6;font-size:14.5px;color:var(--ink0)}
+  .ss-x button:active{background:#E3F3EC}
+  .dlg.pacc .pm a,.dlg.pacc .pm button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:13px;width:100%;padding:14px 4px;font-size:16px;color:var(--ink0)}
+  .dlg.pacc .pm hr{border:0;border-top:1px solid rgba(21,24,28,.1);margin:6px 0}
+}
+@media (max-width:360px){.ss-t button{font-size:13px;padding:0 6px}.ss-t .ms{font-size:16px}}
+@media print{.pnav{display:none}}
 </style>
 <!--seo-->
 <meta property="og:site_name" content="BuilderPro">
@@ -2768,6 +2880,7 @@ function meta() { return S.session && S.session.user && S.session.user.user_meta
 function first() { var n = String(meta().full_name || '').trim(); return n ? n.split(/\s+/)[0] : ''; }
 function homeowner() { return meta().bp_role === 'homeowner'; }
 var narrow = function () { return window.innerWidth <= 980; };
+var phone = function () { return window.matchMedia('(max-width:640px)').matches; };
 /* (2026-12-22) laid out like the big booking sites: an AI switch on top, then a white sheet with the logo, the
    search in the middle and your account on the right, and under it a row with Compare, Filters and one-tap filters.
    The switch and the chips are for the search pages; every other page gets the sheet alone. */
@@ -2778,6 +2891,7 @@ function drawTop() {
     if (narrow()) mid = '<button type="button" class="mini" onclick="BPM.searchSheet()" aria-label="Change search"><span class="ms">search</span><b>' + esc(S.q ? title(S.q) : 'Any pro') + '</b><small>' + esc(S.near || 'Where?') + '</small></button>';
     else mid = searchBox('ts', 'hd');
     var on = aiOn();
+    if (phone()) return drawTopPhone(sl, fk);
     strip = '<div class="top-ai"><button type="button" class="tl ai ais' + (on ? ' on' : '') + '" role="switch" aria-checked="' + on + '" data-fk="ai" onclick="BPM.aiSwitch()"><span class="ms">auto_awesome</span><span class="ais-t">' + 'Describe your job and let AI match you' + '</span><span class="ais-s" aria-hidden="true"><i><span class="ms">check</span></i><em>' + (on ? 'On' : 'Off') + '</em></span></button></div>';
     if (on) { if (narrow()) { mid = ''; chips = aiBox(); } else mid = aiBox(); }
     else chips = chipRow();
@@ -2792,7 +2906,7 @@ function drawTop() {
   else right += '<button type="button" class="tr-c tr-u" onclick="BPM.auth(\'in\')" aria-label="Log in" title="Log in"><span class="ms">account_circle</span></button>';
   right += '<button type="button" class="tr-c mnb" data-fk="menu" onclick="BPM.menu(event)" aria-haspopup="menu" aria-expanded="' + !!S.menu + '" aria-label="Menu"><span class="ms">menu</span></button>';
   var brand = '<a class="brand" href="/" onclick="return BPM.home(event)" aria-label="BuilderPro home"><img src="/assets/brand/logo-mark-64.png" alt="" width="30" height="30"><b' + (mid ? ' class="hide-m"' : S.saved.length ? ' class="hide-xs"' : '') + '>Builder<i>Pro</i></b></a>';
-  document.body.classList.toggle('tc', res); document.body.classList.toggle('aq', !!(res && on));
+  document.body.classList.toggle('tc', res); document.body.classList.toggle('aq', !!(res && on)); drawNav();
   $('top').innerHTML = strip + '<div class="top-sh"><div class="page top-in">' + brand + '<div class="top-mid">' + mid + '</div><div class="top-r">' + right + '</div></div>' + chips + (S.menu ? menuHtml() : '') + '</div>';
   var q = document.querySelector('.qcs'); if (q && sl) q.scrollLeft = sl;
   if (fk) { var x = document.querySelector('.top [data-fk="' + fk + '"]'); if (x) try { x.focus({ preventScroll: true }); if (fk === 'aiq') x.setSelectionRange(x.value.length, x.value.length); } catch (e) {} }
@@ -2824,13 +2938,64 @@ function aiShow() {
   AIQ.t = setTimeout(function () { ph.classList.add('out'); AIQ.t = setTimeout(function () { AIQ.i++; aiShow(); }, 420); }, 4200);
 }
 function aiSay(t) { var e = document.querySelector('.aiq-e'); if (e) e.textContent = t; }
+/* ---------- phone (2026-12-22, owner: "this is how the phone version should work"): like the big booking
+   sites' phone page. One search pill, picture buttons for the trades, rows that swipe sideways, and a tab bar
+   at the bottom. Nothing here runs on tablets or computers. ---------- */
+function drawTopPhone(sl, fk) {
+  var A = matchOn() && S.ans.desc ? S.ans.desc : '';
+  var pill = S.home ? '<button type="button" class="mini ph-s" onclick="BPM.searchSheet()"><span class="ms">search</span><b>Start your search</b></button>'
+    : '<button type="button" class="ph-b" onclick="BPM.home()" aria-label="Back to the home page"><span class="ms">arrow_back</span></button><button type="button" class="mini" onclick="BPM.searchSheet()" aria-label="Change search"><b>' + esc(A || (S.q ? title(S.q) : 'Any pro')) + '</b><small>' + (A ? 'AI match · ' : '') + 'Near ' + esc(title(S.near || 'you')) + '</small></button><span class="ph-e" aria-hidden="true"></span>';
+  var row = S.home ? '<div class="qcs tcs" role="group" aria-label="Trades"><div class="qcs-in"><button type="button" class="tcb on" aria-pressed="true" onclick="jumpTop()">' + tIcon('all') + 'All</button>'
+    + CATS.map(function (c) { return '<button type="button" class="tcb" data-fk="tc' + esc(c[0]) + '" onclick="BPM.cat(\'' + c[0] + '\')">' + tIcon(c[0]) + esc(c[1]) + '</button>'; }).join('') + '</div></div>' : chipRow();
+  document.body.classList.add('tc'); document.body.classList.remove('aq'); document.body.classList.toggle('hmp', S.home);
+  $('top').innerHTML = '<div class="top-sh"><div class="page top-in ph">' + pill + '</div>' + row + '</div>';
+  var q = document.querySelector('.qcs'); if (q && sl) q.scrollLeft = sl;
+  if (fk) { var x = document.querySelector('.top [data-fk="' + fk + '"]'); if (x) try { x.focus({ preventScroll: true }); } catch (e) {} }
+  drawNav();
+}
+window.jumpTop = function () { window.scrollTo({ top: 0, behavior: CALM ? 'auto' : 'smooth' }); };
+/* the tab bar: Explore, Saved, Compare, Check, Log in. Pages with their own button at the bottom don't have it */
+function drawNav() {
+  var n = $('pnav'), show = !S.id && S.view !== 'match' && S.view !== 'compare';
+  document.body.classList.toggle('pn', show);
+  if (!show || !phone()) { if (n) n.hidden = true; return; }
+  if (!n) { n = document.createElement('nav'); n.id = 'pnav'; n.className = 'pnav'; n.setAttribute('aria-label', 'Main'); document.body.appendChild(n); }
+  n.hidden = false;
+  var v = S.view, t = function (on, ic, lab, js, h, c) { var a = ' class="' + (on ? 'on' : '') + '"' + (on ? ' aria-current="page"' : '') + ' onclick="' + js + '"'; var b = '<span class="ms">' + ic + '</span>' + (c ? '<i>' + c + '</i>' : '') + '<span>' + lab + '</span>'; return h ? '<a href="' + h + '"' + a + '>' + b + '</a>' : '<button type="button"' + a + '>' + b + '</button>'; };
+  n.innerHTML = t(v === 'results', 'search', 'Explore', S.home && v === 'results' ? 'jumpTop();return false' : 'return BPM.home(event)', '/')
+    + t(v === 'saved', 'favorite', 'Saved', 'BPM.saved()', '', S.saved.length)
+    + t(v === 'cmpstart', 'compare_arrows', 'Compare', 'return BPM.goCmp(event)', '/?view=compare')
+    + t(v === 'check', 'verified_user', 'Check', 'return BPM.goCheck(event)', '/check.html')
+    + t(false, 'account_circle', S.session ? 'Account' : 'Log in', S.session ? 'BPM.acct()' : "BPM.auth('in')", '');
+}
+function BPM_acct() { openDlg('Account', menuHtml().replace('class="menu"', 'class="pm"'), { cls: 'pacc', focus: '.dlg-x' }); }
+/* small pictures for the trades, drawn by us in the same style as the sign-in posters */
+var TI = {
+  all: '<path d="M5 15 16 5l11 10v12H5z" fill="#FFF1D2"/><path d="M2.6 15.6 16 3.4l13.4 12.2" fill="none" stroke="#D2603A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 27v-6.5a3.5 3.5 0 0 1 7 0V27z" fill="#16A37F"/><rect x="21.5" y="4.5" width="3.6" height="6" fill="#B9472A"/>',
+  roofing: '<path d="M7 17h18v10H7z" fill="#FFF1D2"/><path d="M2 18 9 7h14l7 11z" fill="#D2603A"/><path d="M4.6 14h22.8M7 10.4h18" stroke="#F19A6D" stroke-width="1.4"/><path d="M10 10.5v3.6M16 10.5v3.6M22 10.5v3.6M8 14v4M13 14v4M19 14v4M24 14v4" stroke="#A23C1E" stroke-width="1.1"/><rect x="13.5" y="20.5" width="5" height="6.5" rx="1" fill="#16A37F"/>',
+  plumbing: '<path d="M4 9h12a7 7 0 0 1 7 7v2h-6v-2a1.6 1.6 0 0 0-1.6-1.6H4z" fill="#A9B8B3"/><path d="M4 9h12a7 7 0 0 1 7 7" fill="none" stroke="#D9E3DF" stroke-width="1.8"/><rect x="2.6" y="7.4" width="3.4" height="9" rx="1.2" fill="#7F918B"/><rect x="15.6" y="17" width="8.8" height="3" rx="1.2" fill="#7F918B"/><path d="M11 9V5.5" stroke="#7F918B" stroke-width="2.4"/><rect x="6.6" y="3" width="8.8" height="3.2" rx="1.6" fill="#D2603A"/><path d="M20 21.6c2 2.5 2.7 3.6 2.7 4.8a2.7 2.7 0 0 1-5.4 0c0-1.200.7-2.300 2.700-4.800z" fill="#41C4B4"/>',
+  electrical: '<rect x="6" y="3" width="20" height="26" rx="3.4" fill="#DDE7E2"/><rect x="8.200" y="5.200" width="15.600" height="21.600" rx="2" fill="#F6FAF8"/><path d="M17.600 7.500 10.800 17.300h4.400l-1.400 7.400 7.400-10.600h-4.600z" fill="#F3B63A" stroke="#C98A1B" stroke-width=".9" stroke-linejoin="round"/>',
+  hvac: '<rect x="4" y="5" width="24" height="22" rx="3" fill="#C9D6D1"/><rect x="4" y="24" width="24" height="3" rx="1.500" fill="#93A49E"/><circle cx="16" cy="14.600" r="8.200" fill="#F6FAF8"/><g fill="#1F8F70"><path id="hv" d="M16 14.600c-1.600-2.700-1.500-5.400.3-6.900 2 1.500 1.700 4.600-.3 6.900z"/><path d="M16 14.600c-1.600-2.700-1.500-5.400.3-6.900 2 1.500 1.700 4.600-.3 6.900z" transform="rotate(90 16 14.600)"/><path d="M16 14.600c-1.600-2.700-1.500-5.400.3-6.900 2 1.500 1.700 4.600-.3 6.900z" transform="rotate(180 16 14.600)"/><path d="M16 14.600c-1.600-2.700-1.500-5.400.3-6.900 2 1.500 1.700 4.600-.3 6.900z" transform="rotate(270 16 14.600)"/></g><circle cx="16" cy="14.600" r="1.700" fill="#F3B63A"/>',
+  remodeling: '<rect x="3" y="14" width="26" height="3" rx="1" fill="#C98C5C"/><rect x="4.200" y="17" width="23.600" height="11" fill="#1F8F70"/><rect x="5.800" y="18.600" width="9.400" height="8" rx="1" fill="#2AA583"/><rect x="16.800" y="18.600" width="9.400" height="8" rx="1" fill="#2AA583"/><path d="M9 20.300h3M20 20.300h3" stroke="#FCE3A6" stroke-width="1.300" stroke-linecap="round"/><path d="M20 14v-3.500a2.300 2.300 0 0 1 4.600 0v1" fill="none" stroke="#8A979A" stroke-width="1.700" stroke-linecap="round"/><path d="M10 2v3" stroke="#7A5A3E" stroke-width="1.200"/><path d="M5.600 9a4.400 4.400 0 0 1 8.800 0z" fill="#F3B63A"/>',
+  painting: '<rect x="4" y="4.500" width="20" height="8" rx="2.600" fill="#F3B63A"/><path d="M6 6.800h14" stroke="#FFE1A0" stroke-width="1.600" stroke-linecap="round"/><path d="M24 8.500h4v7H16v4" fill="none" stroke="#7F918B" stroke-width="2"/><rect x="13.700" y="19" width="4.600" height="10" rx="2.200" fill="#D2603A"/>',
+  landscaping: '<path d="M8 21h16l-2.200 8H10.200z" fill="#D2603A"/><rect x="7" y="19.500" width="18" height="3.400" rx="1.200" fill="#E98C62"/><path d="M16 20C15 12 15.500 7 16 3c3 4 3 11 0 17z" fill="#1F8F70"/><path d="M16 20C11 16 7 12.500 5.500 8 11 9 15 13.500 16 20z" fill="#3FAF86"/><path d="M16 20c5-4 9-7.500 10.500-12C21 9 17 13.500 16 20z" fill="#54AD80"/>',
+  concrete: '<path d="M2 27 11 9h10l9 18z" fill="#C6CFCB"/><path d="M7.500 27 13.500 9h2.200v18zM16.500 27V9h2.100l6 18z" fill="#DDE4E1"/><path d="M5 20.600h22M8 14.600h16" stroke="#A9B5B0" stroke-width="1.200"/><path d="M4 9.500h24" stroke="#54AD80" stroke-width="3.200" stroke-linecap="round"/>',
+  flooring: '<rect x="3" y="6" width="26" height="20" rx="2" fill="#B9784B"/><path d="M4 7h11v5.400H4zM16.400 7H28v5.400H16.400zM4 13.700h6.600v5H4zM12 13.700h9.500v5H12zM22.900 13.700H28v5h-5.100zM4 20h12.600v5H4zM18 20h10v5H18z" fill="#E0A26C"/><path d="M6 9.500h5M18.500 9.500h6M14 16h5M6.500 22.500h6M20 22.500h5" stroke="#CF8A52" stroke-width="1.100" stroke-linecap="round"/>',
+  'windows and doors': '<rect x="4" y="3" width="24" height="24" rx="2.400" fill="#FFF8E8" stroke="#C98C5C" stroke-width="2"/><rect x="7" y="6" width="8" height="8" fill="#9FE0D3"/><rect x="17" y="6" width="8" height="8" fill="#BDEBE0"/><rect x="7" y="16" width="8" height="8" fill="#BDEBE0"/><rect x="17" y="16" width="8" height="8" fill="#9FE0D3"/><path d="M8.500 12 13 7.500M18.500 22l4.500-4.500" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/><rect x="2.500" y="26" width="27" height="3.200" rx="1.200" fill="#A5683F"/>',
+  solar: '<circle cx="23.500" cy="8" r="4.600" fill="#F79A3E"/><path d="M23.500 1v1.200M30.200 8H29M28.300 3.200l-.9.900" stroke="#F79A3E" stroke-width="1.500" stroke-linecap="round"/><path d="M8 11h17l4 14H3z" fill="#0F5A4C"/><path d="M9 12.500h4.300l-.7 5H7.500zM14.700 12.500h4l.9 5h-5.500zM20.200 12.500H24l1.500 5H21zM7 19h5.400l-.7 4.600H5.700zM13.800 19h6l.8 4.600h-7.500zM21.300 19H26l1.300 4.600h-5.200z" fill="#24907A"/>',
+  pool: '<rect x="3" y="9" width="26" height="18" rx="6" fill="#FFF1D2"/><rect x="5.400" y="11.400" width="21.200" height="13.200" rx="4" fill="#41C4B4"/><path d="M8.500 16.500q2-1.700 4 0t4 0M13 21q2-1.700 4 0t4 0" fill="none" stroke="#D6FBF1" stroke-width="1.500" stroke-linecap="round"/><path d="M19.500 16V6a2.300 2.300 0 0 1 4.300-1M24.500 16V8" fill="none" stroke="#8A979A" stroke-width="1.800" stroke-linecap="round"/><path d="M19.500 10h5M19.500 13h5" stroke="#8A979A" stroke-width="1.500"/>',
+  'tree service': '<path d="M14.300 18h3.400l1 11h-5.400z" fill="#8C5633"/><circle cx="10.500" cy="14" r="6.500" fill="#1F7D5E"/><circle cx="21.500" cy="14" r="6.500" fill="#2C8465"/><circle cx="16" cy="9" r="7" fill="#3FAF86"/><circle cx="13.500" cy="7.500" r="2.600" fill="#6CCBA0"/>',
+  fencing: '<path d="M2 12h28v3H2zM2 21h28v3H2z" fill="#A5683F"/><g fill="#E0A26C"><path d="M3.500 8.500 6 5.500l2.500 3V28h-5z"/><path d="M10.200 8.500l2.500-3 2.500 3V28h-5z"/><path d="M16.900 8.500l2.500-3 2.500 3V28h-5z"/><path d="M23.600 8.500l2.500-3 2.500 3V28h-5z"/></g>',
+  'general contractor': '<path d="M4.500 20a11.500 11.500 0 0 1 23 0z" fill="#F3B63A"/><path d="M13 9.200h6V20h-6z" fill="#FFD777"/><path d="M8.500 12.500V20M23.500 12.500V20" stroke="#D99A22" stroke-width="1.400"/><rect x="2.500" y="19.500" width="27" height="4" rx="2" fill="#E2A12B"/>'
+};
+function tIcon(k) { return '<svg class="ti" viewBox="0 0 32 32" aria-hidden="true">' + (TI[k] || TI.all).replace(' id="hv"', '') + '</svg>'; }
 /* one-tap filters: the same choices as the Filters sheet, so the two always agree */
 function chipRow() {
   var f = S.f || {}, y = f.yrs === true ? 10 : +f.yrs || 0;
   var c = function (k, v, lab, on) { return '<button type="button" class="qc' + (on ? ' on' : '') + '" aria-pressed="' + !!on + '" data-fk="' + k + v + '" onclick="BPM.quick(\'' + k + '\',\'' + v + '\')">' + lab + '</button>'; };
   var mem = f.bp || (S.res || []).some(function (p) { return p.kind === 'm'; });
   return '<div class="qcs" role="group" aria-label="Compare and filters"><div class="qcs-in">'
-    + '<a class="qc cmpn" href="/?view=compare" onclick="return BPM.goCmp(event)">Compare</a><span class="qd"></span>'
+    + (phone() ? '' : '<a class="qc cmpn" href="/?view=compare" onclick="return BPM.goCmp(event)">Compare</a><span class="qd"></span>')
     + fBtn(narrow() ? 'qc mini-f' : 'qc sq-f') + '<span class="qd"></span>'
     + (mem ? c('bp', '', 'Free quotes', f.bp) : '')
     + c('rt', '4.5', 'Rated 4.5+', +f.rt === 4.5) + c('wc', '', 'Workers\' comp', f.wc) + c('bond', '', 'Bonded', f.bond)
@@ -2854,7 +3019,8 @@ function menuHtml() {
     + (S.session ? '<button type="button" role="menuitem" onclick="BPM.signOut()"><span class="ms">logout</span>Log out</button>' : '<button type="button" role="menuitem" onclick="BPM.menuLogin()"><span class="ms">login</span>Log in</button>') + '</div>';
   return h;
 }
-var lastNarrow = narrow();
+var lastNarrow = narrow(), lastPhone = phone();
+window.addEventListener('resize', function () { var n = phone(); if (n === lastPhone) return; lastPhone = n; drawTop(); if (S.view === 'results' && !S.id) drawResults(); });
 window.addEventListener('resize', function () { var n = narrow(); if (n !== lastNarrow) { lastNarrow = n; drawTop(); if (S.home && !S.id && S.view === 'results') drawResults(); if (!n && S.mapOn) BPM.mapToggle(false); } });
 
 /* ---------- the search box: one line, what you need + where ---------- */
@@ -2938,6 +3104,7 @@ document.addEventListener('click', function (e) {
   if (S.menu && !e.target.closest('.menu') && !e.target.closest('.av') && !e.target.closest('.mnb')) { S.menu = false; drawTop(); }
 });
 BPM.submit = function (f) {
+  if (phone() && f.id === 'ss' && matchOn()) { S.ans = null; try { sessionStorage.removeItem('bpm_ans'); } catch (e) {} if (S.sort === 'match') S.sort = 'best'; if (S.view === 'results') S.keepRow = 1; }
   var sp = splitQuery(f.elements.q.value, f.elements.near.value.trim()), q = sp.q, near = sp.near;
   f.querySelectorAll('.sug').forEach(function (s) { s.hidden = true; });
   if (sp.lic) {   /* a license number: straight to that contractor's page */
@@ -2957,6 +3124,7 @@ BPM.submit = function (f) {
   RECENT.add(q, near);
   closeDlg(true);
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  if (S.keepRow) { S.keepRow = 0; drawTop(); if (S.res) drawResults(); }
   /* just a new place on the homepage: stay on the homepage, now near there */
   if (!q && S.home && !S.id) return go({ home: true }, true);
   go({ q: q, near: near });
@@ -2970,11 +3138,34 @@ BPM.cat = function (q) {
   if (BPL) BPL.scrollTo(0); else window.scrollTo({ top: 0, behavior: 'smooth' });
   setTimeout(function () { try { f.elements.near.focus({ preventScroll: true }); } catch (e) {} }, 300);
 };
-BPM.searchSheet = function () {
+/* phone: the search fills the screen. Two ways in: the usual two boxes with the trades as pictures, or AI */
+var SSP = 'find';
+function sheetBody() {
+  var tab = function (k, ic, lab) { return '<button type="button" role="tab" aria-selected="' + (SSP === k) + '" class="' + (SSP === k ? 'on' : '') + '" onclick="BPM.ssTab(\'' + k + '\')"><span class="ms">' + ic + '</span>' + lab + '</button>'; };
+  var h = '<div class="seg ss-t" role="tablist">' + tab('find', 'search', 'Search') + tab('ai', 'auto_awesome', 'Describe the job') + '</div>';
+  if (SSP === 'ai') return h + '<div class="ss-p"><h2>What needs doing?</h2><p>Say it like you\'d tell a friend. AI works out the right kind of pro and ranks them for your job.</p>' + aiBox()
+    + '<div class="ss-x">' + AIX.slice(0, 4).map(function (x) { return '<button type="button" onclick="BPM.aiPick(this)">' + esc(x) + '</button>'; }).join('') + '</div></div>'
+    + '<div class="ss-f"><button type="button" class="linkb" onclick="BPM.match()">Answer questions</button><button type="button" class="btn mint" onclick="BPM.aiGo($$(\'aiq\'))"' + (AIQ.busy ? ' disabled' : '') + '>' + (AIQ.busy ? 'Reading…' : 'Find my match') + '</button></div>';
+  return h + '<div class="ss-p"><h2>Who do you need?</h2><div class="sheet-s">' + searchBox('ss', 'big') + '</div><div class="ss-g">'
+    + CATS.map(function (c) { return '<button type="button" onclick="BPM.ssPick(\'' + c[0] + '\')">' + tIcon(c[0]) + '<span>' + esc(c[1]) + '</span></button>'; }).join('') + '</div></div>'
+    + '<div class="ss-f"><button type="button" class="linkb" onclick="BPM.ssClear()">Clear all</button><button type="button" class="btn mint" onclick="BPM.submit($$(\'ss\'))"><span class="ms">search</span>Search</button></div>';
+}
+window.$$ = function (id) { return $(id); };
+function sheetDraw() { var b = document.querySelector('.dlg.phs .dlg-b'); if (b) { b.innerHTML = sheetBody(); aiShow(); } return !!b; }
+BPM.ssTab = function (k) { SSP = k; sheetDraw(); };
+BPM.ssPick = function (q) { var f = $('ss'); f.elements.q.value = q; BPM.submit(f); };
+BPM.ssClear = function () { var f = $('ss'); f.elements.q.value = ''; f.elements.near.value = ''; f.elements.q.focus(); };
+BPM.aiPick = function (b) { var i = $('aiqT'); i.value = b.textContent; BPM.aiType(i); };
+BPM.aiSheet = function () { SSP = 'ai'; BPM.searchSheet(1); };
+BPM.acct = BPM_acct;
+/* a row's arrow: the whole list, in that order */
+BPM.seeAll = function (so) { S.f = so === 'bp' ? { bp: true } : {}; S.tab = so === 'bp' ? 'bp' : 'all'; S.sort = so === 'bp' ? 'best' : so; S.shown = 12; go({ q: '', near: S.near }); };
+BPM.searchSheet = function (keep) {
+  if (phone()) { if (!keep) SSP = matchOn() ? 'ai' : 'find'; AIQ.text = null; openDlg('Search', sheetBody(), { cls: 'phs', focus: '.dlg-x' }); aiShow(); return; }
   openDlg('Search', '<div class="sheet-s">' + searchBox('ss', 'big') + '<button type="button" class="btn mint wide" onclick="BPM.submit(document.getElementById(\'ss\'))">Search</button></div>');
   setTimeout(function () { var i = $('ssq'); if (i) i.focus(); }, 60);
 };
-BPM.home = function (e) { if (e && (e.metaKey || e.ctrlKey)) return true; S.menu = false; AIQ.on = false; AIQ.busy = false; AIQ.text = null; go({}); return false; };
+BPM.home = function (e) { if (e && (e.metaKey || e.ctrlKey)) return true; if (phone()) { S.f = {}; S.tab = 'all'; if (S.sort !== 'match') S.sort = 'best'; } S.menu = false; AIQ.on = false; AIQ.busy = false; AIQ.text = null; go({}); return false; };
 
 /* ---------- the homepage: the results screen, with the home bits around the list ---------- */
 var JOBS = [['roofing', 'Roof leak or repair', 'roofing'], ['plumbing', 'Leak, clog or water heater', 'water_drop'], ['hvac', 'AC or heat not working', 'mode_fan'],
@@ -4591,7 +4782,7 @@ function drawTray() {
 /* a toast sits above the compare bar when it's up, whatever height the bar has wrapped to */
 function toastUp() {
   var d = document.querySelector('.toast'), tr = $('cmpTray'); if (!d) return;
-  d.style.bottom = tr && tr.offsetHeight ? 'calc(' + (tr.offsetHeight + 26) + 'px + env(safe-area-inset-bottom))' : '';
+  d.style.bottom = tr && tr.offsetHeight ? 'calc(' + (tr.offsetHeight + (phone() ? 86 : 26)) + 'px + env(safe-area-inset-bottom))' : '';
 }
 /* ---------- the comparison report (2026-12-17, owner: "make the compare like more pages, detailed reports").
    Comparing is a report of its own with an address that can be shared: /?view=compare&ids=a,b,c, and a page
@@ -4981,7 +5172,46 @@ function resHead(all, what, n) {
     + '<div class="rbar">' + seg(all) + (S.home || matchOn() ? '' : '<button type="button" class="tab mkb" onclick="BPM.match()"><span class="ms">auto_awesome</span>Match me</button>') + '</div></div>';
 }
 BPM.lay = function (k) { if (S.lay === k) return; S.lay = k; ls.set('bpm_view', k); T('filter', { q: 'layout:' + k }); if (S.mapOn) { S.mapOn = false; document.body.classList.remove('mapon'); } S.anim = true; drawResults(); jump(0); };
+/* the phone's home page: rows to swipe. Only pros who added a photo to their account show one */
+var PROJ = [['roofs', 'Roofs', 'Leaks to new roofs', 'roofing'], ['kitchens', 'Kitchens & baths', 'Full remodels', 'remodeling'], ['gardens', 'Yards', 'Plants and irrigation', 'landscaping'], ['paint', 'Paint', 'Inside and out', 'painting'], ['solar', 'Solar', 'Panels and batteries', 'solar'], ['doors', 'Doors & windows', 'Install and replace', 'windows and doors'], ['pools', 'Pools', 'Build and repair', 'pool'], ['patios', 'Patios', 'Concrete and pavers', 'concrete'], ['tile', 'Tile & floors', 'Wood, tile, carpet', 'flooring']];
+function pcard(p, i, a, yr) {
+  var id = qid(p.id), m = p.kind === 'm', mt = miTxt(p), v = rtOf(p), own = p.rating && p.count, on = savedHas(p.id);
+  var ok = (m ? [p.verified ? 'License verified' : ''] : [p.workers ? 'Workers\' comp' : '', p.bonded ? 'Bonded' : '']).filter(Boolean);
+  return '<article class="pc" data-id="' + esc(p.id) + '" onclick="BPM.rowTap(event,\'' + id + '\')">' + (m ? ownPh(p, 'pc-p') : '')
+    + '<div class="pc-b"><div class="pc-t">' + (m ? '<span class="pc-g">Free quotes</span>' : yr && p.years ? '<span class="pc-g">' + p.years + ' years licensed</span>' : v >= 4.5 ? '<span class="pc-g">Top rated</span>' : p.years >= 20 ? '<span class="pc-g">' + p.years + ' years</span>' : '<span></span>')
+    + '<button type="button" class="pc-h' + (on ? ' on' : '') + '" onclick="BPM.save(\'' + id + '\')" aria-pressed="' + on + '" aria-label="Save ' + esc(p.name) + '"><span class="ms">favorite</span></button></div>'
+    + '<h3><button type="button" onclick="BPM.open(\'' + id + '\')">' + esc(p.name) + '</button></h3><p>' + esc(String(p.trade).split(' · ')[0]) + '</p><p>' + esc(title(p.city || '')) + (mt && !S.nearGuess ? ' · ' + mt : '') + '</p>'
+    + (v ? '<div class="pc-r"><span class="ms">star</span><b>' + v.toFixed(1) + '</b><span>' + (own ? p.count + (p.count === 1 ? ' review' : ' reviews') : 'BuilderPro rating') + '</span></div>' : p.years ? '<div class="pc-r"><b>' + p.years + '</b><span>years licensed</span></div>' : '')
+    + (ok.length ? '<ul>' + ok.map(function (c) { return '<li><span class="ms">check</span>' + c + '</li>'; }).join('') + '</ul>' : '') + '</div></article>';
+}
+function homePhone() {
+  var all = S.res || [], nr = title(S.near);
+  var sec = function (k, h, sub, go, body) { return '<section class="hs2"><div class="hs2-h"><div><h2>' + h + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' + (go ? '<button type="button" class="hs2-a" onclick="BPM.seeAll(\'' + go + '\')" aria-label="See all: ' + esc(h) + '"><span class="ms">arrow_forward</span></button>' : '') + '</div><div class="hs2-r" data-k="' + k + '">' + body + '</div></section>'; };
+  var where = '<button type="button" class="linkb" onclick="BPM.searchSheet()">' + (S.nearGuess ? 'Use your ZIP' : 'Change area') + '</button>';
+  var h = sec('proj', 'Projects for your home', '', '', PROJ.map(function (x) { return '<button type="button" class="pj" onclick="BPM.cat(\'' + x[3] + '\')"><img class="' + x[0] + '" src="/assets/app/posters/' + x[0] + '.svg" alt="" width="126" height="120" decoding="async"><b>' + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span></button>'; }).join(''));
+  if (S.err) h += '<div class="empty"><h2>Something went wrong</h2><p>' + esc(S.err) + '</p><button type="button" class="btn mint" onclick="BPM.retry()">Try again</button></div>';
+  else if (!S.res || S.busy) h += sec('wait', 'Top rated near ' + esc(nr), '', '', '<div class="pc sk"></div><div class="pc sk"></div>');
+  else if (!all.length) h += '<div class="empty"><h2>No pros found near ' + esc(nr) + '</h2><p>BuilderPro covers every licensed contractor in California. Try another ZIP code.</p>' + where + '</div>';
+  else {
+    var by = function (f, yr) { return all.slice().sort(function (a, b) { return f(b) - f(a); }).slice(0, 10).map(function (p) { return pcard(p, 0, 0, yr); }).join(''); };
+    var mem = all.filter(function (p) { return p.kind === 'm'; });
+    if (mem.length) h += sec('bp', 'Free quotes online', 'Pros on BuilderPro near ' + esc(nr), 'bp', mem.slice(0, 10).map(function (p) { return pcard(p); }).join(''));
+    h += sec('rt', 'Top rated near ' + esc(nr), 'Licenses checked · ' + where, 'rating', by(rtOf));
+    h += '<button type="button" class="ai2" onclick="BPM.aiSheet()"><span class="ms">auto_awesome</span><span><b>Not sure who you need?</b>Describe the job and AI finds a match</span><span class="ms">chevron_right</span></button>';
+    if (!S.nearGuess && all.some(function (p) { return miles(p) != null; })) h += sec('mi', 'Closest to you', '', 'near', by(function (p) { var d = miles(p); return d == null ? -9999 : -d; }));
+    if (all.some(function (p) { return p.years; })) h += sec('yr', 'Most experienced', 'Longest licensed near ' + esc(nr), 'years', by(function (p) { return p.years || 0; }, 1));
+  }
+  return '<h1 class="sr" id="heroH">Find a contractor you can trust. Every license is checked with the state.</h1><div class="hmp-in">' + h + '</div><div class="page">' + homeFoot() + '</div>';
+}
 function drawResults() {
+  if (S.home && phone()) {
+    var pos = {}; [].forEach.call(document.querySelectorAll('.hs2-r'), function (e) { pos[e.getAttribute('data-k')] = e.scrollLeft; });
+    document.title = 'BuilderPro · Find a licensed contractor near you'; S.anim = false; S.num = {};
+    if (MAP.el && MAP.el.parentNode) MAP.el.parentNode.removeChild(MAP.el);
+    $('main').innerHTML = homePhone();
+    [].forEach.call(document.querySelectorAll('.hs2-r'), function (e) { var x = pos[e.getAttribute('data-k')]; if (x) e.scrollLeft = x; });
+    drawTray(); return;
+  }
   var what = S.q ? title(S.q) : 'Contractors';
   document.title = S.home ? 'BuilderPro · Find a licensed contractor near you' : what + (S.near ? ' near ' + S.near : '') + ' · BuilderPro';
   S.num = {};
@@ -5763,6 +5993,7 @@ BPM.save = function (id) {
   toast(on ? 'Removed from saved' : 'Saved. No account needed');
   if (S.id) drawProfile();
   else if (S.view === 'saved') drawSaved();
+  else if (S.view === 'results' && S.home && phone()) [].forEach.call(document.querySelectorAll('.pc[data-id="' + id + '"] .pc-h'), function (b) { b.classList.toggle('on', !on); b.setAttribute('aria-pressed', !on); });
   else if (S.view === 'results') { var b = document.querySelector('.row[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"] .ib.sv, .row.gc[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"] .ib'); if (b) { b.classList.toggle('on', !on); b.setAttribute('aria-pressed', String(!on)); } }
   drawTop();
 };
@@ -5893,15 +6124,17 @@ BPM.aiGo = function (f) {
   var a = MS.a = { near: near, desc: d };
   if (same) { a.q = A.q; a.ai = !!A.ai; a.sum = String(A.ai || '').trim(); a.size = A.size || ''; a.when = A.when; a.want = (A.want || [])[0] || ''; return mDone(); }
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  AIQ.busy = true; drawTop();
+  AIQ.busy = true; aiDraw();
   readJob(d, function (r) {
     if (!AIQ.busy) return;   /* switched off while it was reading */
     AIQ.busy = false;
-    if (!readInto(a, r, d)) { drawTop(); return aiSay('Couldn\'t read that. Try “roof repair”.'); }
-    if (S.view !== 'results' || S.id) return drawTop();   /* went somewhere else meanwhile */
+    if (phone() && !document.querySelector('.dlg.phs')) return;   /* closed while it was reading */
+    if (!readInto(a, r, d)) { aiDraw(); return aiSay('Couldn\'t read that. Try “roof repair”.'); }
+    if (!phone() && (S.view !== 'results' || S.id)) return drawTop();   /* went somewhere else meanwhile */
     mDone();
   });
 };
+function aiDraw() { if (!phone() || !sheetDraw()) drawTop(); }
 /* the AI switch: on opens the big "describe your job" bar in place, off goes back to the normal search */
 BPM.aiSwitch = function () {
   if (!aiOn()) { AIQ.on = true; AIQ.text = null; T('filter', { q: 'ai:on' }); drawTop(); var i = $('aiqT'); if (i && !narrow()) i.focus({ preventScroll: true }); return; }
