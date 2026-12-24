@@ -39,7 +39,9 @@ html body.dl:not(#x) :is(.sol_block-top,.sol_block-bot){background-color:#fff;bo
    labels, and real screens instead of the glass cube. ===== */
 :root{--radius:16px;--app-sh:0 1px 2px rgba(31,33,37,.05),0 4px 14px rgba(31,33,37,.05);--app-sh2:0 1px 2px rgba(31,33,37,.06),0 24px 60px -28px rgba(31,33,37,.38)}
 html body.dl{background:#EEF1F6;color:#1F2125}
-html body.dl #dlRibbons{opacity:.22}
+html body.dl #dlRibbons{opacity:.62}
+html body.dl:not(#x) :is(.hero,.hero_stage,.hero_left,main){background:none}
+@media (max-width:767px){html body.dl #dlRibbons{opacity:.5}}
 html body.dl main .stack{max-width:1360px;margin-left:auto;margin-right:auto;gap:12px}
 html body.dl .section:not(.hero){padding-top:clamp(28px,4vw,56px);padding-left:20px;padding-right:20px}
 html body.dl .section[aria-label="Works with"]{padding-top:0}
@@ -118,3 +120,34 @@ html body.dl .sol_shot{object-fit:contain;object-position:center;aspect-ratio:1.
 html body.dl .sol_chip{background:#E4F6EF;color:#0B8E69;border:0;border-radius:12px}
 html body.dl:not(#x) .hero_right.is-app{container-type:normal}
 html body.dl:not(#x) :is(.sol_block-top,.sol_block-bot){overflow:visible}
+
+/* ===== Find a Pro section (2026-12-24, owner: "add more stuff about the pro listing ... more stuff about the search's") ===== */
+html body.dl:not(#x) .fp-lead{margin-top:16px;max-width:52ch;font-size:18px;line-height:1.5;color:#5B6472}
+html body.dl:not(#x) :is(.fp-a,.fp-b){padding:clamp(22px,2.6vw,40px)!important;overflow:hidden;gap:clamp(22px,2.6vw,40px)}
+html body.dl .fp-a{display:grid;grid-template-columns:minmax(300px,.62fr) 1fr;align-items:center}
+html body.dl:not(#x) .fp-t h3{font-size:clamp(23px,1.9vw,28px);font-weight:700;letter-spacing:-.03em;line-height:1.1;color:#1F2125;margin:0}
+html body.dl:not(#x) .fp-t p{margin-top:12px;font-size:16px;line-height:1.5;color:#5B6472}
+html body.dl:not(#x) .fp-t .btn{margin-top:24px}
+html body.dl:not(#x) .fp-l{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:15px}
+.fp-l li{display:grid;grid-template-columns:24px 1fr;gap:12px;font-size:16px;line-height:1.45;color:#5B6472}
+.fp-l b{font-weight:600;color:#1F2125}
+.fp-l svg{width:24px;height:24px;padding:5px;border-radius:50%;background:#D5F4E9;fill:none;stroke:#087355;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fp-win{margin:0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(31,33,37,.08),var(--app-sh2)}
+.fp-win img,.fp-ph img{display:block;width:100%;height:auto}
+.fp-2{display:grid;grid-template-columns:1.32fr 1fr;gap:12px}
+html body.dl .fp-b{display:grid;grid-template-columns:1fr minmax(0,270px);align-items:center}
+html body.dl .fp-b.is-f{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between}
+.fp-ph{border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(31,33,37,.09),var(--app-sh2)}
+.fp-ph.is-w{border-radius:20px;width:100%;max-width:420px;margin:0 auto}
+html body.dl:not(#x) .fp-cta{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:20px;padding:24px clamp(22px,2.6vw,40px)!important}
+.fp-cta b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;color:#1F2125}.fp-cta span{font-size:16px;color:#5B6472}.fp-cta .btn span{color:inherit}
+.fp-cta .btn{flex:none}
+@media (max-width:991px){html body.dl .fp-a,.fp-2{grid-template-columns:1fr}html body.dl .fp-b.is-f .fp-ph{max-width:460px}}
+@media (max-width:640px){html body.dl .fp-b{grid-template-columns:1fr}.fp-b:not(.is-f) .fp-ph{width:min(290px,86%);margin:0 auto}html body.dl:not(#x) .fp-cta{flex-direction:column;align-items:stretch}.fp-cta .btn{width:100%}html body.dl:not(#x) .fp-lead{font-size:16.5px}}
+/* the calculators panel: same chip, labels and note card as the rest of the page */
+html body.dl:not(#x) .calc_title .pill{align-self:flex-start}
+html body.dl:not(#x) .calc_title{gap:14px}
+html body.dl:not(#x) .calc_k{letter-spacing:-.005em;text-transform:none;font-size:14px;color:#5B6472}
+html body.dl:not(#x) .calc_card.calc_note{flex:none;background:#E4F6EF!important;color:#1F2125;box-shadow:none!important}
+html body.dl:not(#x) .calc_card.calc_note p{color:#1F2125!important}
+html body.dl:not(#x) .calc_card.calc_note .btn.btn{background:#16C79A!important;color:#1F2125!important;border-color:transparent}

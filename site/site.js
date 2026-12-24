@@ -176,7 +176,7 @@
     /* after the page has shown (and the browser is idle), so the 3D code never
        holds up the first paint */
     var go = function () {
-      import('./hero3d.js?v=20261224-20261224h').then(function (m) { heroApi = m.mount(canvas); if (!heroApi) right.classList.add('nogl'); })
+      import('./hero3d.js?v=20261224-20261224i').then(function (m) { heroApi = m.mount(canvas); if (!heroApi) right.classList.add('nogl'); })
         .catch(function () { right.classList.add('nogl'); });
     };
     var later = function () { window.requestIdleCallback ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 300); };
@@ -553,8 +553,8 @@
    the other pages' (site/silk.js, after the reference reel): one ribbon of
    fine threads pinched to a bright waist, rolling slowly. Drawn in a
    background thread, so it never takes a frame from the page. Fixed canvas
-   behind every card (#dlRibbons, z-index -1). Held still while the hero
-   covers it (the cube video has the screen then) or the app is open.
+   behind every card (#dlRibbons, z-index -1), the first section included.
+   Held still while the app is open.
    ========================================================================= */
 (function () {
   'use strict';
@@ -564,11 +564,10 @@
     if (!s) return;
     s.canvas.id = 'dlRibbons';
     var appOpen = function () { var a = document.getElementById('bpx'); return !!(a && a.classList.contains('open')); };
-    var heroCovers = function () { return !!document.querySelector('.hero_stage') && (window.scrollY || 0) < window.innerHeight * 0.35; };
-    var sync = function () { s.scroll(window.scrollY || 0); s.active(!appOpen() && !heroCovers()); };
+    var sync = function () { s.scroll(window.scrollY || 0); s.active(!appOpen()); };
     window.addEventListener('scroll', sync, { passive: true });
     setInterval(sync, 1000); sync();
   }
   if (window.bpSilk) go();
-  else { var sc = document.createElement('script'); sc.src = '/site/silk.js?v=20261224b'; sc.onload = go; document.head.appendChild(sc); }
+  else { var sc = document.createElement('script'); sc.src = '/site/silk.js?v=20261224i'; sc.onload = go; document.head.appendChild(sc); }
 })();

@@ -6592,7 +6592,7 @@ if (sb) sb.auth.onAuthStateChange(function (ev, s) { if (ev === 'SIGNED_OUT') { 
   function load() {
     if (srch() || asked) return; asked = true;
     if (window.bpSilk) return go();
-    var sc = document.createElement('script'); sc.src = '/site/silk.js?v=20261224b'; sc.async = true; sc.onload = go; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = '/site/silk.js?v=20261224i'; sc.async = true; sc.onload = go; document.head.appendChild(sc);
   }
   new MutationObserver(function () { if (S0) S0.active(!srch()); else if (document.readyState === 'complete') load(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   if (document.readyState === 'complete') setTimeout(load, 200); else window.addEventListener('load', function () { setTimeout(load, 200); });

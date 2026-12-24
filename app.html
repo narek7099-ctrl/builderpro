@@ -141,9 +141,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261224-20261224h">
-<link rel="stylesheet" href="site/present.css?v=20261224-20261224h">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261224-20261224h"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261224-20261224i">
+<link rel="stylesheet" href="site/present.css?v=20261224-20261224i">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261224-20261224i"}}</script>
 
 
 <style id="bpi-icons">
@@ -544,6 +544,7 @@ if(document.documentElement.classList.contains('bp-intro')) setTimeout(bpIntroDo
         <button type="button" class="pnav_link" aria-expanded="false" aria-haspopup="true">Product<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
         <div class="pnav_panel" role="menu">
           <a href="#simple" role="menuitem" data-sec="simple"><b>Why BuilderPro</b><small>Built to win the job, then run it</small></a>
+          <a href="#findpro" role="menuitem" data-sec="findpro"><b>Your listing</b><small>How homeowners find you</small></a>
           <a href="#how" role="menuitem" data-sec="how"><b>How it works</b><small>From first call to final payment</small></a>
           <a href="#trades" role="menuitem" data-sec="trades"><b>Every trade</b><small>Roofing, HVAC, remodeling and more</small></a>
           <a href="/compare.html" role="menuitem"><b>Compare</b><small>vs Jobber, Housecall Pro, ServiceTitan</small></a>
@@ -577,6 +578,7 @@ if(document.documentElement.classList.contains('bp-intro')) setTimeout(bpIntroDo
   <div class="pnav_sheet_body">
     <span class="pnav_k">Product</span>
     <a href="#simple" data-sec="simple">Why BuilderPro</a>
+    <a href="#findpro" data-sec="findpro">Your listing on Find a Pro</a>
     <a href="#how" data-sec="how">How it works</a>
     <a href="#trades" data-sec="trades">Every trade</a>
     <a href="#pricing" data-sec="pricing">Pricing</a>
@@ -774,6 +776,67 @@ if(document.documentElement.classList.contains('bp-intro')) setTimeout(bpIntroDo
       <figure class="card ap-c"><figcaption><b>Give them their own page</b><span>Progress, payments, photos and messages in one link.</span></figcaption><div class="ap-s"><img src="assets/site/app/customer.webp?v=2" width="780" height="1696" alt="The customer's page: contract, paid, balance and progress" loading="lazy" decoding="async"></div></figure>
     </div>
     <p class="ap-note">Screens from the app, shown with sample data.</p>
+  </div>
+</section>
+
+<!-- ===================== 1c. FIND A PRO ===================================
+  How homeowners search (site/market.html), what the listing shows, and where a quote
+  request goes. Real screens of the search with sample businesses (2026-12-24).        -->
+<section class="section" id="findpro" data-pill-parent>
+  <div class="stack">
+    <div class="card sec-head-card">
+      <div class="pill"><span class="pill_icon"><span class="pill_dash"></span></span><span class="b-s">Your listing on Find a Pro</span></div>
+      <h2 class="h-m" data-split="heading">Homeowners search.<br><span class="accent">You show up.</span></h2>
+      <p class="fp-lead">Find a Pro is BuilderPro's free contractor search for homeowners. Your listing comes with every plan, the free one too.</p>
+    </div>
+
+    <div class="card fp-a">
+      <div class="fp-t">
+        <h3>How they search</h3>
+        <ul class="fp-l">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>By trade, job or company name.</b> They type what they need and a ZIP code, and suggestions come up as they type.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>On a map.</b> Pros near them sit on the map with their BuilderPro rating, next to the list.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>In their own words.</b> They describe the job and AI finds the right kind of pro for it.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Side by side.</b> They save the pros they like and compare them before they call.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>BuilderPro members first.</b> You come up above contractors who have not joined yet.</span></li>
+        </ul>
+        <a class="btn is-outline" href="/">Try the search</a>
+      </div>
+      <figure class="fp-win"><div class="ha-bar" aria-hidden="true"><i></i><i></i><i></i><span>Find a Pro</span></div>
+        <img src="assets/site/find-search.webp?v=1" width="2000" height="1429" alt="Search results for roofing near 91506: a BuilderPro member first with a Get a quote button, licensed roofers below, and a map with their ratings" loading="lazy" decoding="async"></figure>
+    </div>
+
+    <div class="fp-2">
+      <div class="card fp-b">
+        <div class="fp-t">
+          <h3>What your listing shows</h3>
+          <ul class="fp-l">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Your work.</b> Up to 10 photos, your services and a few words about you.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>License verified.</b> Shown once your California license matches the state's record.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Your reviews.</b> From your BuilderPro customers, plus Yelp if you link it.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Ways to reach you.</b> Get a quote, call and your website.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Your price calculator.</b> On Enterprise or with the calculators add-on, so they can price the job right there.</span></li>
+          </ul>
+        </div>
+        <div class="fp-ph"><img src="assets/site/find-listing.webp?v=1" width="780" height="1696" alt="A roofer's listing on a phone: rating, request a quote, call, photos, about and services" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="card fp-b is-f">
+        <div class="fp-t">
+          <h3>What they filter by</h3>
+          <p>Fill in your listing and connect your license, and you stay in the results when they narrow it down.</p>
+        </div>
+        <div class="fp-ph is-w"><img src="assets/site/find-filters.webp?v=1" width="1097" height="1409" alt="The filters: trade, type of pro, sort by, BuilderPro rating and years licensed" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+
+    <div class="sg-3 fp-3">
+      <div class="card sg-p"><span class="sg-n">01</span><b>They ask you for a quote</b><p>Name, phone, the job and the details. No account needed, so it takes them about a minute.</p></div>
+      <div class="card sg-p"><span class="sg-n">02</span><b>It goes straight to you</b><p>The request lands in your Contacts as a new lead, with an alert on your phone. We don't sell it, and there is no fee per lead. They can choose to ask up to two more pros as well.</p></div>
+      <div class="card sg-p"><span class="sg-n">03</span><b>You see what it brings</b><p>Your last 30 days: how often you came up in searches, how many opened your listing, tapped your number or asked for a quote.</p></div>
+    </div>
+
+    <div class="card fp-cta"><div><b>Get listed free</b><span>No card needed. Add your business, your services and a few photos.</span></div><a class="btn is-blue" href="signup.html">Get your free listing <span aria-hidden="true">&rarr;</span></a></div>
+    <p class="ap-note">Screens from Find a Pro, shown with sample businesses.</p>
   </div>
 </section>
 
@@ -1483,6 +1546,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;margin-top:20px;}
       <div class="qa"><button class="qa-q" type="button">Is there a contract or can I cancel anytime?<span class="pm"></span></button><div class="qa-a"><p>No long-term contracts. Cancel anytime. We earn your business every month by keeping your jobs, your money and your customers in order, not by locking you in.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">How does the 14-day trial work?<span class="pm"></span></button><div class="qa-a"><p>Sign up, then add a card with Stripe. You are not charged today. You get the full system for 14 days, with real calls and real jobs. Cancel any time before the trial ends and you pay nothing; otherwise your plan starts on day 15.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">Is there a free plan?<span class="pm"></span></button><div class="qa-a"><p>Yes. The Free plan lists your business on Find a Pro, BuilderPro's contractor directory, and gives you 30 contacts, 3 active jobs at a time, a calendar, estimates and invoices, with no card and no time limit. Lisa, texting and the AI tools come with the paid plans, which start at $49 a month.</p></div></div>
+      <div class="qa"><button class="qa-q" type="button">How do homeowners find me on Find a Pro?<span class="pm"></span></button><div class="qa-a"><p>They search by trade, job or company name with a ZIP code, then narrow it by rating, years licensed, workers' comp, bond or distance. Your listing shows in the list and on the map. Photos, at least three services and your service area help you come up in more searches.</p></div></div>
+      <div class="qa"><button class="qa-q" type="button">Do I pay for leads from Find a Pro?<span class="pm"></span></button><div class="qa-a"><p>No. There is no fee per lead and nothing is taken from the job. A quote request goes straight to your Contacts. The homeowner can choose to send it to up to two more pros nearby.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">Is there a setup fee?<span class="pm"></span></button><div class="qa-a"><p>No. There is no setup fee and no contract. Your business phone number, the carrier registration for texting, training Lisa on your business and importing your customers are all part of your plan.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">Do I need to be tech-savvy to use this?<span class="pm"></span></button><div class="qa-a"><p>No. We set everything up and keep it running. You get one dashboard where you see your calls, jobs, invoices and profit, and the Lisa tab where you can change what she says. Nothing technical to touch.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">What are the calculators?<span class="pm"></span></button><div class="qa-a"><p>A calculator you embed on your website that lets a customer price a job in under a minute, whether that is a roof measured from satellite imagery, an HVAC tune-up or a pool build. Before showing the number it captures their name, phone and email, and the lead lands in your portal with Lisa following up.</p></div></div>
@@ -3601,7 +3666,7 @@ function bpCalcSave(){
    feel and images), the real public page on the right, updated as you type.
    The theme is a small JSON per owner and kind in embed_themes; the public
    pages read it anonymously and also accept a live postMessage preview. ===== */
-var BP_FONTS=['Geist','Inter','Plus Jakarta Sans','Manrope','DM Sans','Space Grotesk','Lato','Roboto','Nunito','Poppins','Montserrat','Playfair Display'];
+var BP_FONTS=['Inter Tight','Geist','Inter','Plus Jakarta Sans','Manrope','DM Sans','Space Grotesk','Lato','Roboto','Nunito','Poppins','Montserrat','Playfair Display'];
 var BP_THEME_DEF={primary:'',bg:'',card:'',text:'',font:'',radius:'',logo:'',hero:'',hideBrand:false,logoSize:44};
 var _bpCust={kind:'calc',theme:{},saved:{},uid:'',device:'desktop',dirty:false,msg:''};
 window.bpCustomize=function(kind){ _bpCust.kind='calc'; _bpCust.dirty=false; _bpCust.msg=''; bpNav('customize'); };
@@ -3616,14 +3681,14 @@ function bpCustomizeView(){
   var img=function(key,label,hint){ return '<div class="cz-field"><label>'+label+'<small>'+hint+'</small></label><div class="cz-img"><div class="cz-img-p" id="cz-img-'+key+'">'+(t[key]?'<img src="'+bpEsc(t[key])+'" alt="">':'<span class=ms>image</span>')+'</div><div class="cz-img-c"><input type="text" data-th="'+key+'" placeholder="https://… image link" value="'+(String(t[key]||'').slice(0,5)==='data:'?'':bpEsc(t[key]||''))+'"><div style="display:flex;gap:6px;flex-wrap:wrap"><label class="bpx-rowbtn" style="margin:0;cursor:pointer"><span class=ms>upload</span> Upload<input type="file" accept="image/*" data-up="'+key+'" hidden></label><button type="button" class="bpx-rowbtn" data-clear="'+key+'">Remove</button></div></div></div></div>'; };
   var look='<details class="cz-sec" open><summary><span class="cz-sec-t">Look &amp; feel</span><span class="cz-sec-s">Colors, font and corners</span><span class=ms>expand_more</span></summary><div class="cz-sec-b">'
     +'<div class="cz-grid">'+color('primary','Main color','Buttons, highlights, the selected day')+color('bg','Page background','Behind the '+(isCalc?'calculator':'booking card'))+color('card','Card color','The '+(isCalc?'calculator':'card')+' itself')+color('text','Text color','Headings and body text')+'</div>'
-    +'<div class="cz-grid"><div class="cz-field"><label>Font</label><select data-th="font"><option value="">Default ('+(isCalc?'Inter':'Geist')+')</option>'+BP_FONTS.map(function(f){return '<option'+(t.font===f?' selected':'')+' style="font-family:\''+f+'\'">'+f+'</option>';}).join('')+'</select></div>'
+    +'<div class="cz-grid"><div class="cz-field"><label>Font</label><select data-th="font"><option value="">Default ('+(isCalc?'Inter Tight':'Geist')+')</option>'+BP_FONTS.map(function(f){return '<option'+(t.font===f?' selected':'')+' style="font-family:\''+f+'\'">'+f+'</option>';}).join('')+'</select></div>'
     +'<div class="cz-field"><label>Corners<small>0 is square, 24 is very round</small></label><div class="cz-range"><input type="range" min="0" max="24" step="1" data-th="radius" value="'+(t.radius===''||t.radius==null?(isCalc?12:18):t.radius)+'"><span id="cz-radius-v">'+(t.radius===''||t.radius==null?'Default':t.radius+'px')+'</span></div></div></div>'
     +'<label class="cz-check"><input type="checkbox" data-th="hideBrand"'+(t.hideBrand?' checked':'')+'> Hide the small “'+(isCalc?'BuilderPro':'Scheduling by BuilderPro')+'” line</label>'
     +'</div></details>';
   var images='<details class="cz-sec"><summary><span class="cz-sec-t">Images</span><span class="cz-sec-s">Your logo and a header photo</span><span class=ms>expand_more</span></summary><div class="cz-sec-b">'
     +img('logo','Logo','Sits in the top-right corner of your header photo. Use a PNG with a transparent background (no white box) so it sits cleanly on the photo.')+'<div id="cz-logo-chk" class="bpx-mut" style="font-size:12px;margin:-4px 0 10px"></div>'
     +'<div class="cz-field" style="max-width:260px"><label>Logo size</label><div class="cz-range"><input type="range" min="24" max="96" step="2" data-th="logoSize" value="'+(t.logoSize||44)+'"><span id="cz-logo-v">'+(t.logoSize||44)+'px</span></div></div>'
-    +img('hero','Header photo','A finished roof, your crew, your truck. Sits '+(isCalc?'above the calculator':'at the top of the side panel')+' under a soft navy tint.')
+    +img('hero','Header photo','A finished roof, your crew, your truck. Sits '+(isCalc?'above the calculator':'at the top of the side panel')+' under a soft dark tint.')
     +'</div></details>';
   var book=isCalc?'<details class="cz-sec"><summary><span class="cz-sec-t">Financing</span><span class="cz-sec-s">Show a monthly payment under the price</span><span class=ms>expand_more</span></summary><div class="cz-sec-b">'
     +'<label class="cz-check"><input type="checkbox" id="bpFinOn" onchange="bpFinNote()"> Show “from about $X/month” on the estimate and each option</label>'
@@ -15914,11 +15979,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261208c1"></script>
 <script src="portal/website.js?v=20261208c1"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261224-20261224h"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261224-20261224h"></script>
-<script src="site/vendor/SplitText.min.js?v=20261224-20261224h"></script>
-<script src="site/site.js?v=20261224-20261224h"></script>
-<script src="site/present.js?v=20261224-20261224h"></script>
+<script src="site/vendor/gsap.min.js?v=20261224-20261224i"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261224-20261224i"></script>
+<script src="site/vendor/SplitText.min.js?v=20261224-20261224i"></script>
+<script src="site/site.js?v=20261224-20261224i"></script>
+<script src="site/present.js?v=20261224-20261224i"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261208c1"></script>
