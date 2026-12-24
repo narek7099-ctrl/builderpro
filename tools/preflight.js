@@ -123,7 +123,7 @@ function internal() {
   if ((process.env.GITHUB_REF_NAME || '') !== 'main' && !process.env.PUBLIC_CHECK) return;
   console.log('4. No internal notes on the public site');
   const l = require('child_process').execSync('git ls-files', { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 }).split('\n')
-    .filter((f) => /^docs\/|\.md$|^skills-lock\.json$/.test(f) && !/^\.(claude|agents)\/skills\/|CREDITS\.md$/.test(f));
+    .filter((f) => /^(docs|supabase|workers|embed-src|tools)\/|\.md$|^skills-lock\.json$/.test(f) && !/^\.(claude|agents)\/skills\/|CREDITS\.md$|^tools\/(preflight|site-check)\.js$|^tools\/hide-internal\.sh$/.test(f));
   if (l.length) fail(`${l.length} internal file(s) would be public: ${l.slice(0, 5).join(', ')}. Run tools/hide-internal.sh`); else ok('none');
 }
 
