@@ -176,7 +176,7 @@
     /* after the page has shown (and the browser is idle), so the 3D code never
        holds up the first paint */
     var go = function () {
-      import('./hero3d.js?v=20261224-20261224i').then(function (m) { heroApi = m.mount(canvas); if (!heroApi) right.classList.add('nogl'); })
+      import('./hero3d.js?v=20261224-20261224j').then(function (m) { heroApi = m.mount(canvas); if (!heroApi) right.classList.add('nogl'); })
         .catch(function () { right.classList.add('nogl'); });
     };
     var later = function () { window.requestIdleCallback ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 300); };
@@ -569,5 +569,45 @@
     setInterval(sync, 1000); sync();
   }
   if (window.bpSilk) go();
-  else { var sc = document.createElement('script'); sc.src = '/site/silk.js?v=20261224i'; sc.onload = go; document.head.appendChild(sc); }
+  else { var sc = document.createElement('script'); sc.src = '/site/silk.js?v=20261224j'; sc.onload = go; document.head.appendChild(sc); }
+})();
+
+/* =========================================================================
+   Find a Pro demo (#fdDemo): four moments of one search, played in order while
+   the section is on screen. Tapping a step shows it and stops the autoplay;
+   with reduced motion nothing plays by itself.
+   ========================================================================= */
+(function () {
+  'use strict';
+  function init() {
+    var root = document.getElementById('fdDemo');
+    if (!root || !('IntersectionObserver' in window)) return;
+    var MS = [6500, 6000, 6000, 6500], steps = [].slice.call(root.querySelectorAll('.fd-step')), scenes = [].slice.call(root.querySelectorAll('.fd-s'));
+    var type = root.querySelector('.fd-type'), word = type.getAttribute('data-text');
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var at = 0, timer = 0, typer = 0, seen = false, held = still;
+    function write() {
+      clearInterval(typer); var n = 0; type.textContent = ''; type.classList.add('is-typing');
+      typer = setInterval(function () { type.textContent = word.slice(0, ++n); if (n >= word.length) { clearInterval(typer); setTimeout(function () { type.classList.remove('is-typing'); }, 900); } }, 105);
+    }
+    function show(i) {
+      at = i;
+      steps.forEach(function (b, k) { b.classList.toggle('is-on', k === i); b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      scenes.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
+      root.style.setProperty('--fd-ms', MS[i] + 'ms');
+      clearInterval(typer); type.textContent = word; type.classList.remove('is-typing');
+      if (i === 0 && !still && seen) write();
+      clearTimeout(timer);
+      if (!held && seen) timer = setTimeout(function () { show((at + 1) % steps.length); }, MS[i]);
+    }
+    steps.forEach(function (b, i) { b.addEventListener('click', function () { held = true; root.classList.remove('is-play'); void root.offsetWidth; if (!still) root.classList.add('is-play'); root.style.setProperty('--fd-ms', '1ms'); show(i); root.style.setProperty('--fd-ms', '1ms'); }); });
+    new IntersectionObserver(function (es) {
+      var on = es[es.length - 1].isIntersecting;
+      if (on === seen) return; seen = on;
+      if (held) return;
+      root.classList.toggle('is-play', on);
+      if (on) show(at); else { clearTimeout(timer); clearInterval(typer); type.textContent = word; type.classList.remove('is-typing'); }
+    }, { threshold: 0.35 }).observe(root.querySelector('.fd-stage'));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
