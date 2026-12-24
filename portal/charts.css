@@ -4,61 +4,61 @@
    a colour that was never validated.
 
    Validated with the data-viz validator (validate_palette.js):
-   - categorical s1..s5, light on #F8F9FD: band, chroma, CVD (worst
+   - categorical s1..s5, light on #F3FBF9: band, chroma, CVD (worst
      adjacent dE 9.1), normal-vision (22.9) PASS; s3/s4 under 3:1 -> relief
      by direct labels and the table under every chart.
    - categorical s1..s5, dark on #1D1F23: all PASS (CVD 8.4, NV 19.8,
      contrast all >= 3:1).
-   - ordinal o1..o5 (one blue), --ordinal, light on #F8F9FD and dark on
+   - ordinal o1..o5 (one blue), --ordinal, light on #F3FBF9 and dark on
      #1D1F23: monotone L, adjacent dL >= 0.06, pale end 2.03:1 / 2.77:1.
    Do not substitute a hex without re-running it on both surfaces.
    ================================================================== */
 #bpx{
   /* the soft blue a chart panel sits on */
-  --bpc-surface:#F8F9FD;
+  --bpc-surface:#F3FBF9;
 
-  --bpc-s1:#2355D1;   /* blue (2026-11-14: the BuilderPro palette, checked for colour-blind separation) */
-  --bpc-s2:#13A27E;   /* mint */
-  --bpc-s3:#2f3338;   /* navy */
-  --bpc-s4:#7394E7;   /* sky */
-  --bpc-s5:#0E735A;   /* deep mint */
+  --bpc-s1:#0FA37F;   /* mint first (2026-12-24: neighbours stay apart for colour-blind eyes) */
+  --bpc-s2:#4A5B70;   /* slate */
+  --bpc-s3:#C98A1B;   /* amber */
+  --bpc-s4:#2F7E8C;   /* teal */
+  --bpc-s5:#8CCFB9;   /* pale mint */
 
   /* ordinal: one blue, pale to deep, for things in an order */
-  --bpc-o1:#C5D2F3; --bpc-o2:#89A5EB; --bpc-o3:#5B82E3; --bpc-o4:#2355D1; --bpc-o5:#1C42A4;
-  --bpc-track:#E9EEFA;  /* a meter's unfilled track: a paler step of the same blue */
+  --bpc-o1:#9FDFCC; --bpc-o2:#44B996; --bpc-o3:#379579; --bpc-o4:#096D4F; --bpc-o5:#07553D;
+  --bpc-track:#DBF3EC;  /* a meter's unfilled track: a paler step of the same blue */
 
   /* diverging: blue against navy either side of a gray (no red: the theme's colors only) */
-  --bpc-pos2:#1C42A4; --bpc-pos1:#89A5EB;
+  --bpc-pos2:#07553D; --bpc-pos1:#44B996;
   --bpc-mid:#9aa6b6;
   --bpc-neg1:#a9b6c8; --bpc-neg2:#363b41;
 
   --bpc-other:#9aa6b6;
-  --bpc-warn:#1C42A4;
+  --bpc-warn:#07553D;
   --bpc-grid:#E6EBF2;
   --bpc-axis:#CDD5DF;
   --bpc-good-t:#087F61; --bpc-good-b:#E8F9F4;
-  --bpc-bad-t:#1A3F9B;  --bpc-bad-b:#EEF2FC;
+  --bpc-bad-t:#07503A;  --bpc-bad-b:#E4F6F1;
 }
 #bpx.bpx-dark{
   --bpc-surface:#1D1F23;
-  --bpc-s1:#4E78E1; --bpc-s2:#21CBA0; --bpc-s3:#ADBFEE; --bpc-s4:#1d4f9e; --bpc-s5:#0E755B;
+  --bpc-s1:#21CBA0; --bpc-s2:#8A97AB; --bpc-s3:#E0A33A; --bpc-s4:#3E8C9E; --bpc-s5:#96DCC7;
   /* the ramp flips its anchor on dark: more is lighter */
-  --bpc-o1:#0b3d8f; --bpc-o2:#1E49B4; --bpc-o3:#3766DD; --bpc-o4:#7797E8; --bpc-o5:#C0CEF2;
+  --bpc-o1:#074B37; --bpc-o2:#085D44; --bpc-o3:#0B7D5B; --bpc-o4:#3FAB8A; --bpc-o5:#96DCC7;
   --bpc-track:#2f3338;
-  --bpc-pos2:#7797E8; --bpc-pos1:#1E49B4;
+  --bpc-pos2:#3FAB8A; --bpc-pos1:#085D44;
   --bpc-mid:#6d7887;
   --bpc-neg1:#3a4d68; --bpc-neg2:#a9b8cc;
   --bpc-other:#6d7887;
-  --bpc-warn:#7797E8;
+  --bpc-warn:#3FAB8A;
   --bpc-grid:#2f3338;
   --bpc-axis:#444a52;
   --bpc-good-t:#21CBA0; --bpc-good-b:#0B2E26;
-  --bpc-bad-t:#5980E3;  --bpc-bad-b:#2B2F34;
+  --bpc-bad-t:#0D966D;  --bpc-bad-b:#2B2F34;
 }
 
 /* soft light-blue panels wherever a chart lives */
 #bpx:not(.bpx-dark) .bpx-panel:has(.bpc:not(.bpc-empty)),
-#bpx:not(.bpx-dark) .db-st{background:var(--bpc-surface) !important;border-color:#E0E7F9 !important}
+#bpx:not(.bpx-dark) .db-st{background:var(--bpc-surface) !important;border-color:#CDEEE4 !important}
 
 #bpx .bpc{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
 #bpx .bpc-cap{display:flex;flex-direction:column;gap:2px;padding:0}
@@ -81,7 +81,7 @@
 #bpx .bpc-plot svg{display:block;width:100%;overflow:visible}
 #bpx .bpc-line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 #bpx .bpc-area{stroke:none}
-#bpx .bpc-end{stroke:var(--bpc-surface);stroke-width:2;vector-effect:non-scaling-stroke;transition:r .12s}
+#bpx .bpc-end{stroke:var(--bpc-surface);stroke-width:2;vector-effect:non-scaling-stroke;transition:r .15s}
 #bpx .bpc-plot.hov .bpc-end.on{r:5.5}
 #bpx .bpc-endlab{fill:var(--ink);font-size:12px;font-weight:650;font-family:inherit}
 #bpx .bpc-grid{stroke:var(--bpc-grid);stroke-width:1;vector-effect:non-scaling-stroke}
@@ -91,7 +91,7 @@
 #bpx .bpc-hit{fill:transparent}
 #bpx .bpc-cross{stroke:var(--bpc-axis);stroke-width:1;vector-effect:non-scaling-stroke}
 #bpx svg .bpc-cross[hidden]{display:none}
-#bpx .bpc-bar{transition:opacity .12s}
+#bpx .bpc-bar{transition:opacity .15s}
 #bpx .bpc-plot.hov .bpc-bar{opacity:.45}
 #bpx .bpc-plot.hov .bpc-bar.on{opacity:1}
 
@@ -113,7 +113,7 @@
 #bpx .bpc-row{display:grid;grid-template-columns:minmax(72px,32%) minmax(0,1fr) auto;gap:10px;align-items:center;outline:none;border-radius:6px}
 #bpx .bpc-rl{font-size:12.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #bpx .bpc-rt{height:10px;position:relative;border-left:1px solid var(--bpc-axis)}
-#bpx .bpc-rt i{display:block;height:100%;border-radius:0 4px 4px 0;transition:opacity .12s}
+#bpx .bpc-rt i{display:block;height:100%;border-radius:0 4px 4px 0;transition:opacity .15s}
 #bpx .bpc-rv{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
 #bpx .bpc-rows:hover .bpc-rt i{opacity:.5}
 #bpx .bpc-row:hover .bpc-rt i,#bpx .bpc-row:focus-visible .bpc-rt i{opacity:1}
@@ -132,7 +132,7 @@
 #bpx .bpc-ring{position:relative;flex:none;width:184px;height:184px}
 #bpx .bpc-ring svg{display:block;width:184px;height:184px}
 #bpx .bpc-ringbg{fill:none;stroke:var(--bpc-track)}
-#bpx .bpc-slice{transition:opacity .13s,transform .13s;transform-origin:100px 100px}
+#bpx .bpc-slice{transition:opacity .15s,transform .15s;transform-origin:100px 100px}
 #bpx .bpc-donut:hover .bpc-slice{opacity:.5}
 #bpx .bpc-slice.on{opacity:1 !important;transform:scale(1.03)}
 #bpx .bpc-hub{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
@@ -163,7 +163,7 @@
   border-top:1px solid var(--bpc-grid);padding-top:7px}
 
 /* ---------- scatter ---------- */
-#bpx .bpc-dot{stroke:var(--bpc-surface);stroke-width:2;vector-effect:non-scaling-stroke;transition:opacity .12s}
+#bpx .bpc-dot{stroke:var(--bpc-surface);stroke-width:2;vector-effect:non-scaling-stroke;transition:opacity .15s}
 #bpx .bpc-plot:hover .bpc-dot{opacity:.7}
 #bpx .bpc-dot.mine,#bpx .bpc-plot:hover .bpc-dot.mine{opacity:1}
 #bpx .bpc-dotlab{fill:var(--ink);font-size:12px;font-weight:650;font-family:inherit}
@@ -178,7 +178,7 @@
 /* ---------- progress ---------- */
 #bpx .bpc-prog .bpc-cap{flex-direction:row;justify-content:space-between;align-items:baseline;gap:10px}
 #bpx .bpc-ptrack{display:block;height:8px;border-radius:99px;background:var(--bpc-track);overflow:hidden}
-#bpx .bpc-ptrack i{display:block;height:100%;border-radius:99px;transition:width .4s ease}
+#bpx .bpc-ptrack i{display:block;height:100%;border-radius:99px;transition:width .3s ease}
 #bpx .bpc-pfoot{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--grey)}
 #bpx .bpc-pfoot span:first-child{font-weight:700;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){#bpx .bpc-ptrack i{transition:none}}

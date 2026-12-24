@@ -10,7 +10,7 @@
 @top .shs-t { all: unset; box-sizing: border-box !important; cursor: pointer !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 6px !important; min-height: 76px !important; padding: 10px 6px !important; border-radius: 16px !important; background: #EEF1F6 !important; color: #1F2125 !important; font-size: 13px !important; font-weight: 600 !important; text-align: center !important; text-decoration: none !important }
 @top .shs-t .ms { display: grid !important; place-items: center !important; width: 36px !important; height: 36px !important; border-radius: 50% !important; background: #FFFFFF !important; color: #0F8A6C !important; font-size: 20px !important }
 @top .shs-t:active { transform: scale(.97) }
-@top .shs-t:focus-visible, @top .shs-row:focus-visible { outline: 2px solid #2456D3 !important; outline-offset: 2px !important }
+@top .shs-t:focus-visible, @top .shs-row:focus-visible { outline: 2px solid #0A6E50 !important; outline-offset: 2px !important }
 @top .shs-qr { margin: 12px 0 0 !important; padding: 16px !important; border-radius: 16px !important; background: #EEF1F6 !important; text-align: center !important }
 @top .shs-qr canvas { display: block !important; width: 200px !important; height: 200px !important; margin: 0 auto !important; border-radius: 12px !important; image-rendering: pixelated }
 @top .shs-qr p { margin: 10px 0 !important; font-size: 13px !important; color: #5B6B82 !important }

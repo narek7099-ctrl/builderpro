@@ -104,6 +104,8 @@ for f in files:
     src = re.sub(r'@al(?=[\s.:#\[])', '#bpx' * 22 + '.bp-m:not(.al-x)', src)
     # '@dk' (portal/deskapp.css): the same, for the computer layout only
     src = re.sub(r'@dk(?=[\s.:#\[])', '#bpx' * 22 + ':not(.bp-m):not(.al-x)', src)
+    # '@uf' (portal/unify.css): the last word, computer and phone alike
+    src = re.sub(r'@uf(?=[\s.:#\[>])', '#bpx' * 26, src)
     parts.append('/* ' + f + ' */\n' + squeeze(src))
 bundle = '\n'.join(parts) + '\n'
 # sharp corners unless Settings -> Appearance says Rounded (tools/corners.py)

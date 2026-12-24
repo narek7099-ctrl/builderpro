@@ -31,22 +31,14 @@ html body.dl .ha-card{padding:clamp(18px,3.4vw,56px) clamp(18px,3.4vw,56px) clam
 .ha-card .ha{position:relative;inset:auto;max-width:1120px;margin:0 auto}
 .ha{position:absolute;inset:0;margin:0;display:flex;align-items:center}
 .ha-win{position:relative;width:100%;flex:none;border-radius:16px;overflow:hidden;background:#F7F9FB;box-shadow:0 0 0 1px rgba(31,33,37,.06),var(--app-sh2)}
-.ha-win img,.ha-ph img,.ap-s img{width:100%;height:auto;display:block}
+.ha-win img,.ha-ph img{width:100%;height:auto;display:block}
 .ha-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:#fff;border-bottom:1px solid #E6EAF0}
 .ha-bar i{width:9px;height:9px;border-radius:50%;background:#DCE2E9}.ha-bar span{margin:0 auto;transform:translateX(-22px);font-size:12px;font-weight:600;color:#8A94A3}
 .ha-in{position:relative;width:100%}
 .ha-ph{position:absolute;left:-18px;bottom:-34px;width:23%;border-radius:clamp(18px,2vw,28px);overflow:hidden;border:6px solid #fff;background:#fff;box-shadow:0 0 0 1px rgba(31,33,37,.07),0 26px 50px -22px rgba(31,33,37,.5)}
-.ap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-html body.dl .ap-c{margin:0;padding:22px!important;overflow:hidden;display:flex;flex-direction:column;gap:20px}
-.ap-c b{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em;color:#1F2125}
-.ap-c span{display:block;margin-top:5px;font-size:15px;line-height:1.45;color:#5B6472;min-height:44px}
-.ap-s{overflow:hidden;border-radius:clamp(24px,2.4vw,34px);background:#EEF1F6;box-shadow:0 0 0 1px rgba(31,33,37,.08),0 -2px 24px -10px rgba(31,33,37,.2)}
 .ap-note{font-size:13px;color:#737D8C;padding:2px 4px}
-@media (max-width:1180px){.ap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 16px;scroll-padding:20px;scrollbar-width:none}.ap::-webkit-scrollbar{display:none}html body.dl .ap-c{flex:0 0 min(290px,78vw);scroll-snap-align:start}}
-html body.dl .ap{gap:var(--gutter,.5rem)}
-@media (min-width:768px) and (max-width:1180px){html body.dl .ap{margin:0 -4px;padding:2px 4px 14px;scroll-padding:4px}}
 .ap-note{color:#5B6472}
-@media (max-width:767px){.ha-ph{width:27%;left:-6px;bottom:-22px;border-width:3px;border-radius:15px}.ha-bar{height:22px}html body.dl .ap{margin:0 -4px;padding:2px 4px 12px;scroll-padding:4px}}
+@media (max-width:767px){.ha-ph{width:27%;left:-6px;bottom:-22px;border-width:3px;border-radius:15px}.ha-bar{height:22px}}
 
 /* ===== Find a Pro demo: four steps on the left, one live search on the right ===== */
 .fd{display:grid;grid-template-columns:minmax(320px,.62fr) 1fr;gap:var(--gutter,.5rem)}

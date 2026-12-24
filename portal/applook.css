@@ -36,12 +36,12 @@ html[data-bpcorner=round] #bpx { --al-r: 16px; --al-ri: 12px; --al-p: 999px; --a
 @al #hlTabs { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 6px 16px 6px !important; gap: 8px !important }
 @al #hlTabs .bp-slide { display: none !important }
 @al #hlTabs .hl-tab { height: 36px !important; min-height: 36px !important; padding: 0 16px !important; border-radius: var(--al-p) !important; font-size: 14px !important; font-weight: 600 !important; background: #FFFFFF !important; color: #1F2125 !important; border: 1px solid #DCE2E9 !important; box-shadow: none !important }
-@al #hlTabs .hl-tab.on { background: #1F2125 !important; color: #FFFFFF !important; border-color: #1F2125 !important }
+@al #hlTabs .hl-tab.on { background: #D5F4E9 !important; color: #075E46 !important; border-color: #B4E8D7 !important }
 
 /* switch (Active / Completed): white track, navy pick */
 @al:not(.bpx-dark) :is(.bpx-jobtabs, .bpx-seg, .wl-seg, .eq-seg, .pjb-seg) { background: #FFFFFF !important; border: 1px solid #DCE2E9 !important; padding: 3px !important; box-shadow: none !important }
 @al:not(.bpx-dark) :is(.bpx-jobtabs, .bpx-seg, .wl-seg, .eq-seg, .pjb-seg) > :is(button, a) { min-height: 34px !important; height: 34px !important; font-size: 14px !important; font-weight: 600 !important; color: #4A5060 !important; background: transparent !important; box-shadow: none !important; border-radius: var(--al-swi) !important }
-@al:not(.bpx-dark) :is(.bpx-jobtabs, .bpx-seg, .wl-seg, .eq-seg, .pjb-seg) > :is(button, a):is(.on, [aria-pressed=true], [aria-selected=true]) { background: #1F2125 !important; color: #FFFFFF !important }
+@al:not(.bpx-dark) :is(.bpx-jobtabs, .bpx-seg, .wl-seg, .eq-seg, .pjb-seg) > :is(button, a):is(.on, [aria-pressed=true], [aria-selected=true]) { background: #D5F4E9 !important; color: #075E46 !important }
 @al:not(.bpx-dark) :is(.bpx-jobtabs, .bpx-seg, .wl-seg, .eq-seg, .pjb-seg) { border-radius: var(--al-sw) !important }
 @al :is(.bpx-jobtabs, .bpx-seg) .bp-slide { display: none !important }
 
@@ -82,12 +82,12 @@ html[data-bpcorner=round] #bpx { --al-r: 16px; --al-ri: 12px; --al-p: 999px; --a
 @al .h6-wh b, @al .h6-wh span { font-size: 12px !important; font-weight: 650 !important; letter-spacing: .09em !important; text-transform: uppercase !important; color: #6E7380 !important }
 @al .h6-wh { gap: 6px !important }
 @al .h6-wh span::before { content: '·'; margin-right: 6px }
-@al .h6-wh button, @al .h6-sh button { font-size: 14px !important; font-weight: 600 !important; color: #2456D3 !important; background: transparent !important; border: 0 !important; padding: 0 !important; text-transform: none !important; letter-spacing: 0 !important }
+@al .h6-wh button, @al .h6-sh button { font-size: 14px !important; font-weight: 600 !important; color: #0A6E50 !important; background: transparent !important; border: 0 !important; padding: 0 !important; text-transform: none !important; letter-spacing: 0 !important }
 @al .h6-days { gap: 0 !important; margin: 0 0 14px !important; display: grid !important; grid-template-columns: repeat(7, 1fr) !important }
 @al .h6-day { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 4px 0 2px !important; height: auto !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 6px !important; color: #1F2125 !important }
 @al .h6-day small { font-size: 11px !important; font-weight: 600 !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: #8A8F98 !important }
 @al .h6-day b { width: 40px !important; height: 40px !important; display: grid !important; place-items: center !important; border-radius: 999px !important; font-size: 17px !important; font-weight: 600 !important; color: #1F2125 !important }
-@al .h6-day.on b { background: #1F2125 !important; color: #FFFFFF !important }
+@al .h6-day.on b { background: #D5F4E9 !important; color: #075E46 !important }
 @al .h6-day i { width: 5px !important; height: 5px !important; border-radius: 999px !important; background: transparent !important }
 @al .h6-day i.has { background: #16C79A !important }
 @al:not(.bpx-dark) .h6-agenda { background: #FFFFFF !important; border-radius: var(--al-r) !important; box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05) !important; overflow: hidden }
@@ -130,7 +130,7 @@ html[data-bpcorner=round] #bpx { --al-r: 16px; --al-ri: 12px; --al-p: 999px; --a
 
 /* ---------- iPad in the app layout: the sidebar is a drawer, the page a centered column ---------- */
 @al .bpx-app.on { grid-template-columns: minmax(0, 1fr) !important }
-@al .bpx-side { position: fixed !important; left: 0; top: 0; bottom: 0; z-index: 40; width: min(300px, 86vw); transform: translateX(-102%); transition: transform 200ms cubic-bezier(.2,0,0,1); height: 100% }
+@al .bpx-side { position: fixed !important; left: 0; top: 0; bottom: 0; z-index: 40; width: min(300px, 86vw); transform: translateX(-102%); transition: transform .2s cubic-bezier(.2,0,0,1); height: 100% }
 @al .hl-drawer .bpx-side { transform: none; box-shadow: 0 0 40px rgba(31,33,37,.35) !important }
 @al .hl-drawer .hl-scrim { display: block; position: fixed; inset: 0; z-index: 39; background: rgba(29,31,35,.5) }
 @al .hl-burger { display: grid !important }
@@ -186,7 +186,7 @@ html:not(.bp-tab) @al .bpx-modal:not(.pjs) > .bpx-modalcard::after { content: ''
 @media (prefers-reduced-motion: reduce) { html:not(.bp-tab) @al .bpx-modal:not(.pjs) > .bpx-modalcard { animation: none !important } }
 
 /* a press you can see: cards and tiles dip a little under your finger */
-@al :is(.mj, .bpx-cm, .h6-act, .h6-tile, .h6-job, .h6-ev, .bp-app, .bp-create-big > button, .bp-create-list > button, .bp-sheet-row, .st-nav, #bpMNew, .ctp3-b, .ctp3-a, .pjs-act) { transition: transform .14s cubic-bezier(.2,.8,.2,1), box-shadow .14s ease !important; -webkit-tap-highlight-color: transparent }
+@al :is(.mj, .bpx-cm, .h6-act, .h6-tile, .h6-job, .h6-ev, .bp-app, .bp-create-big > button, .bp-create-list > button, .bp-sheet-row, .st-nav, #bpMNew, .ctp3-b, .ctp3-a, .pjs-act) { transition: transform .15s cubic-bezier(.2,.8,.2,1), box-shadow .15s ease !important; -webkit-tap-highlight-color: transparent }
 @al :is(.mj, .bpx-cm, .h6-tile, .h6-job, .bp-create-big > button):active { transform: scale(.975) !important }
 @al :is(.h6-act, .bp-app, #bpMNew, .ctp3-b, .ctp3-a, .pjs-act):active { transform: scale(.94) !important }
 @al :is(.h6-ev, .bp-create-list > button, .bp-sheet-row, .st-nav):active { background: rgba(31,33,37,.05) !important }
@@ -276,7 +276,7 @@ html:not(.bp-tab) @al .bpx-modal:not(.pjs) > .bpx-modalcard::after { content: ''
 /* home */
 @al.bpx-dark .h6-week { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important }
 @al.bpx-dark :is(.h6-wh b, .h6-wh span, .h6-sh b, .h6-sh > span, .h6-day small) { color: #8E97A8 !important }
-@al.bpx-dark :is(.h6-wh button, .h6-sh button) { color: #8FAAF0 !important; background: transparent !important }
+@al.bpx-dark :is(.h6-wh button, .h6-sh button) { color: #4FBE9D !important; background: transparent !important }
 @al.bpx-dark .h6-day { background: transparent !important; border: 0 !important; box-shadow: none !important }
 @al.bpx-dark .h6-day b { color: #EEF1F6 !important }
 @al.bpx-dark .h6-day.on b { background: #E8ECF3 !important; color: #1F2125 !important }

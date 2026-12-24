@@ -9,8 +9,8 @@
 #bpx#bpx#bpx .jr2 .jr-grid .pjs-sec{margin:0}
 #bpx#bpx#bpx .jr2 .jr-body2>.pjs-sec{margin-top:14px}
 /* flat marks, no gradients */
-#bpx#bpx#bpx .jr2 .jr-bar i{background:#2456D3}
-#bpx#bpx#bpx .jr2 .jr-av{background:#2456D3}
+#bpx#bpx#bpx .jr2 .jr-bar i{background:#0A6E50}
+#bpx#bpx#bpx .jr2 .jr-av{background:#0A6E50}
 #bpx#bpx#bpx .jr2 .jr-person{background:transparent;border:0;border-top:1px solid var(--line,#DDE3EA);border-radius:0;padding:10px 0}
 #bpx#bpx#bpx .jr2 .jr-people .jr-person:first-child{border-top:0}
 #bpx#bpx#bpx.bpx-dark .jr2 .jr-person{border-color:rgba(255,255,255,.08)}

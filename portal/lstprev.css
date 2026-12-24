@@ -5,7 +5,7 @@
 @top .lp-head > div > span { display: block !important; font-size: 13px !important; color: #5B6B82 !important }
 @top .lp-seg { display: inline-flex !important; padding: 3px !important; border-radius: 999px !important; background: #FFFFFF !important }
 @top .lp-seg button { all: unset; cursor: pointer !important; height: 32px !important; padding: 0 14px !important; border-radius: 999px !important; font-size: 13.5px !important; font-weight: 650 !important; color: #5B6B82 !important; display: inline-flex !important; align-items: center !important }
-@top .lp-seg button.on { background: #1F2125 !important; color: #FFFFFF !important }
+@top .lp-seg button.on { background: #D5F4E9 !important; color: #075E46 !important }
 @top .lp-off { display: flex !important; align-items: center !important; gap: 8px !important; margin: 0 0 12px !important; padding: 10px 14px !important; border-radius: 14px !important; background: #FFFFFF !important; font-size: 13.5px !important; color: #41474E !important }
 @top .lp-stage { display: flex !important; justify-content: center !important }
 @top .lp-stage.off { opacity: .55 !important }
@@ -15,8 +15,8 @@
 @top .lp-cover { position: relative !important; display: block !important; height: 168px !important; background: #E2E8F0 !important }
 @top .lp-cover.big { height: 220px !important }
 @top .lp-cover img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important }
-@top .lp-blank { display: grid !important; place-items: center !important; background: linear-gradient(135deg, color-mix(in srgb, var(--c, #2456D3) 18%, #FFFFFF), color-mix(in srgb, var(--c, #2456D3) 8%, #FFFFFF)) !important }
-@top .lp-blank > .ms { font-size: 44px !important; color: color-mix(in srgb, var(--c, #2456D3) 70%, #1F2125) !important; opacity: .55 !important }
+@top .lp-blank { display: grid !important; place-items: center !important; background: linear-gradient(135deg, color-mix(in srgb, var(--c, #0A6E50) 18%, #FFFFFF), color-mix(in srgb, var(--c, #0A6E50) 8%, #FFFFFF)) !important }
+@top .lp-blank > .ms { font-size: 44px !important; color: color-mix(in srgb, var(--c, #0A6E50) 70%, #1F2125) !important; opacity: .55 !important }
 @top .lp-cover-add { position: absolute !important; left: 12px !important; bottom: 12px !important; display: inline-flex !important; align-items: center !important; gap: 6px !important; padding: 6px 12px !important; border-radius: 999px !important; background: #FFFFFF !important; font-size: 13px !important; font-weight: 650 !important; color: #0F8A6C !important }
 @top .lp-cover-add .ms { font-size: 18px !important }
 @top .lp-pc { position: absolute !important; right: 10px !important; bottom: 10px !important; display: inline-flex !important; align-items: center !important; gap: 4px !important; padding: 3px 9px !important; border-radius: 999px !important; background: rgba(31,33,37,.72) !important; color: #FFFFFF !important; font-size: 12px !important; font-weight: 600 !important }
@@ -61,13 +61,13 @@
 @top .lp-ed { position: relative !important; cursor: pointer !important; border-radius: 10px !important; outline: 2px dashed transparent !important; outline-offset: 3px !important; transition: outline-color .15s !important }
 @top .lp-ed-block { display: block !important }
 @top .lp-ed-logo { flex: none !important; border-radius: 14px !important }
-@top .lp-pen { position: absolute !important; top: -9px !important; right: -9px !important; display: grid !important; place-items: center !important; width: 22px !important; height: 22px !important; border-radius: 50% !important; background: #2456D3 !important; color: #FFFFFF !important; font-size: 13px !important; font-style: normal !important; opacity: 0 !important; transform: scale(.8) !important; transition: opacity .15s, transform .15s !important; pointer-events: none !important; z-index: 2 !important }
-@top .lp-ed:focus-visible { outline-color: #2456D3 !important }
+@top .lp-pen { position: absolute !important; top: -9px !important; right: -9px !important; display: grid !important; place-items: center !important; width: 22px !important; height: 22px !important; border-radius: 50% !important; background: #0A6E50 !important; color: #FFFFFF !important; font-size: 13px !important; font-style: normal !important; opacity: 0 !important; transform: scale(.8) !important; transition: opacity .15s, transform .15s !important; pointer-events: none !important; z-index: 2 !important }
+@top .lp-ed:focus-visible { outline-color: #0A6E50 !important }
 @top .lp-ed:focus-visible > .lp-pen { opacity: 1 !important; transform: none !important }
-@top .lp-ed:hover { outline-color: #2456D3 !important }
+@top .lp-ed:hover { outline-color: #0A6E50 !important }
 @top .lp-ed:hover > .lp-pen { opacity: 1 !important; transform: none !important }
 @top .lp-cover.big + .lp-pen, @top .lp-ed-block > .lp-pen { top: 8px !important; right: 8px !important }
-@top .lp-miss { display: inline-flex !important; align-items: center !important; gap: 4px !important; padding: 4px 10px !important; border: 1.5px dashed #9FB0C6 !important; border-radius: 10px !important; color: #2456D3 !important; font-size: 13px !important; font-weight: 650 !important; font-style: normal !important }
+@top .lp-miss { display: inline-flex !important; align-items: center !important; gap: 4px !important; padding: 4px 10px !important; border: 1.5px dashed #9FB0C6 !important; border-radius: 10px !important; color: #0A6E50 !important; font-size: 13px !important; font-weight: 650 !important; font-style: normal !important }
 @top .lp-miss .ms { font-size: 16px !important }
 @top .lp-ed-miss > .lp-pen { display: none !important }
 /* make it stronger */
@@ -77,10 +77,10 @@
 @top .lp-tips button .ms { font-size: 18px !important; color: #0F8A6C !important }
 @top .lp-tips.ok { flex-direction: row !important; align-items: center !important; gap: 8px !important; font-size: 14px !important; color: #087F61 !important; font-weight: 600 !important }
 @top .lp-foot { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 6px 14px !important; margin: 12px 0 0 !important; font-size: 12.5px !important; color: #5B6B82 !important }
-@top .lp-open { display: inline-flex !important; align-items: center !important; gap: 6px !important; font-weight: 700 !important; font-size: 13.5px !important; color: #2456D3 !important; text-decoration: none !important }
+@top .lp-open { display: inline-flex !important; align-items: center !important; gap: 6px !important; font-weight: 700 !important; font-size: 13.5px !important; color: #0A6E50 !important; text-decoration: none !important }
 @top .lp-open .ms { font-size: 17px !important }
 @top .lp-flash { animation: lpFlash 1.6s ease !important }
-@keyframes lpFlash { 0%, 60% { box-shadow: 0 0 0 3px rgba(36,86,211,.35) } 100% { box-shadow: 0 0 0 0 rgba(36,86,211,0) } }
+@keyframes lpFlash { 0%, 60% { box-shadow: 0 0 0 3px rgba(10,110,80,.35) } 100% { box-shadow: 0 0 0 0 rgba(10,110,80,0) } }
 /* dark */
 @top.bpx-dark .lp { background: #1D1F23 !important }
 @top.bpx-dark :is(.lp-seg, .lp-off, .lp-tips button) { background: #2A2D32 !important; color: #E8ECF3 !important }

@@ -26,12 +26,12 @@
 #bpx .ctp-acts{display:flex;gap:8px;flex-wrap:wrap}
 #bpx .ctp-act{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 14px;border-radius:8px;
   border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);font-size:13.5px;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap;
-  transition:background-color .12s,border-color .12s,box-shadow .12s}
+  transition:background-color .15s,border-color .15s,box-shadow .15s}
 #bpx .ctp-act .ms{font-size:18px}
 #bpx .ctp-act:hover{border-color:color-mix(in srgb,var(--st) 45%,var(--line));background:color-mix(in srgb,var(--st) 6%,var(--card,#fff))}
-#bpx .ctp-act:focus-visible{outline:2px solid var(--blue,#2457d6);outline-offset:2px}
-#bpx .ctp-act.pri{background:var(--blue,#2457d6);border-color:var(--blue,#2457d6);color:#fff}
-#bpx .ctp-act.pri:hover{filter:brightness(1.07);background:var(--blue,#2457d6)}
+#bpx .ctp-act:focus-visible{outline:2px solid var(--blue,#0A6F51);outline-offset:2px}
+#bpx .ctp-act.pri{background:var(--blue,#0A6F51);border-color:var(--blue,#0A6F51);color:#fff}
+#bpx .ctp-act.pri:hover{filter:brightness(1.07);background:var(--blue,#0A6F51)}
 #bpx .ctp-act.off{opacity:.45;cursor:not-allowed}
 
 #bpx .ctp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card,#fff);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
@@ -46,14 +46,14 @@
 #bpx .ctp-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 #bpx .ctp-ch b{font-size:15px;color:var(--ink)}
 #bpx .ctp-ch>span{font-size:12.5px;font-weight:600;color:var(--mu)}
-#bpx .ctp-link{all:unset;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--blue,#2457d6);cursor:pointer;padding:4px 6px;border-radius:6px}
+#bpx .ctp-link{all:unset;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--blue,#0A6F51);cursor:pointer;padding:4px 6px;border-radius:6px}
 #bpx .ctp-link:hover{background:var(--soft,#F1F4F8)}
 #bpx .ctp-link .ms{font-size:16px}
 
 #bpx .ctp-pipe ol{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
 #bpx .ctp-pipe li{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:relative;min-width:0}
 #bpx .ctp-pipe li:not(:last-child)::after{content:"";position:absolute;top:17px;left:calc(50% + 20px);right:calc(-50% + 20px);height:2px;background:var(--line);border-radius:2px}
-#bpx .ctp-pipe li.done:not(:last-child)::after{background:var(--st,#2457d6)}
+#bpx .ctp-pipe li.done:not(:last-child)::after{background:var(--st,#0A6F51)}
 #bpx .ctp-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--soft,#F1F4F8);color:var(--mu);border:1px solid var(--line)}
 #bpx .ctp-dot .ms{font-size:18px}
 #bpx .ctp-pipe li.done .ctp-dot{background:var(--st);border-color:var(--st);color:#fff}
@@ -67,7 +67,7 @@
 #bpx .ctp-ri .ms{font-size:18px}
 #bpx .ctp-rv{flex:1;min-width:0;font-size:14px;color:var(--ink);word-break:break-word}
 #bpx .ctp-rv small{display:block;font-size:11.5px;color:var(--mu);font-weight:600;margin-bottom:1px}
-#bpx .ctp-rv a{color:var(--blue,#2457d6);font-weight:600;text-decoration:none}
+#bpx .ctp-rv a{color:var(--blue,#0A6F51);font-weight:600;text-decoration:none}
 #bpx .ctp-none{color:var(--mu)}
 #bpx .ctp-copy{all:unset;width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--mu);cursor:pointer}
 #bpx .ctp-copy:hover{background:var(--soft,#F1F4F8);color:var(--ink)}
@@ -79,13 +79,13 @@
 
 #bpx .ctp-job{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:10px;border-radius:10px;cursor:pointer}
 #bpx .ctp-job:hover{background:var(--soft,#F1F4F8)}
-#bpx .ctp-ji{flex:0 0 38px;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--blue,#2457d6) 10%,transparent);color:var(--blue,#2457d6)}
+#bpx .ctp-ji{flex:0 0 38px;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--blue,#0A6F51) 10%,transparent);color:var(--blue,#0A6F51)}
 #bpx .ctp-jt{flex:1;min-width:0}
 #bpx .ctp-jt b{display:block;font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #bpx .ctp-jt small{display:block;font-size:12px;color:var(--mu);margin-top:1px}
 #bpx .ctp-bar{display:block;height:4px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden;max-width:220px}
 #bpx .ctp-bar i{display:block;height:100%;background:#13A27E;border-radius:4px}
-#bpx .ctp-js{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:#F2F5FC;color:#2457d6;white-space:nowrap}
+#bpx .ctp-js{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:#EAF8F4;color:#0A6F51;white-space:nowrap}
 #bpx .ctp-js.ok{background:#E8F9F4;color:#087F61}
 #bpx .ctp-go{color:var(--mu);font-size:20px}
 #bpx .ctp-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 10px;border:1px dashed var(--line);border-radius:10px}
@@ -93,7 +93,7 @@
 #bpx .ctp-empty b{font-size:14px;color:var(--ink)}
 #bpx .ctp-empty small{font-size:12.5px;color:var(--mu);max-width:320px}
 
-#bpx.bpx-dark .ctp-js{background:rgba(36,87,214,.18);color:#AEC0EE}
+#bpx.bpx-dark .ctp-js{background:rgba(10,111,81,.18);color:#7FD0B7}
 #bpx.bpx-dark .ctp-js.ok{background:rgba(19,158,124,.18);color:#8EE5CC}
 #bpx.bpx-dark .ctp-del:hover{background:rgba(220,38,38,.12)}
 
@@ -133,7 +133,7 @@
 #bpx .ctp-calc-s{font-size:13px;color:var(--mu,#5a6b82);margin-bottom:10px}
 #bpx .ctp-calc-t{display:grid;gap:6px;margin:0 0 12px}
 #bpx .ctp-calc-t>div{display:grid;grid-template-columns:1fr auto;gap:0 10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-#bpx .ctp-calc-t>div.mine{border-color:var(--blue,#2B5DDB);background:var(--blue-soft,#EAEFFB)}
+#bpx .ctp-calc-t>div.mine{border-color:var(--blue,#0A7555);background:var(--blue-soft,#DEF4ED)}
 #bpx .ctp-calc-t small{grid-column:1/-1;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mu,#5a6b82)}
 #bpx .ctp-calc-t b{font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #bpx .ctp-calc-t span{font-size:13px;white-space:nowrap}

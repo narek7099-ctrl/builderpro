@@ -20,7 +20,7 @@
   var esc = window.bpEsc || function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var $ = function (id) { return document.getElementById(id); };
   var V = { tab: 'card', srv: null, stats: null, lic: null, asked: false, t: 0 };
-  var FIELDS = ['set-cname', 'set-ctrade', 'set-caddr', 'set-carea', 'set-cphone', 'set-cweb', 'set-csvc', 'set-cabout', 'set-cyelp', 'set-clic', 'set-clisted'];
+  var FIELDS = ['set-cname', 'set-ctrade', 'set-caddr', 'set-carea', 'set-cphone', 'set-cweb', 'set-csvc', 'set-cabout', 'set-ctag', 'set-cyelp', 'set-clic', 'set-clisted'];
 
   function val(id) { var e = $(id); return e ? String(e.value || '').trim() : ''; }
   function co() { return (window.bpSettingsGet && bpSettingsGet().company) || {}; }
@@ -37,6 +37,7 @@
       area: val('set-carea') || c.serviceArea || '', phone: val('set-cphone') || c.phone || '', web: val('set-cweb') || c.website || '',
       services: svcs, about: val('set-cabout') || c.about || '', photos: photos, logo: /^(https:|data:image\/)/.test(logo) ? logo : '',
       color: /^#[0-9a-f]{6}$/i.test(c.brandColor || '') ? c.brandColor : '', yelp: val('set-cyelp') || c.yelp || '', lic: val('set-clic') || c.license || '',
+      tagline: $('set-ctag') ? val('set-ctag') : c.tagline || '', projects: (window.BPPROJ || []).filter(function (x) { return x && x.title && (x.photos || []).length; }),
       listed: lst ? lst.checked : c.listed !== false
     };
   }
@@ -102,38 +103,49 @@
   }
   /* "Full listing": the company page (builderpro-os.com/?id=...) */
   function full(d) {
-    var gal = d.photos.length ? ed('st-photos', '<span class="lp-gal n' + Math.min(d.photos.length, 3) + '">' + d.photos.slice(0, 3).map(function (u) { return '<img src="' + esc(u) + '" alt="">'; }).join('') + (d.photos.length > 3 ? '<span class="lp-pc"><span class="ms">photo_library</span>' + d.photos.length + '</span>' : '') + '</span>', 'lp-ed-block', 'listing photos') : '';
+    var own = d.photos.length > 0; if (!own) d.photos = d.projects.map(function (x) { return x.photos[0]; });   /* the website does the same */
+    var gal = d.photos.length ? ed(own ? 'st-photos' : 'pf-host', '<span class="lp-gal n' + Math.min(d.photos.length, 3) + '">' + d.photos.slice(0, 3).map(function (u) { return '<img src="' + esc(u) + '" alt="">'; }).join('') + (d.photos.length > 3 ? '<span class="lp-pc"><span class="ms">photo_library</span>' + d.photos.length + '</span>' : '') + '</span>', 'lp-ed-block', 'listing photos') : '';
     var acts = '<span class="lp-acts"><span class="lp-btn pri"><span class="ms">request_quote</span>Get a quote</span>'
       + (d.phone ? ed('set-cphone', '<span class="lp-btn"><span class="ms">call</span>Call</span>', '', 'business phone') : '')
       + (calcOn() ? '<span class="lp-btn"><span class="ms">calculate</span>Price calculator</span>' : '')
       + (d.web ? ed('set-cweb', '<span class="lp-btn"><span class="ms">language</span>Website</span>', '', 'website') : '') + '</span>';
     return '<div class="lp-full">' + gal + '<div class="lp-body"><div class="lp-top">' + logoHtml(d) + '<span class="lp-who">'
       + (d.name ? ed('set-cname', '<b>' + esc(d.name) + '</b>', '', 'business name') : missing('set-cname', 'Add your business name', 'business name'))
+      + (d.tagline ? ed('set-ctag', '<span class="lp-tagl">' + esc(d.tagline) + '</span>', 'lp-ed-block', 'headline') : missing('set-ctag', 'Add a headline', 'headline'))
       + place(d) + '</span></div>' + rates(d, true) + acts
       + (d.phone ? '' : '<span class="lp-need">' + missing('set-cphone', 'Add a phone so they can call', 'business phone') + '</span>')
       + (d.web ? '' : '<span class="lp-need">' + missing('set-cweb', 'Add your website', 'website') + '</span>')
       + (d.photos.length ? '' : '<span class="lp-need">' + missing('st-photos', 'Add photos of your work', 'listing photos') + '</span>')
+      + (d.projects.length ? '<h4>Projects</h4>' + ed('pf-host', '<span class="lp-pj">' + d.projects.slice(0, 4).map(function (x) { return '<span><img src="' + esc(x.photos[0]) + '" alt=""><b>' + esc(x.title) + '</b></span>'; }).join('') + '</span>', 'lp-ed-block', 'projects') : '')
       + '<h4>About</h4>' + (d.about ? ed('set-cabout', '<p class="lp-about">' + esc(d.about) + '</p>', 'lp-ed-block', 'about') : missing('set-cabout', 'Add a sentence or two about your business', 'about'))
       + '<h4>Services</h4>' + chips(d, 8)
       + '<h4>Where they work</h4>' + (d.area ? ed('set-carea', '<p class="lp-about">' + esc(d.area) + '</p>', 'lp-ed-block', 'service area') : missing('set-carea', 'Add the towns or ZIP codes you serve', 'service area'))
       + (verLic() ? '<p class="lp-small">' + ed('set-calic', '<span class="ms">verified_user</span>CA license #' + esc(verLic()) + ' verified', '', 'license') + '</p>' : '<p class="lp-small">' + licLine(d) + '</p>')
       + '</div></div>';
   }
-  /* what would make it stronger, most useful first */
-  function tips(d) {
-    var t = [];
-    if (d.lic && V.lic !== null && !verLic()) t.push(['set-calic', 'Your license isn’t verified yet: the number, name or phone has to match the state’s record. Save, then check the license box.']);
-    if (!d.photos.length) t.push(['st-photos', 'Add photos of finished jobs. Listings with photos get picked first.']);
-    else if (d.photos.length < 4) t.push(['st-photos', 'Add a few more photos (' + d.photos.length + ' of 10).']);
-    if (!d.about) t.push(['set-cabout', 'Write a line about your business.']);
-    if (d.services.length < 3) t.push(['set-csvc', 'List at least 3 services: it’s what homeowners search for.']);
-    if (!d.area) t.push(['set-carea', 'Add your service area so nearby homeowners find you.']);
-    if (!d.phone) t.push(['set-cphone', 'Add a phone number so homeowners can call you.']);
-    if (!d.lic) t.push(['set-clic', 'Add your license number so your listing shows License verified.']);
-    if (!d.web) t.push(['set-cweb', 'Add your website: it shows as a link on your listing.']);
-    if (!d.logo) t.push(['set-logopv', 'Add your logo.']);
-    if (!d.yelp && !((V.srv || {}).bp_count > 0)) t.push(['set-cyelp', 'Link your Yelp page to show your reviews.']);
-    return t;
+  /* the steps to a strong profile, in the order that helps most (2026-12-24). Each is done or not, worth points,
+     and opens the box that finishes it. The score is only a guide for the contractor: homeowners never see it. */
+  function steps(d) {
+    var n = d.projects.length, lic = !!verLic(), ph = d.photos.length;
+    return [
+      ['set-cname', 'Name, trade and city', 'So homeowners near you find you.', !!(d.name && d.trade && d.city), 15],
+      ['pf-host', n ? 'Show 3 projects' : 'Add your first project', n && n < 3 ? n + ' of 3 added. Different kinds of jobs work best.' : 'Photos of finished work are what people look at first.', n >= 3, 25, Math.min(n, 3) / 3],
+      ['set-cabout', 'Say who you are', 'A headline, and a few sentences about how you work.', !!(d.tagline && d.about.length > 60), 15, ((d.tagline ? 1 : 0) + (d.about ? 1 : 0)) / 2 * .9],
+      ['set-csvc', 'List at least 3 services', 'This is what homeowners type into search.', d.services.length >= 3, 10, Math.min(d.services.length, 3) / 3],
+      [d.lic ? 'set-calic' : 'set-clic', 'Verify your license', d.lic ? 'The number, name or phone has to match the state’s record.' : 'Adds “License verified” to your profile.', lic, 15],
+      ['st-photos', 'Pick a cover photo', 'It’s the first thing on your page.', ph > 0, 10],
+      ['set-cyelp', 'Show your reviews', 'Link your Yelp page, or ask a finished customer to review you.', !!(d.yelp || (V.srv || {}).bp_count > 0), 5],
+      [d.phone ? 'set-cweb' : 'set-cphone', 'Phone and website', 'Two more ways to reach you.', !!(d.phone && d.web), 5, ((d.phone ? 1 : 0) + (d.web ? 1 : 0)) / 2]
+    ];
+  }
+  function strength(d) {
+    var a = steps(d), pts = Math.round(a.reduce(function (n, x) { return n + (x[3] ? x[4] : x[4] * (x[5] || 0)); }, 0)), left = a.filter(function (x) { return !x[3]; });
+    /* a license number that doesn't match the state's record comes first: homeowners look for that line */
+    if (d.lic && V.lic !== null && !verLic()) left.sort(function (x, y) { return (y[0] === 'set-calic') - (x[0] === 'set-calic'); });
+    var word = pts >= 100 ? 'Complete' : pts >= 75 ? 'Strong' : pts >= 45 ? 'Good start' : 'Just getting going';
+    return '<div class="lp-str"><div class="lp-str-h"><div><b>Profile strength: ' + word + '</b><span>' + (left.length ? (a.length - left.length) + ' of ' + a.length + ' steps done' : 'Every step is done. Keep adding new projects.') + '</span></div><strong>' + pts + '%</strong></div>'
+      + '<div class="lp-bar" role="img" aria-label="Profile ' + pts + ' percent complete"><i style="width:' + pts + '%"></i></div>'
+      + (left.length ? '<ol>' + left.slice(0, 3).map(function (x, i) { return '<li><button type="button" data-edit="' + x[0] + '"><i>' + (a.indexOf(x) + 1) + '</i><span><b>' + esc(x[1]) + '</b><small>' + esc(x[2]) + '</small></span><span class="ms">chevron_right</span></button></li>'; }).join('') + '</ol>' : '') + '</div>';
   }
   /* the listing's last 30 days on the website */
   function stats() {
@@ -145,13 +157,12 @@
       + (!x.shown && !x.views ? '<p>No visits yet. Add photos and at least 3 services so you show up in more searches.</p>' : '') + '</div>';
   }
   function html() {
-    var d = data(), s = V.srv || {}, t = tips(d);
+    var d = data(), s = V.srv || {};
     var link = s.id && s.listed ? '<a class="lp-open" href="/?id=' + encodeURIComponent(s.id) + '" target="_blank" rel="noopener"><span class="ms">open_in_new</span>Open my real listing</a>' : '';
-    return stats() + '<div class="lp-head"><div><b>Preview</b><span>What homeowners see. Tap any part to change it.</span></div>'
+    return strength(d) + stats() + '<div class="lp-head"><div><b>How homeowners see you</b><span>Tap any part to change it.</span></div>'
       + '<div class="lp-seg" role="group" aria-label="Preview">' + [['card', 'In search'], ['full', 'Full listing']].map(function (x) { return '<button type="button" data-lp-tab="' + x[0] + '" class="' + (V.tab === x[0] ? 'on' : '') + '" aria-pressed="' + (V.tab === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>'
       + (d.listed ? '' : '<div class="lp-off"><span class="ms">visibility_off</span>Turned off: homeowners can’t see this right now. Switch on “Show my business in Find a Pro” below.</div>')
       + '<div class="lp-stage' + (d.listed ? '' : ' off') + '">' + (V.tab === 'card' ? card(d) : full(d)) + '</div>'
-      + (t.length ? '<div class="lp-tips"><b>Make it stronger</b>' + t.slice(0, 4).map(function (x) { return '<button type="button" data-edit="' + x[0] + '"><span class="ms">arrow_forward</span>' + esc(x[1]) + '</button>'; }).join('') + '</div>' : '<div class="lp-tips ok"><span class="ms">check_circle</span>Looks complete. Save to update your listing.</div>')
       + (link ? '<div class="lp-foot">' + link + '<span>Changes show there after you save.</span></div>' : '<div class="lp-foot"><span>Changes show on your listing after you save.</span></div>');
   }
   function draw() {
@@ -217,6 +228,6 @@
     }
   };
   var T = 0;
-  try { new MutationObserver(function () { if (!T) T = requestAnimationFrame(function () { T = 0; hookPhotos(); mount(); var ph = $('st-photos'), k = (window.BPPHOTOS || []).join('|') + '#' + String(window.BPLOGO || '').slice(-40); if ($('lp-prev') && V.k !== k) { V.k = k; soon(); } }); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  try { new MutationObserver(function () { if (!T) T = requestAnimationFrame(function () { T = 0; hookPhotos(); mount(); var ph = $('st-photos'), k = (window.BPPHOTOS || []).join('|') + (window.BPPROJ || []).length + '#' + String(window.BPLOGO || '').slice(-40); if ($('lp-prev') && V.k !== k) { V.k = k; soon(); } }); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
   window.bpListPreview = { draw: draw };
 })();

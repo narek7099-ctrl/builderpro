@@ -14,8 +14,8 @@
 @top .pjg-nt b { font-size: 16.5px !important; font-weight: 750 !important; color: inherit !important }
 @top .pjg-nt span { font-size: 13px !important; opacity: .78 !important; line-height: 1.35 !important }
 @top .pjg-go { all: unset; box-sizing: border-box !important; cursor: pointer !important; flex: none !important; display: inline-flex !important; align-items: center !important; height: 40px !important; padding: 0 18px !important; border-radius: 999px !important; background: #16C79A !important; color: #1F2125 !important; font-size: 14.5px !important; font-weight: 700 !important; white-space: nowrap !important }
-@top .pjg-today { display: flex !important; align-items: center !important; gap: 10px !important; margin: 10px 0 0 !important; padding: 10px 12px !important; border-radius: 14px !important; background: #EEF2FC !important; color: #1F2125 !important }
-@top .pjg-today > .ms { color: #2456D3 !important; font-size: 22px !important }
+@top .pjg-today { display: flex !important; align-items: center !important; gap: 10px !important; margin: 10px 0 0 !important; padding: 10px 12px !important; border-radius: 14px !important; background: #E4F6F1 !important; color: #1F2125 !important }
+@top .pjg-today > .ms { color: #0A6E50 !important; font-size: 22px !important }
 @top .pjg-today b { display: block !important; font-size: 14px !important; font-weight: 700 !important }
 @top .pjg-today span { display: block !important; font-size: 13px !important; color: #41474E !important }
 @top .pjg-stages { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; margin: 14px 0 8px !important }
@@ -24,10 +24,10 @@
 @top .pjg-stt { display: flex !important; align-items: center !important; gap: 5px !important; font-size: 14px !important; font-weight: 700 !important; color: #1F2125 !important }
 @top .pjg-stt .ms { font-size: 18px !important; color: #5B6B82 !important }
 @top .pjg-st.ok .pjg-stt .ms { color: #13A27E !important }
-@top .pjg-st.cur:not(.ok) .pjg-stt .ms { color: #2456D3 !important }
+@top .pjg-st.cur:not(.ok) .pjg-stt .ms { color: #0A6E50 !important }
 @top .pjg-stt em { margin-left: auto !important; font-style: normal !important; font-size: 12px !important; font-weight: 650 !important; color: #5B6B82 !important }
 @top .pjg-stb { display: block !important; height: 5px !important; border-radius: 999px !important; background: #E2E8F0 !important; overflow: hidden !important }
-@top .pjg-stb i { display: block !important; height: 100% !important; border-radius: inherit !important; background: #16C79A !important; transition: width .4s ease !important }
+@top .pjg-stb i { display: block !important; height: 100% !important; border-radius: inherit !important; background: #16C79A !important; transition: width .3s ease !important }
 @top .pjg-list { display: flex !important; flex-direction: column !important }
 @top .pjg-s { display: flex !important; align-items: center !important; gap: 12px !important; padding: 11px 2px !important; border-top: 1px solid #EEF1F6 !important }
 @top .pjg-s:first-child { border-top: 0 !important }
@@ -81,8 +81,8 @@
 /* the sheet */
 @top .pjg-sh { z-index: 3200 !important }
 @top .pjg-sh .bp-sheet-card { max-height: 86dvh !important; padding: 6px 16px calc(20px + env(safe-area-inset-bottom)) !important; overscroll-behavior: contain !important; background: #FFFFFF !important }
-@top .pjg-sh.out .bp-sheet-card { transform: translateY(100%) !important; transition: transform .18s ease-in !important }
-@top .pjg-sh.out .bp-sheet-bg { opacity: 0 !important; transition: opacity .18s !important }
+@top .pjg-sh.out .bp-sheet-card { transform: translateY(100%) !important; transition: transform .2s ease-in !important }
+@top .pjg-sh.out .bp-sheet-bg { opacity: 0 !important; transition: opacity .2s !important }
 @top .pjg.pjg-in { margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important }
 @top .pjg-in .pjg-h { align-items: center !important; position: sticky !important; top: -6px !important; z-index: 1 !important; margin: 0 -16px 4px !important; padding: 6px 16px 8px !important; background: inherit !important }
 @top .pjg-sh .pjg-in .pjg-h { background: #FFFFFF !important }
@@ -119,7 +119,7 @@
 @dk .pjg-sh .bp-sheet-card { width: min(620px, 100%) !important; max-height: min(86vh, 820px) !important; border-radius: 22px !important; padding: 8px 22px 22px !important; box-shadow: 0 24px 60px rgba(16,18,19,.28) !important; animation: pjgIn .2s cubic-bezier(.2,.8,.2,1) both !important }
 @dk .pjg-sh .bp-sheet-grab { display: none !important }
 @dk .pjg-in .pjg-h { margin: 0 -22px 4px !important; padding: 14px 22px 8px !important; top: -8px !important }
-@dk .pjg-sh.out .bp-sheet-card { transform: scale(.97) !important; opacity: 0 !important; transition: transform .16s ease-in, opacity .16s ease-in !important }
+@dk .pjg-sh.out .bp-sheet-card { transform: scale(.97) !important; opacity: 0 !important; transition: transform .15s ease-in, opacity .15s ease-in !important }
 @dk .pjg-x:hover { background: #E4E9F0 !important }
 @top.bpx-dark .pjg-m:hover .pjg-all { color: #E8ECF3 !important }
 @top.bpx-dark .pjg-all { color: #9AA5B5 !important }
