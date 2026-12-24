@@ -49,7 +49,7 @@ _v = lambda f: hashlib.md5(io.open(os.path.join(OUT, f), 'rb').read()).hexdigest
 SKIN = ('<link rel="stylesheet" href="tool-skin-est.css?v=%s"><script src="tool-skin-est.js?v=%s" defer></script>'
         % (_v('tool-skin-est.css'), _v('tool-skin-est.js')))
 
-POWERED = '<a class="bp-pw" href="https://builderpro-os.com/?ref=calculator" target="_blank" rel="noopener">Powered by BuilderPro OS</a><style>.bp-pw{display:block;width:max-content;margin:12px auto 8px;font:500 11px/1.4 -apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;color:#98a2b3;text-decoration:none;letter-spacing:.01em}.bp-pw:hover,.bp-pw:focus-visible{color:#667085;text-decoration:underline}</style>'
+POWERED = '<a class="bp-pw" href="https://builderpro-os.com/?ref=calculator" target="_blank" rel="noopener">Powered by BuilderPro OS</a><style>.bp-pw{display:block;width:max-content;margin:12px auto 8px;font:500 12px/1.4 \'Inter Tight\',-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;color:#5B6472;text-decoration:none;letter-spacing:.01em}.bp-pw:hover,.bp-pw:focus-visible{color:#667085;text-decoration:underline}</style>'
 
 # the result-screen extras (Good / Better / Best, monthly payment, request sent):
 # one shared file, copied next to the pages and versioned so a change reaches visitors

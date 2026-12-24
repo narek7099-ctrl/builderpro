@@ -155,17 +155,20 @@
        22% of one core: slower machines get fewer frames, and a machine too slow
        for even 6 a second gets a still picture. It also rests while the person
        is scrolling, clicking or typing, so the app has the machine then. */
-    var s = null, on = true, still = false, last = 0, fps = 30, need = true, busy = false, cost = 0, slow = false, clock = 0;
+    var s = null, on = true, still = false, last = 0, fps = 30, need = true, busy = false, cost = 0, slow = false, clock = 0, seen = 0, again = 0;
     var tick = function () {
       var now = performance.now();
       var rate = Math.min(fps, 220 / Math.max(cost, 1));   /* 2026-11-17: about 22% of one core (was 15%), for a smoother glide */
-      if (cost && rate < 6) slow = true;
+      /* the first frames are always the slowest (the page is still loading), so they don't count; a machine
+         that is slow later holds still for 8 seconds, then gets another try (2026-12-24) */
+      if (!slow && seen > 14 && rate < 6) { slow = true; again = now + 8000; }
+      if (slow && now > again) { slow = false; seen = 6; cost = 0; }
       var moving = !still && !slow && !busy;
       if (s && on && (need || (moving && now - last >= 1000 / rate - 2))) {
         last = now; need = false;
         if (moving) clock += Math.min(80, now - (tick.prev || now));   /* time only runs while it moves, so it never jumps */
         var a = performance.now(); s.frame(still ? 0 : clock + 1000); var d = performance.now() - a;
-        cost = cost ? cost * 0.85 + d * 0.15 : d;
+        if (++seen > 6) cost = cost ? cost * 0.85 + d * 0.15 : d;
       }
       tick.prev = now;
       (self.requestAnimationFrame || function (f) { return setTimeout(function () { f(performance.now()); }, 16); })(tick);
