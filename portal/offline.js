@@ -116,7 +116,7 @@
   /* functions that must never be answered from the device (sign-ins, money, live checks) */
   var NEVER = { portal_finance_save: 1, bp_touch: 1 };
   /* server functions never answered from the device */
-  var NEVER_FN = /^(test-login|system-test|stripe|billing|account|team-invite|ai-|aiceo|blueprint|supply-scan|lisa|voice|twilio|job-done|contract-sign|homeowner)/;
+  var NEVER_FN = /^(test-login|system-test|stripe|billing|account|team-invite|ai-|aiceo|blueprint|supply-scan|lisa|voice|twilio|job-done|job-complete|contract-sign|homeowner)/;
   function kindOf(u, method, body) {
     if (u.origin !== SB) return 'pass';
     var p = u.pathname, m;
