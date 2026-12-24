@@ -7,7 +7,7 @@
      type     General Sans (Geist behind it). Headlines 600 at -0.03em,
               uppercase 12px 600 captions for labels
      colour   canvas #EDF1F6, cards white, ink #1F2125, muted #788493,
-              ONE accent #2355D1, hairlines rgba(31,33,37,.10)
+              ONE accent #096D4F, hairlines rgba(31,33,37,.10)
      shape    16px cards, flat (no drop shadows), every button a fully
               rounded uppercase pill; ink by default, blue on hover
      motion   ease-settle for things arriving, ease-pill for fills,
@@ -29,7 +29,7 @@
   --bg:#EDF1F6; --bg-2:#DEE3EA; --card:#ffffff; --soft:#F5F7F9;
   --line:rgba(31,33,37,.10); --line-2:#E6EBF1;
   --ink:#1F2125; --ink-2:#1F2125; --grey:#788493; --grey-l:#9aa3b1; --mu:#788493;
-  --blue:#2355D1; --blue-d:#1A3D97; --blue-l:#EAEFFB; --blue-glow:transparent;
+  --blue:#096D4F; --blue-d:#074E39; --blue-l:#DEF4ED; --blue-glow:transparent;
   --edge:transparent;
   --side-a:#ffffff; --side-b:#ffffff;
   --bpc-grid:#E6EBF1;
@@ -38,7 +38,7 @@
   --bg:#000c1c; --bg-2:#1a1c1f; --card:#1e2024; --soft:#26292d;
   --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.07);
   --ink:#EDF1F6; --grey:#93a0b2; --grey-l:#6c7a8e; --mu:#93a0b2;
-  --blue:#4E78E1; --blue-d:#90AAEC; --blue-l:#303439; --blue-glow:transparent;
+  --blue:#0C8E67; --blue-d:#4EBE9C; --blue-l:#303439; --blue-glow:transparent;
   --edge:transparent;
   --side-a:#1e2024; --side-b:#1e2024;
 }
@@ -141,7 +141,7 @@
   transition:background-color .3s ease,color .3s ease,border-color .3s ease !important;
 }
 #bpx#bpx .bpx-jt:hover{background:var(--bg-2) !important;border-color:var(--bg-2) !important}
-#bpx#bpx .bpx-jt.on,#bpx#bpx .bpx-jt.active{background:var(--ink) !important;border-color:var(--ink) !important;color:#fff !important;box-shadow:none !important}
+#bpx#bpx .bpx-jt.on,#bpx#bpx .bpx-jt.active{background:#D5F4E9 !important;border-color:#B4E8D7 !important;color:#075E46 !important;box-shadow:none !important}
 #bpx#bpx.bpx-dark .bpx-jt.on,#bpx#bpx.bpx-dark .bpx-jt.active{background:var(--blue) !important;border-color:var(--blue) !important}
 
 /* ---------- badges and pills ---------- */
@@ -154,7 +154,7 @@
   transition:border-color .3s ease,box-shadow .3s ease !important;
 }
 #bpx#bpx input:not([type=checkbox]):not([type=radio]):not([type=range]):focus,#bpx#bpx select:focus,#bpx#bpx textarea:focus{
-  border-color:var(--blue) !important;box-shadow:0 0 0 3px rgba(36,86,211,.15) !important;outline:none !important;
+  border-color:var(--blue) !important;box-shadow:0 0 0 3px rgba(10,110,80,.15) !important;outline:none !important;
 }
 #bpx#bpx input[type=checkbox],#bpx#bpx input[type=radio],#bpx#bpx input[type=range]{accent-color:var(--blue)}
 #bpx#bpx label,#bpx#bpx .st-lab{color:var(--ink)}
@@ -168,7 +168,7 @@
 #bpx#bpx .bpx-ctable tbody tr{transition:background-color .3s ease}
 
 /* ---------- modals: a white card over a soft ink veil ---------- */
-#bpx#bpx .bpx-modal{background:rgba(0,21,48,.45) !important;backdrop-filter:blur(8px)}
+#bpx#bpx .bpx-modal{background:rgba(31,33,37,.45) !important;backdrop-filter:blur(8px)}
 #bpx#bpx .bpx-modalcard{border:0 !important;border-radius:var(--r-lg) !important;box-shadow:0 0 5px rgba(31,33,37,.10) !important;animation:bpxThemeIn .45s cubic-bezier(.39,.575,.565,1) both}
 #bpx#bpx .bpx-modalcard h3{font-weight:600 !important;letter-spacing:-.03em !important;font-size:22px !important}
 @keyframes bpxThemeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -185,7 +185,7 @@
 #bpx#bpx [class*="sp-"] .bpx-btn:not(.ghost),#bpx#bpx .sp-inline{background-image:none !important}
 #bpx#bpx .sp-aisle,#bpx#bpx .sp-card,#bpx#bpx .sp-pk-card{box-shadow:none !important;transform:none !important}
 #bpx#bpx .sp-aisle:hover{border-color:var(--ink) !important}
-#bpx#bpx .sp-dept.on{background:var(--ink) !important;border-color:var(--ink) !important}
+#bpx#bpx .sp-dept.on{background:#D5F4E9 !important;border-color:#B4E8D7 !important}
 #bpx#bpx .sp-dept{border-radius:40px !important}
 
 /* ---------- mobile ---------- */
@@ -207,7 +207,7 @@
 
 /* ---------- hover: colour, never a lift or a glow ---------- */
 #bpx#bpx .sp-card:hover,#bpx#bpx .sp-card:focus-visible,#bpx#bpx .sp-chain:hover,#bpx#bpx .sp-dir-c:hover,#bpx#bpx .sp-aisle:hover{transform:none !important;box-shadow:none !important;border-color:var(--ink) !important}
-#bpx#bpx .sp-pk-box:focus-within{border-color:var(--blue) !important;box-shadow:0 0 0 3px rgba(36,86,211,.15) !important}
+#bpx#bpx .sp-pk-box:focus-within{border-color:var(--blue) !important;box-shadow:0 0 0 3px rgba(10,110,80,.15) !important}
 #bpx#bpx .sp-pk-box{border-radius:40px !important}
 
 /* ---------- charts: the site's blue leads, tooltips are flat cards ---------- */

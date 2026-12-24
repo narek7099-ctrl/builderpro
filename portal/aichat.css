@@ -12,19 +12,19 @@
 @top .oaw-sug { background: #EEF1F6 !important; border: 1px solid transparent !important; color: #1F2125 !important; font-weight: 600 !important }
 @top .oaw-sug::after { color: #0F8A6C !important; opacity: 1 !important }
 @top .oaw-sug:hover { background: #E2E8EF !important; border-color: transparent !important }
-@top .oaw-m.u { background: #1F2125 !important; color: #FFFFFF !important; box-shadow: none !important }
+@top .oaw-m.u { background: #D5F4E9 !important; color: #1F2125 !important; box-shadow: none !important }
 @top .oaw-m.b { background: #EEF1F6 !important; color: #1F2125 !important; border: 0 !important }
 @top .oaw-typing i { background: #8A8F98 !important }
 @top .oaw-in { background: #FFFFFF !important; border-top: 1px solid #E6EBF1 !important }
 @top .oaw-in input { background: #EEF1F6 !important; border: 1px solid transparent !important; color: #1F2125 !important; box-shadow: none !important }
-@top .oaw-in input:focus { background: #FFFFFF !important; border-color: #2456D3 !important; box-shadow: none !important }
+@top .oaw-in input:focus { background: #FFFFFF !important; border-color: #0A6E50 !important; box-shadow: none !important }
 @top .oaw-in button:not(.oaw-mic) { background: #16C79A !important; box-shadow: none !important }
 @top .oaw-in button:not(.oaw-mic) svg { stroke: #1F2125 !important }
 @top .oaw-in .oaw-mic { width: 44px !important; height: 44px !important; border-radius: 50% !important; display: grid !important; place-items: center !important; background: #EEF1F6 !important; color: #1F2125 !important; box-shadow: none !important; opacity: 1 !important; animation: none }
 @top .oaw-in .oaw-mic svg { stroke: #1F2125 !important; fill: none !important }
 @top .oaw-in .oaw-mic.on { background: #1F2125 !important; color: #16C79A !important; animation: oawMic 1.2s ease-out infinite }
 @top .oaw-in .oaw-mic.on svg { stroke: #16C79A !important }
-@top .oaw-redo { color: #2456D3 !important }
+@top .oaw-redo { color: #0A6E50 !important }
 @top.bp-m .hl-rb.p { background: #1F2125 !important; color: #16C79A !important; box-shadow: none !important }
 /* dark */
 @top.bpx-dark .oaw-panel { background: #1E2024 !important; border-color: #34383E !important }
@@ -35,10 +35,10 @@
 @top.bpx-dark .oaw-sug { background: #272A2E !important; color: #E8ECF3 !important }
 @top.bpx-dark .oaw-sug:hover { background: #2E3237 !important }
 @top.bpx-dark .oaw-sug::after { color: #16C79A !important }
-@top.bpx-dark .oaw-m.u { background: #2456D3 !important }
+@top.bpx-dark .oaw-m.u { background: #0A6E50 !important }
 @top.bpx-dark .oaw-m.b { background: #272A2E !important; color: #E8ECF3 !important }
 @top.bpx-dark .oaw-in input { background: #272A2E !important; color: #E8ECF3 !important }
-@top.bpx-dark .oaw-in input:focus { border-color: #5B82E6 !important }
+@top.bpx-dark .oaw-in input:focus { border-color: #379679 !important }
 @top.bpx-dark .oaw-in .oaw-mic { background: #272A2E !important; color: #E8ECF3 !important }
 @top.bpx-dark .oaw-in .oaw-mic svg { stroke: #E8ECF3 !important }
 @top.bp-m.bpx-dark .oaw-head::before { background: #3B4147 !important }
@@ -49,13 +49,13 @@
 @top .bpx-rg-chat { gap: 10px !important; padding: 10px 2px !important }
 @top .bpx-rg-msg { border-radius: 18px !important; padding: 10px 14px !important; font-size: 14px !important; border: 0 !important; box-shadow: none !important }
 @top .bpx-rg-msg.ai { background: #EEF1F6 !important; color: #1F2125 !important; border-bottom-left-radius: 6px !important; align-self: flex-start }
-@top .bpx-rg-msg.me { background: #1F2125 !important; color: #FFFFFF !important; border-bottom-right-radius: 6px !important; align-self: flex-end }
+@top .bpx-rg-msg.me { background: #D5F4E9 !important; color: #1F2125 !important; border-bottom-right-radius: 6px !important; align-self: flex-end }
 @top .bpx-rg-input { display: flex !important; gap: 8px !important; align-items: center !important; padding-top: 12px !important; border-top: 1px solid #E6EBF1 !important }
 @top .bpx-rg-input input { flex: 1 !important; height: 44px !important; border-radius: 999px !important; padding: 0 18px !important; background: #EEF1F6 !important; border: 1px solid transparent !important; color: #1F2125 !important; box-shadow: none !important }
-@top .bpx-rg-input input:focus { background: #FFFFFF !important; border-color: #2456D3 !important; outline: none !important }
+@top .bpx-rg-input input:focus { background: #FFFFFF !important; border-color: #0A6E50 !important; outline: none !important }
 @top .bpx-rg-input .bpx-btn { height: 44px !important; border-radius: 999px !important; background: #16C79A !important; color: #1F2125 !important; font-weight: 700 !important; box-shadow: none !important }
 @top.bpx-dark .bpx-rg-msg.ai { background: #272A2E !important; color: #E8ECF3 !important }
-@top.bpx-dark .bpx-rg-msg.me { background: #2456D3 !important }
+@top.bpx-dark .bpx-rg-msg.me { background: #0A6E50 !important }
 @top.bpx-dark .bpx-rg-input { border-top-color: #34383E !important }
 @top.bpx-dark .bpx-rg-input input { background: #272A2E !important; color: #E8ECF3 !important }
 
@@ -72,13 +72,13 @@
 @top .ai-av .ms { color: #16C79A !important }
 @top .ai-hello h2 { color: #1F2125 !important }
 @top .ai-m { color: #1F2125 !important }
-@top .ai-m.u { background: #1F2125 !important; color: #FFFFFF !important; border-radius: 18px 18px 6px 18px !important; box-shadow: none !important; border: 0 !important }
+@top .ai-m.u { background: #D5F4E9 !important; color: #1F2125 !important; border-radius: 18px 18px 6px 18px !important; box-shadow: none !important; border: 0 !important }
 @top .ai-tools span { background: #EEF1F6 !important; color: #6E7380 !important }
 @top .ai-deep { background: #E6F8F2 !important; color: #0F8A6C !important }
 @top .ai-hint button { background: #EEF1F6 !important; border: 1px solid transparent !important; color: #1F2125 !important; font-weight: 600 !important; border-radius: 14px !important }
 @top .ai-hint button:hover { background: #E2E8EF !important }
 @top .ai-box { background: #EEF1F6 !important; border: 1px solid transparent !important; box-shadow: none !important; border-radius: 999px !important }
-@top .ai-box:focus-within { background: #FFFFFF !important; border-color: #2456D3 !important }
+@top .ai-box:focus-within { background: #FFFFFF !important; border-color: #0A6E50 !important }
 @top .ai-box textarea { color: #1F2125 !important }
 @top .ai-send { background: #16C79A !important; box-shadow: none !important; width: 40px !important; height: 40px !important; min-width: 40px !important; border-radius: 50% !important; padding: 0 !important }
 @top .ai-send .ms { color: #1F2125 !important }
@@ -86,7 +86,7 @@
 @top .ai-send:disabled .ms { color: #7FA99A !important }
 @top .ai-ap { background: #FFFFFF !important; border-color: #DEE3EA !important }
 @top .cd-ask { background: #EEF1F6 !important; border: 1px solid transparent !important }
-@top .cd-ask:focus-within { background: #FFFFFF !important; border-color: #2456D3 !important }
+@top .cd-ask:focus-within { background: #FFFFFF !important; border-color: #0A6E50 !important }
 @top .cd-ask button { background: #16C79A !important; color: #1F2125 !important }
 @top .cd-ask button .ms { color: #1F2125 !important }
 @top.bpx-dark .ai-wrap { background: #1E2024 !important; border-color: #34383E !important }
@@ -97,7 +97,7 @@
 @top.bpx-dark .ai-side :is(.ai-new, .ai-new.on) { background: #16C79A !important; color: #1F2125 !important }
 @top.bpx-dark .ai-av { background: #2A2D32 !important }
 @top.bpx-dark :is(.ai-m, .ai-hello h2, .ai-box textarea) { color: #E8ECF3 !important }
-@top.bpx-dark .ai-m.u { background: #2456D3 !important; color: #FFFFFF !important }
+@top.bpx-dark .ai-m.u { background: #0A6E50 !important; color: #FFFFFF !important }
 @top.bpx-dark :is(.ai-hint button, .ai-box, .ai-tools span, .cd-ask) { background: #272A2E !important; color: #E8ECF3 !important }
 @top.bpx-dark .ai-send:disabled { background: #1F3A33 !important }
 @al .ai-side :is(.ai-new, .ai-new.on) { background: #16C79A !important; border: 0 !important; box-shadow: none !important; color: #1F2125 !important; font-weight: 700 !important; border-radius: 999px !important }

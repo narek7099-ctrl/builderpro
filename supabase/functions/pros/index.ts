@@ -146,9 +146,9 @@ function place(p: Pro, loc: string): "area" | "nearby" | "" {
   if (String(p.city || "").toLowerCase().includes(l)) return "nearby";
   return "";
 }
-const COLS = "id,name,trade,services,about,city,state,zips,area,phone,website,logo,color,yelp_id,yelp,yelp_at,photos,bp_rating,bp_count,bp_reviews,bp_cats,bp_hire,sample,license";
+const COLS = "id,name,trade,services,about,city,state,zips,area,phone,website,logo,color,yelp_id,yelp,yelp_at,photos,projects,tagline,bp_rating,bp_count,bp_reviews,bp_cats,bp_hire,sample,license";
 const pub = (p: Pro, m: string) => ({
-  id: p.id, name: p.name, trade: p.trade, services: services(p.services), about: p.about,
+  id: p.id, name: p.name, trade: p.trade, services: services(p.services), about: p.about, tagline: String(p.tagline || ""),
   city: p.city, state: p.state, area: p.area, phone: p.phone,
   zip: /^\d{5}$/.test(String((p.zips ?? [])[0] ?? "")) ? String(p.zips[0]) : "", // the first ZIP they work in: the website map pins them there
   website: p.website ? (/^https?:\/\//i.test(p.website) ? p.website : "https://" + p.website) : "",
@@ -280,7 +280,9 @@ async function yelpFresh(p: Pro): Promise<Pro> {
 const half = (n: unknown) => Math.round((Number(n) || 0) * 10) / 10;
 function summary(p: Pro) {
   const y: Pro = p.yelp && Object.keys(p.yelp).length && p.yelp_at && Date.now() - Date.parse(p.yelp_at) < 24 * 3600 * 1000 ? p.yelp : {};
-  const photos: string[] = [...(Array.isArray(p.photos) ? p.photos : []), ...(Array.isArray(y.photos) ? y.photos : [])];
+  // a listing without its own photos uses the first one of each project
+  const work: string[] = (Array.isArray(p.projects) ? p.projects : []).map((x: Pro) => String(x?.photos?.[0] ?? "")).filter(Boolean);
+  const photos: string[] = [...(Array.isArray(p.photos) ? p.photos : []), ...work, ...(Array.isArray(y.photos) ? y.photos : [])];
   return {
     cover: photos[0] || "", photoCount: photos.length,
     builderpro: p.bp_count > 0 ? { rating: half(p.bp_rating), count: p.bp_count, hire: Number.isFinite(p.bp_hire) ? p.bp_hire : null } : null,
@@ -485,7 +487,7 @@ async function one(b: Pro, req: Request) {
   return json({
     ok: true,
     pro: {
-      ...pub(p, ""), photos,
+      ...pub(p, ""), photos, projects: Array.isArray(p.projects) ? p.projects : [],
       zips: p.zips ?? [], calc, book: ex.book, chat: ex.chat, assistant: ex.assistant,
       ...(caLic ? { caLicense: caLic } : {}), ...(facts[caLic] ? { facts: facts[caLic] } : {}),
       builderpro: p.bp_count > 0 ? {

@@ -11,7 +11,7 @@
 #bpx .sp-check{display:flex;align-items:center;gap:8px;font-size:14px;margin:8px 0 2px;text-transform:none;letter-spacing:0}
 #bpx .sp-check input{width:auto;margin:0}
 #bpx .sp-note{display:block;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:500;line-height:1.55;margin-bottom:16px;background:var(--tint,#F5F7F9);border:1px solid var(--line);color:inherit}
-#bpx .sp-note.warn{background:#F0F3FC;border-color:#2455D2;color:#0e4792}
+#bpx .sp-note.warn{background:#E6F7F2;border-color:#096D4F;color:#07543D}
 #bpx .sp-note.bad{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
 #bpx .sp-note .ms{font-size:18px;vertical-align:-4px;margin-right:7px}
 
@@ -28,8 +28,8 @@
 /* stock marks */
 #bpx .sp-stk{display:inline-block;font-size:11.5px;font-weight:650;border-radius:999px;padding:3px 9px;white-space:nowrap}
 #bpx .sp-stk.ok{background:#E8F9F4;color:#087F61}
-#bpx .sp-stk.low{background:#E4EAFA;color:#00439a}
-#bpx .sp-stk.out{background:#EEF2FC;color:#1A3F9B}
+#bpx .sp-stk.low{background:#D3F0E8;color:#07523B}
+#bpx .sp-stk.out{background:#E4F6F1;color:#07503A}
 #bpx .sp-stk.unk{background:var(--tint,#F5F7F9);color:var(--grey)}
 
 /* parts list builder */
@@ -100,7 +100,7 @@
 #bpx .sp-scan-tot .bpx-mut{display:block;font-size:11.5px}
 #bpx .sp-scan-tot b{font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #bpx .sp-var{font-weight:650}
-#bpx .sp-var.bad{color:#1A3F9B}
+#bpx .sp-var.bad{color:#07503A}
 #bpx .sp-var.good{color:#087F61}
 #bpx .sp-var small,#bpx .bpx-ctable td small{display:block;font-weight:500;font-size:11px;color:var(--grey)}
 #bpx .sp-stk em{font-style:normal;opacity:.7;font-weight:500}
@@ -198,7 +198,7 @@
 #bpx .sp-win{background:#087F61;color:#1F2125;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;letter-spacing:.01em}
 #bpx.bpx-dark .sp-win{background:#13A27E}
 #bpx .sp-two .bpx-ptitle .lg2{margin-left:9px}
-#bpx .bpx-stat .sp-ex{display:block;font-size:11.5px;font-weight:700;color:#0e4792;letter-spacing:0}
+#bpx .bpx-stat .sp-ex{display:block;font-size:11.5px;font-weight:700;color:#07543D;letter-spacing:0}
 
 /* the ticket: a delivery is not a counter visit */
 #bpx .sp-ticket-del{display:flex;gap:12px;align-items:center;border:1px dashed var(--line);border-radius:12px;padding:14px 16px;margin:16px 0}
@@ -206,7 +206,7 @@
 #bpx .sp-ticket-del b{display:block;font-size:14.5px}
 #bpx .sp-ticket-del .bpx-mut{font-size:12.5px}
 #bpx .sp-ticket-ask{display:block;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.6;color:var(--grey)}
-#bpx .sp-ticket-ask .ms{font-size:17px;color:#1A3F9B;vertical-align:-4px;margin-right:5px}
+#bpx .sp-ticket-ask .ms{font-size:17px;color:#07503A;vertical-align:-4px;margin-right:5px}
 #bpx .sp-skip{text-align:center;font-size:12.5px;color:var(--grey);margin-top:-4px;padding-bottom:2px}
 
 /* near me + quote request */
@@ -226,11 +226,11 @@
 #bpx .sp-kitcue-b{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 #bpx .sp-foot{display:flex;justify-content:flex-end;margin-top:16px;opacity:.8}
 #bpx .bpx-jt i{font-style:normal;font-size:11px;font-weight:800;background:var(--blue);color:#fff;border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:1px}
-#bpx .bpx-jt.on i{background:var(--ink)}
+#bpx .bpx-jt.on i{background:#D5F4E9}
 
 /* an item the branch prices, on the plan and on the ticket */
-#bpx .sp-tbc{display:inline-block;font-size:11px;font-weight:700;color:#1A3F9B;background:rgba(9,83,180,.1);border-radius:999px;padding:2px 8px;white-space:nowrap}
-#bpx.bpx-dark .sp-tbc{color:#5a96e5;background:rgba(90,150,229,.14)}
+#bpx .sp-tbc{display:inline-block;font-size:11px;font-weight:700;color:#07503A;background:rgba(9,99,72,.1);border-radius:999px;padding:2px 8px;white-space:nowrap}
+#bpx.bpx-dark .sp-tbc{color:#3DA586;background:rgba(61,165,134,.14)}
 
 /* asking for the branch email, inside the ticket */
 #bpx .sp-ask{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0 4px;background:var(--soft)}
@@ -246,7 +246,7 @@
 /* the Materials tab on a project */
 #bpx .sp-mat-sum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:2px 0 12px;font-size:13.5px;color:var(--grey)}
 #bpx .sp-mat-sum b{font-size:20px;letter-spacing:-.02em;color:var(--ink)}
-#bpx .sp-mat-sum em{font-style:normal;color:#1A3F9B;font-weight:600}
+#bpx .sp-mat-sum em{font-style:normal;color:#07503A;font-weight:600}
 #bpx .sp-mat-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto 20px;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
 #bpx .sp-mat-row:hover .sp-mat-who b{color:var(--blue)}
 #bpx .sp-mat-row .ms{color:var(--grey-l);font-size:20px}
@@ -255,7 +255,7 @@
 #bpx .sp-mat-who span{display:block;font-size:12px;color:var(--grey)}
 #bpx .sp-mat-st{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--grey);white-space:nowrap}
 #bpx .sp-mat-st.good{color:#087F61;background:rgba(8,127,97,.1)}
-#bpx .sp-mat-st.warn{color:#1A3F9B;background:rgba(9,83,180,.1)}
+#bpx .sp-mat-st.warn{color:#07503A;background:rgba(9,99,72,.1)}
 #bpx .sp-mat-row.draft{grid-template-columns:minmax(0,1fr) auto 20px}
 #bpx .sp-mat-acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 #bpx .sp-mat-acts .bpx-btn{margin:0}
@@ -269,28 +269,28 @@
 #bpx .sp-chip .sp-ic{width:22px;height:22px}
 #bpx .sp-chip.sm{width:30px;height:30px;border-radius:8px}
 #bpx .sp-chip.sm .sp-ic{width:18px;height:18px}
-#bpx .sp-chip[data-fam=roof] {color:#2c5fa2;background:rgba(44,95,162,.1)}
+#bpx .sp-chip[data-fam=roof] {color:#096C4E;background:rgba(9,108,78,.1)}
 #bpx .sp-chip[data-fam=hvac] {color:#1f7a8c;background:rgba(31,122,140,.1)}
-#bpx .sp-chip[data-fam=plumb]{color:#2b5fad;background:rgba(43,95,173,.1)}
-#bpx .sp-chip[data-fam=elec] {color:#1a56a4;background:rgba(26,86,164,.11)}
-#bpx .sp-chip[data-fam=paint]{color:#4f6ba3;background:rgba(79,107,163,.1)}
+#bpx .sp-chip[data-fam=plumb]{color:#0A6E50;background:rgba(10,110,80,.1)}
+#bpx .sp-chip[data-fam=elec] {color:#096448;background:rgba(9,100,72,.11)}
+#bpx .sp-chip[data-fam=paint]{color:#0B7A59;background:rgba(11,122,89,.1)}
 #bpx .sp-chip[data-fam=land] {color:#087F61;background:rgba(8,127,97,.1)}
 #bpx .sp-chip[data-fam=conc] {color:#5b6472;background:rgba(91,100,114,.12)}
 /* the tints are mixed for a white card, so on the dark card they are lifted
    rather than re-picked, which keeps the same hue reading */
 #bpx.bpx-dark .sp-chip{background:rgba(255,255,255,.06)}
-#bpx.bpx-dark .sp-chip[data-fam=roof] {color:#6698d9;background:rgba(102,152,217,.13)}
+#bpx.bpx-dark .sp-chip[data-fam=roof] {color:#3EA787;background:rgba(62,167,135,.13)}
 #bpx.bpx-dark .sp-chip[data-fam=hvac] {color:#5fb6c6;background:rgba(95,182,198,.13)}
-#bpx.bpx-dark .sp-chip[data-fam=plumb]{color:#7ba6e8;background:rgba(123,166,232,.13)}
-#bpx.bpx-dark .sp-chip[data-fam=elec] {color:#5591e0;background:rgba(85,145,224,.13)}
-#bpx.bpx-dark .sp-chip[data-fam=paint]{color:#8ca5d6;background:rgba(140,165,214,.13)}
+#bpx.bpx-dark .sp-chip[data-fam=plumb]{color:#44B795;background:rgba(68,183,149,.13)}
+#bpx.bpx-dark .sp-chip[data-fam=elec] {color:#0EA376;background:rgba(14,163,118,.13)}
+#bpx.bpx-dark .sp-chip[data-fam=paint]{color:#44B795;background:rgba(68,183,149,.13)}
 #bpx.bpx-dark .sp-chip[data-fam=land] {color:#21CBA0;background:rgba(63,224,182,.13)}
 #bpx.bpx-dark .sp-chip[data-fam=conc] {color:#a3adbb;background:rgba(163,173,187,.13)}
 
 /* ---------- the search-first picker ---------- */
 #bpx .sp-pk{margin-top:14px}
 #bpx .sp-pk-box{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);padding:0 12px}
-#bpx .sp-pk-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,86,211,.12)}
+#bpx .sp-pk-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,110,80,.12)}
 #bpx .sp-pk-box .ms{font-size:20px;color:var(--grey);flex:none}
 #bpx .sp-pk-box input{flex:1;min-width:0;margin:0;border:0;background:none;padding:12px 0;font:inherit;font-size:14.5px;color:inherit;outline:none}
 #bpx .sp-pk-clr{flex:none;border:0;background:none;color:var(--grey);font-size:20px;line-height:1;cursor:pointer;padding:4px 2px}
@@ -309,7 +309,7 @@
 #bpx .sp-pk-sup{white-space:nowrap}
 #bpx .sp-pk-stk{font-size:11.5px;font-weight:600}
 #bpx .sp-pk-stk.ok{color:#087F61}
-#bpx .sp-pk-stk.out{color:#1A3F9B}
+#bpx .sp-pk-stk.out{color:#07503A}
 #bpx .sp-pk-more,#bpx .sp-pk-none{font-size:11.5px;color:var(--grey-l,var(--grey))}
 #bpx .sp-pk-add{flex:none;min-width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:600;color:var(--grey);background:var(--card,#fff);padding:0 9px}
 #bpx .sp-pk-row:hover .sp-pk-add{border-color:var(--blue);color:var(--blue)}
@@ -317,7 +317,7 @@
 #bpx .sp-pk-empty b{display:block;font-size:14px}
 #bpx .sp-pk-empty span{display:block;font-size:12.5px;line-height:1.55;color:var(--grey);margin-top:4px}
 #bpx .sp-pk-empty-b{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:11px}
-#bpx .sp-pk-flash{height:0;overflow:hidden;opacity:0;font-size:12.5px;font-weight:600;color:#087F61;transition:opacity .18s}
+#bpx .sp-pk-flash{height:0;overflow:hidden;opacity:0;font-size:12.5px;font-weight:600;color:#087F61;transition:opacity .2s}
 #bpx .sp-pk-flash.on{height:auto;opacity:1;margin-top:9px}
 /* the list being built, now with the category chip in front */
 #bpx .sp-item{grid-template-columns:30px minmax(0,1fr) 72px 84px 34px}
@@ -378,7 +378,7 @@
 @media(max-width:520px){#bpx .sp-shelf{grid-template-columns:1fr 1fr;gap:9px}}
 
 #bpx .sp-card{display:flex;flex-direction:column;gap:7px;border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);padding:11px;cursor:pointer;text-align:left;position:relative;transition:border-color .15s,box-shadow .15s,transform .15s}
-#bpx .sp-card:hover,#bpx .sp-card:focus-visible{border-color:var(--blue);box-shadow:0 6px 18px rgba(36,86,211,.1);transform:translateY(-2px);outline:none}
+#bpx .sp-card:hover,#bpx .sp-card:focus-visible{border-color:var(--blue);box-shadow:0 6px 18px rgba(10,110,80,.1);transform:translateY(-2px);outline:none}
 #bpx .sp-card.on{border-color:#8EE5CC;background:linear-gradient(0deg,rgba(8,127,97,.04),rgba(8,127,97,.04)),var(--card,#fff)}
 @media(prefers-reduced-motion:reduce){#bpx .sp-card{transition:none}#bpx .sp-card:hover{transform:none}}
 /* the picture well: a big category icon, since there are no photographs */
@@ -407,7 +407,7 @@
 #bpx .sp-dept .sp-ic{width:15px;height:15px}
 #bpx .sp-dept i{font-style:normal;font-size:11px;font-weight:600;opacity:.6}
 #bpx .sp-dept:hover{border-color:var(--blue);color:var(--blue)}
-#bpx .sp-dept.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#bpx .sp-dept.on{background:#D5F4E9;border-color:#B4E8D7;color:#075E46}
 #bpx .sp-dept.on i{opacity:.75}
 #bpx.bpx-dark .sp-dept.on{background:var(--blue);border-color:var(--blue)}
 
@@ -436,7 +436,7 @@
    is why the field kept drawing a second box inside the first. */
 #bpx .sp-pk-box input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]){
   border:0 !important;background:none !important;border-radius:0 !important;box-shadow:none !important}
-#bpx .sp-pk-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,99,230,.16)}
+#bpx .sp-pk-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(11,124,90,.16)}
 #bpx .sp-pk-box input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):focus{
   border:0 !important;box-shadow:none !important}
 
@@ -470,16 +470,16 @@
 #bpx .sp-sup-vs .bpx-mut{font-size:11.5px;line-height:1.4}
 #bpx .sp-vs{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
 #bpx .sp-vs.good{background:#E8F9F4;color:#087F61}
-#bpx .sp-vs.bad{background:#EEF2FC;color:#1A3F9B}
+#bpx .sp-vs.bad{background:#E4F6F1;color:#07503A}
 #bpx .sp-vs.even{background:var(--soft);color:var(--grey)}
 #bpx.bpx-dark .sp-vs.good{background:rgba(19,158,124,.16);color:#21CBA0}
-#bpx.bpx-dark .sp-vs.bad{background:rgba(9,112,247,.16);color:#5980E3}
+#bpx.bpx-dark .sp-vs.bad{background:rgba(12,135,98,.16);color:#0D966D}
 
 /* the chains we already know: a directory you can see, not a modal */
 #bpx .sp-chains{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
 @media(max-width:560px){#bpx .sp-chains{grid-template-columns:1fr}}
 #bpx .sp-chain{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);padding:10px 12px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
-#bpx .sp-chain:hover{border-color:var(--blue);box-shadow:0 4px 14px rgba(36,86,211,.08)}
+#bpx .sp-chain:hover{border-color:var(--blue);box-shadow:0 4px 14px rgba(10,110,80,.08)}
 #bpx .sp-chain.on{border-color:#8EE5CC;background:linear-gradient(0deg,rgba(8,127,97,.04),rgba(8,127,97,.04)),var(--card,#fff)}
 #bpx .sp-chain-t{flex:1;min-width:0}
 #bpx .sp-chain-t b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -518,21 +518,21 @@
 #bpx .sp-card-art .sp-ic.big{width:46px;height:46px;stroke-width:1.5}
 /* the same family tints the category chips use, so one material reads the
    same colour wherever it appears */
-#bpx .sp-card-art[data-fam=roof] {color:#2c5fa2;background:rgba(44,95,162,.09)}
+#bpx .sp-card-art[data-fam=roof] {color:#096C4E;background:rgba(9,108,78,.09)}
 #bpx .sp-card-art[data-fam=hvac] {color:#1f7a8c;background:rgba(31,122,140,.09)}
-#bpx .sp-card-art[data-fam=plumb]{color:#2b5fad;background:rgba(43,95,173,.09)}
-#bpx .sp-card-art[data-fam=elec] {color:#1a56a4;background:rgba(26,86,164,.1)}
-#bpx .sp-card-art[data-fam=paint]{color:#4f6ba3;background:rgba(79,107,163,.09)}
+#bpx .sp-card-art[data-fam=plumb]{color:#0A6E50;background:rgba(10,110,80,.09)}
+#bpx .sp-card-art[data-fam=elec] {color:#096448;background:rgba(9,100,72,.1)}
+#bpx .sp-card-art[data-fam=paint]{color:#0B7A59;background:rgba(11,122,89,.09)}
 #bpx .sp-card-art[data-fam=land] {color:#087F61;background:rgba(8,127,97,.09)}
 #bpx .sp-card-art[data-fam=conc] {color:#5b6472;background:rgba(91,100,114,.1)}
-#bpx .sp-card-art[data-fam=pool] {color:#1B3F9D;background:rgba(2,119,189,.09)}
+#bpx .sp-card-art[data-fam=pool] {color:#07513B;background:rgba(11,130,94,.09)}
 #bpx .sp-card-art[data-fam=surf] {color:#8d6e63;background:rgba(141,110,99,.1)}
 #bpx .sp-card-art[data-fam=wood] {color:#6d4c41;background:rgba(109,76,65,.1)}
 #bpx.bpx-dark .sp-card-art{background:rgba(255,255,255,.05)}
-#bpx.bpx-dark .sp-card-art[data-fam=roof] {color:#6698d9} #bpx.bpx-dark .sp-card-art[data-fam=hvac]{color:#5fb6c6}
-#bpx.bpx-dark .sp-card-art[data-fam=plumb]{color:#7ba6e8} #bpx.bpx-dark .sp-card-art[data-fam=elec]{color:#5591e0}
-#bpx.bpx-dark .sp-card-art[data-fam=paint]{color:#8ca5d6} #bpx.bpx-dark .sp-card-art[data-fam=land]{color:#21CBA0}
-#bpx.bpx-dark .sp-card-art[data-fam=conc] {color:#a3adbb} #bpx.bpx-dark .sp-card-art[data-fam=pool]{color:#63b8e8}
+#bpx.bpx-dark .sp-card-art[data-fam=roof] {color:#3EA787} #bpx.bpx-dark .sp-card-art[data-fam=hvac]{color:#5fb6c6}
+#bpx.bpx-dark .sp-card-art[data-fam=plumb]{color:#44B795} #bpx.bpx-dark .sp-card-art[data-fam=elec]{color:#0EA376}
+#bpx.bpx-dark .sp-card-art[data-fam=paint]{color:#44B795} #bpx.bpx-dark .sp-card-art[data-fam=land]{color:#21CBA0}
+#bpx.bpx-dark .sp-card-art[data-fam=conc] {color:#a3adbb} #bpx.bpx-dark .sp-card-art[data-fam=pool]{color:#57C1A1}
 #bpx.bpx-dark .sp-card-art[data-fam=surf] {color:#c8a89c} #bpx.bpx-dark .sp-card-art[data-fam=wood]{color:#c2a094}
 /* the aisle this thing came from, bottom-left of the picture */
 #bpx .sp-card-cat{position:absolute;left:8px;bottom:7px;font-size:10px;font-weight:700;
@@ -580,14 +580,14 @@
 #bpx .sp-md-art{flex:none;width:116px;height:116px;border-radius:14px;display:flex;
   align-items:center;justify-content:center;background:var(--soft);color:var(--grey)}
 #bpx .sp-md-art .sp-ic.huge{width:62px;height:62px;stroke-width:1.4}
-#bpx .sp-md-art[data-fam=roof] {color:#2c5fa2;background:rgba(44,95,162,.09)}
+#bpx .sp-md-art[data-fam=roof] {color:#096C4E;background:rgba(9,108,78,.09)}
 #bpx .sp-md-art[data-fam=hvac] {color:#1f7a8c;background:rgba(31,122,140,.09)}
-#bpx .sp-md-art[data-fam=plumb]{color:#2b5fad;background:rgba(43,95,173,.09)}
-#bpx .sp-md-art[data-fam=elec] {color:#1a56a4;background:rgba(26,86,164,.1)}
-#bpx .sp-md-art[data-fam=paint]{color:#4f6ba3;background:rgba(79,107,163,.09)}
+#bpx .sp-md-art[data-fam=plumb]{color:#0A6E50;background:rgba(10,110,80,.09)}
+#bpx .sp-md-art[data-fam=elec] {color:#096448;background:rgba(9,100,72,.1)}
+#bpx .sp-md-art[data-fam=paint]{color:#0B7A59;background:rgba(11,122,89,.09)}
 #bpx .sp-md-art[data-fam=land] {color:#087F61;background:rgba(8,127,97,.09)}
 #bpx .sp-md-art[data-fam=conc] {color:#5b6472;background:rgba(91,100,114,.1)}
-#bpx .sp-md-art[data-fam=pool] {color:#1B3F9D;background:rgba(2,119,189,.09)}
+#bpx .sp-md-art[data-fam=pool] {color:#07513B;background:rgba(11,130,94,.09)}
 #bpx .sp-md-art[data-fam=surf] {color:#8d6e63;background:rgba(141,110,99,.1)}
 #bpx .sp-md-art[data-fam=wood] {color:#6d4c41;background:rgba(109,76,65,.1)}
 #bpx .sp-md-id{flex:1;min-width:0}
@@ -646,7 +646,7 @@
 /* category tiles: the landing view of the picker */
 #bpx .sp-aisles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:10px 0 18px}
 #bpx .sp-aisle{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);color:var(--ink);font:inherit;padding:12px 12px 12px 12px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
-#bpx .sp-aisle:hover{border-color:var(--blue);box-shadow:0 6px 18px rgba(0,21,48,.08);transform:translateY(-1px)}
+#bpx .sp-aisle:hover{border-color:var(--blue);box-shadow:0 6px 18px rgba(31,33,37,.08);transform:translateY(-1px)}
 #bpx .sp-aisle:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #bpx .sp-aisle-art{flex:0 0 52px;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;overflow:hidden;background:#F0F3F7}
 #bpx .sp-aisle-art .sp-ic{width:28px;height:28px}

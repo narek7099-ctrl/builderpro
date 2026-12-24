@@ -9,7 +9,7 @@
    marks #bpSign .br, and these defaults only fill in when they did not. */
 
 /* ---------- tokens: palette B when the contractor has no brand colour ---------- */
-#bpSign#bpSign.hp:not(.br) { --hp-blue: #16C79A; --hp-on: #1F2125; --hp-blue2: #2456D3; --hp-hover: #13B48B; --hp-bluesoft: #EEF2FC; --hp-ring: rgba(22,199,154,.24) }
+#bpSign#bpSign.hp:not(.br) { --hp-blue: #16C79A; --hp-on: #1F2125; --hp-blue2: #0A6E50; --hp-hover: #13B48B; --hp-bluesoft: #E4F6F1; --hp-ring: rgba(22,199,154,.24) }
 #bpSign#bpSign.hp { --hp-bg: #EEF1F6 !important; --hp-line: #E0E7EF; --hp-ink: #1F2125; font-family: 'Inter Tight', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif !important }
 #bpSign#bpSign.hp :is(button, input, textarea, select, .hp-tabbar > button) { font-family: inherit !important }
 body.bp-home { background: #EEF1F6 !important }
@@ -21,7 +21,7 @@ body.bp-home { background: #EEF1F6 !important }
 /* the project header: plain white, no tinted glow */
 #bpSign#bpSign.hp .hx-hero:not(.has-ph) { background: #FFFFFF !important; background-image: none !important }
 #bpSign#bpSign.hp .hx-hero:not(.has-ph) .hx-hero-ring .t { stroke: #E6EBF1 }
-#bpSign#bpSign.hp:not(.br) .hx-hero:not(.has-ph) .hx-hchip { color: #2456D3; background: #EEF2FC }
+#bpSign#bpSign.hp:not(.br) .hx-hero:not(.has-ph) .hx-hchip { color: #0A6E50; background: #E4F6F1 }
 #bpSign#bpSign.hp:not(.br) .hx-hero:not(.has-ph) .hx-hchip:nth-child(2) { color: #0F8A6C; background: #E7F8F2 }
 
 /* ---------- phone: warm top bar, plain tab bar like the contractor app ---------- */
@@ -83,7 +83,7 @@ body.bp-home { background: #EEF1F6 !important }
 /* ---------- 2026-12-06 sweep ---------- */
 /* the homeowner home's main shortcut (Message): mint with a navy icon, like every main action */
 #bpSign#bpSign .hd-act.pri .hd-act-c { background: #16C79A !important; color: #1F2125 !important; box-shadow: 0 6px 16px -8px rgba(22,199,154,.7) !important }
-#bpSign#bpSign .hd-act-c { color: #2456D3 }
+#bpSign#bpSign .hd-act-c { color: #0A6E50 }
 /* computer: Account at the foot of the sidebar shows as the open page when it is */
 @media (min-width:900px) {
   body.ho-has-tabs #bpSign#bpSign .ho-me.on { background: #FFFFFF !important; box-shadow: 0 1px 2px rgba(31,33,37,.06), 0 4px 12px rgba(31,33,37,.07) !important; border-top-color: transparent !important }
@@ -99,15 +99,15 @@ body.bp-home { background: #EEF1F6 !important }
 /* ---------- the project home, organized like the contractor's job page (2026-12-06) ---------- */
 /* one row of round actions under the header */
 #bpSign#bpSign .hx-acts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 12px }
-#bpSign#bpSign .hx-act { position: relative; all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 66px; border-radius: 16px; background: #FFFFFF; color: #2456D3;
-  box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05); -webkit-tap-highlight-color: transparent; transition: transform .12s ease }
+#bpSign#bpSign .hx-act { position: relative; all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 66px; border-radius: 16px; background: #FFFFFF; color: #0A6E50;
+  box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05); -webkit-tap-highlight-color: transparent; transition: transform .15s ease }
 #bpSign#bpSign .hx-act { position: relative }
 #bpSign#bpSign .hx-act .ms { font-size: 22px }
 #bpSign#bpSign .hx-act .hx-al { font-size: 13px; font-weight: 600 }
 #bpSign#bpSign .hx-act.pri { background: var(--hp-blue, #16C79A); color: var(--hp-on, #1F2125) }
 #bpSign#bpSign .hx-act:active { transform: scale(.96) }
-#bpSign#bpSign .hx-act:focus-visible { outline: 2px solid var(--hp-blue2, #2456D3); outline-offset: 2px }
-#bpSign#bpSign .hx-act em { position: absolute; top: 7px; right: calc(50% - 22px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #2456D3; color: #fff; font-style: normal; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px #fff }
+#bpSign#bpSign .hx-act:focus-visible { outline: 2px solid var(--hp-blue2, #0A6E50); outline-offset: 2px }
+#bpSign#bpSign .hx-act em { position: absolute; top: 7px; right: calc(50% - 22px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #0A6E50; color: #fff; font-style: normal; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px #fff }
 #bpSign#bpSign .hx-act.pri em { background: #1F2125; box-shadow: 0 0 0 2px var(--hp-blue, #16C79A) }
 /* the money in one strip */
 #bpSign#bpSign .hx-mstrip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #FFFFFF; border-radius: 18px; margin: 0 0 14px; overflow: hidden;
@@ -120,7 +120,7 @@ body.bp-home { background: #EEF1F6 !important }
 /* "Want something different?" as one row, like a settings row */
 #bpSign#bpSign .hx-askrow { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border-radius: 18px; background: #FFFFFF; margin: 0 0 14px;
   box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05) }
-#bpSign#bpSign .hx-askrow > .ms:first-child { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: #EEF2FC; color: #2456D3; font-size: 20px; flex: none }
+#bpSign#bpSign .hx-askrow > .ms:first-child { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: #E4F6F1; color: #0A6E50; font-size: 20px; flex: none }
 #bpSign#bpSign .hx-askrow > span:nth-child(2) { flex: 1; min-width: 0 }
 #bpSign#bpSign .hx-askrow b { display: block; font-size: 15px; font-weight: 650; color: #1F2125 }
 #bpSign#bpSign .hx-askrow small { display: block; margin-top: 1px; font-size: 13px; color: #6E7380 }
@@ -144,14 +144,14 @@ body.bp-home { background: #EEF1F6 !important }
 /* header straight on the page: status, title, who and where; a small ring on the right */
 #bpSign#bpSign .hz-head { display: flex; align-items: flex-start; gap: 14px; padding: 6px 2px 4px }
 #bpSign#bpSign .hz-ht { flex: 1; min-width: 0 }
-#bpSign#bpSign .hz-pill { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: #EEF2FC; color: #2456D3; font-size: 13px; font-weight: 650 }
-#bpSign#bpSign .hz-pill i { width: 7px; height: 7px; border-radius: 50%; background: #2456D3 }
+#bpSign#bpSign .hz-pill { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: #E4F6F1; color: #0A6E50; font-size: 13px; font-weight: 650 }
+#bpSign#bpSign .hz-pill i { width: 7px; height: 7px; border-radius: 50%; background: #0A6E50 }
 #bpSign#bpSign .hz-pill.done { background: #E7F8F2; color: #0F8A6C }
 #bpSign#bpSign .hz-pill .ms { font-size: 16px }
 #bpSign#bpSign .hz-head h1 { margin: 10px 0 2px; font-size: 28px; line-height: 1.12; font-weight: 750; letter-spacing: -.02em; color: #1F2125 }
 #bpSign#bpSign .hz-by { font-size: 15px; color: #6E7380 }
 #bpSign#bpSign .hz-addr { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 15px; color: #1F2125; text-decoration: none }
-#bpSign#bpSign .hz-addr .ms { font-size: 19px; color: #2456D3 }
+#bpSign#bpSign .hz-addr .ms { font-size: 19px; color: #0A6E50 }
 #bpSign#bpSign .hz-ring { position: relative; flex: none; width: 64px; height: 64px }
 #bpSign#bpSign .hz-ring svg { width: 64px; height: 64px; transform: rotate(-90deg) }
 #bpSign#bpSign .hz-ring circle { fill: none; stroke-width: 3.5 }
@@ -163,7 +163,7 @@ body.bp-home { background: #EEF1F6 !important }
 #bpSign#bpSign .hz-sec { background: #FFFFFF; border-radius: 18px; padding: 14px 16px 6px; margin: 0 0 12px; box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05) }
 #bpSign#bpSign .hz-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px }
 #bpSign#bpSign .hz-h b { font-size: 16px; font-weight: 700; color: #1F2125 }
-#bpSign#bpSign .hz-link { all: unset; cursor: pointer; font-size: 14px; font-weight: 600; color: #2456D3 }
+#bpSign#bpSign .hz-link { all: unset; cursor: pointer; font-size: 14px; font-weight: 600; color: #0A6E50 }
 #bpSign#bpSign .hz-row { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 0; border-top: 1px solid #E7ECF2 }
 #bpSign#bpSign .hz-h + .hz-row, #bpSign#bpSign .hz-h + .hz-barrow { border-top: 0 }
 #bpSign#bpSign button.hz-row { cursor: pointer }
@@ -176,7 +176,7 @@ body.bp-home { background: #EEF1F6 !important }
 #bpSign#bpSign .hz-none { padding: 6px 0 12px; font-size: 14px; color: #6E7380 }
 #bpSign#bpSign .hz-btn { all: unset; cursor: pointer; flex: none; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid #DCE2E9; background: #FFFFFF; font-size: 13.5px; font-weight: 600; color: #1F2125 }
 #bpSign#bpSign .hz-btn.pri { border-color: var(--hp-blue, #16C79A); background: var(--hp-blue, #16C79A); color: var(--hp-on, #1F2125) }
-#bpSign#bpSign .hz-count { flex: none; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #2456D3; color: #fff; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center }
+#bpSign#bpSign .hz-count { flex: none; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #0A6E50; color: #fff; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center }
 #bpSign#bpSign .hz-barrow { padding: 0 0 10px }
 #bpSign#bpSign .hz-barrow .hx-bar { margin: 0 }
 #bpSign#bpSign .hz-av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none; background: #1F2125; color: #fff; font-size: 13px; font-weight: 700 }
@@ -184,11 +184,11 @@ body.bp-home { background: #EEF1F6 !important }
 #bpSign#bpSign .hz-dot { width: 22px; height: 22px; border-radius: 50%; flex: none; display: grid; place-items: center; border: 2px solid #CAD3DE; background: #fff; margin: 0 6px }
 #bpSign#bpSign .hz-ph.done .hz-dot { background: #16C79A; border-color: #16C79A; color: #1F2125 }
 #bpSign#bpSign .hz-ph.done .hz-dot .ms { font-size: 15px; font-weight: 700 }
-#bpSign#bpSign .hz-ph:is(.now, .late) .hz-dot { border-color: #2456D3; box-shadow: inset 0 0 0 4px #fff; background: #2456D3 }
+#bpSign#bpSign .hz-ph:is(.now, .late) .hz-dot { border-color: #0A6E50; box-shadow: inset 0 0 0 4px #fff; background: #0A6E50 }
 #bpSign#bpSign .hz-ph.done .hz-rt b { color: #6E7380; font-weight: 500 }
 #bpSign#bpSign .hz-tag { flex: none; font-size: 12px; font-weight: 650; padding: 3px 9px; border-radius: 999px; background: #EEF1F6; color: #3F4756 }
 #bpSign#bpSign .hz-tag.ok { background: #E7F8F2; color: #0F8A6C }
-#bpSign#bpSign .hz-tag.now { background: #EEF2FC; color: #2456D3 }
+#bpSign#bpSign .hz-tag.now { background: #E4F6F1; color: #0A6E50 }
 /* photos: a plain row of thumbnails */
 #bpSign#bpSign .hz-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 4px 0 10px }
 #bpSign#bpSign .hz-shots button { all: unset; cursor: pointer; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #EEF1F6 }
@@ -218,7 +218,7 @@ body.bp-home { background: #EEF1F6 !important }
 #bpSign#bpSign .ho-rr { flex: none; text-align: right }
 #bpSign#bpSign .ho-rr b { display: block; font-size: 15px; font-weight: 700; color: #1F2125; font-variant-numeric: tabular-nums }
 #bpSign#bpSign .ho-rr small { display: block; font-size: 12px; color: #6E7380 }
-#bpSign#bpSign .ho-rr.due b { color: #2456D3 }
+#bpSign#bpSign .ho-rr.due b { color: #0A6E50 }
 #bpSign#bpSign .ho-rgo { color: #B3B8C1; font-size: 20px }
 #bpSign#bpSign #hoGlance:empty { display: none }
 /* section titles as small grey labels, like the contractor's phone home ("JOBS IN PROGRESS") */

@@ -20,7 +20,7 @@
 @dk #bpxViewArea .st.st-dk.st-menu .st-nav { min-height: 54px !important; padding: 0 18px !important; font-size: 15px !important; font-weight: 600 !important; color: #1F2125 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; border-bottom: 1px solid #E6EBF1 !important }
 @dk #bpxViewArea .st.st-dk.st-menu .st-navg .st-nav:last-child { border-bottom: 0 !important }
 @dk #bpxViewArea .st.st-dk.st-menu .st-nav:hover { background: #F2F5F8 !important }
-@dk #bpxViewArea .st.st-dk.st-menu .st-nav .ms { color: #2456D3 !important; font-size: 20px !important }
+@dk #bpxViewArea .st.st-dk.st-menu .st-nav .ms { color: #0A6E50 !important; font-size: 20px !important }
 @dk #bpxViewArea .st.st-dk.st-menu .st-nav::after { content: "chevron_right"; font-family: 'Material Symbols Rounded'; font-size: 22px; margin-left: auto; color: #A0A6B0 }
 @dk #bpxViewArea .st.st-dk.st-menu .st-plan { margin-top: 16px !important; border-radius: 14px !important }
 /* a section: its own page, no rail, no panel */

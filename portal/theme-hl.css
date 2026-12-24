@@ -10,7 +10,7 @@
      type    Inter 400/500/600/700. 14px base, 13px secondary,
              headings 20-24px semibold. Sentence case everywhere.
      colour  white surfaces on a #F7F8FA page, #E1E7EF borders,
-             text #1F2125 / #475467 / #667085, one blue #2456D5.
+             text #1F2125 / #475467 / #667085, one blue #0A6E50.
      shape   8px controls, 12px cards and modals, 1px borders,
              a 1px shadow at most.
      motion  120ms colour changes, :active .98, modals 180ms ease-out.
@@ -35,10 +35,10 @@
   --bg:#F7F8FA; --bg-2:#F1F4F8; --card:#FFFFFF; --soft:#F8FAFB;
   --line:#E1E7EF; --line-2:#E8ECF2; --line-in:#CDD5E0;
   --ink:#1F2125; --ink-2:#41474E; --grey:#475467; --mu:#667085; --grey-l:#98A2B3;
-  --blue:#2456D5; --blue-d:#214EC1; --blue-l:#F2F5FC; --blue-t:#214EC1; --blue-glow:transparent;
-  --hl-ring-c:#D9E1F7; --hl-hover:#F8FAFB; --hl-press:#F1F4F8;
+  --blue:#0A6E50; --blue-d:#096449; --blue-l:#EAF8F4; --blue-t:#096449; --blue-glow:transparent;
+  --hl-ring-c:#C0EADD; --hl-hover:#F8FAFB; --hl-press:#F1F4F8;
   --ok:#13A27E; --ok-l:#E8F9F4; --ok-t:#087F61;
-  --warn:#2455D2; --warn-l:#EEF2FC; --warn-t:#1A3F9B;
+  --warn:#096D4F; --warn-l:#E4F6F1; --warn-t:#07503A;
   --err:#F04438; --err-l:#FEF3F2; --err-t:#B42318;
   --edge:transparent; --side-a:#FFFFFF; --side-b:#FFFFFF;
   --bpc-grid:#E8ECF2;
@@ -49,10 +49,10 @@
   --bg:#16181B; --bg-2:#1F2125; --card:#1F2125; --soft:#272A2F;
   --line:#2A303C; --line-2:#2A2E32; --line-in:#333741;
   --ink:#F3F5F8; --ink-2:#C5CFDB; --grey:#94969C; --mu:#85888E; --grey-l:#61646C;
-  --blue:#3A68DE; --blue-d:#6085E4; --blue-l:#2F3338; --blue-t:#89A4EB; --blue-glow:transparent;
-  --hl-ring-c:rgba(46,112,245,.35); --hl-hover:#272A2F; --hl-press:#262B36;
+  --blue:#0B7F5C; --blue-d:#38987C; --blue-l:#2F3338; --blue-t:#44B896; --blue-glow:transparent;
+  --hl-ring-c:rgba(12,137,99,.35); --hl-hover:#272A2F; --hl-press:#262B36;
   --ok:#13A27E; --ok-l:#0B2E26; --ok-t:#8EE5CC;
-  --warn:#2455D2; --warn-l:#2b2f34; --warn-t:#5980E3;
+  --warn:#096D4F; --warn-l:#2b2f34; --warn-t:#0D966D;
   --err:#F04438; --err-l:#55160C; --err-t:#FDA29B;
   --edge:transparent; --side-a:#1F2125; --side-b:#1F2125;
   --bpc-grid:#2A303C;
@@ -100,7 +100,7 @@
 #bpx#bpx#bpx .bpx-grp-h{color:var(--ink-2) !important}
 #bpx#bpx#bpx .bpx-grp.has-on .bpx-grp-h{color:var(--ink) !important;font-weight:600 !important}
 #bpx#bpx#bpx .bpx-grp.has-on .bpx-grp-h .ms{color:var(--blue)}
-#bpx#bpx#bpx .bpx-grp-h .bpx-chev{width:16px !important;height:16px !important;stroke:var(--mu) !important;fill:none;stroke-width:2;opacity:1 !important;transition:transform 150ms var(--ease) !important}
+#bpx#bpx#bpx .bpx-grp-h .bpx-chev{width:16px !important;height:16px !important;stroke:var(--mu) !important;fill:none;stroke-width:2;opacity:1 !important;transition:transform .15s var(--ease) !important}
 #bpx#bpx#bpx .bpx-nav .bpx-sub-in{gap:2px !important;padding-top:2px}
 #bpx#bpx#bpx .bpx-nav .bpx-sub-in::before{display:none !important}
 #bpx#bpx#bpx .bpx-nav .bpx-sub a{padding:0 10px 0 40px !important;min-height:34px;font-size:14px !important;font-weight:500 !important;border-radius:6px !important;color:var(--grey) !important}
@@ -182,7 +182,7 @@
   min-height:36px;padding:0 14px !important;box-sizing:border-box;
   border-radius:8px !important;font-size:14px !important;font-weight:600 !important;line-height:20px !important;letter-spacing:0 !important;
   white-space:nowrap;cursor:pointer;background-image:none !important;filter:none !important;transform:none;
-  transition:background-color var(--hl-t) ease,border-color var(--hl-t) ease,color var(--hl-t) ease,box-shadow var(--hl-t) ease,transform 80ms ease !important;
+  transition:background-color var(--hl-t) ease,border-color var(--hl-t) ease,color var(--hl-t) ease,box-shadow var(--hl-t) ease,transform .15s ease !important;
 }
 #bpx#bpx#bpx .bpx-rowbtn,#bpx#bpx#bpx .bpx-delbtn,#bpx#bpx#bpx .bpx-logo-up,#bpx#bpx#bpx .bpx-logo-rm{min-height:32px;padding:0 12px !important;font-size:13px !important}
 /* primary */
@@ -325,8 +325,8 @@
 
 /* ---------- notes, empty states ---------- */
 #bpx#bpx#bpx .bpx-when-note,#bpx#bpx#bpx .bpx-ga-note,#bpx#bpx#bpx .bg-note,#bpx#bpx#bpx .sp-note,#bpx#bpx#bpx .bpx-mmsg{border-radius:8px !important;box-shadow:none !important;font-size:13px}
-#bpx#bpx#bpx .bg-warn{border-radius:8px !important;box-shadow:none !important;background:var(--warn-l) !important;border:1px solid #8CA7EB !important;color:var(--warn-t) !important}
-#bpx#bpx#bpx.bpx-dark .bg-warn{border-color:#0d4793 !important}
+#bpx#bpx#bpx .bg-warn{border-radius:8px !important;box-shadow:none !important;background:var(--warn-l) !important;border:1px solid #47BB98 !important;color:var(--warn-t) !important}
+#bpx#bpx#bpx.bpx-dark .bg-warn{border-color:#07543D !important}
 #bpx#bpx#bpx .bpx-empty,#bpx#bpx#bpx .bpx-tempty,#bpx#bpx#bpx .bpx-cempty{color:var(--mu) !important;font-size:14px}
 
 /* ---------- skeletons (ui-kit.js: bpSkel) ---------- */
@@ -359,15 +359,15 @@
    colors the status bar from what is pinned at the top of the page: a bright blue bar over the app. Gone in the app. */
 body:has(#bpx) .dl-pre{display:none !important}
 #hlBar{position:fixed;left:0;top:0;height:2px;width:0;z-index:99999;background:#16C79A;box-shadow:0 0 8px rgba(22,199,154,.5);
-  opacity:0;transition:width 200ms ease,opacity 200ms ease;pointer-events:none}
+  opacity:0;transition:width .2s ease,opacity .2s ease;pointer-events:none}
 #hlBar.on{opacity:1}
 #hlToasts{position:fixed;right:16px;bottom:16px;z-index:100000;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none;max-width:calc(100vw - 32px)}
 .hl-toast{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;min-width:260px;max-width:400px;padding:12px 14px;
   background:#fff;color:#1F2125;border:1px solid #E1E7EF;border-radius:8px;box-shadow:0 12px 16px -4px rgba(29,31,35,.08),0 4px 6px -2px rgba(29,31,35,.03);
   font:500 14px/20px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;animation:hlToastIn 180ms cubic-bezier(.2,0,0,1) both}
 .hl-toast.out{animation:hlToastOut 150ms ease-in both}
-.hl-toast i{flex:0 0 8px;width:8px;height:8px;border-radius:50%;margin-top:6px;background:#2456D5}
-.hl-toast.success i{background:#13A27E}.hl-toast.error i{background:#F04438}.hl-toast.warning i{background:#2455D2}
+.hl-toast i{flex:0 0 8px;width:8px;height:8px;border-radius:50%;margin-top:6px;background:#0A6E50}
+.hl-toast.success i{background:#13A27E}.hl-toast.error i{background:#F04438}.hl-toast.warning i{background:#096D4F}
 .hl-toast span{flex:1;min-width:0;overflow-wrap:anywhere}
 .hl-toast button{flex:0 0 auto;background:none;border:0;color:#98A2B3;font-size:18px;line-height:20px;cursor:pointer;padding:0 0 0 4px}
 .hl-toast button:hover{color:#475467}
@@ -399,8 +399,8 @@ body:has(#bpx) .dl-pre{display:none !important}
 #bpx#bpx#bpx .cal-view .bpx-jt.on{background:var(--card) !important;color:var(--ink) !important;box-shadow:0 1px 3px rgba(29,31,35,.1),0 1px 2px rgba(29,31,35,.06) !important}
 
 /* ---------- charts: series 1 is the portal blue ---------- */
-#bpx#bpx#bpx:not(.bpx-dark){--bpc-s1:#2456D5}
-#bpx#bpx#bpx.bpx-dark{--bpc-s1:#6085E4}
+#bpx#bpx#bpx:not(.bpx-dark){--bpc-s1:#0FA37F}
+#bpx#bpx#bpx.bpx-dark{--bpc-s1:#21CBA0}
 
 /* ---------- headline numbers: calm, not giant ---------- */
 #bpx#bpx#bpx .db-greet{font-size:22px !important;letter-spacing:-.01em !important;line-height:30px !important}
@@ -448,10 +448,10 @@ body:has(#bpx) .dl-pre{display:none !important}
 
 /* ---------- notes: soft alert boxes on tokens, so dark mode follows ---------- */
 #bpx#bpx#bpx .sp-note{background:var(--soft) !important;border:1px solid var(--line) !important;color:var(--ink-2) !important}
-#bpx#bpx#bpx .sp-note.warn{background:var(--warn-l) !important;border-color:#5980E3 !important;color:var(--warn-t) !important}
+#bpx#bpx#bpx .sp-note.warn{background:var(--warn-l) !important;border-color:#0D966D !important;color:var(--warn-t) !important}
 #bpx#bpx#bpx .sp-note.bad{background:var(--err-l) !important;border-color:#FDA29B !important;color:var(--err-t) !important}
 #bpx#bpx#bpx .sp-note.good{background:var(--ok-l) !important;border-color:#8EE5CC !important;color:var(--ok-t) !important}
-#bpx#bpx#bpx.bpx-dark .sp-note.warn{border-color:#0d4793 !important}
+#bpx#bpx#bpx.bpx-dark .sp-note.warn{border-color:#07543D !important}
 #bpx#bpx#bpx.bpx-dark .sp-note.bad{border-color:#912018 !important}
 #bpx#bpx#bpx.bpx-dark .sp-note.good{border-color:#065C47 !important}
 
@@ -469,4 +469,4 @@ body:has(#bpx-modal) .oaw-btn,body:has(#bpx-mc) .oaw-btn{display:none !important
 #bpx .wa-lay{color:#1F2125}
 /* "of 589" / "+3 example" notes in the Suppliers stats: amber-900 on the dark
    stat card was 2.4:1 */
-#bpx.bpx-dark .sp-ex{color:#3766DD}
+#bpx.bpx-dark .sp-ex{color:#0B7D5B}

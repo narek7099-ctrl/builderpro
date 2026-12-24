@@ -15,7 +15,7 @@
 @top.bp-m .hl-top .hl-rb.g,@top.bp-m .hl-top .hl-rb.p,@top.bp-m .hl-top .hl-rb.b,@top.bp-m .hl-top #hlAv,@top.bp-m .hl-top #bpMGear{display:none !important}
 @top.bp-m .hl-top .bp-mnew{display:grid !important;place-items:center !important;flex:none !important;width:34px !important;height:34px !important;min-width:0 !important;min-height:0 !important;padding:0 !important;margin:0 4px 0 0 !important;border-radius:50% !important;background:var(--blue) !important;color:#fff !important;border:0 !important;box-shadow:none !important}
 @top.bp-m .hl-top .bp-mnew svg{width:20px !important;height:20px !important;stroke:#fff !important;stroke-width:2.4 !important;fill:none !important}
-@top.bp-m.bp-lt-on .hl-top .hl-ttl{opacity:0 !important;transform:translateY(6px) !important;transition:opacity .18s ease,transform .18s ease !important}
+@top.bp-m.bp-lt-on .hl-top .hl-ttl{opacity:0 !important;transform:translateY(6px) !important;transition:opacity .2s ease,transform .2s ease !important}
 @top.bp-m.bp-lt-on.bp-lt-up .hl-top .hl-ttl{opacity:1 !important;transform:none !important}
 @top.bp-m.bp-lt-on .hl-top{border-bottom-color:transparent !important;box-shadow:none !important}
 @top.bp-m.bp-lt-on.bp-lt-up .hl-top{border-bottom:.5px solid var(--line) !important}

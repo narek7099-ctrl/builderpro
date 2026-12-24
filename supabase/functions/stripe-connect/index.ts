@@ -13,6 +13,7 @@
 // nothing on top.
 //
 //   POST { op:"status" }      -> { ok, connected, account:{...} }  refreshed from Stripe
+//   POST { op:"overview" }    -> { ok, available, pending, bank, schedule, payouts:[...] }  balance and payouts, read only
 //   POST { op:"link" }        -> { ok, url }                       send the browser here
 //   POST { op:"disconnect" }  -> { ok }                            we stop using it
 //
@@ -77,10 +78,10 @@ async function isTeamMember(id: string): Promise<boolean> {
 }
 
 /* ---------- stripe ---------- */
-async function stripe(path: string, opts: { method?: string; body?: Record<string, string> } = {}) {
+async function stripe(path: string, opts: { method?: string; body?: Record<string, string>; account?: string } = {}) {
   const r = await fetch(`https://api.stripe.com${path}`, {
     method: opts.method ?? "GET",
-    headers: { Authorization: `Bearer ${SK}`, "Content-Type": "application/x-www-form-urlencoded" },
+    headers: { Authorization: `Bearer ${SK}`, "Content-Type": "application/x-www-form-urlencoded", ...(opts.account ? { "Stripe-Account": opts.account } : {}) },
     body: opts.body ? new URLSearchParams(opts.body).toString() : undefined,
   });
   const out = await r.json().catch(() => ({}));
@@ -204,6 +205,40 @@ Deno.serve(async (req) => {
       return json({ ok: true, connected: true, account: shape({ ...row, ...extra } as Row) });
     }
 
+    /* What is in their Stripe and where it is going. Read only, on the owner's own account, never stored. */
+    if (b.op === "overview") {
+      const row = await rowFor(owner);
+      if (!row?.account_id) return json({ ok: true, connected: false });
+      const account = row.account_id;
+      // deno-lint-ignore no-explicit-any
+      const soft = (p: Promise<any>) => p.catch(() => null);
+      const [bal, pay, acct] = await Promise.all([
+        soft(stripe("/v1/balance", { account })),
+        soft(stripe("/v1/payouts?limit=8&expand[]=data.destination", { account })),
+        soft(stripe(`/v1/accounts/${encodeURIComponent(account)}`)),
+      ]);
+      if (!bal && !pay) return json({ ok: false, error: "Stripe didn't share your balance just now. Try again in a minute." });
+      const cur = String(row.currency || "usd");
+      // deno-lint-ignore no-explicit-any
+      const sum = (l: any) => (Array.isArray(l) ? l : []).filter((x) => x?.currency === cur).reduce((n: number, x: any) => n + (Number(x?.amount) || 0), 0) / 100;
+      // deno-lint-ignore no-explicit-any
+      const list = (Array.isArray(pay?.data) ? pay.data : []).map((x: any) => ({
+        amount: (Number(x?.amount) || 0) / 100, status: String(x?.status ?? ""),
+        arrives: x?.arrival_date ? new Date(x.arrival_date * 1000).toISOString().slice(0, 10) : "",
+        bank: String(x?.destination?.bank_name ?? x?.destination?.brand ?? ""), last4: String(x?.destination?.last4 ?? ""),
+        why: String(x?.failure_message ?? "").slice(0, 160),
+      }));
+      // deno-lint-ignore no-explicit-any
+      const b0 = list.find((x: any) => x.last4) ?? (acct?.external_accounts?.data ?? []).map((x: any) => ({ bank: x?.bank_name ?? x?.brand ?? "", last4: x?.last4 ?? "" }))[0];
+      const sc = acct?.settings?.payouts?.schedule;
+      return json({
+        ok: true, connected: true, currency: cur, available: sum(bal?.available), pending: sum(bal?.pending),
+        bank: b0 ? { name: b0.bank, last4: b0.last4 } : null,
+        schedule: sc ? { every: String(sc.interval ?? ""), day: String(sc.weekly_anchor ?? sc.monthly_anchor ?? ""), wait: Number(sc.delay_days) || 0 } : null,
+        payouts: list,
+      });
+    }
+
     if (b.op === "disconnect") {
       /* We stop using the account; we do not delete it. It is theirs, it may
          hold a balance, and the money already taken belongs to them. */
@@ -220,5 +255,5 @@ Deno.serve(async (req) => {
     return json({ ok: false, reason: "stripe", detail: String((e as Error)?.message ?? e) });
   }
 
-  return json({ ok: false, error: "op: status | link | disconnect" }, 400);
+  return json({ ok: false, error: "op: status | overview | link | disconnect" }, 400);
 });

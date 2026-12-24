@@ -9,7 +9,7 @@
 @top .ml-sr-ic { flex: none !important; display: grid !important; place-items: center !important; width: 42px !important; height: 42px !important; border-radius: 14px !important; background: #EEF1F6 !important; color: #41474E !important }
 @top .ml-sr-ic .ms { font-size: 21px !important }
 @top .ml-sr-ic.order { background: #E8F9F4 !important; color: #0F8A6C !important }
-@top .ml-sr-ic.sent { background: #EEF2FC !important; color: #2456D3 !important }
+@top .ml-sr-ic.sent { background: #E4F6F1 !important; color: #0A6E50 !important }
 @top .ml-sr-ic.got { background: #1F2125 !important; color: #16C79A !important }
 @top .ml-sr-t { flex: 1 !important; min-width: 0 !important; display: flex !important; flex-direction: column !important; gap: 2px !important }
 @top .ml-sr-t b { font-size: 15.5px !important; font-weight: 700 !important; color: #1F2125 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important }
@@ -26,7 +26,7 @@
 @top .ml-sr-acts .ml-sr-pri { flex: 1 !important; border-color: transparent !important; background: #16C79A !important; color: #1F2125 !important; font-weight: 700 !important }
 @top .ml-sr-acts .ms { font-size: 18px !important }
 @top .ml-sempty { padding: 6px 0 12px !important; font-size: 14px !important; color: #5B6B82 !important }
-@top .ml-sempty a { color: #2456D3 !important; font-weight: 600 !important }
+@top .ml-sempty a { color: #0A6E50 !important; font-weight: 600 !important }
 @top .ml-ssum { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; margin: 0 0 14px !important }
 @top .ml-ssum > div { display: flex !important; flex-direction: column !important; gap: 2px !important; padding: 10px 12px !important; border-radius: 16px !important; background: #FFFFFF !important }
 @top .ml-ssum span { font-size: 12px !important; font-weight: 600 !important; color: #5B6B82 !important }

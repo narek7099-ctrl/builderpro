@@ -14,8 +14,8 @@
 /* ---------- sidebar: roomier rows, softer active state ---------- */
 #bpx#bpx#bpx#bpx .bpx-side .hl-ni{height:40px;min-height:40px;border-radius:10px !important;font-size:14px !important;margin:1px 0 !important}
 #bpx#bpx#bpx#bpx .bpx-side .hl-ni .hl-i{width:19px;height:19px;flex-basis:19px}
-#bpx#bpx#bpx#bpx .bpx-side .hl-ni.on{background:rgba(82,139,255,.18) !important;color:#fff !important}
-#bpx#bpx#bpx#bpx .bpx-side .hl-ni.on .hl-i{color:#89A4EB}
+#bpx#bpx#bpx#bpx .bpx-side .hl-ni.on{background:rgba(59,159,129,.18) !important;color:#fff !important}
+#bpx#bpx#bpx#bpx .bpx-side .hl-ni.on .hl-i{color:#44B896}
 
 /* ---------- section tabs under the top bar ---------- */
 #bpx#bpx#bpx#bpx:not(.bp-m) .hl-tab{font-size:14.5px !important;padding:0 14px !important}
@@ -40,7 +40,7 @@
 
 /* ---------- fields ---------- */
 #bpx#bpx#bpx#bpx:not(.bp-m) .bpx-main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select){min-height:40px;border-radius:10px}
-#bpx#bpx#bpx#bpx .bpx-main :is(input,select,textarea):focus{outline:none;border-color:var(--blue,#2457d6) !important;box-shadow:0 0 0 3px rgba(36,87,214,.14) !important}
+#bpx#bpx#bpx#bpx .bpx-main :is(input,select,textarea):focus{outline:none;border-color:var(--blue,#0A6F51) !important;box-shadow:0 0 0 3px rgba(10,111,81,.14) !important}
 
 /* ---------- tables: lighter headers, taller rows ---------- */
 #bpx#bpx#bpx#bpx:not(.bp-m) .bpx-main table th{font-size:12.5px !important;font-weight:600 !important;text-transform:none !important;letter-spacing:0 !important;color:var(--mu) !important;background:transparent !important}
@@ -51,7 +51,7 @@
 #bpx .db-more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 18px;border:1px dashed var(--line);border-radius:var(--rd-r);background:transparent;color:var(--grey);font-weight:600;font-size:14.5px}
 #bpx .db-more>summary::-webkit-details-marker{display:none}
 #bpx .db-more>summary:hover{background:var(--card,#fff);border-style:solid}
-#bpx .db-more>summary .ms{color:var(--blue,#2457d6)}
+#bpx .db-more>summary .ms{color:var(--blue,#0A6F51)}
 #bpx .db-more-chev{margin-left:auto;transition:transform .15s}
 #bpx .db-more[open]>summary{margin-bottom:16px}
 #bpx .db-more[open] .db-more-chev{transform:rotate(180deg)}
@@ -69,4 +69,4 @@
 #bpx #bpxViewArea[data-fin]:not([data-fin="overview"]):not([data-fin="invoices"]):not([data-fin="estimates"]) .bpx-finrow-btns{display:none !important}
 /* search boxes: room for the magnifier */
 #bpx#bpx#bpx#bpx .bpx-csearch{padding-left:38px !important}
-#bpx#bpx#bpx#bpx #bpxViewArea[data-fin="estimates"] .fin-new-est{background:var(--blue,#2457d6) !important;border-color:var(--blue,#2457d6) !important;color:#fff !important}
+#bpx#bpx#bpx#bpx #bpxViewArea[data-fin="estimates"] .fin-new-est{background:var(--blue,#0A6F51) !important;border-color:var(--blue,#0A6F51) !important;color:#fff !important}

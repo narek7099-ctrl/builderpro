@@ -1,0 +1,132 @@
+/* The last word on look and motion (owner, 2026-12-24: "make the software color theme consistent...
+   everything should match, colors, buttons, animations, fonts, every section").
+   One of everything:
+     selected     soft mint with dark green words, on every tab row, switch and chip
+     main button  mint with ink words, pill;  other buttons white with a thin line, pill
+     on/off       a mint switch;  checkbox and radio: mint
+     field        white, 12px corners, a mint ring when you type in it
+     motion       .15s press, .2s hover, .3s move, one easing; the pill glides (portal/unify.js)
+   '@uf' is expanded in site/assemble.py. */
+#bpx, #bpSign { --uf-ease: cubic-bezier(.22,1,.36,1); --uf-on: #D5F4E9; --uf-onb: #B4E8D7; --uf-ont: #075E46; --uf-line: #DCE2E9; --uf-ink: #1F2125; --uf-mu: #5B6472; accent-color: #0B8E69 }
+#bpx.bpx-dark { --uf-on: rgba(22,199,154,.2); --uf-onb: rgba(22,199,154,.34); --uf-ont: #8CE9CE; --uf-line: #34383E; --uf-ink: #E8ECF3; --uf-mu: #A6AEBB }
+
+/* ---- tab rows: chips on the page ---- */
+@uf #hlTabs .hl-tab { transition: background-color .2s, color .2s, border-color .2s, transform .15s !important }
+@uf #hlTabs .hl-tab.on { background: var(--uf-on) !important; color: var(--uf-ont) !important; border-color: var(--uf-onb) !important; box-shadow: none !important }
+@uf #hlTabs .hl-tab.on * { color: inherit !important }
+
+/* ---- switches: one choice out of a few ---- */
+@uf :is(.bpx-jobtabs, .bpx-seg, .db-per, .wl-seg, .eq-seg, .pjb-seg, .bpt-seg, .bpt-seg-b, .pp-seg, .insp-seg, .lp-seg, .cmx-seg, .ai-seg, .mh4-seg, .qb-seg, .qx-seg, .bpx-caltoggle, .pjx-sw) > :is(button, a, .bpx-jt) { border-radius: 999px !important; transition: color .2s, background-color .2s, transform .15s !important }
+@uf :is(.bpx-jobtabs, .bpx-seg, .db-per, .wl-seg, .eq-seg, .pjb-seg, .bpt-seg, .bpt-seg-b, .pp-seg, .insp-seg, .lp-seg, .cmx-seg, .ai-seg, .mh4-seg, .qb-seg, .qx-seg, .bpx-caltoggle, .pjx-sw) > :is(button, a, .bpx-jt):is(.on, .active, [aria-pressed=true], [aria-selected=true]) { background: var(--uf-on) !important; color: var(--uf-ont) !important; border-color: transparent !important; box-shadow: none !important; font-weight: 650 !important }
+@uf :is(.bpx-jobtabs, .bpx-seg, .db-per, .wl-seg, .eq-seg, .pjb-seg, .lp-seg, .ai-seg, .insp-seg, .pjx-sw) > :is(.on, .active, [aria-pressed=true], [aria-selected=true]) :is(.ms, svg, i, b, span):not(.n) { color: inherit !important }
+@uf :is(.lp-seg, .insp-seg, .cmx-seg, .ai-seg, .pp-seg, .bpt-seg) { background: #FFFFFF !important; border: 1px solid var(--uf-line) !important; border-radius: 999px !important; padding: 3px !important; box-shadow: none !important }
+@uf.bpx-dark :is(.lp-seg, .insp-seg, .cmx-seg, .ai-seg, .pp-seg, .bpt-seg) { background: #1E2024 !important }
+@uf .pjs-tabs .pjs-tab:is(.on, [aria-selected=true]):not(.pjs-menu .pjs-tab) { background: var(--uf-on) !important; border-color: var(--uf-onb) !important; color: var(--uf-ont) !important }
+@uf .pjs-tabs .pjs-tab:is(.on, [aria-selected=true]):not(.pjs-menu .pjs-tab) * { color: inherit !important }
+@uf :is(.eq-chip, .sp-dept, .cm-chips button, .rv-chips button, .pjk-chips button, .pjm-chips button, .brv-filters button):is(.on, .active, [aria-pressed=true]) { background: var(--uf-on) !important; color: var(--uf-ont) !important; border-color: var(--uf-onb) !important; box-shadow: none !important }
+/* the gliding pill (portal/unify.js puts one in the row while it moves, then takes it away) */
+.uf-row { position: relative !important; isolation: isolate !important }
+.uf-pill { position: absolute !important; z-index: -1 !important; pointer-events: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 999px; background: var(--uf-on, #D5F4E9) !important; box-shadow: none !important; will-change: transform }
+.uf-row.uf-go > :is(.on, .active, [aria-pressed=true], [aria-selected=true]) { background: transparent !important; border-color: transparent !important }
+@uf .uf-row.uf-go > :is(.on, .active, [aria-pressed=true], [aria-selected=true]) { background: transparent !important; border-color: transparent !important }
+
+/* ---- buttons ---- */
+@uf :is(.bpx-btn, .bpx-rowbtn, .bpx-addbtn, .bp-cta, .bpx-ghostbtn, .bpx-savebtn, .bpx-donebtn, .cl-open, .cl-share, .cq-btn, .bpx-stripe-btn, .bp-emptyx-go, .hero-cta, .lp-btn):not(.ic) { border-radius: 999px !important; font-weight: 600 !important; transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s, transform .15s var(--uf-ease) !important }
+@uf :is(.bpx-btn, .bpx-rowbtn, .bpx-addbtn, .bp-cta, .bpx-ghostbtn, .cl-open, .cl-share, .cq-btn, .bpx-stripe-btn, .bp-emptyx-go, .hl-tab, .bpx-jt):active:not(:disabled) { transform: scale(.97) !important }
+@uf :is(.bpx-stripe-btn, .bp-emptyx-go) { background: #16C79A !important; border: 1px solid #16C79A !important; color: #1F2125 !important; box-shadow: 0 1px 2px rgba(31,33,37,.14) !important }
+@uf :is(.bpx-stripe-btn, .bp-emptyx-go):hover { background: #12B88D !important; border-color: #12B88D !important }
+@uf :is(.bpx-stripe-btn, .bp-emptyx-go) :is(.ms, svg, span) { color: inherit !important }
+@uf:not(.bpx-dark) :is(.bpx-btn, .bpx-addbtn, .bp-cta, .cl-open):not(.ghost):not(:disabled) { box-shadow: 0 1px 2px rgba(31,33,37,.12) !important }
+@uf:not(.bpx-dark) :is(.bpx-btn.ghost, .bpx-btn.sec, .bpx-rowbtn:not(.primary)):hover { background: #F4F7FA !important; border-color: #C9D2DC !important }
+
+/* ---- fields ---- */
+@uf :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), select, textarea):focus { border-color: #16C79A !important; box-shadow: 0 0 0 3px rgba(22,199,154,.18) !important; outline: 0 !important }
+@uf :is(input[type=checkbox], input[type=radio], input[type=range]) { accent-color: #0B8E69 !important }
+@uf :is(a, button, [tabindex]):focus-visible { outline: 2px solid #0B8E69 !important; outline-offset: 2px }
+@uf .nt-sw input:checked + i { background: #16C79A !important }
+@uf .st-tog input[type=checkbox], @uf .bpx-hrs-ck { appearance: none !important; -webkit-appearance: none !important; position: relative !important; flex: none !important; width: 38px !important; height: 22px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 999px !important; background: #C9D2DC !important; cursor: pointer; transition: background-color .2s !important }
+@uf .st-tog input[type=checkbox]::after, @uf .bpx-hrs-ck::after { content: ""; position: absolute; left: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(31,33,37,.25); transition: transform .2s var(--uf-ease) }
+@uf .st-tog input[type=checkbox]:checked, @uf .bpx-hrs-ck:checked { background: #16C79A !important }
+@uf .st-tog input[type=checkbox]:checked::after, @uf .bpx-hrs-ck:checked::after { transform: translateX(16px) }
+
+/* ---- messages: yours are mint, in texts, team chat and the assistants ---- */
+@uf .bpx-bub.out { background: var(--uf-on) !important; color: var(--uf-ink) !important }
+@uf .bpx-bub.out .bt { color: var(--uf-mu) !important }
+@uf .bpx-thread :is(.bpx-reply, .bpx-replybar) button { border-radius: 999px !important }
+
+/* ---- notes at the top of a page ("Example numbers") ---- */
+@uf:not(.bpx-dark) :is(.cl-demo, .db-demo, .bpx-demo) { background: #EAF8F3 !important; border: 1px solid #CDEEE2 !important; color: #075E46 !important; border-radius: 12px !important; box-shadow: none !important }
+
+/* ================= settings ================= */
+/* the list: each row says what is inside and where it stands */
+@uf .st-nav .st-t { display: block; min-width: 0; flex: 1 1 auto; text-align: left }
+@uf .st-nav .st-t b { display: block; font-weight: 600; font-size: 15px; line-height: 1.3; color: var(--uf-ink) }
+@uf .st-nav .st-t small { display: none }
+@uf .st.st-menu .st-nav { height: auto !important; min-height: 66px !important; padding: 11px 18px !important; gap: 14px !important; align-items: center !important; text-align: left !important }
+@uf .st.st-menu .st-nav .st-t small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; font-weight: 400; color: var(--uf-mu); white-space: normal }
+@uf .st.st-menu .st-nav > .ms:first-child { display: grid !important; place-items: center !important; flex: none !important; width: 38px !important; height: 38px !important; border-radius: 11px !important; background: #E4F6EF !important; color: #0B8E69 !important; font-size: 20px !important }
+@uf.bpx-dark .st.st-menu .st-nav > .ms:first-child { background: rgba(22,199,154,.16) !important; color: #6FE0C2 !important }
+@uf .st-nav .st-st { display: none }
+@uf .st.st-menu .st-nav .st-st { display: inline-flex; flex: none; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: #F0F3F7; color: var(--uf-mu); font-size: 12px; font-weight: 600; white-space: nowrap }
+@uf .st.st-menu .st-nav .st-st.ok { background: #E4F6EF; color: #075E46 }
+@uf .st.st-menu .st-nav .st-st.todo { background: #FFF4DF; color: #7A5200 }
+@uf.bpx-dark .st.st-menu .st-nav .st-st { background: rgba(255,255,255,.08) }
+@uf.bpx-dark .st.st-menu .st-nav .st-st.ok { background: rgba(22,199,154,.18); color: #8CE9CE }
+@uf.bpx-dark .st.st-menu .st-nav .st-st.todo { background: rgba(240,180,70,.16); color: #F3CF8B }
+/* one style for every small heading in Settings */
+@uf .st-body :is(.st-grp, .ac-h, .nt-grp > legend, .nt-h) { margin: 26px 0 10px !important; padding: 0 !important; font-size: 15px !important; font-weight: 650 !important; letter-spacing: -.01em !important; text-transform: none !important; color: var(--uf-ink) !important; float: none !important; position: static !important }
+@uf .st-gh { text-transform: none !important; letter-spacing: -.01em !important; font-size: 14px !important; font-weight: 650 !important; color: var(--uf-ink) !important }
+@uf .st-body .st-head { border-bottom: 0 !important; padding-bottom: 4px !important; margin-bottom: 14px !important }
+@uf .st-body .st-head p { font-size: 14.5px !important; line-height: 1.5 !important; color: var(--uf-mu) !important; max-width: 60ch }
+/* rows that belong together sit in one white card (bpSetCards, portal/unify.js) */
+@uf .st-card { background: #FFFFFF; border-radius: 16px; padding: 4px 22px; box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05) }
+@uf.bpx-dark .st-card { background: #1E2024; box-shadow: none; border: 1px solid #34383E }
+@uf .st-card > .st-row { padding: 18px 0 !important; border-bottom: 1px solid #EDF0F4 !important; align-items: center !important }
+@uf .st-card > .st-row:has(textarea, .st-hrs, .st-photos, .ac-stack, .pf) { align-items: start !important }
+@uf.bpx-dark .st-card > .st-row { border-bottom-color: #2D3136 !important }
+@uf .st-card > .st-row:last-child { border-bottom: 0 !important }
+@uf .st-row :is(.st-lab label, .st-row-t b) { font-size: 14.5px !important; font-weight: 600 !important; color: var(--uf-ink) !important }
+@uf .st-row :is(.st-hint, .st-row-t p) { margin-top: 3px !important; font-size: 13px !important; line-height: 1.45 !important; font-weight: 400 !important; color: var(--uf-mu) !important }
+@uf .st-back { height: 36px !important; margin-left: -6px !important; padding: 0 12px 0 6px !important; border-radius: 999px !important; transition: background-color .2s, color .2s !important }
+@uf .st-back:hover { background: rgba(31,33,37,.05) !important }
+@uf .bpx-hrs-row { min-height: 46px; align-items: center !important }
+@uf .ph-n { background: var(--uf-on) !important; color: var(--uf-ont) !important }
+@media (max-width: 760px) {
+  @uf .st-card { padding: 2px 16px }
+  @uf .st.st-menu .st-nav { padding: 10px 14px !important; gap: 12px !important }
+  @uf .st.st-menu .st-nav .st-st { font-size: 11.5px; padding: 3px 8px }
+}
+@media (prefers-reduced-motion: reduce) { #bpx .uf-pill { display: none !important } }
+/* ---- the last few that still had their own look (2026-12-24) ---- */
+@uf :is(.cl-edit, .pjl-b, .pm-btn, .pjk-chip) { border-radius: 999px !important }
+@uf :is(.bpx-mailtabs, .pjk-chips) > :is(button, a) { border-radius: 999px !important; transition: color .2s, background-color .2s !important }
+@uf :is(.bpx-mailtabs, .pjk-chips) > :is(button, a):is(.on, [aria-pressed=true], [aria-selected=true]) { background: var(--uf-on) !important; color: var(--uf-ont) !important; border-color: var(--uf-onb) !important }
+@uf :is(.bpx-mailtabs, .pjk-chips) > .on * { color: inherit !important }
+@uf .cl-score { background: var(--uf-on) !important; color: var(--uf-ont) !important }
+@uf .nt-grp { border: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important }
+@uf .nt-grp > legend { display: block; width: 100% }
+@uf #bpxVtitle { line-height: 1.3 !important; padding-bottom: 2px }
+@uf:has(.st-body .st-back) .bp-ltitle { display: none !important }
+@uf.bpx-dark :is(.bpx-btn, .bpx-addbtn, .bp-cta, .cl-open):not(.ghost):not(.sec):not(.danger):not(:disabled) { background: #16C79A !important; border-color: #16C79A !important; color: #1F2125 !important }
+@uf.bpx-dark :is(.bpx-btn, .bpx-addbtn, .bp-cta, .cl-open):not(.ghost):not(.sec):not(.danger):not(:disabled) :is(.ms, span) { color: inherit !important }
+@uf .bpx-reply button:not(.bpx-clockbtn):not(.bpx-rowbtn):not(.ghost) { background: #16C79A !important; color: #1F2125 !important; font-weight: 600 !important }
+@uf .bpx-reply button.bpx-sendbtn svg { stroke: #1F2125 !important }
+/* ---- the employee app ---- */
+@uf .ch6-clock { padding: 16px !important }
+@uf .ck-btn { border-radius: 999px !important; transition: background-color .2s, transform .15s !important }
+@uf:not(.bpx-dark) :is(.cid-av, .ca-mate > .ca-av:has(> .ms)) { background: #D5F4E9 !important; color: #075E46 !important }
+@uf:not(.bpx-dark) :is(.cid-av, .ca-mate > .ca-av) :is(.ms, span) { color: inherit !important; background: none !important }
+@uf .ck-geo input:checked + .ck-sw { background: #16C79A !important }
+/* ---- notes, chats and the reply bar ---- */
+@uf:not(.bpx-dark) .sp-note.warn { background: #EAF8F3 !important; border: 1px solid #CDEEE2 !important; color: #075E46 !important; border-radius: 12px !important }
+@uf .cp-msg.me > div { background: var(--uf-on) !important; color: var(--uf-ink) !important }
+@uf .bpx-reply button { min-height: 40px !important }
+@uf .ph-type { background: #FFFFFF !important }
+@uf.bpx-dark .ph-type { background: #1E2024 !important }
+/* notifications: each group is one card, its name on top */
+@uf .nt-grp { background: #FFFFFF !important; border-radius: 16px !important; padding: 4px 20px 6px !important; margin: 0 0 14px !important; box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05) !important }
+@uf.bpx-dark .nt-grp { background: #1E2024 !important; box-shadow: none !important }
+@uf .st-body .nt-grp > legend { float: left !important; width: 100% !important; margin: 14px 0 4px !important }
+@uf .nt-grp > legend + * { clear: both }
+/* ---- the homeowner's pages ---- */
+#bpSign#bpSign#bpSign .ho-att-go { border-radius: 999px !important; color: #1F2125 !important }

@@ -2,19 +2,19 @@
    an icon, the temperature, then the high and low (or "Rain likely 2 PM"). */
 #bpx .bp-wx-host { position: relative }
 #bpx .bp-wx { all: unset; box-sizing: border-box; position: absolute; right: 0; top: -6px; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 6px; border-radius: 999px;
-  background: var(--card, #fff); box-shadow: 0 1px 2px rgba(31,33,37,.06), 0 4px 12px rgba(31,33,37,.06); color: var(--ink, #1F2125); font: inherit; cursor: default; max-width: 62%; opacity: 0; transition: opacity .25s ease }
+  background: var(--card, #fff); box-shadow: 0 1px 2px rgba(31,33,37,.06), 0 4px 12px rgba(31,33,37,.06); color: var(--ink, #1F2125); font: inherit; cursor: default; max-width: 62%; opacity: 0; transition: opacity .2s ease }
 #bpx .bp-wx.on, #bpx .bp-wx.ask { opacity: 1 }
 #bpx .bp-wx.ask { cursor: pointer }
 #bpx .bp-wx.busy { opacity: .6 }
 #bpx .bp-wx-i { width: 22px; height: 22px; display: grid; place-items: center; flex: none }
 #bpx .bp-wx-i .ms { font-size: 20px; color: #E59A1A; font-variation-settings: 'FILL' 1 }
-#bpx .bp-wx.wet .bp-wx-i .ms, #bpx .bp-wx-i .ms:is([data-k]) { color: #2456D3 }
+#bpx .bp-wx.wet .bp-wx-i .ms, #bpx .bp-wx-i .ms:is([data-k]) { color: #0A6E50 }
 #bpx .bp-wx-t { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums }
 #bpx .bp-wx-s { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 12.5px; color: var(--mut, #6E7380); white-space: nowrap; overflow: hidden }
 #bpx .bp-wx-s > span { font-weight: 600; color: var(--ink, #1F2125); overflow: hidden; text-overflow: ellipsis }
 #bpx .bp-wx-s small { font-size: 12.5px }
-#bpx .bp-wx.wet .bp-wx-s small { color: #2456D3; font-weight: 600 }
-#bpx .bp-wx.ask .bp-wx-s small { color: #2456D3 }
+#bpx .bp-wx.wet .bp-wx-s small { color: #0A6E50; font-weight: 600 }
+#bpx .bp-wx.ask .bp-wx-s small { color: #0A6E50 }
 /* a phone: the icon says the sky, so the word goes and the pill stays small */
 #bpx.bp-m .bp-wx:not(.ask) .bp-wx-s > span { display: none }
 #bpx.bpx-dark .bp-wx { background: #24272B; box-shadow: none }
@@ -45,11 +45,11 @@
 @al .h6-wh .bp-wx :is(b, span, small) { font-size: 13px !important; letter-spacing: 0 !important; text-transform: none !important; font-weight: 600 !important; color: #6E7380 !important; margin: 0 !important }
 @al .h6-wh .bp-wx .bp-wx-t { font-weight: 700 !important; color: #1F2125 !important }
 @al .h6-wh .bp-wx .bp-wx-i .ms { font-size: 17px !important; color: #E59A1A !important }
-@al .h6-wh .bp-wx :is(.bp-wx-i .ms[data-k], small) { color: #2456D3 !important }
-@al .h6-wh .bp-wx.wet .bp-wx-i .ms { color: #2456D3 !important }
+@al .h6-wh .bp-wx :is(.bp-wx-i .ms[data-k], small) { color: #0A6E50 !important }
+@al .h6-wh .bp-wx.wet .bp-wx-i .ms { color: #0A6E50 !important }
 @al.bpx-dark .h6-wh .bp-wx .bp-wx-t { color: #E8ECF3 !important }
 @al.bpx-dark .h6-wh .bp-wx :is(.bp-wx-s > span) { color: #8E97A8 !important }
-@al.bpx-dark .h6-wh .bp-wx :is(.bp-wx-i .ms[data-k], small) { color: #8FAAF0 !important }
+@al.bpx-dark .h6-wh .bp-wx :is(.bp-wx-i .ms[data-k], small) { color: #4FBE9D !important }
 /* one line, always: the date never squeezes; when rain is coming that line replaces the sky word */
 @al .h6-wh > b, @al .h6-wh > span { flex: none !important; white-space: nowrap !important }
 @al .h6-wh .bp-wx { flex: 0 1 auto !important; min-width: 0 !important; overflow: hidden !important; white-space: nowrap !important }

@@ -11,7 +11,7 @@
 #bpx#bpx#bpx#bpx .tc-acts{display:flex;gap:6px;align-items:center}
 #bpx#bpx#bpx#bpx .tc-list{flex:1;overflow-y:auto;padding:6px}
 #bpx#bpx#bpx#bpx .tc-row{display:flex;gap:10px;align-items:center;width:100%;padding:10px;margin:0;border:0;border-radius:8px;background:transparent;
-  text-align:left;cursor:pointer;color:var(--ink);font:inherit;min-height:0;box-shadow:none;transition:background 120ms}
+  text-align:left;cursor:pointer;color:var(--ink);font:inherit;min-height:0;box-shadow:none;transition:background .15s}
 #bpx#bpx#bpx#bpx .tc-row:hover{background:var(--hl-hover)}
 #bpx#bpx#bpx#bpx .tc-row.on{background:var(--blue-l)}
 #bpx#bpx#bpx#bpx .tc-rb{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -88,7 +88,7 @@
 #bpx#bpx#bpx#bpx .tc-load small{display:block;margin-top:6px;color:var(--grey-l)}
 
 /* sidebar / tab count */
-#bpx#bpx#bpx#bpx .tc-nb{margin-left:auto;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#2455D2;color:#fff;
+#bpx#bpx#bpx#bpx .tc-nb{margin-left:auto;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#096D4F;color:#fff;
   font:600 11px/18px var(--sans);text-align:center;font-style:normal}
 #bpx#bpx#bpx#bpx .hl-tab .tc-nb{margin-left:6px;display:inline-block;vertical-align:1px}
 #bpx#bpx#bpx#bpx .hl-min .hl-ni .tc-nb{position:absolute;top:2px;right:2px;min-width:8px;width:8px;height:8px;padding:0;font-size:0}

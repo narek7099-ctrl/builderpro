@@ -328,6 +328,22 @@ components:
     padding: 36px 26px 40px
 ---
 
+## The current theme (2026-12-24). This section wins over anything older below.
+
+One look across the contractor app, crew and sub apps, homeowner pages and the search.
+
+- **Type:** Inter Tight everywhere in the software and search. General Sans only on the contractor marketing site.
+- **Colour:** ground `#EEF1F6`, cards `#FFFFFF`, ink `#1F2125`, grey `#5B6472`, lines `#E6EAF0`/`#DCE2E9`. One accent, mint `#16C79A` (hover `#12B88D`); green words `#0B8E69`/`#087355`/`#075E46`; soft mint `#E4F6EF`/`#D5F4E9`. Amber `#FFF4DF`/`#7A5200` means "needs you". No blue, purple or black fills.
+- **Selected** is soft mint with dark green words, on every tab, switch and chip. Never black.
+- **Buttons** are pills. One mint button with ink words per view; the rest are white with a thin line.
+- **Cards** 16px corners, soft shadow, 22px padding. Rows in a card are split by one hairline.
+- **Motion:** .15s press, .2s hover, .3s move, `cubic-bezier(.22,1,.36,1)`. The pill glides between tabs; new content rises 12px. Nothing else moves. Reduced motion turns it off.
+- **Charts:** `--bpc-s1..s5` in `portal/charts.css`: mint, slate, amber, teal, pale mint, in that order.
+- **Words:** sentence case, short, say what happens. No placeholders where a photo is missing.
+
+Where it lives: `portal/unify.css` (the last word, `@uf`), `portal/unify.js` (glide and rise), `tools/mintcolors.py` (turns any stray blue green).
+
+
 ## Overview
 
 BuilderPro OS is software a roofing contractor opens between jobs, often

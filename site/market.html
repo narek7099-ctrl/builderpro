@@ -2655,6 +2655,35 @@ html body:not(#x) .hxp .cs-r{padding:14px 18px;border-radius:20px;background:#ff
 .pcg .pc{width:auto}
 .svc{margin:18px 0 0}
 #svTop{margin-bottom:38px}
+/* My projects + a member's finished projects (2026-12-24): the same white cards as Saved and the results */
+.pji{flex:none;display:grid;place-items:center;width:68px;height:68px;border-radius:20px;background:#E4F6EF;color:#0B8E69}.pji .ms{font-size:32px}
+.pjg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.pjc{display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:#fff;color:var(--ink0);text-decoration:none;box-shadow:0 0 0 1px rgba(21,24,28,.09),0 5px 14px -7px rgba(21,24,28,.2);transition:box-shadow .2s,transform .2s}
+.pjc:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(21,24,28,.1),0 14px 28px -14px rgba(21,24,28,.3)}
+.pjc-p{display:block;height:168px;overflow:hidden}.pjc-p img{display:block;width:100%;height:100%;object-fit:cover}
+.pjc-b{display:flex;flex-direction:column;flex:1;padding:20px 22px 18px}
+.pjc-h{display:flex;align-items:flex-start;gap:12px}.pjc-h b{flex:1;font-size:18px;font-weight:650;letter-spacing:-.02em;line-height:1.25}
+.pjc-h em{flex:none;padding:4px 10px;border-radius:999px;background:#EEF1F6;color:#4A5060;font-style:normal;font-size:12.5px;font-weight:600}.pjc-h em.ok{background:#E4F6EF;color:#075E46}.pjc-h em.due{background:#FFF4DF;color:#7A5200}
+.pjc-w{margin-top:3px;font-size:14.5px;color:var(--mut)}
+.pjc-bar{display:block;height:8px;margin-top:16px;border-radius:99px;background:#E8ECF1;overflow:hidden}.pjc-bar i{display:block;height:100%;border-radius:99px;background:#16C79A}
+.pjc-n{margin-top:7px;font-size:13px;color:var(--mut)}
+.pjc ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}.pjc ul:empty{display:none}.pjc li{display:flex;gap:9px;align-items:center;font-size:14.5px}.pjc li .ms{font-size:19px;color:#0B8E69}
+.pjc-go{display:flex;align-items:center;gap:5px;margin-top:auto;padding-top:16px;font-size:14.5px;font-weight:600;color:#087355}.pjc-go .ms{font-size:18px;transition:transform .2s}.pjc:hover .pjc-go .ms{transform:translateX(3px)}
+.pjs{margin-top:38px}.pjs h2{margin:0 0 14px;font-size:22px;font-weight:650;letter-spacing:-.025em}
+.pjl{overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(21,24,28,.09),0 5px 14px -7px rgba(21,24,28,.2)}
+.pjr{display:flex;align-items:center;gap:14px;padding:15px 22px;color:var(--ink0);text-decoration:none;border-top:1px solid #EDF0F4;transition:background .2s}.pjr:first-child{border-top:0}a.pjr:hover{background:#F6F9FA}
+.pjr>.ms{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#E4F6EF;color:#0B8E69;font-size:21px}.pjr>span:not(.ms){flex:1;min-width:0}.pjr b{display:block;font-size:15.5px;font-weight:600}.pjr small{display:block;margin-top:2px;font-size:13.5px;color:var(--mut)}.pjr em{flex:none;font-style:normal;font-size:13.5px;font-weight:600;color:#087355}
+.pjo{margin-top:14px}
+.pf-h .tagl{margin:8px 0 0;font-size:17px;color:#3F4650}
+.wk h2 span{margin-left:4px;font-weight:500;color:var(--mut)}
+.wkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px 14px;align-items:start}
+.wkc{display:block;padding:0;border:0;background:none;color:var(--ink0);font:inherit;text-align:left;cursor:pointer}
+.wkp{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:16px;background:#E8ECF1}.wkp img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s cubic-bezier(.22,1,.36,1)}.wkc:hover .wkp img{transform:scale(1.03)}
+.wkp i{position:absolute;right:9px;bottom:9px;display:flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.94);font-style:normal;font-size:12.5px;font-weight:600}.wkp i .ms{font-size:15px}
+.wkc b{display:block;margin-top:10px;font-size:15.5px;font-weight:600;line-height:1.3}.wkc small{display:block;margin-top:2px;font-size:13.5px;color:var(--mut)}.wkc em{display:block;margin-top:2px;font-style:normal;font-size:13.5px;font-weight:600;color:#087355}
+html body .dlg.wkdlg{max-width:680px}.wkd-p{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px}.wkd-p img{flex:0 0 100%;width:100%;height:min(400px,52vh);object-fit:cover;scroll-snap-align:start;border-radius:16px}.wkd-p img:not(:only-child){flex-basis:92%;width:92%}
+.wkd-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0 0;padding:0;list-style:none}.wkd-f li{display:flex;gap:10px;align-items:center}.wkd-f .ms{color:#0B8E69}.wkd-f small{display:block;font-size:12.5px;color:var(--mut)}.wkd-f b{font-size:14.5px;font-weight:600}.wkd p{margin:16px 0 0;font-size:15.5px;line-height:1.6;white-space:pre-line}.wkd .btn{margin-top:20px}
+@media (max-width:760px){.pjg{grid-template-columns:1fr}.pjr{padding:14px 16px;flex-wrap:wrap}.pjr em{flex-basis:100%;margin-left:54px}.wkg{grid-template-columns:1fr 1fr}}
 .sve{display:flex;align-items:center;gap:22px;padding:24px 26px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(21,24,28,.09),0 5px 14px -7px rgba(21,24,28,.2)}
 .sve>div{flex:1;min-width:0}.sve .hxi{flex:none;width:68px;height:68px}
 .sve h2{margin:0 0 5px;font-size:19px;font-weight:650;letter-spacing:-.02em}.sve p{margin:0;max-width:62ch;font-size:14.5px;line-height:1.5;color:var(--mut)}.sve .linkb{font-size:inherit}.sve .btn{flex:none}
@@ -2984,11 +3013,12 @@ function parse() {
   /* the comparison report: two or three contractors by id, and a page for each part */
   var cids = u.get('view') === 'compare' ? (u.get('ids') || '').split(',').map(function (x) { return x.trim(); }).filter(function (x, i, a) { return (/^ca:\d{3,8}$/.test(x) || /^[0-9a-f-]{36}$/i.test(x)) && a.indexOf(x) === i; }).slice(0, 3) : [];
   S.cids = cids.length >= 2 ? cids : [];
-  S.view = u.get('view') === 'saved' ? 'saved' : u.get('view') === 'match' ? 'match' : S.cids.length ? 'compare' : u.get('view') === 'compare' ? 'cmpstart' : onCheck ? 'check' : 'results';
+  S.view = u.get('view') === 'saved' ? 'saved' : u.get('view') === 'projects' ? 'projects' : u.get('view') === 'match' ? 'match' : S.cids.length ? 'compare' : u.get('view') === 'compare' ? 'cmpstart' : onCheck ? 'check' : 'results';
   S.cp = S.view === 'compare' && /^(rating|score|license|permits|reviews)$/.test(u.get('p') || '') ? u.get('p') : '';
   if (S.view === 'compare' || S.view === 'cmpstart') { S.id = ''; S.rep = false; S.q = ''; S.near = ls.get('bpm_near') || ''; }
   /* the match questions: a page each (p), and a later page opened cold starts at the first one */
   S.mp = S.view === 'match' ? (MPAGES.indexOf(u.get('p')) >= 0 ? u.get('p') : 'job') : '';
+  if (S.view === 'projects') { S.id = ''; S.rep = false; }
   if (S.view === 'match') { S.id = ''; S.rep = false; if (!MS.a.q && /^(detail|when|want|zip)$/.test(S.mp)) S.mp = 'job'; }
   S.home = S.view === 'results' && !(u.has('s') || u.has('near'));
   S.nearGuess = false;
@@ -2999,6 +3029,7 @@ function href(o) {
   if (o.check) return '/check.html';
   var u = new URLSearchParams();
   if (o.view === 'saved') u.set('view', 'saved');
+  else if (o.view === 'projects') u.set('view', 'projects');
   else if (o.view === 'match') { u.set('view', 'match'); if (o.p && o.p !== 'job') u.set('p', o.p); }
   else if (o.view === 'compare') { u.set('view', 'compare'); if ((o.ids || []).length) u.set('ids', o.ids.join(',')); if (o.p) u.set('p', o.p); }
   else if (o.home) {}
@@ -3047,6 +3078,7 @@ function drawTop() {
     + '<a class="tl hide-m ck' + (S.view === 'check' ? ' on' : '') + '" href="/check.html" onclick="return BPM.goCheck(event)" aria-label="Check a contractor"' + (S.view === 'check' ? ' aria-current="page"' : '') + '><span class="ms">verified_user</span><span class="tx">Check a contractor</span></a>'
     + (res && !S.home ? '' : '<a class="tl cmpn' + (cmpOn ? ' on' : '') + '" href="/?view=compare" onclick="return BPM.goCmp(event)" aria-label="Compare contractors"' + (cmpOn ? ' aria-current="page"' : '') + '><span class="ms">compare_arrows</span><span class="tx">Compare</span></a>')
     + (S.saved.length ? '<button type="button" class="tl saved-n' + (S.view === 'saved' ? ' on' : '') + '" onclick="BPM.saved()" aria-label="Saved pros (' + S.saved.length + ')"><span class="ms">favorite</span><i>' + S.saved.length + '</i></button>' : '');
+  if (homeowner() || S.view === 'projects') right += '<a class="tl hide-m prjn' + (S.view === 'projects' ? ' on' : '') + '" href="/?view=projects" onclick="return BPM.projects(event)"' + (S.view === 'projects' ? ' aria-current="page"' : '') + '><span class="ms">home_work</span><span class="tx">My projects</span></a>';
   if (S.session) right += '<button type="button" class="av" onclick="BPM.menu(event)" aria-haspopup="menu" aria-expanded="' + !!S.menu + '" aria-label="Your account">' + esc(initials(meta().full_name || (S.session.user.email || '?'))) + '</button>';
   else right += '<button type="button" class="tr-c tr-u" onclick="BPM.auth(\'in\')" aria-label="Log in" title="Log in"><span class="ms">account_circle</span></button>';
   right += '<button type="button" class="tr-c mnb" data-fk="menu" onclick="BPM.menu(event)" aria-haspopup="menu" aria-expanded="' + !!S.menu + '" aria-label="Menu"><span class="ms">menu</span></button>';
@@ -3110,7 +3142,7 @@ function drawNav() {
   n.innerHTML = t(v === 'results', 'search', 'Explore', S.home && v === 'results' ? 'jumpTop();return false' : 'return BPM.home(event)', '/')
     + t(v === 'saved', 'favorite', 'Saved', 'BPM.saved()', '', S.saved.length)
     + t(v === 'cmpstart', 'compare_arrows', 'Compare', 'return BPM.goCmp(event)', '/?view=compare')
-    + t(v === 'check', 'verified_user', 'Check', 'return BPM.goCheck(event)', '/check.html')
+    + (homeowner() ? t(v === 'projects', 'home_work', 'Projects', 'return BPM.projects(event)', '/?view=projects') : t(v === 'check', 'verified_user', 'Check', 'return BPM.goCheck(event)', '/check.html'))
     + t(false, 'account_circle', S.session ? 'Account' : 'Log in', S.session ? 'BPM.acct()' : "BPM.auth('in')", '');
 }
 function BPM_acct() { openDlg('Account', menuHtml().replace('class="menu"', 'class="pm"'), { cls: 'pacc', focus: '.dlg-x' }); }
@@ -3157,7 +3189,7 @@ function menuHtml() {
   var it = function (href, js, ic, lab) { return '<a role="menuitem" href="' + href + '" onclick="return ' + js + '(event)"><span class="ms">' + ic + '</span>' + lab + '</a>'; };
   var h = '<div class="menu" role="menu">' + (first() ? '<small>Signed in as ' + esc(first()) + '</small>' : '');
   if (S.session) {
-    if (homeowner()) h += '<a role="menuitem" href="/app.html#my"><span class="ms">home_work</span>My projects</a><a role="menuitem" href="/app.html#my?tab=account"><span class="ms">person</span>Account</a>';
+    if (homeowner()) h += '<a role="menuitem" href="/?view=projects" onclick="return BPM.projects(event)"><span class="ms">home_work</span>My projects</a><a role="menuitem" href="/app.html#my?tab=account"><span class="ms">person</span>Account</a>';
     else h += '<a role="menuitem" href="/app.html"><span class="ms">dashboard</span>Your BuilderPro</a>';
     h += '<hr>';
   }
@@ -6027,9 +6059,10 @@ function drawProfile() {
   var photos = member ? (p.photos || (p.cover ? [p.cover] : [])).slice(0, 8) : [];
   var strip = photos.length ? '<div class="strip">' + photos.map(function (u, i) { return '<div class="md"><img src="' + esc(u) + '" alt="' + esc(name) + ' work photo ' + (i + 1) + '"' + (i > 1 ? ' loading="lazy"' : '') + '></div>'; }).join('') + '</div>'
     : '';
-  var h = '<div class="wrap pf">' + crumb + '<div class="pf-h"><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div></div><div class="acts">' + acts + '</div>' + strip + '<div class="pf-b"><div>';
+  var h = '<div class="wrap pf">' + crumb + '<div class="pf-h"><h1>' + esc(name) + '</h1>' + (p.tagline ? '<p class="tagl">' + esc(p.tagline) + '</p>' : '') + '<div class="m">' + meta1 + '</div></div><div class="acts">' + acts + '</div>' + strip + '<div class="pf-b"><div>';
   if (member) {
     if (full && full.loading) h += '<div class="sx"><div class="skel" style="height:80px"></div></div>';
+    h += workHtml(p);
     if (p.about) h += '<div class="sx"><h2>About</h2><p>' + esc(p.about) + '</p></div>';
     var svc = (p.services || []).filter(Boolean);
     if (svc.length) h += '<div class="sx"><h2>Services</h2><div class="tags">' + svc.slice(0, 24).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div></div>';
@@ -6264,6 +6297,82 @@ function drawSaved() {
   hsSet(q);
 }
 
+/* ---------- My projects (owner, 2026-12-24: "the search should have projects when we're logged in... make it
+   match the rest of the design of the search"). Every job a homeowner's contractors share with them, the quotes
+   they asked for and their estimates, agreements and invoices. Opening one goes to its project page. */
+var PJ = { d: null, busy: false, err: '', t: 0 };
+BPM.projects = function (e) { if (e && e.preventDefault) { if (e.metaKey || e.ctrlKey) return true; e.preventDefault(); } S.menu = false; closeDlg(true); go({ view: 'projects' }); return false; };
+function loadProjects(force) {
+  if (!sb || !S.session || PJ.busy) return; if (PJ.d && !force && Date.now() - PJ.t < 60000) return;
+  PJ.busy = true; PJ.err = '';
+  var q = function (x) { return Promise.resolve(x).then(function (r) { if (r && r.error) throw r.error; return (r && r.data) || []; }); }, soft = function (x) { return q(x).catch(function () { return []; }); };
+  Promise.all([q(sb.from('homeowner_projects').select('token,opened_at').order('opened_at', { ascending: false }).limit(50)),
+    soft(sb.from('homeowner_requests').select('pro_name,service,created_at,pro_id').order('created_at', { ascending: false }).limit(20)),
+    soft(sb.from('homeowner_links').select('kind,token,title,opened_at').order('opened_at', { ascending: false }).limit(30))]).then(function (r) {
+    return Promise.all(r[0].map(function (x) {
+      return fetch(FN + 'customer-portal', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: BP_ANON, Authorization: 'Bearer ' + S.session.access_token }, body: JSON.stringify({ op: 'get', token: x.token }) })
+        .then(function (y) { return y.json(); }).catch(function () { return null; }).then(function (d) { return { token: x.token, d: d }; });
+    })).then(function (ps) { PJ.d = { p: ps, q: r[1], l: r[2] }; PJ.t = Date.now(); });
+  }).catch(function () { PJ.err = 'We couldn\'t load your projects. Check your connection and try again.'; }).then(function () { PJ.busy = false; if (S.view === 'projects') drawProjects(); });
+}
+BPM.pjRetry = function () { PJ.err = ''; loadProjects(true); drawProjects(); };
+function pjDay(v) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(v || '')); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''; }
+function pjCard(x) {
+  var d = x.d; if (!d || !d.ok) return '';
+  var j = d.job || {}, b = d.business || {}, m = d.money || {}, done = j.status === 'done', ph = j.phases || [], fin = ph.filter(function (q) { return q.doneAt; }).length;
+  var pct = done ? 100 : Math.max(0, Math.min(100, Math.round(+j.progress || (ph.length ? fin / ph.length * 100 : 0)))), next = ph.filter(function (q) { return !q.doneAt; })[0];
+  var due = !done && d.canPay && +m.due > 0 ? +m.due : 0, un = (d.changes || []).filter(function (c) { return c.status === 'pending'; }).length;
+  var pic = (d.photos || []).map(function (q) { return typeof q === 'string' ? q : q && q.url; }).filter(function (u) { return /^https:\/\//.test(u || ''); })[0];
+  var line = function (ic, t) { return t ? '<li><span class="ms">' + ic + '</span>' + t + '</li>' : ''; };
+  return '<a class="pjc' + (done ? ' fin' : '') + '" href="/app.html#home=' + encodeURIComponent(x.token) + '">'
+    + (pic ? '<span class="pjc-p"><img src="' + esc(pic) + '" alt="" loading="lazy"></span>' : '')
+    + '<span class="pjc-b"><span class="pjc-h"><b>' + esc(j.title || 'Project') + '</b><em class="' + (done ? 'ok' : due || un ? 'due' : '') + '">' + (done ? 'Finished' : due ? 'Payment due' : un ? 'Needs your OK' : 'In progress') + '</em></span><span class="pjc-w">' + esc(b.name || 'Your contractor') + '</span>'
+    + (done ? '' : '<span class="pjc-bar" role="img" aria-label="' + pct + ' percent done"><i style="width:' + pct + '%"></i></span><span class="pjc-n">' + pct + '% done' + (ph.length ? ' · step ' + Math.min(fin + 1, ph.length) + ' of ' + ph.length : '') + '</span>')
+    + '<ul>' + line('event_upcoming', !done && next ? 'Next: ' + esc(next.name || 'the next step') + (next.due ? ', ' + pjDay(next.due) : '') : '')
+    + line('payments', due ? '$' + due.toLocaleString('en-US') + ' due now' : '')
+    + line('draw', un ? un + (un === 1 ? ' change' : ' changes') + ' waiting for your OK' : '')
+    + line('star', done && !d.review ? 'Tell others how it went' : '') + '</ul>'
+    + '<span class="pjc-go">Open project<span class="ms">arrow_forward</span></span></span></a>';
+}
+function pjRows(L) { return '<div class="pjl">' + L.join('') + '</div>'; }
+function drawProjects() {
+  document.title = 'My projects · BuilderPro';
+  var wrap = function (lede, h) { $('main').innerHTML = '<div class="page hxp pjp"><section class="hx one"><div class="hx-t"><h1>My projects</h1>' + (lede ? '<p class="lede">' + lede + '</p>' : '') + '</div></section>' + h + '</div>'; };
+  if (!S.session) return wrap('', '<div class="sve">' + '<span class="pji"><span class="ms">home_work</span></span>' + '<div><h2>Log in to see your projects</h2><p>The schedule, photos, payments and messages for every job, plus the quotes you\'ve asked for.</p></div><button type="button" class="btn mint" onclick="BPM.auth(\'in\')">Log in</button></div>');
+  if (PJ.err) return wrap('', '<div class="empty"><h2>Couldn\'t load your projects</h2><p>' + esc(PJ.err) + '</p><button type="button" class="btn mint" onclick="BPM.pjRetry()">Try again</button></div>');
+  if (!PJ.d) { loadProjects(); return wrap('', '<div class="pjg"><div class="skel" style="height:230px;border-radius:24px"></div><div class="skel" style="height:230px;border-radius:24px"></div></div>'); }
+  loadProjects();
+  var ok = PJ.d.p.filter(function (x) { return x.d && x.d.ok; }), isDone = function (x) { return (x.d.job || {}).status === 'done'; };
+  var act = ok.filter(function (x) { return !isDone(x); }), past = ok.filter(isDone), off = PJ.d.p.length - ok.length, h = '';
+  var sec = function (t, b) { return '<section class="pjs"><h2>' + t + '</h2>' + b + '</section>'; };
+  if (act.length) h += '<div class="pjg">' + act.map(pjCard).join('') + '</div>';
+  else h += '<div class="sve"><span class="pji"><span class="ms">home_work</span></span><div><h2>' + (past.length ? 'Nothing in progress' : 'No projects yet') + '</h2><p>When a contractor on BuilderPro shares your job, open their link while you\'re logged in and it stays here.</p></div><button type="button" class="btn mint" onclick="BPM.home()">Find a pro</button></div>';
+  if (off) h += '<p class="muted pjo">' + (off === 1 ? 'One project' : off + ' projects') + ' couldn\'t be opened. The contractor may have turned the link off. <button type="button" class="linkb" onclick="BPM.pjRetry()">Try again</button></p>';
+  if (PJ.d.q.length) h += sec('Quotes you asked for', pjRows(PJ.d.q.slice(0, 8).map(function (r) {
+    var age = Date.now() - Date.parse(r.created_at), stale = age > 2 * 864e5 && age < 21 * 864e5, id = /^[0-9a-f-]{36}$/i.test(r.pro_id || '') ? r.pro_id : '';
+    var go1 = stale ? 'href="' + esc(href({ q: r.service || '', near: ls.get('bpm_near') || '' })) + '"' : id ? 'href="/?id=' + id + '" onclick="event.preventDefault();BPM.open(\'' + id + '\')"' : '';
+    return '<' + (go1 ? 'a ' + go1 : 'div') + ' class="pjr"><span class="ms">request_quote</span><span><b>' + esc(r.pro_name || 'Contractor') + '</b><small>' + esc([r.service, 'sent ' + pjDay(r.created_at)].filter(Boolean).join(' · ')) + '</small></span><em>' + (stale ? 'Still waiting? Ask other pros' : 'Sent') + '</em></' + (go1 ? 'a' : 'div') + '>'; })));
+  var K = { est: ['request_quote', 'Estimate'], sign: ['draw', 'Agreement'], pay: ['receipt_long', 'Invoice'] }, dl = PJ.d.l.filter(function (x) { return K[x.kind] && x.token; });
+  if (dl.length) h += sec('Estimates, agreements and invoices', pjRows(dl.slice(0, 8).map(function (x) { return '<a class="pjr" href="/app.html#' + x.kind + '=' + encodeURIComponent(x.token) + '"><span class="ms">' + K[x.kind][0] + '</span><span><b>' + esc(x.title || K[x.kind][1]) + '</b><small>' + K[x.kind][1] + ' · opened ' + pjDay(x.opened_at) + '</small></span><em>Open</em></a>'; })));
+  if (past.length) h += sec('Finished', '<div class="pjg">' + past.map(pjCard).join('') + '</div>');
+  wrap(act.length ? (act.length === 1 ? 'One job in progress.' : act.length + ' jobs in progress.') : '', h);
+}
+/* ---------- a member's finished projects on their page: photos they uploaded, nothing else ---------- */
+function workHtml(p) {
+  var L = (p.projects || []).filter(function (x) { return x && x.title && (x.photos || []).length; }); if (!L.length) return '';
+  return '<div class="sx wk"><h2>Projects <span>' + L.length + '</span></h2><div class="wkg">' + L.map(function (x, i) {
+    var m = [x.city, x.year].filter(Boolean).join(' · ');
+    return '<button type="button" class="wkc" onclick="BPM.work(' + i + ')"><span class="wkp"><img src="' + esc(x.photos[0]) + '" alt="' + esc(x.title) + '"' + (i > 1 ? ' loading="lazy"' : '') + '>' + (x.photos.length > 1 ? '<i><span class="ms">photo_library</span>' + x.photos.length + '</i>' : '') + '</span><b>' + esc(x.title) + '</b>' + (m ? '<small>' + esc(m) + '</small>' : '') + (x.cost ? '<em>' + esc(x.cost) + '</em>' : '') + '</button>'; }).join('') + '</div></div>';
+}
+BPM.work = function (i) {
+  var p = PRO[S.id] || {}, L = (p.projects || []).filter(function (x) { return x && x.title && (x.photos || []).length; }), x = L[i]; if (!x) return;
+  T('filter', { q: 'project:open' });
+  var f = [['construction', 'Work', x.service], ['location_on', 'Where', x.city], ['payments', 'Project cost', x.cost], ['schedule', 'Took', x.time], ['calendar_month', 'Year', x.year]].filter(function (q) { return q[2]; });
+  openDlg(x.title, '<div class="wkd"><div class="wkd-p">' + x.photos.map(function (u, k) { return '<img src="' + esc(u) + '" alt="' + esc(x.title) + ' photo ' + (k + 1) + '">'; }).join('') + '</div>'
+    + (f.length ? '<ul class="wkd-f">' + f.map(function (q) { return '<li><span class="ms">' + q[0] + '</span><div><small>' + q[1] + '</small><b>' + esc(q[2]) + '</b></div></li>'; }).join('') + '</ul>' : '')
+    + (x.about ? '<p>' + esc(x.about) + '</p>' : '') + '<button type="button" class="btn mint wide" onclick="BPM.close();BPM.quote(\'' + qid(S.id) + '\')">Request a quote for something like this</button></div>', { cls: 'wkdlg', focus: '.dlg-x' });
+};
+
 /* ---------- windows ---------- */
 var lastFocus = null;
 function openDlg(t, body, opts) {
@@ -6354,7 +6463,7 @@ function signedIn(s, fresh) {
     if (t) t(); else route(false);
   });
 }
-BPM.signOut = function () { S.menu = false; if (sb) sb.auth.signOut().then(function () { S.session = null; S.saved = localSaved(); drawTop(); route(false); toast('Logged out'); }); };
+BPM.signOut = function () { S.menu = false; if (sb) sb.auth.signOut().then(function () { S.session = null; PJ.d = null; S.saved = localSaved(); drawTop(); route(false); toast('Logged out'); }); };
 BPM.menu = function (e) { e.stopPropagation(); S.menu = !S.menu; drawTop(); };
 BPM.menuLogin = function () { S.menu = false; drawTop(); BPM.auth('in'); };
 BPM.menuMatch = function () { S.menu = false; drawTop(); BPM.match(); };
@@ -6455,7 +6564,7 @@ BPM.quoteGo = function (f, id) {
       var names = [d.name].concat(d.also || []).filter(Boolean);
       if (!d.dup) T('quote_sent', { pro: id, n: names.length });
       openDlg('Request sent', '<div class="done"><span class="ok"><span class="ms">check</span></span><h2>Request sent</h2><p>' + (d.dup ? 'You already asked this pro today. They have your request.' : 'Sent to ' + esc(names.join(', ').replace(/, ([^,]*)$/, ' and $1')) + '. Expect a call or text soon.') + '</p>'
-        + (homeowner() ? '<a class="btn mint wide" href="/app.html#my">See it in My projects</a>' : '') + '<button type="button" class="btn ' + (homeowner() ? 'line' : 'mint') + ' wide" style="margin-top:10px" onclick="BPM.close()">Keep browsing</button>'
+        + (homeowner() ? '<a class="btn mint wide" href="/?view=projects" onclick="return BPM.projects(event)">See it in My projects</a>' : '') + '<button type="button" class="btn ' + (homeowner() ? 'line' : 'mint') + ' wide" style="margin-top:10px" onclick="BPM.close()">Keep browsing</button>'
         + (S.session ? '' : '<div class="after"><b>That\'s it, no account needed.</b>Want to follow replies and your project in one place? <button type="button" class="linkb" onclick="BPM.auth(\'up\', \'Optional. Follow your requests and your project in one place, and keep your saved pros on every device.\')">Create a free account</button> (optional).</div>') + '</div>');
     })
     .catch(function () { bad('Couldn\'t reach BuilderPro. Try again.'); });
@@ -6493,6 +6602,7 @@ function route(fresh) {
   drawTop();
   closeDlg(true);
   if (S.view === 'saved' && !S.id) drawSaved();
+  else if (S.view === 'projects') drawProjects();
   else if (S.view === 'check' && !S.id) drawCheck();
   else if (S.view === 'match') drawMatch();
   else if (S.view === 'compare') drawCompare();
