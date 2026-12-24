@@ -130,3 +130,7 @@
 @uf .nt-grp > legend + * { clear: both }
 /* ---- the homeowner's pages ---- */
 #bpSign#bpSign#bpSign .ho-att-go { border-radius: 999px !important; color: #1F2125 !important }
+/* ---- the subcontractor app, and round initials in both apps: soft mint, never black or grey ---- */
+@uf:not(.bpx-dark) :is(.sa-ji, .sa-logo) { background: #D5F4E9 !important; color: #075E46 !important }
+@uf:not(.bpx-dark) :is(.sa-ji, .sa-logo) :is(.ms, span) { color: inherit !important }
+@uf:not(.bpx-dark) #hlAcctLogo.ca-me { background: #D5F4E9 !important; color: #075E46 !important }

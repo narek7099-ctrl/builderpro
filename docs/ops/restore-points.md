@@ -737,3 +737,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-24 calculators in the mint look, moving lines in the first section, Find a Pro section on the contractor site (20261224i): restore to c2393c9
 - 2026-12-24 contractor site back in its glass-cube look, homeowner search shown as a live demo (20261224j): restore to 274dfe0
 - 2026-12-24 one mint look and motion across the app, payouts page, Find a Pro projects, My projects in the search (20261224k): restore to ab53e29
+- 2026-12-24 subcontractor app mint tiles, pick badge fits on phones (20261224l): restore to e690523
