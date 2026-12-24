@@ -2623,16 +2623,32 @@ html body:not(#x) .hx .lc-f .btn{background:#16C79A;border:0;box-shadow:none;col
 .pc-c:hover{background:#F1F7F5}
 .pc-c.on{background:var(--mint-s);border-color:#0B8E69;color:#075E48}
 .nbw{display:grid;gap:12px}.nbw label{font-size:14px;color:var(--mut)}
-/* compare: three places shaped like the cards */
-html body:not(#x) .cs-box{margin:0 0 36px;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
-.hxp .cs-sl{gap:14px}
-html body:not(#x) .hxp .cs-s{align-items:center;min-height:104px;padding:18px;border-radius:22px;border:1.5px dashed rgba(11,142,105,.34);background:#F6FBF9}
-html body:not(#x) .hxp .cs-s.on{border:1.5px solid transparent;background:#fff;box-shadow:0 0 0 1px rgba(21,24,28,.09),0 5px 14px -7px rgba(21,24,28,.2)}
-.hxp .cs-s{grid-template-columns:36px minmax(0,1fr);gap:14px}
-.hxp .cs-n{width:34px;height:34px;font-size:14.5px;background:#E3F1EB;color:#2F5A4C}
-.hxp .cs-s:not(.on) b{color:var(--ink2)}
-.hxp .cs-go{margin:18px 0 0}
-.hxp #csOut:not(:empty){margin:0 0 24px}
+/* compare: one white bar with three places in it (2026-12-24, owner didn't like the dashed boxes) */
+html body:not(#x) .cs-box{margin:0 0 40px;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+.cs-bar{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:30px;background:#fff;box-shadow:0 0 0 1px rgba(21,24,28,.09),0 10px 28px -14px rgba(21,24,28,.26)}
+.hxp .cs-sl{flex:1;min-width:0;gap:0}
+html body:not(#x) .hxp .cs-s{display:flex;align-items:center;gap:8px;min-height:84px;padding:12px 14px 12px 22px;border:0;border-radius:24px;background:none;box-shadow:none;transition:background .2s}
+.hxp .cs-s+.cs-s::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:1px;background:rgba(21,24,28,.1)}
+html body:not(#x) .hxp .cs-now:is(:hover,:focus-within){background:#F1F8F5}
+.hxp .cs-now:is(:hover,:focus-within)::before,.hxp .cs-now:is(:hover,:focus-within)+.cs-s::before{opacity:0}
+.hxp .cs-w{flex:1;min-width:0;display:block}
+.hxp .cs-now .cs-w{cursor:text}
+.hxp .cs-s .cs-w>b{padding:0;font-size:14px;font-weight:650;color:var(--ink0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hxp .cs-s.on .cs-w>b{font-size:15.5px}
+.hxp .cs-s i{font-style:normal;font-weight:500;color:var(--mut)}
+.hxp .cs-s .cs-w>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hxp .cs-s:not(.on) .cs-w>span{margin-top:4px;font-size:15px;color:#8A9097}
+.hxp .cs-s .cs-rt>.ms{margin:0;font-size:15px;color:#D99A2B;font-variation-settings:"FILL" 1}
+html body:not(#x) .hxp #csq{display:block;width:100%;height:26px;margin:2px 0 0;padding:0;border:0;outline:0;border-radius:0;background:none;box-shadow:none;font:inherit;font-size:16px;color:var(--ink0)}
+.hxp #csq::placeholder{color:#737A82;opacity:1}
+.hxp .cs-rt em{font-style:normal}
+@media (min-width:641px) and (max-width:1100px){.hxp .cs-rt em{display:none}html body:not(#x) .hxp .cs-s{padding-left:18px}}
+.hxp .cs-x{position:static;flex:none;width:32px;height:32px;background:#F1F4F3}
+.hxp .cs-bar .cs-go{flex:none;margin:0}
+.hxp .cs-bar .cs-go .btn{height:56px;padding:0 26px;border-radius:999px;gap:8px;font-size:16px}
+html body:not(#x) .hxp .cs-bar .cs-go .btn[disabled]{opacity:1;background:#EAF4F0;color:#5F7A70;box-shadow:none;border-color:transparent}
+.hxp .cs-nt{gap:6px 14px;margin:14px 0 0;padding:0 22px;font-size:14px;color:var(--mut)}
+.hxp #csOut:not(:empty){margin:18px 0 0}
 html body:not(#x) .hxp .cs-r{padding:14px 18px;border-radius:20px;background:#fff;border:0;box-shadow:0 0 0 1px rgba(21,24,28,.09),0 5px 14px -7px rgba(21,24,28,.2)}
 /* saved */
 .pcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:14px}
@@ -2664,8 +2680,11 @@ html body:not(#x) .hxp .cs-r{padding:14px 18px;border-radius:20px;background:#ff
   .hsw.nb{margin:0 -22px}
   .nb .hs2-h{padding:0 22px}.nb .hs2-r{padding:2px 22px 14px;scroll-padding-left:22px}
   html body:not(#x) .hxp .shw{gap:10px}html body:not(#x) .hxp .shw>div{padding:16px}
-  html body:not(#x) .hxp .cs-s{min-height:0;padding:13px 16px}.hxp .cs-sl{gap:10px}
-  .cs-go .btn{width:100%}
+  .cs-bar{display:block;padding:6px;border-radius:26px}
+  html body:not(#x) .hxp .cs-s{min-height:70px;padding:11px 12px 11px 16px;border-radius:20px}
+  .hxp .cs-s+.cs-s::before{left:16px;right:16px;top:0;bottom:auto;width:auto;height:1px}
+  .hxp .cs-bar .cs-go{margin:6px 0 0}.hxp .cs-bar .cs-go .btn{width:100%;height:52px}
+  .hxp .cs-nt{padding:0 16px}
   .pcg{grid-template-columns:1fr 1fr;gap:10px}.pcg .pc-b{padding:11px 12px 13px}.pcg .pc h3{font-size:15px}.pcg .pc-r{white-space:nowrap;font-size:11.5px}.pcg .pc-r b{font-size:14px}
   .svc .btn{width:100%}
   .sve{flex-wrap:wrap;padding:22px 20px;gap:14px}.sve>div{flex:1 1 100%}.sve .btn{width:100%}
@@ -4874,7 +4893,10 @@ BPM.csType = function (i) { clearTimeout(CS.t); CS.t = setTimeout(function () { 
 BPM.csAdd = function (id) {
   if (!inCmp(id) && S.cmp.length >= 3) { toast('You can compare 3 at a time. Remove one first.'); return; }
   if (inCmp(id)) S.cmp = S.cmp.filter(function (x) { return x.id !== id; }); else BPM.cmp(id);
+  /* added from the search: clear it, ready for the next name */
+  var typed = !!CS.rows && inCmp(id); if (typed) { clearTimeout(CS.t); CS.n = (CS.n || 0) + 1; CS.q = ''; CS.rows = null; CS.busy = false; CS.cleared = true; }
   drawCmpStart(true);
+  if (typed && $('csq') && window.matchMedia('(hover:hover) and (pointer:fine)').matches) $('csq').focus();
   [].forEach.call(document.querySelectorAll('#nbRows .pc'), function (c) { var b = c.querySelector('.pc-c'), x = c.getAttribute('data-id'); if (b) b.outerHTML = pcCmp(x, (findPro(x) || {}).name || '', inCmp(x)); });
 };
 BPM.csClear = function () { BPM.cmpClear(); drawCmpStart(true); nbDraw(); };
@@ -4896,22 +4918,35 @@ function csOut() {
   if (!CS.rows.length) { o.innerHTML = '<div class="lc-none"><span class="ms">error</span><div><b>No license found for “' + esc(CS.q) + '”</b><p>Try part of the business name, or the license number from their quote.</p></div></div>'; return; }
   o.innerHTML = '<p class="lc-n">' + (CS.rows.length === 1 ? '1 match' : CS.rows.length + ' matches') + '</p><ul class="cs-l">' + CS.rows.map(csRow).join('') + '</ul>';
 }
+/* one white bar, like the search bar on the home page: each place is a part of it, the next empty place is the search */
+function csSeg(i) {
+  var p = S.cmp[i], n = S.cmp.length, nm = ['First contractor', 'Second contractor', 'Third contractor'][i];
+  if (p) { var ca = /^ca:/.test(p.id), r = ca ? csRate(p) : brate(p); return '<li class="cs-s on"><div class="cs-w"><b>' + esc(p.name) + '</b><span>' + esc([String(p.trade || '').split(' · ')[0], p.city ? title(p.city) : ''].filter(Boolean).join(' · ')) + '</span>' + (r ? '<span class="cs-rt"><span class="ms" aria-hidden="true">star</span><b>' + r.r.toFixed(1) + '</b><em>BuilderPro rating</em></span>' : ca ? CS_WAIT : '') + '</div><button type="button" class="cs-x" onclick="BPM.csAdd(\'' + qid(p.id) + '\')" aria-label="Remove ' + esc(p.name) + '"><span class="ms">close</span></button></li>'; }
+  if (i === n) return '<li class="cs-s cs-now"><label class="cs-w" for="csq"><b>' + nm + (i === 2 ? ' <i>optional</i>' : '') + '</b><input id="csq" name="q" autocomplete="off" enterkeyhint="search" maxlength="80" placeholder="Name or license #" value="' + esc(CS.q) + '" oninput="BPM.csType(this)"></label></li>';
+  return '<li class="cs-s"><div class="cs-w"><b>' + nm + (i === 2 ? ' <i>optional</i>' : '') + '</b><span>Add another</span></div></li>';
+}
+function csGoBtn() {
+  var n = S.cmp.length;
+  return '<button type="button" class="btn mint"' + (n < 2 ? ' disabled' : '') + ' onclick="BPM.csGo()"><span class="ms">compare_arrows</span><span>' + (n < 2 ? 'Compare' : 'Compare ' + n) + '</span></button>';
+}
+function csNote() {
+  var n = S.cmp.length;
+  return '<span>' + (n === 0 ? 'Search above, or tap Compare on a contractor below.' : n === 1 ? 'Add one more to compare.' : n === 2 ? 'Ready to compare. You can add a third.' : 'That’s the most you can compare at once.') + '</span>' + (n ? '<button type="button" class="linkb" onclick="BPM.csClear()">Start over</button>' : '');
+}
 function drawCmpStart(keep) {
   document.title = 'Compare contractors · BuilderPro';
-  var n = S.cmp.length, slots = '';
-  for (var i = 0; i < 3; i++) {
-    var p = S.cmp[i];
-    if (p) { var r = /^ca:/.test(p.id) ? csRate(p) : brate(p); slots += '<li class="cs-s on"><span class="cs-n">' + (i + 1) + '</span><div><b>' + esc(p.name) + '</b><span>' + esc([String(p.trade || '').split(' · ')[0], p.city ? title(p.city) : ''].filter(Boolean).join(' · ')) + '</span>' + (r ? '<span class="cs-rt">' + bstars(r.r) + '<b>' + r.r.toFixed(1) + '</b></span>' : /^ca:/.test(p.id) ? CS_WAIT : '') + '</div><button type="button" class="cs-x" onclick="BPM.csAdd(\'' + qid(p.id) + '\')" aria-label="Remove ' + esc(p.name) + '"><span class="ms">close</span></button></li>'; }
-    else slots += '<li class="cs-s"><span class="cs-n">' + (i + 1) + '</span><div><b>' + (i < 2 ? 'Add a contractor' : 'Add a third (optional)') + '</b><span>' + (i < 2 ? 'Search, or tap Compare on a card' : 'Compare up to 3 at a time') + '</span></div></li>';
+  var i, t = $('csTop');
+  if (keep && t) {
+    var li = t.querySelectorAll('.cs-s');
+    /* the place being typed in is left alone, so a rating arriving late never interrupts the typing */
+    for (i = 0; i < 3; i++) if (!(i === S.cmp.length && li[i].querySelector('#csq') && li[i].querySelector('#csq').value === CS.q)) if (!(i === S.cmp.length && li[i].querySelector('#csq') === document.activeElement && !CS.cleared)) li[i].outerHTML = csSeg(i);
+    CS.cleared = false;
+    t.querySelector('.cs-go').innerHTML = csGoBtn(); $('csNote').innerHTML = csNote(); csOut(); return;
   }
-  var go2 = '<div class="cs-go"><button type="button" class="btn mint"' + (n < 2 ? ' disabled' : '') + ' onclick="BPM.csGo()">' + (n < 2 ? 'Add ' + (2 - n) + ' more to compare' : 'Compare ' + n + ' contractors') + '<span class="ms">arrow_forward</span></button>'
-    + (n ? '<button type="button" class="linkb" onclick="BPM.csClear()">Start over</button>' : '') + '</div>';
-  var top = '<ol class="cs-sl">' + slots + '</ol>' + go2;
-  if (keep && $('csTop')) { $('csTop').innerHTML = top; csOut(); return; }
   nbLoad();
-  $('main').innerHTML = '<div class="page hxp cs"><section class="hx one"><div class="hx-t"><h1>Compare contractors</h1><p class="lede">Put up to 3 side by side: ratings, license, insurance, bond, permits and reviews, with a BuilderPro pick.</p>'
-    + '<form class="lc-f cs-f" onsubmit="return BPM.csFind(this)" role="search"><label class="sr" for="csq">Business name or license number</label><input id="csq" name="q" autocomplete="off" enterkeyhint="search" maxlength="80" placeholder="Business name or license #" value="' + esc(CS.q) + '" oninput="BPM.csType(this)"><button class="btn mint" type="submit" aria-label="Search"><span class="ms">search</span><span>Search</span></button></form></div></section>'
-    + '<div class="cs-box"><div id="csOut" class="lc-out" aria-live="polite"></div><div id="csTop">' + top + '</div></div>'
+  $('main').innerHTML = '<div class="page hxp cs"><section class="hx one"><div class="hx-t"><h1>Compare contractors</h1><p class="lede">Put up to 3 side by side: ratings, license, insurance, bond, permits and reviews, with a BuilderPro pick.</p></div></section>'
+    + '<div class="cs-box"><form id="csTop" class="cs-bar" onsubmit="return BPM.csFind(this)" role="search"><ol class="cs-sl">' + csSeg(0) + csSeg(1) + csSeg(2) + '</ol><div class="cs-go">' + csGoBtn() + '</div></form>'
+    + '<p id="csNote" class="cs-go cs-nt">' + csNote() + '</p><div id="csOut" class="lc-out" aria-live="polite"></div></div>'
     + nbBox() + '</div>';
   csOut();
 }
