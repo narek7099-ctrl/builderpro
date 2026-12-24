@@ -136,9 +136,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.mint.css?v=20261224-20261224i">
-<link rel="stylesheet" href="site/present.mint.css?v=20261224-20261224i">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261224-20261224i"}}</script>
+<link rel="stylesheet" href="site/site.mint.css?v=20261224-20261224j">
+<link rel="stylesheet" href="site/present.mint.css?v=20261224-20261224j">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261224-20261224j"}}</script>
 
 
 <style id="bpi-icons">
@@ -182,82 +182,40 @@ html.bp-standalone .my-inst{display:none !important}
 .bp-inst-card .bp-del-no{background:#F1F4F8;color:#1F2125;margin-top:8px}
 #bpSign .my-del{align-self:center;border:0;background:none;font:inherit;font-size:13px;color:var(--hp-grey);text-decoration:underline;cursor:pointer;padding:8px;margin-top:6px}
 </style>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap">
 <style>.hero_video{filter:hue-rotate(-52deg) saturate(.85)}body.dl{background:#eef1f6 radial-gradient(70% 55% at 85% 10%,rgba(22,199,154,.06),transparent 60%) fixed}</style>
 <style>
-/* The contractor homepage in the search page's look (2026-12-23, owner: "i like this theme make it similar across all
-   pages"): white page, white cards with a hairline and a soft shadow, plain section headings, a flat white top bar.
-   tools/build-home.py puts this at the end of the <head> of contractors.html and preview.html only; the app never sees it. */
-:root{--gutter:.75rem}
-html body.dl{background:#fff}
-html body.dl #dlRibbons{opacity:.4}
-.pnav{top:0;left:0;transform:none;width:100%}
-html body.dl .pnav_bar{height:72px;padding:0 28px;border-radius:0;background:#fff!important;border:0;border-bottom:1px solid rgba(21,24,28,.09);box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
-.pnav_logo{font-size:20px}
-html body.dl .pnav_panel{border-radius:18px;box-shadow:0 0 0 1px rgba(21,24,28,.06),0 18px 40px -14px rgba(21,24,28,.28)}
-html body.dl :is(.card:not(.is-blue):not(.is-slate):not(.is-flush),.card.is-outline,.hero_left-top,.hero_left-mid,.hero_left-bot,.cs_item,.qa,.calc_head,.calc_card:not(.is-blue),.calc_stage,#models .mw-card,#models>.wrap>p,#estimator .est-carousel,#estimator .est-cdots){
-  background:#fff;border:1px solid rgba(21,24,28,.09);box-shadow:0 5px 14px -7px rgba(21,24,28,.18)}
-/* section headings sit on the page, like the search page's */
-html body.dl:not(#x) :is(.sec-head-card,.sec-head-card.is-outline,#estimator .sec-head,#models .sec-head){background:none;border-color:transparent;box-shadow:none}
-html body.dl:not(#x) .hero_left-mid{background:none;border-color:transparent;box-shadow:none}
-html body.dl .card.pl.is-pop{border:2px solid #0B8E69!important;background:#fff!important;box-shadow:0 14px 34px -18px rgba(14,60,48,.45)!important}
-html body.dl :is(.hero_right,.hero_right.has-video){border:0;box-shadow:none}
-html body.dl:not(#x) .btn.is-outline{background:#fff;border-color:rgba(21,24,28,.16);box-shadow:none}
-html body.dl :is(.gw-plan,.calc_tools){background:#F1F7F5}
-html body.dl .calc{background:#fff}
-html body.dl .calc_tool.is-active{background:#D6F5EA;color:#0E3B2E;box-shadow:0 0 0 1px #0B8E69 inset}
-html body.dl .cs_stat.is-bot{background:#D6F5EA;color:#0E3B2E}html body.dl .cs_stat.is-bot *{color:inherit}
-@media (max-width:767px){html body.dl .pnav_bar{height:62px;padding:0 16px}}
-/* no black: what was dark is soft mint, like the selected states on the search page */
+/* The contractor homepage (2026-12-24, owner: "make it more like it was before"): the original design in
+   site.mint.css shows again: glass cube, floating glass bar, frosted cards over the moving lines, big type.
+   This file only adds what came later: no black, no blue, real app screens, and the Find a Pro demo.
+   tools/build-home.py puts it at the end of the <head> of contractors.html and preview.html only. */
+:root{--site-font:'General Sans','Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;--app-sh2:0 1px 2px rgba(31,33,37,.06),0 24px 60px -28px rgba(31,33,37,.38)}
+svg g[font-family]{font-family:var(--site-font)}
+/* no black: what was dark is soft mint or green */
 html body.dl:not(#x) .btn:not(.is-outline):not(.is-blue):not(.is-on-blue):not(.js-open-drawer):not([type=submit]):not([href^="signup.html"]){background:#D6F5EA;color:#0E3B2E;border-color:transparent;box-shadow:none}
 html body.dl:not(#x) .btn:not(.is-outline):not(.is-blue):not(.is-on-blue):not(.js-open-drawer):not([type=submit]):not([href^="signup.html"]):hover{background:#C3EFE1}
-html body.dl:not(#x) .calc_trade.is-active{background:#D6F5EA;color:#0E3B2E;box-shadow:0 0 0 1.5px #0B8E69 inset}html body.dl:not(#x) .calc_trade.is-active span{color:inherit}
+html body.dl:not(#x) :is(.calc_trade.is-active,.calc_tool.is-active){background:#D6F5EA;color:#0E3B2E;box-shadow:0 0 0 1.5px #0B8E69 inset}html body.dl:not(#x) .calc_trade.is-active span{color:inherit}
 html body.dl:not(#x) .gw.is-top .gw-plan{background:#D6F5EA;color:#0E3B2E}html body.dl:not(#x) .gw.is-top .gw-plan *{color:inherit}
 html body.dl:not(#x) .pl.is-dark .pl_tag{background:#D6F5EA;color:#0E3B2E}
-html body.dl :is(.overlay){background:rgba(16,40,33,.5)}
-html body.dl:not(#x) .card.is-grid-texture:not(.sec-head-card):not(.is-blue){background-color:#fff}
-/* "Review requested" in the drawing, and the walk-through form's button */
+html body.dl .cs_stat.is-bot{background:#D6F5EA;color:#0E3B2E}html body.dl .cs_stat.is-bot *{color:inherit}
+html body.dl .overlay{background:rgba(16,40,33,.5)}
 svg rect[fill="#16191d"],svg rect[fill="#16191D"]{fill:#0A6E53}
 html body.dl:not(#x) .pl-walk .btn{background:#16C79A;color:#0E2A22;border-color:transparent}
-html body.dl:not(#x) :is(.sol_block-top,.sol_block-bot){background-color:#fff;border:1px solid rgba(21,24,28,.09);box-shadow:0 5px 14px -7px rgba(21,24,28,.18)}
-
-/* ===== p35 (2026-12-23, owner: "make the website match the software more"): the app's own look. Its typeface (Inter
-   Tight), grey ground, borderless white cards with its soft shadow, 16px corners, its flat mint button and sentence-case
-   labels, and real screens instead of the glass cube. ===== */
-:root{--radius:16px;--app-sh:0 1px 2px rgba(31,33,37,.05),0 4px 14px rgba(31,33,37,.05);--app-sh2:0 1px 2px rgba(31,33,37,.06),0 24px 60px -28px rgba(31,33,37,.38)}
-html body.dl{background:#EEF1F6;color:#1F2125}
-html body.dl #dlRibbons{opacity:.62}
-html body.dl:not(#x) :is(.hero,.hero_stage,.hero_left,main){background:none}
-@media (max-width:767px){html body.dl #dlRibbons{opacity:.5}}
-html body.dl main .stack{max-width:1360px;margin-left:auto;margin-right:auto;gap:12px}
-html body.dl .section:not(.hero){padding-top:clamp(28px,4vw,56px);padding-left:20px;padding-right:20px}
-html body.dl .section[aria-label="Works with"]{padding-top:0}
-html body.dl :is(.h-l,.h-m,.h-s,.sec-head h2){font-weight:700!important;letter-spacing:-.035em!important}
-html body.dl :is(.h-m,.sec-head h2){font-size:clamp(30px,3.5vw,48px)!important;line-height:1.04!important}
-html body.dl .hero .h-l{font-size:clamp(40px,5.1vw,76px);line-height:.98}
-html body.dl:not(#x) :is(.card:not(.is-blue):not(.is-slate):not(.is-flush):not(.sec-head-card):not(.pl.is-pop),.cs_item,.qa,.calc_head,.calc_card:not(.is-blue),.calc_stage,#models .mw-card,#models>.wrap>p,#estimator .est-carousel,.sol_block-top,.sol_block-bot,.sol_visual){background:#fff;border:0;box-shadow:var(--app-sh)}
-html body.dl:not(#x) :is(.sec-head-card,.sec-head-card.is-outline,#estimator .sec-head,#models .sec-head){padding:0 4px 14px}
-html body.dl:not(#x) :is(.sec-head-card .h-m,.sec-head h2,#estimator .sec-head h2,#models .sec-head h2){margin-top:14px!important}
-html body.dl .is-grid-texture::before{display:none}
-/* section labels: the app's small chip */
-html body.dl .pill{display:inline-flex;height:32px;padding:0 14px;gap:8px;border-radius:999px;background:#fff;box-shadow:var(--app-sh);font-weight:600}
-html body.dl .pill .b-s{font-size:13.5px;font-weight:600;color:#4A5060;white-space:nowrap}
-html body.dl :is(.pill_icon,.is-split-active .pill_icon,.is-blue .pill_icon){position:static;width:8px;height:8px;border-radius:50%;background:#16C79A;box-shadow:none}
-html body.dl .pill_dash{display:none}
-html body.dl .is-blue .pill{background:rgba(255,255,255,.16);box-shadow:none}html body.dl .is-blue .pill .b-s{color:#fff}
-/* buttons as in the app */
-html body.dl:not(#x) :is(.btn,.pnav_cta){font-size:15px;line-height:1.2;font-weight:600;text-transform:none;letter-spacing:-.005em;min-height:44px;padding:0 20px;border-radius:999px;justify-content:center;background-image:none}
-html body.dl:not(#x) :is(.hero_cta-main,.pnav_cta,.btn.is-blue,.btn.js-open-drawer:not(.is-outline),a.btn[href^="signup.html"]:not(.is-outline),.pl-walk .btn,.drawer .btn[type=submit]){background:#16C79A;color:#1F2125;border-color:transparent;box-shadow:0 1px 2px rgba(31,33,37,.08),0 8px 18px -10px rgba(14,120,92,.6)}
-html body.dl:not(#x) :is(.hero_cta-main,.pnav_cta,.btn.is-blue,.btn.js-open-drawer:not(.is-outline),a.btn[href^="signup.html"]:not(.is-outline),.pl-walk .btn,.drawer .btn[type=submit]):hover{background:#12B88D;color:#1F2125}
-html body.dl:not(#x) .btn.is-outline{background:#fff;border-color:#DCE2E9;color:#1F2125;box-shadow:none}html body.dl:not(#x) .btn.is-outline:hover{background:#F7F9FB}
-html body.dl:not(#x) .card.is-blue .btn.btn.btn{background:#fff;color:#1F2125!important;box-shadow:none}
-/* hero: the headline on the page, the software beside it */
-html body.dl .hero_stage{max-width:1400px;margin:0 auto;padding-left:20px;padding-right:20px;gap:36px;overflow:visible;min-height:600px}
-html body.dl .hero_left{width:40%;justify-content:center;gap:22px}
-html body.dl:not(#x) :is(.hero_left-mid,.hero_left-bot){flex:none;background:none;border:0;box-shadow:none;padding:0 0 0 4px;gap:26px;max-height:none}
-html body.dl .hero_left-bot .pill{display:none}
-html body.dl .hero_left-bot p{color:#5B6472;max-width:44ch}
-html body.dl .hero_left{flex-direction:column}
-html body.dl:not(#x) .hero_right.is-app{background:none;border:0;border-radius:0;overflow:visible;box-shadow:none}html body.dl .hero_right.is-app::after{display:none}
+/* the cube on a green-grey, and no empty tower beside it on an upright tablet */
+html body.dl .hero_right{background:linear-gradient(165deg,#F1F6F5,#E0ECE8)!important}
+@media (min-width:768px) and (orientation:portrait){html body.dl .hero_stage{height:min(100vh,800px);min-height:0}}
+/* readable greys on glass */
+html body.dl:not(#x) :is(.sg-p p,.gw p,.sg-list.is-no li,.hero_note,.b-s){color:#5B6472}
+/* the calculators panel */
+html body.dl .calc{background:#fff}
+html body.dl:not(#x) .calc_title .pill{align-self:flex-start}
+html body.dl:not(#x) .calc_title{gap:14px}
+html body.dl:not(#x) .calc_card.calc_note{flex:none;background:#E4F6EF!important;color:#1F2125;box-shadow:none!important}
+html body.dl:not(#x) .calc_card.calc_note p{color:#1F2125!important}
+html body.dl:not(#x) .calc_card.calc_note .btn.btn{background:#16C79A!important;color:#1F2125!important;border-color:transparent}
+/* screens from the app */
+html body.dl .ha-card{padding:clamp(18px,3.4vw,56px) clamp(18px,3.4vw,56px) clamp(34px,4.6vw,72px)!important}
+.ha-card .ha{position:relative;inset:auto;max-width:1120px;margin:0 auto}
 .ha{position:absolute;inset:0;margin:0;display:flex;align-items:center}
 .ha-win{position:relative;width:100%;flex:none;border-radius:16px;overflow:hidden;background:#F7F9FB;box-shadow:0 0 0 1px rgba(31,33,37,.06),var(--app-sh2)}
 .ha-win img,.ha-ph img,.ap-s img{width:100%;height:auto;display:block}
@@ -265,78 +223,132 @@ html body.dl:not(#x) .hero_right.is-app{background:none;border:0;border-radius:0
 .ha-bar i{width:9px;height:9px;border-radius:50%;background:#DCE2E9}.ha-bar span{margin:0 auto;transform:translateX(-22px);font-size:12px;font-weight:600;color:#8A94A3}
 .ha-in{position:relative;width:100%}
 .ha-ph{position:absolute;left:-18px;bottom:-34px;width:23%;border-radius:clamp(18px,2vw,28px);overflow:hidden;border:6px solid #fff;background:#fff;box-shadow:0 0 0 1px rgba(31,33,37,.07),0 26px 50px -22px rgba(31,33,37,.5)}
-/* screens from the app */
 .ap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 html body.dl .ap-c{margin:0;padding:22px!important;overflow:hidden;display:flex;flex-direction:column;gap:20px}
 .ap-c b{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em;color:#1F2125}
 .ap-c span{display:block;margin-top:5px;font-size:15px;line-height:1.45;color:#5B6472;min-height:44px}
 .ap-s{overflow:hidden;border-radius:clamp(24px,2.4vw,34px);background:#EEF1F6;box-shadow:0 0 0 1px rgba(31,33,37,.08),0 -2px 24px -10px rgba(31,33,37,.2)}
 .ap-note{font-size:13px;color:#737D8C;padding:2px 4px}
-.sg-n{display:none!important}
-html body.dl :is(.sg-k,.pl_tag,.pl_rule,.gw-tag){text-transform:none;letter-spacing:-.005em}
 @media (max-width:1180px){.ap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 16px;scroll-padding:20px;scrollbar-width:none}.ap::-webkit-scrollbar{display:none}html body.dl .ap-c{flex:0 0 min(290px,78vw);scroll-snap-align:start}}
-@media (max-width:991px){
-  html body.dl .hero_stage{flex-direction:column;height:auto;min-height:0;position:relative;padding:calc(var(--nav-h,72px) + 40px) 20px 34px;gap:30px}
-  html body.dl .hero_left{width:100%;max-width:none;min-height:0}
-  html body.dl:not(#x) .hero_right.is-app{position:relative;left:auto;right:auto;bottom:auto;width:100%;height:auto;aspect-ratio:auto;flex:none}
-  .ha{position:relative;padding:0 0 30px 14px}.ha-ph{left:-14px;bottom:-30px;border-width:4px;border-radius:20px}}
-@media (max-width:767px){
-  html body.dl .section:not(.hero){padding-left:16px;padding-right:16px}
-  html body.dl .hero_stage{padding:calc(62px + 30px) 16px 26px;gap:24px}
-  html body.dl .hero .h-l{font-size:clamp(38px,11.6vw,52px)}
-  html body.dl .hero_cta{gap:10px}
-  .ha{padding:0 0 26px 8px}.ha-ph{width:27%;left:-8px;bottom:-26px;border-width:3px;border-radius:15px}.ha-bar{height:22px}
-  .ap{margin:0 -16px;padding:2px 16px 14px;scroll-padding:16px}}
-html body.dl.dl:not(#x):not(#y) :is(.hero_left-mid,.hero_left-bot){background:none!important;box-shadow:none!important;border:0!important}
-/* the walk-through: one card per step beside a screen that fills its frame */
-html body.dl .logo-tile{background:#fff;border:0;box-shadow:var(--app-sh)}
-@media (min-width:768px){
-  html body.dl .sol_sticky{height:auto;width:62%;top:max(calc(var(--nav-h,72px) + 16px),16vh);align-self:flex-start}
-  html body.dl .sol_visual{height:auto;aspect-ratio:1.38}
-  html body.dl .sol_block{height:auto;min-height:min(72vh,560px);justify-content:center;gap:0;padding:0 0 0 20px}
-  html body.dl.dl:not(#x):not(#y) :is(.sol_block-top,.sol_block-bot){flex:none!important;height:auto;min-height:0;background:none!important;box-shadow:none!important;border:0!important;padding:0}
-  html body.dl .sol_block-top{gap:18px;justify-content:flex-start}
-  html body.dl .sol_block-top .h-m{font-size:clamp(28px,2.7vw,38px)!important;margin:0}
-  html body.dl .sol_block-bot{margin-top:14px;gap:20px;justify-content:flex-start}
-  html body.dl .sol_block-bot p{color:#5B6472;font-size:17px}
-  html body.dl .sol_visual .sol_shot{inset:20px!important;margin:auto!important;width:auto!important;height:auto!important;max-width:calc(100% - 40px)!important;max-height:calc(100% - 40px)!important}
-}
-@media (min-width:768px) and (max-width:991px){html body.dl .sol_sticky{width:58%}html body.dl .sol_visual .sol_shot{inset:12px!important;max-width:calc(100% - 24px)!important;max-height:calc(100% - 24px)!important}html body.dl .sol_block{min-height:460px;padding:0 0 0 8px}}
-html body.dl .sol_shot{object-fit:contain;object-position:center;aspect-ratio:1.4;border-radius:12px;box-shadow:0 0 0 1px rgba(31,33,37,.07),var(--app-sh2)}
-html body.dl .sol_chip{background:#E4F6EF;color:#0B8E69;border:0;border-radius:12px}
-html body.dl:not(#x) .hero_right.is-app{container-type:normal}
-html body.dl:not(#x) :is(.sol_block-top,.sol_block-bot){overflow:visible}
+html body.dl .ap{gap:var(--gutter,.5rem)}
+@media (min-width:768px) and (max-width:1180px){html body.dl .ap{margin:0 -4px;padding:2px 4px 14px;scroll-padding:4px}}
+.ap-note{color:#5B6472}
+@media (max-width:767px){.ha-ph{width:27%;left:-6px;bottom:-22px;border-width:3px;border-radius:15px}.ha-bar{height:22px}html body.dl .ap{margin:0 -4px;padding:2px 4px 12px;scroll-padding:4px}}
 
-/* ===== Find a Pro section (2026-12-24, owner: "add more stuff about the pro listing ... more stuff about the search's") ===== */
-html body.dl:not(#x) .fp-lead{margin-top:16px;max-width:52ch;font-size:18px;line-height:1.5;color:#5B6472}
-html body.dl:not(#x) :is(.fp-a,.fp-b){padding:clamp(22px,2.6vw,40px)!important;overflow:hidden;gap:clamp(22px,2.6vw,40px)}
-html body.dl .fp-a{display:grid;grid-template-columns:minmax(300px,.62fr) 1fr;align-items:center}
-html body.dl:not(#x) .fp-t h3{font-size:clamp(23px,1.9vw,28px);font-weight:700;letter-spacing:-.03em;line-height:1.1;color:#1F2125;margin:0}
-html body.dl:not(#x) .fp-t p{margin-top:12px;font-size:16px;line-height:1.5;color:#5B6472}
-html body.dl:not(#x) .fp-t .btn{margin-top:24px}
-html body.dl:not(#x) .fp-l{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:15px}
-.fp-l li{display:grid;grid-template-columns:24px 1fr;gap:12px;font-size:16px;line-height:1.45;color:#5B6472}
-.fp-l b{font-weight:600;color:#1F2125}
-.fp-l svg{width:24px;height:24px;padding:5px;border-radius:50%;background:#D5F4E9;fill:none;stroke:#087355;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.fp-win{margin:0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(31,33,37,.08),var(--app-sh2)}
-.fp-win img,.fp-ph img{display:block;width:100%;height:auto}
-.fp-2{display:grid;grid-template-columns:1.32fr 1fr;gap:12px}
-html body.dl .fp-b{display:grid;grid-template-columns:1fr minmax(0,270px);align-items:center}
-html body.dl .fp-b.is-f{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between}
-.fp-ph{border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(31,33,37,.09),var(--app-sh2)}
-.fp-ph.is-w{border-radius:20px;width:100%;max-width:420px;margin:0 auto}
-html body.dl:not(#x) .fp-cta{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:20px;padding:24px clamp(22px,2.6vw,40px)!important}
-.fp-cta b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;color:#1F2125}.fp-cta span{font-size:16px;color:#5B6472}.fp-cta .btn span{color:inherit}
-.fp-cta .btn{flex:none}
-@media (max-width:991px){html body.dl .fp-a,.fp-2{grid-template-columns:1fr}html body.dl .fp-b.is-f .fp-ph{max-width:460px}}
-@media (max-width:640px){html body.dl .fp-b{grid-template-columns:1fr}.fp-b:not(.is-f) .fp-ph{width:min(290px,86%);margin:0 auto}html body.dl:not(#x) .fp-cta{flex-direction:column;align-items:stretch}.fp-cta .btn{width:100%}html body.dl:not(#x) .fp-lead{font-size:16.5px}}
-/* the calculators panel: same chip, labels and note card as the rest of the page */
-html body.dl:not(#x) .calc_title .pill{align-self:flex-start}
-html body.dl:not(#x) .calc_title{gap:14px}
-html body.dl:not(#x) .calc_k{letter-spacing:-.005em;text-transform:none;font-size:14px;color:#5B6472}
-html body.dl:not(#x) .calc_card.calc_note{flex:none;background:#E4F6EF!important;color:#1F2125;box-shadow:none!important}
-html body.dl:not(#x) .calc_card.calc_note p{color:#1F2125!important}
-html body.dl:not(#x) .calc_card.calc_note .btn.btn{background:#16C79A!important;color:#1F2125!important;border-color:transparent}
+/* ===== Find a Pro demo: four steps on the left, one live search on the right ===== */
+.fd{display:grid;grid-template-columns:minmax(320px,.62fr) 1fr;gap:var(--gutter,.5rem)}
+html body.dl:not(#x) .fd-side{padding:clamp(22px,2.2vw,36px)!important;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+html body.dl:not(#x) .fd-lead{margin:0;font-size:17px;line-height:1.5;color:#4A5463;max-width:40ch}
+html body.dl:not(#x) .fd-steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.fd-step{position:relative;display:block;width:100%;text-align:left;border:0;background:none;padding:16px 0 17px;font:inherit;color:#737D8C;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fd-step b{display:block;font-size:clamp(20px,1.6vw,25px);font-weight:600;letter-spacing:-.025em;line-height:1.15;transition:color .3s}
+.fd-step span{display:grid;font-size:16px;line-height:1.45;color:#4A5463;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1),opacity .3s,margin .45s}
+.fd-step.is-on span{max-height:110px;opacity:1;margin-top:7px}
+.fd-step.is-on b,.fd-step:hover b{color:#16191D}
+.fd-step i{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(31,33,37,.1);border-radius:2px;overflow:hidden}
+.fd-step i::after{content:"";position:absolute;inset:0;background:#0B8E69;transform:scaleX(0);transform-origin:0 50%}
+.fd-step.is-on i::after{transform:scaleX(1)}
+.fd.is-play .fd-step.is-on i::after{animation:fdBar var(--fd-ms,6s) linear both}
+@keyframes fdBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fd-step:focus-visible{outline:2px solid #0B8E69;outline-offset:4px;border-radius:8px}
+html body.dl:not(#x) .fd-stage{position:relative;min-height:600px;padding:0!important;overflow:hidden;background:linear-gradient(160deg,#F4FBF8,#DDF3EA)}
+.fd-s{position:absolute;inset:0;padding:clamp(20px,3vw,48px);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .4s,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s .4s}
+.fd-s.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .12s,transform .6s .12s cubic-bezier(.2,.7,.2,1)}
+.fd-s svg{width:18px;height:18px;flex:none;fill:none;stroke:#087355;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fd-s svg.fd-star{width:15px;height:15px;fill:#E0912B;stroke:none;vertical-align:-2px;margin-right:4px}
+.fd-s :is(b,u,em,i){font-style:normal;text-decoration:none}
+.fd-s{color:#1F2125;font-size:15px;line-height:1.35}
+.fd-s small{color:#5B6472;font-size:13.5px}
+/* 1 search */
+.fd-s[data-fds="0"]{display:flex;flex-direction:column;justify-content:center;gap:12px;max-width:720px;margin:0 auto}
+.fd-ask{font-size:clamp(26px,2.7vw,40px);font-weight:600;letter-spacing:-.035em;text-align:center;margin-bottom:14px}
+.fd-bar{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:16px;background:#fff;border-radius:99px;padding:9px 9px 9px 28px;box-shadow:0 1px 2px rgba(31,33,37,.06),0 18px 44px -18px rgba(14,90,68,.35);font-size:18px;font-weight:500}
+.fd-type{min-height:1.35em;white-space:nowrap}
+.fd-type.is-typing::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-.15em;background:#0B8E69;animation:fdCar 1s steps(1) infinite}
+@keyframes fdCar{50%{opacity:0}}
+.fd-zip{padding-left:18px;border-left:1px solid #DCE2E9}
+.fd-go{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#16C79A}.fd-go svg{stroke:#10352A!important;width:21px;height:21px}
+.fd-sug{background:#fff;border-radius:22px;padding:8px;box-shadow:0 18px 44px -22px rgba(14,90,68,.35)}
+.fd-sug span{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px}.fd-sug span:first-child{background:#EAF8F3}.fd-sug b{font-weight:500;font-size:16px}.fd-sug small{margin-left:auto}
+.fd-ai{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;align-items:center;padding:14px 22px;border-radius:22px;background:rgba(255,255,255,.62)}.fd-ai small{grid-column:2}.fd-ai svg{grid-row:span 2;width:22px;height:22px}
+.fd.is-play .fd-s.is-on .fd-sug span{animation:fdUp .5s both}.fd.is-play .fd-s.is-on .fd-sug{animation:fdUp .5s 1.1s both}.fd.is-play .fd-s.is-on .fd-ai{animation:fdUp .6s 1.9s both}
+@keyframes fdUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* 2 results */
+.fd-s[data-fds="1"]{display:grid;grid-template-columns:1.35fr 1fr;padding:0}
+.fd-list{padding:clamp(18px,2.2vw,34px);display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+.fd-t b{font-size:clamp(20px,1.8vw,27px);font-weight:600;letter-spacing:-.03em}
+.fd-sub{margin-top:8px;font-size:14px;font-weight:500;color:#5B6472}
+.fd-row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;background:rgba(255,255,255,.78);border-radius:18px;padding:15px 18px}
+.fd-row b{font-size:16px;font-weight:600;letter-spacing:-.01em}.fd-row small{display:block}
+.fd-row p{display:flex;flex-wrap:wrap;gap:4px 14px;margin:7px 0 0}.fd-row em{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;color:#3E4856}.fd-row em svg{width:15px;height:15px}
+.fd-s svg.fd-star{display:inline-block}.fd-rate{font-weight:600;font-size:16px;white-space:nowrap}.fd-rate small{display:inline;font-weight:400}
+.fd-row.is-you{background:#fff;padding:20px;box-shadow:0 0 0 2px #16C79A,0 22px 46px -22px rgba(14,90,68,.5)}.fd-row.is-you>div>b{font-size:19px}
+.fd-row u,.fd-pin b{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:99px;background:#D5F4E9;color:#075F47;font-size:12.5px;font-weight:600;vertical-align:2px}
+.fd-q{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 20px;border-radius:99px;background:#16C79A;color:#10352A;font-weight:600;font-size:15px}
+.fd-row .fd-q{grid-column:1/-1;margin-top:6px}
+.fd-map{position:relative;background:url(assets/site/find-map.webp) 62% 100%/cover}
+.fd-map>small{position:absolute;right:8px;bottom:6px;font-size:11px;background:rgba(255,255,255,.8);padding:1px 6px;border-radius:6px}
+.fd-pin{position:absolute;left:44%;top:43%;background:#fff;border-radius:99px;padding:9px 11px 9px 13px;font-size:17px;font-weight:600;white-space:nowrap;box-shadow:0 0 0 2px #16C79A,0 16px 30px -10px rgba(14,60,48,.55)}
+.fd-pin b{margin-left:3px}
+.fd.is-play .fd-s.is-on .fd-row.is-you{animation:fdRise .8s .35s cubic-bezier(.2,.8,.2,1) both}.fd.is-play .fd-s.is-on .fd-pin{animation:fdPop .6s 1s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes fdRise{from{opacity:0;transform:translateY(150px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fdPop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+/* 3 listing */
+.fd-s[data-fds="2"]{display:grid;grid-template-columns:minmax(0,300px) minmax(0,300px);justify-content:center;gap:clamp(20px,3.4vw,56px);align-items:center;padding-top:0;padding-bottom:0}
+.fd-phone{align-self:start;margin-top:44px;border-radius:38px 38px 0 0;border:7px solid #fff;border-bottom:0;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(31,33,37,.08),0 30px 60px -24px rgba(14,60,48,.45)}.fd-phone img{display:block;width:100%;height:auto}
+.fd-tags{display:grid;gap:10px}
+.fd-tags span{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 14px 34px -22px rgba(14,60,48,.45)}.fd-tags svg,.fd-tags svg.fd-star{grid-row:span 2;width:20px;height:20px;margin:0}.fd-tags b{font-weight:600;font-size:16px}
+.fd.is-play .fd-s.is-on .fd-tags span{animation:fdUp .55s both}.fd.is-play .fd-tags span:nth-child(1){animation-delay:.5s!important}.fd.is-play .fd-tags span:nth-child(2){animation-delay:.9s!important}.fd.is-play .fd-tags span:nth-child(3){animation-delay:1.3s!important}.fd.is-play .fd-tags span:nth-child(4){animation-delay:1.7s!important}
+/* 4 lead */
+.fd-s[data-fds="3"]{display:flex;flex-direction:column;justify-content:center;gap:16px;max-width:600px;margin:0 auto}
+.fd-note{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;background:rgba(255,255,255,.94);border-radius:22px;padding:14px 18px;box-shadow:0 24px 50px -22px rgba(14,60,48,.55)}.fd-note b{display:block;font-weight:600;font-size:16px}.fd-note span{color:#3E4856}.fd-note small{align-self:start}.fd-note img{box-sizing:border-box;padding:6px;border-radius:11px;background:#E4F6EF}
+.fd-lead-c{background:#fff;border-radius:24px;padding:24px;box-shadow:0 24px 60px -34px rgba(14,60,48,.55)}
+.fd-who{display:flex;align-items:center;gap:14px}.fd-who i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#D5F4E9;color:#075F47;font-weight:600}.fd-who b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em}.fd-who em{margin-left:auto;padding:5px 12px;border-radius:99px;background:#E4F6EF;color:#075F47;font-size:13.5px;font-weight:500}
+.fd-lead-c dl{margin:18px 0 20px;display:grid;gap:11px}.fd-lead-c dl div{display:grid;grid-template-columns:74px 1fr;gap:10px}.fd-lead-c dt{color:#5B6472}.fd-lead-c dd{margin:0}
+.fd-acts{display:flex;gap:8px;flex-wrap:wrap}.fd-acts span{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:99px;background:#F0F3F6;font-weight:600}.fd-acts .fd-q{background:#16C79A;padding:0 26px}
+.fd.is-play .fd-s.is-on .fd-note{animation:fdDrop .7s .3s cubic-bezier(.2,1.1,.3,1) both}.fd.is-play .fd-s.is-on .fd-lead-c{animation:fdUp .7s 1.2s both}
+@keyframes fdDrop{from{opacity:0;transform:translateY(-60px)}to{opacity:1;transform:none}}
+/* under the demo */
+.fd-2{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--gutter,.5rem)}
+html body.dl:not(#x) :is(.fd-pick,.fd-nums){padding:clamp(22px,2.2vw,36px)!important}
+html body.dl:not(#x) :is(.fd-pick,.fd-nums,.fd-cta) h3{margin:0;font-size:clamp(23px,1.9vw,30px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+html body.dl:not(#x) :is(.fd-pick,.fd-nums) p{margin:9px 0 22px;font-size:16px;color:#4A5463}
+html body.dl:not(#x) :is(.fd-pick,.fd-nums) ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fd-pick li{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;font-size:16px;color:#4A5463}
+.fd-pick li b{justify-self:start;padding:8px 16px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px #DCE2E9;font-size:14.5px;font-weight:500;color:#1F2125;white-space:nowrap}
+.fd-nums li{position:relative;display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:16px;color:#1F2125;border-radius:10px;isolation:isolate;padding-left:14px}
+.fd-nums li::before{content:"";position:absolute;inset:0 auto 0 0;width:calc((100% - 62px)*var(--w)/100%);width:calc(var(--w)*.86);background:#C9F0E2;border-radius:10px;z-index:-1}
+.fd-nums li b{font-weight:600;font-variant-numeric:tabular-nums}
+.fd-nums>small{display:block;margin-top:14px;font-size:13.5px;color:#5B6472}
+html body.dl:not(#x) .fd-cta{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:clamp(24px,2.6vw,40px)!important}
+html body.dl:not(#x) .fd-cta :is(h3,p){color:#fff}html body.dl:not(#x) .fd-cta p{margin:8px 0 0;font-size:17px}
+.fd-btns{display:flex;align-items:center;gap:22px;flex:none}.fd-try{color:#fff;text-decoration:underline;text-underline-offset:4px;font-size:16px}
+@media (max-width:991px){.fd,.fd-2{grid-template-columns:1fr}.fd-side{order:2}html body.dl:not(#x) .fd-stage{min-height:560px}.fd-s[data-fds="1"]{grid-template-columns:1.5fr 1fr}}
+@media (max-width:767px){
+  html body.dl:not(#x) .fd-stage{min-height:540px}.fd-s{padding:18px 14px}
+  .fd-bar{padding-left:20px;font-size:16.5px;gap:12px}.fd-zip{padding-left:12px}.fd-go{width:44px;height:44px}.fd-sug span{padding:11px 12px}.fd-sug small{font-size:12.5px}.fd-ai{padding:12px 16px}
+  .fd-s[data-fds="1"]{grid-template-columns:1fr;grid-template-rows:150px 1fr}.fd-map{order:-1;background-position:62% 78%}.fd-pin{left:34%;top:40%}.fd-list{padding:14px;justify-content:flex-start}.fd-list .fd-row:last-child{display:none}.fd-row{padding:13px 15px}.fd-row.is-you{padding:15px}.fd-sub{margin-top:4px}
+  .fd-s[data-fds="2"]{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}.fd-phone{margin-top:24px;border-width:5px;border-radius:26px 26px 0 0}.fd-tags span{padding:11px 12px;column-gap:8px;border-radius:14px}.fd-tags b{font-size:14.5px;line-height:1.25}.fd-tags small{font-size:12.5px;line-height:1.25;margin-top:2px}
+  /* the steps sit above the picture: four bars to tap, and the words for the one that is showing */
+  .fd-side{order:0!important}html body.dl:not(#x) .fd-side{gap:14px;padding:20px 18px 18px!important}html body.dl:not(#x) .fd-lead{font-size:16px}
+  html body.dl:not(#x) .fd-steps{position:relative;grid-template-columns:repeat(4,1fr);gap:6px;padding-bottom:112px}
+  .fd-step{position:static;height:44px;padding:0}.fd-steps li{position:relative;position:static}
+  .fd-step :is(b,span){position:absolute;left:0;right:0;opacity:0;pointer-events:none;max-height:none!important;transition:opacity .3s}
+  .fd-step b{top:44px;font-size:21px}.fd-step span,.fd-step.is-on span{top:70px;margin:0}.fd-step.is-on :is(b,span){opacity:1}
+  .fd-step i{position:relative;display:block;height:5px;border-radius:5px;background:rgba(31,33,37,.12)}
+  .fd-s[data-fds="2"]{align-items:end}.fd-s[data-fds="2"] .fd-tags{align-self:center}.fd-phone{align-self:end!important}
+  .fd-lead-c{padding:18px}.fd-note{padding:12px 14px}.fd-acts span{padding:0 15px}
+  .fd-pick li{grid-template-columns:128px 1fr;gap:12px;font-size:15px}.fd-pick li b{padding:7px 13px;font-size:14px}
+  html body.dl:not(#x) .fd-cta{flex-direction:column;align-items:stretch}.fd-btns{flex-direction:column;align-items:stretch;gap:14px;text-align:center}}
+@media (prefers-reduced-motion:reduce){.fd-s,.fd-step span{transition:none}}
+/* plan cards: a gap above the button, and the four buttons on one line */
+html body.dl .pl .pl_desc{margin-bottom:16px}
+@media (min-width:1200px){html body.dl .pl .pl_desc{min-height:4.6em}}
+/* the walk-through's screens keep their own shape, in a soft frame, never cropped */
+@media (min-width:768px){
+  html body.dl .sol_sticky{width:60%}
+  html body.dl .sol_visual .sol_shot{inset:24px!important;margin:auto!important;width:auto!important;height:auto!important;max-width:calc(100% - 48px)!important;max-height:calc(100% - 48px)!important}}
+html body.dl .sol_shot{object-fit:contain;object-position:center;aspect-ratio:1.4;border-radius:14px;box-shadow:0 0 0 1px rgba(31,33,37,.07),var(--app-sh2)}
 </style>
 </head>
 <body class="dl">
@@ -885,15 +897,16 @@ html body.dl:not(#x) .calc_card.calc_note .btn.btn{background:#16C79A!important;
       </div>
     </div>
 
-    <!-- RIGHT: the software itself (2026-12-23, owner: "make the website match the software more"):
-         the real dashboard with sample data, and the same day on the phone. Lazy, so the app
-         (where this page is hidden) downloads neither. -->
-    <div class="hero_right is-app">
-      <figure class="ha" aria-label="The BuilderPro dashboard on a computer and on a phone, with sample data">
-        <div class="ha-in"><div class="ha-win"><div class="ha-bar" aria-hidden="true"><i></i><i></i><i></i><span>BuilderPro</span></div>
-          <img src="assets/site/portal-dashboard.webp?v=20261224" width="2240" height="1600" alt="The dashboard: today's schedule, a map of jobs, projects won and new leads" loading="lazy" decoding="async"></div>
-        <div class="ha-ph"><img src="assets/site/app/today.webp?v=2" width="780" height="1696" alt="The phone app: the week, today's two jobs and a map" loading="lazy" decoding="async"></div></div>
-      </figure>
+    <!-- RIGHT: the object stage. Two clips: an intro that plays once and a
+         loop that takes over when it ends. If the clips are missing, the
+         live cube stands in. -->
+    <div class="hero_right">
+      <!-- the hero clips only on the homepage: inside the app (/app) this page is hidden, so the
+           clips are not written at all and nothing downloads (2026-11-26) -->
+      <script>window.__bpInApp=/[?&](portal|app)=1/.test(location.search)||(/^\/app(\.html)?\/?$/.test(location.pathname)&&!/^#(home|est|sign|pay|my|pros|find-a-pro|access_token|error)\b|[#&](access_token|error)=/i.test(location.hash));
+      if(!window.__bpInApp)document.write('<video class="hero_video is-intro" id="videoIntro" muted playsinline preload="auto" src="assets/site/hero-intro.mp4?v=20261113c"></video><video class="hero_video is-loop" id="videoLoop" muted playsinline loop preload="auto" src="assets/site/hero-loop.mp4?v=20261113d"></video>');</script>
+      <canvas aria-hidden="true"></canvas>
+      <div class="hero_fallback" aria-hidden="true"><i></i></div>
     </div>
 
   </div>
@@ -907,8 +920,13 @@ html body.dl:not(#x) .calc_card.calc_note .btn.btn{background:#16C79A!important;
   <div class="stack">
     <div class="card sec-head-card">
       <div class="pill"><span class="pill_icon"><span class="pill_dash"></span></span><span class="b-s">Inside the app</span></div>
-      <h2 class="h-m" data-split="heading">Your whole day,<br><span class="accent">on your phone.</span></h2>
+      <h2 class="h-m" data-split="heading">Your whole business,<br><span class="accent">on one screen.</span></h2>
     </div>
+    <div class="card ha-card"><figure class="ha" aria-label="The BuilderPro dashboard on a computer and on a phone, with sample data">
+        <div class="ha-in"><div class="ha-win"><div class="ha-bar" aria-hidden="true"><i></i><i></i><i></i><span>BuilderPro</span></div>
+          <img src="assets/site/portal-dashboard.webp?v=20261224" width="2240" height="1600" alt="The dashboard: today's schedule, a map of jobs, projects won and new leads" loading="lazy" decoding="async"></div>
+        <div class="ha-ph"><img src="assets/site/app/today.webp?v=2" width="780" height="1696" alt="The phone app: the week, today's two jobs and a map" loading="lazy" decoding="async"></div></div>
+      </figure></div>
     <div class="ap" tabindex="0" role="group" aria-label="Screens from the BuilderPro app, with sample data">
       <figure class="card ap-c"><figcaption><b>See today first</b><span>Who you're going to, when, and where each job is.</span></figcaption><div class="ap-s"><img src="assets/site/app/today.webp?v=2" width="780" height="1696" alt="Home: the week, today's jobs with times, and a map" loading="lazy" decoding="async"></div></figure>
       <figure class="card ap-c"><figcaption><b>Run the job step by step</b><span>Each phase has a date, and one button marks it done.</span></figcaption><div class="ap-s"><img src="assets/site/app/job.webp?v=2" width="780" height="1696" alt="The project guide for a roof replacement: what is done, the next step and each phase" loading="lazy" decoding="async"></div></figure>
@@ -925,58 +943,82 @@ html body.dl:not(#x) .calc_card.calc_note .btn.btn{background:#16C79A!important;
 <section class="section" id="findpro" data-pill-parent>
   <div class="stack">
     <div class="card sec-head-card">
-      <div class="pill"><span class="pill_icon"><span class="pill_dash"></span></span><span class="b-s">Your listing on Find a Pro</span></div>
-      <h2 class="h-m" data-split="heading">Homeowners search.<br><span class="accent">You show up.</span></h2>
-      <p class="fp-lead">Find a Pro is BuilderPro's free contractor search for homeowners. Your listing comes with every plan, the free one too.</p>
+      <div class="pill"><span class="pill_icon"><span class="pill_dash"></span></span><span class="b-s">Find a Pro</span></div>
+      <h2 class="h-m" data-split="heading">Homeowners search.<br><span class="accent">You show up on top.</span></h2>
     </div>
 
-    <div class="card fp-a">
-      <div class="fp-t">
-        <h3>How they search</h3>
-        <ul class="fp-l">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>By trade, job or company name.</b> They type what they need and a ZIP code, and suggestions come up as they type.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>On a map.</b> Pros near them sit on the map with their BuilderPro rating, next to the list.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>In their own words.</b> They describe the job and AI finds the right kind of pro for it.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Side by side.</b> They save the pros they like and compare them before they call.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>BuilderPro members first.</b> You come up above contractors who have not joined yet.</span></li>
+    <!-- the four moments of one search, played in order (site/site.js, "Find a Pro demo") -->
+    <div class="fd" id="fdDemo">
+      <div class="card fd-side">
+        <p class="fd-lead">Find a Pro is our free contractor search for homeowners. A listing comes with every plan, the free one too.</p>
+        <ol class="fd-steps">
+        <li><button type="button" class="fd-step is-on" data-fd="0" aria-pressed="true"><b>They search</b><span>A trade, a job or a company name, and their ZIP code. Or they describe the job and AI finds the match.</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="fd-step" data-fd="1" aria-pressed="false"><b>Members go on top</b><span>BuilderPro members are listed above every other contractor, with your rating on the map.</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="fd-step" data-fd="2" aria-pressed="false"><b>They check you out</b><span>Your photos, reviews, state license and price calculator, all on one page.</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="fd-step" data-fd="3" aria-pressed="false"><b>The lead is yours</b><span>Their request lands in your Contacts with an alert on your phone. No fee per lead.</span><i aria-hidden="true"></i></button></li>
+        </ol>
+      </div>
+      <div class="card fd-stage" role="img" aria-label="A sample search: a homeowner types roof leak and a ZIP code, a BuilderPro roofer is listed on top, the homeowner opens the listing and asks for a quote, and the lead arrives on the roofer's phone">
+        <div class="fd-s is-on" data-fds="0" aria-hidden="true">
+          <div class="fd-ask">What do you need done?</div>
+          <div class="fd-bar"><span class="fd-type" data-text="roof leak">roof leak</span><span class="fd-zip">91506</span><span class="fd-go"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></span></div>
+          <div class="fd-sug"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><b>Roof leak repair</b><small>Roofing</small></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><b>Roof replacement</b><small>Roofing</small></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><b>Summit Roofing Co</b><small>Company in Burbank</small></span></div>
+          <div class="fd-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.900 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900z"/></svg><span>&ldquo;Water is dripping by my chimney when it rains&rdquo;</span><small>AI match: a roofer, small job, soon</small></div>
+        </div>
+        <div class="fd-s" data-fds="1" aria-hidden="true">
+          <div class="fd-list">
+            <div class="fd-t"><b>Roofing pros near 91506</b></div>
+            <div class="fd-row is-you"><div><b>Summit Roofing Co <u>You</u></b><small>Roofing &middot; Burbank</small><p><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>License verified</em><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Price calculator</em></p></div><span class="fd-rate"><svg class="fd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg>4.9 <small>(12)</small></span><span class="fd-q">Get a quote</span></div>
+            <div class="fd-sub">Other licensed contractors</div>
+            <div class="fd-row"><div><b>Sample Roofer Two</b><small>Roofing &middot; Burbank</small><p><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Workers' comp</em><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Bonded</em></p></div><span class="fd-rate"><svg class="fd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg>4.6</span></div>
+            <div class="fd-row"><div><b>Sample Roofer Three</b><small>Roofing &middot; Burbank</small><p><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Workers' comp</em><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Bonded</em></p></div><span class="fd-rate"><svg class="fd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg>4.4</span></div>
+          </div>
+          <div class="fd-map"><span class="fd-pin"><svg class="fd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg>4.9 <b>You</b></span><small>&copy; OpenStreetMap</small></div>
+        </div>
+        <div class="fd-s" data-fds="2" aria-hidden="true">
+          <div class="fd-phone"><img src="assets/site/find-listing.webp?v=1" width="780" height="1696" alt="" loading="lazy" decoding="async"></div>
+          <div class="fd-tags">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><b>License verified</b><small>Matched to the state record</small></span>
+            <span><svg class="fd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><b>4.9 from 12 reviews</b><small>Written by your customers</small></span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><b>Up to 10 photos</b><small>Of your own work</small></span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><b>Compared side by side</b><small>With the other pros they saved</small></span>
+          </div>
+        </div>
+        <div class="fd-s" data-fds="3" aria-hidden="true">
+          <div class="fd-note"><img src="assets/brand/logo-mark-128.png" width="40" height="40" alt="" loading="lazy"><div><b>New lead: Dana Ruiz</b><span>(818) 555-0142 &middot; Find a Pro, Roof leak</span></div><small>now</small></div>
+          <div class="fd-lead-c"><div class="fd-who"><i>DR</i><div><b>Dana Ruiz</b><small>Burbank, 91506</small></div><em>Find a Pro</em></div>
+            <dl><div><dt>Job</dt><dd>Roof leak</dd></div><div><dt>Details</dt><dd>Water is dripping by my chimney when it rains. Two-story house.</dd></div><div><dt>Phone</dt><dd>(818) 555-0142</dd></div></dl>
+            <div class="fd-acts"><span class="fd-q">Call</span><span>Text</span><span>Send estimate</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fd-2">
+      <div class="card fd-pick">
+        <h3>What gets you picked</h3>
+        <p>Homeowners narrow the list down. Each thing you add keeps you in it.</p>
+        <ul>
+          <li><b>Rated 4.5+</b><span>Ask for a review when each job is done</span></li>
+          <li><b>10+ years</b><span>Read from your state license</span></li>
+          <li><b>Workers' comp</b><span>Read from your state license</span></li>
+          <li><b>Closest first</b><span>Add the ZIP codes you work in</span></li>
         </ul>
-        <a class="btn is-outline" href="/">Try the search</a>
       </div>
-      <figure class="fp-win"><div class="ha-bar" aria-hidden="true"><i></i><i></i><i></i><span>Find a Pro</span></div>
-        <img src="assets/site/find-search.webp?v=1" width="2000" height="1429" alt="Search results for roofing near 91506: a BuilderPro member first with a Get a quote button, licensed roofers below, and a map with their ratings" loading="lazy" decoding="async"></figure>
-    </div>
-
-    <div class="fp-2">
-      <div class="card fp-b">
-        <div class="fp-t">
-          <h3>What your listing shows</h3>
-          <ul class="fp-l">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Your work.</b> Up to 10 photos, your services and a few words about you.</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>License verified.</b> Shown once your California license matches the state's record.</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Your reviews.</b> From your BuilderPro customers, plus Yelp if you link it.</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Ways to reach you.</b> Get a quote, call and your website.</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Your price calculator.</b> On Enterprise or with the calculators add-on, so they can price the job right there.</span></li>
-          </ul>
-        </div>
-        <div class="fp-ph"><img src="assets/site/find-listing.webp?v=1" width="780" height="1696" alt="A roofer's listing on a phone: rating, request a quote, call, photos, about and services" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="card fp-b is-f">
-        <div class="fp-t">
-          <h3>What they filter by</h3>
-          <p>Fill in your listing and connect your license, and you stay in the results when they narrow it down.</p>
-        </div>
-        <div class="fp-ph is-w"><img src="assets/site/find-filters.webp?v=1" width="1097" height="1409" alt="The filters: trade, type of pro, sort by, BuilderPro rating and years licensed" loading="lazy" decoding="async"></div>
+      <div class="card fd-nums">
+        <h3>See what it brings you</h3>
+        <p>Your last 30 days, right in the app.</p>
+        <ul>
+          <li style="--w:100%"><span>Came up in searches</span><b>214</b></li>
+          <li style="--w:46%"><span>Opened your listing</span><b>61</b></li>
+          <li style="--w:24%"><span>Tapped your number</span><b>14</b></li>
+          <li style="--w:15%"><span>Asked for a quote</span><b>7</b></li>
+        </ul>
+        <small>Sample numbers</small>
       </div>
     </div>
 
-    <div class="sg-3 fp-3">
-      <div class="card sg-p"><span class="sg-n">01</span><b>They ask you for a quote</b><p>Name, phone, the job and the details. No account needed, so it takes them about a minute.</p></div>
-      <div class="card sg-p"><span class="sg-n">02</span><b>It goes straight to you</b><p>The request lands in your Contacts as a new lead, with an alert on your phone. We don't sell it, and there is no fee per lead. They can choose to ask up to two more pros as well.</p></div>
-      <div class="card sg-p"><span class="sg-n">03</span><b>You see what it brings</b><p>Your last 30 days: how often you came up in searches, how many opened your listing, tapped your number or asked for a quote.</p></div>
-    </div>
-
-    <div class="card fp-cta"><div><b>Get listed free</b><span>No card needed. Add your business, your services and a few photos.</span></div><a class="btn is-blue" href="signup.html">Get your free listing <span aria-hidden="true">&rarr;</span></a></div>
-    <p class="ap-note">Screens from Find a Pro, shown with sample businesses.</p>
+    <div class="card is-blue on-blue fd-cta"><div><h3>Get listed free</h3><p>Add your business, your services and a few photos. No card needed.</p></div><div class="fd-btns"><a class="btn is-on-blue" href="signup.html">Get your free listing</a><a class="fd-try" href="/">Try the search yourself</a></div></div>
+    <p class="ap-note">Shown with sample businesses and people. A homeowner can choose to send the same request to up to two more pros.</p>
   </div>
 </section>
 
@@ -2771,9 +2813,9 @@ function ccSubmit(e){
 }
 </style>
 </body>
-<script src="site/vendor/gsap.min.js?v=20261224-20261224i"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261224-20261224i"></script>
-<script src="site/vendor/SplitText.min.js?v=20261224-20261224i"></script>
-<script src="site/site.js?v=20261224-20261224i"></script>
-<script src="site/present.js?v=20261224-20261224i"></script>
+<script src="site/vendor/gsap.min.js?v=20261224-20261224j"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261224-20261224j"></script>
+<script src="site/vendor/SplitText.min.js?v=20261224-20261224j"></script>
+<script src="site/site.js?v=20261224-20261224j"></script>
+<script src="site/present.js?v=20261224-20261224j"></script>
 </html>

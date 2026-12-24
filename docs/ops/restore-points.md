@@ -735,3 +735,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-24 compare page bar (20261224g): restore to 12f2ef9
 - 2026-12-24 current app screens on the contractor site (20261224h): restore to d951615
 - 2026-12-24 calculators in the mint look, moving lines in the first section, Find a Pro section on the contractor site (20261224i): restore to c2393c9
+- 2026-12-24 contractor site back in its glass-cube look, homeowner search shown as a live demo (20261224j): restore to 274dfe0

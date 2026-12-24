@@ -25,7 +25,7 @@ OUT = os.path.join(ROOT, 'index.html')
 
 # Kept in step with what the app reads: the query keys and hash routes below.
 # the cube clips are blue: turned to the site's green, on the contractor homepage only
-MINT_EXTRA = ('<style>.hero_video{filter:hue-rotate(-52deg) saturate(.85)}'
+MINT_EXTRA = ('<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap">\n<style>.hero_video{filter:hue-rotate(-52deg) saturate(.85)}'
               # the page itself on the site's neutral grey, with only a faint green light in one corner
               'body.dl{background:#eef1f6 radial-gradient(70% 55% at 85% 10%,rgba(22,199,154,.06),transparent 60%) fixed}</style>\n')
 FORWARD = r"""<script>

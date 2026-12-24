@@ -245,15 +245,16 @@
       </div>
     </div>
 
-    <!-- RIGHT: the software itself (2026-12-23, owner: "make the website match the software more"):
-         the real dashboard with sample data, and the same day on the phone. Lazy, so the app
-         (where this page is hidden) downloads neither. -->
-    <div class="hero_right is-app">
-      <figure class="ha" aria-label="The BuilderPro dashboard on a computer and on a phone, with sample data">
-        <div class="ha-in"><div class="ha-win"><div class="ha-bar" aria-hidden="true"><i></i><i></i><i></i><span>BuilderPro</span></div>
-          <img src="assets/site/portal-dashboard.webp?v=20261224" width="2240" height="1600" alt="The dashboard: today's schedule, a map of jobs, projects won and new leads" loading="lazy" decoding="async"></div>
-        <div class="ha-ph"><img src="assets/site/app/today.webp?v=2" width="780" height="1696" alt="The phone app: the week, today's two jobs and a map" loading="lazy" decoding="async"></div></div>
-      </figure>
+    <!-- RIGHT: the object stage. Two clips: an intro that plays once and a
+         loop that takes over when it ends. If the clips are missing, the
+         live cube stands in. -->
+    <div class="hero_right">
+      <!-- the hero clips only on the homepage: inside the app (/app) this page is hidden, so the
+           clips are not written at all and nothing downloads (2026-11-26) -->
+      <script>window.__bpInApp=/[?&](portal|app)=1/.test(location.search)||(/^\/app(\.html)?\/?$/.test(location.pathname)&&!/^#(home|est|sign|pay|my|pros|find-a-pro|access_token|error)\b|[#&](access_token|error)=/i.test(location.hash));
+      if(!window.__bpInApp)document.write('<video class="hero_video is-intro" id="videoIntro" muted playsinline preload="auto" src="assets/site/hero-intro.mp4?v=20261113c"></video><video class="hero_video is-loop" id="videoLoop" muted playsinline loop preload="auto" src="assets/site/hero-loop.mp4?v=20261113d"></video>');</script>
+      <canvas aria-hidden="true"></canvas>
+      <div class="hero_fallback" aria-hidden="true"><i></i></div>
     </div>
 
   </div>
@@ -267,8 +268,13 @@
   <div class="stack">
     <div class="card sec-head-card">
       <div class="pill"><span class="pill_icon"><span class="pill_dash"></span></span><span class="b-s">Inside the app</span></div>
-      <h2 class="h-m" data-split="heading">Your whole day,<br><span class="accent">on your phone.</span></h2>
+      <h2 class="h-m" data-split="heading">Your whole business,<br><span class="accent">on one screen.</span></h2>
     </div>
+    <div class="card ha-card"><figure class="ha" aria-label="The BuilderPro dashboard on a computer and on a phone, with sample data">
+        <div class="ha-in"><div class="ha-win"><div class="ha-bar" aria-hidden="true"><i></i><i></i><i></i><span>BuilderPro</span></div>
+          <img src="assets/site/portal-dashboard.webp?v=20261224" width="2240" height="1600" alt="The dashboard: today's schedule, a map of jobs, projects won and new leads" loading="lazy" decoding="async"></div>
+        <div class="ha-ph"><img src="assets/site/app/today.webp?v=2" width="780" height="1696" alt="The phone app: the week, today's two jobs and a map" loading="lazy" decoding="async"></div></div>
+      </figure></div>
     <div class="ap" tabindex="0" role="group" aria-label="Screens from the BuilderPro app, with sample data">
       <figure class="card ap-c"><figcaption><b>See today first</b><span>Who you're going to, when, and where each job is.</span></figcaption><div class="ap-s"><img src="assets/site/app/today.webp?v=2" width="780" height="1696" alt="Home: the week, today's jobs with times, and a map" loading="lazy" decoding="async"></div></figure>
       <figure class="card ap-c"><figcaption><b>Run the job step by step</b><span>Each phase has a date, and one button marks it done.</span></figcaption><div class="ap-s"><img src="assets/site/app/job.webp?v=2" width="780" height="1696" alt="The project guide for a roof replacement: what is done, the next step and each phase" loading="lazy" decoding="async"></div></figure>
@@ -285,58 +291,82 @@
 <section class="section" id="findpro" data-pill-parent>
   <div class="stack">
     <div class="card sec-head-card">
-      <div class="pill"><span class="pill_icon"><span class="pill_dash"></span></span><span class="b-s">Your listing on Find a Pro</span></div>
-      <h2 class="h-m" data-split="heading">Homeowners search.<br><span class="accent">You show up.</span></h2>
-      <p class="fp-lead">Find a Pro is BuilderPro's free contractor search for homeowners. Your listing comes with every plan, the free one too.</p>
+      <div class="pill"><span class="pill_icon"><span class="pill_dash"></span></span><span class="b-s">Find a Pro</span></div>
+      <h2 class="h-m" data-split="heading">Homeowners search.<br><span class="accent">You show up on top.</span></h2>
     </div>
 
-    <div class="card fp-a">
-      <div class="fp-t">
-        <h3>How they search</h3>
-        <ul class="fp-l">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>By trade, job or company name.</b> They type what they need and a ZIP code, and suggestions come up as they type.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>On a map.</b> Pros near them sit on the map with their BuilderPro rating, next to the list.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>In their own words.</b> They describe the job and AI finds the right kind of pro for it.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Side by side.</b> They save the pros they like and compare them before they call.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>BuilderPro members first.</b> You come up above contractors who have not joined yet.</span></li>
+    <!-- the four moments of one search, played in order (site/site.js, "Find a Pro demo") -->
+    <div class="fd" id="fdDemo">
+      <div class="card fd-side">
+        <p class="fd-lead">Find a Pro is our free contractor search for homeowners. A listing comes with every plan, the free one too.</p>
+        <ol class="fd-steps">
+        <li><button type="button" class="fd-step is-on" data-fd="0" aria-pressed="true"><b>They search</b><span>A trade, a job or a company name, and their ZIP code. Or they describe the job and AI finds the match.</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="fd-step" data-fd="1" aria-pressed="false"><b>Members go on top</b><span>BuilderPro members are listed above every other contractor, with your rating on the map.</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="fd-step" data-fd="2" aria-pressed="false"><b>They check you out</b><span>Your photos, reviews, state license and price calculator, all on one page.</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="fd-step" data-fd="3" aria-pressed="false"><b>The lead is yours</b><span>Their request lands in your Contacts with an alert on your phone. No fee per lead.</span><i aria-hidden="true"></i></button></li>
+        </ol>
+      </div>
+      <div class="card fd-stage" role="img" aria-label="A sample search: a homeowner types roof leak and a ZIP code, a BuilderPro roofer is listed on top, the homeowner opens the listing and asks for a quote, and the lead arrives on the roofer's phone">
+        <div class="fd-s is-on" data-fds="0" aria-hidden="true">
+          <div class="fd-ask">What do you need done?</div>
+          <div class="fd-bar"><span class="fd-type" data-text="roof leak">roof leak</span><span class="fd-zip">91506</span><span class="fd-go"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></span></div>
+          <div class="fd-sug"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><b>Roof leak repair</b><small>Roofing</small></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><b>Roof replacement</b><small>Roofing</small></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><b>Summit Roofing Co</b><small>Company in Burbank</small></span></div>
+          <div class="fd-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.900 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900z"/></svg><span>&ldquo;Water is dripping by my chimney when it rains&rdquo;</span><small>AI match: a roofer, small job, soon</small></div>
+        </div>
+        <div class="fd-s" data-fds="1" aria-hidden="true">
+          <div class="fd-list">
+            <div class="fd-t"><b>Roofing pros near 91506</b></div>
+            <div class="fd-row is-you"><div><b>Summit Roofing Co <u>You</u></b><small>Roofing &middot; Burbank</small><p><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>License verified</em><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Price calculator</em></p></div><span class="fd-rate"><svg class="fd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg>4.9 <small>(12)</small></span><span class="fd-q">Get a quote</span></div>
+            <div class="fd-sub">Other licensed contractors</div>
+            <div class="fd-row"><div><b>Sample Roofer Two</b><small>Roofing &middot; Burbank</small><p><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Workers' comp</em><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Bonded</em></p></div><span class="fd-rate"><svg class="fd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg>4.6</span></div>
+            <div class="fd-row"><div><b>Sample Roofer Three</b><small>Roofing &middot; Burbank</small><p><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Workers' comp</em><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Bonded</em></p></div><span class="fd-rate"><svg class="fd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg>4.4</span></div>
+          </div>
+          <div class="fd-map"><span class="fd-pin"><svg class="fd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg>4.9 <b>You</b></span><small>&copy; OpenStreetMap</small></div>
+        </div>
+        <div class="fd-s" data-fds="2" aria-hidden="true">
+          <div class="fd-phone"><img src="assets/site/find-listing.webp?v=1" width="780" height="1696" alt="" loading="lazy" decoding="async"></div>
+          <div class="fd-tags">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><b>License verified</b><small>Matched to the state record</small></span>
+            <span><svg class="fd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg><b>4.9 from 12 reviews</b><small>Written by your customers</small></span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><b>Up to 10 photos</b><small>Of your own work</small></span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><b>Compared side by side</b><small>With the other pros they saved</small></span>
+          </div>
+        </div>
+        <div class="fd-s" data-fds="3" aria-hidden="true">
+          <div class="fd-note"><img src="assets/brand/logo-mark-128.png" width="40" height="40" alt="" loading="lazy"><div><b>New lead: Dana Ruiz</b><span>(818) 555-0142 &middot; Find a Pro, Roof leak</span></div><small>now</small></div>
+          <div class="fd-lead-c"><div class="fd-who"><i>DR</i><div><b>Dana Ruiz</b><small>Burbank, 91506</small></div><em>Find a Pro</em></div>
+            <dl><div><dt>Job</dt><dd>Roof leak</dd></div><div><dt>Details</dt><dd>Water is dripping by my chimney when it rains. Two-story house.</dd></div><div><dt>Phone</dt><dd>(818) 555-0142</dd></div></dl>
+            <div class="fd-acts"><span class="fd-q">Call</span><span>Text</span><span>Send estimate</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fd-2">
+      <div class="card fd-pick">
+        <h3>What gets you picked</h3>
+        <p>Homeowners narrow the list down. Each thing you add keeps you in it.</p>
+        <ul>
+          <li><b>Rated 4.5+</b><span>Ask for a review when each job is done</span></li>
+          <li><b>10+ years</b><span>Read from your state license</span></li>
+          <li><b>Workers' comp</b><span>Read from your state license</span></li>
+          <li><b>Closest first</b><span>Add the ZIP codes you work in</span></li>
         </ul>
-        <a class="btn is-outline" href="/">Try the search</a>
       </div>
-      <figure class="fp-win"><div class="ha-bar" aria-hidden="true"><i></i><i></i><i></i><span>Find a Pro</span></div>
-        <img src="assets/site/find-search.webp?v=1" width="2000" height="1429" alt="Search results for roofing near 91506: a BuilderPro member first with a Get a quote button, licensed roofers below, and a map with their ratings" loading="lazy" decoding="async"></figure>
-    </div>
-
-    <div class="fp-2">
-      <div class="card fp-b">
-        <div class="fp-t">
-          <h3>What your listing shows</h3>
-          <ul class="fp-l">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Your work.</b> Up to 10 photos, your services and a few words about you.</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>License verified.</b> Shown once your California license matches the state's record.</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Your reviews.</b> From your BuilderPro customers, plus Yelp if you link it.</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Ways to reach you.</b> Get a quote, call and your website.</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Your price calculator.</b> On Enterprise or with the calculators add-on, so they can price the job right there.</span></li>
-          </ul>
-        </div>
-        <div class="fp-ph"><img src="assets/site/find-listing.webp?v=1" width="780" height="1696" alt="A roofer's listing on a phone: rating, request a quote, call, photos, about and services" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="card fp-b is-f">
-        <div class="fp-t">
-          <h3>What they filter by</h3>
-          <p>Fill in your listing and connect your license, and you stay in the results when they narrow it down.</p>
-        </div>
-        <div class="fp-ph is-w"><img src="assets/site/find-filters.webp?v=1" width="1097" height="1409" alt="The filters: trade, type of pro, sort by, BuilderPro rating and years licensed" loading="lazy" decoding="async"></div>
+      <div class="card fd-nums">
+        <h3>See what it brings you</h3>
+        <p>Your last 30 days, right in the app.</p>
+        <ul>
+          <li style="--w:100%"><span>Came up in searches</span><b>214</b></li>
+          <li style="--w:46%"><span>Opened your listing</span><b>61</b></li>
+          <li style="--w:24%"><span>Tapped your number</span><b>14</b></li>
+          <li style="--w:15%"><span>Asked for a quote</span><b>7</b></li>
+        </ul>
+        <small>Sample numbers</small>
       </div>
     </div>
 
-    <div class="sg-3 fp-3">
-      <div class="card sg-p"><span class="sg-n">01</span><b>They ask you for a quote</b><p>Name, phone, the job and the details. No account needed, so it takes them about a minute.</p></div>
-      <div class="card sg-p"><span class="sg-n">02</span><b>It goes straight to you</b><p>The request lands in your Contacts as a new lead, with an alert on your phone. We don't sell it, and there is no fee per lead. They can choose to ask up to two more pros as well.</p></div>
-      <div class="card sg-p"><span class="sg-n">03</span><b>You see what it brings</b><p>Your last 30 days: how often you came up in searches, how many opened your listing, tapped your number or asked for a quote.</p></div>
-    </div>
-
-    <div class="card fp-cta"><div><b>Get listed free</b><span>No card needed. Add your business, your services and a few photos.</span></div><a class="btn is-blue" href="signup.html">Get your free listing <span aria-hidden="true">&rarr;</span></a></div>
-    <p class="ap-note">Screens from Find a Pro, shown with sample businesses.</p>
+    <div class="card is-blue on-blue fd-cta"><div><h3>Get listed free</h3><p>Add your business, your services and a few photos. No card needed.</p></div><div class="fd-btns"><a class="btn is-on-blue" href="signup.html">Get your free listing</a><a class="fd-try" href="/">Try the search yourself</a></div></div>
+    <p class="ap-note">Shown with sample businesses and people. A homeowner can choose to send the same request to up to two more pros.</p>
   </div>
 </section>
 
