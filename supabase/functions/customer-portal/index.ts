@@ -85,12 +85,13 @@ async function rest(path: string, init: RequestInit = {}) {
 }
 const rows = (r: { data: any }) => (Array.isArray(r.data) ? r.data : []);
 
-async function signed(ref: unknown): Promise<string> {
+async function signed(ref: unknown, owner: string): Promise<string> {
   const s = String(ref ?? "");
   if (/^https:\/\//i.test(s)) return s;
   if (/^data:image\/(png|jpe?g|webp);base64,/i.test(s) && s.length < 3_000_000) return s;  // demo / not yet uploaded
   if (!s.startsWith("sb:")) return "";
   const path = s.slice(3).split("#")[0];
+  if (!owner || !path.startsWith(owner + "/") || path.includes("..")) return "";   // only this contractor's own files
   try {
     const r = await fetch(`${SB_URL}/storage/v1/object/sign/${BUCKET}/${path.split("/").map(encodeURIComponent).join("/")}`, {
       method: "POST", headers: sbH, body: JSON.stringify({ expiresIn: 3600 }),
@@ -217,14 +218,14 @@ function sharedPhotos(j: Row, l: Row): string[] {
 }
 const REV_CATS = ["quality", "communication", "schedule", "cleanup", "value"];
 /* the homeowner's own review as their page shows it, with the contractor's reply */
-async function reviewOf(r: Row | undefined) {
+async function reviewOf(r: Row | undefined, owner: string) {
   if (!r) return null;
   const cats: Row = {};
   REV_CATS.forEach((k) => { const v = Math.round(num(r.cats?.[k])); if (v >= 1 && v <= 5) cats[k] = v; });
   return {
     rating: num(r.overall), text: String(r.overall_comment ?? ""), cats, hire: typeof r.would_hire === "boolean" ? r.would_hire : null,
     share: !!r.share, at: r.used_at, edited: !!r.edited_at,
-    photos: (await Promise.all(arr(r.photos).slice(0, 6).map((p) => signed(String(p))))).filter(Boolean),
+    photos: (await Promise.all(arr(r.photos).slice(0, 6).map((p) => signed(String(p), owner)))).filter(Boolean),
     refs: arr(r.photos).map(String),
     reply: r.reply ? String(r.reply) : "", reply_at: r.reply_at || null,
   };
@@ -256,14 +257,14 @@ async function view(c: Ctx) {
     arr(cr?.members).forEach((m) => { if (UUID.test(String(m))) ids.add(String(m)); });
   } else arr(j.crew).forEach((m) => { if (UUID.test(String(m))) ids.add(String(m)); });
   const emps = ids.size ? rows(await rest(`employees?owner=eq.${owner}&active=is.true&id=in.(${[...ids].join(",")})&select=name,trade,photo_url&order=name.asc`)) : [];
-  const crew = await Promise.all(emps.map(async (e: Row) => ({ name: first(e.name), trade: clean(e.trade, 60), photo: await signed(e.photo_url) })));
+  const crew = await Promise.all(emps.map(async (e: Row) => ({ name: first(e.name), trade: clean(e.trade, 60), photo: await signed(e.photo_url, owner) })));
 
   const sd = new Set(arr(l.share_docs).map(String));
   // k: the photo's place in the shared list, so a review can point at it
   const shared = sharedPhotos(j, l);
-  const photos = (await Promise.all(shared.map(async (p, k) => ({ url: await signed(p), k })))).filter((x) => x.url);
+  const photos = (await Promise.all(shared.map(async (p, k) => ({ url: await signed(p, owner), k })))).filter((x) => x.url);
   const docs = (await Promise.all(arr(j.docs).filter((d) => d && sd.has(String(d.d))).slice(0, 60).map(async (d) => ({
-    name: clean(d.n, 120) || "Document", type: /pdf/i.test(String(d.t ?? "")) ? "pdf" : "image", url: await signed(d.d),
+    name: clean(d.n, 120) || "Document", type: /pdf/i.test(String(d.t ?? "")) ? "pdf" : "image", url: await signed(d.d, owner),
   })))).filter((d) => d.url);
 
   const today = iso(new Date());
@@ -310,7 +311,7 @@ async function view(c: Ctx) {
       schedule,
     },
     money: moneyOf(j, changes, payments),
-    review: await reviewOf(rows(rvw)[0]),
+    review: await reviewOf(rows(rvw)[0], owner),
     reviewable: j.status === "done",
     reviewUrl: /^https:\/\//i.test(String(co.reviewUrl ?? "")) && String(co.reviewUrl).length < 500 ? String(co.reviewUrl) : "",
     plan: planOf(j, moneyOf(j, changes, payments).contract, data.financing ?? {}),

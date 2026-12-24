@@ -62,11 +62,12 @@ async function rest(path: string, init: RequestInit = {}) {
   return { ok: r.ok, status: r.status, data };
 }
 
-async function signed(ref: string | null): Promise<string> {
+async function signed(ref: string | null, owner: string): Promise<string> {
   if (!ref) return "";
   if (/^https:\/\//i.test(ref)) return ref;
   if (!ref.startsWith("sb:")) return "";
   const path = ref.slice(3).split("#")[0];
+  if (!owner || !path.startsWith(owner + "/") || path.includes("..")) return "";   // only this contractor's own files
   try {
     const r = await fetch(`${SB_URL}/storage/v1/object/sign/${BUCKET}/${path.split("/").map(encodeURIComponent).join("/")}`, {
       method: "POST", headers: sb, body: JSON.stringify({ expiresIn: 3600 }),
@@ -116,7 +117,7 @@ Deno.serve(async (req) => {
       const workers = await Promise.all(ids.map(async (id) => {
         const e = byId.get(id), snap = q.workers.find((w) => w.employeeId === id);
         const full = String(e?.name || snap?.name || "Crew member");
-        return { id, name: full, trade: e?.trade || "", photo: await signed(e?.photo_url ?? null) };
+        return { id, name: full, trade: e?.trade || "", photo: await signed(e?.photo_url ?? null, q.owner) };
       }));
       for (const id of sids) {
         const s = subById.get(id), snap = q.workers.find((w) => w.subId === id);

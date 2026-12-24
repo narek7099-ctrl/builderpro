@@ -115,8 +115,8 @@ Deno.serve(async (req) => {
 
   if (b.action === "probe") {
     const targets: [string, string, unknown][] = [
-      ["ai-response", "POST", { mode: "ping" }],
-      ["job-done", "POST", {}],
+      ["ai-chat", "POST", { mode: "ping" }],
+      ["job-complete", "POST", {}],
       ["ghl-invoice", "POST", { action: "list" }],
       ["ghl-estimate", "POST", { action: "list" }],
       ["ghl-schedule", "POST", { action: "list" }],

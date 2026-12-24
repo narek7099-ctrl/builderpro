@@ -47,6 +47,10 @@ Deno.serve(async (req) => {
   if (password.length > 72) return json({ ok: false, error: "That password is too long." }, 400);
   if (!(await take(clientIp(req)))) return json({ ok: false, error: "Too many sign-ups from here. Try again in an hour." }, 429);
 
+  // an admin address can't be claimed through sign-up (these accounts are made without proving the email)
+  if ((Deno.env.get("ADMIN_EMAILS") ?? "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean).includes(email))
+    return json({ ok: false, exists: true, error: "That email already has an account. Sign in instead." }, 409);
+
   const r = await fetch(`${SB_URL}/auth/v1/admin/users`, {
     method: "POST", headers: sbH,
     body: JSON.stringify({ email, password, email_confirm: true, app_metadata: { self_signup: true }, user_metadata: { bp_role: "homeowner", full_name: name, phone } }),

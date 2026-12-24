@@ -1,0 +1,37 @@
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+const CORS = { "Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"*","Access-Control-Allow-Methods":"POST, OPTIONS" };
+const LOCATION = "aUs7E5m1gmLXoeIV3WM9";
+const API = "https://services.leadconnectorhq.com";
+const H = (t:string)=>({Authorization:"Bearer "+t,Version:"2021-07-28",Accept:"application/json","Content-Type":"application/json"});
+
+serve(async (req) => {
+  if (req.method==="OPTIONS") return new Response("ok",{headers:CORS});
+  const json=(o:any)=>new Response(JSON.stringify(o),{headers:{...CORS,"Content-Type":"application/json"}});
+  const token=Deno.env.get("GHL_TOKEN");
+  const body=await req.json().catch(()=>({}));
+  const id=body.id;
+
+  const tries: string[] = id
+    ? [
+        `/workflows/${id}`,
+        `/workflows/${id}/versions`,
+        `/workflows/${id}/steps`,
+        `/workflows/${id}/actions`,
+        `/workflows/detail/${id}?locationId=${LOCATION}`,
+        `/locations/${LOCATION}/workflows/${id}`,
+        `/workflows/?locationId=${LOCATION}&workflowId=${id}`,
+      ]
+    : [ `/workflows/?locationId=${LOCATION}` ];
+
+  const results:any[] = [];
+  for (const path of tries) {
+    try {
+      const r = await fetch(API + path, { headers: H(token!) });
+      const txt = await r.text();
+      results.push({ path, status: r.status, ok: r.ok, body: txt.slice(0, 8000) });
+    } catch(e) {
+      results.push({ path, error: String(e) });
+    }
+  }
+  return json({ results });
+});

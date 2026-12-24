@@ -1,0 +1,18 @@
+// ai-keycheck: tells whether ANTHROPIC_API_KEY works, without ever returning the key.
+Deno.serve(async (req) => {
+  const raw = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
+  const key = raw.replace(/\s+/g, "");
+  const base = { "x-api-key": key, "anthropic-version": "2023-06-01" };
+  const clean = (t: string) => t.replaceAll(key, "[key]").slice(0, 600);
+  const out: Record<string, unknown> = { set: !!raw, kind: key.startsWith("sk-ant-api") ? "api key" : key.slice(0, 10) + "…" };
+  const w = await fetch("https://api.anthropic.com/v1/organizations/workspaces?limit=20", { headers: base });
+  const wj = await w.json().catch(() => ({}));
+  out.workspaces = (wj.data ?? []).map((x: { id: string; name: string }) => ({ id: x.id, name: x.name }));
+  const tries = [(Deno.env.get("ANTHROPIC_WORKSPACE_ID") ?? "").trim(), ...((wj.data ?? []) as { id: string }[]).map((x) => x.id)].filter(Boolean);
+  if (!tries.length) out.workspaces_raw = w.status + " " + clean(JSON.stringify(wj));
+  for (const ws of tries) {
+    const m = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { ...base, "anthropic-workspace-id": ws, "content-type": "application/json" }, body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 16, messages: [{ role: "user", content: "Say ok" }] }) });
+    out["test " + ws] = m.status + " " + clean(await m.text());
+  }
+  return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json" } });
+});

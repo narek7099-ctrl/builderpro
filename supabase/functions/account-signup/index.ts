@@ -303,6 +303,10 @@ Deno.serve(async (req) => {
   if (ip && total >= 5) return json({ ok: false, error: "Too many sign-ups from here. Try again in an hour." }, 429);
   const log = (ok: boolean) => sb("signup_attempts", { method: "POST", body: JSON.stringify({ ip, email, ok }) }).catch(() => {});
 
+  // an admin address can't be claimed through sign-up (these accounts are made without proving the email)
+  if ((Deno.env.get("ADMIN_EMAILS") ?? "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean).includes(email))
+    return json({ ok: false, exists: true, error: "There's already an account with that email. Sign in instead." }, 409);
+
   const ur = await fetch(`${SB_URL}/auth/v1/admin/users`, {
     method: "POST", headers: { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}`, "Content-Type": "application/json" },
     body: JSON.stringify({ email, password, email_confirm: true, user_metadata: { full_name: name, business, phone, trade, plan } }),

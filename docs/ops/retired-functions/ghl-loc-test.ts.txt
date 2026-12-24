@@ -1,0 +1,14 @@
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+const CORS = { "Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"*","Access-Control-Allow-Methods":"POST, OPTIONS" };
+const LOCATION = "aUs7E5m1gmLXoeIV3WM9";
+const API = "https://services.leadconnectorhq.com";
+const H = (t:string)=>({Authorization:"Bearer "+t,Version:"2021-07-28",Accept:"application/json","Content-Type":"application/json"});
+
+serve(async (req) => {
+  if (req.method==="OPTIONS") return new Response("ok",{headers:CORS});
+  const json=(o:any)=>new Response(JSON.stringify(o),{headers:{...CORS,"Content-Type":"application/json"}});
+  const token=Deno.env.get("GHL_TOKEN");
+  const r=await fetch(API+`/locations/${LOCATION}`,{headers:H(token!)});
+  const txt=await r.text();
+  return json({ status:r.status, ok:r.ok, sample: txt.slice(0,1200) });
+});
