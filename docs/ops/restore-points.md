@@ -732,3 +732,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-23 quote form wording, solid pop-ups (20261224e): restore to edc2dca
 - 2026-12-24 server code and build tools taken off the public site; three database rules tightened: restore to 809c41b
 - 2026-12-24 app and site use the current AI chat and job-complete functions (20261224f): restore to 308bfa1
+- 2026-12-24 compare page bar (20261224g): restore to 12f2ef9
