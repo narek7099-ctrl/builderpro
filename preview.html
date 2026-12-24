@@ -136,9 +136,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.mint.css?v=20261224-20261224g">
-<link rel="stylesheet" href="site/present.mint.css?v=20261224-20261224g">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261224-20261224g"}}</script>
+<link rel="stylesheet" href="site/site.mint.css?v=20261224-20261224h">
+<link rel="stylesheet" href="site/present.mint.css?v=20261224-20261224h">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261224-20261224h"}}</script>
 
 
 <style id="bpi-icons">
@@ -249,7 +249,7 @@ html body.dl:not(#x) :is(.hero_cta-main,.pnav_cta,.btn.is-blue,.btn.js-open-draw
 html body.dl:not(#x) .btn.is-outline{background:#fff;border-color:#DCE2E9;color:#1F2125;box-shadow:none}html body.dl:not(#x) .btn.is-outline:hover{background:#F7F9FB}
 html body.dl:not(#x) .card.is-blue .btn.btn.btn{background:#fff;color:#1F2125!important;box-shadow:none}
 /* hero: the headline on the page, the software beside it */
-html body.dl .hero_stage{max-width:1400px;margin:0 auto;padding-left:20px;padding-right:0;gap:28px;overflow:hidden;min-height:600px}
+html body.dl .hero_stage{max-width:1400px;margin:0 auto;padding-left:20px;padding-right:20px;gap:36px;overflow:visible;min-height:600px}
 html body.dl .hero_left{width:40%;justify-content:center;gap:22px}
 html body.dl:not(#x) :is(.hero_left-mid,.hero_left-bot){flex:none;background:none;border:0;box-shadow:none;padding:0 0 0 4px;gap:26px;max-height:none}
 html body.dl .hero_left-bot .pill{display:none}
@@ -257,50 +257,51 @@ html body.dl .hero_left-bot p{color:#5B6472;max-width:44ch}
 html body.dl .hero_left{flex-direction:column}
 html body.dl:not(#x) .hero_right.is-app{background:none;border:0;border-radius:0;overflow:visible;box-shadow:none}html body.dl .hero_right.is-app::after{display:none}
 .ha{position:absolute;inset:0;margin:0;display:flex;align-items:center}
-.ha-win{position:relative;width:min(1000px,118%);flex:none;border-radius:16px;overflow:hidden;background:#F7F9FB;box-shadow:0 0 0 1px rgba(31,33,37,.06),var(--app-sh2)}
+.ha-win{position:relative;width:100%;flex:none;border-radius:16px;overflow:hidden;background:#F7F9FB;box-shadow:0 0 0 1px rgba(31,33,37,.06),var(--app-sh2)}
 .ha-win img,.ha-ph img,.ap-s img{width:100%;height:auto;display:block}
 .ha-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:#fff;border-bottom:1px solid #E6EAF0}
 .ha-bar i{width:9px;height:9px;border-radius:50%;background:#DCE2E9}.ha-bar span{margin:0 auto;transform:translateX(-22px);font-size:12px;font-weight:600;color:#8A94A3}
-.ha-ph{position:absolute;left:-26px;bottom:max(4%,calc(50% - 330px));width:clamp(150px,27%,214px);border-radius:28px;overflow:hidden;border:6px solid #fff;background:#fff;box-shadow:0 0 0 1px rgba(31,33,37,.07),0 26px 50px -22px rgba(31,33,37,.5)}
+.ha-in{position:relative;width:100%}
+.ha-ph{position:absolute;left:-18px;bottom:-34px;width:23%;border-radius:clamp(18px,2vw,28px);overflow:hidden;border:6px solid #fff;background:#fff;box-shadow:0 0 0 1px rgba(31,33,37,.07),0 26px 50px -22px rgba(31,33,37,.5)}
 /* screens from the app */
 .ap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-html body.dl .ap-c{margin:0;padding:22px 22px 0!important;overflow:hidden;display:flex;flex-direction:column;gap:20px}
+html body.dl .ap-c{margin:0;padding:22px!important;overflow:hidden;display:flex;flex-direction:column;gap:20px}
 .ap-c b{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em;color:#1F2125}
 .ap-c span{display:block;margin-top:5px;font-size:15px;line-height:1.45;color:#5B6472;min-height:44px}
-.ap-s{height:clamp(330px,33vw,470px);overflow:hidden;border-radius:22px 22px 0 0;background:#EEF1F6;box-shadow:0 0 0 1px rgba(31,33,37,.08),0 -2px 24px -10px rgba(31,33,37,.2)}
+.ap-s{overflow:hidden;border-radius:clamp(24px,2.4vw,34px);background:#EEF1F6;box-shadow:0 0 0 1px rgba(31,33,37,.08),0 -2px 24px -10px rgba(31,33,37,.2)}
 .ap-note{font-size:13px;color:#737D8C;padding:2px 4px}
 .sg-n{display:none!important}
 html body.dl :is(.sg-k,.pl_tag,.pl_rule,.gw-tag){text-transform:none;letter-spacing:-.005em}
-@media (max-width:1180px){.ap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 16px;scroll-padding:20px;scrollbar-width:none}.ap::-webkit-scrollbar{display:none}html body.dl .ap-c{flex:0 0 min(290px,78vw);scroll-snap-align:start}.ap-s{height:400px}}
+@media (max-width:1180px){.ap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 16px;scroll-padding:20px;scrollbar-width:none}.ap::-webkit-scrollbar{display:none}html body.dl .ap-c{flex:0 0 min(290px,78vw);scroll-snap-align:start}}
 @media (max-width:991px){
   html body.dl .hero_stage{flex-direction:column;height:auto;min-height:0;position:relative;padding:calc(var(--nav-h,72px) + 40px) 20px 34px;gap:30px}
   html body.dl .hero_left{width:100%;max-width:none;min-height:0}
   html body.dl:not(#x) .hero_right.is-app{position:relative;left:auto;right:auto;bottom:auto;width:100%;height:auto;aspect-ratio:auto;flex:none}
-  .ha{position:relative;padding:0 0 26px 20px}.ha-win{width:112%}.ha-ph{left:0;bottom:0;width:25%;border-width:4px;border-radius:20px}}
+  .ha{position:relative;padding:0 0 30px 14px}.ha-ph{left:-14px;bottom:-30px;border-width:4px;border-radius:20px}}
 @media (max-width:767px){
   html body.dl .section:not(.hero){padding-left:16px;padding-right:16px}
   html body.dl .hero_stage{padding:calc(62px + 30px) 16px 26px;gap:24px}
   html body.dl .hero .h-l{font-size:clamp(38px,11.6vw,52px)}
   html body.dl .hero_cta{gap:10px}
-  .ha{padding:0 0 30px 14px}.ha-win{width:150%}.ha-ph{width:36%;left:0;border-radius:22px}.ha-bar{height:26px}
+  .ha{padding:0 0 26px 8px}.ha-ph{width:27%;left:-8px;bottom:-26px;border-width:3px;border-radius:15px}.ha-bar{height:22px}
   .ap{margin:0 -16px;padding:2px 16px 14px;scroll-padding:16px}}
 html body.dl.dl:not(#x):not(#y) :is(.hero_left-mid,.hero_left-bot){background:none!important;box-shadow:none!important;border:0!important}
 /* the walk-through: one card per step beside a screen that fills its frame */
 html body.dl .logo-tile{background:#fff;border:0;box-shadow:var(--app-sh)}
-@media (min-width:992px){
-  html body.dl .sol_sticky{height:auto;top:calc(var(--nav-h,72px) + 16px);align-self:flex-start}
-  html body.dl .sol_visual{height:calc(100vh - var(--nav-h,72px) - 40px);max-height:680px}
+@media (min-width:768px){
+  html body.dl .sol_sticky{height:auto;width:62%;top:max(calc(var(--nav-h,72px) + 16px),16vh);align-self:flex-start}
+  html body.dl .sol_visual{height:auto;aspect-ratio:1.38}
   html body.dl .sol_block{height:auto;min-height:min(72vh,560px);justify-content:center;gap:0;padding:0 0 0 20px}
   html body.dl.dl:not(#x):not(#y) :is(.sol_block-top,.sol_block-bot){flex:none!important;height:auto;min-height:0;background:none!important;box-shadow:none!important;border:0!important;padding:0}
   html body.dl .sol_block-top{gap:18px;justify-content:flex-start}
   html body.dl .sol_block-top .h-m{font-size:clamp(28px,2.7vw,38px)!important;margin:0}
   html body.dl .sol_block-bot{margin-top:14px;gap:20px;justify-content:flex-start}
   html body.dl .sol_block-bot p{color:#5B6472;font-size:17px}
-  html body.dl .sol_visual .sol_shot{inset:28px 0 0 28px!important;width:calc(100% - 28px)!important;height:calc(100% - 28px)!important;max-width:none!important;max-height:none!important}
+  html body.dl .sol_visual .sol_shot{inset:20px!important;margin:auto!important;width:auto!important;height:auto!important;max-width:calc(100% - 40px)!important;max-height:calc(100% - 40px)!important}
 }
-html body.dl .sol_shot{object-fit:cover;object-position:left top;border-radius:14px 0 0 0;box-shadow:0 0 0 1px rgba(31,33,37,.07),var(--app-sh2)}
+@media (min-width:768px) and (max-width:991px){html body.dl .sol_sticky{width:58%}html body.dl .sol_visual .sol_shot{inset:12px!important;max-width:calc(100% - 24px)!important;max-height:calc(100% - 24px)!important}html body.dl .sol_block{min-height:460px;padding:0 0 0 8px}}
+html body.dl .sol_shot{object-fit:contain;object-position:center;aspect-ratio:1.4;border-radius:12px;box-shadow:0 0 0 1px rgba(31,33,37,.07),var(--app-sh2)}
 html body.dl .sol_chip{background:#E4F6EF;color:#0B8E69;border:0;border-radius:12px}
-@media (min-width:992px) and (max-width:1240px){.ha-ph{left:4px;width:26%}html body.dl .hero_stage{gap:36px}}
 html body.dl:not(#x) .hero_right.is-app{container-type:normal}
 html body.dl:not(#x) :is(.sol_block-top,.sol_block-bot){overflow:visible}
 </style>
@@ -854,9 +855,9 @@ html body.dl:not(#x) :is(.sol_block-top,.sol_block-bot){overflow:visible}
          (where this page is hidden) downloads neither. -->
     <div class="hero_right is-app">
       <figure class="ha" aria-label="The BuilderPro dashboard on a computer and on a phone, with sample data">
-        <div class="ha-win"><div class="ha-bar" aria-hidden="true"><i></i><i></i><i></i><span>BuilderPro</span></div>
-          <img src="assets/site/portal-dashboard.webp?v=20261216" width="2560" height="1600" alt="The dashboard: today's schedule, a map of jobs, projects won and new leads" loading="lazy" decoding="async"></div>
-        <div class="ha-ph"><img src="assets/site/app/today.webp?v=1" width="780" height="1690" alt="The phone app: the week, today's two jobs and a map" loading="lazy" decoding="async"></div>
+        <div class="ha-in"><div class="ha-win"><div class="ha-bar" aria-hidden="true"><i></i><i></i><i></i><span>BuilderPro</span></div>
+          <img src="assets/site/portal-dashboard.webp?v=20261224" width="2240" height="1600" alt="The dashboard: today's schedule, a map of jobs, projects won and new leads" loading="lazy" decoding="async"></div>
+        <div class="ha-ph"><img src="assets/site/app/today.webp?v=2" width="780" height="1696" alt="The phone app: the week, today's two jobs and a map" loading="lazy" decoding="async"></div></div>
       </figure>
     </div>
 
@@ -874,10 +875,10 @@ html body.dl:not(#x) :is(.sol_block-top,.sol_block-bot){overflow:visible}
       <h2 class="h-m" data-split="heading">Your whole day,<br><span class="accent">on your phone.</span></h2>
     </div>
     <div class="ap" tabindex="0" role="group" aria-label="Screens from the BuilderPro app, with sample data">
-      <figure class="card ap-c"><figcaption><b>See today first</b><span>Who you're going to, when, and where each job is.</span></figcaption><div class="ap-s"><img src="assets/site/app/today.webp?v=1" width="780" height="1690" alt="Home: the week, today's jobs with times, and a map" loading="lazy" decoding="async"></div></figure>
-      <figure class="card ap-c"><figcaption><b>Run the job step by step</b><span>Each phase has a date, and one button marks it done.</span></figcaption><div class="ap-s"><img src="assets/site/app/job.webp?v=1" width="780" height="1690" alt="A roof replacement with its next step and the list of phases" loading="lazy" decoding="async"></div></figure>
-      <figure class="card ap-c"><figcaption><b>Send the estimate</b><span>Build it on site. They accept it from their phone.</span></figcaption><div class="ap-s"><img src="assets/site/app/estimate.webp?v=1" width="780" height="1690" alt="An itemized roof replacement estimate ready to send" loading="lazy" decoding="async"></div></figure>
-      <figure class="card ap-c"><figcaption><b>Give them their own page</b><span>Progress, payments, photos and messages in one link.</span></figcaption><div class="ap-s"><img src="assets/site/app/customer.webp?v=1" width="780" height="1690" alt="The customer's page: contract, paid, balance and progress" loading="lazy" decoding="async"></div></figure>
+      <figure class="card ap-c"><figcaption><b>See today first</b><span>Who you're going to, when, and where each job is.</span></figcaption><div class="ap-s"><img src="assets/site/app/today.webp?v=2" width="780" height="1696" alt="Home: the week, today's jobs with times, and a map" loading="lazy" decoding="async"></div></figure>
+      <figure class="card ap-c"><figcaption><b>Run the job step by step</b><span>Each phase has a date, and one button marks it done.</span></figcaption><div class="ap-s"><img src="assets/site/app/job.webp?v=2" width="780" height="1696" alt="The project guide for a roof replacement: what is done, the next step and each phase" loading="lazy" decoding="async"></div></figure>
+      <figure class="card ap-c"><figcaption><b>Send the estimate</b><span>Build it on site. They accept it from their phone.</span></figcaption><div class="ap-s"><img src="assets/site/app/estimate.webp?v=2" width="780" height="1696" alt="An itemized roof replacement estimate ready to send" loading="lazy" decoding="async"></div></figure>
+      <figure class="card ap-c"><figcaption><b>Give them their own page</b><span>Progress, payments, photos and messages in one link.</span></figcaption><div class="ap-s"><img src="assets/site/app/customer.webp?v=2" width="780" height="1696" alt="The customer's page: contract, paid, balance and progress" loading="lazy" decoding="async"></div></figure>
     </div>
     <p class="ap-note">Screens from the app, shown with sample data.</p>
   </div>
@@ -1103,8 +1104,8 @@ html body.dl:not(#x) :is(.sol_block-top,.sol_block-bot){overflow:visible}
             </g>
           </svg>
           <!-- 2 and 3: the real product -->
-          <img class="sol_img sol_shot" data-sol="1" src="assets/site/portal-dashboard.webp?v=20261216" alt="The BuilderPro dashboard: money in, profit, projects won, money out, week pace, what needs you and this week's schedule" loading="lazy">
-          <img class="sol_img sol_shot" data-sol="2" src="assets/site/portal-calendar.webp?v=20261216" alt="The BuilderPro calendar: a month of jobs and crew days, with Google Calendar and to-dos alongside" loading="lazy">
+          <img class="sol_img sol_shot" data-sol="1" src="assets/site/portal-dashboard.webp?v=20261224" width="2240" height="1600" alt="The BuilderPro dashboard: money in, profit, projects won, money out, week pace, what needs you and this week's schedule" loading="lazy">
+          <img class="sol_img sol_shot" data-sol="2" src="assets/site/portal-calendar.webp?v=20261224" width="2240" height="1600" alt="The BuilderPro calendar: a month of jobs and crew days, with Google Calendar and to-dos alongside" loading="lazy">
         </div>
       </div>
 
@@ -2672,9 +2673,9 @@ function ccSubmit(e){
 }
 </style>
 </body>
-<script src="site/vendor/gsap.min.js?v=20261224-20261224g"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261224-20261224g"></script>
-<script src="site/vendor/SplitText.min.js?v=20261224-20261224g"></script>
-<script src="site/site.js?v=20261224-20261224g"></script>
-<script src="site/present.js?v=20261224-20261224g"></script>
+<script src="site/vendor/gsap.min.js?v=20261224-20261224h"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261224-20261224h"></script>
+<script src="site/vendor/SplitText.min.js?v=20261224-20261224h"></script>
+<script src="site/site.js?v=20261224-20261224h"></script>
+<script src="site/present.js?v=20261224-20261224h"></script>
 </html>
