@@ -743,10 +743,19 @@
   function setBack() {
     var v = window._bpCurView, a = $('bpxViewArea');
     var money = v === 'payouts' || v === 'quickbooks' || v === 'finarchive';   /* in Settings since 2026-12-09: back to Settings on the computer too */
-    if (!a || (v !== 'calculator' && v !== 'automations' && !money) || a.querySelector('.set-back')) return;
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'eq-back set-back'; b.hidden = !M.on() && !money;
-    b.innerHTML = '<span class="ms">chevron_left</span>Settings'; b.setAttribute('onclick', "window._bpBackAt=Date.now();bpNav('settings')");   /* an attribute, so Settings opens on its list (portal/stpage.js) */
-    a.insertBefore(b, a.firstChild);
+    if (!a || (v !== 'calculator' && v !== 'automations' && !money)) return;
+    var bk = a.querySelector('.set-back');
+    if (!bk) {
+      bk = document.createElement('button'); bk.type = 'button'; bk.className = 'eq-back set-back';
+      bk.innerHTML = '<span class="ms">chevron_left</span>Settings'; bk.setAttribute('onclick', "window._bpBackAt=Date.now();bpNav('settings')");   /* an attribute, so Settings opens on its list (portal/stpage.js) */
+      a.insertBefore(bk, a.firstChild);
+    }
+    /* full screen on a computer: the top bar is away, so pages without a title of their own get it here */
+    if (/^(quickbooks|finarchive|automations)$/.test(v) && !M.on() && !a.querySelector('.set-ttl')) {
+      var tt = $('bpxVtitle'), ts = $('bpxVsub'), h = document.createElement('div'); h.className = 'set-ttl';
+      h.appendChild(document.createElement('h2')).textContent = tt ? tt.textContent : ''; if (ts && ts.textContent) h.appendChild(document.createElement('p')).textContent = ts.textContent;
+      bk.insertAdjacentElement('afterend', h);
+    }
   }
   function backHook() {
     setBack();

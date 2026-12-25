@@ -65,34 +65,29 @@
     var add = typeof window.bpHasAddon === 'function' ? bpHasAddon('calcs') : !!(((a.profile || {}).addons || {}).calcs);
     return /^(active|trial)$/.test(String(a.status || '')) && (a.plan === 'enterprise' || add);
   }
-  /* the website and calculator links, as they sit under the name on builderpro-os.com */
-  function links(d) {
-    var out = (calcOn() ? '<span class="lp-lk"><span class="ms">calculate</span>Price calculator</span>' : '')
-      + (d.web ? ed('set-cweb', '<span class="lp-lk"><span class="ms">language</span>' + 'Website' + '</span>', '', 'website') : missing('set-cweb', 'Add your website', 'website'));
-    return '<span class="lp-lks">' + out + '</span>';
-  }
-  function place(d) {
-    var loc = d.city ? d.city : '';
-    return '<span class="lp-sub">' + (d.trade ? ed('set-ctrade', esc(d.trade), '', 'trade') : missing('set-ctrade', 'Trade', 'trade'))
-      + '<i>·</i>' + (loc ? ed('set-caddr', esc(loc), '', 'address') : missing('set-caddr', 'City, ST', 'address (city and state)'))
-      + '<span class="lp-zip">In your ZIP</span></span>';
-  }
   /* (2026-12-21) "License verified" only when the account is connected to a California license in good
      standing (bp_my_license, the same rule the website uses: ca_licenses.user_id, status CLEAR or ACTIVE).
      A number typed in Settings alone is not enough. */
   function verLic() { var L = V.lic; return L && L.lic && /^(CLEAR|ACTIVE)$/i.test(String(L.status || '')) ? String(L.lic) : ''; }
-  function licLine(d) {
-    if (verLic()) return ed('set-calic', '<span class="lp-ok"><span class="ms">check</span>License verified</span>', '', 'license');
-    return d.lic ? '' : missing('set-clic', 'Add your license #', 'license');
-  }
-  /* "In search": the row homeowners see next to the map */
+  /* "In search" (redone 2026-12-25): one clean card with only what homeowners really see. What is still
+     missing is a short list under it (todo), not dashed boxes inside it. */
   function card(d) {
-    return '<div class="lp-row"><div class="lp-r-main">'
-      + (d.name ? ed('set-cname', '<b class="lp-nm">' + esc(d.name) + '</b>', '', 'business name') : missing('set-cname', 'Add your business name', 'business name'))
-      + place(d) + rates(d) + links(d)
-      + licLine(d)
-      + '</div><div class="lp-r-side"><span class="lp-fq"><span class="ms">bolt</span>Free quotes</span>'
-      + '<span class="lp-btn pri">Get a quote</span><span class="lp-btn ic" aria-hidden="true"><span class="ms">favorite</span></span><span class="lp-btn"><span class="ms">add</span>Compare</span></div></div>';
+    var ph = d.photos[0] || (d.projects[0] && d.projects[0].photos[0]) || '', s = V.srv || {};
+    var line = [d.trade ? ed('set-ctrade', esc(d.trade), '', 'trade') : '', d.city ? ed('set-caddr', esc(d.city), '', 'address') : ''].filter(Boolean).join(' · ');
+    var tags = '<span class="g"><span class="ms">bolt</span>Free quotes</span>'
+      + (verLic() ? ed('set-calic', '<span class="lp-t"><span class="ms">check</span>License verified</span>', '', 'license') : '')
+      + (calcOn() ? '<span><span class="ms">calculate</span>Price calculator</span>' : '')
+      + (d.web ? ed('set-cweb', '<span class="lp-t"><span class="ms">language</span>Website</span>', '', 'website') : '');
+    return '<div class="lp-c">' + (ph ? ed(d.photos.length ? 'st-photos' : 'pf-host', '<img src="' + esc(ph) + '" alt="">', 'lp-ed-block lp-cph', 'photos') : '')
+      + '<div class="lp-cb">' + ed('set-cname', '<b class="lp-nm' + (d.name ? '' : ' no') + '">' + esc(d.name || 'Your business name') + '</b>', '', 'business name')
+      + (line ? '<span class="lp-cl">' + line + '</span>' : '') + (s.bp_count > 0 || s.yelp_count > 0 ? rates(d) : '')
+      + '<span class="lp-tg">' + tags + '</span></div>'
+      + '<div class="lp-cf"><span class="lp-btn pri">Get a quote</span><span class="lp-btn ic" aria-hidden="true"><span class="ms">favorite</span></span><span class="lp-btn ic" aria-hidden="true"><span class="ms">compare_arrows</span></span></div></div>';
+  }
+  function todo(d) {
+    var L = [[!d.trade, 'set-ctrade', 'construction', 'Add your trade'], [!d.city, 'set-caddr', 'location_on', 'Add your city'], [!d.photos.length && !d.projects.length, 'st-photos', 'photo_camera', 'Add photos of your work'],
+      [!d.services.length, 'set-csvc', 'checklist', 'Add your services'], [!d.about, 'set-cabout', 'edit_note', 'Tell your story'], [!d.phone, 'set-cphone', 'call', 'Add a phone number'], [!d.web, 'set-cweb', 'language', 'Add your website'], [!verLic() && !d.lic, 'set-clic', 'badge', 'Add your license']].filter(function (x) { return x[0]; });
+    return L.length ? '<div class="lp-todo"><b>Still to add</b><div>' + L.slice(0, 4).map(function (x) { return '<button type="button" data-edit="' + x[1] + '"><span class="ms">' + x[2] + '</span>' + x[3] + '<span class="ms">chevron_right</span></button>'; }).join('') + '</div></div>' : '';
   }
   /* "Full listing": the company page (builderpro-os.com/?id=...) */
   function full(d) {
@@ -103,17 +98,14 @@
       + (calcOn() ? '<span class="lp-btn"><span class="ms">calculate</span>Price calculator</span>' : '')
       + (d.web ? ed('set-cweb', '<span class="lp-btn"><span class="ms">language</span>Website</span>', '', 'website') : '') + '</span>';
     return '<div class="lp-full">' + gal + '<div class="lp-body"><div class="lp-top">' + logoHtml(d) + '<span class="lp-who">'
-      + (d.name ? ed('set-cname', '<b>' + esc(d.name) + '</b>', '', 'business name') : missing('set-cname', 'Add your business name', 'business name'))
-      + (d.tagline ? ed('set-ctag', '<span class="lp-tagl">' + esc(d.tagline) + '</span>', 'lp-ed-block', 'headline') : missing('set-ctag', 'Add a headline', 'headline'))
-      + place(d) + '</span></div>' + rates(d, true) + acts
-      + (d.phone ? '' : '<span class="lp-need">' + missing('set-cphone', 'Add a phone so they can call', 'business phone') + '</span>')
-      + (d.web ? '' : '<span class="lp-need">' + missing('set-cweb', 'Add your website', 'website') + '</span>')
-      + (d.photos.length ? '' : '<span class="lp-need">' + missing('st-photos', 'Add photos of your work', 'listing photos') + '</span>')
+      + (d.name ? ed('set-cname', '<b>' + esc(d.name) + '</b>', '', 'business name') : ed('set-cname', '<b>Your business name</b>', '', 'business name'))
+      + (d.tagline ? ed('set-ctag', '<span class="lp-tagl">' + esc(d.tagline) + '</span>', 'lp-ed-block', 'headline') : '')
+      + '<span class="lp-sub">' + [d.trade ? ed('set-ctrade', esc(d.trade), '', 'trade') : '', d.city ? ed('set-caddr', esc(d.city), '', 'address') : ''].filter(Boolean).join('<i>·</i>') + '</span></span></div>' + rates(d, true) + acts
       + (d.projects.length ? '<h4>Projects</h4>' + ed('pf-host', '<span class="lp-pj">' + d.projects.slice(0, 4).map(function (x) { return '<span><img src="' + esc(x.photos[0]) + '" alt=""><b>' + esc(x.title) + '</b></span>'; }).join('') + '</span>', 'lp-ed-block', 'projects') : '')
-      + '<h4>About</h4>' + (d.about ? ed('set-cabout', '<p class="lp-about">' + esc(d.about) + '</p>', 'lp-ed-block', 'about') : missing('set-cabout', 'Add a sentence or two about your business', 'about'))
-      + '<h4>Services</h4>' + chips(d, 8)
-      + '<h4>Where they work</h4>' + (d.area ? ed('set-carea', '<p class="lp-about">' + esc(d.area) + '</p>', 'lp-ed-block', 'service area') : missing('set-carea', 'Add the towns or ZIP codes you serve', 'service area'))
-      + (verLic() ? '<p class="lp-small">' + ed('set-calic', '<span class="ms">verified_user</span>CA license #' + esc(verLic()) + ' verified', '', 'license') + '</p>' : '<p class="lp-small">' + licLine(d) + '</p>')
+      + (d.about ? '<h4>About</h4>' + ed('set-cabout', '<p class="lp-about">' + esc(d.about) + '</p>', 'lp-ed-block', 'about') : '')
+      + (d.services.length ? '<h4>Services</h4>' + chips(d, 8) : '')
+      + (d.area ? '<h4>Where they work</h4>' + ed('set-carea', '<p class="lp-about">' + esc(d.area) + '</p>', 'lp-ed-block', 'service area') : '')
+      + (verLic() ? '<p class="lp-small">' + ed('set-calic', '<span class="ms">verified_user</span>CA license #' + esc(verLic()) + ' verified', '', 'license') + '</p>' : '')
       + '</div></div>';
   }
   /* the listing's last 30 days on the website */
@@ -130,14 +122,14 @@
     return '<div class="lp-head"><div><b>How homeowners see you</b><span>Tap any part to change it.</span></div>'
       + '<div class="lp-seg" role="group" aria-label="Preview">' + [['card', 'In search'], ['full', 'Your page']].map(function (x) { return '<button type="button" data-lp-tab="' + x[0] + '" class="' + (V.tab === x[0] ? 'on' : '') + '" aria-pressed="' + (V.tab === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>'
       + (d.listed ? '' : '<div class="lp-off"><span class="ms">visibility_off</span>Hidden: homeowners can’t see this right now.</div>')
-      + '<div class="lp-stage' + (d.listed ? '' : ' off') + '">' + (V.tab === 'card' ? card(d) : full(d)) + '</div>'
+      + '<div class="lp-stage' + (d.listed ? '' : ' off') + '">' + (V.tab === 'card' ? card(d) : full(d)) + '</div>' + todo(d)
       + '<button type="button" class="bpx-btn ghost lp-close" data-pl="eye">Back to editing</button>';
   }
   function draw() {
     var host = $('lp-prev'); if (!host) return;
     var y = host.scrollTop; host.innerHTML = html(); host.scrollTop = y;
     /* the parts this step changes are outlined */
-    (V.now || []).forEach(function (f) { host.querySelectorAll('[data-edit="' + f + '"]').forEach(function (e) { e.classList.add('lp-now'); }); });
+    (V.now || []).forEach(function (f) { host.querySelectorAll('.lp-ed[data-edit="' + f + '"]').forEach(function (e) { e.classList.add('lp-now'); }); });
   }
   function soon() { clearTimeout(V.t); V.t = setTimeout(function () { draw(); if (window.bpPro) bpPro.sync(); }, 120); }
   function focus(list, tab) {
