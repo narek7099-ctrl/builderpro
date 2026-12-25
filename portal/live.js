@@ -38,6 +38,7 @@
   function busy() {
     /* a pop-up (job sheet, a form) or a field being typed in: don't pull the page out from under it */
     if (document.getElementById('bpx-modal')) return true;
+    if (window.bpPro && bpPro.busy && bpPro.busy()) return true;   /* words typed in the Find a Pro steps, not saved yet */
     var a = document.activeElement;
     if (a && a !== document.body && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) && a.closest && a.closest('#bpx')) return true;
     return false;
@@ -55,6 +56,7 @@
     if (/^crew/.test(v)) { if (window.bpCrewLiveReload) bpCrewLiveReload(); return; }
     var sc = scroller(), y = sc ? sc.scrollTop : 0;
     window.__bpQuiet = true; L.redrawAt = Date.now();
+    window.__bpRedraw = Date.now();   /* the same page drawn again, not a visit: Settings stays on its page and step (2026-12-25) */
     try { bpNav(v); } catch (e) {}
     /* the page may fill in over the next moment: put the scroll back after it has */
     var put = function () { if (sc) sc.scrollTop = y; };
@@ -143,6 +145,8 @@
     if (!idle()) { if (++S.tries < 150) S.t1 = setTimeout(afterSave, 400); return; }   /* up to a minute for the pop-up to close */
     S.tries = 0;
     var v = window._bpCurView || ''; if (!v) return;
+    /* Settings already shows what was just saved. Drawing it again threw people out to the list between steps (2026-12-25) */
+    if (v === 'settings') return;
     if (S.drawnAt <= S.savedAt || busyClosedRecently()) redraw();
     clearTimeout(S.t2);
     if (!LOCAL[v] && !/^crew/.test(v)) S.t2 = setTimeout(function later(n) {

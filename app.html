@@ -141,9 +141,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261225-20261225f">
-<link rel="stylesheet" href="site/present.css?v=20261225-20261225f">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261225f"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261225-20261225g">
+<link rel="stylesheet" href="site/present.css?v=20261225-20261225g">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261225g"}}</script>
 
 
 <style id="bpi-icons">
@@ -3217,7 +3217,7 @@ function bpNav(v){
 }
 /* after a save: draw the page that's open again, whichever it is (it used to draw the Jobs
    list into Finances, Equipment or wherever the project was edited from) */
-function bpRedrawView(){ var v=window._bpCurView; if(!v||typeof BPVIEWS!=='undefined'&&!BPVIEWS[v]){ bpActiveJobs(); return; } bpNav(v); }
+function bpRedrawView(){ window.__bpRedraw=Date.now(); var v=window._bpCurView; if(!v||typeof BPVIEWS!=='undefined'&&!BPVIEWS[v]){ bpActiveJobs(); return; } bpNav(v); }
 /* Opening a page puts you at the top of it. Which element actually scrolls
    depends on the width — the main column inside the shell on a desktop, the
    whole overlay on a phone — so this resets whichever one it really is
@@ -13529,7 +13529,8 @@ var BP_SET_SBANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIs
 var bpSetSB=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(BP_SET_SBURL,BP_SET_SBANON,window.BP_SB_OPTS):null;
 async function bpSetUser(){if(!bpSetSB)return null;try{var r=await bpSetSB.auth.getSession();return r.data&&r.data.session?r.data.session.user:null;}catch(e){return null;}}
 function bpSettingsGet(){try{return JSON.parse(localStorage.getItem('bpSettings')||'{}');}catch(e){return{};}}
-function bpSettingsSet(o){try{localStorage.setItem('bpSettings',JSON.stringify(o));}catch(e){}}
+var _bpSetV=0,_bpSetPush=0;   /* what is saved here is newer than an answer the server started before it (2026-12-25) */
+function bpSettingsSet(o){_bpSetV++;try{localStorage.setItem('bpSettings',JSON.stringify(o));}catch(e){}}
 // Pull this client's saved settings from the server; refresh the form if open.
 async function bpSettingsPull(){
   var u=await bpSetUser(); if(!u)return;
@@ -13538,8 +13539,10 @@ async function bpSettingsPull(){
   var sameOwner=(prevOwner===oid);
   if(prevOwner&&!sameOwner){ bpSettingsSet({}); try{localStorage.removeItem('bpCalcId');}catch(e){} }
   try{localStorage.setItem('bpSettingsOwner',oid);}catch(e){}
+  var v0=_bpSetV, p0=_bpSetPush;
   try{
     var r=await bpSetSB.from('client_settings').select('data').eq('user_id',oid).maybeSingle();
+    if(sameOwner&&(_bpSetV!==v0||p0||_bpSetPush)) return;
     if(r&&r.data&&r.data.data){
       var merged=r.data.data, local=bpSettingsGet();
       if(local.company&&local.company.logo){merged.company=merged.company||{};if(!merged.company.logo)merged.company.logo=local.company.logo;}
@@ -13558,6 +13561,7 @@ async function bpSettingsPush(data){
   var u=await bpSetUser(); if(!u)return false;
   var srv=JSON.parse(JSON.stringify(data)); srv.company=srv.company||{};
   var logo=srv.company.logo||''; delete srv.company.logo;
+  _bpSetPush++;
   try{
     if(logo.indexOf('data:')===0){
       var blob=bpDataUrlToBlob(logo);
@@ -13568,7 +13572,7 @@ async function bpSettingsPush(data){
     } else if(logo){srv.company.logoUrl=logo;}
     var r=await bpSetSB.from('client_settings').upsert({user_id:bpOwnerId(u),email:u.email,data:srv,updated_at:new Date().toISOString()},{onConflict:'user_id'});
     return !r.error;
-  }catch(e){return false;}
+  }catch(e){return false;}finally{_bpSetPush--;}
 }
 /* Find a Pro listing photos: resized in the browser, uploaded straight to the
    public client-logos bucket under the user's own folder, kept as URLs in
@@ -15909,7 +15913,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/payplan.js?v=20261225e"></script>
 <script src="portal/bpedit.js?v=20261224k"></script>
 <script src="portal/crewapp.js?v=20261224k"></script>
-<script src="portal/live.js?v=20261120c"></script>
+<script src="portal/live.js?v=20261225g"></script>
 <script src="portal/teamchat.js?v=20261224k"></script>
 <script src="portal/subapp.js?v=20261206p1"></script>
 <script src="portal/subs.js?v=20261224k"></script>
@@ -15943,11 +15947,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261224k"></script>
 <script src="portal/website.js?v=20261225e"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261225-20261225f"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261225f"></script>
-<script src="site/vendor/SplitText.min.js?v=20261225-20261225f"></script>
-<script src="site/site.js?v=20261225-20261225f"></script>
-<script src="site/present.js?v=20261225-20261225f"></script>
+<script src="site/vendor/gsap.min.js?v=20261225-20261225g"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261225g"></script>
+<script src="site/vendor/SplitText.min.js?v=20261225-20261225g"></script>
+<script src="site/site.js?v=20261225-20261225g"></script>
+<script src="site/present.js?v=20261225-20261225g"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261224k"></script>
@@ -15955,17 +15959,17 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/unify.js?v=20261225c"></script>
 <script src="portal/payouts.js?v=20261225e"></script>
 <script src="portal/portfolio.js?v=20261225e"></script>
-<script src="portal/prolist.js?v=20261225e"></script>
+<script src="portal/prolist.js?v=20261225g"></script>
 <script src="portal/motion.js?v=20261224k"></script>
 <script src="portal/shell.js?v=20261225f"></script>
 <script src="portal/mobile.js?v=20261225f"></script>
-<script src="portal/stpage.js?v=20261225e"></script>
+<script src="portal/stpage.js?v=20261225g"></script>
 <script src="portal/onestep.js?v=20261225e"></script>
 <script src="portal/setmore.js?v=20261225d"></script>
 <script src="portal/share.js?v=20261208c1"></script>
 <script src="portal/lstprev.js?v=20261225e"></script>
 <script src="portal/guide.js?v=20261210d1"></script>
-<script src="portal/appfeel.js?v=20261209s1"></script>
+<script src="portal/appfeel.js?v=20261225g"></script>
 <script src="portal/appnav.js?v=20261209s1"></script>
 <script src="portal/weather.js?v=20261207w6"></script>
 <script src="portal/homemap.js?v=20261225f"></script>

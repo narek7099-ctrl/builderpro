@@ -148,7 +148,7 @@
         $('st-lv-yes').onclick = function () { bpCloseModal(); if (bpSettingsSave() === false) return; o.apply(self, a); full(); };
         return;
       }
-      if (v === 'settings') S.fresh = true;
+      if (v === 'settings' && !(Date.now() - (window.__bpRedraw || 0) < 60 && window._bpCurView === 'settings' && st())) S.fresh = true;   /* a redraw keeps the page that's open */
       if (window.bpStartNote) bpStartNote(v);
       var r = o.apply(this, arguments); full(); return r;
     };

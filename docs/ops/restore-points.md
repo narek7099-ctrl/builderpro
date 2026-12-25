@@ -745,3 +745,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-25 Settings pages full screen with a back button, new listing preview (20261225d): restore to f0fbce5
 - 2026-12-25 back button on Payouts, smoother Find a Pro setup, one step at a time (20261225e): restore to 12c096f
 - 2026-12-25 Jobs map always there, Settings loop on phones fixed (20261225f): restore to 6316a65
+- 2026-12-25 Settings and Find a Pro steps stay open after saving (20261225g): restore to ffea398

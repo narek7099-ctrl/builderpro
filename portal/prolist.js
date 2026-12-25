@@ -173,7 +173,7 @@
   /* saves everything typed so far. false: something typed can't be saved, so stay here */
   function save() {
     if (!window.bpSettingsSave) return true;
-    var n = ++S.n, r = bpSettingsSave(); if (r === false) return false;
+    var n = ++S.n, r = bpSettingsSave(); if (r === false) return false; S.typed = false;
     note('Saving…');
     Promise.resolve(r).then(function (ok) {
       if (n !== S.n) return; note(ok === false ? 'Saved on this device' : 'Saved'); if (window.bpListPreview) bpListPreview.refresh();
@@ -203,9 +203,9 @@
     use: function (b) { if ((window.BPPHOTOS || []).length >= 10) return; BPPHOTOS.push(S.from[+b.getAttribute('data-i')]); if (window.bpListPhotosDraw) bpListPhotosDraw(); photos(); }
   };
   function photos() { sync(true); save(); }
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('#pl [data-pl]'); if (b && ACT[b.getAttribute('data-pl')]) { e.preventDefault(); ACT[b.getAttribute('data-pl')](b); } });
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('#pl [data-pl]'); if (b && ACT[b.getAttribute('data-pl')]) { e.preventDefault(); S.moved = true; ACT[b.getAttribute('data-pl')](b); } });
   document.addEventListener('input', function (e) {
-    var t = e.target; if (!t || !t.closest || !t.closest('#pl')) return;
+    var t = e.target; if (!t || !t.closest || !t.closest('#pl')) return; S.typed = true;
     var m = t.getAttribute('data-m'); if (m && $(m)) { $(m).value = t.value; t.removeAttribute('aria-invalid'); }
     if (t.id !== 'pl-svcin') { clearTimeout(S.t); S.t = setTimeout(function () { sync(true); }, 140); }
   });
@@ -215,13 +215,15 @@
   /* the boxes in Business profile are the real ones: read them again whenever this page opens */
   function pull() { document.querySelectorAll('#pl [data-m]').forEach(function (e) { var o = $(e.getAttribute('data-m')); if (o && e !== document.activeElement) e.value = o.value; }); }
   function start() {
-    pull();
+    pull(); S.typed = false;
     var d = D(), s = score(d);
+    /* drawn again while they were on it: the same step, not the start (2026-12-25) */
+    if (S.moved && Date.now() - (window.__bpRedraw || 0) < 2500) { show(S.view, S.i, { quiet: true, one: S.one }); return; }
     /* anyone who already filled in most of it goes to the overview; everyone else starts with the first open step */
     if (S.set || pts(s) >= 45) { S.set = true; show('hub', 0, { quiet: true }); } else { var n = next(s); show('step', n ? IDX[n[0]] : 0, { quiet: true }); }
     if (window.bpListPreview) bpListPreview.refresh();
   }
-  window.bpPro = { sync: sync, photos: photos, save: save, go: function (f) { var w = WHERE[f]; if (!w) return; eye(false); if (S.view === 'step' && !save()) return; show('step', IDX[w[0]], { one: S.view === 'hub' || S.one, focus: w[1] }); } };
+  window.bpPro = { sync: sync, photos: photos, save: save, busy: function () { var r = $('pl'); return !!(S.typed && r && r.getClientRects().length); }, go: function (f) { var w = WHERE[f]; if (!w) return; eye(false); if (S.view === 'step' && !save()) return; show('step', IDX[w[0]], { one: S.view === 'hub' || S.one, focus: w[1] }); } };
   var T = 0, was = null, vis = false;
   try { new MutationObserver(function () { if (!T) T = requestAnimationFrame(function () { T = 0; var r = $('pl'), sc = r && r.closest('.st-sec'), on = !!(sc && sc.style.display !== 'none'); if (r && (r !== was)) { was = r; vis = on; start(); } else if (r && on && !vis) { vis = true; pull(); sync(true); } else if (!on) vis = false; }); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] }); } catch (e) {}
 })();
