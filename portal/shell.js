@@ -474,11 +474,12 @@
     { t: 'New project', ico: 'projects', v: 'activejobs', fn: ['bpAddJobOpen'] },
     { t: 'New estimate', ico: 'est', v: 'estimates', fn: ['bpEstOpen'] },
     { t: 'New invoice', ico: 'inv', v: 'invoices', fn: ['bpInvOpen'] },
+    { t: 'Take payment', ico: 'wallet', v: 'invoices', fn: ['bpTakePay'], now: 1 },
     { t: 'Add expense', ico: 'exp', v: 'ledger', fn: ['bpFinAddOpen', 'expense'] },
     { t: 'New contact', ico: 'user', v: 'contacts', fn: ['bpOpenAdd'] }
   ];
   S.quick = function (btn) {
-    S.menu(btn, QUICK.filter(function (q) { return allows(q.v); }).map(function (q) { return { t: q.t, ico: q.ico, fn: function () { openAfter(q.v, q.fn); } }; }),
+    S.menu(btn, QUICK.filter(function (q) { return allows(q.v); }).map(function (q) { return { t: q.t, ico: q.ico, fn: function () { if (q.now) window[q.fn[0]](); else openAfter(q.v, q.fn); } }; }),
       { side: !phone() && app().classList.contains('hl-min') });
   };
 

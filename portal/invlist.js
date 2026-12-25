@@ -67,6 +67,7 @@
       + '<div class="bpx-sub">' + esc(v.contact || 'Customer') + ' · ' + esc(v.name || 'Invoice') + '</div>'
       + '<div class="ivl-sum"><div><small>Total</small><b>' + money(v.total) + '</b></div><div><small>Paid</small><b>' + money(v.paid) + '</b></div><div><small>Status</small><b class="ivl-st ' + s[1] + '">' + esc(s[0]) + '</b></div></div>'
       + (v.viewedAt && o ? '<div class="bpx-sub" style="margin:-4px 0 10px">Opened ' + esc(new Date(v.viewedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</div>' : '')
+      + (o && window.bpTakePay ? row('qr_code_2', 'Take payment now', 'They scan a code on your screen', 'bpTakePay({inv:{id:\'' + esc(id) + '\'}})') : '')
       + row('ios_share', 'Share the invoice', 'Text, email, QR code or team chat', 'bpInvLink(\'' + esc(id) + '\')')
       + (o ? row('notifications', 'Send a reminder', v.email ? 'Emails ' + esc(v.email) + ' the link again' : 'Gives you the link to send', 'bpInvRemind(\'' + esc(id) + '\')') : '')
       + (o ? row('payments', 'Mark paid', 'Cash, check or bank transfer', 'bpInvPaid(\'' + esc(id) + '\')') : '')
