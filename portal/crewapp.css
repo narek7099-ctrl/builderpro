@@ -582,3 +582,5 @@
 #bpx#bpx#bpx .cid-badge-wrap .ca-badge { margin: 0 !important; max-width: none !important }
 #bpx#bpx#bpx .cid-close { align-self: center; min-width: 140px }
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .cid-close { background: #FFFFFF !important; color: #1F2125 !important; border: 0 !important; box-shadow: 0 4px 14px rgba(31,33,37,.2) !important }
+@al #bpxViewArea .ch6 > .ch6-hours { padding: 14px 16px !important }
+@al #bpxViewArea .ch6 > .ch6-hours .h6-sh { padding: 0 !important }

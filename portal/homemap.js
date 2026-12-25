@@ -10,7 +10,8 @@
    which is a pop-up now (2026-12-07), not a page.
    Pins come from the points the jobs already have (job.geo, kept fresh by bpGeoFresh in app.html);
    nothing is looked up here except, with no pinned job yet, the business address once (cached).
-   Not for the crew: they see their own day.
+   Employees have it too (owner, 2026-12-25), with only the jobs they're assigned to: crew_me never sends
+   the others to their phone. A tap on a pin opens that job. Subcontractors don't.
    ================================================================== */
 (function () {
   'use strict';
@@ -22,9 +23,23 @@
      instead of a new one loading its tiles again. */
   var KEPT = {};
 
-  function crew() { try { return !!(window.bpTeamIsCrew && bpTeamIsCrew()); } catch (e) { return false; } }
+  function role() { try { return (window.BP_TEAM || {}).role; } catch (e) { return ''; } }
+  function crew() { return role() === 'crew' || role() === 'sub'; }
+  function emp() { return role() === 'crew'; }
+  /* an employee's jobs, each with its point: the one on the job, or one looked up once and kept on this phone */
+  var ASK = {};
+  function mine() {
+    var G = LS.get('bpCrewGeo') || {};
+    return ((window.bpCrewProjectsList && bpCrewProjectsList()) || []).map(function (j) {
+      var a = String(j.addr || '').trim(); if (!a || (j.geo && isFinite(j.geo.lat) && j.geo.addr === j.addr)) return j;
+      if (G[a]) { var c = {}; for (var k in j) c[k] = j[k]; c.geo = { lat: G[a].lat, lng: G[a].lng, addr: j.addr }; return c; }
+      if (!ASK[a] && window.pjGeocode && navigator.onLine !== false) { ASK[a] = 1; pjGeocode(a).then(function (g) { if (!g) return; var K = LS.get('bpCrewGeo') || {}; K[a] = { lat: g.lat, lng: g.lng }; LS.set('bpCrewGeo', K); for (var n in KEPT) if (KEPT[n] && KEPT[n]._map) pins(KEPT[n]); mount(); }); }
+      return j;
+    });
+  }
   function allowed() { try { return !window.bpTeamAllows || bpTeamAllows('activejobs'); } catch (e) { return true; } }
   function jobs() {
+    if (emp()) return mine();
     var all = []; try { all = (window.bpJobsGet && bpJobsGet()) || []; } catch (e) {}
     return all.filter(function (j) { return j && j.status === 'active'; });
   }
@@ -90,14 +105,14 @@
     };
     fit(); setTimeout(fit, 250);
     /* no pinned job yet: center on the business (looked up once, then remembered) */
-    if (!P.length) {
+    if (!P.length && !emp()) {
       var co = (window.bpSettingsGet && bpSettingsGet().company) || {}, a = String(co.address || '').trim();
       var c = LS.get('bpHmShop');
       if (c && c.a === a && isFinite(c.lat)) map.setView([c.lat, c.lng], 10, { animate: false });
       else if (a && window.pjGeocode) pjGeocode(a).then(function (g) { if (!g) return; LS.set('bpHmShop', { a: a, lat: g.lat, lng: g.lng }); if (box._map) box._map.setView([g.lat, g.lng], 10); });
     }
     /* jobs with an address but no point yet get one in the background (app.html) */
-    if (list.length > P.length && window.bpGeoFreshSoon) bpGeoFreshSoon();
+    if (!emp() && list.length > P.length && window.bpGeoFreshSoon) bpGeoFreshSoon();
   }
 
   /* A picture of the map as it was last drawn, kept on this device, so the map is there from the first moment, also
@@ -133,7 +148,13 @@
     map.on('layeradd', function (e) { var gl = e.layer && e.layer.getMaplibreMap && e.layer.getMaplibreMap(); if (!gl) return; box._gl = gl; if (box._dark) night(gl); gl.on('idle', function () { if (box._gl === gl && (!box.classList.contains('is-live') || box._ps !== key())) { box._ps = key(); settled(box); } }); });
     try { bpTileLayer(map, 'street'); } catch (e) {}
     pins(box);
-    box.addEventListener('click', function () { if (box.classList.contains('aj')) { if (window.bpRoutesOpen) bpRoutesOpen(); } else toJobs(); });
+    box.addEventListener('click', function (e) {
+      if (emp()) {   /* the pin under the finger opens its job; anywhere else, all of them */
+        var at = map.mouseEventToContainerPoint(e), hit = null, far = 34;
+        pts(jobs()).forEach(function (p) { var d = map.latLngToContainerPoint([p.lat, p.lng]).distanceTo(at); if (d < far) { far = d; hit = p; } });
+        if (hit && window.bpCrewOpen) bpCrewOpen(hit.id); else bpNav('crewprojects'); return;
+      }
+      if (box.classList.contains('aj')) { if (window.bpRoutesOpen) bpRoutesOpen(); } else toJobs(); });
   }
   /* the kept map, back on the page: same tiles, only the pins catch up */
   function back(box) {
@@ -164,8 +185,13 @@
   }
 
   function mount() {
-    if (crew() || !allowed()) return;
     var area = document.getElementById('bpxViewArea'); if (!area) return;
+    if (emp()) {
+      var at = area.querySelector('.ch6 > .h6-week') || area.querySelector('.chm > .chm-hero');
+      if (at && !area.querySelector('.bp-hmap') && pts(jobs()).length) place(get(at.classList.contains('h6-week') ? 'ph' : 'dk'), at);
+      return;
+    }
+    if (crew() || !allowed()) return;
     /* Active jobs: the map above the list; a tap opens Driving routes (app.html bpRoutesOpen) */
     var aj = document.getElementById('pjkMapHost');
     if (aj && !aj.firstChild) return place(get('aj'), aj, true);

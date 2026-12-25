@@ -337,7 +337,7 @@
               }).join('') : '')
           + '</div></div>'
         + '<div class="ck-side">' + sumHtml()
-          + '<div class="chm-tiles">' + tile('crewprojects', 'construction', 'Projects', plural(jobs.length, 'active job', 'active jobs'))
+          + '<div class="chm-tiles">' + tile('crewclock', 'qr_code_2', 'Take payment', 'They scan and pay').replace(/onclick="[^"]*"/, 'onclick="bpTakePay()"') + tile('crewprojects', 'construction', 'Projects', plural(jobs.length, 'active job', 'active jobs'))
             + tile('crewmsgs', 'chat', 'Messages', 'Office and crew') + tile('crewhome', 'groups', 'My crew', me.crew ? esc(me.crew.name) : 'Who you work with')
             + tile('crewid', 'badge', 'My ID', 'Photo and about me') + '</div></div></div></div>';
       AV.fill(area());
@@ -380,7 +380,8 @@
         : '<button type="button" class="ck-btn ch6-go" onclick="' + (H.today.length === 1 ? 'bpCrewQuickIn(\'' + esc(H.today[0].id) + '\')' : 'bpNav(\'crewclock\')') + '"><span class="ms">login</span><span>Clock in</span></button>')
       + '</section>';
     var act = function (v, ic, t, pri) { return '<button type="button" class="h6-act' + (pri ? ' pri' : '') + '" onclick="bpNav(\'' + v + '\')"><span class="h6-ai"><span class="ms">' + ic + '</span></span><span>' + t + '</span></button>'; };
-    var acts = '<section class="h6-acts">' + act('crewclock', 'schedule', 'Time clock', 1) + act('crewhome', 'groups', 'My crew') + act('assets', 'construction', 'Equipment') + act('crewid', 'badge', 'My ID') + '</section>';
+    /* Take payment (portal/takepay.js), owner 2026-12-25; My ID is under Me */
+    var acts = '<section class="h6-acts">' + act('crewclock', 'qr_code_2', 'Take payment', 1).replace(/onclick="[^"]*"/, 'onclick="bpTakePay()"') + act('crewclock', 'schedule', 'Time clock') + act('crewhome', 'groups', 'My crew') + act('assets', 'construction', 'Equipment') + '</section>';
     var hours = '<section class="ch6-hours"><div class="h6-sh"><b>Your hours</b><button type="button" onclick="bpNav(\'crewclock\')">Time clock</button></div>'
       + '<div class="ch6-hrow"><div><small>Today</small><b id="ck-day">—</b></div><div><small>This week</small><b id="ck-week">—</b></div><div><small>Shifts</small><b id="ck-n">—</b></div></div></section>';
     var row = function (j) {
@@ -799,7 +800,8 @@
         + (upcoming ? '<div class="pjs-stat wide"><small>Next work day</small><b>' + dayLbl(upcoming) + (slotLbl(j, upcoming) ? ' · ' + slotLbl(j, upcoming) : '') + '</b></div>' : '')
         + (pr && pr.finish ? '<div class="pjs-stat wide"><small>Finish</small><b>' + pretty(pr.finish) + '</b></div>' : '') + '</div>'
       + '<div class="pjs-acts">' + act('tel:' + ph, 'call', 'Call', !ph) + act('sms:' + ph, 'sms', 'Text', !ph)
-        + act('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addr), 'directions', 'Directions', !addr, true) + '</div></div></header>';
+        + act('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addr), 'directions', 'Directions', !addr, true)
+        + '<button type="button" class="pjs-act" onclick="bpTakePay({job:\'' + esc(j.id) + '\'})"><span class="ms">qr_code_2</span>Get paid</button></div></div></header>';
   }
   function sec(title, body) { return '<section class="pjs-sec">' + (title ? '<div class="pjs-h">' + title + '</div>' : '') + body + '</section>'; }
   function kv(rows) { rows = rows.filter(function (r) { return r[1]; }); return rows.length ? '<dl class="cs-kv">' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' : ''; }
