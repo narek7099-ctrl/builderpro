@@ -7,7 +7,11 @@
 //        -> { ok, id, number, link, sent, reason? }
 //   { action:"list" }   -> { ok, items:[{ id, number, name, total, paid, due, status, contact, createdAt, dueDate, link, kind, jobId }] }
 //                          send:"none" makes the invoice and its link without emailing or texting anyone (a QR code shown in person)
-//   { op:"check", id }  -> { ok, status, paid, due, viewed }   where one invoice stands (the QR screen watches it)
+//   { op:"check", id, deep? } -> { ok, status, paid, due, viewed, paying, clearing }   where one invoice stands (the QR screen
+//                          watches it). paying: the customer is on Stripe's page; clearing (deep): a bank payment is on its way
+//   key on create: the same key again gives the same invoice (a retry after a dropped connection)
+// Signed in as an employee (role crew, 2026-12-25): create with a jobId they're assigned to, check and void what they made,
+//   and status. Names, phone and email come from the job, never from the request. Nothing is sent to anyone.
 //   { op:"resend", id }                      -> { ok, sent, reason? }   the same link again (a reminder)
 //   { op:"void", id }                        -> { ok }
 //   { op:"mark_paid", id, amount?, method? } -> { ok }   cash, check or Zelle the contractor took in person
@@ -52,7 +56,7 @@ const link = (token: string) => `${SITE}#inv=${token}`;
 const now = () => new Date().toISOString();
 
 /* ---------- who is asking ---------- */
-async function caller(req: Request): Promise<{ owner: string; uid: string } | null> {
+async function caller(req: Request): Promise<{ owner: string; uid: string; role: string; jwt: string; name: string } | null> {
   const jwt = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
   if (!jwt || jwt.split(".").length !== 3) return null;
   let uid = "";
@@ -61,9 +65,9 @@ async function caller(req: Request): Promise<{ owner: string; uid: string } | nu
     uid = r.ok ? String((await r.json())?.id ?? "") : "";
   } catch { /* below */ }
   if (!UUID.test(uid)) return null;
-  const tm = await one(`team_members?member=eq.${uid}&accepted_at=not.is.null&select=owner,role&limit=1`);
-  if (tm && tm.role !== "office") return null;   // crew and subs don't bill customers
-  return { owner: String(tm?.owner ?? uid), uid };
+  const tm = await one(`team_members?member=eq.${uid}&accepted_at=not.is.null&select=owner,role,name&limit=1`);
+  if (tm && tm.role !== "office" && tm.role !== "crew") return null;   // subs don't bill customers
+  return { owner: String(tm?.owner ?? uid), uid, role: tm ? String(tm.role) : "owner", jwt, name: clean(tm?.name, 80) };
 }
 const hits = new Map<string, { n: number; at: number }>();
 function allow(key: string, max: number, windowMs = 3600_000): boolean {
@@ -176,6 +180,11 @@ async function create(b: Row, who: { owner: string; uid: string }) {
   const dueDate = new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
   const token = [...crypto.getRandomValues(new Uint8Array(20))].map((x) => x.toString(16).padStart(2, "0")).join("");
   let saved: Row | null = null;
+  const key = /^[a-f0-9]{16,64}$/.test(String(b.key ?? "")) ? String(b.key) : "";
+  if (key) {
+    const had = await one(`invoices?owner=eq.${who.owner}&audit=cs.${encodeURIComponent(JSON.stringify([{ key, by: who.uid }]))}&status=neq.void&select=id,number,token,total&limit=1`);
+    if (had && Math.abs(Number(had.total) - total) < 0.005) return json({ ok: true, id: had.id, number: had.number, link: link(had.token), sent: false, reason: "shown_in_person" });
+  }
   for (let attempt = 0; attempt < 4 && !saved; attempt++) {
     const last = await one(`invoices?owner=eq.${who.owner}&select=number&order=number.desc&limit=1`);
     const number = Math.max(1000, Number(last?.number ?? 1000)) + 1 + attempt;
@@ -183,7 +192,7 @@ async function create(b: Row, who: { owner: string; uid: string }) {
       owner: who.owner, number, job_id: clean(b.jobId, 80) || null, contact_id: clean(b.contactId, 80) || null, title, kind, items, subtotal, discount, total,
       status: "sent", due_date: dueDate, note: clean(b.description, 1000), customer: clean(b.contactName, 120), email: clean(b.email, 160).toLowerCase(), phone: clean(b.phone, 30),
       via, token, sent_at: now(), estimate_id: UUID.test(String(b.estimateId ?? "")) ? b.estimateId : null,
-      audit: [{ at: now(), event: "created", by: who.uid }],
+      audit: [{ at: now(), event: "created", by: who.uid, ...(key ? { key } : {}) }],
     }) });
     if (r.ok) saved = (await r.json())?.[0] ?? null;
     else if (r.status !== 409) return json({ ok: false, error: "Couldn't save the invoice. Try again." }, 500);
@@ -212,10 +221,72 @@ async function mine(id: unknown, owner: string): Promise<Row | null> {
   if (!UUID.test(String(id ?? ""))) return null;
   return await one(`invoices?id=eq.${id}&owner=eq.${owner}&select=*&limit=1`);
 }
-async function check(b: Row, who: { owner: string }) {
-  const inv = await mine(b.id, who.owner); if (!inv) return json({ ok: false, error: "Invoice not found." }, 404);
-  return json({ ok: true, status: inv.status, paid: Number(inv.paid), due: r2(Number(inv.total) - Number(inv.paid)), viewed: !!inv.viewed_at });
+/* an employee's payment: on a job they're assigned to (crew_me, asked as them, only has those), as that customer */
+async function crewCreate(b: Row, who: { owner: string; uid: string; jwt: string; name: string }) {
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/crew_me`, { method: "POST", headers: { apikey: SB_SERVICE, Authorization: `Bearer ${who.jwt}`, "Content-Type": "application/json" }, body: "{}" }).catch(() => null);
+  const me = r && r.ok ? await r.json().catch(() => null) : null;
+  if (!me) return json({ ok: false, error: "Couldn't check your jobs. Try again." }, 502);
+  const j = (Array.isArray(me.projects) ? me.projects as Row[] : []).find((x) => String(x?.id ?? "") === String(b.jobId ?? "") && b.jobId);
+  if (!j) return json({ ok: false, error: "You're not on that job. Ask your boss to add you." }, 403);
+  const n = r2(Number(b.amount)), t = clean(b.title, 140) || "Payment";
+  if (!(n >= 0.5) || n > 999_999) return json({ ok: false, error: "Enter an amount from $0.50 to $999,999." });
+  const res = await create({ send: "none", key: b.key, jobId: j.id, contactName: j.name || "Customer", phone: j.phone, email: j.email, title: t, amount: n, items: [{ name: t, qty: 1, amount: n }], dueDays: 0, kind: "progress" }, who);
+  const d = await res.clone().json().catch(() => ({}));
+  if (d?.ok) {
+    /* the employee never sees what the job is worth, so the office hears when it's more than is left */
+    const f = await one(`portal_finance?owner=eq.${who.owner}&select=jobs&limit=1`), full = (Array.isArray(f?.jobs) ? f!.jobs as Row[] : []).find((x) => String(x?.id ?? "") === String(j.id));
+    const left = r2(Number(full?.estimate ?? 0) - Number(full?.collected ?? 0)), over = Number(full?.estimate ?? 0) > 0 && n > left + 0.004;
+    await notify(who.owner, `${me.employee?.name || who.name || "An employee"} is taking a ${money(n)} payment`, `${j.name || "Customer"} · ${t}${over ? `. That's more than the ${money(Math.max(0, left))} left on this job.` : ""}`, "crew-pay-" + d.id, over ? "high" : "normal");
+  }
+  return res;
 }
+
+/* ---------- Stripe pages opened for an invoice ----------
+   Each one is written on the invoice (audit "checkout"). Before another is opened, or the invoice is cancelled or marked
+   paid by hand, the ones still open are closed, so nobody can pay twice or pay something that was cancelled.
+     clear    nothing open, nothing on its way
+     going    a payment went through or is clearing right now
+     unknown  Stripe couldn't be asked */
+const pages = (inv: Row): string[] => (Array.isArray(inv.audit) ? inv.audit as Row[] : []).filter((a) => a?.event === "checkout" && /^cs_[A-Za-z0-9_]+$/.test(String(a.session ?? ""))).map((a) => String(a.session));
+async function pageState(id: string, account: string, close: boolean): Promise<"clear" | "open" | "going" | "unknown"> {
+  const h = { Authorization: `Bearer ${SK}`, "Stripe-Account": account }, u = `https://api.stripe.com/v1/checkout/sessions/${id}`;
+  try {
+    if (close) { const x = await fetch(u + "/expire", { method: "POST", headers: h, signal: AbortSignal.timeout(8000) }); if (x.ok) return "clear"; }
+    const r = await fetch(u + "?expand[]=payment_intent", { headers: h, signal: AbortSignal.timeout(8000) });
+    if (r.status === 404 || r.status === 403 || r.status === 401) return "clear";   // a Stripe account that isn't connected any more
+    if (!r.ok) return "unknown";
+    const s = await r.json();
+    if (s.status === "expired") return "clear";
+    if (s.status === "open") return close ? "unknown" : "open";
+    return s.payment_status === "paid" || ["processing", "succeeded"].includes(String(s.payment_intent?.status ?? "")) ? "going" : "clear";
+  } catch { return "unknown"; }
+}
+async function closePages(inv: Row): Promise<"clear" | "going" | "unknown"> {
+  const ids = pages(inv).slice(-6); if (!ids.length || !SK) return "clear";
+  const st = await stripeRow(inv.owner); if (!st?.account_id) return "clear";
+  const got = await Promise.all(ids.map((id) => pageState(id, st.account_id, true)));
+  /* one that is already counted on the invoice isn't "going" any more */
+  const counted = (inv.audit as Row[]).filter((a) => a?.event === "paid_card").length;
+  if (got.filter((x) => x === "going").length > counted) return "going";
+  return got.includes("unknown") ? "unknown" : "clear";
+}
+const GOING = "A payment for this is already going through. Don't take it again.";
+async function check(b: Row, who: { owner: string; uid: string; role?: string }) {
+  const inv = await mine(b.id, who.owner); if (!inv || !theirs(inv, who)) return json({ ok: false, error: "Invoice not found." }, 404);
+  const open = inv.status !== "paid" && inv.status !== "void" ? pages(inv) : [];
+  let clearing = false;
+  if (b.deep && open.length && SK && allow("deep:" + inv.id, 400)) {
+    const st = await stripeRow(inv.owner);
+    if (st?.account_id) clearing = await byBank(open[open.length - 1], st.account_id);
+  }
+  return json({ ok: true, status: inv.status, paid: Number(inv.paid), due: r2(Number(inv.total) - Number(inv.paid)), viewed: !!inv.viewed_at, paying: open.length > 0, clearing });
+}
+/* finished on Stripe's page but not paid: a bank payment that is clearing (one that bounced isn't) */
+async function byBank(id: string, account: string): Promise<boolean> {
+  try { const r = await fetch(`https://api.stripe.com/v1/checkout/sessions/${id}?expand[]=payment_intent`, { headers: { Authorization: `Bearer ${SK}`, "Stripe-Account": account }, signal: AbortSignal.timeout(8000) }); const s = r.ok ? await r.json() : null; return s?.status === "complete" && s?.payment_status === "unpaid" && s?.payment_intent?.status === "processing"; } catch { return false; }
+}
+/* an employee only sees and cancels what they made themselves */
+const theirs = (inv: Row, who: { uid: string; role?: string }) => who.role !== "crew" || (Array.isArray(inv.audit) && inv.audit[0]?.event === "created" && inv.audit[0]?.by === who.uid);
 async function resend(b: Row, who: { owner: string; uid: string }) {
   const inv = await mine(b.id, who.owner); if (!inv) return json({ ok: false, error: "Invoice not found." }, 404);
   if (inv.status === "paid" || inv.status === "void") return json({ ok: false, error: inv.status === "paid" ? "That invoice is already paid." : "That invoice was voided." });
@@ -224,9 +295,11 @@ async function resend(b: Row, who: { owner: string; uid: string }) {
   await rest(`invoices?id=eq.${inv.id}`, { method: "PATCH", body: JSON.stringify({ reminded_at: now(), updated_at: now(), audit: [...inv.audit, { at: now(), event: d.sent ? "reminded" : "remind_failed", reason: d.reason ?? "", by: who.uid }] }) });
   return json({ ok: true, sent: d.sent, reason: d.reason ?? "", link: link(inv.token) });
 }
-async function voidIt(b: Row, who: { owner: string; uid: string }) {
-  const inv = await mine(b.id, who.owner); if (!inv) return json({ ok: false, error: "Invoice not found." }, 404);
+async function voidIt(b: Row, who: { owner: string; uid: string; role?: string }) {
+  const inv = await mine(b.id, who.owner); if (!inv || !theirs(inv, who)) return json({ ok: false, error: "Invoice not found." }, 404);
   if (Number(inv.paid) > 0) return json({ ok: false, error: "Part of this invoice is paid, so it can't be voided. Mark the rest paid or refund in Stripe." });
+  const pg = await closePages(inv);
+  if (pg !== "clear") return json({ ok: false, error: pg === "going" ? "They just paid, so it can't be cancelled." : "Couldn't cancel it just now. Try again in a moment." });
   await rest(`invoices?id=eq.${inv.id}`, { method: "PATCH", body: JSON.stringify({ status: "void", updated_at: now(), audit: [...inv.audit, { at: now(), event: "voided", by: who.uid }] }) });
   return json({ ok: true });
 }
@@ -236,6 +309,8 @@ async function markPaid(b: Row, who: { owner: string; uid: string }) {
   const open = r2(Number(inv.total) - Number(inv.paid));
   const amt = b.amount == null || b.amount === "" ? open : r2(Number(String(b.amount).replace(/[$,\s]/g, "")));
   if (!(amt > 0) || amt > open + 0.001) return json({ ok: false, error: `Enter an amount up to ${money(open)}.` });
+  const pg = await closePages(inv);
+  if (pg !== "clear") return json({ ok: false, error: pg === "going" ? GOING : "Couldn't reach Stripe to check for a card payment. Try again in a moment." });
   const paid = r2(Number(inv.paid) + amt), full = paid >= Number(inv.total) - 0.001;
   await rest(`invoices?id=eq.${inv.id}`, { method: "PATCH", body: JSON.stringify({ paid, status: full ? "paid" : "partial", paid_at: full ? now() : inv.paid_at, updated_at: now(),
     audit: [...inv.audit, { at: now(), event: "marked_paid", amount: amt, method: clean(b.method, 30) || "other", by: who.uid }] }) });
@@ -262,14 +337,14 @@ async function get(b: Row, ip: string) {
 /* Card, or straight from the customer's bank (2026-12-08): Stripe's US bank payments let the customer
    log in to any US bank (0.8%, capped at $5, on the contractor's own Stripe). If the contractor's Stripe
    can't take bank payments yet, the page opens with whatever it can take (cards). */
-async function bankOrCard(body: Record<string, string>, account: string): Promise<Record<string, any> | null> {
-  const go = async (b: Record<string, string>) => {
+async function bankOrCard(body: Record<string, string>, account: string, idem: string): Promise<Record<string, any> | null> {
+  const go = async (b: Record<string, string>, k: string) => {
     const r = await fetch("https://api.stripe.com/v1/checkout/sessions", { method: "POST",
-      headers: { Authorization: `Bearer ${SK}`, "Content-Type": "application/x-www-form-urlencoded", "Stripe-Account": account }, body: new URLSearchParams(b).toString() });
+      headers: { Authorization: `Bearer ${SK}`, "Content-Type": "application/x-www-form-urlencoded", "Stripe-Account": account, "Idempotency-Key": `${idem}-${k}` }, body: new URLSearchParams(b).toString() });
     const o = await r.json().catch(() => ({}));
     return r.ok && o?.url ? o : null;
   };
-  return (await go({ ...body, "payment_method_types[0]": "card", "payment_method_types[1]": "us_bank_account" })) ?? (await go(body));
+  return (await go({ ...body, "payment_method_types[0]": "card", "payment_method_types[1]": "us_bank_account" }, "b")) ?? (await go(body, "c"));
 }
 async function pay(b: Row, ip: string) {
   if (!allow("pay:" + ip, 20)) return json({ ok: false, error: "Too many attempts. Try again in a few minutes." }, 429);
@@ -281,6 +356,8 @@ async function pay(b: Row, ip: string) {
   const st = await stripeRow(inv.owner);
   if (!SK || !st?.account_id || !st?.charges_enabled) return json({ ok: false, error: "Online payment isn't set up for this contractor yet. Contact them to pay another way." });
   if (due < 0.5) return json({ ok: false, error: "The amount left is too small to pay online. Contact your contractor." });
+  const pg = await closePages(inv);
+  if (pg !== "clear") return json({ ok: false, error: pg === "going" ? "Your payment is already going through. Give it a minute, then reload this page." : "Payment couldn't start. Try again in a minute." });
   const label = `Invoice #${inv.number}${inv.title ? " · " + inv.title : ""}`.slice(0, 250);
   const md: Record<string, string> = { bp_owner: inv.owner, bp_inv: inv.id, bp_invoice: String(inv.number), bp_job: String(inv.job_id ?? "").slice(0, 80) };
   const body: Record<string, string> = {
@@ -293,8 +370,14 @@ async function pay(b: Row, ip: string) {
   Object.entries(md).forEach(([k, x]) => { body[`metadata[${k}]`] = x; body[`payment_intent_data[metadata][${k}]`] = x; });
   if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(inv.email || "")) body.customer_email = inv.email;
   body["payment_intent_data[description]"] = `${label}${inv.customer ? " — " + inv.customer : ""}`.slice(0, 200);
-  const out = await bankOrCard(body, st.account_id);
+  /* two taps at once get the same page */
+  const out = await bankOrCard(body, st.account_id, `inv-${inv.id}-${pages(inv).length}-${Math.round(due * 100)}`);
   if (!out?.url) return json({ ok: false, error: "Payment couldn't start. Try again in a minute." });
+  /* written down before the customer gets the page; if it was cancelled or paid meanwhile, the page is closed again */
+  const nowInv = await byToken(b.token);
+  const kept = nowInv && nowInv.status !== "void" && nowInv.status !== "paid"
+    && (pages(nowInv).includes(out.id) || (await rest(`invoices?id=eq.${inv.id}`, { method: "PATCH", body: JSON.stringify({ audit: [...nowInv.audit, { at: now(), event: "checkout", session: out.id }] }) }).catch(() => null))?.ok);
+  if (!kept) { await pageState(out.id, st.account_id, true); return json({ ok: false, error: "Payment couldn't start. Reload the page and try again." }); }
   return json({ ok: true, url: out.url, amount: money(due) });
 }
 
@@ -310,6 +393,13 @@ Deno.serve(async (req) => {
     if (req.headers.get("x-bp-internal") === SB_SERVICE && SB_SERVICE && UUID.test(String(b.owner ?? "")) && b.action === "create") return await create(b, { owner: String(b.owner), uid: "system" });
     const who = await caller(req);
     if (!who) return json({ ok: false, error: "Sign in to manage invoices." }, 401);
+    if (who.role === "crew") {   // employees: take a payment on their own jobs, nothing else
+      if (b.action === "create" || b.op === "create") return await crewCreate(b, who);
+      if (b.op === "check") return await check(b, who);
+      if (b.op === "void") return await voidIt(b, who);
+      if (b.op === "status") { const st = await stripeRow(who.owner); return json({ ok: true, stripe: !!(SK && st?.account_id && st?.charges_enabled) }); }
+      return json({ ok: false, error: "Sign in to manage invoices." }, 401);
+    }
     if (b.action === "create" || b.op === "create") return await create(b, who);
     if (b.action === "list" || b.op === "list") return await list(who);
     if (b.op === "check") return await check(b, who);

@@ -19,8 +19,29 @@
 @uf#bpx .tp .tp-top { text-align: center; padding: 6px 40px 0 }
 @uf#bpx .tp .tp-top span { display: block; margin-top: 2px; font-size: 15px; color: #5B6472 }
 @uf#bpx .tp .tp-big { display: block; font-size: 40px !important; font-weight: 650 !important; line-height: 1.15 !important; letter-spacing: -.03em !important; font-variant-numeric: tabular-nums; color: #1F2125 }
+@uf#bpx .tp .tp-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 4px 0 18px }
+@uf#bpx .tp .tp-steps i { height: 4px; border-radius: 4px; background: #E3E8EE }
+@uf#bpx .tp .tp-steps i.on { background: #16C79A }
+@uf#bpx .tp .tp-mid { margin: 4px 0 14px !important; text-align: center }
+@uf#bpx .tp .tp-list { margin: 0 0 14px !important; padding: 2px 16px !important; border-radius: 16px; background: #F6F8FB }
+@uf#bpx .tp .tp-list div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0 }
+@uf#bpx .tp .tp-list div + div { border-top: 1px solid #E6EAF0 }
+@uf#bpx .tp .tp-list dt { flex: none; margin: 0; font-size: 15px; font-weight: 400; color: #5B6472 }
+@uf#bpx .tp .tp-list dd { margin: 0; text-align: right; font-size: 15px; font-weight: 600; color: #1F2125; overflow-wrap: anywhere }
+@uf#bpx .tp .tp-warn { display: flex; gap: 12px; padding: 14px 16px; border-radius: 16px; background: #FFF4DF; color: #7A5200 }
+@uf#bpx .tp .tp-warn .ms { flex: none; font-size: 24px !important; color: inherit !important }
+@uf#bpx .tp .tp-warn > div { flex: 1; min-width: 0 }
+@uf#bpx .tp .tp-warn b { display: block; font-size: 15px; font-weight: 600; line-height: 1.4 }
+@uf#bpx .tp .tp-warn label { display: block; margin: 8px 0 6px; font-size: 14px }
+@uf#bpx .tp #tp-again { box-sizing: border-box !important; width: 100% !important; min-height: 48px !important; margin: 0 !important; padding: 0 14px !important; border-radius: 12px !important; background: #FFFFFF !important; font-size: 18px !important; font-weight: 600 !important; color: #1F2125 !important }
+@uf#bpx .tp .tp-turn { display: flex !important; align-items: center; justify-content: center; gap: 8px; width: fit-content; margin: 0 auto !important; padding: 8px 16px !important; border-radius: 999px; background: #D5F4E9; font-size: 15px !important; font-weight: 600 !important; color: #075E46 !important }
+@uf#bpx .tp .tp-turn .ms { font-size: 20px !important; color: inherit !important }
+@uf#bpx .tp .tp-ask { padding: 34px 0 26px; text-align: center }
+@uf#bpx .tp .tp-ask span { display: block; font-size: 18px; line-height: 1.45; color: #5B6472 }
+@uf#bpx .tp .tp-ask .tp-big { margin: 6px 0; font-size: 56px !important }
+@uf#bpx .tp .tp-hint { margin: 2px 0 0 !important; text-align: center; font-size: 14px !important; color: #5B6472 !important }
 /* always dark on white, in dark mode too, or cameras can't read it */
-@uf#bpx .tp .tp-qr { box-sizing: border-box; width: min(100%, 300px, 44vh); aspect-ratio: 1; margin: 14px auto 12px; padding: 14px; border: 1px solid #E6EAF0; border-radius: 20px; background: #FFFFFF !important; color: #1F2125 }
+@uf#bpx .tp .tp-qr { box-sizing: border-box; width: min(100%, 300px, 44vh); aspect-ratio: 1; margin: 12px auto 10px; padding: 14px; border: 1px solid #E6EAF0; border-radius: 20px; background: #FFFFFF !important; color: #1F2125 }
 @uf#bpx .tp .tp-qr canvas { display: block !important; width: 100% !important; height: 100% !important; image-rendering: pixelated }
 @uf#bpx .tp .tp-say { margin: 0 !important; text-align: center; font-size: 17px !important; font-weight: 600 !important; color: #1F2125 !important }
 @uf#bpx .tp .tp-st { display: flex !important; align-items: center; justify-content: center; gap: 8px; width: fit-content; margin: 10px auto 16px !important; padding: 8px 14px !important; border-radius: 999px; background: #EEF1F6; font-size: 14px !important; font-weight: 600 !important; color: #5B6472 !important }
@@ -46,3 +67,11 @@
 @uf#bpx#bpx.bpx-dark .tp .tp-st:not(.on, .off) { background: #2A2D33; color: #C3CAD5 !important }
 @uf#bpx#bpx.bpx-dark .tp :is(.tp-chip, .tp-st.on, .tp-ic) { background: #153F34 !important; color: #8FDCC5 !important }
 @uf#bpx#bpx.bpx-dark .tp .tp-err { color: #F0C878 !important }
+@uf#bpx#bpx.bpx-dark .tp .tp-steps i:not(.on) { background: #34383E }
+@uf#bpx#bpx.bpx-dark .tp .tp-list { background: #17191D }
+@uf#bpx#bpx.bpx-dark .tp .tp-list div + div { border-color: #2A2D33 }
+@uf#bpx#bpx.bpx-dark .tp :is(.tp-list dt, .tp-ask span, .tp-hint) { color: #A6AEBB !important }
+@uf#bpx#bpx.bpx-dark .tp .tp-list dd { color: #E8ECF3 }
+@uf#bpx#bpx.bpx-dark .tp .tp-turn { background: #153F34; color: #8FDCC5 !important }
+@uf#bpx#bpx.bpx-dark .tp .tp-warn { background: #3A3120; color: #F0C878 }
+@uf#bpx#bpx.bpx-dark .tp #tp-again { background: #17191D !important; color: #E8ECF3 !important }
