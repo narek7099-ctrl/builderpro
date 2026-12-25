@@ -797,14 +797,15 @@
     [].forEach.call(area.querySelectorAll('.bpx-stats,.pjk-stats,.rcp-stats'), function (g) {
       var vs = g.querySelectorAll('.bpx-stat .val,.bpx-stat>b,.pjk-stat>b,.rcp-stat>b'); if (!vs.length) return;
       var all = true; for (var i = 0; i < vs.length; i++) if (!Z.test((vs[i].textContent || '').replace(/\s+/g, ''))) { all = false; break; }
-      g.classList.toggle('bp-zstats', all);
+      if (!all) g._nz = 1;   /* real numbers, even while they count up from 0: folding the row then moved the whole page (2026-12-25) */
+      g.classList.toggle('bp-zstats', all && !g._nz); g._zs = 1;
     });
   }
   var q = 0;
   function watch() {
     var area = document.getElementById('bpxViewArea'); if (!area || !window.MutationObserver) return;
     pass(area);
-    new MutationObserver(function () { if (!q) q = requestAnimationFrame(function () { q = 0; pass(area); }); }).observe(area, { childList: true, subtree: true, characterData: true });
+    new MutationObserver(function () { var g = area.querySelector('.bpx-stats,.pjk-stats,.rcp-stats'); if (g && !g._zs) pass(area); if (g && !q) q = requestAnimationFrame(function () { q = 0; pass(area); }); }).observe(area, { childList: true, subtree: true, characterData: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
 })();

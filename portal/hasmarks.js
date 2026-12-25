@@ -12,7 +12,7 @@
     var open = c && c.contains('open'), app = x && x.querySelector('.bpx-app');
     set(H, [open && 'open', app && 'app'].filter(Boolean).join(' '));
     set(B, [open && 'open', open && c.contains('bp-m') && 'phone', c && c.contains('bpx-dark') && 'dark', app && 'app', ($('bpx-modal') || $('bpx-mc')) && 'modal', B.getElementsByClassName('bpe').length && 'bpe', B.querySelector('.bpx-modal.pjs') && 'pjs'].filter(Boolean).join(' '));
-    set(a, [q('.bpx-csearch') && 'search', q('.pjk-bar') && 'pjk', q('.eq-empty:not(.sm)') && 'eqempty', q('.ca-empty') && 'caempty'].filter(Boolean).join(' '));
+    set(a, [q('.bpx-csearch') && 'search', q('.pjk-bar') && 'pjk', q('#pjkMapHost') && 'jmap', q('.eq-empty:not(.sm)') && 'eqempty', q('.ca-empty') && 'caempty'].filter(Boolean).join(' '));
     set(x, [q(':scope > .db4') && 'dash', q('.st-body .st-back') && 'stback'].filter(Boolean).join(' '));
   }
   /* the card being typed in: it doesn't lift under the mouse */

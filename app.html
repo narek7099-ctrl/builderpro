@@ -141,9 +141,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261225-20261225e">
-<link rel="stylesheet" href="site/present.css?v=20261225-20261225e">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261225e"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261225-20261225f">
+<link rel="stylesheet" href="site/present.css?v=20261225-20261225f">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261225f"}}</script>
 
 
 <style id="bpi-icons">
@@ -7385,6 +7385,7 @@ function bpActiveJobs(){
       +'<button class="bpx-jt'+(_bpJobTab==='done'?' on':'')+'" onclick="bpJobTab(\'done\')">Completed · '+done.length+'</button>'
       +'</div>'
       +'<div style="display:flex;gap:8px;flex-wrap:wrap">'+bpCsvBtn('bpCsvProjects()')+'<button class="bpx-addbtn" onclick="bpAddJobOpen()">+ Add job</button></div></div>'
+    +'<div id="pjkMapHost"></div>'   /* the same map on both tabs, so it never comes and goes (2026-12-25) */
     +'<div class="bpx-cwrap"><table class="bpx-ctable"><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div>'+pgNav;
 }
 /* ---------- Active projects as cards ----------
@@ -7409,15 +7410,16 @@ function bpPjCardsView(active,done){
       +'<div style="display:flex;gap:8px;flex-wrap:wrap">'+bpCsvBtn('bpCsvProjects()')+'<button class="bpx-addbtn" onclick="bpAddJobOpen()">+ Add job</button></div></div>'
     +''
     +bpPjApproved()
+    /* 2026-12-07 (owner): the jobs map sits here, no frame (portal/homemap.js fills #pjkMapHost);
+       a tap on it opens Driving routes as a pop-up (bpRoutesOpen) It comes first, so it stays in one
+       place on both tabs and nothing above it can push it (2026-12-25) */
+    +'<div id="pjkMapHost"></div>'
     +'<div class="pjk-stats">'
       +stat('Active projects',active.length,late?late+' behind schedule':'all on schedule')
       +stat('Contract value',bpMoneyFmt(tot),'')
       +stat('Collected',bpMoneyFmt(col),tot>0?Math.round(col/tot*100)+'% of value':'','good')
       +stat('Still owed',bpMoneyFmt(due),'','owe')
     +'</div>'
-    /* 2026-12-07 (owner): the jobs map sits here, no frame (portal/homemap.js fills #pjkMapHost);
-       a tap on it opens Driving routes as a pop-up (bpRoutesOpen) */
-    +'<div id="pjkMapHost"></div>'
     +'<div class="ml-sec" style="margin-top:22px"><b>Your jobs</b></div>'
     +'<div class="pjk-bar"><div class="pjk-search"><span class="ms">search</span><input id="pjkQ" placeholder="Search customer, job or address" value="'+bpEsc(_pjQ)+'" oninput="_pjQ=this.value;_pjP=1;bpPjGrid()"></div>'
       +'<div class="pjk-chips">'+chip('all','All',active.length)+(late?chip('late','Behind',late):'')+chip('noplan','No plan',noplan)+chip('nocrew','Nobody assigned',nocrew)+'</div></div>'
@@ -15874,7 +15876,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=4b56cb8b46" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=ca25269004" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261225c"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15935,17 +15937,17 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/tools-share.js?v=20261224k"></script>
 <script src="portal/calclaunch.js?v=20261224k"></script>
 <script src="portal/corners-rt.js?v=20261225e"></script>
-<script src="portal/hasmarks.js?v=20261225e"></script>
+<script src="portal/hasmarks.js?v=20261225f"></script>
 <script src="portal/tablet.js?v=20261205a4"></script>
 <script src="portal/expchoose.js?v=20261208x1"></script>
 <script src="portal/checks.js?v=20261224k"></script>
 <script src="portal/website.js?v=20261225e"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261225-20261225e"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261225e"></script>
-<script src="site/vendor/SplitText.min.js?v=20261225-20261225e"></script>
-<script src="site/site.js?v=20261225-20261225e"></script>
-<script src="site/present.js?v=20261225-20261225e"></script>
+<script src="site/vendor/gsap.min.js?v=20261225-20261225f"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261225f"></script>
+<script src="site/vendor/SplitText.min.js?v=20261225-20261225f"></script>
+<script src="site/site.js?v=20261225-20261225f"></script>
+<script src="site/present.js?v=20261225-20261225f"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261224k"></script>
@@ -15955,8 +15957,8 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/portfolio.js?v=20261225e"></script>
 <script src="portal/prolist.js?v=20261225e"></script>
 <script src="portal/motion.js?v=20261224k"></script>
-<script src="portal/shell.js?v=20261225c"></script>
-<script src="portal/mobile.js?v=20261225e"></script>
+<script src="portal/shell.js?v=20261225f"></script>
+<script src="portal/mobile.js?v=20261225f"></script>
 <script src="portal/stpage.js?v=20261225e"></script>
 <script src="portal/onestep.js?v=20261225e"></script>
 <script src="portal/setmore.js?v=20261225d"></script>
@@ -15966,7 +15968,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/appfeel.js?v=20261209s1"></script>
 <script src="portal/appnav.js?v=20261209s1"></script>
 <script src="portal/weather.js?v=20261207w6"></script>
-<script src="portal/homemap.js?v=20261224d"></script>
+<script src="portal/homemap.js?v=20261225f"></script>
 <script src="portal/faceid.js?v=20261225c"></script>
 <script src="portal/account.js?v=20261208c1"></script>
 <script src="portal/calday.js?v=20261205al2"></script>

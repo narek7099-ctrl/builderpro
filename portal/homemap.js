@@ -100,19 +100,45 @@
     if (list.length > P.length && window.bpGeoFreshSoon) bpGeoFreshSoon();
   }
 
+  /* A picture of the map as it was last drawn, kept on this device, so the map is there from the first moment, also
+     after a restart or without a connection (owner, 2026-12-25: "make the map be there always and not appear").
+     Only for the same jobs in the same light or dark look; the live map takes its place once it is drawn. */
+  function key() { var co = (window.bpSettingsGet && bpSettingsGet().company) || {}; return sig(pts(jobs())) + '#' + String(co.address || '').trim() + (dark() ? '#d' : ''); }
+  function still(box, kind) {
+    var s = LS.get('bpHmPic:' + kind); if (!s || s.k !== key() || !/^data:image\//.test(s.u)) return;
+    var e = document.createElement('div'); e.className = 'bp-hmap-s'; e.setAttribute('aria-hidden', 'true');
+    e.style.backgroundImage = 'url(' + s.u + ')'; e.style.backgroundSize = (+s.w) + 'px ' + (+s.h) + 'px';
+    (s.p || []).forEach(function (p) { var i = document.createElement('i'); i.className = 'bp-hmap-pin'; i.style.cssText = 'left:calc(50% + ' + (+p[0]) + 'px);top:calc(50% + ' + (+p[1]) + 'px)'; i.appendChild(document.createElement('span')); e.appendChild(i); });
+    box.insertBefore(e, box.firstChild); box._still = e; box.classList.add('has-still');
+  }
+  function snap(box) {
+    var map = box._map, gl = box._gl, el = box.querySelector('.bp-hmap-m'); if (!map || !gl || !el) return;
+    gl.once('render', function () {
+      try {
+        var c = gl.getCanvas(), r = c.getBoundingClientRect(), b = el.getBoundingClientRect(); if (b.width < 50 || r.width < 50) return;
+        var f = c.width / r.width, z = Math.min(1, 900 / b.width), o = document.createElement('canvas'); o.width = Math.round(b.width * z); o.height = Math.round(b.height * z);
+        o.getContext('2d').drawImage(c, (b.left - r.left) * f, (b.top - r.top) * f, b.width * f, b.height * f, 0, 0, o.width, o.height);
+        LS.set('bpHmPic:' + box._kind, { k: key(), u: o.toDataURL('image/jpeg', .6), w: Math.round(b.width), h: Math.round(b.height), p: pts(jobs()).map(function (p) { var q = map.latLngToContainerPoint([p.lat, p.lng]); return [Math.round(q.x - b.width / 2), Math.round(q.y - b.height / 2)]; }) });
+      } catch (e) {}
+    });
+    gl.triggerRepaint();
+  }
+  /* the live map is on the page: the picture's pins go, and a new picture is taken when things settle */
+  function settled(box) { box.classList.add('is-live'); clearTimeout(box._st); box._st = setTimeout(function () { snap(box); }, 900); }
+
   function draw(box) {
     var el = box.querySelector('.bp-hmap-m'); if (!el || !window.L || box._map) return;
     var map = L.map(el, { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false, tap: false, zoomSnap: 0.25, fadeAnimation: false, zoomAnimation: false }).setView(US, 3);
     box._map = el._map = map; box._dark = dark();
+    map.on('layeradd', function (e) { var gl = e.layer && e.layer.getMaplibreMap && e.layer.getMaplibreMap(); if (!gl) return; box._gl = gl; if (box._dark) night(gl); gl.on('idle', function () { if (box._gl === gl && (!box.classList.contains('is-live') || box._ps !== key())) { box._ps = key(); settled(box); } }); });
     try { bpTileLayer(map, 'street'); } catch (e) {}
-    if (box._dark) map.on('layeradd', function (e) { var gl = e.layer && e.layer.getMaplibreMap && e.layer.getMaplibreMap(); if (gl) night(gl); });
     pins(box);
     box.addEventListener('click', function () { if (box.classList.contains('aj')) { if (window.bpRoutesOpen) bpRoutesOpen(); } else toJobs(); });
   }
   /* the kept map, back on the page: same tiles, only the pins catch up */
   function back(box) {
     var map = box._map; if (!map) return;
-    try { map.invalidateSize(false); } catch (e) {}
+    try { map.invalidateSize(false); if (box._gl) box._gl.triggerRepaint(); } catch (e) {}
     requestAnimationFrame(function () { try { map.invalidateSize(false); } catch (e) {} pins(box); });
   }
   /* reuse the kept map for this place, or make it the first time (or after a light/dark switch) */
@@ -120,18 +146,18 @@
     var b = KEPT[kind];
     if (b && b._map && b._dark !== dark()) { try { b._map.remove(); } catch (e) {} b = KEPT[kind] = null; }
     if (b && b._map) return { box: b, kept: true };
-    b = document.createElement('section'); b.className = 'bp-hmap ' + kind; b.innerHTML = html(kind === 'aj');
+    b = document.createElement('section'); b.className = 'bp-hmap ' + kind; b.innerHTML = html(kind === 'aj'); b._kind = kind; try { still(b, kind); } catch (e) {}
     KEPT[kind] = b;
     return { box: b, kept: false };
   }
 
   function place(g, after, inside) {
     var box = g.box;
-    if (inside) after.appendChild(box); else after.insertAdjacentElement('afterend', box);
+    if (inside) { after.appendChild(box); box._w = box.offsetWidth || box._w; } else after.insertAdjacentElement('afterend', box);
     if (g.kept) return back(box);
     var go = function () { if (document.contains(box)) draw(box); };
     if (window.L) return go();
-    var drop = function () { box.remove(); if (!box._map) for (var k in KEPT) if (KEPT[k] === box) KEPT[k] = null; };
+    var drop = function () { if (box._still) return; box.remove(); if (!box._map) for (var k in KEPT) if (KEPT[k] === box) KEPT[k] = null; };
     if (typeof bpEnsureLeaflet !== 'function' || navigator.onLine === false) { drop(); return; }
     bpEnsureLeaflet(go);
     setTimeout(function () { if (!window.L) drop(); }, 9000);
@@ -150,7 +176,24 @@
     var top = area.querySelector('.db4 > .dash-setup') || area.querySelector('.db4 > .db-top');   /* a new account's setup steps come first */
     if (top && !area.querySelector('.bp-hmap')) place(get('dk'), top);
   }
-  /* before the next paint, so a redrawn screen never shows without its map */
-  try { new MutationObserver(function () { if (!T) T = requestAnimationFrame(function () { T = 0; mount(); }); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  /* Jobs' map waits, already drawn, out of sight: built a moment after the app opens and put back here when the
+     page changes, so opening Jobs only has to slide it in */
+  function park() {
+    var b = KEPT.aj, x = document.getElementById('bpx'); if (!b || b.isConnected || !x) return;
+    var a = document.getElementById('bpxViewArea'), p = document.getElementById('bpMapPark');
+    if (!p) { p = document.createElement('div'); p.id = 'bpMapPark'; p.setAttribute('aria-hidden', 'true'); p.inert = true; x.appendChild(p); }
+    var w = b._w || 0; if (!w && a) { var cs = getComputedStyle(a), ph = x.classList.contains('bp-m'); w = ph ? window.innerWidth : a.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); }
+    p.style.width = Math.max(200, w) + 'px'; p.appendChild(b);
+  }
+  function warm() {
+    if (KEPT.aj || crew() || !allowed() || navigator.onLine === false || typeof bpEnsureLeaflet !== 'function' || document.getElementById('pjkMapHost')) return;
+    var g = get('aj'); park(); if (!g.box.isConnected) return;
+    var go = function () { draw(g.box); }; if (window.L) go(); else bpEnsureLeaflet(go);
+  }
+  /* light/dark switched while it waits: draw it again in the new look */
+  try { new MutationObserver(function () { var b = KEPT.aj; if (b && b._map && b._dark !== dark() && b.closest('#bpMapPark')) { try { b._map.remove(); } catch (e) {} b.remove(); KEPT.aj = null; warm(); } }).observe(document.getElementById('bpx'), { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+  var W = setInterval(function () { var x = document.getElementById('bpx'); if (!x || !x.classList.contains('open') || !document.getElementById('bpxViewArea')) return; clearInterval(W); setTimeout(function () { (window.requestIdleCallback || setTimeout)(warm, { timeout: 2500 }); }, 1500); }, 700);
+  /* before the next paint, so a redrawn screen never shows without its map; Jobs' at once, in the same moment the page is drawn */
+  try { new MutationObserver(function () { var h = document.getElementById('pjkMapHost'); if (h && !h.firstChild) mount(); else if (KEPT.aj && !KEPT.aj.isConnected) park(); if (!T) T = requestAnimationFrame(function () { T = 0; mount(); }); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
   window.bpHomeMap = { mount: mount };
 })();
