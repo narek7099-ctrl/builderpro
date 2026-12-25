@@ -1,0 +1,131 @@
+/* ==================================================================
+   One project, in the search's own frame (owner, 2026-12-25: "it doesn't feel a part of the same search
+   platform, make it more similar to the search"). Same sizes as site/market.html: the mint AI strip, the white
+   sheet with the search in the middle (.top-sh, .sq.hd), pills (.qc), 24px cards with a thin ring (.pjc) and the
+   phone tab bar (.pnav). Markup: app.html bpHpRender. Loads last.
+   ================================================================== */
+body.bp-home:has(.hs) { background: #FFFFFF !important }
+body #bpSign#bpSign#bpSign:has(.hs) { --hp-bg: #FFFFFF !important; background: #FFFFFF !important }
+body #bpSign#bpSign#bpSign .hs { display: block !important; min-height: 100vh !important; background: #FFFFFF !important; color: #15181C !important }
+body #bpSign#bpSign#bpSign .hs :is(a, button, input):focus-visible { outline: 2px solid #0B8E69 !important; outline-offset: 2px !important }
+/* the strip and the bar */
+body #bpSign#bpSign#bpSign .hs-ai { box-sizing: border-box !important; display: grid !important; place-items: center !important; height: 78px !important; margin-bottom: -28px !important; padding-bottom: 28px !important; background: linear-gradient(#C3EFE1, #B4E8D7) !important }
+body #bpSign#bpSign#bpSign .hs-ai a { display: inline-flex !important; align-items: center !important; gap: 9px !important; height: 40px !important; color: #0E3B2E !important; font-size: 15.5px !important; font-weight: 600 !important; text-decoration: none !important }
+body #bpSign#bpSign#bpSign .hs-ai .ms { font-size: 20px !important; transition: transform .2s !important }
+body #bpSign#bpSign#bpSign .hs-ai a:hover .ms:last-child { transform: translateX(3px) !important }
+body #bpSign#bpSign#bpSign .hs-top { position: sticky !important; top: 0 !important; z-index: 20 !important; padding-top: env(safe-area-inset-top) !important; border-radius: 28px 28px 0 0 !important; border-bottom: 1px solid rgba(21,24,28,.09) !important; background: #FFFFFF !important; box-shadow: 0 -10px 30px -18px rgba(5,67,49,.35) !important }
+body #bpSign#bpSign#bpSign .hs-in { display: grid !important; grid-template-columns: minmax(max-content, 1fr) minmax(0, 560px) minmax(max-content, 1fr) !important; align-items: center !important; gap: 16px !important; height: 72px !important; padding: 0 28px !important }
+body #bpSign#bpSign#bpSign .hs-brand { display: flex !important; align-items: center !important; gap: 9px !important; text-decoration: none !important; color: #1F2125 !important }
+body #bpSign#bpSign#bpSign .hs-brand b { font-size: 19px !important; font-weight: 700 !important; letter-spacing: -.03em !important }
+body #bpSign#bpSign#bpSign .hs-brand i { font-style: normal !important; color: #0B8A69 !important }
+body #bpSign#bpSign#bpSign .hs-sq { box-sizing: border-box !important; display: flex !important; align-items: center !important; height: 52px !important; margin: 0 !important; border: 1px solid rgba(21,24,28,.1) !important; border-radius: 999px !important; background: #FFFFFF !important; box-shadow: 0 4px 16px -4px rgba(21,24,28,.16) !important; transition: box-shadow .2s !important }
+body #bpSign#bpSign#bpSign .hs-sq:is(:hover, :focus-within) { box-shadow: 0 6px 20px -4px rgba(21,24,28,.22) !important }
+body #bpSign#bpSign#bpSign .hs-sq input { box-sizing: border-box !important; min-width: 0 !important; height: 44px !important; margin: 0 !important; padding: 0 8px 0 24px !important; border: 0 !important; border-radius: 99px !important; outline: 0 !important; background: transparent !important; box-shadow: none !important; font: inherit !important; font-size: 15.5px !important; font-weight: 550 !important; color: #1F2125 !important }
+body #bpSign#bpSign#bpSign .hs-sq > input { flex: 1 !important }
+body #bpSign#bpSign#bpSign .hs-sq input::placeholder { color: #6E7380 !important; font-weight: 500 !important; opacity: 1 !important }
+body #bpSign#bpSign#bpSign .hs-sq label { flex: none !important; display: flex !important; align-items: center !important; gap: 5px !important; height: 34px !important; margin: 0 4px 0 0 !important; padding: 0 0 0 10px !important; border-left: 1px solid #DCE2E9 !important }
+body #bpSign#bpSign#bpSign .hs-sq label input { width: 124px !important; padding: 0 !important }
+body #bpSign#bpSign#bpSign .hs-sq label .ms { font-size: 19px !important; color: #0B8A69 !important }
+body #bpSign#bpSign#bpSign .hs-sq button { all: unset; box-sizing: border-box !important; flex: none !important; display: grid !important; place-items: center !important; width: 40px !important; height: 40px !important; margin-right: 6px !important; border-radius: 50% !important; background: #16C79A !important; color: #0E2A22 !important; cursor: pointer !important; transition: background-color .2s !important }
+body #bpSign#bpSign#bpSign .hs-sq button:hover { background: #2BD6AA !important }
+body #bpSign#bpSign#bpSign .hs-r { display: flex !important; align-items: center !important; justify-content: flex-end !important; gap: 4px !important }
+body #bpSign#bpSign#bpSign .hs-tl { display: inline-flex !important; align-items: center !important; gap: 6px !important; height: 40px !important; padding: 0 14px !important; border-radius: 999px !important; color: #15181C !important; font-size: 14.5px !important; font-weight: 500 !important; white-space: nowrap !important; text-decoration: none !important; transition: background-color .2s !important }
+body #bpSign#bpSign#bpSign .hs-tl:hover { background: rgba(31,33,37,.05) !important }
+body #bpSign#bpSign#bpSign .hs-tl.on { background: #E8F9F4 !important; color: #075E48 !important }
+body #bpSign#bpSign#bpSign .hs-tl .ms { font-size: 21px !important }
+body #bpSign#bpSign#bpSign .hs-av { flex: none !important; display: grid !important; place-items: center !important; width: 42px !important; height: 42px !important; margin-left: 6px !important; border-radius: 50% !important; background: #E8F9F4 !important; color: #0B8A69 !important; font-size: 13.5px !important; font-weight: 700 !important; text-decoration: none !important }
+/* the project's sections, where the search has its filters */
+body #bpSign#bpSign#bpSign .hs-tabs { position: relative !important; display: block !important; height: 55px !important; overflow-x: auto !important; overscroll-behavior-x: contain !important; scrollbar-width: none !important }
+body #bpSign#bpSign#bpSign .hs-tabs::-webkit-scrollbar { display: none !important }
+body #bpSign#bpSign#bpSign .hs-tabs > div { box-sizing: border-box !important; display: flex !important; gap: 8px !important; width: max-content !important; margin: 0 auto !important; padding: 3px 28px 14px !important }
+body #bpSign#bpSign#bpSign .hs-tabs button { all: unset; box-sizing: border-box !important; flex: none !important; display: inline-flex !important; align-items: center !important; gap: 7px !important; height: 38px !important; padding: 0 16px 0 13px !important; border: 1px solid rgba(21,24,28,.13) !important; border-radius: 999px !important; background: #FFFFFF !important; color: #15181C !important; font-size: 14px !important; font-weight: 500 !important; white-space: nowrap !important; cursor: pointer !important; transition: border-color .2s, background-color .2s, transform .15s !important }
+body #bpSign#bpSign#bpSign .hs-tabs button:hover { border-color: rgba(21,24,28,.42) !important }
+body #bpSign#bpSign#bpSign .hs-tabs button:active { transform: scale(.97) !important }
+body #bpSign#bpSign#bpSign .hs-tabs button.on { border-color: #0B8E69 !important; background: #E8F9F4 !important; color: #075E48 !important; font-weight: 600 !important }
+body #bpSign#bpSign#bpSign .hs-tabs .ms { font-size: 18px !important; color: inherit !important }
+body #bpSign#bpSign#bpSign :is(.hs-tabs, .hz-b) em { display: inline-grid !important; place-items: center !important; min-width: 19px !important; height: 19px !important; padding: 0 5px !important; box-sizing: border-box !important; border-radius: 999px !important; background: #16C79A !important; color: #06281F !important; font-style: normal !important; font-size: 11.5px !important; font-weight: 700 !important }
+body #bpSign#bpSign#bpSign .hz-b.pri em { background: #FFFFFF !important }
+body #bpSign#bpSign#bpSign :is(.hs-ph, .hs-nav) { display: none !important }
+/* the page */
+body #bpSign#bpSign#bpSign .hs .hp-main { display: block !important; background: transparent !important }
+body #bpSign#bpSign#bpSign .hs .hp-content { box-sizing: border-box !important; max-width: 1240px !important; margin: 0 auto !important; padding: 26px 28px 60px !important; background: transparent !important }
+body #bpSign#bpSign#bpSign .hs-crumb { display: inline-flex !important; align-items: center !important; gap: 6px !important; height: 36px !important; margin: 0 0 12px -10px !important; padding: 0 12px 0 10px !important; border-radius: 99px !important; color: #4A5060 !important; font-size: 14.5px !important; font-weight: 550 !important; text-decoration: none !important; transition: background-color .2s !important }
+body #bpSign#bpSign#bpSign .hs-crumb:hover { background: #F1F7F5 !important; color: #15181C !important }
+body #bpSign#bpSign#bpSign .hs-crumb .ms { font-size: 19px !important }
+body #bpSign#bpSign#bpSign .hs :is(.hp-lt, .hz-head h1) { display: block !important; margin: 0 0 20px !important; padding: 0 !important; font-size: 34px !important; font-weight: 650 !important; letter-spacing: -.035em !important; line-height: 1.12 !important; color: #15181C !important; text-wrap: balance !important }
+body #bpSign#bpSign#bpSign .hs .hz-head { align-items: center !important; padding: 0 0 26px !important }
+body #bpSign#bpSign#bpSign .hs .hz-head h1 { margin: 12px 0 8px !important }
+body #bpSign#bpSign#bpSign .hs .hz-by { display: flex !important; align-items: center !important; gap: 9px !important; font-size: 15.5px !important; color: #4A5060 !important }
+body #bpSign#bpSign#bpSign .hs .hz-by img { width: auto !important; max-width: 90px !important; height: 26px !important; border-radius: 7px !important; object-fit: contain !important }
+body #bpSign#bpSign#bpSign .hs .hz-ring, body #bpSign#bpSign#bpSign .hs .hz-ring svg { width: 96px !important; height: 96px !important }
+body #bpSign#bpSign#bpSign .hs .hz-ring b { padding-bottom: 12px !important; font-size: 20px !important; font-weight: 650 !important }
+body #bpSign#bpSign#bpSign .hs .hz-ring small { bottom: 24px !important; font-size: 12px !important }
+body #bpSign#bpSign#bpSign .hz-acts { display: flex !important; flex-wrap: nowrap !important; white-space: nowrap !important; gap: 10px !important; margin-top: 18px !important }
+body #bpSign#bpSign#bpSign .hz-b { all: unset; box-sizing: border-box !important; display: inline-flex !important; align-items: center !important; gap: 8px !important; height: 46px !important; padding: 0 22px !important; border-radius: 999px !important; background: #FFFFFF !important; box-shadow: inset 0 0 0 1px rgba(21,24,28,.16) !important; color: #15181C !important; font-size: 15px !important; font-weight: 600 !important; cursor: pointer !important; transition: box-shadow .2s, background-color .2s, transform .15s !important }
+body #bpSign#bpSign#bpSign .hz-b:hover { box-shadow: inset 0 0 0 1px rgba(21,24,28,.42) !important }
+body #bpSign#bpSign#bpSign .hz-b.pri { background: #16C79A !important; box-shadow: 0 10px 22px -12px rgba(11,142,105,.7) !important; color: #0E2A22 !important }
+body #bpSign#bpSign#bpSign .hz-b.pri:hover { background: #2BD6AA !important }
+body #bpSign#bpSign#bpSign .hz-b:active { transform: scale(.98) !important }
+body #bpSign#bpSign#bpSign .hz-b .ms { font-size: 20px !important; color: inherit !important }
+body #bpSign#bpSign#bpSign .hs-err { max-width: 560px !important; padding-top: 72px !important }
+body #bpSign#bpSign#bpSign .hs-err p { margin: 0 !important; font-size: 16px !important; line-height: 1.5 !important; color: #4A5060 !important }
+/* cards: the search's */
+body #bpSign#bpSign#bpSign .hs :is(.hz-sec, .hx-mstrip, .hp-card, .hx-card) { border: 0 !important; border-radius: 24px !important; background-color: #FFFFFF !important; box-shadow: 0 0 0 1px rgba(21,24,28,.09), 0 5px 14px -7px rgba(21,24,28,.2) !important }
+body #bpSign#bpSign#bpSign .hs .hz-sec { margin: 0 0 20px !important; padding: 20px 24px 10px !important }
+body #bpSign#bpSign#bpSign .hs .hx-mstrip { margin: 0 0 20px !important }
+body #bpSign#bpSign#bpSign .hs .hx-mstrip > div { padding: 18px 24px !important }
+body #bpSign#bpSign#bpSign .hs .hx-mstrip b { font-size: 22px !important; font-weight: 650 !important; letter-spacing: -.025em !important; font-variant-numeric: tabular-nums !important }
+body #bpSign#bpSign#bpSign .hs :is(.hz-h b, .hp-card-h h2) { font-size: 19px !important; font-weight: 650 !important; letter-spacing: -.02em !important; color: #15181C !important }
+body #bpSign#bpSign#bpSign .hs .hx-cols { gap: 20px !important }
+body #bpSign#bpSign#bpSign .hs .hz-row { padding: 14px 0 !important; border-top-color: #EDF0F4 !important }
+body #bpSign#bpSign#bpSign .hs .hz-ic { width: 40px !important; height: 40px !important; border-radius: 12px !important; background: #E4F6EF !important; color: #0B8E69 !important }
+body #bpSign#bpSign#bpSign .hs .hz-av { width: 40px !important; height: 40px !important; background: #E4F6EF !important; color: #075E46 !important }
+body #bpSign#bpSign#bpSign .hs .hz-count { background: #16C79A !important; color: #06281F !important }
+body #bpSign#bpSign#bpSign .hs .hz-shots button { border-radius: 14px !important }
+body #bpSign#bpSign#bpSign .hs .hz-link { color: #087355 !important }
+body #bpSign#bpSign#bpSign .hs-foot { border: 0 !important; padding: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; gap: 7px !important; margin-top: 26px !important; font-size: 13.5px !important; color: #6E7380 !important }
+body #bpSign#bpSign#bpSign .hs-foot .ms { font-size: 17px !important }
+/* messages fill what the bar leaves */
+body #bpSign#bpSign#bpSign .hs.is-chat :is(.hs-crumb, .hs-foot, .hs-ai) { display: none !important }
+body #bpSign#bpSign#bpSign .hs.is-chat .hs-top { border-radius: 0 !important; box-shadow: none !important }
+body #bpSign#bpSign#bpSign .hs.is-chat .hp-content { padding: 20px 28px !important }
+body #bpSign#bpSign#bpSign .hs.is-chat .hp-chat { height: calc(100dvh - 169px) !important; max-width: 860px !important; margin: 0 auto !important }
+@media (max-width: 1240px) {
+  body #bpSign#bpSign#bpSign .hs-tl span:not(.ms) { display: none !important }
+  body #bpSign#bpSign#bpSign .hs-tl { padding: 0 11px !important }
+}
+@media (max-width: 899px) {
+  body #bpSign#bpSign#bpSign .hs-in { grid-template-columns: auto minmax(0, 1fr) auto !important; padding: 0 20px !important }
+  body #bpSign#bpSign#bpSign .hs-brand b { display: none !important }
+  body #bpSign#bpSign#bpSign .hs .hp-content { padding: 22px 20px 50px !important }
+}
+@media (max-width: 640px) {
+  body #bpSign#bpSign#bpSign :is(.hs-ai, .hs-in, .hs-crumb) { display: none !important }
+  body #bpSign#bpSign#bpSign .hs-top { border-radius: 0 !important; box-shadow: none !important }
+  body #bpSign#bpSign#bpSign .hs:not(:has(.hs-ph)) .hs-in { display: flex !important; height: 64px !important }
+  body #bpSign#bpSign#bpSign .hz-b { padding: 0 18px !important }
+  body #bpSign#bpSign#bpSign .hs-ph { display: grid !important; grid-template-columns: 42px minmax(0, 1fr) 42px !important; align-items: center !important; gap: 8px !important; height: 70px !important; padding: 0 14px !important }
+  body #bpSign#bpSign#bpSign .hs-ib { display: grid !important; place-items: center !important; width: 42px !important; height: 42px !important; border-radius: 50% !important; color: #15181C !important; text-decoration: none !important }
+  body #bpSign#bpSign#bpSign .hs-ib .ms { font-size: 23px !important }
+  body #bpSign#bpSign#bpSign .hs-pill { all: unset; box-sizing: border-box !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; min-width: 0 !important; height: 52px !important; padding: 0 18px !important; border: 1px solid rgba(21,24,28,.1) !important; border-radius: 999px !important; background: #FFFFFF !important; box-shadow: 0 4px 16px -4px rgba(21,24,28,.16) !important; cursor: pointer !important }
+  body #bpSign#bpSign#bpSign .hs-pill :is(b, small) { max-width: 100% !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; line-height: 1.25 !important }
+  body #bpSign#bpSign#bpSign .hs-pill b { font-size: 15px !important; font-weight: 600 !important; color: #15181C !important }
+  body #bpSign#bpSign#bpSign .hs-pill small { font-size: 12.5px !important; color: #6E7380 !important }
+  body #bpSign#bpSign#bpSign .hs-tabs > div { padding: 3px 14px 14px !important; gap: 7px !important }
+  body #bpSign#bpSign#bpSign .hs-nav { position: fixed !important; left: 0 !important; right: 0 !important; bottom: 0 !important; z-index: 21 !important; display: grid !important; grid-template-columns: repeat(5, 1fr) !important; padding: 0 8px env(safe-area-inset-bottom) !important; border-top: 1px solid rgba(21,24,28,.11) !important; background: #FFFFFF !important }
+  body #bpSign#bpSign#bpSign .hs-nav a { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 3px !important; height: 64px !important; color: #5F6965 !important; font-size: 11px !important; font-weight: 500 !important; text-decoration: none !important }
+  body #bpSign#bpSign#bpSign .hs-nav a.on { color: #0B7A5B !important; font-weight: 650 !important }
+  body #bpSign#bpSign#bpSign .hs-nav .ms { font-size: 27px !important }
+  body #bpSign#bpSign#bpSign .hs .hp-content { padding: 20px 22px calc(94px + env(safe-area-inset-bottom)) !important }
+  body #bpSign#bpSign#bpSign .hs :is(.hp-lt, .hz-head h1) { font-size: 28px !important }
+  body #bpSign#bpSign#bpSign .hs .hz-ring, body #bpSign#bpSign#bpSign .hs .hz-ring svg { width: 80px !important; height: 80px !important }
+  body #bpSign#bpSign#bpSign .hs .hz-ring b { font-size: 17px !important }
+  body #bpSign#bpSign#bpSign .hs .hz-ring small { bottom: 19px !important; font-size: 11px !important }
+  body #bpSign#bpSign#bpSign .hs .hz-head { align-items: flex-start !important }
+  body #bpSign#bpSign#bpSign .hs .hx-mstrip > div { padding: 14px 12px 14px 16px !important }
+  body #bpSign#bpSign#bpSign .hs .hx-mstrip b { font-size: 17px !important }
+  body #bpSign#bpSign#bpSign .hs .hz-sec { padding: 18px 18px 8px !important }
+  body #bpSign#bpSign#bpSign .hs.is-chat .hp-content { padding: 0 !important }
+  body #bpSign#bpSign#bpSign .hs.is-chat .hp-chat { height: calc(100dvh - 197px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important; max-width: none !important; border-radius: 0 !important; box-shadow: none !important }
+}
+@media print { body #bpSign#bpSign#bpSign :is(.hs-ai, .hs-top, .hs-nav, .hs-crumb) { display: none !important } }

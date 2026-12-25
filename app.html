@@ -141,9 +141,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261225-20261224m">
-<link rel="stylesheet" href="site/present.css?v=20261225-20261224m">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261224m"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261225-20261225a">
+<link rel="stylesheet" href="site/present.css?v=20261225-20261225a">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261225a"}}</script>
 
 
 <style id="bpi-icons">
@@ -9698,23 +9698,18 @@ function bpHpLoad(){
 }
 function bpHpErr(msg){
   var h=document.getElementById('bpSign'); if(!h)return;
-  h.innerHTML='<div class="sg-wrap"><div class="sg-card"><h1 class="sg-h">Project unavailable</h1><p class="sg-p">'+bpEsc(msg)+'</p></div></div>';
+  h.innerHTML='<div class="hp-app hs"><div class="hs-ai"></div><header class="hs-top"><div class="hs-in"><a class="hs-brand" href="/"><img src="/assets/brand/logo-mark-64.png" alt="" width="30" height="30"><b>Builder<i>Pro</i></b></a></div></header>'
+    +'<main class="hp-main"><div class="hp-content hs-err"><h1 class="hp-lt">Project unavailable</h1><p>'+bpEsc(msg)+'</p><div class="hz-acts"><a class="hz-b pri" href="/?view=projects">My projects</a><a class="hz-b" href="/">Find a contractor</a></div></div></main></div>';
 }
-/* app shell: sidebar on desktop (>=900px), app bar + bottom tab bar on phones.
-   Phones get Home, Schedule, Photos, Pay, Messages and More; More opens a
-   sheet with Documents and Changes (and carries their combined badge). */
-var BP_HP_TABS=[['overview','Overview','space_dashboard','Home'],['sched','Schedule','calendar_month','Schedule'],['photos','Photos','photo_library','Photos'],['docs','Documents','folder_open','Docs'],['pay','Payments','account_balance_wallet','Pay'],['msgs','Messages','forum','Messages'],['changes','Changes','edit_document','Changes'],['pros','Find a pro','person_search','Find a pro']];
-/* phones: 5 tabs at most (4 + More); Photos sits in More, and Home already shows the latest ones */
-var BP_HP_PHONE=['overview','sched','pay','msgs','more'],BP_HP_MORE=['photos','docs','changes','pros'];
+/* the project's sections, shown as the search's row of pills (portal/hosite.css) */
+var BP_HP_TABS=[['overview','Overview','space_dashboard','Home'],['sched','Schedule','calendar_month','Schedule'],['photos','Photos','photo_library','Photos'],['docs','Documents','folder_open','Docs'],['pay','Payments','account_balance_wallet','Pay'],['msgs','Messages','forum','Messages'],['changes','Changes','edit_document','Changes']];
 var BP_HP_REQ=/^change request:\s*/i;
 function bpHpSkel(){
-  return '<div class="hp-app hp-skel" aria-busy="true" aria-label="Loading your project">'
-    +'<aside class="hp-side"><div class="hp-brand"><i class="sk sk-av"></i><div style="flex:1"><i class="sk" style="width:70%"></i><i class="sk sm" style="width:45%"></i></div></div>'
-      +'<div class="hp-nav">'+[1,2,3,4,5,6,7].map(function(){return '<i class="sk nav"></i>';}).join('')+'</div></aside>'
-    +'<div class="hp-main"><header class="hp-bar"><i class="sk" style="width:180px;height:16px"></i></header>'
+  return '<div class="hp-app hs hp-skel" aria-busy="true" aria-label="Loading your project">'
+    +'<div class="hs-ai"></div><header class="hs-top"><div class="hs-in"><a class="hs-brand" href="/"><img src="/assets/brand/logo-mark-64.png" alt="" width="30" height="30"><b>Builder<i>Pro</i></b></a></div></header>'
+    +'<div class="hp-main">'
       +'<div class="hp-content"><div class="hp-card"><i class="sk" style="width:40%;height:22px"></i><i class="sk" style="width:60%"></i><i class="sk" style="width:100%;height:10px;margin-top:18px"></i></div>'
       +'<div class="hp-grid"><div class="hp-card"><i class="sk" style="width:30%"></i><i class="sk"></i><i class="sk"></i><i class="sk" style="width:70%"></i></div><div class="hp-card"><i class="sk" style="width:30%"></i><i class="sk"></i><i class="sk" style="width:50%"></i></div></div></div></div>'
-    +'<nav class="hp-tabbar">'+[1,2,3,4,5].map(function(){return '<span><i class="sk sk-ic"></i></span>';}).join('')+'</nav>'
   +'</div>';
 }
 function bpHpInitials(s){var w=String(s||'').trim().split(/\s+/).filter(Boolean);return ((w[0]||'?').charAt(0)+(w.length>1?w[1].charAt(0):'')).toUpperCase();}
@@ -9745,56 +9740,44 @@ function bpHpRender(){
   var pend=(d.changes||[]).filter(function(c){return c.status==='pending';}).length;
   var unsigned=(d.contracts||[]).filter(function(c){return c.status!=='signed';}).length;
   var badge={changes:pend,msgs:bpHpUnread(),docs:unsigned};
-  badge.more=badge.changes+badge.docs;
-  var stPill=j.status==='done'?'<span class="hp-pill done"><span class=ms>task_alt</span>Complete</span>':'<span class="hp-pill live"><i></i>In progress</span>';
   var cur=BP_HP_TABS.filter(function(t){return t[0]===_bpHp.tab;})[0]||BP_HP_TABS[0];
-  var navBtn=function(t,phone){
-    var n=badge[t[0]]||0;
-    var on=_bpHp.tab===t[0]||(t[0]==='more'&&BP_HP_MORE.indexOf(_bpHp.tab)>=0);
-    var go=t[0]==='more'?'bpHpMore(true)':'bpHpTab(\''+t[0]+'\')';
-    return '<button type="button" class="'+(on?'on':'')+'"'+(on?' aria-current="page"':'')+' data-hp-tab="'+t[0]+'" onclick="'+go+'"'+(t[0]==='more'?' aria-haspopup="dialog"':'')+'>'
-      +'<span class="hp-ico"><span class=ms>'+t[2]+'</span>'+(n?'<em class="hp-badge'+(t[0]==='msgs'?' blue':'')+'" aria-label="'+n+' new">'+n+'</em>':'')+'</span>'
-      +'<span class="hp-lbl">'+(phone?t[3]:t[1])+'</span></button>';
+  var navBtn=function(t){
+    var n=badge[t[0]]||0, on=_bpHp.tab===t[0];
+    return '<button type="button" class="'+(on?'on':'')+'"'+(on?' aria-current="page"':'')+' data-hp-tab="'+t[0]+'" onclick="bpHpTab(\''+t[0]+'\')"><span class=ms>'+t[2]+'</span>'+t[1]+(n?'<em aria-label="'+n+' new">'+n+'</em>':'')+'</button>';
   };
   _bpHp.badge=badge;
-  var phoneTabs=BP_HP_PHONE.map(function(k){return k==='more'?['more','More','menu','More']:BP_HP_TABS.filter(function(t){return t[0]===k;})[0];});
-  h.innerHTML='<div class="hp-app'+(_bpHp.tab==='msgs'?' is-chat':'')+(d.archived?' is-arch':'')+'">'
-    +'<aside class="hp-side">'
-      +(_bpHp.me?'<button type="button" class="hp-home-link" onclick="bpGo(\'#my\')"><span class=ms>arrow_back</span>My projects</button>':'')
-      +(b.logo?'<div class="hp-brand has-logo">'+bpHpLogo(b)+'<div><b>'+bpEsc(b.name||'Your contractor')+'</b><span>Client portal</span></div></div>'
-        :'<div class="hp-brand">'+bpHpAvatar(b,'lg')+'<div><b>'+bpEsc(b.name||'Your contractor')+'</b><span>Client portal</span></div></div>')
-      +'<nav class="hp-nav" aria-label="Project sections">'+BP_HP_TABS.map(function(t){return navBtn(t,false);}).join('')+'</nav>'
-      +'<div class="hp-side-foot">'
-        +'<div class="hp-who">'+bpHpAvatar(b)+'<div><b>'+bpEsc(b.contact||b.name||'Your contractor')+'</b><span>'+(b.contact&&b.name?bpEsc(b.name):'Your contractor')+'</span></div></div>'
-        +'<div class="hp-who-acts">'+(b.phone?'<a class="hp-btn ghost sm" href="'+bpHpTel(b)+'"><span class=ms>call</span>Call</a>':'')
-          +'<button type="button" class="hp-btn ghost sm" onclick="bpHpTab(\'msgs\')"><span class=ms>chat</span>Message</button></div>'
-        +'<p class="hp-priv"><span class=ms>lock</span>Private to you. Please don\'t share this link.</p>'
-        +bpPoweredBy('side')
+  /* the frame is the search's own (owner, 2026-12-25: "it doesn't feel a part of the same search platform"):
+     the AI strip, the white bar with the search in it, the project's sections as the filter row, and on phones
+     the search's tab bar. Styles: portal/hosite.css, measured from site/market.html (.top-sh, .sq.hd, .qc, .pnav). */
+  var near='';try{near=localStorage.getItem('bpm_near')||'';}catch(e){}
+  var me=_bpHp.me, meIn=me&&me.name?bpEsc(bpHpInitials(me.name)):'<span class=ms>account_circle</span>', acctHref=me?'/?view=account':'/?view=projects&save='+_bpHp.token;
+  var old=h.querySelector('.hs-tabs'), sl=old?old.scrollLeft:0;
+  var phTab=function(href,ico,label,on){return '<a href="'+href+'"'+(on?' class="on" aria-current="page"':'')+'><span class=ms>'+ico+'</span><span>'+label+'</span></a>';};
+  h.innerHTML='<div class="hp-app hs'+(_bpHp.tab==='msgs'?' is-chat':'')+(d.archived?' is-arch':'')+'">'
+    +'<div class="hs-ai"><a href="/?view=match"><span class=ms>auto_awesome</span>Describe your job and let AI match you<span class=ms>arrow_forward</span></a></div>'
+    +'<header class="hs-top"><div class="hs-in">'
+        +'<a class="hs-brand" href="/" aria-label="BuilderPro home"><img src="/assets/brand/logo-mark-64.png" alt="" width="30" height="30"><b>Builder<i>Pro</i></b></a>'
+        +'<form class="hs-sq" role="search" action="/" method="get"><input name="s" placeholder="Trade, job or business name" aria-label="What do you need?" autocomplete="off"><label><span class=ms>location_on</span><input name="near" value="'+bpHpEscA(near)+'" placeholder="ZIP or city" aria-label="ZIP code or city" autocomplete="postal-code"></label><button type="submit" aria-label="Search"><span class=ms>search</span></button></form>'
+        +'<nav class="hs-r" aria-label="Main"><a class="hs-tl on" href="/?view=projects"><span class=ms>home_work</span><span>My projects</span></a><a class="hs-tl" href="/check.html"><span class=ms>verified_user</span><span>Check a contractor</span></a><a class="hs-tl" href="/?view=compare"><span class=ms>compare_arrows</span><span>Compare</span></a>'
+          +'<a class="hs-av" href="'+acctHref+'" aria-label="'+(me?'Your account':'Log in')+'">'+meIn+'</a></nav>'
       +'</div>'
-    +'</aside>'
-    +'<div class="hp-main">'
-      +'<header class="hp-bar">'
-        +'<div class="hp-mob">'+(_bpHp.me?'<button type="button" class="hp-mob-back" onclick="bpGo(\'#my\')" aria-label="Back to My projects"><span class=ms>arrow_back</span></button>':'')+(b.logo?bpHpLogo(b,'sm'):bpHpAvatar(b))
-          +'<div class="hp-mob-t"><b>'+bpEsc(b.name||'Your contractor')+'</b><span>Your contractor</span></div>'
-          +(b.phone?'<a class="hp-mob-b" href="'+bpHpTel(b)+'" aria-label="Call '+bpHpEscA(b.name||'your contractor')+'"><span class=ms>call</span></a>':'')
-          +'<button type="button" class="hp-mob-b pri" onclick="bpHpTab(\'msgs\')" aria-label="Message '+bpHpEscA(b.name||'your contractor')+'"><span class=ms>chat</span></button></div>'
-        +'<div class="hp-bar-m">'+(b.logo?bpHpLogo(b,'sm'):bpHpAvatar(b))+'</div>'
-        +'<div class="hp-proj"><div class="hp-proj-t"><b>'+bpEsc(j.title||'Your project')+'</b><span class="hp-desk">'+stPill+'</span></div>'
-          +'<span class="hp-proj-s">'+(j.addr?'<span class=ms>location_on</span>'+bpEsc(j.addr):bpEsc(b.name||''))+'</span></div>'
-        +'<div class="hp-bar-r">'+(b.phone?'<a class="hp-iconbtn" href="'+bpHpTel(b)+'" aria-label="Call '+bpHpEscA(b.name||'your contractor')+'"><span class=ms>call</span></a>':'')
-          +'</div>'
-      +'</header>'
-      +'<div class="hp-content">'
+      /* phones: back, what you're looking at, and one tap to message */
+      +'<div class="hs-ph"><a class="hs-ib" href="/?view=projects" aria-label="Back to My projects"><span class=ms>arrow_back</span></a><button type="button" class="hs-pill" onclick="bpHpTab(\'overview\')"><b>'+bpEsc(j.title||'Your project')+'</b><small>'+bpEsc(b.name||'Your contractor')+'</small></button>'
+        +(b.phone?'<a class="hs-ib" href="'+bpHpTel(b)+'" aria-label="Call '+bpHpEscA(b.name||'your contractor')+'"><span class=ms>call</span></a>':'<i class="hs-ib"></i>')+'</div>'
+      +'<nav class="hs-tabs" aria-label="Project sections"><div>'+BP_HP_TABS.map(navBtn).join('')+'</div></nav>'
+    +'</header>'
+    +'<div class="hp-main"><div class="hp-content">'
+        +'<a class="hs-crumb" href="'+(me?'/?view=projects':'/?view=projects&save='+_bpHp.token)+'"><span class=ms>'+(me?'arrow_back':'bookmark_add')+'</span>'+(me?'My projects':'Save to My projects')+'</a>'
         +(d.archived?'<div class="hp-note arch"><span class=ms>inventory_2</span><span><b>Archived project.</b> '+bpEsc(b.name||'Your contractor')+' closed this project page, so messages and payments are off. Everything here stays in your account'+(b.phone?', and you can still call them':'')+'.</span></div>':'')
         +(_bpHp.paid?'<div class="hp-note ok"><span class=ms>check_circle</span>Thanks, your payment went through. It can take a few minutes to show here.</div>':'')
         +(_bpHp.tab!=='overview'&&_bpHp.tab!=='msgs'?'<h1 class="hp-lt">'+bpEsc(cur[1])+'</h1>':'')
         +'<main class="hp-pane'+(_bpHp.anim?' hp-in':'')+'" id="hpBody">'+bpHpPane(_bpHp.tab)+'</main>'
-        +'<footer class="hp-powm">'+bpPoweredBy()+'</footer>'
-      +'</div>'
-    +'</div>'
-    +'<nav class="hp-tabbar" aria-label="Project sections">'+phoneTabs.map(function(t){return navBtn(t,true);}).join('')+'</nav>'
-    +(_bpHp.more?bpHpMoreSheet():'')
+        +'<footer class="hs-foot"><span class=ms>lock</span>This page is private to you. Please don\'t share the link.</footer>'
+    +'</div></div>'
+    +'<nav class="hs-nav" aria-label="Main">'+phTab('/','search','Explore')+phTab('/?view=saved','favorite','Saved')+phTab('/?view=projects','home_work','Projects',1)+phTab('/?view=compare','compare_arrows','Compare')+phTab(acctHref,'account_circle',me?'Account':'Log in')+'</nav>'
   +'</div>';
+  var tb=h.querySelector('.hs-tabs'),ton=tb&&tb.querySelector('.on');
+  if(tb){tb.scrollLeft=sl;if(ton){var l0=ton.offsetLeft-20,r0=ton.offsetLeft+ton.offsetWidth+20-tb.clientWidth;if(tb.scrollLeft>l0)tb.scrollLeft=l0;else if(tb.scrollLeft<r0)tb.scrollLeft=r0;}}
   /* phone: the big page title says it; a card heading that only repeats it goes (Documents, Changes, Find a pro) */
   if(window.bpOneIcons)bpOneIcons();
   var lt=h.querySelector('.hp-lt');
@@ -9971,16 +9954,15 @@ function bpHpPane(t){
        actions, then plain white sections of rows: Progress, Next visit, Payments, Crew, Photos and
        Need something. No photo hero, no chips, no tiles, no promo cards. */
     var unread=bpHpUnread(), unsigned=(d.contracts||[]).filter(function(c){return c.status!=='signed';}).length;
-    var qa=function(go,ico,label,n,pri){return '<button type="button" class="hx-act'+(pri?' pri':'')+'" onclick="bpHpTab(\''+go+'\')"><span class="ms">'+ico+'</span><span class="hx-al">'+label+'</span>'+(n?'<em>'+n+'</em>':'')+'</button>';};
-    var acts='<div class="hx-acts">'+qa('msgs','chat_bubble','Message',unread,1)+qa('pay','payments','Pay',due?1:0)+qa('photos','photo_library','Photos',0)+qa('docs','description','Files',unsigned)+'</div>';
+    var acts='<div class="hz-acts">'+(d.archived?'':'<button type="button" class="hz-b pri" onclick="bpHpTab(\'msgs\')"><span class=ms>chat_bubble</span>Message'+(unread?'<em>'+unread+'</em>':'')+'</button>')+(b.phone?'<a class="hz-b" href="'+bpHpTel(b)+'"><span class=ms>call</span>Call</a>':'')+'</div>';
     var strip='<div class="hx-mstrip"><div><small>Contract</small><b>'+mny(m.contract)+'</b></div><div><small>Paid</small><b>'+mny(m.paid)+'</b></div><div class="'+(m.due>0.009?'':'ok')+'"><small>Balance</small><b>'+mny(Math.max(0,m.due||0))+'</b></div></div>';
     var p0=done?100:(pct!=null?pct:0), RC=2*Math.PI*16;
     var head='<header class="hz-head"><div class="hz-ht">'
       +'<span class="hz-pill'+(done?' done':'')+'">'+(done?'<span class=ms>task_alt</span>Complete':'<i></i>'+(later?'Starting soon':'In progress'))+'</span>'
       +'<h1>'+bpEsc(j.title||'Your project')+'</h1>'
-      +'<div class="hz-by">'+bpEsc(b.name||'Your contractor')+(fin&&!done?' · finish '+bpEsc(fin):'')+'</div>'
+      +'<div class="hz-by">'+(b.logo?bpHpLogo(b,'sm'):'')+'<span>'+bpEsc(b.name||'Your contractor')+(fin&&!done?' · finish '+bpEsc(fin):'')+'</span></div>'
       +(j.addr?'<a class="hz-addr" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(j.addr)+'"><span class=ms>location_on</span>'+bpEsc(j.addr)+'</a>':'')
-      +'</div><div class="hz-ring" role="img" aria-label="'+p0+'% complete"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" class="t"/><circle cx="20" cy="20" r="16" class="a" stroke-dasharray="'+RC.toFixed(1)+'" stroke-dashoffset="'+(RC*(1-p0/100)).toFixed(1)+'"/></svg><b>'+p0+'%</b><small>done</small></div></header>';
+      +acts+'</div><div class="hz-ring" role="img" aria-label="'+p0+'% complete"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" class="t"/><circle cx="20" cy="20" r="16" class="a" stroke-dasharray="'+RC.toFixed(1)+'" stroke-dashoffset="'+(RC*(1-p0/100)).toFixed(1)+'"/></svg><b>'+p0+'%</b><small>done</small></div></header>';
     var sec=function(title,body,link){return '<section class="hz-sec"><div class="hz-h"><b>'+title+'</b>'+(link||'')+'</div>'+body+'</section>';};
     var lnk=function(go,t){return '<button type="button" class="hz-link" onclick="bpHpTab(\''+go+'\')">'+t+'</button>';};
     var row=function(ico,t,s,right,go){return '<'+(go?'button type="button" onclick="'+go+'"':'div')+' class="hz-row"><span class="hz-ic"><span class=ms>'+ico+'</span></span><span class="hz-rt"><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</span>'+(right||'')+(go?'<span class="ms hz-go">chevron_right</span>':'')+'</'+(go?'button':'div')+'>';};
@@ -10018,7 +10000,7 @@ function bpHpPane(t){
       +(unsigned?row('draw','Sign your contract',unsigned===1?'One document is waiting':unsigned+' documents are waiting','<span class="hz-count">'+unsigned+'</span>',"bpHpTab('docs')"):'')
       +(_bpHp.me!==undefined&&!_bpHp.me?row('bookmark_add','Save this project','Free account: all your projects in one place','',"bpGo('#my?add="+_bpHp.token+"')"):''));
     return '<div class="hz">'+head
-      +'<div class="hx-hrow">'+strip+acts+'</div>'
+      +strip
       +'<div class="hx-cols"><div class="hx-col">'+(window.bpHpRevCard?bpHpRevCard(d):'')+progSec+visitSec+crewSec+'</div><div class="hx-col">'+paySec+help+photoSec+'</div></div></div>';
   }
   if(t==='sched')return bpHpSched();
@@ -10105,25 +10087,6 @@ function bpHpPane(t){
   return '';
 }
 /* ---- More sheet (phones): Documents and Changes ---- */
-function bpHpMoreSheet(){
-  var bd=_bpHp.badge||{},d=_bpHp.d||{};
-  var pend=bd.changes||0,uns=bd.docs||0,nDocs=(d.docs||[]).length+(d.contracts||[]).length;
-  var row=function(k,ico,t,sub,n){return '<button type="button" class="hp-sheet-row'+(_bpHp.tab===k?' on':'')+'" data-hp-more="'+k+'" onclick="bpHpTab(\''+k+'\')"><span class="ms hp-ic">'+ico+'</span><div><b>'+t+'</b><span>'+sub+'</span></div>'+(n?'<em class="hp-badge" aria-label="'+n+' new">'+n+'</em>':'')+'<span class="ms">chevron_right</span></button>';};
-  return '<div class="hp-sheet-bg" onclick="bpHpMore(false)"></div>'
-    +'<div class="hp-sheet" id="hpMore" role="dialog" aria-modal="true" aria-label="More">'
-      +'<div class="hp-sheet-grip" aria-hidden="true"></div><div class="hp-sheet-h"><b>More</b><button type="button" class="hp-iconbtn" aria-label="Close" onclick="bpHpMore(false)"><span class=ms>close</span></button></div>'
-      +row('photos','photo_library','Photos',(function(){var n=(d.photos||[]).length;return n?n+' photo'+(n===1?'':'s')+' of the work':'Progress photos from the crew';})(),0)
-      +row('docs','folder_open','Documents',uns?uns+' waiting for your signature':nDocs?nDocs+' contracts &amp; files':'Contracts, permits and files',uns)
-      +row('changes','edit_document','Changes',pend?pend+' waiting for your approval':'Approve changes or request one',pend)
-      +row('pros','person_search','Find a pro','Roofers, plumbers, electricians and more near you',0)
-      +'<button type="button" class="hp-sheet-row" onclick="bpGo(\'#my\')"><span class="ms hp-ic">home_work</span><div><b>My projects</b><span>'+(_bpHp.me?'All your projects in one place':'Sign in or create a free account')+'</span></div><span class="ms">chevron_right</span></button>'
-    +'</div>';
-}
-window.bpHpMore=function(open){
-  _bpHp.more=!!open;bpHpRender();
-  if(open){var f=document.querySelector('#hpMore .hp-sheet-row');if(f)f.focus();}
-};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&_bpHp.more)bpHpMore(false);});
 
 /* ---- Find a Pro: homeowners search BuilderPro contractors (the `pros`
    function) and send one a quote request, which lands in that contractor's
@@ -15917,7 +15880,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=91f7cef8db" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=ece56db4c6" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261202p1"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15954,7 +15917,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/teamchat.js?v=20261224k"></script>
 <script src="portal/subapp.js?v=20261206p1"></script>
 <script src="portal/subs.js?v=20261224k"></script>
-<script src="portal/aiteam.js?v=20261224k"></script>
+<script src="portal/aiteam.js?v=20261225a"></script>
 <script src="portal/aiboard.js?v=20261224k"></script>
 <script src="portal/aiceo.js?v=20261224k"></script>
 <script src="portal/storm.js?v=20261224k"></script>
@@ -15983,11 +15946,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261224k"></script>
 <script src="portal/website.js?v=20261224k"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261225-20261224m"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261224m"></script>
-<script src="site/vendor/SplitText.min.js?v=20261225-20261224m"></script>
-<script src="site/site.js?v=20261225-20261224m"></script>
-<script src="site/present.js?v=20261225-20261224m"></script>
+<script src="site/vendor/gsap.min.js?v=20261225-20261225a"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261225a"></script>
+<script src="site/vendor/SplitText.min.js?v=20261225-20261225a"></script>
+<script src="site/site.js?v=20261225-20261225a"></script>
+<script src="site/present.js?v=20261225-20261225a"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261224k"></script>
