@@ -1,0 +1,48 @@
+/* Take a payment in person (portal/takepay.js), 2026-12-25 */
+@uf#bpx .tp { text-align: left; color: #1F2125 }
+@uf#bpx .tp [hidden] { display: none !important }
+@uf#bpx .tp h3 { margin: 0 0 4px !important; padding-right: 40px !important; font-size: 21px !important; font-weight: 650 !important; letter-spacing: -.02em !important; color: #1F2125 !important }
+@uf#bpx .tp .tp-sub { margin: 0 0 16px !important; font-size: 15px !important; line-height: 1.5 !important; color: #5B6472 !important }
+@uf#bpx .tp .tp-ic { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 0 14px; border-radius: 14px; background: #E4F6EF; color: #0B8E69 }
+@uf#bpx .tp .tp-ic .ms { font-size: 26px !important; color: inherit !important }
+@uf#bpx .tp .tp-amt { display: flex !important; align-items: center; justify-content: center; gap: 4px; margin: 0 !important; padding: 18px 16px !important; border: 1px solid #DCE2E9 !important; border-radius: 16px !important; background: #F6F8FB !important; cursor: text }
+@uf#bpx .tp .tp-amt:focus-within { border-color: #16C79A !important; box-shadow: 0 0 0 3px rgba(22,199,154,.25) !important }
+@uf#bpx .tp .tp-amt span { font-size: 30px !important; font-weight: 600 !important; color: #5B6472 !important }
+@uf#bpx .tp .tp-amt input { all: unset; field-sizing: content; width: auto !important; min-width: 2.1em !important; max-width: 6em !important; font: 650 44px/1.1 var(--sans, inherit) !important; letter-spacing: -.03em !important; font-variant-numeric: tabular-nums; color: #1F2125 !important; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important }
+@uf#bpx .tp .tp-amt input::placeholder { color: #A9B2BF !important }
+@uf#bpx .tp .tp-chip { display: inline-flex !important; align-items: center; min-height: 40px !important; margin: 10px 0 0 !important; padding: 0 16px !important; border: 0 !important; border-radius: 999px !important; background: #D5F4E9 !important; color: #075E46 !important; font: 600 14px/1 var(--sans, inherit) !important; cursor: pointer }
+@uf#bpx .tp .tp-l { display: block !important; margin: 16px 0 6px !important; font-size: 14px !important; font-weight: 600 !important; color: #1F2125 !important }
+@uf#bpx .tp .tp-l i { font-style: normal; font-weight: 400; color: #737D8C }
+@uf#bpx .tp :is(select, #tp-name, #tp-note) { box-sizing: border-box !important; width: 100% !important; min-height: 48px !important; margin: 0 !important; padding: 0 14px !important; border-radius: 12px !important; font-size: 16px !important }
+@uf#bpx .tp .tp-err { min-height: 20px; margin: 10px 0 6px !important; font-size: 14px !important; line-height: 1.4 !important; color: #7A5200 !important; font-weight: 600 }
+@uf#bpx .tp .tp-go { display: flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; width: 100% !important; min-height: 52px !important; margin: 0 !important; border-radius: 999px !important; font-size: 16px !important }
+@uf#bpx .tp .tp-top { text-align: center; padding: 6px 40px 0 }
+@uf#bpx .tp .tp-top span { display: block; margin-top: 2px; font-size: 15px; color: #5B6472 }
+@uf#bpx .tp .tp-big { display: block; font-size: 40px !important; font-weight: 650 !important; line-height: 1.15 !important; letter-spacing: -.03em !important; font-variant-numeric: tabular-nums; color: #1F2125 }
+/* always dark on white, in dark mode too, or cameras can't read it */
+@uf#bpx .tp .tp-qr { box-sizing: border-box; width: min(100%, 300px, 44vh); aspect-ratio: 1; margin: 14px auto 12px; padding: 14px; border: 1px solid #E6EAF0; border-radius: 20px; background: #FFFFFF !important; color: #1F2125 }
+@uf#bpx .tp .tp-qr canvas { display: block !important; width: 100% !important; height: 100% !important; image-rendering: pixelated }
+@uf#bpx .tp .tp-say { margin: 0 !important; text-align: center; font-size: 17px !important; font-weight: 600 !important; color: #1F2125 !important }
+@uf#bpx .tp .tp-st { display: flex !important; align-items: center; justify-content: center; gap: 8px; width: fit-content; margin: 10px auto 16px !important; padding: 8px 14px !important; border-radius: 999px; background: #EEF1F6; font-size: 14px !important; font-weight: 600 !important; color: #5B6472 !important }
+@uf#bpx .tp .tp-st i { width: 8px; height: 8px; border-radius: 50%; background: #16C79A; animation: tpDot 1.4s ease-in-out infinite }
+@uf#bpx .tp .tp-st.on { background: #D5F4E9; color: #075E46 !important }
+@uf#bpx .tp .tp-st.off { background: #FFF4DF; color: #7A5200 !important }
+@uf#bpx .tp .tp-st.off i { background: #D9A441 }
+@keyframes tpDot { 50% { opacity: .25 } }
+@uf#bpx .tp .tp-row { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; margin: 0 !important }
+@uf#bpx .tp .tp-row .bpx-btn { width: 100% !important; min-height: 48px !important; margin: 0 !important; justify-content: center !important }
+@uf#bpx .tp .tp-x { display: block !important; min-height: 44px !important; margin: 6px auto -8px !important; padding: 0 16px !important; border: 0 !important; background: none !important; box-shadow: none !important; color: #5B6472 !important; font: 600 14px/1 var(--sans, inherit) !important; text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
+@uf#bpx .tp .tp-ok { text-align: center; padding: 14px 0 4px }
+@uf#bpx .tp .tp-ok h3 { padding: 0 !important }
+@uf#bpx .tp .tp-ok svg { width: 76px; height: 76px; margin: 0 auto 12px; display: block; fill: none; stroke-linecap: round; stroke-linejoin: round }
+@uf#bpx .tp .tp-ok circle { fill: #D5F4E9; transform-origin: center; animation: tpPop .45s cubic-bezier(.2,1.4,.4,1) both }
+@uf#bpx .tp .tp-ok path { stroke: #0B8E69; stroke-width: 5; stroke-dasharray: 40; animation: tpTick .35s .3s ease-out both }
+@keyframes tpPop { from { transform: scale(.4); opacity: 0 } }
+@keyframes tpTick { from { stroke-dashoffset: 40 } to { stroke-dashoffset: 0 } }
+@media (prefers-reduced-motion: reduce) { @uf#bpx .tp :is(circle, path, .tp-st i) { animation: none !important } }
+@uf#bpx#bpx.bpx-dark .tp, @uf#bpx#bpx.bpx-dark .tp :is(h3, .tp-l, .tp-big, .tp-say, .tp-amt input) { color: #E8ECF3 !important }
+@uf#bpx#bpx.bpx-dark .tp :is(.tp-sub, .tp-top span, .tp-amt span, .tp-x, .tp-l i) { color: #A6AEBB !important }
+@uf#bpx#bpx.bpx-dark .tp .tp-amt { background: #17191D !important; border-color: #34383E !important }
+@uf#bpx#bpx.bpx-dark .tp .tp-st:not(.on, .off) { background: #2A2D33; color: #C3CAD5 !important }
+@uf#bpx#bpx.bpx-dark .tp :is(.tp-chip, .tp-st.on, .tp-ic) { background: #153F34 !important; color: #8FDCC5 !important }
+@uf#bpx#bpx.bpx-dark .tp .tp-err { color: #F0C878 !important }

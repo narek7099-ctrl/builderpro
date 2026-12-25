@@ -76,7 +76,8 @@
       + '<div class="pjs-acts">'
       + act('tel:' + ph, 'call', 'Call', !ph)
       + act('sms:' + ph, 'chat_bubble', 'Text', !ph)
-      + act('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addr), 'near_me', 'Directions', !addr, ' target="_blank" rel="noopener"')
+      + act('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addr), 'near_me', 'Map', !addr, ' target="_blank" rel="noopener" aria-label="Directions"')
+      + (isCrew() || !window.bpTakePay ? '' : '<button type="button" class="pjs-act" onclick="bpTakePay({job:\'' + j.id + '\'})"><span class="ms">qr_code_2</span><span class="pjs-al">Get paid</span></button>')
       + (j.status === 'done' || isCrew() ? '' : '<button type="button" class="pjs-act primary" onclick="bpJobDoneOpen(\'' + j.id + '\')"><span class="ms">check</span><span class="pjs-al">' + ((window.innerWidth || 1000) <= 760 ? 'Done' : 'Mark done') + '</span></button>')
       + '</div></header>';
   }
@@ -116,6 +117,7 @@
       + '<div class="pjs-acts">'
       + act('tel:' + ph, 'call', 'Call', !ph)
       + act('sms:' + ph, 'sms', 'Text', !ph)
+      + (isCrew() || !window.bpTakePay ? '' : '<button type="button" class="pjs-act" onclick="bpTakePay({job:\'' + j.id + '\'})"><span class="ms">qr_code_2</span>Take payment</button>')
       + (j.status === 'done' || isCrew() ? '' : '<button type="button" class="pjs-act primary" onclick="bpJobDoneOpen(\'' + j.id + '\')"><span class="ms">check</span>Mark done</button>')
       + '</div></div></header>';
   }

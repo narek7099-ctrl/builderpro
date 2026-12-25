@@ -6,6 +6,8 @@
 //     discount?, description?, dueDays?, send:"sms"|"email"|"both", jobId?, kind?, estimateId? }
 //        -> { ok, id, number, link, sent, reason? }
 //   { action:"list" }   -> { ok, items:[{ id, number, name, total, paid, due, status, contact, createdAt, dueDate, link, kind, jobId }] }
+//                          send:"none" makes the invoice and its link without emailing or texting anyone (a QR code shown in person)
+//   { op:"check", id }  -> { ok, status, paid, due, viewed }   where one invoice stands (the QR screen watches it)
 //   { op:"resend", id }                      -> { ok, sent, reason? }   the same link again (a reminder)
 //   { op:"void", id }                        -> { ok }
 //   { op:"mark_paid", id, amount?, method? } -> { ok }   cash, check or Zelle the contractor took in person
@@ -188,7 +190,8 @@ async function create(b: Row, who: { owner: string; uid: string }) {
   }
   if (!saved) return json({ ok: false, error: "Couldn't save the invoice. Try again." }, 500);
   const co = await company(who.owner);
-  const d = await deliver(saved, co);
+  /* a QR code on the contractor's screen (portal/takepay.js, 2026-12-25): the customer is standing there, nothing is sent */
+  const d: { sent: boolean; reason?: string } = b.send === "none" ? { sent: false, reason: "shown_in_person" } : await deliver(saved, co);
   await rest(`invoices?id=eq.${saved.id}`, { method: "PATCH", body: JSON.stringify({ audit: [...saved.audit, { at: now(), event: d.sent ? "emailed" : "not_sent", reason: d.reason ?? "" }] }) }).catch(() => {});
   return json({ ok: true, id: saved.id, number: saved.number, link: link(saved.token), sent: d.sent, reason: d.reason ?? "" });
 }
@@ -208,6 +211,10 @@ async function list(who: { owner: string }) {
 async function mine(id: unknown, owner: string): Promise<Row | null> {
   if (!UUID.test(String(id ?? ""))) return null;
   return await one(`invoices?id=eq.${id}&owner=eq.${owner}&select=*&limit=1`);
+}
+async function check(b: Row, who: { owner: string }) {
+  const inv = await mine(b.id, who.owner); if (!inv) return json({ ok: false, error: "Invoice not found." }, 404);
+  return json({ ok: true, status: inv.status, paid: Number(inv.paid), due: r2(Number(inv.total) - Number(inv.paid)), viewed: !!inv.viewed_at });
 }
 async function resend(b: Row, who: { owner: string; uid: string }) {
   const inv = await mine(b.id, who.owner); if (!inv) return json({ ok: false, error: "Invoice not found." }, 404);
@@ -305,6 +312,7 @@ Deno.serve(async (req) => {
     if (!who) return json({ ok: false, error: "Sign in to manage invoices." }, 401);
     if (b.action === "create" || b.op === "create") return await create(b, who);
     if (b.action === "list" || b.op === "list") return await list(who);
+    if (b.op === "check") return await check(b, who);
     if (b.op === "resend") return await resend(b, who);
     if (b.op === "void") return await voidIt(b, who);
     if (b.op === "mark_paid") return await markPaid(b, who);
