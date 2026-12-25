@@ -1,0 +1,69 @@
+/* Settings > Lisa, step by step (portal/lisaset.js), 2026-12-25. The frame is profile.css's .pl-* */
+@top #set-sec-ridge.pl-in-step .st-head { display: none !important }
+@top .ls-tones { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important }
+@top .ls-tones button { all: unset; box-sizing: border-box !important; display: flex !important; flex-direction: column !important; justify-content: flex-start !important; padding: 16px !important; border: 1px solid #DCE2E9 !important; border-radius: 14px !important; background: #FFFFFF !important; cursor: pointer !important; transition: background-color .2s, border-color .2s !important }
+@top .ls-tones button:hover { border-color: #16C79A !important }
+@top .ls-tones button:focus-visible { outline: 2px solid #0B8E69 !important; outline-offset: 2px !important }
+@top .ls-tones button[aria-checked=true] { border-color: #8FDCC5 !important; background: #D5F4E9 !important }
+@top .ls-tones b { display: block !important; font-size: 15.5px !important; font-weight: 600 !important; color: #1F2125 !important }
+@top .ls-tones span { display: block !important; margin-top: 3px !important; font-size: 13.5px !important; line-height: 1.4 !important; color: #5B6472 !important }
+@top .ls .pl-top-a .bpx-btn { min-height: 44px !important; padding-inline: 22px !important }
+@top .ls-greet { padding: 14px 16px !important; border-radius: 18px 18px 18px 6px !important; background: #EEF1F6 !important; font-size: 15px !important; line-height: 1.5 !important; color: #1F2125 !important }
+@top :is(.ls-know, .ls-src) { padding: 16px 18px !important; border: 1px solid #E6EAF0 !important; border-radius: 14px !important }
+@top .ls-src + .ls-src { margin-top: 10px !important }
+@top .ls-know > b { display: block !important; margin-bottom: 8px !important; font-size: 14.5px !important; font-weight: 600 !important; color: #1F2125 !important }
+@top .ls-know dl, @top .ls-mo dl { margin: 0 !important }
+@top .ls-know dl div { display: flex !important; gap: 12px !important; padding: 5px 0 !important; font-size: 14px !important; line-height: 1.45 !important }
+@top .ls-know dt { flex: 0 0 76px !important; color: #5B6472 !important }
+@top .ls-know dd { min-width: 0 !important; margin: 0 !important; color: #1F2125 !important; overflow-wrap: anywhere }
+@top :is(.ls-know, .ls-src) p { margin: 3px 0 0 !important; font-size: 13.5px !important; line-height: 1.45 !important; color: #5B6472 !important }
+@top .ls-know .pl-x { margin: 6px 0 -6px -14px !important }
+@top .ls-src-h { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 16px !important }
+@top .ls-src-h > div label { display: block !important; margin: 0 !important; font-size: 15px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; color: #1F2125 !important }
+@top .ls-src .st-tog { flex: none !important }
+@top .ls-src .ls-none { margin-top: 8px !important; color: #737D8C !important }
+@top .ls :is(.ls-src details, .ls-more) summary { display: inline-flex !important; align-items: center !important; min-height: 40px !important; color: #087355 !important; font-size: 14px !important; font-weight: 600 !important; cursor: pointer !important; list-style: none !important }
+@top .ls summary::-webkit-details-marker { display: none !important }
+@top .ls summary::after { content: ''; width: 7px; height: 7px; margin: -3px 0 0 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s }
+@top .ls details[open] > summary::after { transform: translateY(3px) rotate(225deg) }
+@top .ls-pv { max-height: 220px !important; overflow: auto !important; padding: 12px 14px !important; border-radius: 10px !important; background: #F6F8FB !important; white-space: pre-wrap !important; overflow-wrap: anywhere; font-size: 13.5px !important; line-height: 1.55 !important; color: #3F4650 !important }
+@top .ls-more .pl-f:first-of-type { margin-top: 10px !important }
+@top .ls-more .pl-f:last-child { margin-bottom: 0 !important }
+@top .ls-q { margin-top: 10px !important; padding: 12px 14px 14px !important; border: 1px solid #E6EAF0 !important; border-radius: 14px !important }
+@top .ls-q-h { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important }
+@top .ls-q-h b { font-size: 15px !important; font-weight: 600 !important; color: #1F2125 !important }
+@top .ls-q-h .pl-x { flex: none !important; width: 40px !important; padding: 0 !important; justify-content: center !important; margin-right: -8px !important; color: #5B6472 !important }
+@top #ls-qs { margin-top: 24px !important }
+@top #ls-qs .pl-f:last-child { margin-bottom: 0 !important }
+@top .ls-docs { margin: 24px 0 14px !important }
+@top .ls-docs .pl-f { margin-bottom: 4px !important }
+@top .ls-file { position: relative !important; margin-left: -14px !important }
+@top #ls-filemsg { font-size: 13.5px !important; color: #5B6472 !important }
+@top .ls .bpx-rg-chat { min-height: 200px !important; max-height: min(46vh, 420px) !important }
+@top .ls-asks { margin: 10px 0 12px !important }
+@top .ls-call { margin: 14px 0 0 !important; font-size: 14px !important; color: #5B6472 !important }
+@top .ls-call a { color: #087355 !important; font-weight: 600 !important }
+@top .ls-cut { margin: 16px 0 0 !important; padding: 12px 16px !important; border-radius: 12px !important; background: #FFF4DF !important; font-size: 14px !important; line-height: 1.5 !important; color: #7A5200 !important }
+@top .ls-st { flex: none !important; padding: 7px 13px !important; border-radius: 99px !important; background: #EEF1F6 !important; font-size: 13px !important; font-weight: 600 !important; color: #5B6472 !important; white-space: nowrap !important }
+@top .ls-st.live { background: #D5F4E9 !important; color: #075E46 !important }
+@top .ls-st.dirty { background: #FFF4DF !important; color: #7A5200 !important }
+@top .ls-mo h4 { margin: 0 0 6px !important; font-size: 17px !important; font-weight: 650 !important; letter-spacing: -.015em !important; color: #1F2125 !important }
+@top .ls-mo dl div { display: flex !important; justify-content: space-between !important; gap: 14px !important; padding: 11px 0 !important; border-top: 1px solid #EDF0F4 !important; font-size: 14.5px !important }
+@top .ls-mo dl div:first-child { border-top: 0 !important }
+@top .ls-mo dt { color: #5B6472 !important }
+@top .ls-mo dd { margin: 0 !important; font-weight: 650 !important; font-variant-numeric: tabular-nums !important; color: #1F2125 !important }
+@uf.bpx-dark .ls-tones button { background: #16181B !important; border-color: #34383E !important }
+@uf.bpx-dark .ls-tones button[aria-checked=true] { background: rgba(22,199,154,.18) !important; border-color: rgba(22,199,154,.4) !important }
+@uf.bpx-dark :is(.ls-know, .ls-src, .ls-q) { border-color: #34383E !important }
+@uf.bpx-dark :is(.ls-tones b, .ls-greet, .ls-know > b, .ls-know dd, .ls-src-h > div label, .ls-q-h b, .ls-mo h4, .ls-mo dd) { color: #E8ECF3 !important }
+@uf.bpx-dark :is(.ls-tones span, .ls-know dt, .ls-know p, .ls-src p, .ls-src .ls-none, .ls-mo dt, .ls-call, #ls-filemsg, .ls-q-h .pl-x) { color: #A6AEBB !important }
+@uf.bpx-dark :is(.ls-greet, .ls-pv) { background: #272A2E !important; color: #E8ECF3 !important }
+@uf.bpx-dark .ls-mo dl div { border-top-color: #2D3136 !important }
+@uf.bpx-dark :is(.ls summary, .ls-call a) { color: #6FE0C2 !important }
+@uf.bpx-dark .ls-st:not(.live, .dirty) { background: #2B2F34 !important; color: #C2CAD6 !important }
+@uf.bpx-dark .ls-st.live { background: rgba(22,199,154,.18) !important; color: #8CE9CE !important }
+@uf.bpx-dark :is(.ls-st.dirty, .ls-cut) { background: rgba(217,164,65,.16) !important; color: #F0C878 !important }
+@media (max-width: 760px) {
+  @top .ls-tones { grid-template-columns: minmax(0, 1fr) !important }
+  @top .ls-tones button { padding: 13px 16px !important }
+}

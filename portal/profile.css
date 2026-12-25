@@ -6,7 +6,7 @@
 /* the page: one step on the left, the homeowner's view on the right */
 #bpx .pl .sr, #bpx .pf-e .sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important }
 @top #set-sec-listing.pl-in-step .st-head { display: none !important }
-@top #pl { padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; scroll-margin-top: 84px !important }
+@top :is(#pl, #ls) { padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; scroll-margin-top: 84px !important }
 @top .pl [hidden] { display: none !important }
 @top .pl-cols { display: grid !important; grid-template-columns: minmax(0, 1fr) 380px !important; gap: 28px !important; align-items: start !important }
 @top .pl-main { min-width: 0 !important }
@@ -237,7 +237,7 @@
   @top .pl-rows { padding: 4px 18px !important }
   @top .pl-bar .pl-seg span { display: none !important }
   @top .pl-x { padding: 0 9px !important }
-  @top .pl-x:last-child { margin-right: -9px !important }
+  @top .pl-bar-t .pl-x:last-child { padding-right: 0 !important }
   @top :is(.pl-step, .pf-s) h3 { font-size: 22px !important }
   @top .pf-g { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px 12px !important }
   @top .pf-add { padding: 10px !important }

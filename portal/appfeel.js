@@ -99,7 +99,7 @@
          sent, never overwritten. A page you opened from a list (a contact, a project) stays open. */
       var v = window._bpCurView, detail = !!document.querySelector('#bpx.bp-m-detail'), t0 = Date.now();
       fresh().then(function () {
-        if (!detail && !(v === 'settings' && window.bpPro && bpPro.busy && bpPro.busy())) { window.__bpRedraw = Date.now(); try { bpNav(v); } catch (e) {} }
+        if (!detail && !(v === 'settings' && ((window.bpPro && bpPro.busy && bpPro.busy()) || (window.bpLisaSet && bpLisaSet.busy())))) { window.__bpRedraw = Date.now(); try { bpNav(v); } catch (e) {} }
         setTimeout(function () { P.busy = false; reset(); }, Math.max(0, 700 - (Date.now() - t0)));
       });
     } else reset();
