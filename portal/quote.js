@@ -42,13 +42,25 @@
     var s = {}; try { s = (bpSettingsGet() || {}).quoteDefaults || {}; } catch (e) {}
     var d = function (k, v) { return s[k] == null || s[k] === '' ? v : s[k]; };
     return { mkMat: d('mkMat', 20), mkLab: d('mkLab', 25), mkOth: d('mkOth', 10), taxPct: d('taxPct', (Q.stateTax && Q.stateTax()) ? Q.stateTax().rate : 0), taxOn: d('taxOn', 'materials'),
-      show: d('show', 'items'), validDays: d('validDays', 14), depositPct: d('depositPct', 50), gbbMode: s.gbbMode === 'pick' ? 'pick' : 'choose' };
+      show: d('show', 'items'), validDays: d('validDays', 14), depositPct: d('depositPct', 50), gbbMode: s.gbbMode === 'pick' ? 'pick' : 'choose', invDays: +d('invDays', 7) };
   }
+  /* Settings > Estimates & invoices (portal/setmore.js) */
+  Q.defaults = defs;
+  var defT = 0, defW = [];
+  Q.setDefaults = function (p, slow) {
+    var st = bpSettingsGet() || {}; st.quoteDefaults = Object.assign({}, st.quoteDefaults || {}, p); bpSettingsSet(st);
+    if (p.gbbMode) try { localStorage.setItem('bp.gbbMode', p.gbbMode); } catch (e) {}
+    /* while typing, one save after the last key */
+    return new Promise(function (ok, no) {
+      defW.push([ok, no]); clearTimeout(defT);
+      defT = setTimeout(function () { var w = defW; defW = []; Promise.resolve(window.bpSettingsPush ? bpSettingsPush(bpSettingsGet()) : false).then(function (r) { w.forEach(function (x) { x[0](r); }); }, function (e) { w.forEach(function (x) { x[1](e); }); }); }, slow ? 600 : 0);
+    });
+  };
   Q.saveDefaults = function () {
     var j = job(Q.id); if (!j) return; var q = j.quote;
     try {
       var st = bpSettingsGet() || {};
-      st.quoteDefaults = { mkMat: q.mkMat, mkLab: q.mkLab, mkOth: q.mkOth, taxPct: q.taxPct, taxOn: q.taxOn, show: q.show, validDays: q.validDays, depositPct: (st.quoteDefaults || {}).depositPct || 50, gbbMode: (st.quoteDefaults || {}).gbbMode || 'choose' };
+      st.quoteDefaults = Object.assign({}, st.quoteDefaults || {}, { mkMat: q.mkMat, mkLab: q.mkLab, mkOth: q.mkOth, taxPct: q.taxPct, taxOn: q.taxOn, show: q.show, validDays: q.validDays });
       bpSettingsSet(st); if (window.bpSettingsPush) bpSettingsPush(st);
       toast('Saved. New estimates start with these markups.', 'success');
     } catch (e) {}
@@ -1001,7 +1013,7 @@
   }
   window.bpInvoiceFrom = function (jid, mode, stepId) { var j = job(jid); bpInvOpen(j ? j.contactId : null, jid, mode, stepId); };
   function invInit(contactId, jobId, stepId) {
-    Q.inv = { contactId: contactId || null, jobId: jobId || null, stepId: stepId || null, type: 'full', pct: defs().depositPct, taxPct: defs().taxPct, amount: '', lines: [], base: 0, billed: 0, days: 7, via: lastVia(), desc: '' };
+    Q.inv = { contactId: contactId || null, jobId: jobId || null, stepId: stepId || null, type: 'full', pct: defs().depositPct, taxPct: defs().taxPct, amount: '', lines: [], base: 0, billed: 0, days: defs().invDays, via: lastVia(), desc: '' };
     invLoad(); return Q.inv;
   }
   window.bpInvOpen = async function (contactId, jobId, mode, stepId) {

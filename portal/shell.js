@@ -183,7 +183,7 @@
   function s4Foot() {
     var note = LS.get('bpS4Note') === 'seen-1' ? '' : '<div class="hl-s4note" id="hlS4Note"><small>NEW</small><b>Income &amp; Expenses tabs</b><span>Every dollar in and out, by month.</span>'
       + '<a href="#" onclick="bpNav(\'finincome\');return false">Take a look</a><button type="button" aria-label="Hide" onclick="bpShell.s4Note(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
-    return note + (crew() || !allows('settings') ? '' : '<a class="hl-ni hl-sm" data-sec="settings" data-view="settings" href="#" onclick="bpNav(\'settings\');return false">' + ico('settings') + '<span class="hl-nl">Settings</span></a>')
+    return note + (!allows('settings') ? '' : '<a class="hl-ni hl-sm" data-sec="settings" data-view="settings" href="#" onclick="bpNav(\'settings\');return false">' + ico('settings') + '<span class="hl-nl">Settings</span></a>')
       + '<a class="hl-ni hl-sm" href="#" onclick="bpShell.help(this);return false">' + ico('help') + '<span class="hl-nl">Help</span></a>';
   }
 
@@ -229,7 +229,7 @@
     }
     nav.innerHTML = h;
     var foot = $('hlSideFoot');
-    if (foot) foot.innerHTML = (crew() || !allows('settings') ? '' : row('data-sec="settings" data-view="settings"', 'Settings', 'settings', "bpNav('settings')"))
+    if (foot) foot.innerHTML = (!allows('settings') ? '' : row('data-sec="settings" data-view="settings"', 'Settings', 'settings', "bpNav('settings')"))
       + '<button type="button" class="hl-ni hl-collapse" onclick="bpShell.collapse()" title="Collapse sidebar" aria-label="Collapse sidebar">' + ico('collapse') + '<span class="hl-nl">Collapse</span></button>';
     var q = document.querySelector('#bpxSide .hl-quick'); if (q) q.hidden = crew();
     paintAcct();
@@ -452,7 +452,7 @@
     var c = crew();
     var sw = function () { return '<span class="hl-sw' + (dark() ? ' on' : '') + '" aria-hidden="true"><i></i></span>'; };
     var items = [];
-    if (!c && allows('settings')) items.push({ t: 'Business settings', ico: 'settings', fn: function () { bpNav('settings'); } });
+    if (allows('settings')) items.push({ t: c ? 'Settings' : 'Business settings', ico: 'settings', fn: function () { bpNav('settings'); } });
     if (!c && allows('settings')) items.push({ t: 'Plan & billing', ico: 'card', fn: S.plan });
     items.push({ t: 'Switch theme', ico: 'moon', keep: true, right: sw(), fn: function (b) { if (window.bpToggleTheme) bpToggleTheme(); var s = b.querySelector('.hl-sw'); if (s) s.classList.toggle('on', dark()); b.setAttribute('aria-checked', String(dark())); } });
     if (!c && !phone()) items.push({ t: s4() ? 'Use the classic layout' : 'Try the new layout', ico: 'dashboard', fn: function () { S.layout(s4() ? 'classic' : 'new'); } });
@@ -462,13 +462,7 @@
     var m = S.menu(btn, items, { head: '<b>' + esc(bizName()) + '</b><small>' + esc(sub() ? 'Subcontractor' : c ? 'Crew' : (planName() || 'OS')) + '</small>', side: !phone() && app().classList.contains('hl-min') });
     if (m) { var d = [].slice.call(m.querySelectorAll('.hl-mi')).filter(function (x) { return /Switch theme/.test(x.textContent); })[0]; if (d) { d.setAttribute('role', 'menuitemcheckbox'); d.setAttribute('aria-checked', String(dark())); } }
   };
-  S.plan = function () {
-    bpNav('settings');
-    setTimeout(function () {
-      var el = document.querySelector('#bpxViewArea [id*="plan" i], #bpxViewArea [class*="plan" i]');
-      if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' });
-    }, 120);
-  };
+  S.plan = function () { bpSetOpen('plan'); };
 
   /* ---------- quick add ---------- */
   function openAfter(view, fn) {
@@ -553,7 +547,7 @@
     var c = crew(), name = ownerName() || bizName();
     var sw = function () { return '<span class="hl-sw' + (dark() ? ' on' : '') + '" aria-hidden="true"><i></i></span>'; };
     var items = [];
-    if (!c && allows('settings')) items.push({ t: 'Settings', ico: 'settings', fn: function () { bpNav('settings'); } });
+    if (allows('settings')) items.push({ t: 'Settings', ico: 'settings', fn: function () { bpNav('settings'); } });
     if (!c && allows('settings')) items.push({ t: 'Plan & billing', ico: 'card', fn: S.plan });
     items.push({ t: 'Dark mode', ico: 'moon', keep: true, right: sw(), fn: function (b) { if (window.bpToggleTheme) bpToggleTheme(); var s = b.querySelector('.hl-sw'); if (s) s.classList.toggle('on', dark()); b.setAttribute('aria-checked', String(dark())); } });
     if (!c && !phone()) items.push({ t: s4() ? 'Use the classic layout' : 'Try the new layout', ico: 'dashboard', fn: function () { S.layout(s4() ? 'classic' : 'new'); } });

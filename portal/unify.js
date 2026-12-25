@@ -89,20 +89,5 @@
       });
     });
   };
-  /* opening a section, or going back to the list, moves like everything else */
-  function hook() {
-    var f = window.bpSetTab; if (typeof f !== 'function' || f._uf) return;
-    var w = function (t) {
-      var r = f.apply(this, arguments);
-      requestAnimationFrame(function () { var s = document.getElementById('set-sec-' + (window._bpSetSec || t)); if (s && s.offsetParent) rise([].slice.call(s.children)); });
-      return r;
-    };
-    for (var k in f) { try { w[k] = f[k]; } catch (x) {} } w._uf = 1; window.bpSetTab = w;
-  }
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.st-back'); if (!b) return;
-    requestAnimationFrame(function () { rise([].slice.call(document.querySelectorAll('#bpxViewArea .st-navs > *'))); });
-  });
-  if (document.readyState === 'complete') hook(); else window.addEventListener('load', hook);
-  setTimeout(hook, 1500);
+  /* opening a section and going back move in portal/stpage.js */
 })();

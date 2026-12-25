@@ -23,8 +23,8 @@
   /* what each role may open */
   /* crew get their own pages (portal/crewapp.js), nothing else;
      a subcontractor gets theirs (portal/subapp.js), and Messages */
-  var CREW = { crewdash: 1, crewclock: 1, crewhome: 1, crewprojects: 1, crewid: 1, crewmsgs: 1, assets: 1 };
-  var SUB = { subjobs: 1, subinvoices: 1, subchanges: 1, subcomply: 1, crewmsgs: 1, subcompany: 1 };
+  var CREW = { crewdash: 1, crewclock: 1, crewhome: 1, crewprojects: 1, crewid: 1, crewmsgs: 1, assets: 1, settings: 1 };   /* settings: their own (portal/setmore.js) */
+  var SUB = { subjobs: 1, subinvoices: 1, subchanges: 1, subcomply: 1, crewmsgs: 1, subcompany: 1, settings: 1 };
   var CREW_ONLY = { crewdash: 1, crewclock: 1, crewhome: 1, crewprojects: 1, crewid: 1, crewmsgs: 1, subjobs: 1, subinvoices: 1, subchanges: 1, subcomply: 1, subcompany: 1 };
   window.bpTeamAllows = function (view) {
     if (T.role === 'crew') return !!CREW[view];
@@ -97,7 +97,7 @@
           + '<div class="tm-acts">' + (m.joined ? '' : '<button class="bpx-linkbtn" onclick="bpTeamResend(\'' + m.id + '\')">Resend invite</button>') + '<button class="bpx-linkbtn tm-del" onclick="bpTeamRemove(\'' + m.id + '\',\'' + esc(m.name || m.email) + '\')">Remove</button></div></div>';
       }).join('') + '</div>';
     return '<div class="bpx-panel">'
-      + '<div class="tm-roles"><div><b>Office</b><span>' + (noOffice ? 'That is you on ' + L.name + '. Office staff logins come with Enterprise.' : 'Everything you see, except billing and this page.') + '</span></div><div><b>Crew</b><span>Projects, calendar, materials and messages. No money, no settings.</span></div></div>'
+      + '<div class="tm-roles"><div><b>Office</b><span>' + (noOffice ? 'That is you on ' + L.name + '. Office staff logins come with Enterprise.' : 'Everything you see, except billing and this page.') + '</span></div><div><b>Crew</b><span>Projects, calendar, materials and messages. No money, no business settings.</span></div></div>'
       + (window.bpLocked && bpLocked('subs') ? '' : '<div class="tm-note" style="margin-bottom:12px">Subcontractors get their own login from <a href="#" onclick="bpNav(\'subs\');return false">Projects &rsaquo; Subcontractors</a>: they see only the jobs you put them on.</div>')
       + list + '</div>'
       + (L ? '<div class="tm-limit' + (full ? ' full' : '') + '"><span class="ms">' + (full ? 'lock' : 'group') + '</span><div>' + (L.crew ? '<b>Team logins: ' + crewCount() + ' of ' + L.crew + '</b><span>On ' + L.name + ' you have 5 logins: yours, plus up to ' + L.crew + ' crew or office. ' : '<b>Just your login on ' + L.name + '</b><span>' + (crewCount() ? 'People added earlier keep their login. ' : '') + 'Crew gives you 5 logins, with the crew app and time clock. ') + (full && L.crew ? 'Remove someone to add another, or ' : L.crew ? 'Need more people? ' : '') + '<a href="#" onclick="bpChangePlan(\'' + L.next + '\');return false">Move to ' + L.nextName + '</a>.</span></div></div>' : '')

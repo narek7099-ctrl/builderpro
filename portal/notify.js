@@ -302,13 +302,13 @@
     if (ev === 'INSERT' && row) {
       var had = N.items.some(function (x) { return x.id === row.id; });
       N.items = [row].concat(N.items.filter(function (x) { return x.id !== row.id; })).slice(0, 80);
-      if (!had && !row.read_at) desktop(row);
+      if (!had && !row.read_at) { desktop(row); chime(); }
     } else if (ev === 'UPDATE' && row) {
       var fresh = Date.parse(row.created_at) > Date.now() - 60000 && !row.read_at;
       var old = N.items.filter(function (x) { return x.id === row.id; })[0];
       N.items = N.items.filter(function (x) { return x.id !== row.id; }).concat([row]);
       N.items.sort(function (a, b) { return Date.parse(b.created_at) - Date.parse(a.created_at); });
-      if (fresh && (!old || old.body !== row.body)) desktop(row);   /* team chat refreshes one row per thread */
+      if (fresh && (!old || old.body !== row.body)) { desktop(row); chime(); }   /* team chat refreshes one row per thread */
     } else return;
     paint();
   }
@@ -354,6 +354,20 @@
     try {
       var x = new Notification(n.title || 'BuilderPro', { body: n.body || '', tag: 'bp-' + n.id, icon: 'assets/brand/logo-mark-128.png' });
       x.onclick = function () { try { window.focus(); } catch (e) {} x.close(); if (!n.read_at) N.markRead(n.id); N.follow(n.link, n.job_id); };
+    } catch (e) {}
+  }
+  /* a soft two-note sound (Settings > Notifications, off until picked). One tab plays it, not all of them. */
+  function chime(test) {
+    if (!test && (LS.get('ntSound') !== '1' || quiet() || Date.now() - (+LS.get('ntSoundAt') || 0) < 2500)) return;
+    LS.set('ntSoundAt', String(Date.now()));
+    try {
+      var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      var c = N.ac || (N.ac = new A()); if (c.state === 'suspended') c.resume();
+      [[660, 0], [880, .13]].forEach(function (x) {
+        var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + x[1];
+        o.type = 'sine'; o.frequency.value = x[0]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.14, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .42);
+        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .45);
+      });
     } catch (e) {}
   }
   N.desktopOn = function () {
@@ -407,10 +421,11 @@
     host.setAttribute('data-nt-prefs', '1');
     if (!N.prefs) { host.innerHTML = '<div class="nt-empty"><span>Loading…</span></div>'; prefsLoad().then(function () { N.settings(host, compact); }); return; }
     var p = N.prefs, r = role(), ds = desktopState();
+    var kindsOf = function (gi) { return Object.keys(KINDS).filter(function (k) { return KINDS[k].g === gi && KINDS[k].r.indexOf(r) >= 0 && !KINDS[k].off; }); };
+    var allOn = function (gi) { return kindsOf(gi).every(function (k) { return p.prefs[k] !== 'off'; }); };
     var groups = GROUPS.map(function (gname, gi) {
-      var ks = Object.keys(KINDS).filter(function (k) { return KINDS[k].g === gi && KINDS[k].r.indexOf(r) >= 0 && !KINDS[k].off; });
-      if (!ks.length) return '';
-      return '<fieldset class="nt-grp"><legend>' + esc(gname) + '</legend>' + ks.map(function (k) {
+      var ks = kindsOf(gi); if (!ks.length) return '';
+      return '<fieldset class="nt-grp"><legend>' + esc(gname) + (ks.length > 1 ? '<button type="button" class="nt-all" data-nt-all="' + gi + '">' + (allOn(gi) ? 'Turn all off' : 'Turn all on') + '</button>' : '') + '</legend>' + ks.map(function (k) {
         return sw('nt-k-' + k, p.prefs[k] !== 'off', esc(KINDS[k].t), '', 'data-nt-kind="' + k + '"');
       }).join('') + '</fieldset>';
     }).join('');
@@ -419,29 +434,36 @@
       : ds === 'granted' ? sw('nt-desk', LS.get('ntDesk') === '1', 'Desktop alerts', 'A pop-up from the browser when something new comes in and this tab isn’t in front.', 'data-nt-desk="1"')
       : '<button type="button" class="nt-btn" data-nt-deskon="1">' + svg('screen') + 'Turn on desktop alerts</button><div class="nt-note">Your browser will ask first. Only for this browser.</div>';
     host.innerHTML = '<div class="nt-set' + (compact ? ' compact' : '') + '">'
-      + '<p class="nt-intro">Pick what lands in your bell. Everything stays on until you turn it off.</p>'
-      + groups
       + '<fieldset class="nt-grp"><legend>How you hear about it</legend>'
         + '<div class="nt-desk" id="ntDeskRow">' + desk + '</div>'
-        + sw('nt-email', p.email, 'Email me too <span class="nt-soon">Coming soon</span>', 'Saved now; emails start when this goes live.', 'data-nt-ch="email"')
-        + sw('nt-sms', p.sms, 'Text me too <span class="nt-soon">Coming soon</span>', 'Saved now; texts start when this goes live.', 'data-nt-ch="sms"')
-        + '<div class="nt-quiet"><span class="nt-swt"><b>Quiet hours</b><small>No desktop alerts between these times. The bell still counts.</small></span>'
-          + '<span class="nt-qt"><input type="time" id="nt-qf" aria-label="Quiet from" value="' + esc((p.quiet_from || '').slice(0, 5)) + '"><span>to</span><input type="time" id="nt-qt" aria-label="Quiet until" value="' + esc((p.quiet_to || '').slice(0, 5)) + '"></span></div>'
+        + sw('nt-sound', LS.get('ntSound') === '1', 'Sound', 'A soft sound while BuilderPro is open. Saved on this device.', 'data-nt-sound="1"')
+        + sw('nt-quiet', !!(p.quiet_from && p.quiet_to), 'Quiet hours', 'No pop-ups or sound between these times. The bell still counts.', 'data-nt-quiet="1"')
+        + '<div class="nt-qrow' + (p.quiet_from && p.quiet_to ? ' on' : '') + '"><div><span class="nt-qt"><input type="time" id="nt-qf" aria-label="Quiet from" value="' + esc((p.quiet_from || '20:00').slice(0, 5)) + '"><span>to</span><input type="time" id="nt-qt" aria-label="Quiet until" value="' + esc((p.quiet_to || '07:00').slice(0, 5)) + '"></span></div></div>'
       + '</fieldset>'
+      + groups
       + '<div class="nt-saved" aria-live="polite"></div></div>';
+    var label = function (gi) { var b = host.querySelector('[data-nt-all="' + gi + '"]'); if (b) b.textContent = allOn(gi) ? 'Turn all off' : 'Turn all on'; };
     host.onchange = function (e) {
       var t = e.target;
-      if (t.hasAttribute('data-nt-kind')) { var k = t.getAttribute('data-nt-kind'); if (t.checked) delete p.prefs[k]; else p.prefs[k] = 'off'; prefsSave(host); }
-      else if (t.hasAttribute('data-nt-ch')) { p[t.getAttribute('data-nt-ch')] = t.checked; prefsSave(host); }
-      else if (t.id === 'nt-qf' || t.id === 'nt-qt') { p.quiet_from = $('nt-qf').value || null; p.quiet_to = $('nt-qt').value || null; prefsSave(host); }
+      if (t.hasAttribute('data-nt-kind')) { var k = t.getAttribute('data-nt-kind'); if (t.checked) delete p.prefs[k]; else p.prefs[k] = 'off'; label(KINDS[k].g); prefsSave(host); }
+      else if (t.hasAttribute('data-nt-sound')) { LS.set('ntSound', t.checked ? '1' : '0'); if (t.checked) chime(true); }
+      else if (t.hasAttribute('data-nt-quiet') || t.id === 'nt-qf' || t.id === 'nt-qt') {
+        var on = host.querySelector('[data-nt-quiet]').checked, f = host.querySelector('#nt-qf'), u = host.querySelector('#nt-qt');
+        p.quiet_from = on ? f.value || null : null; p.quiet_to = on ? u.value || null : null;
+        host.querySelector('.nt-qrow').classList.toggle('on', on); prefsSave(host);
+      }
       else if (t.hasAttribute('data-nt-desk')) { LS.set('ntDesk', t.checked ? '1' : '0'); }
     };
-    host.onclick = function (e) { var b = e.target.closest('[data-nt-deskon]'); if (b) { e.stopPropagation(); N.desktopOn(); } };
+    host.onclick = function (e) { var b = e.target.closest('[data-nt-deskon]'); if (b) { e.stopPropagation(); N.desktopOn(); return; }
+      var a = e.target.closest('[data-nt-all]'); if (!a) return;
+      e.preventDefault(); e.stopPropagation();
+      var gi = +a.getAttribute('data-nt-all'), on = !allOn(gi);
+      kindsOf(gi).forEach(function (k) { if (on) delete p.prefs[k]; else p.prefs[k] = 'off'; var c = host.querySelector('[data-nt-kind="' + k + '"]'); if (c) c.checked = on; });
+      label(gi); prefsSave(host);
+    };
   };
   N.toSettings = function () {
-    window._bpSetSec = 'notify';
-    bpNav('settings');
-    setTimeout(function () { if (window.bpSetTab) bpSetTab('notify'); }, 60);
+    bpSetOpen('notify');
   };
   /* Settings > Notifications calls this (index.html) */
   window.bpNotifySettings = function () { N.settings($('bpx-nt-host')); };

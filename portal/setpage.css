@@ -1,0 +1,163 @@
+/* Settings, for every login (2026-12-25; portal/stpage.js, portal/setmore.js). Last word on the settings pages.
+   Computer: list on the left, page on the right, one card style, one width. Phone: list, then page. */
+
+/* ---- computer: two panes ---- */
+@uf #bpxViewArea .st.st-2p { display: grid !important; grid-template-columns: 248px minmax(0, 760px) !important; gap: 36px !important; align-items: start !important; justify-content: center !important; max-width: 1100px !important; margin: 0 auto !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important }
+@uf #bpxViewArea .st.st-2p .st-rail { display: block !important; position: sticky !important; top: 76px !important; align-self: start !important; width: auto !important; min-height: 0 !important; max-height: calc(100dvh - 96px) !important; overflow-y: auto !important; overscroll-behavior: contain; scrollbar-width: none; padding: 2px 2px 20px !important; margin: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important }
+@uf #bpxViewArea .st.st-2p .st-rail::-webkit-scrollbar { display: none }
+@uf #bpxViewArea .st.st-2p .st-rail > .st-plan { display: none !important }
+@uf #bpxViewArea .st.st-2p .st-navs { display: block !important; padding: 0 !important; margin: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; overflow: visible !important }
+@uf #bpxViewArea .st.st-2p .st-find input { height: 40px !important; min-height: 40px !important; border-radius: 999px !important; background: #FFFFFF !important; font-size: 14px !important; padding-left: 38px !important }
+@uf #bpxViewArea .st.st-2p .st-gh { display: block !important; margin: 18px 0 4px !important; padding: 0 12px !important; font-size: 12.5px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--uf-mu) !important }
+@uf #bpxViewArea .st.st-2p .st-navg { display: flex !important; flex-direction: column !important; gap: 2px !important; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important }
+@uf #bpxViewArea .st.st-2p .st-nav { display: flex !important; align-items: center !important; gap: 11px !important; width: 100% !important; height: 38px !important; min-height: 38px !important; padding: 0 12px !important; margin: 0 !important; border: 0 !important; border-radius: 999px !important; background: transparent !important; box-shadow: none !important; color: var(--uf-ink) !important; font-size: 14px !important; font-weight: 500 !important; text-align: left !important; transition: background-color .2s, color .2s !important }
+@uf #bpxViewArea .st.st-2p .st-nav::before, @uf #bpxViewArea .st.st-2p .st-nav::after { display: none !important; content: none !important }
+@uf #bpxViewArea .st.st-2p .st-nav:hover { background: rgba(31,33,37,.05) !important }
+@uf #bpxViewArea .st.st-2p .st-nav.on { background: var(--uf-on) !important; color: var(--uf-ont) !important; font-weight: 600 !important }
+@uf #bpxViewArea .st.st-2p .st-nav > .ms:first-child { width: auto !important; height: auto !important; background: none !important; font-size: 19px !important; color: #737D8C !important }
+@uf #bpxViewArea .st.st-2p .st-nav.on > .ms:first-child { color: inherit !important }
+@uf #bpxViewArea .st.st-2p .st-nav .st-t { flex: 1 1 auto; min-width: 0 }
+@uf #bpxViewArea .st.st-2p .st-nav .st-t b { font: inherit !important; color: inherit !important; white-space: nowrap }
+@uf #bpxViewArea .st.st-2p .st-nav .st-t small, @uf #bpxViewArea .st.st-2p .st-nav .st-st:not(.todo) { display: none !important }
+/* something to finish: a small amber dot (the words stay for screen readers) */
+@uf #bpxViewArea .st.st-2p .st-nav .st-st.todo { display: block !important; flex: none !important; width: 8px !important; height: 8px !important; padding: 0 !important; border-radius: 50% !important; background: #E2A23A !important; font-size: 0 !important; overflow: hidden !important }
+@uf #bpxViewArea .st.st-2p .st-nav .st-go-i { display: block !important; margin: 0 -4px 0 0 !important; font-size: 18px !important; color: #A0A6B0 !important }
+@uf.bpx-dark #bpxViewArea .st.st-2p .st-find input { background: #1E2024 !important }
+@uf.bpx-dark #bpxViewArea .st.st-2p .st-nav:not(.on):hover { background: rgba(255,255,255,.06) !important }
+@uf #bpxViewArea .st.st-2p .st-body { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 0 40px !important; border-radius: 0 !important; width: auto !important; max-width: none !important; min-width: 0 !important; min-height: calc(100dvh - 130px) }
+@uf #bpxViewArea .st.st-2p:not(.st-solo) .st-back { display: none !important }
+/* the Find a Pro editor and its preview need the whole width */
+@uf #bpxViewArea .st.st-2p.st-solo { grid-template-columns: minmax(0, 1120px) !important; max-width: 1120px !important }
+@uf #bpxViewArea .st.st-2p.st-solo .st-rail { display: none !important }
+@uf #bpxViewArea .st.st-2p.st-solo .st-back { display: inline-flex !important; align-items: center; gap: 2px; margin: 0 0 12px -8px !important; padding: 0 14px 0 6px !important; border: 0 !important; background: none !important; box-shadow: none !important; color: var(--uf-mu) !important; font-size: 14px !important; width: auto !important; cursor: pointer }
+
+/* ---- every page: the same head, cards and rows ---- */
+@uf #bpxViewArea .st .st-sec { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important }
+@uf #bpxViewArea .st .st-head { margin: 0 0 18px !important; padding: 0 !important; border: 0 !important }
+@uf:not(.bp-m) #bpxViewArea .st .st-head h2 { font-size: 24px !important; line-height: 1.2 !important; font-weight: 650 !important; letter-spacing: -.02em !important }
+@uf #bpxViewArea .st .st-sec > .st-head + :is(.st-grp, .ac-h) { margin-top: 0 !important }
+@uf #bpxViewArea .st .nt-set { max-width: none !important }
+@uf:not(.bp-m) #bpxViewArea .st .st-row:not(.st-wide):not(.st-hr) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) !important; gap: 24px !important }
+@uf #bpxViewArea .st .st-row .st-row-c:empty { display: none !important }
+@uf #bpxViewArea .st .st-seg { flex-wrap: wrap }
+@uf #bpxViewArea .st .st-ctl > select { width: 100%; max-width: 280px; height: 42px !important; border-radius: 12px !important; padding: 0 36px 0 14px !important; font-size: 14.5px !important }
+@uf #bpxViewArea .st .st-note { margin: -8px 0 4px !important; font-size: 13.5px !important; line-height: 1.5; color: var(--uf-mu) !important }
+@uf #bpxViewArea .st .st-note > span { margin-left: 8px; font-weight: 600; color: #0B8E69 }
+@uf #bpxViewArea .st .st-note > span.err { color: #7A5200 }
+@uf #bpxViewArea .st .st-end { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 18px 4px 0; font-size: 13px; color: var(--uf-mu) }
+@uf #bpxViewArea .st .st-end .bpx-rowbtn { margin: 0 !important }
+
+/* percent boxes */
+@uf .st-pcts { display: flex; gap: 12px; flex-wrap: wrap }
+@uf .st-pct { display: block !important; margin: 0 !important; width: 104px }
+@uf .st-pct small { display: block; margin: 0 0 5px 2px; font-size: 12.5px; font-weight: 500; color: var(--uf-mu) }
+@uf .st-pct > span { position: relative; display: block }
+@uf .st-pct input { width: 100% !important; height: 42px !important; border-radius: 12px !important; padding: 0 30px 0 14px !important; font-size: 15px !important; font-variant-numeric: tabular-nums }
+@uf .st-pct i { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 14px; color: var(--uf-mu); pointer-events: none }
+
+/* theme pictures */
+@uf .st-row.st-wide { display: block !important }
+@uf .st-row.st-wide .st-lab { margin: 0 0 12px !important }
+@uf .st-themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
+@uf .st-tc { display: block !important; width: 100% !important; min-width: 0; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 7px 7px 10px !important; border: 1px solid var(--uf-line) !important; border-radius: 16px !important; background: transparent !important; box-shadow: none !important; color: var(--uf-ink) !important; cursor: pointer; transition: border-color .2s, background-color .2s, transform .15s !important }
+@uf .st-tc:hover { border-color: #B9C3CF !important }
+@uf .st-tc:active { transform: scale(.98) }
+@uf .st-tc.on { border-color: #16C79A !important; background: #EFFAF6 !important; box-shadow: 0 0 0 1px #16C79A !important }
+@uf.bpx-dark .st-tc.on { background: rgba(22,199,154,.12) !important }
+@uf .st-tc > b { display: block; margin-top: 9px; font-size: 13.5px; font-weight: 600; text-align: center; color: inherit }
+@uf .st-ta { position: relative; display: block; height: 78px; border-radius: 10px; overflow: hidden; background: #EEF1F6 }
+@uf .st-ta i { position: absolute; border-radius: 4px; background: #FFFFFF }
+@uf .st-ta .a { left: 0; top: 0; bottom: 0; width: 24%; border-radius: 0; background: #F8FAFC }
+@uf .st-ta .b { left: 31%; top: 13px; width: 32%; height: 7px; background: #16C79A }
+@uf .st-ta .c { left: 31%; right: 7%; top: 28px; height: 16px }
+@uf .st-ta .d { left: 31%; right: 7%; top: 50px; height: 16px }
+@uf .st-ta.k { background: #16181B }
+@uf .st-ta.k .a { background: #1E2024 }
+@uf .st-ta.k :is(.c, .d) { background: #2A2E33 }
+@uf .st-ts { position: relative; display: block }
+@uf .st-ts .st-ta + .st-ta { position: absolute; inset: 0; clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%) }
+
+/* hours */
+@uf #bpxViewArea .st .st-row.st-hr { display: block !important; padding: 18px 0 8px !important }
+@uf .st-hrt { margin: 0 0 10px }
+@uf .st-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0 }
+@uf .st-chip { height: 34px !important; min-height: 34px !important; margin: 0 !important; padding: 0 14px !important; width: auto !important; border: 1px solid var(--uf-line) !important; border-radius: 999px !important; background: transparent !important; box-shadow: none !important; color: var(--uf-ink) !important; font-size: 13px !important; font-weight: 500 !important; cursor: pointer; transition: background-color .2s, border-color .2s, transform .15s !important }
+@uf .st-chip:hover { background: #F4F7FA !important; border-color: #C9D2DC !important }
+@uf.bpx-dark .st-chip:hover { background: rgba(255,255,255,.06) !important }
+@uf .st-chip:active { transform: scale(.97) }
+@uf:not(.bp-m) #bpxViewArea .st .st-hrs .bpx-hrs-row { grid-template-columns: 120px 56px 1fr !important }
+@uf #bpxViewArea .st .st-hrs .bpx-hrs-row:last-child { border-bottom: 0 !important }
+
+/* account card */
+@uf #set-sec-owner .ac-card { background: #FFFFFF !important; box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05) !important; padding: 18px 22px !important; margin: 0 0 8px !important }
+@uf.bpx-dark #set-sec-owner .ac-card { background: #1E2024 !important; box-shadow: none !important; border: 1px solid #34383E !important }
+@uf #set-sec-owner #ac-av :is(.bpx-av, [class*=avatar], .st-myav) { background: #D5F4E9 !important; color: #075E46 !important; box-shadow: none !important }
+@uf #set-sec-owner .st-myav { display: grid !important; place-items: center !important; width: 56px !important; height: 56px !important; border-radius: 50% !important; overflow: hidden !important; font-size: 20px !important; font-weight: 600 !important; object-fit: cover }
+@uf #set-sec-owner .ac-stack { max-width: none !important }
+@uf #set-sec-owner .st-row-c .bpx-btn { width: auto !important; margin: 0 !important; padding: 10px 18px !important }
+
+/* notifications: turn a whole group on or off; quiet hours open under their switch */
+@uf .st-body .nt-grp > legend { display: flex !important; align-items: center; justify-content: space-between; gap: 12px }
+@uf .nt-all { width: auto !important; height: 30px !important; min-height: 30px !important; margin: 0 -8px 0 0 !important; padding: 0 10px !important; border: 0 !important; border-radius: 999px !important; background: none !important; box-shadow: none !important; color: #0B8E69 !important; font: 600 13px/1 var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; cursor: pointer; transition: background-color .2s !important }
+@uf .nt-all:hover { background: #E4F6EF !important }
+@uf.bpx-dark .nt-all { color: #6FE0C2 !important }
+@uf.bpx-dark .nt-all:hover { background: rgba(22,199,154,.16) !important }
+@uf .nt-qrow { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .3s var(--uf-ease), opacity .2s, visibility .3s }
+@uf .nt-qrow > div { overflow: hidden; min-height: 0 }
+@uf .nt-qrow.on { grid-template-rows: 1fr; opacity: 1; visibility: visible }
+@uf .nt-qrow .nt-qt { padding: 4px 4px 14px }
+@uf .nt-qrow .nt-qt input { height: 40px !important; border-radius: 12px !important; padding: 0 12px !important }
+
+/* ---- plan ---- */
+@uf #set-sec-plan > .st-plan { display: block !important; padding: 22px !important; border: 0 !important; border-radius: 16px !important; background: #FFFFFF !important; box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05) !important }
+@uf.bpx-dark #set-sec-plan > .st-plan { background: #1E2024 !important; box-shadow: none !important; border: 1px solid #34383E !important }
+@uf #set-sec-plan .st-plan-top { display: flex !important; align-items: center !important; justify-content: space-between !important; width: auto !important; padding: 0 0 18px !important; margin: 0 0 18px !important; border-bottom: 1px solid #EDF0F4 !important }
+@uf.bpx-dark #set-sec-plan .st-plan-top { border-bottom-color: #2D3136 !important }
+@uf #set-sec-plan .st-planhead b { font-size: 20px !important; font-weight: 650 !important }
+@uf #set-sec-plan .st-price { font-size: 30px !important; white-space: nowrap; font-variant-numeric: tabular-nums }
+@uf #set-sec-plan .st-feats { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important; gap: 10px 22px !important; font-size: 14px !important; font-weight: 400 !important }
+@uf:not(.bp-m) #set-sec-plan .st-plan-row { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; margin-top: 14px !important }
+@uf:not(.bp-m) #set-sec-plan .st-plan-card { display: flex !important; flex-direction: column !important; align-items: flex-start !important; border-radius: 16px !important }
+@uf:not(.bp-m) #set-sec-plan .st-plan-card > :is(button, a, .bpx-badge):last-child { margin-top: auto !important }
+
+/* ---- the save bar: only while something is changed ---- */
+@uf #bpxViewArea .st #bpx-setfoot { position: sticky !important; bottom: 16px !important; z-index: 6; display: flex !important; align-items: center !important; gap: 10px !important; max-width: none !important; margin: 20px 0 0 !important; padding: 10px 10px 10px 20px !important; background: #FFFFFF !important; border: 1px solid var(--uf-line) !important; border-radius: 999px !important; box-shadow: 0 10px 30px rgba(31,33,37,.14), 0 2px 6px rgba(31,33,37,.06) !important }
+@uf #bpxViewArea .st #bpx-setfoot[hidden], @uf #bpxViewArea .st.st-menu #bpx-setfoot { display: none !important }
+@uf.bpx-dark #bpxViewArea .st #bpx-setfoot { background: #272A2E !important }
+@uf #bpx-setfoot .st-foot-t { flex: 1 1 auto; min-width: 0; font-size: 14px; color: var(--uf-ink) }
+@uf #bpx-setfoot .st-foot-t b { font-weight: 600 }
+@uf #bpx-setfoot .bpx-mmsg { display: block; font-size: 12.5px }
+@uf #bpx-setfoot .bpx-btn { width: auto !important; flex: none !important; height: 40px !important; min-height: 40px !important; margin: 0 !important; padding: 0 18px !important; font-size: 14px !important }
+
+/* ---- phone ---- */
+@uf.bp-m .st-pc { display: none !important }
+@uf.bp-m #bpxViewArea .st #bpx-setfoot { bottom: calc(76px + env(safe-area-inset-bottom)) !important; padding: 8px 8px 8px 16px !important; gap: 6px !important }
+@uf.bp-m #bpx-setfoot .bpx-btn { padding: 0 14px !important }
+@uf.bp-m .st-themes { gap: 10px }
+@uf.bp-m .st-ta { height: 64px }
+@uf.bp-m .st-pct { flex: 1 1 84px; width: auto; max-width: 140px }
+@uf.bp-m #bpxViewArea .st .st-ctl > select { max-width: none }
+@uf.bp-m .st-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px }
+@uf.bp-m .st-chip { flex: none !important; white-space: nowrap }
+
+/* ---- Motion: Less (Settings > Appearance) ---- */
+html[data-bpmotion=less] *:not([class*=spin]):not([class*=skel]):not([class*=load]), html[data-bpmotion=less] *::before, html[data-bpmotion=less] *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important }
+html[data-bpmotion=less]::view-transition-group(*), html[data-bpmotion=less]::view-transition-old(*), html[data-bpmotion=less]::view-transition-new(*) { animation: none !important }
+
+/* a long list fades out at the bottom instead of being cut */
+@uf #bpxViewArea .st.st-2p .st-rail { -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent) }
+@uf #bpxViewArea .st .st-hrt .st-hint { max-width: none !important; margin: 0 !important }
+@uf.bp-m #set-sec-plan .st-plan-row { margin-top: 14px !important; background: #FFFFFF !important; border-radius: 16px !important; box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05) !important; padding: 4px 16px !important }
+@uf.bp-m.bpx-dark #set-sec-plan .st-plan-row { background: #1E2024 !important; box-shadow: none !important }
+@uf.bp-m #set-sec-plan .st-plan-card { display: block !important; padding: 14px 0 !important }
+@uf.bp-m #set-sec-plan .st-plan-card > p { margin: 3px 0 10px !important }
+@uf.bp-m #set-sec-plan .st-plan-card > :is(a, button).bpx-rowbtn { display: inline-flex !important; align-items: center !important; background: #E4F6EF !important; color: #075E46 !important; border: 0 !important; font-size: 14px !important }
+@uf.bp-m.bpx-dark #set-sec-plan .st-plan-card > :is(a, button).bpx-rowbtn { background: rgba(22,199,154,.16) !important; color: #8CE9CE !important }
+/* small windows and upright tablets: the same grouped list as the phone (an old tablet rule put it in one cut-off row) */
+@uf #bpxViewArea .st.st-dk.st-menu .st-navs { display: block !important; overflow: visible !important }
+@uf #bpxViewArea .st.st-dk.st-menu .st-find { display: block !important; margin: 0 0 6px !important }
+@uf #bpxViewArea .st.st-dk.st-menu .st-gh { display: block !important; margin: 22px 0 8px !important; padding: 0 6px !important; font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--uf-ink) !important }
+@uf #bpxViewArea .st.st-dk.st-menu .st-navg { display: flex !important; flex-direction: column !important }
+@uf #bpxViewArea .st.st-dk.st-menu .st-nav { width: 100% !important }
+@uf #bpxViewArea .st.st-dk.st-menu :is(.st-gh, .st-navg, .st-nav)[hidden] { display: none !important }
+@uf.bpx-dark #set-sec-plan .st-plan-ic.warn { background: rgba(22,199,154,.16) !important; color: #6FE0C2 !important }

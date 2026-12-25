@@ -1,44 +1,161 @@
-/* Settings on the computer works like Automations (owner, 2026-12-08: "remove the background place holder
-   make it look like the automations so when they click it it open them into the page"):
-   opening Settings shows the list of sections; picking one opens it as its own page with
-   "‹ Settings" to go back, on the page itself (no white panel behind it; portal/stpage.css).
-   A link that goes straight to a section (Lisa's page, "Set up your business number", the plan...)
-   still lands on that section. The phone already worked this way (portal/mobile.js). */
+/* How Settings behaves (rewritten 2026-12-25; owner: "it looks choppy, make it cleaner, smoother").
+   - Computer (1000px and up): the list stays on the left and the page you pick opens on the right (.st-2p).
+     The Find a Pro editor needs the room, so it opens on its own with a way back (.st-solo).
+   - Small windows and phones: the list, then the page full width with "‹ Settings" to go back (.st-menu = list showing).
+   - Everything is set before the first paint: app.html calls bpSetPage() at the end of the drawing.
+   - Save shows only while something is changed, with Discard; leaving with unsaved changes asks first.
+   Used by every login: owners and office (bpSettings), employees and subs (bpMySettings in portal/setmore.js). */
 (function () {
   'use strict';
-  var wantList = false;
-  var phone = function () { var b = document.getElementById('bpx'); return !!(b && b.classList.contains('bp-m')); };
-  /* Settings opened by itself (the sidebar, a menu, "‹ Settings" on Automations): show the list */
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EASE = 'cubic-bezier(.22,1,.36,1)';
+  var $ = function (id) { return document.getElementById(id); };
+  var phone = function () { var b = $('bpx'); return !!(b && b.classList.contains('bp-m')); };
+  var wide = function () { return !phone() && innerWidth >= 1000; };
+  var st = function () { return document.querySelector('#bpxViewArea .st'); };
+  var scroller = function () { return document.querySelector('#bpx .bpx-main'); };
+  var S = { go: false, list: false, open: false, fresh: true, last: 'business', y: 0, base: null, cur: null, dirty: false };
+
+  function top(y) { var m = scroller(); if (m) m.scrollTop = y || 0; window.scrollTo(0, y || 0); }
+  function yNow() { var m = scroller(); return (m && m.scrollTop) || window.scrollY || 0; }
+  /* one soft fade for whatever opens: nothing staggers, nothing slides sideways */
+  function fade(el) {
+    if (RM || !el || !el.animate || !el.offsetParent) return;
+    el.animate([{ opacity: 0, transform: 'translate3d(0,8px,0)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE });
+  }
+  function secEl() { return $('set-sec-' + (window._bpSetSec || 'business')); }
+
+  /* ---------- list or page ---------- */
+  function layout(s) {
+    if (!s) return;
+    var w = wide(), sec = window._bpSetSec, solo = w && sec === 'listing';
+    s.classList.toggle('st-2p', w);
+    s.classList.toggle('st-dk', !w && !phone());
+    s.classList.toggle('st-solo', solo);
+    s.classList.toggle('st-menu', !w && !S.open);
+  }
+  function showPage(anim) {
+    var s = st(); if (!s) return;
+    if (s.classList.contains('st-menu')) S.y = yNow();
+    S.open = true; layout(s); top(0); foot();
+    if (anim !== false) fade(secEl());
+  }
+  function back() {
+    var s = st(); if (!s) return;
+    if (wide()) { if (window.bpSetTab) bpSetTab(S.prev && S.prev !== 'listing' ? S.prev : 'business'); return; }
+    S.open = false; layout(s); top(S.y); foot();
+    fade(s.querySelector('.st-rail'));
+  }
+  /* app.html (and portal/setmore.js) call this right after drawing the page */
+  window.bpSetPage = function () {
+    var s = st(); if (!s) return;
+    var sec = window._bpSetSec || 'business';
+    /* opened from a menu: the list. Asked for by name, or redrawn while a page was open: that page */
+    if (S.fresh) S.open = S.go || (!S.list && sec !== S.last);
+    S.fresh = false; S.go = false; S.list = false; S.last = sec;
+    var body = s.querySelector('.st-body');
+    if (body && !body.querySelector('.st-back')) {
+      var bk = document.createElement('button'); bk.type = 'button'; bk.className = 'st-back';
+      bk.innerHTML = '<span class="ms">chevron_left</span>Settings'; bk.onclick = back;
+      body.insertBefore(bk, body.firstChild);
+    }
+    layout(s); mark(sec);
+    if (S.dirty && S.cur) { S.base = read(); write(S.cur); check(); } else { S.base = read(); S.dirty = false; foot(); }
+    s.addEventListener('input', check); s.addEventListener('change', check);
+  };
+  function mark(t) {
+    document.querySelectorAll('#bpxViewArea [data-set-tab]').forEach(function (b) { if (b.getAttribute('data-set-tab') === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    /* the picked row is in sight in a long list */
+    var r = document.querySelector('#bpxViewArea .st-2p .st-rail'), n = r && r.querySelector('[data-set-tab="' + t + '"]');
+    if (n) { var a = n.getBoundingClientRect(), b = r.getBoundingClientRect(); if (a.bottom > b.bottom - 30) r.scrollTop += a.bottom - b.bottom + 60; else if (a.top < b.top) r.scrollTop -= b.top - a.top + 60; }
+  }
+  /* bpSetTab (app.html) calls this once the page is swapped */
+  window.bpSetShown = function (t, was) {
+    if (was && was !== t) S.prev = was;
+    S.last = t; mark(t); showPage(true);
+  };
+  /* straight to one page of Settings from anywhere */
+  window.bpSetOpen = function (t) {
+    S.go = true;
+    if (window._bpCurView === 'settings' && st()) { S.go = false; bpSetTab(t); return; }
+    window._bpSetSec = t; bpNav('settings');
+    if (window._bpCurView === 'settings' && window.bpSetTab) bpSetTab(t);
+  };
+  var rt = 0;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { layout(st()); }, 60); });
   document.addEventListener('click', function (e) {
     var t = e.target && e.target.closest && e.target.closest('[onclick],[data-view]'); if (!t) return;
     var oc = t.getAttribute('onclick') || '';
-    if ((t.getAttribute('data-view') === 'settings' || /bpNav\(\s*'settings'\s*\)/.test(oc) || /bpShell\.go\(\s*'settings'/.test(oc)) && !/bpSetTab|_bpSetSec/.test(oc)) wantList = true;
+    if ((t.getAttribute('data-view') === 'settings' || /bpNav\(\s*'settings'\s*\)|bpMobile\.nav\('settings'\)/.test(oc)) && !/bpSetTab|_bpSetSec|bpSetOpen/.test(oc)) { S.list = true; setTimeout(function () { S.list = false; }, 0); }
   }, true);
-  function hook() {
-    if (phone()) return;
-    var st = document.querySelector('#bpxViewArea .st'); if (!st || st._dk) return;
-    st._dk = 1; st.classList.add('st-dk');
-    if (wantList) st.classList.add('st-menu');
-    wantList = false;
-    var body = st.querySelector('.st-body');
-    if (body && !body.querySelector('.st-back')) {
-      var bk = document.createElement('button'); bk.type = 'button'; bk.className = 'st-back';
-      bk.innerHTML = '<span class="ms">chevron_left</span>Settings';
-      body.insertBefore(bk, body.firstChild);
-    }
-    var b = body && body.querySelector('.st-back');
-    if (b) b.onclick = function () { st.classList.add('st-menu'); var m = document.querySelector('#bpx .bpx-main'); if (m) m.scrollTop = 0; window.scrollTo(0, 0); };
-    /* picking a section opens it */
-    st.addEventListener('click', function (e) {
-      if (e.target.closest && e.target.closest('[data-set-tab]')) { st.classList.remove('st-menu'); var m = document.querySelector('#bpx .bpx-main'); if (m) m.scrollTop = 0; window.scrollTo(0, 0); }
-    });
+
+  /* ---------- unsaved changes ---------- */
+  var BOXES = '#set-sec-business input,#set-sec-business textarea,#set-sec-hours input,#set-sec-hours textarea,#set-oname,#set-ophone';
+  function read() {
+    var o = {}; if (!$('bpx-setfoot')) return o;
+    document.querySelectorAll(BOXES).forEach(function (x) { if (x.id) o[x.id] = x.type === 'checkbox' ? x.checked : x.value; });
+    return o;
   }
-  /* a section asked for in code (bpSetTab after the page drew) opens it too */
-  function wrap() {
-    var o = window.bpSetTab; if (typeof o !== 'function' || o._dk) return;
-    var w = function () { var r = o.apply(this, arguments); var st = document.querySelector('#bpxViewArea .st.st-dk'); if (st && !phone()) st.classList.remove('st-menu'); return r; };
-    w._dk = 1; for (var k in o) { try { w[k] = o[k]; } catch (e) {} } window.bpSetTab = w;
+  function write(o) {
+    Object.keys(o).forEach(function (id) { var x = $(id), m = /^hrs-(\w+)-o$/.exec(id); if (m && x && x.checked !== o[id]) { x.checked = o[id]; if (window.bpHrsToggle) bpHrsToggle(m[1]); } });
+    Object.keys(o).forEach(function (id) { var x = $(id); if (x && x.type !== 'checkbox') x.value = o[id]; });
+    if (window.bpAcctPaint) bpAcctPaint();
   }
-  var T = 0;
-  try { new MutationObserver(function () { clearTimeout(T); T = setTimeout(function () { wrap(); hook(); }, 0); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  function same(a, b) { var k = Object.keys(a); return k.length === Object.keys(b).length && k.every(function (x) { return a[x] === b[x]; }); }
+  function check() {
+    if (!S.base || !$('bpx-setfoot')) return;
+    S.cur = read(); S.dirty = !same(S.base, S.cur); foot();
+  }
+  window.bpSetCheck = check;
+  function foot() {
+    var f = $('bpx-setfoot'); if (!f) return;
+    var s = st(), on = S.dirty && !(s && s.classList.contains('st-menu'));
+    if (on === !f.hidden) return;
+    clearTimeout(f._t);
+    if (on) {
+      f.hidden = false; f.style.display = '';
+      if (!RM && f.animate) f.animate([{ opacity: 0, transform: 'translate3d(0,16px,0)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE });
+    } else if (!RM && f.animate && f.offsetParent) {
+      f.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate3d(0,12px,0)' }], { duration: 160, easing: 'ease-in', fill: 'forwards' }).onfinish = function (e) {
+        if (!S.dirty) f.hidden = true; if (this.cancel) this.cancel();
+      };
+    } else f.hidden = true;
+  }
+  window.bpSetDiscard = function () {
+    if (S.base) write(S.base);
+    var m = $('bpx-setmsg'); if (m) m.textContent = '';
+    S.cur = null; S.dirty = false; foot();
+  };
+  function saved() { S.base = read(); S.cur = null; S.dirty = false; }
+  function wrapSave() {
+    var o = window.bpSettingsSave; if (typeof o !== 'function' || o._sp) return;
+    var w = function () {
+      var r = o.apply(this, arguments);
+      if (r && r.then) { saved(); r.then(function (ok) { setTimeout(foot, ok ? 900 : 2600); }, function () { setTimeout(foot, 2600); }); }
+      return r;
+    };
+    w._sp = 1; window.bpSettingsSave = w;
+  }
+  /* leaving with something typed: ask, never lose it silently */
+  function wrapNav() {
+    var o = window.bpNav; if (typeof o !== 'function' || o._sp) return;
+    var w = function (v) {
+      var self = this, a = arguments;
+      if (S.dirty && window._bpCurView === 'settings' && v !== 'settings' && $('bpx-setfoot') && window.bpModal) {
+        bpModal('<h3>Save your changes?</h3><div class="bpx-sub">You changed something in Settings and haven’t saved it yet.</div>'
+          + '<div class="row"><button type="button" class="bpx-btn ghost" id="st-lv-no">Don’t save</button><button type="button" class="bpx-btn" id="st-lv-yes">Save and leave</button></div>');
+        $('st-lv-no').onclick = function () { S.dirty = false; S.cur = null; bpCloseModal(); o.apply(self, a); };
+        $('st-lv-yes').onclick = function () { bpCloseModal(); if (bpSettingsSave() === false) return; o.apply(self, a); };
+        return;
+      }
+      if (v === 'settings') S.fresh = true;
+      if (window.bpStartNote) bpStartNote(v);
+      return o.apply(this, arguments);
+    };
+    for (var k in o) { try { w[k] = o[k]; } catch (e) {} }
+    w._sp = 1; window.bpNav = w;
+  }
+  window.addEventListener('beforeunload', function (e) { if (S.dirty && window._bpCurView === 'settings') { e.preventDefault(); e.returnValue = ''; } });
+  function hook() { wrapSave(); wrapNav(); }
+  if (document.readyState === 'complete') hook(); else { hook(); window.addEventListener('load', hook); }
 })();

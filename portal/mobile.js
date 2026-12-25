@@ -196,9 +196,9 @@
       more = '<button type="button" class="bp-sheet-row" onclick="bpMobile.appsClose();bpShell.ai()">' + ico('spark') + '<span>Ask ' + esc(window.BP_AI_NAME || 'Lisa') + ', your assistant</span></button>'
         + '<button type="button" class="bp-sheet-row" onclick="bpMobile.appsClose();bpShell.palette()">' + ico('search') + '<span>Search everything</span></button>';
     } else if (r === 'crew') {
-      grid = tile('crew', 'My crew', "bpMobile.nav('crewhome')") + tile('badge', 'My ID', "bpMobile.nav('crewid')") + tile('clock', 'Time clock', "bpMobile.nav('crewclock')") + tile('tool', 'Equipment', "bpMobile.nav('assets')");
+      grid = tile('crew', 'My crew', "bpMobile.nav('crewhome')") + tile('badge', 'My ID', "bpMobile.nav('crewid')") + tile('clock', 'Time clock', "bpMobile.nav('crewclock')") + tile('tool', 'Equipment', "bpMobile.nav('assets')") + tile('settings', 'Settings', "bpMobile.nav('settings')");
     } else {
-      grid = tile('badge', 'Compliance', "bpMobile.nav('subcomply')") + tile('crew', 'My company', "bpMobile.nav('subcompany')");
+      grid = tile('badge', 'Compliance', "bpMobile.nav('subcomply')") + tile('crew', 'My company', "bpMobile.nav('subcompany')") + tile('settings', 'Settings', "bpMobile.nav('settings')");
     }
     var dark = !!($('bpx') && $('bpx').classList.contains('bpx-dark'));
     var el = document.createElement('div'); el.id = 'bpApps'; el.className = 'bp-sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', r === 'owner' ? 'Apps' : 'More');
@@ -450,10 +450,10 @@
   /* the switch lives in Settings > Appearance (it was on Home, which is for work) */
   function lookPick() {
     if (!M.on()) return;
-    var sec = document.getElementById('set-sec-appearance'); if (!sec) return;
+    var sec = document.getElementById('set-sec-appearance'); if (!sec || role() !== 'owner') return;   /* the crew's phone menu has one look */
     var old = sec.querySelector('.mh4-look'); var html = lookSwitch();
     if (old) { old.outerHTML = html; return; }
-    var div = document.createElement('div'); div.innerHTML = html; sec.appendChild(div.firstChild);
+    var div = document.createElement('div'); div.innerHTML = html; sec.insertBefore(div.firstChild, sec.querySelector('.st-end'));
   }
   function lookSwitch() {
     var l = look();
@@ -663,32 +663,7 @@
       w._m = 1; window[n] = w;
     });
   }
-  /* Settings on a phone: a list of every section first; tapping one opens
-     it full screen with "All settings" to go back (computers keep the rail) */
-  function settingsHook() {
-    var st = document.querySelector('#bpxViewArea .st');
-    if (st && !st._m) {
-      st._m = 1;
-      if (M.on()) st.classList.add('st-menu');
-      var body = st.querySelector('.st-body');
-      if (body && !body.querySelector('.st-back')) {
-        var bk = document.createElement('button'); bk.type = 'button'; bk.className = 'st-back';
-        bk.innerHTML = '<span class="ms">chevron_left</span>Settings';
-        bk.onclick = function () { st.classList.add('st-menu'); var m = document.querySelector('#bpx .bpx-main'); if (m) m.scrollTop = 0; };
-        body.insertBefore(bk, body.firstChild);
-      }
-    }
-    var o = window.bpSetTab; if (typeof o !== 'function' || o._m) return;
-    var w = function () {
-      var r = o.apply(this, arguments);
-      var s = document.querySelector('#bpxViewArea .st');
-      if (s && s._m && w._user) { s.classList.remove('st-menu'); var m = document.querySelector('#bpx .bpx-main'); if (m) m.scrollTop = 0; }
-      return r;
-    };
-    w._m = 1; window.bpSetTab = w;
-    /* only a tap opens a section; the page's own first call leaves the list showing */
-    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-set-tab]')) { w._user = 1; setTimeout(function () { w._user = 0; }, 0); } }, true);
-  }
+  /* Settings on a phone (the list, then a page): portal/stpage.js */
   M.inboxBack = function () { var ib = document.querySelector('#bpxViewArea .bpx-inbox'); if (ib) ib.classList.remove('bp-thread-open'); };
   /* long explanations (4+ lines) read like a website on a phone: show two
      lines and a "more" under them to open the rest. Only plain paragraphs in
@@ -724,7 +699,7 @@
       if (cs.position === 'sticky' && cs.bottom !== 'auto') { e._bpsb = 1; e.classList.add('bp-stickbot'); }
     });
   }
-  function tidy() { clearTimeout(tidyT); tidyT = setTimeout(function () { labelTables(); tabsFade(); emptyStats(); inboxHook(); settingsHook(); jobsHook(); clampLong(); stickBottom(); lookPick(); iconAdds(); backHook(); pageAdds(); wideChips(); pinSwitch(); }, 80); }
+  function tidy() { clearTimeout(tidyT); tidyT = setTimeout(function () { labelTables(); tabsFade(); emptyStats(); inboxHook(); jobsHook(); clampLong(); stickBottom(); lookPick(); iconAdds(); backHook(); pageAdds(); wideChips(); pinSwitch(); }, 80); }
   /* a page you opened from a list (a contact, a machine, an estimate, an invoice) gets a back arrow
      in the top bar, like an app, in place of the menu; the "← All contacts" link in the page goes */
   /* One + for adding, like an app: on the phone a page's own "+ Add job" / "+ New contact" button
