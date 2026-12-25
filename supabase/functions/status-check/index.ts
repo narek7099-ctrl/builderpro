@@ -107,15 +107,13 @@ async function runAndSave(alert: boolean) {
   return { at: new Date().toISOString(), ok, comps };
 }
 
+// uptime over 7 days per part is counted in the database (cc_uptime)
 async function status() {
   const since = (h: number) => new Date(Date.now() - h * 36e5).toISOString();
   const [day, week] = await Promise.all([
     sb(`status_checks?at=gt.${since(24)}&select=at,ok,comps&order=at.asc&limit=400`).then((r) => r.json()).catch(() => []),
-    sb(`status_checks?at=gt.${since(24 * 7)}&select=at,comps&order=at.asc&limit=2100`).then((r) => r.json()).catch(() => []),
+    sb("rpc/cc_uptime", { method: "POST", body: "{}" }).then((r) => r.ok ? r.json() : {}).catch(() => ({})),
   ]);
-  // uptime over 7 days, per part
-  const up: Record<string, { n: number; ok: number }> = {};
-  for (const row of Array.isArray(week) ? week : []) for (const c of row.comps ?? []) { const u = up[c.k] ??= { n: 0, ok: 0 }; u.n++; if (c.ok) u.ok++; }
   // today's activity: who's using it, what came in, what broke
   const cnt = async (p: string) => { const r = await sb(p, { method: "HEAD", headers: { Prefer: "count=exact" } }); return Number((r.headers.get("content-range") ?? "").split("/")[1]) || 0; };
   const [now15, today, signups, leads, emails, errRows] = await Promise.all([
@@ -128,7 +126,7 @@ async function status() {
   return {
     checks: (Array.isArray(day) ? day : []).map((r: { at: string; ok: boolean; comps: Comp[] }) => ({ at: r.at, ok: r.ok, c: (r.comps ?? []).map((x) => [x.k, x.ok ? (x.warn ? 2 : 1) : 0, x.ms]) })),
     latest: Array.isArray(day) && day.length ? day[day.length - 1] : null,
-    uptime: Object.fromEntries(Object.entries(up).map(([k, u]) => [k, u.n ? Math.round((u.ok / u.n) * 10000) / 100 : null])),
+    uptime: week,
     activity: { now: now15, today, signups, leads, emails, errors: errs.reduce((a: number, x: { count: number }) => a + (Number(x.count) || 1), 0), recent: errs },
   };
 }

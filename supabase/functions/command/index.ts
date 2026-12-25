@@ -823,24 +823,25 @@ Deno.serve(async (req) => {
     return json({ ok: true, spend: await spend() });
   }
   if (op === "status") {
+    // every lookup at once: one after another this took several seconds
+    const J = (p: string) => sb(p).then((r) => r.ok ? r.json() : []).catch(() => []);
+    const keys = Object.keys(AGENTS);
+    const [last, pend, sw, cfgOn, mcp, mm, tk, sp] = await Promise.all([
+      Promise.all(keys.map((k) => J(`ai_threads?agent=eq.${k}&select=id,title,updated_at,created_by&order=updated_at.desc&limit=1`))),
+      J("ai_approvals?status=eq.pending&select=agent"),
+      J("ai_threads?agent=like.sw_*&select=agent,id,title,updated_at,created_by&order=updated_at.desc&limit=100"),
+      J("ai_config?key=eq.shifts_on&select=value"), J("ai_mcp?enabled=eq.true&select=name,label,agents"), metaGet(),
+      J("ai_tasks?status=in.(open,doing,blocked)&select=assignee,status"), spend(),
+    ]);
     const out: Record<string, unknown> = {};
-    for (const k of Object.keys(AGENTS)) {
-      const t = await sb(`ai_threads?agent=eq.${k}&select=id,title,updated_at,created_by&order=updated_at.desc&limit=1`);
-      const p = await sb(`ai_approvals?agent=eq.${k}&status=eq.pending&select=id`);
-      out[k] = { last: (t.ok ? await t.json() : [])[0] ?? null, pending: (p.ok ? await p.json() : []).length };
-    }
-    const sw = await sb("ai_threads?agent=like.sw_*&select=agent,id,title,updated_at,created_by&order=updated_at.desc&limit=100");
+    keys.forEach((k, i) => { out[k] = { last: last[i][0] ?? null, pending: (pend as { agent: string }[]).filter((x) => x.agent === k).length }; });
     const specs: Record<string, unknown> = {};
-    for (const t of (sw.ok ? await sw.json() : []) as { agent: string }[]) if (!specs[t.agent]) specs[t.agent] = t;
-    const c = await sb("ai_config?key=eq.shifts_on&select=value"); const on = ((c.ok ? await c.json() : [])[0]?.value ?? "true") === "true";
-    const m = await sb("ai_mcp?enabled=eq.true&select=name,label,agents"); 
-    const mm = await metaGet();
-    const conns = m.ok ? await m.json() : [];
+    for (const t of sw as { agent: string }[]) if (!specs[t.agent]) specs[t.agent] = t;
+    const on = (cfgOn[0]?.value ?? "true") === "true", conns = mcp;
     if (mm?.pages?.length) conns.push({ name: "facebook", label: "Facebook", agents: ["marketing", "ceo"] }, ...(mm.pages.some((p) => p.ig) ? [{ name: "instagram", label: "Instagram", agents: ["marketing", "ceo"] }] : []));
-    const tk = await sb("ai_tasks?status=in.(open,doing,blocked)&select=assignee,status");
     const tasks: Record<string, { open: number; doing: number; blocked: number }> = {};
-    for (const t of (tk.ok ? await tk.json() : []) as { assignee: string; status: "open" | "doing" | "blocked" }[]) { const x = tasks[t.assignee] ??= { open: 0, doing: 0, blocked: 0 }; x[t.status]++; }
-    return json({ ok: true, data: out, tasks, spend: await spend(), specs, specialists: SPECS.map((x) => ({ key: "sw_" + x.key, name: x.name, short: x.short })), shifts_on: on, connections: conns });
+    for (const t of tk as { assignee: string; status: "open" | "doing" | "blocked" }[]) { const x = tasks[t.assignee] ??= { open: 0, doing: 0, blocked: 0 }; x[t.status]++; }
+    return json({ ok: true, data: out, tasks, spend: sp, specs, specialists: SPECS.map((x) => ({ key: "sw_" + x.key, name: x.name, short: x.short })), shifts_on: on, connections: conns });
   }
   if (op === "shifts") {
     await sb("ai_config?on_conflict=key", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: JSON.stringify({ key: "shifts_on", value: b.on ? "true" : "false" }) });

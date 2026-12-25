@@ -1,6 +1,8 @@
 // cc-money: the Command Center's Money page (an ADMIN_EMAILS login).
 //   { op: "get" }   this month: revenue, what it costs (per-use + fixed), profit, each plan's worst-case
 //                   margin, the Twilio bill vs our estimate, warnings, and the before-launch checklist
+//   { op: "home" }  the first page in one answer: the money above plus rpc cc_home (customers, requests,
+//                   errors, checks); Twilio's own bill is skipped so it stays quick
 //   { op: "save", unit?, fixed?, checklist? }   change the per-use prices, the fixed costs, or tick checklist items
 //
 // Why: launch risks 13 (fixed costs aren't in the per-plan numbers) and 14 (Twilio or AI prices go up).
@@ -76,7 +78,7 @@ async function twilioMonth(): Promise<Row | null> {
   } catch { return { error: "Couldn't reach Twilio" }; }
 }
 
-async function report() {
+async function report(quick = false) {
   const month = new Date().toISOString().slice(0, 7);
   const [unitS, fixedS, checkS, accts, um, cai, cc, nums, lims, tw] = await Promise.all([
     cfg("unit_costs"), cfg("fixed_costs"), cfg("launch_checklist"),
@@ -86,7 +88,7 @@ async function report() {
     rows(`cc_usage?month=eq.${month}&select=cost_cents`),
     rows("text_numbers?live=is.true&select=number,texts_ok"),
     rows("plan_limits?select=*"),
-    twilioMonth(),
+    quick ? null : twilioMonth(),
   ]);
   const unit: Unit = { ...UNIT0, ...parse<Partial<Unit>>(unitS, {}) };
   const fixed: Fixed[] = parse<Fixed[]>(fixedS, []);
@@ -171,6 +173,11 @@ Deno.serve(async (req) => {
     }
     sb("audit_log", { method: "POST", body: JSON.stringify({ actor: who, op: "money.save", args: { unit: !!b.unit, fixed: Array.isArray(b.fixed), checklist: !!b.checklist }, ok: true, status: 200 }) }).catch(() => {});
     return json({ ok: true });
+  }
+  if (b.op === "home") {
+    const [money, h] = await Promise.all([report(true), sb("rpc/cc_home", { method: "POST", body: "{}" }).then((r) => r.ok ? r.json() : null).catch(() => null)]);
+    if (!h) return json({ ok: false, error: "Couldn't read the numbers. Try again in a moment." }, 500);
+    return json({ ...money, email: who, home: h });
   }
   return json(await report());
 });
