@@ -141,9 +141,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261224-20261224l">
-<link rel="stylesheet" href="site/present.css?v=20261224-20261224l">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261224-20261224l"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261225-20261224m">
+<link rel="stylesheet" href="site/present.css?v=20261225-20261224m">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261224m"}}</script>
 
 
 <style id="bpi-icons">
@@ -189,10 +189,12 @@ html.bp-standalone .my-inst{display:none !important}
 </style>
 </head>
 <body class="dl">
-<!--app-only--><div id="bpIntro" aria-hidden="true"><img src="assets/brand/logo-mark-256.png" alt="" width="92" height="92" onload="bpIntroIn()" onerror="bpIntroIn()"></div>
+<!--app-only--><div id="bpIntro" aria-hidden="true"><img src="assets/brand/logo-mark-256.png" alt="" width="92" height="92" onload="window.bpIntroIn&&bpIntroIn()" onerror="window.bpIntroIn&&bpIntroIn()"></div>
 <script>
 var _bpInT=0;
 function bpIntroIn(){ if(_bpInT) return; _bpInT=Date.now(); var i=document.getElementById('bpIntro'); if(i) i.className='in'; }
+/* the logo came from the cache before this line ran */
+(function(){ var m=document.querySelector('#bpIntro img'); if(m&&m.complete) bpIntroIn(); })();
 /* the sign-in page or the app is ready: let the logo finish rising, then fade to it */
 function bpIntroDone(){
   var h=document.documentElement, i=document.getElementById('bpIntro'); if(!i||i._x||!h.classList.contains('bp-intro')) return; i._x=1;
@@ -2956,7 +2958,7 @@ function bpEnterPortal(email){
     return Promise.resolve(BP_SB.auth.getSession()).then(function(r){var s=r&&r.data&&r.data.session;
       if(s&&s.user&&s.user.user_metadata&&s.user.user_metadata.bp_role==='homeowner'){
         /* the site root, never /app (which opens the app again) */
-        if(location.pathname==='/'&&!location.search){location.hash='#my';location.reload();}else location.replace(location.origin+'/#my');
+        location.replace(location.origin+'/?view=projects');
         return;}
       bpEnterPortal(email);
     },function(){bpEnterPortal(email);});
@@ -9809,6 +9811,8 @@ function bpHpRender(){
   if(_bpHp.co)bpHpCoSign(_bpHp.co,true);
 }
 window.bpHpTab=function(t){
+  if(t==='pros'){location.href='/';return;}   /* the search is the homeowner's portal */
+
   if(_bpPr.det)bpPrClose();
   var changed=_bpHp.tab!==t;
   _bpHp.tab=t;_bpHp.co=null;_bpHp.req=false;_bpHp.more=false;_bpHp.anim=changed;bpHpRender();
@@ -10415,7 +10419,7 @@ window.bpPrReportSend=function(id){
 window.bpPrGalScroll=function(g){var n=document.getElementById('prGalN');if(!n)return;var i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));n.textContent=(i+1)+' / '+g.children.length;};
 window.bpPrToForm=function(){var f=document.querySelector('#prDet .pr-form');if(!f)return;try{f.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}var i=f.querySelector('input[name=name]');if(i&&i.value)i=f.querySelector('input[name=phone]');if(i)setTimeout(function(){i.focus({preventScroll:true});},350);};
 window.bpPrShare=function(){
-  var D=_bpPr.det;if(!D||!D.p)return;var u=location.origin+'/#pros?pro='+D.id;
+  var D=_bpPr.det;if(!D||!D.p)return;var u=location.origin+'/?id='+D.id;
   if(navigator.share){navigator.share({title:D.p.name,text:D.p.name+' on BuilderPro',url:u}).catch(function(){});return;}
   try{navigator.clipboard.writeText(u);}catch(e){}
   var b=document.querySelector('#prDet .pr-det-bar .pr-x:last-child');if(b){b.innerHTML='<span class=ms>check</span>';setTimeout(function(){if(b)b.innerHTML='<span class=ms>ios_share</span>';},1500);}
@@ -10456,6 +10460,9 @@ window.bpPrSend=function(id){
 /* builderpro-os.com/#pros: the same search, on its own page */
 function bpProsRoute(){
   if(!/^#(pros|find-a-pro)\b/i.test(location.hash||''))return false;
+  /* one search for homeowners: the site's own (2026-12-24) */
+  var hq=function(k){var x=new RegExp('[?&]'+k+'=([^&]*)').exec(location.hash);return x?x[1]:'';}, hid=/[?&]pro=([0-9a-f-]{36})/i.exec(location.hash), hz=hq('zip')||hq('loc');
+  location.replace(hid?'/?id='+hid[1].toLowerCase():'/'+(hq('q')||hz?'?'+[hq('q')&&'s='+hq('q'),hz&&'near='+hz].filter(Boolean).join('&'):'')); return true;
   var m=/[?&]q=([^&]*)/.exec(location.hash),l=/[?&](?:zip|loc)=([^&]*)/.exec(location.hash);
   try{if(m)_bpPr.q=decodeURIComponent(m[1].replace(/\+/g,' '));if(l){_bpPr.loc=decodeURIComponent(l[1].replace(/\+/g,' '));}}catch(e){}
   _bpPr.seeded=true; _bpPr.solo=true;
@@ -10726,10 +10733,13 @@ function bpMeLoad(){
 }
 function bpMeName(s){var m=(s&&s.user&&s.user.user_metadata)||{};return String(m.full_name||'').trim();}
 function bpIsHomeowner(s){return !!(s&&s.user&&s.user.user_metadata&&s.user.user_metadata.bp_role==='homeowner');}
-function bpGo(hash){location.href=location.pathname+hash;location.reload();}
+function bpGo(hash){if(hash==='#my'){location.href='/?view=projects';return;}location.href=location.pathname+hash;location.reload();}
 var _bpMy={mode:'up',err:'',busy:false,add:'',list:null,reqs:null,next:'',tab:''};
 function bpMyRoute(){
   if(!/^#my\b/i.test(location.hash||''))return false;
+  /* the search is the homeowner's portal (owner, 2026-12-24): their projects and account live there */
+  var sv=/[?&]add=([a-f0-9]{40,64})/i.exec(location.hash);
+  location.replace('/?view='+(/[?&]tab=account/.test(location.hash)?'account':'projects'+(sv?'&save='+sv[1].toLowerCase():''))); return true;
   var a=/[?&]add=([a-f0-9]{40,64})/i.exec(location.hash); _bpMy.add=a?a[1].toLowerCase():'';
   if(_bpMy.add)_bpMy.mode='up';
   document.body.classList.add('bp-signing','bp-home');
@@ -13598,8 +13608,8 @@ function bpListPhotosHtml(){
     +'</div><div id="st-photos-m" class="st-hint" aria-live="polite"></div>';
 }
 function bpListPhotosDraw(){var el=document.getElementById('st-photos');if(!el)return;var w=document.createElement('div');w.innerHTML=bpListPhotosHtml();el.replaceWith(w.firstChild);}
-window.bpListPhotoDel=function(i){(window.BPPHOTOS||[]).splice(i,1);bpListPhotosDraw();bpListPhotoMsg('Removed. Save to update your listing.');};
-window.bpListPhotoMove=function(i){var a=window.BPPHOTOS||[];var x=a.splice(i,1)[0];a.unshift(x);bpListPhotosDraw();bpListPhotoMsg('Cover changed. Save to update your listing.');};
+window.bpListPhotoDel=function(i){(window.BPPHOTOS||[]).splice(i,1);bpListPhotosDraw();bpListPhotoMsg('Removed.');};
+window.bpListPhotoMove=function(i){var a=window.BPPHOTOS||[];var x=a.splice(i,1)[0];a.unshift(x);bpListPhotosDraw();bpListPhotoMsg('Cover changed.');};
 function bpListPhotoMsg(t,bad){var m=document.getElementById('st-photos-m');if(m){m.textContent=t;m.style.color=bad?'#B54A3C':'';}}
 function bpImgShrink(file,max){
   return new Promise(function(res,rej){
@@ -13626,7 +13636,8 @@ window.bpListPhotoAdd=async function(inp){
       if(pub.data&&pub.data.publicUrl){window.BPPHOTOS.push(pub.data.publicUrl);done++;bpListPhotosDraw();}
     }catch(e){bad++;}
   }
-  bpListPhotoMsg(done?(done+' photo'+(done>1?'s':'')+' added'+(bad?', '+bad+' couldn’t be uploaded':'')+'. Save to update your listing.'):'Those photos couldn’t be uploaded. Try a JPG or PNG.',!done);
+  bpListPhotoMsg(done?(done+' photo'+(done>1?'s':'')+' added'+(bad?', '+bad+' couldn’t be uploaded':'')+'.'):'Those photos couldn’t be uploaded. Try a JPG or PNG.',!done);
+  if(done&&window.bpPro)bpPro.photos();
 };
 window.bpYelpCheck=function(){
   var i=document.getElementById('set-cyelp'),m=document.getElementById('set-cyelp-m'); if(!i||!m)return;
@@ -13634,7 +13645,7 @@ window.bpYelpCheck=function(){
   m.style.color='';m.textContent='Checking Yelp…';
   fetch(BP_URL+'/functions/v1/pros',{method:'POST',headers:{'Content-Type':'application/json',apikey:BP_ANON,Authorization:'Bearer '+BP_ANON},body:JSON.stringify({op:'yelp_check',url:v})})
     .then(function(r){return r.json();}).then(function(d){
-      if(d&&d.ok){m.style.color='#087F61';m.textContent='Found: '+d.name+(d.city?' in '+d.city:'')+' · '+d.rating.toFixed(1)+' stars from '+d.count.toLocaleString('en-US')+' reviews. Save to show it on your listing.';}
+      if(d&&d.ok){m.style.color='#087F61';m.textContent='Found: '+d.name+(d.city?' in '+d.city:'')+' · '+d.rating.toFixed(1)+' stars from '+d.count.toLocaleString('en-US')+' reviews.';}
       else{m.style.color='#B54A3C';m.textContent=(d&&d.error)||'We couldn’t check that link.';}
     }).catch(function(){m.style.color='#B54A3C';m.textContent='Couldn’t reach the server. Try again.';});
 };
@@ -13753,21 +13764,9 @@ function bpSettings(){
         +f('set-caddr','Address',c.address,'123 Main St, City, ST')
         +f('set-carea','Service area',c.serviceArea,'Cities or ZIPs you cover, e.g. Austin, 78701, 78704','text',BP_AI_NAME+' uses this to tell callers whether you cover them, and Find a Pro shows you to homeowners there.')
       )
-      +sec('listing',
-        /* 2026-12-24: like a freelancer's profile. Top: how strong it is and the next steps, with the live preview
-           (portal/lstprev.js). Then the projects, the words, the photos and reviews. */
-        '<div id="pf-host"></div>'
-        +grp('About you')
-        +f('set-ctag','Headline',c.tagline,'Roof repairs done right, in one day','text','One line under your name. What you do best.')
-        +row('About your business','Who you are, how long you’ve done this, and what customers can expect.','<textarea id="set-cabout" rows="4" maxlength="600" placeholder="Family-owned since 2009. We show up when we say, keep the site clean and leave you photos of the finished job.">'+bpEsc(c.about||'')+'</textarea>','set-cabout')
-        +f('set-csvc','Services you offer',c.services,'Roof repair, Gutters, Skylights','text','Separate with commas. This is what homeowners search for.')
-        +grp('Photos and reviews')
-        +row('Listing photos','Up to 10. The first one is the cover homeowners see in search.',bpListPhotosHtml(),'')
-        +row('Yelp page','Paste the link to your page on yelp.com to show your rating there.','<div class="st-yelp"><input id="set-cyelp" type="url" value="'+bpEsc(c.yelp||'')+'" placeholder="https://www.yelp.com/biz/your-business"><button type="button" class="bpx-rowbtn" onclick="bpYelpCheck()">Check</button></div><div id="set-cyelp-m" class="st-hint" aria-live="polite"></div>','set-cyelp')
-        +grp('Visibility')
-        +row('Show my business in Find a Pro','Homeowners can find you and ask for a quote. Requests land in Leads.','<label class="st-tog"><input type="checkbox" id="set-clisted"'+(c.listed===false?'':' checked')+'><span>Listed</span></label>','set-clisted')
-        +'<div id="set-lststat" class="st-lststat" aria-live="polite"></div>'+(setTimeout(function(){bpListingStatus();},60),'')
-        +'<div id="set-calic" class="st-calic" aria-live="polite"></div>'+(setTimeout(function(){bpCaLicStatus();},90),''))
+      /* step by step since 2026-12-24: portal/prolist.js draws the page, portal/portfolio.js the projects,
+         portal/lstprev.js the homeowner's view. Saved with the rest by bpSettingsSave. */
+      +sec('listing',window.bpProHtml?bpProHtml(c,{photos:bpListPhotosHtml}):'<p class="bpx-mut">This page didn’t load. Refresh to try again.</p>')
       +sec('licenses','<div id="lic-host"></div>')
       +sec('hours',
         grp('Opening hours')
@@ -13841,7 +13840,7 @@ function bpSettings(){
             ?'<div class="st-plan-card"><div class="st-plan-ic warn"><span class=ms>event_busy</span></div><b>Your plan is set to end</b><p>'+bpEsc(bpPlanInfo().note)+' Changed your mind? Keep it and nothing changes.</p><button class="bpx-rowbtn" style="margin:0" onclick="bpCancelUndo()">Keep my plan</button></div>'
             :'<div class="st-plan-card"><div class="st-plan-ic warn"><span class=ms>logout</span></div><b>Cancel</b><p>Ends the membership at the end of the current period. On a free trial you\'re never charged. Your data stays for 30 days.</p><button class="bpx-rowbtn st-danger" style="margin:0" onclick="bpCancelOpen()">Cancel my plan</button></div>')
         +'</div>'):'')
-      +'<div class="bpx-set-foot st-foot" id="bpx-setfoot"'+((_bpSetSec==='plan'||_bpSetSec==='team'||_bpSetSec==='security'||_bpSetSec==='ridge'||_bpSetSec==='brain'||_bpSetSec==='appearance'||_bpSetSec==='phone'||_bpSetSec==='signature'||_bpSetSec==='notify'||_bpSetSec==='licenses')?' hidden style="display:none"':'')+'><span class="bpx-mmsg" id="bpx-setmsg"></span><button class="bpx-btn" onclick="bpSettingsSave()">Save changes</button></div>'
+      +'<div class="bpx-set-foot st-foot" id="bpx-setfoot"'+((_bpSetSec==='plan'||_bpSetSec==='team'||_bpSetSec==='security'||_bpSetSec==='ridge'||_bpSetSec==='brain'||_bpSetSec==='appearance'||_bpSetSec==='phone'||_bpSetSec==='signature'||_bpSetSec==='notify'||_bpSetSec==='licenses'||_bpSetSec==='listing')?' hidden style="display:none"':'')+'><span class="bpx-mmsg" id="bpx-setmsg"></span><button class="bpx-btn" onclick="bpSettingsSave()">Save changes</button></div>'
       +'</div>'
     +'</div>';
   /* the trade box suggests every trade with a calculator (Concrete & Paving, Flooring, ...) */
@@ -13875,7 +13874,7 @@ window.bpSetTab=function(t){
   _bpSetSec=t;
   ['business','listing','licenses','hours','owner','phone','ridge','brain','signature','notify','appearance','team','plan','security'].forEach(function(k){ var el=q('set-sec-'+k); if(el)el.style.display=(k===t?'':'none'); });
   document.querySelectorAll('[data-set-tab]').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-set-tab')===t); });
-  var foot=q('bpx-setfoot'); if(foot){var hide=(t==='plan'||t==='team'||t==='ridge'||t==='brain'||t==='appearance'||t==='phone'||t==='signature'||t==='notify'||t==='licenses');foot.hidden=hide;foot.style.display=hide?'none':'';}   /* those tabs save themselves */
+  var foot=q('bpx-setfoot'); if(foot){var hide=(t==='plan'||t==='team'||t==='ridge'||t==='brain'||t==='appearance'||t==='phone'||t==='signature'||t==='notify'||t==='licenses'||t==='listing');foot.hidden=hide;foot.style.display=hide?'none':'';}   /* those tabs save themselves */
   if(t==='ridge'){ var h=q('bpx-rg-host'); if(h&&!h.firstChild)bpAtlasView('bpx-rg-host'); if(window.bpBrainRender) bpBrainRender(); if(toBrain) setTimeout(function(){ bpSetSub('brain'); },60); }
   if(t==='phone') bpPhoneRender();
   if(t==='brain'&&window.bpBrainRender) bpBrainRender();
@@ -13951,7 +13950,7 @@ window.bpListingStatus=async function(){
   if(d.block==='email'){ var v=await BP_SB.rpc('bp_mark_email_verified').then(function(x){return x&&x.data;},function(){return false;}); if(v){ d.block=''; d.listed=true; } }
   var M={review:['visibility_off','Hidden while BuilderPro reviews reports about this listing.'],card:['credit_card','Add a card to your trial to show up in Find a Pro.'],
     email:['mark_email_unread','Confirm your email to show up in Find a Pro.'],plan:['block','Your plan isn\'t active, so your listing is hidden.'],name:['badge','Add your business name to show up.'],
-    phone:['call','Add your business phone (10 digits) above to show up.']};
+    phone:['call','Add your business phone (10 digits) to show up.']};
   if(d.listed){ el.innerHTML='<span class=ms>check_circle</span><span>Live in Find a Pro. <a href="'+(d.id?'/?id='+encodeURIComponent(d.id):'/')+'" target="_blank" rel="noopener">See it</a></span>'; el.className='st-lststat ok'; return; }
   var m=M[d.block]; if(!m){ el.innerHTML=''; el.className='st-lststat'; return; }
   el.className='st-lststat';
@@ -14072,21 +14071,24 @@ window.bpBrandPick=function(v){var h=bpBrandHex(v);if(!h)return;var t=q('set-cbr
 window.bpBrandType=function(v){v=String(v||'').trim();if(/^[0-9a-f]{6}$/i.test(v))v='#'+v;var h=bpBrandHex(v);if(h){var c=q('set-cbrandpick');if(c)c.value=h;}bpBrandPv(h);};
 window.bpSettingsSave=function(){
   var g=function(id){var e=q(id);return e?e.value.trim():'';};
+  /* a box that isn't on the page keeps what was saved */
+  var k=function(id,f){return q(id)?g(id):((bpSettingsGet().company||{})[f]||'');};
   /* the business email goes on invoices and estimates, so a typo is worth catching */
   var em0=g('set-cemail');
-  if(em0&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em0)){var mm=q('bpx-setmsg');if(mm){mm.style.color='#B54A3C';mm.textContent='That email doesn\u2019t look right.';}var ei=q('set-cemail');if(ei)ei.focus();return;}
+  if(em0&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em0)){var mm=q('bpx-setmsg');if(mm){mm.style.color='#B54A3C';mm.textContent='That email doesn\u2019t look right.';}if(!mm||!mm.offsetParent){if(window.bpToast)bpToast('Your business email doesn\u2019t look right. Fix it in Business profile.','error');}var ei=q('set-cemail');if(ei)ei.focus();return false;}
   var hours={};BPDAYS.forEach(function(d){var ck=q('hrs-'+d[0]+'-o');var open=ck&&ck.checked;hours[d[0]]={open:!!open,from:open?g('hrs-'+d[0]+'-from')||'08:00':'08:00',to:open?g('hrs-'+d[0]+'-to')||'17:00':'17:00'};});
   /* keep what this form does not edit (licenses, crews, receptionist, phone…) */
-  var data=Object.assign({},bpSettingsGet(),{company:{name:g('set-cname'),trade:g('set-ctrade'),phone:g('set-cphone'),email:g('set-cemail'),website:g('set-cweb'),address:g('set-caddr'),serviceArea:g('set-carea'),license:g('set-clic'),services:g('set-csvc'),about:g('set-cabout'),tagline:g('set-ctag'),projects:(window.BPPROJ||[]).slice(0,12),listed:!(q('set-clisted')&&!q('set-clisted').checked),yelp:g('set-cyelp'),photos:(window.BPPHOTOS||[]).slice(0,10),logo:BPLOGO,brandColor:((bpSettingsGet()||{}).company||{}).brandColor||''},hours:hours,autoReply:g('set-autoreply'),owner:{name:g('set-oname'),email:g('set-oemail'),phone:g('set-ophone')}});
+  var data=Object.assign({},bpSettingsGet(),{company:{name:g('set-cname'),trade:g('set-ctrade'),phone:g('set-cphone'),email:g('set-cemail'),website:g('set-cweb'),address:g('set-caddr'),serviceArea:g('set-carea'),license:g('set-clic'),services:k('set-csvc','services'),about:k('set-cabout','about'),tagline:k('set-ctag','tagline'),projects:(window.BPPROJ||[]).slice(0,12),proSetup:!!window.BPPROSET,listed:q('set-clisted')?q('set-clisted').checked:(bpSettingsGet().company||{}).listed!==false,yelp:k('set-cyelp','yelp'),photos:(window.BPPHOTOS||[]).slice(0,10),logo:BPLOGO,brandColor:((bpSettingsGet()||{}).company||{}).brandColor||''},hours:hours,autoReply:g('set-autoreply'),owner:{name:g('set-oname'),email:g('set-oemail'),phone:g('set-ophone')}});
   bpSettingsSet(data);
   /* the button answers the tap itself (2026-12-06: "the save changes button lags out"): the shared
      save morph (portal/ui-kit.js) spins on it while it syncs and shows a check when done; the note
      next to it is only for "saved on this device" when the sync fails */
   var m=q('bpx-setmsg');
   if(window.bpHaptic) bpHaptic('light');
-  bpSettingsPush(data).then(function(ok){
+  return bpSettingsPush(data).then(function(ok){
     if(window.bpHaptic&&ok) bpHaptic('success');
     if(m){ m.style.color='#087F61'; m.textContent=ok?'':'Saved on this device'; if(!ok) setTimeout(function(){ if(m) m.textContent=''; },2600); }
+    return ok;
   });
 };
 </script>
@@ -15915,7 +15917,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=1379089c0f" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=91f7cef8db" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261202p1"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15960,7 +15962,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/mapstyle.js?v=20261224k"></script>
 <script src="portal/installs.js?v=20261224k"></script>
 <script src="portal/assets.js?v=20261224k"></script>
-<script src="portal/custlink.js?v=20261224k"></script>
+<script src="portal/custlink.js?v=20261224m"></script>
 <script src="portal/hreview.js?v=20261127rv"></script>
 <script src="portal/bizreviews.js?v=20261127rv"></script>
 <script src="portal/hodash.js?v=20261130h5"></script>
@@ -15981,24 +15983,25 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261224k"></script>
 <script src="portal/website.js?v=20261224k"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261224-20261224l"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261224-20261224l"></script>
-<script src="site/vendor/SplitText.min.js?v=20261224-20261224l"></script>
-<script src="site/site.js?v=20261224-20261224l"></script>
-<script src="site/present.js?v=20261224-20261224l"></script>
+<script src="site/vendor/gsap.min.js?v=20261225-20261224m"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261224m"></script>
+<script src="site/vendor/SplitText.min.js?v=20261225-20261224m"></script>
+<script src="site/site.js?v=20261225-20261224m"></script>
+<script src="site/present.js?v=20261225-20261224m"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261224k"></script>
 <script src="portal/slidetabs.js?v=20261209a2"></script>
 <script src="portal/unify.js?v=20261224k"></script>
 <script src="portal/payouts.js?v=20261224k"></script>
-<script src="portal/portfolio.js?v=20261224k"></script>
+<script src="portal/portfolio.js?v=20261224m"></script>
+<script src="portal/prolist.js?v=20261224m"></script>
 <script src="portal/motion.js?v=20261224k"></script>
 <script src="portal/shell.js?v=20261224k"></script>
 <script src="portal/mobile.js?v=20261224d"></script>
 <script src="portal/stpage.js?v=20261208s1"></script>
 <script src="portal/share.js?v=20261208c1"></script>
-<script src="portal/lstprev.js?v=20261224k"></script>
+<script src="portal/lstprev.js?v=20261224m"></script>
 <script src="portal/guide.js?v=20261210d1"></script>
 <script src="portal/appfeel.js?v=20261209s1"></script>
 <script src="portal/appnav.js?v=20261209s1"></script>

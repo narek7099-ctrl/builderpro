@@ -128,7 +128,7 @@ def page(path, title, desc, body, kind='visit', q='', near='', graph=None, nav='
            '<nav class="nav" aria-label="Main">%s</nav>%s</div></header>' % (navh, right))
     foot = ('<footer class="ft"><div class="wrap"><div class="ft-g">'
             '<div><span class="ft-brand"><img src="/assets/brand/logo-mark-64.png" alt="" width="24" height="24">BuilderPro</span><p>Find a licensed contractor in California. Free for homeowners, and no account needed.</p></div>'
-            '<nav aria-label="Homeowners"><b>Homeowners</b><a href="/">Search pros</a><a href="/?view=saved">Saved pros</a><a href="/ca/">Pros by city</a><a href="/app.html#my">My projects</a></nav>'
+            '<nav aria-label="Homeowners"><b>Homeowners</b><a href="/">Search pros</a><a href="/?view=saved">Saved pros</a><a href="/ca/">Pros by city</a><a href="/?view=projects">My projects</a></nav>'
             '<nav aria-label="Contractors"><b>Contractors</b><a href="/contractors.html" data-t="pro_cta">For contractors</a><a href="/contractors-how-it-works.html" data-t="pro_cta">How it works</a><a href="/contractors-pricing.html" data-t="pro_cta">Pricing</a><a href="/app.html">Contractor log in</a></nav>'
             '<nav aria-label="Company"><b>BuilderPro</b><a href="mailto:support@builderpro-os.com">Contact us</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="tel:+18184531111">818-453-1111</a></nav>'
             '</div><div class="ft-b"><span>© BuilderPro · California</span><span>License facts come from the California Contractors State License Board\'s public list.</span></div></div></footer>')

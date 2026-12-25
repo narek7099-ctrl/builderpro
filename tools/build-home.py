@@ -35,9 +35,18 @@ FORWARD = r"""<script>
 (function(){try{
   var q=location.search,h=location.hash;
   if(/[?&](portal|app|aiteam|connected|mail|mailstart|google|add|found|pro|bpframe)=|[?&]source=(app|pwa)\b/i.test(q)
-    ||/^#(home|est|sign|pay|inv|my|pros|find-a-pro|payouts|qb)\b/i.test(h)
+    ||/^#(home|est|sign|pay|inv|payouts|qb)\b/i.test(h)
     ||/[#&](sign|est|home|pay|inv|access_token|error|error_code)=|[#&]type=(recovery|invite|signup|magiclink)/i.test(h))
     location.replace('/app.html'+q+h);
+  /* older homeowner links: the search is their portal now, so they open here */
+  else if(/^#my\b/i.test(h)){
+    var t=/[?&]add=([a-f0-9]{40,64})/i.exec(h);
+    location.replace('/?view='+(/tab=account/.test(h)?'account':'projects'+(t?'&save='+t[1].toLowerCase():'')));
+  }
+  else if(/^#(pros|find-a-pro)\b/i.test(h)){
+    var g=function(k){var x=new RegExp('[?&]'+k+'=([^&]*)').exec(h);return x?x[1]:'';},n=g('zip')||g('loc');
+    location.replace(g('pro')?'/?id='+g('pro'):'/?'+(g('q')?'s='+g('q')+'&':'')+'near='+n);
+  }
 }catch(e){}})();
 </script>
 """

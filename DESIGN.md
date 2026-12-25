@@ -650,3 +650,8 @@ Sources live in `site/`:
 Rules of the page: no em dashes in visible copy, one accent phrase per
 headline, headlines end in a period, cards are flat (shadows only on the
 glass cards floating over the hero), and "Get started" opens the drawer.
+
+## The homeowner's portal and the step-by-step profile (2026-12-25)
+- **The search is the homeowner's portal.** My projects (`/?view=projects`) and Account (`/?view=account`) live in `site/market.html`. My projects is always in the top bar and the phone tab bar: logged out, logged in, and on a contractor login. The old `#my` and `#pros` pages only forward there (`tools/build-home.py`, `app.html`). Don't add homeowner screens to the contractor app; one project's page (`#home=<token>`) is the exception.
+- **Find a Pro profile** (Settings): seven short steps, one per screen, saved on Continue, with the live preview beside it (behind a Preview button under 1180px). Finished profiles open to an overview. Files: `portal/prolist.js` (steps, overview), `portal/portfolio.js` (a project in four steps), `portal/lstprev.js` (preview), `portal/profile.css` (`pl-*`, `pf-*`).
+- Step pattern: thin mint segments with names, one question as the title, one line of help, Back on the left and Continue on the right. An empty optional step says "Skip for now".

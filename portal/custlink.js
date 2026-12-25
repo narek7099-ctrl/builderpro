@@ -99,7 +99,7 @@
         + '<p>This ' + noun() + ' is saved to your account. Anything else ' + esc(biz) + ' sends you shows up there too, and we’ll let you know when something changes.</p>'
         + (offerApp ? '<button type="button" class="bpcl-btn" onclick="bpCustLink.app()">Get the app for alerts</button><button type="button" class="bpcl-link" onclick="bpCustLink.later()">Not now</button>'
           : '<button type="button" class="bpcl-btn" onclick="bpCustLink.later()">Done</button>')
-        + '<a class="bpcl-link" href="/#my" onclick="location.href=\'/#my\';location.reload();return false">See all my projects</a></div>';
+        + '<a class="bpcl-link" href="/?view=projects">See all my projects</a></div>';
       return;
     }
     d.innerHTML = '<div class="bpcl-card"><button type="button" class="bpcl-x" aria-label="Close" onclick="bpCustLink.later()">×</button>'
