@@ -1,35 +1,22 @@
 /* Settings, for every login (2026-12-25; portal/stpage.js, portal/setmore.js). Last word on the settings pages.
    Computer: list on the left, page on the right, one card style, one width. Phone: list, then page. */
 
-/* ---- computer: two panes ---- */
-@uf #bpxViewArea .st.st-2p { display: grid !important; grid-template-columns: 248px minmax(0, 760px) !important; gap: 36px !important; align-items: start !important; justify-content: center !important; max-width: 1100px !important; margin: 0 auto !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important }
-@uf #bpxViewArea .st.st-2p .st-rail { display: block !important; position: sticky !important; top: 76px !important; align-self: start !important; width: auto !important; min-height: 0 !important; max-height: calc(100dvh - 96px) !important; overflow-y: auto !important; overscroll-behavior: contain; scrollbar-width: none; padding: 2px 2px 20px !important; margin: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important }
-@uf #bpxViewArea .st.st-2p .st-rail::-webkit-scrollbar { display: none }
-@uf #bpxViewArea .st.st-2p .st-rail > .st-plan { display: none !important }
-@uf #bpxViewArea .st.st-2p .st-navs { display: block !important; padding: 0 !important; margin: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; overflow: visible !important }
-@uf #bpxViewArea .st.st-2p .st-find input { height: 40px !important; min-height: 40px !important; border-radius: 999px !important; background: #FFFFFF !important; font-size: 14px !important; padding-left: 38px !important }
-@uf #bpxViewArea .st.st-2p .st-gh { display: block !important; margin: 18px 0 4px !important; padding: 0 12px !important; font-size: 12.5px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--uf-mu) !important }
-@uf #bpxViewArea .st.st-2p .st-navg { display: flex !important; flex-direction: column !important; gap: 2px !important; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important }
-@uf #bpxViewArea .st.st-2p .st-nav { display: flex !important; align-items: center !important; gap: 11px !important; width: 100% !important; height: 38px !important; min-height: 38px !important; padding: 0 12px !important; margin: 0 !important; border: 0 !important; border-radius: 999px !important; background: transparent !important; box-shadow: none !important; color: var(--uf-ink) !important; font-size: 14px !important; font-weight: 500 !important; text-align: left !important; transition: background-color .2s, color .2s !important }
-@uf #bpxViewArea .st.st-2p .st-nav::before, @uf #bpxViewArea .st.st-2p .st-nav::after { display: none !important; content: none !important }
-@uf #bpxViewArea .st.st-2p .st-nav:hover { background: rgba(31,33,37,.05) !important }
-@uf #bpxViewArea .st.st-2p .st-nav.on { background: var(--uf-on) !important; color: var(--uf-ont) !important; font-weight: 600 !important }
-@uf #bpxViewArea .st.st-2p .st-nav > .ms:first-child { width: auto !important; height: auto !important; background: none !important; font-size: 19px !important; color: #737D8C !important }
-@uf #bpxViewArea .st.st-2p .st-nav.on > .ms:first-child { color: inherit !important }
-@uf #bpxViewArea .st.st-2p .st-nav .st-t { flex: 1 1 auto; min-width: 0 }
-@uf #bpxViewArea .st.st-2p .st-nav .st-t b { font: inherit !important; color: inherit !important; white-space: nowrap }
-@uf #bpxViewArea .st.st-2p .st-nav .st-t small, @uf #bpxViewArea .st.st-2p .st-nav .st-st:not(.todo) { display: none !important }
-/* something to finish: a small amber dot (the words stay for screen readers) */
-@uf #bpxViewArea .st.st-2p .st-nav .st-st.todo { display: block !important; flex: none !important; width: 8px !important; height: 8px !important; padding: 0 !important; border-radius: 50% !important; background: #E2A23A !important; font-size: 0 !important; overflow: hidden !important }
-@uf #bpxViewArea .st.st-2p .st-nav .st-go-i { display: block !important; margin: 0 -4px 0 0 !important; font-size: 18px !important; color: #A0A6B0 !important }
-@uf.bpx-dark #bpxViewArea .st.st-2p .st-find input { background: #1E2024 !important }
-@uf.bpx-dark #bpxViewArea .st.st-2p .st-nav:not(.on):hover { background: rgba(255,255,255,.06) !important }
-@uf #bpxViewArea .st.st-2p .st-body { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 0 40px !important; border-radius: 0 !important; width: auto !important; max-width: none !important; min-width: 0 !important; min-height: calc(100dvh - 130px) }
-@uf #bpxViewArea .st.st-2p:not(.st-solo) .st-back { display: none !important }
-/* the Find a Pro editor and its preview need the whole width */
-@uf #bpxViewArea .st.st-2p.st-solo { grid-template-columns: minmax(0, 1120px) !important; max-width: 1120px !important }
-@uf #bpxViewArea .st.st-2p.st-solo .st-rail { display: none !important }
-@uf #bpxViewArea .st.st-2p.st-solo .st-back { display: inline-flex !important; align-items: center; gap: 2px; margin: 0 0 12px -8px !important; padding: 0 14px 0 6px !important; border: 0 !important; background: none !important; box-shadow: none !important; color: var(--uf-mu) !important; font-size: 14px !important; width: auto !important; cursor: pointer }
+/* ---- computer: a page of Settings takes the whole screen; the side menu and top bar slide away ---- */
+@uf:not(.bp-m) #bpxSide { transition: transform .42s var(--uf-ease), opacity .32s, visibility .42s !important }
+@uf:not(.bp-m) .bp-setfull #bpxSide { width: var(--hl-sw) !important; min-width: var(--hl-sw) !important; z-index: 6 !important }
+@uf:not(.bp-m) .bpx-app.on.bp-setfull { grid-template-columns: 0px minmax(0, 1fr) !important }
+@uf:not(.bp-m) .bp-setfull #bpxSide { transform: translateX(-100%) !important; opacity: 0 !important; visibility: hidden !important }
+@uf:not(.bp-m) .bp-setfull #hlTop { display: none !important }
+@uf #bpxViewArea .st.st-dk { max-width: 760px !important; padding: 0 0 48px !important }
+@uf #bpxViewArea .st.st-dk:has(#set-sec-listing:not([style*="none"])):not(.st-menu) { max-width: 1180px !important }
+@uf:not(.bp-m) .bp-setfull :is(.st:not(.st-menu) .st-back, .set-back) { display: inline-flex !important; align-items: center; gap: 4px; width: auto !important; height: 42px !important; min-height: 42px !important; margin: 0 0 22px !important; padding: 0 18px 0 10px !important; border: 1px solid var(--uf-line) !important; border-radius: 999px !important; background: #FFFFFF !important; box-shadow: 0 1px 2px rgba(31,33,37,.05) !important; color: var(--uf-ink) !important; font: 600 14.5px/1 var(--sans) !important; cursor: pointer; transition: background-color .2s, border-color .2s, transform .15s !important }
+@uf:not(.bp-m) .bp-setpage .st:not(.st-menu) .st-back { position: sticky !important; top: 18px !important; z-index: 7; margin-top: 18px !important }
+@uf:not(.bp-m) .bp-setfull :is(.st-back, .set-back) .ms { font-size: 20px !important }
+@uf:not(.bp-m) .bp-setfull :is(.st:not(.st-menu) .st-back, .set-back):hover { background: #F4F7FA !important; border-color: #C9D2DC !important; color: var(--uf-ink) !important }
+@uf:not(.bp-m) .bp-setfull :is(.st-back, .set-back):active { transform: scale(.97) !important }
+@uf.bpx-dark:not(.bp-m) .bp-setfull :is(.st:not(.st-menu) .st-back, .set-back) { background: #24272B !important }
+/* room beside the back button on wide screens: it sits in the corner, the page stays centered */
+@media (min-width: 1240px) { @uf:not(.bp-m) .bp-setpage .st:not(.st-menu):not(:has(#set-sec-listing:not([style*="none"]))) .st-back { margin-left: -150px !important; margin-bottom: -42px !important } }
 
 /* ---- every page: the same head, cards and rows ---- */
 @uf #bpxViewArea .st .st-sec { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important }
@@ -144,8 +131,6 @@
 html[data-bpmotion=less] *:not([class*=spin]):not([class*=skel]):not([class*=load]), html[data-bpmotion=less] *::before, html[data-bpmotion=less] *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important }
 html[data-bpmotion=less]::view-transition-group(*), html[data-bpmotion=less]::view-transition-old(*), html[data-bpmotion=less]::view-transition-new(*) { animation: none !important }
 
-/* a long list fades out at the bottom instead of being cut */
-@uf #bpxViewArea .st.st-2p .st-rail { -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent) }
 @uf #bpxViewArea .st .st-hrt .st-hint { max-width: none !important; margin: 0 !important }
 @uf.bp-m #set-sec-plan .st-plan-row { margin-top: 14px !important; background: #FFFFFF !important; border-radius: 16px !important; box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05) !important; padding: 4px 16px !important }
 @uf.bp-m.bpx-dark #set-sec-plan .st-plan-row { background: #1E2024 !important; box-shadow: none !important }
@@ -161,3 +146,61 @@ html[data-bpmotion=less]::view-transition-group(*), html[data-bpmotion=less]::vi
 @uf #bpxViewArea .st.st-dk.st-menu .st-nav { width: 100% !important }
 @uf #bpxViewArea .st.st-dk.st-menu :is(.st-gh, .st-navg, .st-nav)[hidden] { display: none !important }
 @uf.bpx-dark #set-sec-plan .st-plan-ic.warn { background: rgba(22,199,154,.16) !important; color: #6FE0C2 !important }
+
+/* ---- Find a Pro: how homeowners see you (redone 2026-12-25) ---- */
+@uf:not(.bp-m) .pl-cols { grid-template-columns: minmax(0, 1fr) 372px !important; gap: 36px !important }
+@uf:not(.bp-m) .pl-side { top: 78px !important }
+@uf:not(.bp-m) .pl-side .lp { padding: 4px 6px 24px !important; max-height: calc(100dvh - 96px) !important; scrollbar-width: none !important }
+@uf .pl-side .lp::-webkit-scrollbar { display: none }
+@uf .lp-head { display: block !important; margin: 0 0 14px !important }
+@uf .lp-seg { display: flex !important; margin: 12px 0 0 !important }
+@uf .lp-seg button { flex: 1 1 0 !important; justify-content: center !important; box-sizing: border-box !important; padding: 0 10px !important }
+@uf .lp-c { width: 100%; overflow: hidden; border-radius: 20px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(31,33,37,.06), 0 10px 30px rgba(31,33,37,.09); color: #1F2125; text-align: left }
+@uf .lp-c .lp-cph { position: relative; display: block; height: 176px; margin: 0 }
+@uf .lp-c .lp-cph img { width: 100%; height: 100%; object-fit: cover; display: block }
+@uf .lp-cb { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px 18px 16px }
+@uf .lp-cb .lp-nm { display: block; font-size: 18px !important; line-height: 1.25 !important; font-weight: 700 !important }
+@uf .lp-cb .lp-nm.no { color: #9AA3B0 !important }
+@uf .lp-cl { font-size: 14px; line-height: 1.45; color: #5B6472 }
+@uf .lp-tg { display: flex; flex-wrap: wrap; gap: 6px }
+@uf .lp-tg > span, @uf .lp-tg .lp-t { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px; border-radius: 999px; background: #F1F4F8; color: #3C434D; font-size: 12.5px; font-weight: 500; white-space: nowrap }
+@uf .lp-tg > .lp-ed { padding: 0; background: none }
+@uf .lp-tg > .g { background: #E4F6EF; color: #075E46; font-weight: 600 }
+@uf .lp-tg .ms { font-size: 15px }
+@uf .lp-cf { display: flex; align-items: center; gap: 8px; padding: 0 18px 18px }
+@uf .lp-cf .lp-btn { height: 42px !important; box-shadow: none !important }
+@uf .lp-cf .lp-btn.pri { flex: 1 1 auto !important; background: #16C79A !important; color: #1F2125 !important }
+@uf .lp-cf .lp-btn.ic { flex: none !important; width: 42px !important; padding: 0 !important }
+/* the parts this step changes are tinted, not boxed */
+@uf .lp-ed { outline: 0 !important; border-radius: 8px !important; transition: background-color .2s, box-shadow .2s !important }
+@uf .lp-ed.lp-now, @uf .lp-ed:hover { background-color: #E4F6EF !important; box-shadow: 0 0 0 4px #E4F6EF !important }
+@uf .lp-ed-block:is(.lp-now, :hover):has(img) { box-shadow: 0 0 0 3px #16C79A !important; background: none !important }
+@uf .lp-ed:focus-visible { box-shadow: 0 0 0 3px rgba(22,199,154,.45) !important }
+@uf .lp-ed > .lp-pen { display: none !important }
+@uf .lp-full .lp-btn.pri { box-shadow: none !important; background: #16C79A !important; color: #1F2125 !important }
+/* what is still missing, as one short list under the card */
+@uf .lp-todo { margin: 18px 0 0 }
+@uf .lp-todo > b { display: block; margin: 0 0 8px 4px; font-size: 14px; font-weight: 600; color: var(--uf-ink) }
+@uf .lp-todo > div { border-radius: 16px; overflow: hidden; background: #FFFFFF; box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05) }
+@uf .lp-todo button { display: flex !important; align-items: center !important; gap: 12px; width: 100% !important; height: 48px !important; min-height: 48px !important; margin: 0 !important; padding: 0 14px !important; border: 0 !important; border-bottom: 1px solid #EDF0F4 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--uf-ink) !important; font-size: 14px !important; font-weight: 500 !important; text-align: left !important; cursor: pointer; transition: background-color .2s !important }
+@uf .lp-todo button:last-child { border-bottom: 0 !important }
+@uf .lp-todo button:hover { background: #F4F7FA !important }
+@uf .lp-todo button .ms { font-size: 19px; color: #0B8E69 }
+@uf .lp-todo button .ms:last-child { margin-left: auto; font-size: 18px; color: #A0A6B0 }
+@uf.bpx-dark .lp-todo > div { background: #1E2024; box-shadow: none; border: 1px solid #34383E }
+@uf.bpx-dark .lp-todo button { border-bottom-color: #2D3136 !important }
+@uf.bpx-dark .lp-todo button:hover { background: rgba(255,255,255,.05) !important }
+@media (max-width: 960px) { @uf:not(.bp-m) .pl-cols { grid-template-columns: minmax(0, 1fr) !important } }
+@media (min-width: 961px) { @uf:not(.bp-m) .pl-cols { grid-template-columns: minmax(0, 1fr) 340px !important } @uf:not(.bp-m) .pl-side { display: block !important; position: sticky !important } }
+@media (min-width: 1181px) { @uf:not(.bp-m) .pl-cols { grid-template-columns: minmax(0, 1fr) 372px !important } }
+@media (min-width: 961px) { @uf:not(.bp-m) .pl-side .lp-close, @uf:not(.bp-m) .pl :is(.pl-eye, [data-pl="eye"]) { display: none !important } }
+/* Payouts, QuickBooks, Tax years, Automations and Calculators, full screen: centered like the rest */
+@uf:not(.bp-m) .bp-setfull:not(.bp-setpage) #bpxViewArea { box-sizing: border-box !important; max-width: 1080px !important; margin-inline: auto !important }
+@uf:not(.bp-m) .bp-setfull:not(.bp-setpage) #bpxViewArea > :not(.set-back) { max-width: none !important }
+@uf:not(.bp-m) .set-back { margin-top: 18px !important }
+@uf .set-ttl { margin: 0 0 20px !important }
+@uf .set-ttl h2 { margin: 0 !important; font: 700 26px/1.2 var(--sans) !important; letter-spacing: -.02em !important; color: var(--uf-ink) !important }
+@uf .set-ttl p { margin: 6px 0 0 !important; font-size: 14.5px !important; color: var(--uf-mu) !important }
+@uf.bp-m .set-ttl { display: none !important }
+/* the Find a Pro steps save with their own button */
+@uf #bpxViewArea .st:has(#set-sec-listing:not([style*="none"])) #bpx-setfoot { display: none !important }

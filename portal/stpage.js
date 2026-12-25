@@ -1,7 +1,7 @@
 /* How Settings behaves (rewritten 2026-12-25; owner: "it looks choppy, make it cleaner, smoother").
-   - Computer (1000px and up): the list stays on the left and the page you pick opens on the right (.st-2p).
-     The Find a Pro editor needs the room, so it opens on its own with a way back (.st-solo).
-   - Small windows and phones: the list, then the page full width with "‹ Settings" to go back (.st-menu = list showing).
+   - The list first. Picking a page opens it over the whole screen: on a computer the side menu and the top bar
+     slide away (.bp-setfull on #bpxApp) and "‹ Settings" brings them back (owner, 2026-12-25). Phones: list, then page.
+     Payouts, QuickBooks, Tax years, Automations and Calculators open from the same list, so they do the same.
    - Everything is set before the first paint: app.html calls bpSetPage() at the end of the drawing.
    - Save shows only while something is changed, with Discard; leaving with unsaved changes asks first.
    Used by every login: owners and office (bpSettings), employees and subs (bpMySettings in portal/setmore.js). */
@@ -11,7 +11,6 @@
   var EASE = 'cubic-bezier(.22,1,.36,1)';
   var $ = function (id) { return document.getElementById(id); };
   var phone = function () { var b = $('bpx'); return !!(b && b.classList.contains('bp-m')); };
-  var wide = function () { return !phone() && innerWidth >= 1000; };
   var st = function () { return document.querySelector('#bpxViewArea .st'); };
   var scroller = function () { return document.querySelector('#bpx .bpx-main'); };
   var S = { go: false, list: false, open: false, fresh: true, last: 'business', y: 0, base: null, cur: null, dirty: false };
@@ -27,12 +26,18 @@
 
   /* ---------- list or page ---------- */
   function layout(s) {
-    if (!s) return;
-    var w = wide(), sec = window._bpSetSec, solo = w && sec === 'listing';
-    s.classList.toggle('st-2p', w);
-    s.classList.toggle('st-dk', !w && !phone());
-    s.classList.toggle('st-solo', solo);
-    s.classList.toggle('st-menu', !w && !S.open);
+    if (s) { s.classList.toggle('st-dk', !phone()); s.classList.toggle('st-menu', !S.open); }
+    full();
+  }
+  var OWN = /^(payouts|quickbooks|finarchive|automations|calculator)$/;
+  function full() {
+    var a = $('bpxApp'), s = st(), v = window._bpCurView; if (!a) return;
+    var page = v === 'settings' && !!s && !s.classList.contains('st-menu'), on = !phone() && (page || OWN.test(v));
+    if (on !== a.classList.contains('bp-setfull')) {   /* only the menu slides: the page takes its new width at once, so nothing reflows while it moves */
+      a.style.setProperty('transition', 'none', 'important'); clearTimeout(S.tr); S.tr = setTimeout(function () { a.style.removeProperty('transition'); }, 460);
+    }
+    a.classList.toggle('bp-setpage', on && page); a.classList.toggle('bp-setfull', on);
+    var side = $('bpxSide'); if (side) { if (on) side.setAttribute('inert', ''); else side.removeAttribute('inert'); }
   }
   function showPage(anim) {
     var s = st(); if (!s) return;
@@ -42,7 +47,6 @@
   }
   function back() {
     var s = st(); if (!s) return;
-    if (wide()) { if (window.bpSetTab) bpSetTab(S.prev && S.prev !== 'listing' ? S.prev : 'business'); return; }
     S.open = false; layout(s); top(S.y); foot();
     fade(s.querySelector('.st-rail'));
   }
@@ -65,13 +69,9 @@
   };
   function mark(t) {
     document.querySelectorAll('#bpxViewArea [data-set-tab]').forEach(function (b) { if (b.getAttribute('data-set-tab') === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    /* the picked row is in sight in a long list */
-    var r = document.querySelector('#bpxViewArea .st-2p .st-rail'), n = r && r.querySelector('[data-set-tab="' + t + '"]');
-    if (n) { var a = n.getBoundingClientRect(), b = r.getBoundingClientRect(); if (a.bottom > b.bottom - 30) r.scrollTop += a.bottom - b.bottom + 60; else if (a.top < b.top) r.scrollTop -= b.top - a.top + 60; }
   }
   /* bpSetTab (app.html) calls this once the page is swapped */
   window.bpSetShown = function (t, was) {
-    if (was && was !== t) S.prev = was;
     S.last = t; mark(t); showPage(true);
   };
   /* straight to one page of Settings from anywhere */
@@ -144,13 +144,13 @@
       if (S.dirty && window._bpCurView === 'settings' && v !== 'settings' && $('bpx-setfoot') && window.bpModal) {
         bpModal('<h3>Save your changes?</h3><div class="bpx-sub">You changed something in Settings and haven’t saved it yet.</div>'
           + '<div class="row"><button type="button" class="bpx-btn ghost" id="st-lv-no">Don’t save</button><button type="button" class="bpx-btn" id="st-lv-yes">Save and leave</button></div>');
-        $('st-lv-no').onclick = function () { S.dirty = false; S.cur = null; bpCloseModal(); o.apply(self, a); };
-        $('st-lv-yes').onclick = function () { bpCloseModal(); if (bpSettingsSave() === false) return; o.apply(self, a); };
+        $('st-lv-no').onclick = function () { S.dirty = false; S.cur = null; bpCloseModal(); o.apply(self, a); full(); };
+        $('st-lv-yes').onclick = function () { bpCloseModal(); if (bpSettingsSave() === false) return; o.apply(self, a); full(); };
         return;
       }
       if (v === 'settings') S.fresh = true;
       if (window.bpStartNote) bpStartNote(v);
-      return o.apply(this, arguments);
+      var r = o.apply(this, arguments); full(); return r;
     };
     for (var k in o) { try { w[k] = o[k]; } catch (e) {} }
     w._sp = 1; window.bpNav = w;
