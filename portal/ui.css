@@ -373,6 +373,7 @@
 
 /* AI Team on a phone: the org chart (portal/aiteam.js draws it) */
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .aim-map{height:720px !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .aim-map.aim-all{height:580px !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .aim-bar{left:12px !important;right:12px !important;top:12px !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .aim-q{min-height:44px;border:1px solid rgba(29,31,35,.12) !important;border-radius:12px !important;background:var(--fl-2,#fff) !important;box-shadow:none !important;padding:0 12px !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea .aim-q input{border:0 !important;background:transparent !important;box-shadow:none !important;min-height:42px !important;padding:0 !important}

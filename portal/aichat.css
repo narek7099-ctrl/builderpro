@@ -4,7 +4,10 @@
    to send, a navy badge with a mint spark for Lisa herself. */
 @top .oaw-panel { background: #FFFFFF !important; border: 1px solid #DEE3EA !important; box-shadow: 0 2px 6px rgba(31,33,37,.06), 0 24px 48px -20px rgba(31,33,37,.28) !important }
 @top .oaw-head { background: #FFFFFF !important; border-bottom: 1px solid #E6EBF1 !important; color: #1F2125 !important }
-@top .oaw-orb { background: #1F2125 !important; color: #16C79A !important; box-shadow: none !important }
+/* the AI's mark is just the green spark, nothing behind it (owner, 2026-12-25) */
+@top .oaw-orb { background: none !important; color: #16C79A !important; box-shadow: none !important }
+@top .oaw-orb svg { width: 30px !important; height: 30px !important }
+@top .oaw-orb.lg svg { width: 50px !important; height: 50px !important }
 @top .oaw-ht b, @top .oaw-hi b { color: #1F2125 !important }
 @top .oaw-ht small, @top .oaw-hi p { color: #6E7380 !important }
 @top .oaw-dot { background: #16C79A !important }
@@ -22,14 +25,13 @@
 @top .oaw-in button:not(.oaw-mic) svg { stroke: #1F2125 !important }
 @top .oaw-in .oaw-mic { width: 44px !important; height: 44px !important; border-radius: 50% !important; display: grid !important; place-items: center !important; background: #EEF1F6 !important; color: #1F2125 !important; box-shadow: none !important; opacity: 1 !important; animation: none }
 @top .oaw-in .oaw-mic svg { stroke: #1F2125 !important; fill: none !important }
-@top .oaw-in .oaw-mic.on { background: #1F2125 !important; color: #16C79A !important; animation: oawMic 1.2s ease-out infinite }
+@top .oaw-in .oaw-mic.on { background: #D5F4E9 !important; color: #075E46 !important; animation: oawMic 1.2s ease-out infinite }
 @top .oaw-in .oaw-mic.on svg { stroke: #16C79A !important }
 @top .oaw-redo { color: #0A6E50 !important }
 @top.bp-m .hl-rb.p { background: #1F2125 !important; color: #16C79A !important; box-shadow: none !important }
 /* dark */
 @top.bpx-dark .oaw-panel { background: #1E2024 !important; border-color: #34383E !important }
 @top.bpx-dark :is(.oaw-head, .oaw-log, .oaw-in) { background: #1E2024 !important; border-color: #34383E !important }
-@top.bpx-dark .oaw-orb { background: #2A2D32 !important }
 @top.bpx-dark :is(.oaw-ht b, .oaw-hi b) { color: #E8ECF3 !important }
 @top.bpx-dark :is(.oaw-ht small, .oaw-hi p) { color: #98A2B3 !important }
 @top.bpx-dark .oaw-sug { background: #272A2E !important; color: #E8ECF3 !important }
@@ -68,8 +70,9 @@
 @top .ai-side button:hover { background: #FFFFFF !important; color: #1F2125 !important }
 @top .ai-side :is(.ai-new, .ai-new.on) { background: #16C79A !important; border: 0 !important; box-shadow: none !important; color: #1F2125 !important; font-weight: 700 !important; border-radius: 999px !important; justify-content: center }
 @top .ai-side .ai-new .ms { color: #1F2125 !important }
-@top .ai-av { background: #1F2125 !important; box-shadow: none !important }
-@top .ai-av .ms { color: #16C79A !important }
+@top :is(.ai-av, .cd-av) { background: none !important; box-shadow: none !important }
+@top :is(.ai-av, .cd-av) .ms { color: #16C79A !important; font-size: 26px !important }
+@top .ai-hello .ai-av .ms { font-size: 46px !important }
 @top .ai-hello h2 { color: #1F2125 !important }
 @top .ai-m { color: #1F2125 !important }
 @top .ai-m.u { background: #D5F4E9 !important; color: #1F2125 !important; border-radius: 18px 18px 6px 18px !important; box-shadow: none !important; border: 0 !important }
@@ -95,7 +98,6 @@
 @top.bpx-dark .ai-side button.on { background: #272A2E !important; color: #E8ECF3 !important }
 @top.bpx-dark .ai-side button:hover { background: #272A2E !important; color: #E8ECF3 !important }
 @top.bpx-dark .ai-side :is(.ai-new, .ai-new.on) { background: #16C79A !important; color: #1F2125 !important }
-@top.bpx-dark .ai-av { background: #2A2D32 !important }
 @top.bpx-dark :is(.ai-m, .ai-hello h2, .ai-box textarea) { color: #E8ECF3 !important }
 @top.bpx-dark .ai-m.u { background: #0A6E50 !important; color: #FFFFFF !important }
 @top.bpx-dark :is(.ai-hint button, .ai-box, .ai-tools span, .cd-ask) { background: #272A2E !important; color: #E8ECF3 !important }
