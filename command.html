@@ -8,28 +8,35 @@
 <style id="antiframe">html{display:none!important}</style>
 <script>/* the admin page never runs inside another site's frame (clickjacking) */
 if (window.top === window.self) { document.getElementById('antiframe').remove(); } else { try { window.top.location = window.self.location.href; } catch (e) {} }</script>
+<script>try{var _t=localStorage.getItem('cc_theme');if(_t==='dark'||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 <script src="portal/errors.js?v=20261118c"></script>
-<script src="portal/autoflows.js?v=20261201h1"></script>
-<script src="portal/automations.js?v=20261201h1"></script>
+<script src="portal/autoflows.js?v=20261225j"></script>
+<script src="portal/automations.js?v=20261225j"></script>
 <title>Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap"><link rel="icon" href="assets/brand/logo-mark-64.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="icon" href="assets/brand/logo-mark-64.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
-/* Same theme as builderpro-os.com: light, #edf2f6 canvas, white 16px panels,
-   navy ink, one blue accent, pill buttons, General Sans + Geist. */
-:root{--bg:#edf2f6;--bg2:#f6f8fb;--card:#ffffff;--card2:#f4f7fa;--line:#dce3ec;--line2:#cfd8e3;--ink:#001530;--mut:#788493;--dim:#9aa3b1;
-  --pri:#006fff;--pri-d:#003db8;--pri-ink:#ffffff;--pri-soft:rgba(0,111,255,.14);--ok:#16C79A;--ok-t:#087F61;--warn:#c98a0b;--danger:#e0574e;--pill:#181a1c;
-  --r1:10px;--r2:16px;--sans:'General Sans','Geist',system-ui,sans-serif;--mono:'Geist',ui-sans-serif,system-ui,sans-serif;--ease:cubic-bezier(.39,.575,.565,1)}
+/* The app's look (owner, 2026-12-25: "improve command center theme make it match the rest of the software"):
+   the same tokens as BuilderPro: Inter Tight, cool grey page, white 16px cards, mint for the main thing,
+   soft mint for what's selected. No black, no purple, no blue. Light and dark. */
+:root{--bg:#EEF1F6;--bg2:#F4F6F9;--card:#FFFFFF;--card2:#F1F4F8;--soft:#F1F4F8;--line:#E6EAF0;--line2:#DCE2E9;--ink:#1F2125;--mut:#5B6472;--dim:#737D8C;
+  --pri:#0B8E69;--pri-d:#075E46;--pri-soft:rgba(22,199,154,.2);--mint:#16C79A;--mint-h:#14B88E;--mint-s:#E4F6EF;--mint-t:#075E46;--ok:#16C79A;--ok-t:#087355;
+  --warn:#7A5200;--warn-s:#FFF4DF;--amb:#E0A526;--danger:#A8483B;--danger-s:#F9EAE7;--side:#F8FAFC;--glass:rgba(238,241,246,.86);
+  --r1:12px;--r2:16px;--sans:'Inter Tight',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;--mono:var(--sans);
+  --ease:cubic-bezier(.2,.8,.2,1);--sh:0 1px 2px rgba(31,33,37,.04),0 4px 14px rgba(31,33,37,.05);--sh2:0 1px 2px rgba(31,33,37,.06),0 10px 30px rgba(31,33,37,.12)}
+html.dark{--bg:#15171A;--bg2:#24272C;--card:#1E2024;--card2:#282B31;--soft:#282B31;--line:#2E3238;--line2:#3A3F47;--ink:#E8ECF3;--mut:#A6AEBB;--dim:#8C95A3;
+  --pri:#4FD8B3;--pri-d:#7BE5C8;--pri-soft:rgba(22,199,154,.25);--mint-s:#17392F;--mint-t:#8FE8CD;--ok-t:#5FDDBA;--warn:#F0C878;--warn-s:#3A301B;--danger:#EE9C8F;--danger-s:#3D2622;
+  --side:#1A1C20;--glass:rgba(21,23,26,.86);--sh:0 1px 2px rgba(0,0,0,.25);--sh2:0 12px 34px rgba(0,0,0,.5);color-scheme:dark}
 *{margin:0;padding:0;box-sizing:border-box}
-html{color-scheme:light}
+html{color-scheme:light}html.dark{color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 .muted{color:var(--mut)}
 .num,.kpi .v,td.muted,.bstat{font-variant-numeric:tabular-nums}
-.btn{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;color:var(--ink);font-weight:500;transition:background .15s,border-color .15s,transform .1s}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 18px;color:var(--ink);font-weight:500;transition:background .15s,border-color .15s,transform .1s}
 .btn:hover{border-color:var(--line2);background:var(--bg2)}
 .btn:active{transform:translateY(1px)}
 .btn.pri{background:var(--pri);border-color:var(--pri);color:var(--pri-ink);font-weight:600}
@@ -37,7 +44,7 @@ button{cursor:pointer}
 .btn.ok{background:var(--pill);border-color:var(--pill);color:#fff;font-weight:600}
 .btn.sm{padding:6px 13px;font-size:12.5px}
 .btn:disabled{opacity:.5;cursor:default}
-input,textarea,select{background:#fff;color:var(--ink);border:1px solid var(--line2);border-radius:var(--r1);padding:9px 12px;outline:none;width:100%;transition:border-color .15s,box-shadow .15s}
+input,textarea,select{background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:var(--r1);padding:9px 12px;outline:none;width:100%;transition:border-color .15s,box-shadow .15s}
 input::placeholder,textarea::placeholder{color:var(--dim)}
 input:focus,textarea:focus,select:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-soft)}
 :focus-visible{outline:2px solid var(--pri);outline-offset:2px}
@@ -46,29 +53,29 @@ input:focus,textarea:focus,select:focus{border-color:var(--pri);box-shadow:0 0 0
 .login h2{font-size:20px;font-weight:600;letter-spacing:-.02em}
 .login label{display:block;font-size:12.5px;color:var(--mut);margin:14px 0 6px;font-weight:500}
 .err{color:var(--danger);font-size:13px;margin-top:10px;min-height:1em}
-.top{display:flex;align-items:center;gap:12px;height:64px;padding:0 24px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:12px;height:64px;padding:0 24px;border-bottom:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
 .top>b{font-weight:600;font-size:17px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}.top .bp b{font-weight:600}
 .top b img{width:28px;height:28px}.top b .bp b{color:var(--pri)}
 .top b span.sub{color:var(--mut);font-weight:400}
 .tabs{display:flex;gap:4px;overflow-x:auto;padding:10px 20px;background:transparent}
 .tabs button{background:none;border:1px solid transparent;border-radius:999px;padding:8px 16px;color:var(--mut);white-space:nowrap;font-weight:500;transition:color .15s,background .2s,border-color .2s}
 .tabs button:hover{color:var(--ink)}
-.tabs button.on{color:var(--ink);background:#fff;border-color:var(--line)}
+.tabs button.on{color:var(--ink);background:var(--card);border-color:var(--line)}
 .tabs .n{background:var(--pri);color:#fff;border-radius:9px;padding:0 6px;font-size:11px;margin-left:6px;font-weight:600}
 main{padding:14px 20px 32px;max-width:1240px;margin:0 auto;animation:enter .45s var(--ease)}
 /* the sidebar, grouped like the work: Overview, Customers, Automations, AI Team, System (2026-12-01) */
 .shell{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:calc(100dvh - 64px)}
 .pane{min-width:0}.pane main{padding-top:20px}
-.side{border-right:1px solid var(--line);background:rgba(255,255,255,.7);padding:10px 10px 24px;position:sticky;top:64px;height:calc(100dvh - 64px);overflow-y:auto}
+.side{border-right:1px solid var(--line);background:var(--side);padding:10px 10px 24px;position:sticky;top:64px;height:calc(100dvh - 64px);overflow-y:auto}
 .side h6{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin:16px 10px 6px;font-weight:600}
 .side button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:10px;padding:8px 10px;color:var(--mut);font-weight:500;text-align:left;transition:background .15s,color .15s}
 .side button i{font-size:18px;width:20px;text-align:center}
 .side button:hover{background:var(--bg2);color:var(--ink)}
-.side button.on{background:#e6f0ff;color:var(--pri)}
+.side button.on{background:var(--mint-s);color:var(--pri)}
 .side .n{margin-left:auto;background:var(--pri);color:#fff;border-radius:9px;padding:0 7px;font-size:11px;font-weight:600;line-height:18px}
 @media (max-width:900px){
   .shell{grid-template-columns:minmax(0,1fr)}
-  .side{position:sticky;top:64px;z-index:4;height:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);background:rgba(255,255,255,.92);backdrop-filter:blur(10px)}
+  .side{position:sticky;top:64px;z-index:4;height:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px)}
   .side h6{display:none}.side button{width:auto;white-space:nowrap;padding:7px 12px;border-radius:999px}.side button i{display:none}.side .n{margin-left:6px}
 }
 /* Home */
@@ -78,12 +85,12 @@ main{padding:14px 20px 32px;max-width:1240px;margin:0 auto;animation:enter .45s 
 .hl-item{display:flex;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;width:100%;color:var(--ink)}
 .hl-item:first-child{border-top:0}
 .hl-item i.ti{font-size:18px;color:var(--pri);width:22px;text-align:center;flex:0 0 22px}
-.hl-item.warn i.ti{color:#c98a0b}.hl-item.ok i.ti{color:#16C79A}
+.hl-item.warn i.ti{color:var(--warn)}.hl-item.ok i.ti{color:var(--mint)}
 .hl-item div{flex:1;min-width:0}.hl-item b{font-weight:600;display:block}.hl-item small{color:var(--mut);font-size:12.5px}
 .hl-item .go{color:var(--dim);font-size:16px;flex:0 0 auto}
 button.hl-item:hover b{color:var(--pri)}
 /* AI team branches */
-.brl{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:#fff;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;z-index:1}
+.brl{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:5px 12px;z-index:1}
 .brl i{font-size:14px;color:var(--pri)}
 .brh{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:8px 2px -2px;display:flex;align-items:center;gap:6px}.brh i{color:var(--pri);font-size:14px}
 @keyframes enter{from{opacity:0;transform:translateY(6px)}}
@@ -107,33 +114,33 @@ th{font-size:12px;color:var(--mut);font-weight:500;border-bottom:1px solid var(-
 .bhead p{color:var(--mut);font-size:13px}
 .sw{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);cursor:pointer;user-select:none}
 .sw input{appearance:none;width:32px;height:18px;border-radius:9px;background:var(--line2);border:0;padding:0;position:relative;cursor:pointer;transition:background .2s}
-.sw input:after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .25s var(--ease)}
+.sw input:after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--card);transition:transform .25s var(--ease)}
 .sw input:checked{background:var(--pri)}.sw input:checked:after{transform:translateX(14px)}
 .board{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r2);overflow:auto}
-.board{background:#fff}.board:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#dce3ec 1px,transparent 1px);background-size:20px 20px;pointer-events:none;mask-image:radial-gradient(80% 70% at 50% 40%,#000,transparent)}
+.board{background:var(--card)}.board:before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line2) 1px,transparent 1px);background-size:20px 20px;pointer-events:none;mask-image:radial-gradient(80% 70% at 50% 40%,#000,transparent)}
 .board{overflow:hidden}.board-in{position:relative;width:1120px;height:700px}
 .board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ln{fill:none;stroke:var(--line2);stroke-width:1.25}
-.ln.tool{stroke-dasharray:3 4;stroke:#cfd8e3}
+.ln.tool{stroke-dasharray:3 4;stroke:var(--line2)}
 .ln.hot{stroke:var(--pri);stroke-width:1.5;stroke-dasharray:4 8;animation:flow 1s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-12}}
 .pk{fill:var(--pri);opacity:.45}
 .pk.hot{fill:var(--pri);opacity:1}
-.nd{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:0;color:var(--ink);opacity:0;animation:pop .6s var(--ease) forwards;animation-delay:var(--dl,0s)}
+.nd{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:0;color:var(--ink);opacity:0;animation:pop .4s var(--ease) forwards;animation-delay:var(--dl,0s)}
 @keyframes pop{from{opacity:0;transform:translate(-50%,-44%)}to{opacity:1;transform:translate(-50%,-50%)}}
 .nd .box{background:var(--card);border:1px solid var(--line2);border-radius:var(--r2);padding:11px 12px;display:flex;align-items:center;gap:11px;width:196px;position:relative;text-align:left;transition:border-color .2s,transform .2s var(--ease),background .2s}
-.nd:hover .box{border-color:var(--pri);box-shadow:0 8px 24px -12px rgba(0,21,48,.25);transform:translateY(-2px);background:var(--card2)}
+.nd:hover .box{border-color:var(--pri);box-shadow:0 8px 24px -12px rgba(31,33,37,.25);transform:translateY(-2px);background:var(--card2)}
 .nd.on .box{border-color:var(--pri)}
 .nd.lead .box{width:216px;padding:13px 14px}
-.nd .ico{width:36px;height:36px;border-radius:var(--r1);display:grid;place-items:center;flex:none;background:#e6f0ff;border:0;color:var(--pri);color:var(--ink);font-size:18px}
+.nd .ico{width:36px;height:36px;border-radius:var(--r1);display:grid;place-items:center;flex:none;background:var(--mint-s);border:0;color:var(--pri);color:var(--ink);font-size:18px}
 .nd.lead .ico{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
 .nd .t{font-weight:600;font-size:13.5px;white-space:nowrap;letter-spacing:-.01em}
 .nd .s{font-size:12px;color:var(--mut);max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nd .box{width:214px}.nd .tx{min-width:0}
+.nd .box{width:206px}.nd .tx{min-width:0}
 .nd .chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.nd .chips span{font:500 10.5px/1.5 var(--sans);border:1px solid var(--line2);border-radius:999px;padding:0 6px;color:var(--mut);white-space:nowrap}
-.nd .tks{display:flex;gap:4px;margin-top:5px}.nd .tk{font:600 10.5px/1.6 var(--sans);background:#eef4ff;color:var(--pri);border-radius:999px;padding:0 7px}.nd .tk.on{background:var(--pri);color:#fff}.nd .tk.bl{background:#fdecea;color:#c0392b}
-.ln.talk{stroke:#7a5af8;stroke-width:1.6;stroke-dasharray:5 6;animation:flow 1s linear infinite}
-.nd.work .box{border-color:rgba(0,111,255,.5)}
+.nd .tks{display:flex;gap:4px;margin-top:5px}.nd .tk{font:600 10.5px/1.6 var(--sans);background:var(--mint-s);color:var(--pri);border-radius:999px;padding:0 7px}.nd .tk.on{background:var(--pri);color:#fff}.nd .tk.bl{background:var(--danger-s);color:var(--danger)}
+.ln.talk{stroke:var(--ok-t);stroke-width:1.6;stroke-dasharray:5 6;animation:flow 1s linear infinite}
+.nd.work .box{border-color:var(--mint)}
 .nd.work .box:after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid var(--pri);animation:ring 1.6s var(--ease) infinite;pointer-events:none}
 @keyframes ring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.06,1.18)}}
 .nd.work .s{color:var(--pri)}
@@ -146,23 +153,23 @@ th{font-size:12px;color:var(--mut);font-weight:500;border-bottom:1px solid var(-
 @keyframes fadeSoon{to{opacity:.4}}
 .tl.soon i{border-style:dashed}
 .bstat{position:absolute;left:18px;bottom:14px;font:500 12.5px var(--sans);color:var(--dim);display:flex;gap:18px}
-.bstat .spend button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:1px 8px;font:500 11.5px inherit;color:inherit;cursor:pointer;margin-left:4px}
-.bstat .spend.warn b{color:#b45309}.bstat .spend.over b{color:#c0392b}
+.bstat .spend button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:1px 8px;font:500 11.5px inherit;color:inherit;cursor:pointer;margin-left:4px}
+.bstat .spend.warn b{color:var(--warn)}.bstat .spend.over b{color:var(--danger)}
 .bstat b{color:var(--mut);font-weight:500}
 .bstat .on{color:var(--ok-t)}
 /* ---- chat drawer ---- */
-.scrim{position:fixed;inset:0;background:rgba(0,21,48,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:19}
+.scrim{position:fixed;inset:0;background:rgba(31,33,37,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:19}
 .scrim.open{opacity:1;pointer-events:auto}
 html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; phones panned sideways to it */
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,100vw);background:#fff;box-shadow:-20px 0 60px -20px rgba(0,21,48,.25);border-left:1px solid var(--line);z-index:20;display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,100vw);background:var(--card);box-shadow:-20px 0 60px -20px rgba(31,33,37,.25);border-left:1px solid var(--line);z-index:20;display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
 .drawer.open{transform:none;visibility:visible;transition:transform .45s var(--ease)}
 .drawer .hd{display:flex;align-items:center;gap:10px;height:56px;padding:0 14px;border-bottom:1px solid var(--line)}
 .drawer .hd b{display:flex;align-items:center;gap:9px;font-weight:600}
 .drawer .hd b i{font-size:18px;color:var(--pri)}
 .sps{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;border-bottom:1px solid var(--line);scrollbar-width:thin}
-.sps button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font:500 12.5px/1.2 inherit;color:inherit;cursor:pointer;white-space:nowrap}
+.sps button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;font:500 12.5px/1.2 inherit;color:inherit;cursor:pointer;white-space:nowrap}
 .sps button.on{background:var(--pri);border-color:var(--pri);color:#fff}
-.sps button i{font-size:11px;color:#087F61}.sps button.on i{color:#fff}
+.sps button i{font-size:11px;color:var(--ok-t)}.sps button.on i{color:#fff}
 .drawer .hd select{width:auto;max-width:200px;padding:5px 8px;font-size:12.5px;margin-left:auto}
 .xbtn{background:none;border:0;color:var(--mut);font-size:18px;width:30px;height:30px;border-radius:var(--r1);display:grid;place-items:center}
 .xbtn:hover{background:var(--card2);color:var(--ink)}
@@ -192,14 +199,14 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 .pill{font-size:12px;border-radius:var(--r1);padding:1px 8px;background:var(--card2);border:1px solid var(--line2);color:var(--mut)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .empty{padding:28px;text-align:center;color:var(--mut)}
-.warnbar{background:#fff8e6;border-bottom:1px solid #f1dfae;color:#6b4a00;padding:10px 24px;font-size:13px}
-.warnbar b{color:#3d2a00}
+.warnbar{background:var(--warn-s);border-bottom:1px solid var(--warn-s);color:var(--warn);padding:10px 24px;font-size:13px}
+.warnbar b{color:var(--warn)}
 @media (max-width:760px){.grid2{grid-template-columns:1fr}main{padding:16px}.top{padding:0 16px}.top .sub,#who{display:none}.btn{white-space:nowrap}.nd.work .box:after{display:none}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}.pk{display:none}}
-.newacct summary{cursor:pointer;list-style:none;color:var(--blue,#006fff)}.newacct summary::-webkit-details-marker{display:none}.newacct[open] summary{margin-bottom:8px}.newacct .muted{margin-top:2px}
+.newacct summary{cursor:pointer;list-style:none;color:var(--pri)}.newacct summary::-webkit-details-marker{display:none}.newacct[open] summary{margin-bottom:8px}.newacct .muted{margin-top:2px}
 /* ---- App errors ---- */
 .ef{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 12px}
-/* Automations tab: laid out like HighLevel's Workflows list (folders, Published / Draft, enrolled counts) */
+/* Automations tab: folders, Published / Draft, how many accounts have each on */
 .wf-who{margin:0 0 14px !important;gap:10px}
 .pl-board{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;align-items:flex-start;-webkit-overflow-scrolling:touch}
 .pl-col{flex:1 0 220px;max-width:320px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);display:flex;flex-direction:column;max-height:calc(100vh - 300px);min-height:220px}
@@ -208,7 +215,7 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 .pl-auto{font-size:11.5px;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:3px 9px;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:4px;text-align:left}.pl-auto i{color:var(--pri);font-size:13px}.pl-auto:hover{border-color:var(--pri)}
 .pl-cards{overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
 .pl-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;font-size:13px}.pl-card b{font-weight:600}.pl-card span{color:var(--mut);font-size:12.5px}.pl-card small{color:var(--dim);font-size:11.5px}
-.pl-tags{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}.pl-tag{font-style:normal;font-size:11px;font-weight:600;background:#e6f0ff;color:#0058cc;border-radius:999px;padding:1px 8px}.pl-tag.warn{background:#fdf3dc;color:#8a5d00}.pl-tag.mut{background:#eef1f5;color:#5b6778}
+.pl-tags{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}.pl-tag{font-style:normal;font-size:11px;font-weight:600;background:var(--mint-s);color:var(--pri);border-radius:999px;padding:1px 8px}.pl-tag.warn{background:var(--warn-s);color:var(--warn)}.pl-tag.mut{background:var(--card2);color:var(--mut)}
 .pl-empty{color:var(--dim);font-size:12.5px;text-align:center;padding:14px 0}.pl-more{font-size:12px;text-align:center;padding:4px}
 .pl-sel{max-width:260px;padding:7px 10px;border-radius:999px}.pl-chk{display:inline-flex;align-items:center;gap:6px;font-size:13px}.pl-chk input{width:auto}
 @media (max-width:760px){.pl-col{flex-basis:78vw;max-height:none}}
@@ -216,46 +223,46 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 .wf-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.wf-bar input{max-width:280px;border-radius:999px;padding:8px 14px}
 .wf{width:100%;border-collapse:collapse;font-size:13.5px}.wf th{white-space:nowrap;background:var(--card2);position:sticky;top:0}
 .wf td{border-bottom:1px solid var(--line);vertical-align:middle}.wf tr.r{cursor:pointer}.wf tr.r:hover td{background:var(--bg2)}
-.wf tr.fd td{background:#f8fafc;font-weight:600;cursor:pointer;color:var(--ink)}.wf tr.fd i{color:var(--pri);margin-right:6px;font-size:16px;vertical-align:-2px}
+.wf tr.fd td{background:var(--card2);font-weight:600;cursor:pointer;color:var(--ink)}.wf tr.fd i{color:var(--pri);margin-right:6px;font-size:16px;vertical-align:-2px}
 .wf tr.fd .c{color:var(--mut);font-weight:500;margin-left:6px}.wf tr.fd .chev{float:right;color:var(--mut);transition:transform .2s}.wf tr.fd.shut .chev{transform:rotate(-90deg)}
 .wf .nm b{font-weight:600}.wf .nm small{display:block;color:var(--mut);font-size:12px;margin-top:1px;max-width:460px}
 .wf .num{text-align:right;white-space:nowrap}.wf .mut{color:var(--mut)}
 .wfs{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
 .wfs:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.wfs.pub{background:#e8f9f4;color:#087F61}.wfs.blt{background:#e6f0ff;color:#0058cc}.wfs.drf{background:#eef1f5;color:#5b6778}.wfs.rdy{background:#fdf3dc;color:#8a5d00}.wfs.off{background:#eef1f5;color:#5b6778}
+.wfs.pub{background:var(--mint-s);color:var(--ok-t)}.wfs.blt{background:var(--mint-s);color:var(--pri)}.wfs.drf{background:var(--card2);color:var(--mut)}.wfs.rdy{background:var(--warn-s);color:var(--warn)}.wfs.off{background:var(--card2);color:var(--mut)}
 .wft{font-size:12.5px;white-space:nowrap}.wft i{margin-right:4px;color:var(--mut)}
-.wf tr.dx td{background:#fbfcfe;font-size:13px}.wf tr.dx .rr{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
-.wf .warnn{color:#c98a0b;font-weight:600}
-/* one workflow, like HighLevel's builder */
+.wf tr.dx td{background:var(--card2);font-size:13px}.wf tr.dx .rr{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.wf .warnn{color:var(--warn);font-weight:600}
+/* one workflow */
 .wfb-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:10px 14px}
 .wfb-back{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ink);font-size:18px;cursor:pointer}.wfb-back:hover{background:var(--bg2)}
 .wfb-ttl{min-width:0;flex:1 1 260px}.wfb-crumb{font-size:12px;color:var(--mut)}.wfb-nm{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.wfb-nm b{font-size:17px;font-weight:600}
 .wfb-tabs{display:flex;gap:2px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px}
 .wfb-tabs button{background:none;border:0;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;color:var(--mut);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.wfb-tabs button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,21,48,.1)}
+.wfb-tabs button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(31,33,37,.1)}
 .wfb-tabs button span{font-size:11px;background:var(--line);color:var(--ink);border-radius:999px;padding:0 7px;line-height:17px}
 .wfb-nav{display:flex;gap:6px}
 .wfb-sum{display:flex;justify-content:space-between;align-items:baseline;gap:8px 18px;flex-wrap:wrap;margin:14px 2px 10px;font-size:13.5px}.wfb-say{color:var(--ink);max-width:70ch}.wfb-k{color:var(--mut);white-space:nowrap}.wfb-k b{color:var(--ink)}
 .wfb-on>h2,.wfb-on>.muted{display:none}
 .wfb-wrap{position:relative}
-.wfb-cv{position:relative;height:calc(100vh - 320px);min-height:440px;overflow:auto;border:1px solid var(--line);border-radius:var(--r2);background:#eef1f5;background-image:radial-gradient(#cdd4de 1px,transparent 1px);background-size:18px 18px;cursor:grab;touch-action:pan-x pan-y}
+.wfb-cv{position:relative;height:calc(100vh - 320px);min-height:440px;overflow:auto;border:1px solid var(--line);border-radius:var(--r2);background:var(--card2);background-image:radial-gradient(var(--line2) 1px,transparent 1px);background-size:18px 18px;cursor:grab;touch-action:pan-x pan-y}
 .wfb-cv.drag{cursor:grabbing;user-select:none}
 .wfb-zs{width:max-content;min-width:100%;padding-bottom:80px}
-.wfb-zoom{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;box-shadow:0 2px 8px rgba(0,21,48,.08)}
+.wfb-zoom{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;box-shadow:0 2px 8px rgba(31,33,37,.08)}
 .wfb-zoom button{width:30px;height:30px;border:0;background:none;border-radius:7px;color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:16px}.wfb-zoom button:hover{background:var(--bg2)}.wfb-zoom span{font-size:12px;min-width:40px;text-align:center;color:var(--mut);font-variant-numeric:tabular-nums}
 .wfb-leg{position:absolute;right:12px;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;gap:6px 12px;white-space:nowrap;max-width:calc(100% - 200px)}
 .wfb-set{display:flex;flex-direction:column;margin-top:14px;padding:4px 18px}
 .wfb-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px}.wfb-row:last-child{border-bottom:0}.wfb-row>span{color:var(--mut)}.wfb-row .wa-pill{margin:0 4px 4px 0}
 @media (max-width:760px){.wfb-tabs{order:5;width:100%;justify-content:space-between}.wfb-tabs button{padding:7px 10px}.wfb-nav{margin-left:auto}.wfb-leg{display:none}.wfb-row{grid-template-columns:1fr;gap:4px}.wfb-cv{height:calc(100vh - 300px)}}
-.eng{display:inline-flex;align-items:center;gap:8px}.eng i{width:9px;height:9px;border-radius:50%;background:#16C79A;box-shadow:0 0 0 4px rgba(22,199,154,.18)}.eng.stale i{background:#c98a0b;box-shadow:0 0 0 4px rgba(201,138,11,.18)}
+.eng{display:inline-flex;align-items:center;gap:8px}.eng i{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(22,199,154,.18)}.eng.stale i{background:var(--warn);box-shadow:0 0 0 4px rgba(224,165,38,.2)}
 
 .ef .seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px}
 .ef .seg button{background:none;border:0;border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--mut);font-weight:500}
-.ef .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,21,48,.08)}
+.ef .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(31,33,37,.08)}
 .em{font-weight:600;word-break:break-word}
 .em small{display:block;font-weight:400;color:var(--mut);font-size:12px;margin-top:2px;word-break:break-all}
 .ek{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:1px 7px;margin-right:6px;background:var(--card2);color:var(--mut);border:1px solid var(--line)}
-.ek.back{background:rgba(224,87,78,.1);color:var(--danger);border-color:rgba(224,87,78,.3)}
+.ek.back{background:var(--danger-s);color:var(--danger);border-color:var(--danger-s)}
 .estack{margin-top:8px}
 .estack summary{cursor:pointer;font-size:12px;color:var(--pri);list-style:none}
 .estack summary::-webkit-details-marker{display:none}
@@ -264,45 +271,135 @@ html,body{overflow-x:clip}/* the closed chat drawer sits off the right edge; pho
 .eacts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 @media (max-width:720px){.etab thead{display:none}.etab tr{display:block;padding:10px 0}.etab td{display:block;padding:4px 10px;border:0!important}.etab .eacts{justify-content:flex-start}}
 
-/* ===== The app look (owner, 2026-12-06: "make the command center feel the same"): the same theme
-   as the BuilderPro app. Warm grey page, light sidebar with the open page as a white card and a mint
-   icon, white cards with a soft lift and no frame line, chips that turn navy, mint main buttons with
-   navy words, Inter Tight. ===== */
-:root{--bg:#EEF1F6;--bg2:#E8EDF3;--card:#FFFFFF;--card2:#EEF1F6;--line:#E0E7EF;--line2:#D6DCE5;--ink:#1F2125;--mut:#6E7380;--dim:#8A8F98;
-  --pri:#2456D3;--pri-d:#1A3F9B;--pri-soft:rgba(36,86,211,.12);--ok:#16C79A;--ok-t:#0F8A6C;--danger:#B54A3C;--pill:#1F2125;
-  --sans:'Inter Tight','Geist',system-ui,sans-serif;--mono:'Inter Tight','Geist',ui-sans-serif,system-ui,sans-serif;--sh:0 1px 2px rgba(31,33,37,.05),0 4px 14px rgba(31,33,37,.05)}
+/* ===== frame: a full-height sidebar with the logo, the page's name in the top bar (like the app) ===== */
 body{letter-spacing:-.01em}
-.top{background:var(--bg);border-bottom:0;backdrop-filter:none}
-.top b .bp b{color:var(--ink)}
-.btn{border-color:#DCE2E9}
-.btn.pri{background:#16C79A;border-color:#16C79A;color:#1F2125}
-.btn.pri:hover{background:#14B88E;border-color:#14B88E}
+h2,h3{letter-spacing:-.02em}
 .card{border:0;border-radius:16px;box-shadow:var(--sh)}
+html.dark .card,html.dark .kpis .kpi,html.dark .ss-hero{border:1px solid var(--line)}
 .kpis{gap:12px;background:none;border:0;border-radius:0;overflow:visible}
 .kpis .kpi{border-radius:16px;box-shadow:var(--sh)}
 .kpi .v{font-weight:700}
-h2{font-weight:700;letter-spacing:-.025em}
-input,textarea,select{border-color:#DCE2E9;border-radius:12px}
-.side{background:#F7F9FB;border-right:1px solid #E0E7EF}
-.side h6{color:var(--dim)}
-.side button{color:#3F4756;font-weight:550}
-.side button i{color:#7A8190}
-.side button:hover{background:#E8EDF3;color:var(--ink)}
-.side button.on{background:#FFFFFF;color:var(--ink);font-weight:650;box-shadow:0 1px 2px rgba(31,33,37,.06),0 4px 12px rgba(31,33,37,.07)}
-.side button.on i{color:#13A27E}
-.side .n{background:#1F2125}
-.tabs button.on{background:#1F2125;color:#fff;border-color:#1F2125}
-tbody tr:hover td{background:#F7F9FB}
-@media (max-width:900px){.side{background:rgba(238,241,246,.94)}.side button.on{background:#1F2125;color:#fff;box-shadow:none}}
+h2{font-weight:700}
+input,textarea,select{border-color:var(--line2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:7px 16px;font-weight:600;transition:background .18s,border-color .18s,transform .18s var(--ease),box-shadow .18s}
+.btn.sm{min-height:30px;padding:4px 13px}
+.btn:active{transform:scale(.97)}
+.btn.pri,.btn.ok{background:var(--mint);border-color:var(--mint);color:#1F2125;font-weight:650}
+.btn.pri:hover,.btn.ok:hover{background:var(--mint-h);border-color:var(--mint-h)}
+.shell{grid-template-columns:232px minmax(0,1fr);min-height:100dvh}
+.side{background:var(--side);border-right:1px solid var(--line);top:0;height:100dvh;padding:18px 8px 24px;z-index:6}
+.side .lg{display:flex;align-items:center;gap:10px;padding:0 10px 10px}.side .lg img{width:32px;height:32px}.side .lg b{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.side .lg small{color:var(--mut);font-size:12px}
+.side .nv{position:relative}
+.side h6{color:var(--dim);font-size:12px;letter-spacing:0;text-transform:none;margin:16px 10px 4px}
+.side button{position:relative;z-index:1;color:var(--ink);font-weight:550;border-radius:12px;min-height:38px;opacity:.86;transition:color .2s,opacity .2s}
+.side button i{color:var(--dim);transition:color .2s}
+.side button:hover{background:none;opacity:1}.side button:hover i{color:var(--pri)}
+.side button.on{background:none;color:var(--ink);opacity:1;font-weight:650}
+.side button.on i{color:var(--pri)}
+.side .glide{position:absolute;left:0;right:0;top:0;height:38px;border-radius:12px;background:var(--card);box-shadow:0 1px 2px rgba(31,33,37,.06),0 4px 12px rgba(31,33,37,.07);transition:transform .34s var(--ease),height .34s var(--ease);pointer-events:none}
+html.dark .side .glide{background:var(--card2)}
+.side .n,.tabs .n{background:var(--mint-s);color:var(--mint-t)}
+.top{position:sticky;top:0;height:60px;padding:0 24px;border-bottom:0;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:5}
+.top h1{font-size:22px;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+.top .lg{display:none}
+.top .rt{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0}
+.icb{width:36px;height:36px;border-radius:50%;border:0;background:none;display:grid;place-items:center;font-size:19px;color:var(--ink);transition:background .18s}.icb:hover{background:var(--card)}
+#who{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pane main{padding:8px 24px 40px;animation:none}
+main>h2:first-child,main .bhead:not(.keep) h2{display:none}
+main>h2:first-child+.muted,main>h2:first-child+p.muted{margin-top:0!important;max-width:80ch}
+.tabbar{display:none}
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .shell{padding-top:56px}.top{position:fixed;left:0;right:0;height:56px;padding:0 16px}main .cu-act{flex-wrap:wrap}main .cu-act>div{flex:1 1 calc(100% - 40px)}main .cu-act>select{margin-left:30px;flex:1}main .cu-act>.btn{margin-left:auto}
+  .top .lg{display:block;width:28px;height:28px}.top h1{font-size:19px;overflow:hidden;text-overflow:ellipsis}
+  .side{position:sticky;top:56px;height:auto;padding:4px 16px 8px;background:var(--glass);border:0;z-index:4;display:block;overflow-x:auto;scrollbar-width:none}.side::-webkit-scrollbar{display:none}
+  .side .lg,.side h6,.side .glide{display:none}.side .nv{display:flex;gap:8px}
+  .side button{display:none;width:auto;min-height:36px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line2);white-space:nowrap;opacity:1}
+  .side button.ing{display:inline-flex}.side button.on{background:var(--mint-s);border-color:var(--mint-s);color:var(--mint-t)}.side button i{display:none}
+  .side .nv.one{display:none}
+  .pane main{padding:8px 16px calc(92px + env(safe-area-inset-bottom))}
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar button{position:relative;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);padding:4px 0;transition:color .2s}
+  .tabbar button i{font-size:21px;width:48px;height:28px;display:grid;place-items:center;border-radius:999px;transition:background .25s var(--ease)}
+  .tabbar button.on{color:var(--mint-t)}.tabbar button.on i{background:var(--mint-s)}
+  .tabbar .dot{position:absolute;top:4px;left:calc(50% + 12px);width:8px;height:8px;border-radius:50%;background:var(--amb)}
+  .btn{min-height:40px}.btn.sm{min-height:34px}input,select,textarea{font-size:16px}
+}
+/* ===== motion: one short fade-up for every page and for what loads into it; nothing slides sideways ===== */
+@keyframes ccIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cc-in{animation:ccIn .32s var(--ease) both}
+@keyframes ccLoad{from{opacity:0}to{opacity:1}}
+.cc-load{animation:ccLoad .28s ease-out both}
+.sk{display:grid;gap:10px;padding:4px 0}
+.sk i{display:block;height:12px;border-radius:6px;background:var(--card2);position:relative;overflow:hidden}
+.sk i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-100%);animation:skm 1.3s ease-in-out infinite}
+html.dark .sk i:after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent)}
+@keyframes skm{to{transform:translateX(100%)}}
+.v .sk{padding:8px 0}
+.scrim{background:rgba(31,33,37,.28);backdrop-filter:blur(2px)}
+.drawer{border-left:0;border-radius:20px 0 0 20px;background:var(--card);transition:transform .38s var(--ease),visibility 0s .38s}.drawer.open{transition:transform .38s var(--ease)}
+@media (max-width:640px){.drawer{border-radius:0}}
+.m.user{background:var(--mint-s);color:var(--ink)}
+.sps button.on{background:var(--mint-s);border-color:var(--mint-s);color:var(--mint-t)}.sps button.on i{color:var(--mint-t)}
+.nd.lead .ico{background:var(--mint);color:#1F2125}
+.ef .seg,.wfb-tabs{background:var(--card);border-color:var(--line2)}
+.ef .seg button.on,.wfb-tabs button.on{background:var(--mint-s);color:var(--mint-t);box-shadow:none;font-weight:650}
+.seg button{transition:background .2s,color .2s}
+details>summary{cursor:pointer}
+.sc-c summary,.newacct summary{list-style:none;display:flex;align-items:center;gap:6px}.sc-c summary::-webkit-details-marker{display:none}.sc-c summary:after{content:"\ea5f";font-family:tabler-icons;font-size:15px;transition:transform .25s var(--ease)}.sc-c details[open]>summary:after{transform:rotate(180deg)}
+.home-grid{align-items:start}
+/* questions and notes from the page itself, not the browser's grey boxes */
+.dlg{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(31,33,37,.32);opacity:0;transition:opacity .2s}
+.dlg.open{opacity:1}
+.dlg>form{width:min(440px,100%);background:var(--card);border-radius:20px;box-shadow:var(--sh2);padding:22px;transform:translateY(10px) scale(.985);transition:transform .28s var(--ease)}
+.dlg.open>form{transform:none}
+.dlg b{display:block;font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.3}.dlg p{color:var(--mut);margin-top:8px;white-space:pre-line}.dlg input{margin-top:14px}
+.dlg .ft{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.toast{position:fixed;left:50%;bottom:28px;z-index:41;max-width:min(520px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--sh2);padding:12px 16px;font-weight:550;transform:translate(-50%,16px);opacity:0;transition:opacity .22s,transform .28s var(--ease)}
+.toast.open{opacity:1;transform:translate(-50%,0)}.toast.bad{color:var(--danger)}
+@media (max-width:900px){.toast{bottom:calc(84px + env(safe-area-inset-bottom))}}
+.login .card{border-radius:22px;padding:30px;animation:ccIn .5s var(--ease) both}.login .card img{animation:lgUp .6s var(--ease) both}
+@keyframes lgUp{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+/* ===== Accounts: real customers first, demos and our own apart ===== */
+.kd{display:inline-block;font-size:11.5px;font-weight:650;border-radius:999px;padding:1px 8px;margin-left:6px;background:var(--card2);color:var(--mut);vertical-align:1px}
+.row-b{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row-b .sp{margin-left:auto}
+/* ===== Security ===== */
+.sc-t{display:flex;align-items:center;gap:12px;margin-bottom:4px}.sc-t .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--mint-s);color:var(--mint-t);font-size:20px;flex:none}
+.sc-t div{flex:1;min-width:0}.sc-t b{display:block;font-size:15px;font-weight:700}.sc-t small{color:var(--mut);font-size:12.5px}
+.sc-r{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-top:1px solid var(--line)}
+.sc-r>i{font-size:19px;margin-top:1px;flex:none}.sc-r.ok>i{color:var(--mint)}.sc-r.tip>i,.sc-r.accepted>i{color:var(--dim)}.sc-r.warn>i{color:var(--amb)}.sc-r.bad>i{color:var(--danger)}
+.sc-r div{flex:1;min-width:0}.sc-r b{display:block;font-weight:600}.sc-r span{display:block;color:var(--mut);font-size:13px}.sc-r em{display:block;font-style:normal;font-size:13px;margin-top:3px;color:var(--ink)}
+.sc-r .btn{flex:none}
+.sc-c{margin-bottom:14px}
+.sc-h{display:flex;gap:3px;align-items:flex-end;margin-top:8px;flex-wrap:wrap}.sc-h span{width:12px;height:18px;border-radius:4px;background:var(--mint)}.sc-h span.no{background:var(--amb)}
+/* ===== Activity ===== */
+.av-a{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:12px;margin-bottom:14px}
+.av-a button{text-align:left;background:var(--card);border:1.5px solid transparent;border-radius:16px;box-shadow:var(--sh);padding:14px 16px;transition:border-color .2s,transform .2s var(--ease)}
+.av-a button:hover{transform:translateY(-1px)}.av-a button.on{border-color:var(--mint)}
+.av-a i{font-size:18px;color:var(--pri)}.av-a .l{font-size:13px;color:var(--mut);display:flex;gap:7px;align-items:center;font-weight:550}.av-a .v{font:700 26px/1.2 var(--sans);letter-spacing:-.03em;margin-top:6px}.av-a small{color:var(--mut);font-size:12.5px}
+.bars{position:relative;display:flex;align-items:flex-end;gap:2px;height:170px;margin-top:14px;border-bottom:1px solid var(--line2)}
+.bars>span{flex:1;height:100%;display:flex;align-items:flex-end;min-width:3px;outline-offset:-2px}.bars>span i{display:block;width:100%;max-width:26px;margin:0 auto;background:var(--mint);border-radius:4px 4px 0 0;transform-origin:bottom;animation:grow .5s var(--ease) both;transition:opacity .15s}.bars:hover>span:not(:hover) i{opacity:.45}
+@keyframes grow{from{transform:scaleY(0)}}
+.bars>.z{display:block;height:auto;flex:none;position:absolute;left:0;right:0;border-top:1px dashed var(--line2);font-size:11.5px;color:var(--dim);line-height:1;padding-top:3px;pointer-events:none}
+.ctip{position:fixed;z-index:42;pointer-events:none;background:var(--card);border:1px solid var(--line2);border-radius:12px;box-shadow:var(--sh2);padding:8px 12px;font-size:12.5px;color:var(--mut);transform:translate(-50%,calc(-100% - 10px));opacity:0;transition:opacity .12s}.ctip.open{opacity:1}.ctip b{display:block;color:var(--ink);font-size:15px}
+.lv{display:grid;gap:9px;margin-top:12px}.lv>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-size:13.5px}.lv span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lv b{font-weight:600;font-variant-numeric:tabular-nums}.lv small{color:var(--mut);font-weight:400}
+.lv u{grid-column:1/-1;height:6px;border-radius:3px;background:var(--card2);overflow:hidden;text-decoration:none}.lv u i{display:block;height:100%;background:var(--mint);border-radius:3px}
+html.dark .wfb-cv{background-color:var(--bg);color:var(--ink)}
+html.dark .wfb-cv :is(.wa-tcard,.wa-node,.wa-plus,.wa-bl,.wa-pill){background:var(--card)!important;border-color:var(--line2)!important;color:var(--ink)!important}
+html.dark .wfb-cv :is(.wa-nt,.wa-th b,.wa-tk){color:var(--ink)!important}html.dark .wfb-cv :is(.wa-tcard>*:not(.wa-th),.wa-nd,.wa-nd *,.wa-bw,.wa-plus,.wa-goto){color:var(--mut)!important}
+html.dark .wfb-cv .wa-bl{color:var(--pri)!important;border-color:var(--pri)!important}
+html.dark .wfb-cv :is(.wa-ln){background:var(--line2)}html.dark .wfb-cv .wa-cols{border-color:var(--line2)}
+html.dark .wfb-cv :is(.wa-end,.wa-tg,.wa-chip,.wa-ti){background:var(--card2)!important;color:var(--mut)!important}
 /* ===== a customer's page (2026-12-06) ===== */
 tr.ac-row{cursor:pointer}tr.ac-row:hover td b{color:var(--pri)}
 .cu-back{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--pri);font-weight:600;padding:4px 0;margin-bottom:10px}
 .cu-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
-.cu-av{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#1F2125;color:#fff;font:700 20px/1 var(--sans);flex:none}
+.cu-av{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--mint-s);color:var(--mint-t);font:700 20px/1 var(--sans);flex:none}
 .cu-head h2{margin:0}.cu-head .muted{font-size:13px}
 .cu-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.cu-tag{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:#E8EDF3;color:#3F4756}
-.cu-tag.ok{background:#E4F6EF;color:#0F8A6C}.cu-tag.warn{background:#FBF1DC;color:#9A6A00}.cu-tag.bad{background:#F8E6E3;color:#B54A3C}
+.cu-tag{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--card2);color:var(--mut)}
+.cu-tag.ok{background:var(--mint-s);color:var(--ok-t)}.cu-tag.warn{background:var(--warn-s);color:var(--warn)}.cu-tag.bad{background:var(--danger-s);color:var(--danger)}
 .cu-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
 @media (max-width:980px){.cu-grid{grid-template-columns:minmax(0,1fr)}}
 .cu-col{display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -310,19 +407,19 @@ tr.ac-row{cursor:pointer}tr.ac-row:hover td b{color:var(--pri)}
 .cu-kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:7px 12px;font-size:13.5px}
 .cu-kv dt{color:var(--mut)}.cu-kv dd{overflow-wrap:anywhere}
 .cu-acts{display:flex;flex-direction:column;gap:8px}
-.cu-act{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#EEF1F6}
+.cu-act{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card2)}
 .cu-act div{flex:1;min-width:0}.cu-act b{display:block;font-size:13.5px}.cu-act small{color:var(--mut);font-size:12px}
 .cu-act select{width:auto;padding:6px 10px}
-.cu-act.danger b{color:#B54A3C}
+.cu-act.danger b{color:var(--danger)}
 .cu-list>div{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.cu-list>div:first-child{border-top:0}
 .cu-list b{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}.cu-list small{color:var(--mut);white-space:nowrap}
 .cu-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
-.cu-stats div{background:#EEF1F6;border-radius:12px;padding:10px 12px}.cu-stats small{color:var(--mut);font-size:12px;display:block}.cu-stats b{font:700 20px/1.2 var(--sans);font-variant-numeric:tabular-nums}
+.cu-stats div{background:var(--card2);border-radius:12px;padding:10px 12px}.cu-stats small{color:var(--mut);font-size:12px;display:block}.cu-stats b{font:700 20px/1.2 var(--sans);font-variant-numeric:tabular-nums}
 .cu-note textarea{min-height:64px;resize:vertical}
 /* ===== Status (2026-12-06): is anything down, and what's happening ===== */
-.ss-hero{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;margin-bottom:14px;box-shadow:var(--sh);background:#fff}
+.ss-hero{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;margin-bottom:14px;box-shadow:var(--sh);background:var(--card)}
 .ss-hero .dot{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;flex:none}
-.ss-hero.ok .dot{background:#E4F6EF;color:#0F8A6C}.ss-hero.bad .dot{background:#F8E6E3;color:#B54A3C}.ss-hero.warn .dot{background:#FBF1DC;color:#9A6A00}
+.ss-hero.ok .dot{background:var(--mint-s);color:var(--ok-t)}.ss-hero.bad .dot{background:var(--danger-s);color:var(--danger)}.ss-hero.warn .dot{background:var(--warn-s);color:var(--warn)}
 .ss-hero b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em}.ss-hero small{color:var(--mut);font-size:13px}
 .ss-hero .btn{margin-left:auto}
 .ss-act{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px}
@@ -330,11 +427,11 @@ tr.ac-row{cursor:pointer}tr.ac-row:hover td b{color:var(--pri)}
 .ss-row{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(0,2.6fr) 70px 64px;gap:14px;align-items:center;padding:11px 2px;border-top:1px solid var(--line)}
 .ss-row:first-of-type{border-top:0}
 .ss-n{display:flex;align-items:center;gap:9px;min-width:0}.ss-n b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ss-n i{width:10px;height:10px;border-radius:50%;flex:none}.ss-n i.ok{background:#16C79A}.ss-n i.bad{background:#B54A3C}.ss-n i.warn{background:#E0A526}.ss-n i.none{background:#BCC6D4}
+.ss-n i{width:10px;height:10px;border-radius:50%;flex:none}.ss-n i.ok{background:var(--mint)}.ss-n i.bad{background:var(--danger)}.ss-n i.warn{background:var(--amb)}.ss-n i.none{background:var(--line2)}
 .ss-bars{display:flex;gap:2px;height:26px;align-items:stretch}
-.ss-bars span{flex:1;border-radius:3px;background:#DCE2E9}.ss-bars span.ok{background:#16C79A}.ss-bars span.bad{background:#B54A3C}.ss-bars span.warn{background:#E0A526}
+.ss-bars span{flex:1;border-radius:3px;background:var(--line2)}.ss-bars span.ok{background:var(--mint)}.ss-bars span.bad{background:var(--danger)}.ss-bars span.warn{background:var(--amb)}
 .ss-up{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}.ss-ms{font-variant-numeric:tabular-nums;color:var(--mut);font-size:12.5px;text-align:right}
-.ss-note{grid-column:1/-1;margin:-4px 0 0 19px;font-size:12.5px;color:#B54A3C}
+.ss-note{grid-column:1/-1;margin:-4px 0 0 19px;font-size:12.5px;color:var(--danger)}
 .ss-axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin:6px 0 0}
 .ss-err{display:flex;gap:10px;padding:10px 2px;border-top:1px solid var(--line);font-size:13px}.ss-err:first-of-type{border-top:0}
 .ss-err b{font-weight:600;flex:1;min-width:0;overflow-wrap:anywhere}.ss-err small{color:var(--mut);white-space:nowrap}
@@ -354,9 +451,10 @@ tr.ac-row{cursor:pointer}tr.ac-row:hover td b{color:var(--pri)}
 </div>
 
 <div id="app" class="hidden">
-  <div class="top"><b><img src="assets/brand/logo-mark-64.png" alt=""><span class="bp">Builder<b>Pro</b></span> <span class="sub">Command Center</span></b><span class="muted" id="who" style="margin-left:auto;font-size:12px"></span><button class="btn sm" onclick="doLogout()">Sign out</button></div>
   <div class="shell"><nav class="side" id="tabs" aria-label="Command Center"></nav>
-    <div class="pane"><div id="warn"></div><main id="view"></main></div></div>
+    <div class="pane"><header class="top"><img class="lg" src="assets/brand/logo-mark-64.png" alt=""><h1 id="ttl">Home</h1><div class="rt"><span class="muted" id="who"></span><button class="icb" id="thm" onclick="theme(1)" aria-label="Light or dark"><i class="ti ti-moon"></i></button><button class="btn sm" onclick="doLogout()">Sign out</button></div></header>
+      <div id="warn"></div><main id="view"></main></div></div>
+  <nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
 </div>
 
 <script>
@@ -366,26 +464,51 @@ var SB_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZi
 (function(){var seen=+localStorage.getItem('cc_seen')||0;if(seen&&Date.now()-seen>12*36e5){localStorage.removeItem('cc_tok');localStorage.removeItem('cc_rtok')}localStorage.setItem('cc_seen',Date.now())})();
 var TOKEN=localStorage.getItem('cc_tok')||'', RTOK=localStorage.getItem('cc_rtok')||'';
 var ME=null, TAB='home', AGENT='ceo', THREAD=null, BUSY=false, PENDING=0, ERRS=0;
-var AG={ceo:{c:'#e8612c',d:'Runs the company, delegates to the teams',h:['What should we focus on this week?','Get every team to report on where we stand','Which trials should we save before they end?']},
-  sales:{c:'#16C79A',d:'Trials into customers',h:['Which trials end in the next 3 days?','Write a follow-up for trials that went quiet','Draft a call script for a roofer on day 10 of the trial']},
-  marketing:{c:'#0a8fa8',d:'Ads, copy and SEO',h:['Write 3 Facebook ads for plumbers','Plan a 30-day content calendar','How do competitors position themselves?']},
-  support:{c:'#2f80ed',d:'Keeps the software working, with a specialist for each feature',h:['Is any client having trouble with the software?','Have every specialist check their feature for problems','Any open support or cancellation requests?']},
-  builder:{c:'#c98a0b',d:'Sets up new accounts and Lisa',h:['Did every sign-up this week finish setting up?','Whose Lisa knowledge is missing services or prices?','Fill in a client\'s AI receptionist knowledge']},
-  research:{c:'#8a8f98',d:'Markets and competitors',h:['Top 5 lead sources for HVAC contractors in 2026','Compare our pricing with Jobber and ServiceTitan','Which trades grow fastest in Texas?']},
-  finance:{c:'#087F61',d:'Revenue, costs and payments',h:['What is our MRR and what did AI cost this month?','Is any client costing more than they pay?','Any failed payments or chargebacks?']},
-  success:{c:'#dd2590',d:'Keeps every client set up and staying',h:['Which new clients are stuck in setup?','Who looks likely to cancel, and why?','Draft check-ins for clients who went quiet']},
-  reliability:{c:'#126be0',d:'Watches errors, health and timers',h:['Is anything broken right now?','What are the most common app errors this week?','Did any texts, emails or automations fail today?']},
-  automations:{c:'#16C79A',d:'Runs point on every automation',h:['Which automations skipped the most this week, and why?','Which of our own automations should I switch on?','Are leads getting stuck in one stage?']}};
-AG.builder={c:'#c98a0b',d:'Sets up new accounts and Lisa',h:['Check the accounts made this week','Whose Lisa is missing services or prices?','Fill in Lisa for the newest account from their sign-up answers']};
-var ICON={ceo:'ti-briefcase',sales:'ti-trending-up',marketing:'ti-speakerphone',support:'ti-apps',builder:'ti-tool',research:'ti-telescope',finance:'ti-coin',success:'ti-heart-handshake',reliability:'ti-heartbeat',automations:'ti-bolt'};
-var NAMES={ceo:'CEO',sales:'Sales Team',marketing:'Marketing Team',support:'Software Team',builder:'Setup Team',research:'Research Team',finance:'Finance Team',success:'Success Team',reliability:'Reliability Team',automations:'Automations Team'};
+var AG={ceo:{d:'Runs the company, delegates to the teams',h:['What should we focus on this week?','Get every team to report on where we stand','Which trials should we save before they end?']},
+  sales:{d:'Trials into customers',h:['Which trials end in the next 3 days?','Write a follow-up for trials that went quiet','Draft a call script for a roofer on day 10 of the trial']},
+  marketing:{d:'Ads, copy and SEO',h:['Write 3 Facebook ads for plumbers','Plan a 30-day content calendar','How do competitors position themselves?']},
+  support:{d:'Keeps the software working, with a specialist for each feature',h:['Is any client having trouble with the software?','Have every specialist check their feature for problems','Any open support or cancellation requests?']},
+  builder:{d:'Sets up new accounts and Lisa',h:['Did every sign-up this week finish setting up?','Whose Lisa knowledge is missing services or prices?','Fill in a client\'s AI receptionist knowledge']},
+  research:{d:'Markets and competitors',h:['Top 5 lead sources for HVAC contractors in 2026','Compare our pricing with Jobber and ServiceTitan','Which trades grow fastest in Texas?']},
+  finance:{d:'Revenue, costs and payments',h:['What is our MRR and what did AI cost this month?','Is any client costing more than they pay?','Any failed payments or chargebacks?']},
+  success:{d:'Keeps every client set up and staying',h:['Which new clients are stuck in setup?','Who looks likely to cancel, and why?','Draft check-ins for clients who went quiet']},
+  reliability:{d:'Watches errors, health and timers',h:['Is anything broken right now?','What are the most common app errors this week?','Did any texts, emails or automations fail today?']},
+  automations:{d:'Runs point on every automation',h:['Which automations skipped the most this week, and why?','Which of our own automations should I switch on?','Are leads getting stuck in one stage?']},
+  access:{d:'Watches who can get in: logins, admins, invites, timers',h:['Who can open the Command Center, and from how many places?','Which demo logins should I lock?','How do I make my admin login safer?']},
+  privacy:{d:'Keeps customers\u2019 data locked and our files private',h:['Is any table or folder open that shouldn\u2019t be?','Can a stranger read anything private?','What\u2019s the next thing to lock down?']},
+  watch:{d:'Looks for bots, fake sign-ups and odd activity',h:['Anything strange in the last day?','Do any new sign-ups look fake?','Is anyone copying the contractor search?']}};
+AG.builder={d:'Sets up new accounts and Lisa',h:['Check the accounts made this week','Whose Lisa is missing services or prices?','Fill in Lisa for the newest account from their sign-up answers']};
+var ICON={ceo:'ti-briefcase',sales:'ti-trending-up',marketing:'ti-speakerphone',support:'ti-apps',builder:'ti-tool',research:'ti-telescope',finance:'ti-coin',success:'ti-heart-handshake',reliability:'ti-heartbeat',automations:'ti-bolt',access:'ti-key',privacy:'ti-lock-square-rounded',watch:'ti-radar-2'};
+var NAMES={ceo:'CEO',sales:'Sales Team',marketing:'Marketing Team',support:'Software Team',builder:'Setup Team',research:'Research Team',finance:'Finance Team',success:'Success Team',reliability:'Reliability Team',automations:'Automations Team',access:'Access Team',privacy:'Data Protection Team',watch:'Threat Watch Team'};
 /* the AI team in branches (2026-12-01); the CEO leads them all */
 var BRANCHES=[['growth','Growth','ti-trending-up',['sales','marketing','research']],['customers','Customers','ti-heart-handshake',['success','support']],
-  ['ops','Operations','ti-settings',['builder','reliability','automations']],['money','Money','ti-coin',['finance']]];
+  ['ops','Operations','ti-settings',['builder','reliability','automations']],['money','Money','ti-coin',['finance']],['security','Security','ti-shield-lock',['access','privacy','watch']]];
 
 function el(i){return document.getElementById(i)}
 /* a page can finish loading after you've moved to another tab: its writes go here instead of failing */
 var NOEL=document.createElement('div');
+/* grey lines while something loads */
+function sk(n){ var w=[92,74,84,60,78,68], h=''; for(var i=0;i<n;i++) h+='<i style="width:'+w[i%6]+'%"></i>'; return '<div class="sk" role="status" aria-label="Loading">'+h+'</div>'; }
+/* when what was loading arrives, it fades in where the grey lines were */
+new MutationObserver(function(ms){ ms.forEach(function(m){ var had=[].some.call(m.removedNodes,function(n){return n.nodeType===1&&(n.classList.contains('sk')||n.querySelector('.sk'));});
+  if(!had||m.target.id==='view'||!m.target.classList||m.target.querySelector('.sk'))return; var t=m.target; t.classList.remove('cc-load'); void t.offsetWidth; t.classList.add('cc-load'); setTimeout(function(){t.classList.remove('cc-load');},320); }); })
+  .observe(document.getElementById('app'),{childList:true,subtree:true});
+/* light or dark, remembered in this browser */
+function theme(flip){ var r=document.documentElement; if(flip){ r.classList.toggle('dark'); try{localStorage.setItem('cc_theme',r.classList.contains('dark')?'dark':'light')}catch(e){} } var b=el('thm'); if(b) b.innerHTML='<i class="ti ti-'+(r.classList.contains('dark')?'sun':'moon')+'"></i>'; }
+theme();
+/* a question in the page itself: resolves true/false (or the text, null when cancelled) */
+function dlg(q,o){ return new Promise(function(done){
+  var parts=String(q).match(/^(.*?[?.])\s+([\s\S]+)$/), was=document.activeElement, d=document.createElement('div'); d.className='dlg'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label',parts?parts[1]:q);
+  d.innerHTML='<form><b>'+esc(parts?parts[1]:q)+'</b>'+(parts?'<p>'+esc(parts[2])+'</p>':'')+(o.text?'<input type="'+(o.type||'text')+'" autocomplete="off">':'')+'<div class="ft"><button type="button" class="btn">Cancel</button><button class="btn pri">'+esc(o.ok||(o.text?'Save':'Yes'))+'</button></div></form>';
+  document.body.appendChild(d); var i=d.querySelector('input'), bs=d.querySelectorAll('button'); if(i) i.value=o.def==null?'':o.def; void d.offsetWidth; d.classList.add('open'); (i||bs[1]).focus();
+  var end=function(v){ d.classList.remove('open'); setTimeout(function(){ d.remove(); },220); document.removeEventListener('keydown',key,true); if(was&&was.focus) was.focus(); done(v); };
+  var key=function(e){ if(e.key==='Escape'){ e.preventDefault(); end(o.text?null:false); } else if(e.key==='Tab'){ var f=[].slice.call(d.querySelectorAll('input,button')), n=f.indexOf(document.activeElement)+(e.shiftKey?-1:1); e.preventDefault(); f[(n+f.length)%f.length].focus(); } };
+  document.addEventListener('keydown',key,true);
+  d.onpointerdown=function(e){ if(e.target===d) end(o.text?null:false); }; bs[0].onclick=function(){ end(o.text?null:false); }; d.firstChild.onsubmit=function(e){ e.preventDefault(); end(o.text?i.value:true); };
+}); }
+function ask(q){ return dlg(q,{}); }
+function askText(q,def,o){ return dlg(q,Object.assign({text:true,def:def},o||{})); }
+function say(t,good){ document.querySelectorAll('.toast').forEach(function(x){x.remove();}); var d=document.createElement('div'); d.className='toast'+(good?'':' bad'); d.setAttribute('role','status'); d.textContent=t; document.body.appendChild(d); void d.offsetWidth; d.classList.add('open'); setTimeout(function(){ d.classList.remove('open'); setTimeout(function(){d.remove();},300); },Math.min(9000,3200+String(t).length*40)); }
 function esc(s){return (s==null?'':String(s)).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function md(t){
   var h=esc(t||'');
@@ -441,31 +564,52 @@ async function start(){
   if(!me.ok){ (el('login')||NOEL).classList.remove('hidden'); (el('loginErr')||NOEL).textContent=me.denied?'This login is not an admin.':(me.error||'Could not sign in.'); return; }
   ME=me; (el('app')||NOEL).classList.remove('hidden'); (el('who')||NOEL).textContent=me.email;
   var w=[]; if(!me.ai)w.push('Add <b>ANTHROPIC_API_KEY</b> in Supabase to Edge Functions to Secrets so the team can think.');
-  /* each plan builds from its own template snapshot (Foundation, OS, Enterprise), set in sign-up */
   if(me.stripe===false)w.push('Add <b>STRIPE_SECRET_KEY</b> so sign-ups add a card for their trial.');
   (el('warn')||NOEL).innerHTML=w.length?'<div class="warnbar">'+w.join(' ')+'</div>':'';
   countPending(); countErrors(); tab(TAB);
 }
 async function countPending(){ var r=await api({op:'approvals',status:'pending'}); PENDING=(r.data||[]).length; drawTabs(); }
-var NAV=[['Overview',[['home','Home','ti-layout-dashboard'],['money','Money','ti-report-money'],['web','Website','ti-world']]],
+var NAV=[['Overview',[['home','Home','ti-layout-dashboard'],['money','Money','ti-report-money'],['web','Website','ti-world'],['activity','Activity','ti-chart-bar']]],
   ['Customers',[['accounts','Accounts','ti-users'],['pipeline','Pipeline','ti-layout-kanban'],['reqs','Requests','ti-inbox'],['phones','Phone numbers','ti-phone']]],
   ['Automations',[['autos','Automations','ti-bolt']]],
   ['AI Team',[['team','Team','ti-sitemap'],['tasks','Tasks','ti-list-check'],['approvals','Approvals','ti-checks'],['memory','Memory','ti-brain'],['conn','Connections','ti-plug-connected']]],
-  ['System',[['status','Status','ti-activity'],['system','Health','ti-heartbeat'],['errors','App errors','ti-bug']]]];
+  ['System',[['security','Security','ti-shield-lock'],['status','Status','ti-activity'],['system','Health','ti-heartbeat'],['errors','App errors','ti-bug']]]];
+/* the sidebar is drawn once; after that only the white card moves and the counts change */
+function groupOf(t){ for(var i=0;i<NAV.length;i++) if(NAV[i][1].some(function(x){return x[0]===t;})) return i; return 0; }
+var GI=['ti-layout-dashboard','ti-users','ti-bolt','ti-sitemap','ti-settings'], GN=['Overview','Customers','Automate','AI Team','System'];
 function drawTabs(){
-  var badge={approvals:PENDING,errors:ERRS};
-  (el('tabs')||NOEL).innerHTML=NAV.map(function(g){ return '<h6>'+g[0]+'</h6>'+g[1].map(function(t){
-    return '<button class="'+(t[0]===TAB?'on':'')+'" onclick="tab(\''+t[0]+'\')"><i class="ti '+t[2]+'"></i>'+t[1]+(badge[t[0]]?'<span class="n">'+badge[t[0]]+'</span>':'')+'</button>'; }).join(''); }).join('');
+  var box=el('tabs'), bar=el('tabbar'); if(!box)return;
+  var badge={approvals:PENDING,errors:ERRS}, g=groupOf(TAB);
+  if(!box.querySelector('.nv')){
+    box.innerHTML='<div class="lg"><img src="assets/brand/logo-mark-64.png" alt=""><span><b>BuilderPro</b><small>Command Center</small></span></div><div class="nv"><span class="glide"></span>'+NAV.map(function(x,i){ return '<h6>'+x[0]+'</h6>'+x[1].map(function(t){
+      return '<button data-t="'+t[0]+'" data-g="'+i+'" onclick="tab(\''+t[0]+'\')"><i class="ti '+t[2]+'"></i>'+t[1]+'<span class="n hidden"></span></button>'; }).join(''); }).join('')+'</div>';
+    if(bar) bar.innerHTML=NAV.map(function(x,i){return '<button data-g="'+i+'" onclick="tab(NAV['+i+'][1][0][0])"><i class="ti '+GI[i]+'"></i>'+GN[i]+'</button>';}).join('');
+  }
+  var on=null;
+  box.querySelectorAll('button').forEach(function(b){ var t=b.getAttribute('data-t'), is=t===TAB, n=badge[t]||0, s=b.querySelector('.n');
+    b.classList.toggle('on',is); if(is){on=b;b.setAttribute('aria-current','page');}else b.removeAttribute('aria-current'); b.classList.toggle('ing',+b.getAttribute('data-g')===g); s.textContent=n; s.classList.toggle('hidden',!n); });
+  box.querySelector('.nv').classList.toggle('one',NAV[g][1].length<2);
+  var gl=box.querySelector('.glide'); if(on&&gl&&on.offsetHeight){ gl.style.transform='translateY('+on.offsetTop+'px)'; gl.style.height=on.offsetHeight+'px'; }
+  if(bar) bar.querySelectorAll('button').forEach(function(b,i){ b.classList.toggle('on',i===g); var has=NAV[i][1].some(function(t){return badge[t[0]];}), d=b.querySelector('.dot'); if(has&&!d) b.insertAdjacentHTML('beforeend','<span class="dot"></span>'); else if(!has&&d) d.classList.add('hidden'); else if(d) d.classList.remove('hidden'); });
 }
-function tab(t){TAB=t;drawTabs();window.scrollTo(0,0);({home:viewHome,team:viewTeam,tasks:viewTasks,approvals:viewApprovals,accounts:viewAccounts,reqs:viewReqsPage,system:viewSystem,phones:viewPhones,
-  autos:function(){AUTO.view='wf';viewAutos();},pipeline:function(){AUTO.view='pipe';AUTO.who='own';viewAutos();},errors:viewErrors,status:viewStatus,memory:viewMemory,conn:viewConn,money:viewMoney,web:viewWeb})[t]()}
+window.addEventListener('resize',function(){ if(ME) drawTabs(); });
+function title(t){ var x=el('ttl'); if(x) x.textContent=t; }
+function enter(){ var v=el('view'); if(!v)return; v.classList.remove('cc-in'); void v.offsetWidth; v.classList.add('cc-in'); }
+var VIEWS={home:'viewHome',team:'viewTeam',tasks:'viewTasks',approvals:'viewApprovals',accounts:'viewAccounts',reqs:'viewReqsPage',system:'viewSystem',phones:'viewPhones',errors:'viewErrors',status:'viewStatus',memory:'viewMemory',conn:'viewConn',money:'viewMoney',web:'viewWeb',security:'viewSecurity',activity:'viewActivity'};
+function tab(t){
+  TAB=t; drawTabs(); window.scrollTo(0,0); (el('view')||NOEL).classList.remove('wfb-on');
+  NAV[groupOf(t)][1].forEach(function(x){ if(x[0]===t) title(x[1]); });
+  var on=document.querySelector('#tabs button.on'); if(on&&innerWidth<=900&&on.offsetParent) on.scrollIntoView({block:'nearest',inline:'center'});
+  if(t==='autos'){ AUTO.view='wf'; viewAutos(); } else if(t==='pipeline'){ AUTO.view='pipe'; AUTO.who='own'; viewAutos(); } else window[VIEWS[t]]();
+  enter();
+}
 
 /* ---------- Website: traffic and conversions on builderpro-os.com (cc-traffic -> market_stats) ---------- */
 var WEBD=30;
 async function viewWeb(){
   var v=el('view')||NOEL;
   v.innerHTML='<div class="bhead"><div><h2>Website</h2><p>Who comes to builderpro-os.com, what they search, and how many call a pro or ask for a quote.</p></div>'
-    +'<div style="margin-left:auto;display:flex;gap:6px">'+[7,30,90].map(function(d){return '<button class="btn sm'+(d===WEBD?' pri':'')+'" onclick="WEBD='+d+';viewWeb()">'+d+' days</button>';}).join('')+'</div></div><div id="webv"><div class="muted">Loading…</div></div>';
+    +'<div style="margin-left:auto;display:flex;gap:6px">'+[7,30,90].map(function(d){return '<button class="btn sm'+(d===WEBD?' pri':'')+'" onclick="WEBD='+d+';viewWeb()">'+d+' days</button>';}).join('')+'</div></div><div id="webv">'+sk(3)+'</div>';
   var r=await call('cc-traffic',{op:'stats',days:WEBD}), box=el('webv')||NOEL;
   if(!r||r.ok===false){box.innerHTML='<div class="card muted">'+esc((r&&r.error)||'Could not load the website numbers.')+'</div>';return;}
   var d=r.data||{}, k=d.kinds||{}, n=function(x){return Number(x||0).toLocaleString();};
@@ -476,11 +620,11 @@ async function viewWeb(){
   /* the funnel: visits that went one step further each time */
   var f=d.funnel||[0,0,0,0], fl=[['Visits',f[0]],['Searched or looked at a city page',f[1]],['Opened a pro',f[2]],['Called, tapped their website or asked for a quote',f[3]]];
   h+='<div class="home-grid"><div class="card"><b>From visit to lead</b><div style="margin-top:12px;display:grid;gap:10px">'+fl.map(function(x,i){var w=f[0]?Math.max(2,Math.round(x[1]/f[0]*100)):0;
-    return '<div><div style="display:flex;justify-content:space-between;font-size:13px"><span>'+x[0]+'</span><span class="num"><b>'+n(x[1])+'</b> <span class="muted">'+(i?pct(x[1],f[0]):'')+'</span></span></div><div style="height:8px;border-radius:4px;background:var(--card2);margin-top:4px;overflow:hidden"><div style="height:100%;width:'+w+'%;background:#16C79A;border-radius:4px"></div></div></div>';}).join('')
+    return '<div><div style="display:flex;justify-content:space-between;font-size:13px"><span>'+x[0]+'</span><span class="num"><b>'+n(x[1])+'</b> <span class="muted">'+(i?pct(x[1],f[0]):'')+'</span></span></div><div style="height:8px;border-radius:4px;background:var(--card2);margin-top:4px;overflow:hidden"><div style="height:100%;width:'+w+'%;background:var(--mint);border-radius:4px"></div></div></div>';}).join('')
     +'</div><p class="muted" style="font-size:12.5px;margin-top:12px">'+n(leads)+' leads for pros in '+d.days+' days: '+n(k.call_click)+' phone taps, '+n(k.website_click)+' website taps, '+n(k.quote_sent)+' quote requests ('+n(k.quote_open)+' opened the form). '+n(k.save)+' saves, '+n(k.share)+' shares.</p></div>';
   /* visitors by day */
   var dl=d.daily||[], mx=Math.max(1,Math.max.apply(null,dl.map(function(x){return x[1];}).concat([1])));
-  h+='<div class="card"><b>Visitors by day</b>'+(dl.length?'<div style="display:flex;align-items:flex-end;gap:2px;height:150px;margin-top:14px">'+dl.map(function(x){return '<div title="'+esc(x[0])+': '+x[1]+' visitors, '+x[2]+' searches, '+x[3]+' pros opened, '+x[4]+' taps, '+x[5]+' quote requests" style="flex:1;min-width:3px;height:'+Math.max(2,Math.round(x[1]/mx*100))+'%;background:#16C79A;border-radius:4px 4px 0 0"></div>';}).join('')+'</div><div class="muted" style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px"><span>'+esc(dl[0][0])+'</span><span>'+esc(dl[dl.length-1][0])+'</span></div>':'<p class="muted" style="margin-top:10px">No visits yet in these days.</p>')
+  h+='<div class="card"><b>Visitors by day</b>'+(dl.length?'<div class="bars" id="webG" style="height:150px"><span class="z" style="top:0">'+mx+'</span>'+dl.map(function(x){return '<span data-d="'+esc(x[0])+' \u00b7 '+x[2]+' searches \u00b7 '+x[3]+' contractors opened" data-v="'+x[1]+'"><i style="height:'+Math.max(2,Math.round(x[1]/mx*100))+'%"></i></span>';}).join('')+'</div><div class="ss-axis"><span>'+esc(dl[0][0])+'</span><span>'+esc(dl[dl.length-1][0])+'</span></div>':'<p class="muted" style="margin-top:10px">No visits yet in these days.</p>')
     +'<p class="muted" style="font-size:12.5px;margin-top:10px">Devices: '+Object.keys(d.devices||{}).map(function(x){return esc(x)+' '+n(d.devices[x]);}).join(', ')+'</p></div></div>';
   var tbl=function(title,head,rows,empty){return '<div class="card"><b>'+title+'</b>'+(rows.length?'<table style="margin-top:6px"><thead><tr>'+head.map(function(x,i){return '<th'+(i?' style="text-align:right"':'')+'>'+x+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i?' class="num" style="text-align:right"':'')+'>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>':'<p class="muted" style="margin-top:8px">'+empty+'</p>')+'</div>';};
   var link=function(id,name){var u=/^ca:\d+$/.test(id)?'https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum='+id.slice(3):/^[0-9a-f-]{36}$/i.test(id)?'https://builderpro-os.com/?id='+encodeURIComponent(id):'';return u?'<a href="'+u+'" target="_blank" rel="noopener">'+esc(name)+'</a>':esc(name);};
@@ -493,8 +637,8 @@ async function viewWeb(){
     +tbl('Searches with no results',['Search','Where','Times'],(d.empty||[]).map(function(x){return [esc(x[0]||'(anything)'),esc(x[1]||''),n(x[2])];}),'None. Every search found pros.')+'</div>'
     +'<div style="margin-top:14px">'+tbl('City pages (from Google)',['Page','Views'],(d.pages||[]).map(function(x){return ['<a href="https://builderpro-os.com'+esc(x[0])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>',n(x[1])];}),'No city page views yet. They take a few weeks to show up on Google.')+'</div>'
     +'<p class="muted" style="font-size:12px;margin-top:12px">No names, phone numbers or IP addresses are kept: a random id per browser and per visit. Pros "not on BuilderPro yet" are licensed contractors homeowners looked at: good people to invite.</p>'
-    +'<div class="card" style="margin-top:14px" id="webrv"><b>Homeowners\u2019 reviews of licensed pros</b><div class="muted" style="margin-top:8px">Loading\u2026</div></div>';
-  box.innerHTML=h;
+    +'<div class="card" style="margin-top:14px" id="webrv"><b>Homeowners\u2019 reviews of licensed pros</b>'+sk(3)+'</div>';
+  box.innerHTML=h; if(el('webG')) barTip(el('webG'));
   webReviews();
 }
 /* reviews homeowners wrote on the website (no account needed): hide the fake ones */
@@ -507,31 +651,100 @@ async function webReviews(){
     +(L.length?'<table><thead><tr><th>When</th><th>Pro</th><th>Review</th><th style="text-align:right"></th></tr></thead><tbody>'+L.map(function(x){
       return '<tr'+(x.hidden?' style="opacity:.5"':'')+'><td class="muted" style="white-space:nowrap">'+esc(ago(x.at)||'')+'</td>'
         +'<td><a href="https://builderpro-os.com/?id='+encodeURIComponent(x.pro)+'" target="_blank" rel="noopener">'+esc(x.pro_name||x.pro)+'</a></td>'
-        +'<td><b>'+'\u2605'.repeat(x.stars)+'</b> '+esc(x.name)+(x.hired?' <span class="muted">('+esc(H[x.hired]||x.hired)+')</span>':'')+(x.same_conn>2?' <span style="color:#9A6512;font-size:12px">'+x.same_conn+' reviews from this connection</span>':'')+'<div style="font-size:13px">'+esc(x.body)+'</div></td>'
+        +'<td><b>'+'\u2605'.repeat(x.stars)+'</b> '+esc(x.name)+(x.hired?' <span class="muted">('+esc(H[x.hired]||x.hired)+')</span>':'')+(x.same_conn>2?' <span style="color:var(--warn);font-size:12px">'+x.same_conn+' reviews from this connection</span>':'')+'<div style="font-size:13px">'+esc(x.body)+'</div></td>'
         +'<td style="text-align:right"><button class="btn sm" onclick="webHide('+x.id+','+(!x.hidden)+')">'+(x.hidden?'Show':'Hide')+'</button></td></tr>';}).join('')+'</tbody></table>'
       :'<div class="muted">No reviews yet.</div>');
 }
 async function webHide(id,hide){
   var r=await call('cc-traffic',{op:'review_hide',id:id,hide:hide});
-  if(!r||r.ok===false){alert((r&&r.error)||'Could not change that review.');return;}
+  if(!r||r.ok===false){say((r&&r.error)||'Could not change that review.');return;}
   webReviews();
 }
+
+/* ---------- Security: what the three security teams watch (security-check, every six hours, free) ---------- */
+var SEC=null;
+var SEC_T=[['access','Who can get in','Logins, admins, invites and timers'],['privacy','Whose data could be seen','Tables, folders and files'],['watch','People misusing it','Bots, fake sign-ups and odd activity']];
+async function viewSecurity(){
+  (el('view')||NOEL).innerHTML='<h2>Security</h2><div id="scB"><div class="ss-hero">'+sk(2)+'</div>'+SEC_T.map(function(){return '<div class="card sc-c">'+sk(4)+'</div>';}).join('')+'</div>';
+  var r=await call('security-check',{op:'status'}); if(TAB!=='security')return;
+  if(!r||r.ok===false){ (el('scB')||NOEL).innerHTML='<div class="card muted">'+esc((r&&r.error)||'Could not load the security checks.')+'</div>'; return; }
+  SEC=r; secDraw();
+}
+function secDraw(){
+  var d=SEC&&SEC.data, L=(d&&d.checks)||[], hist=(SEC&&SEC.history)||[];
+  var bad=L.filter(function(x){return x.status==='bad';}), warn=L.filter(function(x){return x.status==='warn';}), tip=L.filter(function(x){return x.status==='tip';});
+  var cls=!d?'warn':bad.length?'bad':warn.length?'warn':'ok';
+  var ttl=!d?'No check yet':bad.length?(bad.length===1?'1 thing to fix now':bad.length+' things to fix now'):warn.length?(warn.length===1?'1 thing to look at':warn.length+' things to look at'):'Everything is locked';
+  var IC={ok:'ti-circle-check-filled',tip:'ti-info-circle',accepted:'ti-eye-off',warn:'ti-alert-triangle',bad:'ti-alert-octagon'}, ord={bad:0,warn:1,tip:2,accepted:3,ok:4};
+  var row=function(x){ return '<div class="sc-r '+x.status+'"><i class="ti '+IC[x.status]+'" aria-hidden="true"></i><div><b>'+esc(x.title)+(x.status==='bad'?'<span class="cu-tag bad" style="display:inline-block;margin-left:8px">Fix now</span>':x.status==='warn'?'<span class="cu-tag warn" style="display:inline-block;margin-left:8px">Look at this</span>':'')+'</b><span>'+esc(x.detail)+'</span>'+(x.fix&&x.status!=='accepted'?'<em>'+esc(x.fix.replace('under Traffic','under Website').replace('Open Errors','Open App errors'))+'</em>':'')+'</div>'
+    +(x.status==='ok'?'':'<button class="btn sm" onclick="secAccept(\''+esc(x.id)+'\','+(x.status!=='accepted')+',this)">'+(x.status==='accepted'?'Watch it again':'It\u2019s fine')+'</button>')+'</div>'; };
+  (el('scB')||NOEL).innerHTML='<div class="ss-hero '+cls+'"><div class="dot"><i class="ti '+(cls==='ok'?'ti-shield-check':'ti-shield-exclamation')+'"></i></div><div><b>'+ttl+'</b><small>'+(d?'Checked '+ago(d.at)+' \u00b7 '+L.length+' checks, every six hours'+(tip.length?' \u00b7 '+tip.length+' tip'+(tip.length>1?'s':''):''):'Press Check now. It takes a few seconds and costs nothing.')+'</small></div><button class="btn sm" onclick="secRun(this)"><i class="ti ti-refresh"></i>Check now</button></div>'
+    +SEC_T.map(function(t){ var mine=L.filter(function(x){return x.team===t[0];}).sort(function(a,b){return ord[a.status]-ord[b.status];}), open=mine.filter(function(x){return x.status!=='ok';}), fine=mine.filter(function(x){return x.status==='ok';});
+      return '<div class="card sc-c"><div class="sc-t"><span class="ic"><i class="ti '+ICON[t[0]]+'"></i></span><div><b>'+t[1]+'</b><small>'+NAMES[t[0]]+' \u00b7 '+t[2]+'</small></div><button class="btn sm" onclick="secTalk(\''+t[0]+'\')">Ask the team</button></div>'
+        +open.map(row).join('')+(fine.length?'<details'+(open.length?'':' open')+'><summary class="muted" style="padding:10px 2px 6px;font-size:13px">'+fine.length+' passed</summary>'+fine.map(row).join('')+'</details>':'')+(mine.length?'':'<p class="muted" style="padding:8px 2px">Nothing yet.</p>')+'</div>'; }).join('')
+    +(hist.length?'<div class="card"><b>Last two weeks</b><div class="sc-h">'+hist.slice().reverse().map(function(x){return '<span class="'+(x.ok?'':'no')+'" title="'+esc(String(x.at).slice(0,16).replace('T',' '))+(x.ok?': all locked':': something to look at')+'"></span>';}).join('')+'</div><p class="muted" style="font-size:12.5px;margin-top:8px">One block per check. Green: all locked. Yellow: something to look at.</p></div>':'');
+}
+async function secRun(b){ b.disabled=true; b.textContent='Checking\u2026'; var r=await call('security-check',{op:'run'}); if(!r||r.ok===false){ say((r&&r.error)||'The check didn\u2019t finish.'); b.disabled=false; b.textContent='Check now'; return; } var s=await call('security-check',{op:'status'}); SEC=s&&s.ok?s:{data:r.data,history:(SEC&&SEC.history)||[]}; if(TAB==='security'){ secDraw(); say('Checked just now.',1); } }
+async function secAccept(id,on,b){ b.disabled=true; var r=await call('security-check',{op:'accept',id:id,on:on}); if(!r||r.ok===false){ b.disabled=false; say((r&&r.error)||'That didn\u2019t save.'); return; } var s=await call('security-check',{op:'status'}); if(s&&s.ok) SEC=s; if(TAB==='security') secDraw(); }
+async function secTalk(k){ tab('team'); await new Promise(function(f){setTimeout(f,60);}); openAgent(k); }
+
+/* ---------- Activity: who uses BuilderPro and what they do in it (portal/track.js -> app_track -> cc-traffic activity) ---------- */
+var ACT={days:30,ours:false,area:'',d:null};
+var AREAS=[['contractor','Contractors','ti-briefcase'],['office','Office staff','ti-headset'],['crew','Crews','ti-shovel'],['sub','Subcontractors','ti-truck'],['homeowner','Homeowners','ti-home'],['signin','Sign-in and sign-up','ti-login-2'],['website','Website','ti-world']];
+var SCR={dashboard:'Dashboard',messaging:'Conversations',calendar:'Calendar',contacts:'Leads',activejobs:'Jobs',team:'Employees',finances:'Finances',aiteam:'AI Team',settings:'Settings',crewdash:'Crew home',crewprojects:'Crew projects',crewmsgs:'Crew messages',subjobs:'Sub jobs',subinvoices:'Sub invoices',subchanges:'Sub change orders',invoices:'Invoices',estimates:'Estimates',payouts:'Payouts',marketplace:'Find a Pro',website:'Website',calculators:'Calculators',automations:'Automations',reviews:'Reviews','signin-app':'App sign-in',signup:'Sign-up'};
+function scrN(k){ k=String(k||''); return SCR[k]||k.replace(/^(signup|home|site)[-.]/,function(m){return ({signup:'Sign-up: ',home:'Project page: ',site:'Website: '})[m.slice(0,-1)];}).replace(/[-_.]+/g,' ').replace(/^./,function(c){return c.toUpperCase();}); }
+async function viewActivity(){
+  (el('view')||NOEL).innerHTML='<h2>Activity</h2><div class="row-b" style="margin-bottom:14px"><span class="muted">Who uses BuilderPro, which screens they open and what they tap.</span><div class="ef sp" style="margin:0"><span class="seg" id="avD"></span><button class="btn sm" id="avO" onclick="ACT.ours=!ACT.ours;actLoad()"></button></div></div><div id="avB">'+'<div class="av-a">'+[1,2,3,4].map(function(){return '<div class="card">'+sk(2)+'</div>';}).join('')+'</div><div class="card">'+sk(5)+'</div></div>';
+  actLoad();
+}
+async function actLoad(){
+  (el('avD')||NOEL).innerHTML=[7,30,90].map(function(n){return '<button class="'+(ACT.days===n?'on':'')+'" onclick="ACT.days='+n+';actLoad()">'+n+' days</button>';}).join('');
+  (el('avO')||NOEL).textContent=ACT.ours?'Hide demos and our own':'Include demos and our own';
+  var r=await call('cc-traffic',{op:'activity',days:ACT.days,ours:ACT.ours}); if(TAB!=='activity'||!el('avB'))return;
+  if(!r||r.ok===false){ (el('avB')||NOEL).innerHTML='<div class="card muted">'+esc((r&&r.error)||'Could not load the activity.')+'</div>'; return; }
+  ACT.d=r.data||{}; actDraw();
+}
+function actDraw(){
+  var d=ACT.d||{}, A=Object.assign({},d.areas||{}), si=d.site||{}, n=function(x){return Number(x||0).toLocaleString();};
+  /* the website's own visit counter knows more than the app's: use it for the Website card */
+  A.website=Object.assign({},A.website||{},{people:si.people,visits:si.visits,searches:si.searches});
+  if(!ACT.area){ var best=AREAS.slice(0,6).filter(function(x){return (A[x[0]]||{}).people;}).concat([AREAS[6]])[0]; ACT.area=best[0]; }
+  var cur=AREAS.filter(function(x){return x[0]===ACT.area;})[0], a=A[ACT.area]||{};
+  var sub=function(k){ var x=A[k]||{}; if(k==='website') return n(x.visits)+' visits \u00b7 '+n(x.searches)+' searches'; if(k==='signin') return n((d.signins||{}).opened)+' opened \u00b7 '+n((d.signins||{}).done)+' got in'; return x.people?n(x.visits)+' visits \u00b7 '+n(x.minutes)+' min':'Nobody yet'; };
+  var h='<div class="av-a">'+AREAS.map(function(x){return '<button class="'+(x[0]===ACT.area?'on':'')+'" aria-pressed="'+(x[0]===ACT.area)+'" onclick="ACT.area=\''+x[0]+'\';actDraw()"><span class="l"><i class="ti '+x[2]+'"></i>'+x[1]+'</span><div class="v">'+n((A[x[0]]||{}).people)+'</div><small>'+sub(x[0])+'</small></button>';}).join('')+'</div>';
+  /* one bar a day; every day is there, also the empty ones */
+  var web=ACT.area==='website', by={}; (web?(d.site_daily||[]).map(function(x){return [x[0],'website',x[1]];}):(d.daily||[])).forEach(function(x){ if(x[1]===ACT.area) by[x[0]]=+x[2]; });
+  var days=[]; for(var i=ACT.days-1;i>=0;i--) days.push(new Date(Date.now()-i*864e5).toISOString().slice(0,10));
+  var mx=Math.max.apply(null,days.map(function(x){return by[x]||0;}).concat([0])), f=function(x){return new Date(x+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric'});};
+  h+='<div class="card"><b>'+cur[1]+': people each day</b>'+(mx?'<div class="bars" id="avG" role="img" aria-label="'+cur[1]+', people each day, busiest day '+mx+'"><span class="z" style="top:0">'+mx+'</span>'+days.map(function(x){var v=by[x]||0;return '<span data-d="'+f(x)+'" data-v="'+v+'"><i style="height:'+(v?Math.max(2,v/mx*100):0)+'%"></i></span>';}).join('')+'</div><div class="ss-axis"><span>'+f(days[0])+'</span><span>'+f(days[days.length-1])+'</span></div>':'<p class="empty">Nobody in these '+ACT.days+' days.</p>')+'</div>';
+  var list=function(t,L,unit,none){ L=L.slice(0,12); var m=Math.max.apply(null,L.map(function(x){return +x[2];}).concat([1])); return '<div class="card"><b>'+t+'</b>'+(L.length?'<div class="lv">'+L.map(function(x){return '<div><span>'+esc(scrN(x[1]))+'</span><b>'+n(x[2])+' <small>'+unit+(x[3]?' \u00b7 '+n(x[3])+(+x[3]===1?' person':' people'):'')+'</small></b><u><i style="width:'+Math.max(2,x[2]/m*100)+'%"></i></u></div>';}).join('')+'</div>':'<p class="muted" style="margin-top:8px">'+none+'</p>')+'</div>'; };
+  var mine=function(L){return (L||[]).filter(function(x){return x[0]===ACT.area;});};
+  if(web) h+='<div class="kpis" style="margin-top:14px">'+[['Searches',si.searches],['Contractors opened',si.opened],['Quote requests',si.quotes]].map(function(x){return '<div class="kpi"><div class="l">'+x[0]+'</div><div class="v">'+n(x[1])+'</div></div>';}).join('')+'</div><button class="btn sm" onclick="tab(\'web\')">See everything about the website</button>';
+  h+='<div class="home-grid" style="margin-top:14px">'+list(ACT.area==='signin'?'Steps they reached':'Screens they open',mine(d.screens),'times','No screens yet.')+list('What they tap',mine(d.taps),'taps','No taps yet.')+'</div>';
+  var ac=d.accounts||[];
+  h+='<div class="card tw" style="margin-top:14px"><b>Accounts, by use</b>'+(ac.length?'<table style="margin-top:6px"><thead><tr><th>Business</th><th style="text-align:right">Visits</th><th style="text-align:right">Screens</th><th style="text-align:right">Workers</th><th style="text-align:right">Last here</th></tr></thead><tbody>'+ac.map(function(x){return '<tr class="ac-row" onclick="tab(\'accounts\');acctOpen(\''+esc(x.id)+'\')"><td><b>'+esc(x.business||'Account')+'</b>'+kindTag(x)+'</td><td class="num" style="text-align:right">'+n(x.visits)+'</td><td class="num" style="text-align:right">'+n(x.screens)+'</td><td class="num" style="text-align:right">'+n(x.workers)+'</td><td style="text-align:right" class="muted">'+(ago(x.last)||'\u2013')+'</td></tr>';}).join('')+'</tbody></table>':'<p class="muted" style="margin-top:8px">No customer has used the app in these days.</p>')+'</div>'
+    +'<p class="muted" style="font-size:12.5px;margin-top:12px;max-width:80ch">Screen names, button names and times only. Nothing people type, no customer names, no addresses. App counting started on December 25, 2026.</p>';
+  (el('avB')||NOEL).innerHTML=h; var g=el('avG'); if(g) barTip(g);
+}
+function barTip(g){ var t=el('tip'); if(!t){ t=document.createElement('div'); t.id='tip'; t.className='ctip'; document.body.appendChild(t); }
+  g.onpointermove=function(e){ var s=e.target.closest('[data-d]'); if(!s){t.classList.remove('open');return;} var r=s.getBoundingClientRect(), v=+s.getAttribute('data-v'); t.innerHTML='<b>'+v.toLocaleString()+(v===1?' person':' people')+'</b>'+s.getAttribute('data-d'); t.style.left=Math.min(innerWidth-60,Math.max(60,r.left+r.width/2))+'px'; t.style.top=(r.bottom-(s.firstChild.offsetHeight||0))+'px'; t.classList.add('open'); };
+  g.onpointerleave=function(){t.classList.remove('open');}; }
 
 /* ---------- Home: where BuilderPro stands, what needs you, what runs on its own ---------- */
 async function viewHome(){
   var hr=new Date().getHours();
-  (el('view')||NOEL).innerHTML='<div class="bhead"><div><h2>Good '+(hr<12?'morning':hr<18?'afternoon':'evening')+'</h2><p>Where BuilderPro stands right now.</p></div></div>'
+  (el('view')||NOEL).innerHTML='<div class="bhead keep"><div><h2>Good '+(hr<12?'morning':hr<18?'afternoon':'evening')+'</h2><p>Where BuilderPro stands right now.</p></div></div>'
     +'<div class="kpis" id="hk">'+['Paying','Monthly revenue','On trial','Sign-ups this week','Automations sent (7 days)','AI spend this month'].map(function(l){return '<div class="kpi"><div class="l">'+l+'</div><div class="v muted">\u2013</div></div>';}).join('')+'</div>'
-    +'<div class="home-grid"><div class="card"><b>Needs you</b><div class="hl-list" id="hNeed"><div class="muted" style="padding:10px 0">Loading\u2026</div></div></div>'
-    +'<div class="card"><b>Running in the background</b><div class="hl-list" id="hBg"><div class="muted" style="padding:10px 0">Loading\u2026</div></div></div></div>';
+    +'<div class="home-grid"><div class="card"><b>Needs you</b><div class="hl-list" id="hNeed">'+sk(3)+'</div></div>'
+    +'<div class="card"><b>Running in the background</b><div class="hl-list" id="hBg">'+sk(3)+'</div></div></div>';
   countPending(); countErrors();
   var safe=function(p){return p.then(function(x){return x||{};},function(){return {};});};
-  var R=await Promise.all([safe(api({op:'stats'})),safe(call('automations-report',{op:'report'})),safe(api({op:'status'})),safe(call('house',{op:'status'})),safe(call('cc-requests',{op:'list'})),safe(call('health-check',{op:'status'})),safe(call('cc-money',{op:'get'}))]);
+  var R=await Promise.all([safe(api({op:'stats'})),safe(call('automations-report',{op:'report'})),safe(api({op:'status'})),safe(call('house',{op:'status'})),safe(call('cc-requests',{op:'list'})),safe(call('health-check',{op:'status'})),safe(call('cc-money',{op:'get'})),safe(call('security-check',{op:'status'}))]);
   if(TAB!=='home'||!el('hk'))return;
   var st=R[0].data||{}, rep=R[1], ai=R[2], hs=R[3], rq=(R[4].data||[]), hc=R[5].data;
   var bs=st.by_status||{}, week=(rep.runs||[]).reduce(function(t,x){return t+(+x.week||0);},0), sp=ai.spend;
   var kpi=function(l,v,sub){return '<div class="kpi"><div class="l">'+l+'</div><div class="v">'+v+'</div>'+(sub?'<div class="muted" style="font-size:12px">'+sub+'</div>':'')+'</div>';};
-  (el('hk')||NOEL).innerHTML=kpi('Paying',bs.active||0)+kpi('Monthly revenue','$'+(st.mrr_paying||0).toLocaleString())+kpi('On trial',(bs.trial||0)+(bs.checkout||0),bs.checkout?bs.checkout+' without a card yet':'')
+  (el('hk')||NOEL).innerHTML=kpi('Paying',bs.active||0,st.demo?st.demo+' demo account'+(st.demo>1?'s':'')+' not counted':'')+kpi('Monthly revenue','$'+(st.mrr_paying||0).toLocaleString())+kpi('On trial',(bs.trial||0)+(bs.checkout||0),bs.checkout?bs.checkout+' without a card yet':'')
     +kpi('Sign-ups this week',st.signups_7d||0)+kpi('Automations sent (7 days)',week)+kpi('AI spend this month',sp?'$'+(sp.cents/100).toFixed(2):'$0',sp?'limit $'+sp.limit:'');
   var item=function(cls,icon,title,sub,go){return '<'+(go?'button onclick="'+go+'"':'div')+' class="hl-item '+cls+'"><i class="ti '+icon+'"></i><div><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>'+(go?'<i class="ti ti-chevron-right go"></i>':'')+'</'+(go?'button':'div')+'>';};
   var need=[], end=st.trials_ending_3d||[], on=Object.keys((hs&&hs.on)||{}).length;
@@ -539,12 +752,14 @@ async function viewHome(){
   var nBad=R.filter(function(x){return x.ok===false;}).length;
   if(nBad) need.push(item('warn','ti-cloud-off',nBad===R.length?'Couldn\u2019t reach BuilderPro':'Part of this page didn\u2019t load','Tap to try again. If it keeps happening, open Status.',"tab('home')"));
   if(PENDING) need.push(item('warn','ti-checks',PENDING+' AI action'+(PENDING>1?'s':'')+' waiting for your OK','The AI team asked before doing these.',"tab('approvals')"));
-  if(rq.length) need.push(item('','ti-inbox',rq.length+' open request'+(rq.length>1?'s':''),esc(rq.slice(0,2).map(function(x){return x.subject||x.kind;}).join(' \u00b7 ')),"tab('reqs')"));
+  if(rq.length) need.push(item('','ti-inbox',rq.length+' open request'+(rq.length>1?'s':''),esc(rq.slice(0,2).map(function(x){return x.subject||(REQKIND[x.kind]||[x.kind])[0];}).join(' \u00b7 ')),"tab('reqs')"));
   if(end.length) need.push(item('warn','ti-hourglass',end.length+' trial'+(end.length>1?'s':'')+' end in the next 3 days',esc(end.slice(0,3).map(function(x){return x.business;}).join(', ')),"tab('pipeline')"));
   if(bs.past_due) need.push(item('warn','ti-credit-card',bs.past_due+' card payment'+(bs.past_due>1?'s':'')+' failed','Stripe is retrying. Card payment failed can follow up for you.',"tab('pipeline')"));
   if(ERRS) need.push(item('','ti-bug',ERRS+' open app error'+(ERRS>1?'s':''),'From contractors\u2019 and homeowners\u2019 devices.',"tab('errors')"));
   if(hc&&hc.ok===false) need.push(item('warn','ti-heartbeat','The health check found '+(hc.problems||[]).length+' problem'+((hc.problems||[]).length===1?'':'s'),esc(((hc.problems||[])[0]||{}).text||''),"tab('system')"));
   ((R[6]&&R[6].warnings)||[]).filter(function(w){return w.level!=='info';}).slice(0,2).forEach(function(w){need.push(item('warn','ti-report-money','Money: check your prices',esc(w.text),"tab('money')"));});
+  var sec=R[7].data, sBad=sec?(sec.checks||[]).filter(function(x){return x.status==='bad'||x.status==='warn';}):[];
+  if(sBad.length) need.push(item('warn','ti-shield-exclamation',sBad.length+' security check'+(sBad.length>1?'s':'')+' to look at',esc(sBad.slice(0,2).map(function(x){return x.title;}).join(' \u00b7 ')),"tab('security')"));
   if(hs&&hs.ok&&!on) need.push(item('','ti-bolt','BuilderPro\u2019s own automations are all off','Welcome, trial ending, card failed and win-back emails to your customers.',"AUTO.who='own';tab('autos')"));
   (el('hNeed')||NOEL).innerHTML=need.length?need.join(''):item('ok','ti-circle-check','Nothing needs you right now','');
   var last=(rep.cron||[])[0], mins=last?Math.round((Date.now()-Date.parse(last.start_time))/6e4):null;
@@ -553,20 +768,21 @@ async function viewHome(){
     item(on?'ok':'','ti-bolt','BuilderPro\u2019s own automations',on+' of 7 on'+(hs&&hs.mail?' \u00b7 email working':''),"AUTO.who='own';tab('autos')"),
     item(ai.shifts_on===false?'':'ok','ti-sitemap','AI team',(ai.shifts_on===false?'Shifts paused':'Shifts on, only when a team has work')+(sp?' \u00b7 $'+(sp.cents/100).toFixed(2)+' of $'+sp.limit+' this month':''),"tab('team')"),
     item(hc?(hc.ok?'ok':'warn'):'','ti-heartbeat','Morning health check',hc?(hc.ok?'All clear':'Found problems')+(ago(hc.at)?' \u00b7 '+ago(hc.at):''):'No check yet',"tab('system')"),
+    item(sec?(sBad.length?'warn':'ok'):'','ti-shield-lock','Security team',sec?(sBad.length?sBad.length+' to look at':'All locked')+(ago(sec.at)?' \u00b7 checked '+ago(sec.at):''):'No check yet',"tab('security')"),
     item(hs&&hs.number?'ok':'','ti-message','Texting and calls',hs&&hs.number?'Live on '+esc(hs.number):'Waiting on the business number (Twilio)','')
   ];
   (el('hBg')||NOEL).innerHTML=bg.join('');
 }
 
 /* ---------- the task board: what the CEO (or you) assigned, and what came back ---------- */
-var TSTAT={open:['Waiting','#475467'],doing:['Working','#006fff'],done:['Done','#087F61'],blocked:['Blocked','#c0392b'],cancelled:['Cancelled','#98a2b3']};
+var TSTAT={open:['Waiting','var(--mut)'],doing:['Working','var(--pri)'],done:['Done','var(--ok-t)'],blocked:['Blocked','var(--danger)'],cancelled:['Cancelled','var(--mut)']};
 async function viewTasks(){
   (el('view')||NOEL).innerHTML='<div class="bhead"><div><h2>Task board</h2><p>The CEO assigns work here and checks the results. Teams pick up open tasks within minutes, within your monthly AI limit.</p></div></div>'
     +'<div class="card tw" style="display:block;margin-bottom:14px"><b style="display:block;margin-bottom:8px">Give a team a task</b><div style="display:grid;grid-template-columns:180px 1fr 120px;gap:8px">'
     +'<select id="tkTeam">'+RING.map(function(k){return '<option value="'+k+'">'+NAMES[k]+'</option>';}).join('')+'</select><input id="tkTitle" placeholder="What should they do? e.g. Find which trials haven\'t sent an estimate yet">'
     +'<select id="tkPri"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></div>'
     +'<textarea id="tkDet" placeholder="Details (optional)" style="width:100%;margin-top:8px;min-height:54px"></textarea><div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button class="btn pri" onclick="tkAdd()">Add to the board</button><span class="muted" id="tkMsg"></span></div></div>'
-    +'<div id="tkList"><div class="muted">Loading…</div></div>';
+    +'<div id="tkList">'+sk(3)+'</div>';
   tkLoad();
 }
 async function tkLoad(){
@@ -576,7 +792,7 @@ async function tkLoad(){
   box.innerHTML=order.map(function(st){var g=rows.filter(function(x){return x.status===st;}); if(!g.length)return '';
     return '<h3 style="margin:18px 0 8px;font-size:14px">'+TSTAT[st][0]+' <span class="muted" style="font-weight:400">'+g.length+'</span></h3>'+g.slice(0,st==='done'||st==='cancelled'?15:50).map(function(t){
       return '<div class="card tw" style="display:block;margin-bottom:8px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill" style="border-color:'+TSTAT[t.status][1]+';color:'+TSTAT[t.status][1]+'">'+TSTAT[t.status][0]+'</span>'
-        +'<b style="flex:1;min-width:200px">'+esc(t.title)+'</b>'+(t.priority==='high'?'<span class="pill" style="border-color:#c0392b;color:#c0392b">High</span>':'')
+        +'<b style="flex:1;min-width:200px">'+esc(t.title)+'</b>'+(t.priority==='high'?'<span class="pill" style="border-color:var(--danger);color:var(--danger)">High</span>':'')
         +'<span class="muted" style="font-size:12.5px">'+esc(nm(t.assigned_by))+' → <b>'+esc(nm(t.assignee))+'</b> · '+ago(t.created_at)+'</span></div>'
         +(t.detail?'<div class="muted" style="font-size:13px;margin-top:6px;white-space:pre-wrap">'+esc(t.detail)+'</div>':'')
         +(t.result?'<div style="margin-top:8px;padding:10px 12px;background:var(--soft);border-radius:10px;font-size:13.5px">'+md(t.result)+'</div>':'')
@@ -591,7 +807,7 @@ async function tkSet(id,st){await api({op:'task_set',id:id,status:st}); tkLoad()
 async function tkOpen(k,tid){TAB='team';drawTabs();await viewTeam();await openAgent(k);openThread(tid);}
 
 /* ---------- AI team: the org board ---------- */
-/* the CEO in the middle, the seven teams around it (board-in is 1120 x 700) */
+/* the CEO in the middle, the teams around it (board-in is 1120 x 700) */
 var RING=BRANCHES.reduce(function(a,b){return a.concat(b[3]);},[]);
 var TOOLSET={ceo:[['ti-sparkles','Claude','model'],['ti-database','Memory','shared']],
   sales:[['ti-layout-dashboard','BuilderPro','accounts'],['ti-checklist','Owner tasks','calls'],['ti-world-search','Web','search']],
@@ -603,25 +819,28 @@ var TOOLSET={ceo:[['ti-sparkles','Claude','model'],['ti-database','Memory','shar
   research:[['ti-world-search','Web','search'],['ti-database','Memory','findings']],
   finance:[['ti-report-money','Money report','MRR, costs'],['ti-credit-card','Stripe alerts','failed, disputes'],['ti-database','BuilderPro','usage']],
   success:[['ti-layout-dashboard','BuilderPro','accounts, usage'],['ti-checklist','Owner tasks','check-ins'],['ti-users-group','Specialists','ask']]};
+TOOLSET.access=[['ti-shield-check','Security check','every 6 hours'],['ti-history','Audit log','counts']];
+TOOLSET.privacy=[['ti-shield-check','Security check','every 6 hours'],['ti-database','Database','locks']];
+TOOLSET.watch=[['ti-shield-check','Security check','every 6 hours'],['ti-bug','App errors','every device']];
 TOOLSET.ceo=[['ti-sparkles','Claude','model'],['ti-list-check','Task board','assigns'],['ti-database','Memory','shared']];
 var TASKS={};
 var STATUS={}, SHIFTS=true, CONNS=[], SPECS=[], SPECST={}, SPEND=null;
 /* the monthly AI spending limit: what's spent so far, and a button to change it */
 function spendHtml(){ if(!SPEND)return ''; var d=SPEND.cents/100, pct=Math.min(100,Math.round(d/SPEND.limit*100));
   return '<span class="spend'+(SPEND.over?' over':pct>=80?' warn':'')+'" title="What the AI team has cost this month. It stops at the limit until the 1st.">AI spend <b>$'+d.toFixed(2)+'</b> of $'+SPEND.limit+(SPEND.over?' (paused)':'')+' <button type="button" onclick="ccLimit()">Change</button></span>'; }
-async function ccLimit(){ var v=prompt('Monthly limit for the AI team, in dollars. The team stops when it reaches this, until the 1st.',SPEND?SPEND.limit:30); if(v==null)return;
-  var r=await api({op:'cc_limit',usd:Number(v)}); if(!r.ok){alert(r.error||'Could not change it.');return;} SPEND=r.spend; drawBoard(); }
+async function ccLimit(){ var v=await askText('Monthly limit for the AI team, in dollars. The team stops when it reaches this, until the 1st.',SPEND?SPEND.limit:30); if(v==null)return;
+  var r=await api({op:'cc_limit',usd:Number(v)}); if(!r.ok){say(r.error||'Could not change it.');return;} SPEND=r.spend; drawBoard(); }
 /* the Software Team's specialists (agent keys sw_<feature>) live outside NAMES so the board stays six teams */
 function spec(k){return SPECS.filter(function(x){return x.key===k})[0];}
 function nm(k){var x=spec(k);return x?x.name+' specialist':k==='owner'?'You':(NAMES[k]||k);}
 function ic(k){return spec(k)?'ti-tool':ICON[k];}
-function ag(k){var x=spec(k);return x?{c:AG.support.c,d:x.short,h:['Check '+x.name+' for problems across all clients','How does '+x.name+' work, step by step?','What do clients most often get stuck on here?']}:AG[k];}
+function ag(k){var x=spec(k);return x?{d:x.short,h:['Check '+x.name+' for problems across all clients','How does '+x.name+' work, step by step?','What do clients most often get stuck on here?']}:AG[k];}
 function drawSpecs(){var b=el('sps');if(!b)return;var on=SPECS.length&&(AGENT==='support'||!!spec(AGENT));b.hidden=!on;if(!on)return;
   b.innerHTML=[['support','Whole team']].concat(SPECS.map(function(x){return [x.key,x.name];})).map(function(o){var st=SPECST[o[0]];return '<button type="button" class="'+(o[0]===AGENT?'on':'')+'" title="'+esc(o[0]==='support'?'The Software Team routes to the right specialist':(spec(o[0])||{}).short)+'" onclick="openAgent(\''+o[0]+'\')">'+esc(o[1])+(st&&Date.now()-Date.parse(st.updated_at)<5*6e4?' <i class="ti ti-point-filled"></i>':'')+'</button>';}).join('');}
 var CONN_ICON={facebook:'ti-brand-facebook',instagram:'ti-brand-instagram',higgsfield:'ti-movie',zapier:'ti-bolt',stripe:'ti-credit-card',supabase:'ti-server',clickup:'ti-checkbox',github:'ti-brand-github',airtable:'ti-table',linear:'ti-list-check'};
 function ago(t){var m=Math.round((Date.now()-Date.parse(t))/6e4);if(!t||isNaN(m))return '';return m<1?'just now':m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago';}
 async function viewTeam(){
-  (el('view')||NOEL).innerHTML='<div class="bhead"><div><h2>Your AI team</h2><p>Ten teams in four branches under the CEO. Click anyone to talk to them. In the background a team only works when there\u2019s something for it to do.</p></div>'
+  (el('view')||NOEL).innerHTML='<div class="bhead"><div><h2>Your AI team</h2><p>Twelve teams in five branches under the CEO. Click anyone to talk to them. In the background a team only works when there\u2019s something for it to do.</p></div>'
     +'<label class="sw"><input type="checkbox" id="shOn" onchange="SHIFTS=this.checked;api({op:\'shifts\',on:this.checked});drawBoard()"> Round-the-clock shifts</label></div>'
     +'<div class="board"><div class="board-in" id="bd"></div></div>'
     +'<div class="scrim" id="scr" onclick="closeDr()"></div><div class="drawer" id="dr"><div class="hd"><b id="drT"></b><select id="drTh" onchange="openThread(this.value||null)"></select><button class="xbtn" aria-label="Close" onclick="closeDr()"><i class="ti ti-x"></i></button></div>'
@@ -665,7 +884,7 @@ function drawBoard(){
      slow packet; a team that is working gets a flowing link and a ring; two teams talking get
      a link between them (the latest thread of one was started by the other). */
   var W=1120,H=700,cx=560,cy=70,P={ceo:[cx,cy]},svg='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">',nodes='',labels='';
-  var colX=[150,430,710,990], BY=168, NY=[282,414,546];
+  var colX=[112,336,560,784,1008], BY=168, NY=[282,414,546];
   BRANCHES.forEach(function(b,bi){ var x=colX[bi];
     labels+='<div class="brl" style="left:'+(x/W*100)+'%;top:'+(BY/H*100)+'%"><i class="ti '+b[2]+'"></i>'+b[1]+'</div>';
     b[3].forEach(function(k,ni){ P[k]=[x,NY[ni]]; }); });
@@ -681,7 +900,7 @@ function drawBoard(){
     }); });
   ['ceo'].concat(RING).forEach(function(k,i){
     var st=STATUS[k]||{},live=isLive(k),p=P[k];
-    nodes+='<button class="nd'+(k==='ceo'?' lead':'')+(live?' work':'')+((k===AGENT||(k==='support'&&spec(AGENT)))&&el('dr')&&(el('dr')||NOEL).classList.contains('open')?' on':'')+'" style="--dl:'+(k==='ceo'?0:0.1+i*0.05)+'s;left:'+(p[0]/W*100)+'%;top:'+(p[1]/H*100)+'%" onclick="openAgent(\''+k+'\')" aria-label="Open '+NAMES[k]+'"><div class="box">'
+    nodes+='<button class="nd'+(k==='ceo'?' lead':'')+(live?' work':'')+((k===AGENT||(k==='support'&&spec(AGENT)))&&el('dr')&&(el('dr')||NOEL).classList.contains('open')?' on':'')+'" style="--dl:'+(k==='ceo'?0:0.04+i*0.02)+'s;left:'+(p[0]/W*100)+'%;top:'+(p[1]/H*100)+'%" onclick="openAgent(\''+k+'\')" aria-label="Open '+NAMES[k]+'"><div class="box">'
       +(st.pending?'<span class="badge" title="Waiting for your approval">'+st.pending+'</span>':'')+nodeBox(k,live,st)+'</div></button>';
   });
   var nlive=['ceo'].concat(RING).filter(isLive).length, nt=Object.keys(TASKS).reduce(function(s,k){return s+TASKS[k].open+TASKS[k].doing;},0);
@@ -692,7 +911,7 @@ function closeDr(){(el('dr')||NOEL).classList.remove('open');(el('scr')||NOEL).c
 async function openAgent(k){
   AGENT=k; THREAD=null; (el('dr')||NOEL).classList.add('open'); (el('drT')||NOEL).innerHTML='<i class="ti '+ic(k)+'"></i>'+esc(nm(k)); drawSpecs(); if(el('scr'))(el('scr')||NOEL).classList.add('open'); drawBoard();
   (el('drTh')||NOEL).innerHTML='<option value="">New conversation</option>';
-  (el('msgs')||NOEL).innerHTML='<div class="m sys">Loading…</div>';
+  (el('msgs')||NOEL).innerHTML=sk(4);
   var r=await api({op:'threads',agent:k}); if(AGENT!==k)return;
   (el('drTh')||NOEL).innerHTML='<option value="">+ New conversation</option>'+(r.data||[]).map(function(t){return '<option value="'+t.id+'">'+(t.created_by==='shift'?'Shift: ':t.created_by==='ceo'?'From CEO: ':t.created_by==='support'&&spec(k)?'From Software Team: ':'')+esc(t.title)+'</option>'}).join('');
   /* come back to the conversation you had open last time with this team */
@@ -702,7 +921,7 @@ function lastThread(k,id){try{if(arguments.length>1)localStorage.setItem('cc_las
 async function openThread(id){
   THREAD=id; lastThread(AGENT,id); var box=el('msgs'); if(el('drTh'))(el('drTh')||NOEL).value=id||'';
   if(!id){ var A=ag(AGENT); box.innerHTML='<div class="intro">'+esc(A.d)+'. Ask anything, or start with one of these.</div><div class="hint">'+A.h.map(function(x){return '<button onclick="el(\'inp\').value=this.textContent;send()">'+esc(x)+'</button>'}).join('')+'</div>'; return; }
-  box.innerHTML='<div class="m sys">Loading…</div>';
+  box.innerHTML=sk(4);
   var r=await api({op:'thread',id:id}); box.innerHTML='';
   var list=r.data||[];
   list.forEach(function(m){ if(m.role==='user'&&/^Your scheduled shift/.test(m.text||''))m={role:'sys',text:'Scheduled shift'}; addMsg(m); });
@@ -739,71 +958,61 @@ setInterval(function(){ if(TAB==='team'&&el('bd')) api({op:'status'}).then(funct
 
 /* ---------- Approvals ---------- */
 async function viewApprovals(){
-  (el('view')||NOEL).innerHTML='<h2>Approvals</h2><div class="muted" style="margin:-6px 0 12px">Actions your team wants to take that need your OK. Setup and notes run on their own; anything that contacts customers, deletes, or changes accounts waits here.</div><div id="ap" class="appr muted">Loading…</div><h2 style="margin-top:22px;font-size:15px">Recent decisions</h2><div id="apd" class="tw muted"></div>';
+  (el('view')||NOEL).innerHTML='<h2>Approvals</h2><div class="muted" style="margin:-6px 0 12px">Actions your team wants to take that need your OK. Setup and notes run on their own; anything that contacts customers, deletes, or changes accounts waits here.</div><div id="ap" class="appr muted">'+sk(3)+'</div><h2 style="margin-top:22px;font-size:15px">Recent decisions</h2><div id="apd" class="tw muted"></div>';
   var r=await api({op:'approvals'}); var rows=r.data||[];
   var p=rows.filter(function(x){return x.status==='pending'}), d=rows.filter(function(x){return x.status!=='pending'});
-  (el('ap')||NOEL).innerHTML=p.length?p.map(function(x){return '<div class="card"><div style="flex:1;min-width:240px"><span class="pill" style="border-color:'+(AG[x.agent]||{}).c+'">'+esc(nm(x.agent))+'</span> <b>'+esc(x.tool==='ghl'?'GHL '+(x.input||{}).op:x.tool.replace(/_/g,' '))+'</b><div class="muted" style="font-size:12px">'+esc(String(x.created_at).replace('T',' ').slice(0,16))+'</div><div style="margin-top:6px">'+esc(x.summary)+'</div></div>'
+  (el('ap')||NOEL).innerHTML=p.length?p.map(function(x){return '<div class="card"><div style="flex:1;min-width:240px"><span class="pill" style="border-color:var(--line2)">'+esc(nm(x.agent))+'</span> <b>'+esc(String(x.tool).replace(/_/g,' '))+'</b><div class="muted" style="font-size:12px">'+esc(String(x.created_at).replace('T',' ').slice(0,16))+'</div><div style="margin-top:6px">'+esc(x.summary)+'</div></div>'
     +'<div style="display:flex;gap:6px"><button class="btn ok sm" onclick="decide(\''+x.id+'\',\'approve\',this)">Approve</button><button class="btn sm" onclick="decide(\''+x.id+'\',\'reject\',this)">Reject</button></div><pre>'+esc(JSON.stringify(x.input,null,2))+'</pre></div>'}).join(''):'<div class="card muted">Nothing waiting.</div>';
   (el('ap')||NOEL).classList.remove('muted');
   (el('apd')||NOEL).innerHTML=d.length?'<table><thead><tr><th>When</th><th>Team</th><th>Action</th><th>Result</th></tr></thead><tbody>'+d.slice(0,40).map(function(x){return '<tr><td class="muted" style="white-space:nowrap">'+esc(String(x.decided_at||x.created_at).replace('T',' ').slice(0,16))+'</td><td>'+esc(nm(x.agent))+'</td><td>'+esc(x.summary).slice(0,160)+'</td><td>'+(x.status==='approved'?'<span style="color:var(--ok-t)">Done</span>':x.status==='failed'?'<span style="color:var(--danger)" title="'+esc(JSON.stringify(x.result).slice(0,300))+'">Failed</span>':'<span class="muted">Rejected</span>')+'</td></tr>'}).join('')+'</tbody></table>':'<span class="muted">None yet.</span>';
 }
 async function decide(id,op,b){
-  var note=''; if(op==='reject'){note=prompt('Tell the team why (optional):')||'';}
+  var note=''; if(op==='reject'){note=await askText('Reject this? Tell the team why, if you like.','',{ok:'Reject'}); if(note==null)return;}
   b.disabled=true; var r=await api({op:op,id:id,note:note});
-  if(r.ok===false)alert(r.error||'Failed'); else if(r.status==='failed')alert('It ran but failed: '+JSON.stringify(r.result).slice(0,300));
+  if(r.ok===false)say(r.error||'Failed'); else if(r.status==='failed')say('It ran but failed: '+JSON.stringify(r.result).slice(0,300));
   countPending(); viewApprovals();
 }
 
-/* ---------- Accounts ---------- */
+/* ---------- Accounts: real customers first; demos and our own are listed apart and never counted as money ---------- */
+var ACF='customer', ACR=null;
+var PLAN_N={free:'Free',foundation:'Solo',os:'Crew',enterprise:'Unlimited'};
+function kindTag(x){ return x&&x.kind==='demo'?'<span class="kd">Demo</span>':x&&x.kind==='ours'?'<span class="kd">Our own</span>':''; }
 async function viewAccounts(){
-  (el('view')||NOEL).innerHTML='<h2>Accounts</h2><div class="kpis" id="kp"></div>'
-    +'<details class="card newacct" style="margin-bottom:14px"><summary><b>+ New account</b></summary><div class="muted" style="font-size:12px;margin-bottom:8px">Makes their BuilderPro login (they get an email to set a password), their settings and Lisa. Add their services and prices on their AI page after.</div>'
+  (el('view')||NOEL).innerHTML='<h2>Accounts</h2><div class="kpis" id="kp">'+['Customers','On trial','Paying','Monthly revenue','Sign-ups, 7 days','Trials ending soon'].map(function(l){return '<div class="kpi"><div class="l">'+l+'</div><div class="v">'+sk(1)+'</div></div>';}).join('')+'</div>'
+    +'<div class="ef" id="acf" style="margin:0 0 12px"></div>'
+    +'<div class="card tw" id="al" style="margin-bottom:14px">'+sk(5)+'</div>'
+    +'<details class="card newacct" style="margin-bottom:14px"><summary><b>+ New account</b></summary><div class="muted" style="font-size:12.5px;margin-bottom:8px">Makes their BuilderPro login (they get an email to set a password), their settings and Lisa. Add their services and prices on their AI page after.</div>'
     +'<div class="grid2"><input id="naName" placeholder="Owner name"><input id="naBiz" placeholder="Business name"><input id="naEmail" type="email" placeholder="Email"><input id="naPhone" placeholder="Phone"><input id="naTrade" placeholder="Trade (roofing, HVAC…)"><button class="btn pri" onclick="newAcct(this)">Create account</button></div><div id="naOut" style="margin-top:8px;font-size:13px"></div></details>'
-    +'<div class="card tw" id="al" style="margin-bottom:14px">Loading…</div>'
-    +'<div class="card" id="useC">Loading call minutes…</div>';
+    +'<div class="card tw" id="useC">'+sk(3)+'</div>';
   viewUsage();
-  var s=await api({op:'stats'}); var st=s.data||{};
-  (el('kp')||NOEL).innerHTML=[['Accounts',st.total||0],['On trial',(st.by_status||{}).trial||0],['Paying',(st.by_status||{}).active||0],['MRR','$'+(st.mrr_paying||0)],['Sign-ups 7d',st.signups_7d||0],['Trials ending ≤3d',(st.trials_ending_3d||[]).length]].map(function(k){return '<div class="card kpi"><div class="l">'+k[0]+'</div><div class="v">'+k[1]+'</div></div>'}).join('');
-  if(s.ok===false) (el('kp')||NOEL).querySelectorAll('.v').forEach(function(x){x.textContent='\u2013';});
-  var r=await api({op:'accounts'}); var rows=r.data||[];
+  var R=await Promise.all([api({op:'stats'}),api({op:'accounts'})]), s=R[0], r=R[1], st=s.data||{}; if(TAB!=='accounts'||!el('kp'))return;
+  var bad=s.ok===false, by=st.by_status||{};
+  (el('kp')||NOEL).innerHTML=[['Customers',st.total||0],['On trial',by.trial||0],['Paying',by.active||0],['Monthly revenue','$'+(st.mrr_paying||0).toLocaleString()],['Sign-ups, 7 days',st.signups_7d||0],['Trials ending soon',(st.trials_ending_3d||[]).length]].map(function(k){return '<div class="kpi"><div class="l">'+k[0]+'</div><div class="v">'+(bad?'\u2013':k[1])+'</div></div>'}).join('');
   if(r.ok===false){ (el('al')||NOEL).innerHTML='<span class="muted">Could not load the accounts'+(r.error?' ('+esc(r.error)+')':'')+'.</span> <button class="btn sm" onclick="viewAccounts()">Try again</button>'; return; }
-  (el('al')||NOEL).innerHTML=rows.length?'<table><thead><tr><th>Business</th><th>Contact</th><th>Plan</th><th>Trade</th><th>Status</th><th>Setup</th><th>HighLevel key</th><th>Joined</th></tr></thead><tbody>'+rows.map(function(x){
-    var left=Math.ceil((Date.parse(x.trial_ends_at)-Date.now())/864e5);
-    return '<tr class="ac-row" title="Open their page" onclick="if(!event.target.closest(\'button,a,input\'))acctOpen(\''+esc(x.user_id)+'\')"><td><b>'+esc(x.business)+'</b></td><td>'+esc(x.full_name)+'<div class="muted" style="font-size:12px">'+esc(x.email)+(x.phone?' · '+esc(x.phone):'')+'</div></td><td>'+esc(({free:'Free',foundation:'Solo',os:'Crew',enterprise:'Unlimited'})[x.plan]||x.plan||'-')+(x.price_monthly?'<div class="muted" style="font-size:12px">$'+x.price_monthly+'/mo</div>':'')+'</td><td>'+esc(x.trade||'-')+'</td>'
-      +'<td>'+esc(x.status)+(x.status==='trial'?'<div class="muted" style="font-size:12px">'+(left>0?left+' days left':'ended')+'</div>':'')+'</td>'
-      +'<td title="'+esc((x.setup_log||[]).join('\n'))+'">'+({ready:'<span class="st ok"><i class="ti ti-circle-check"></i>Set up</span>',onboarded:'<span class="st ok"><i class="ti ti-circle-check"></i>Set up by AI</span>',onboarding:'<span class="st warn"><i class="ti ti-loader-2"></i>Builder working</span>',failed:'<span class="st bad"><i class="ti ti-alert-triangle"></i>Failed, sent to Support</span>'+setupWhy(x)+' <button class="btn" style="padding:2px 8px;font-size:12px" onclick="retrySetup(\''+esc(x.user_id)+'\',this)">Retry setup</button>',built:'<span class="st ok"><i class="ti ti-check"></i>GHL built</span>'}[x.onboard_state]||(x.ghl_location_id?'<span class="st ok"><i class="ti ti-check"></i>GHL built</span>':x.onboard_state==='done'?'<span class="st ok"><i class="ti ti-check"></i>Set up</span>':'<span class="st off">Building</span>'))+'</td>'
-      +'<td>'+(x.ghl_key?'<span class="st ok"><i class="ti ti-key"></i>Saved</span> <button class="btn" style="padding:2px 8px;font-size:12px" onclick="ghlKey(\''+esc(x.user_id)+'\',\''+esc(x.ghl_location_id||'')+'\',\''+esc(x.business)+'\')">Replace</button>':'<button class="btn" style="padding:4px 10px;font-size:12px" onclick="ghlKey(\''+esc(x.user_id)+'\',\''+esc(x.ghl_location_id||'')+'\',\''+esc(x.business)+'\')"><i class="ti ti-key"></i> Add key</button>')+'</td>'
-      +'<td class="muted">'+esc(String(x.created_at).slice(0,10))+'</td></tr>'}).join('')+'</tbody></table>':'<span class="muted">No accounts yet. They appear here when contractors start a free trial on the website.</span>';
+  ACR=r.data||[]; acDraw();
+}
+function acDraw(){
+  var all=ACR||[], isC=function(x){return !x.kind||x.kind==='customer';}, nC=all.filter(isC).length;
+  (el('acf')||NOEL).innerHTML='<span class="seg">'+[['customer','Customers',nC],['other','Demos and our own',all.length-nC]].map(function(o){return '<button class="'+(ACF===o[0]?'on':'')+'" onclick="ACF=\''+o[0]+'\';acDraw()">'+o[1]+' '+o[2]+'</button>';}).join('')+'</span>'
+    +(ACF==='other'?'<span class="muted" style="font-size:13px">Never counted in money, sign-ups or our emails.</span>':'');
+  var rows=all.filter(function(x){return ACF==='customer'?isC(x):!isC(x);});
+  var ST={trial:'Trial',active:'Paying',checkout:'Hasn\u2019t added a card',past_due:'Card failed',cancelled:'Cancelled',free:'Free'};
+  var SET={ready:['ok','Set up'],onboarded:['ok','Set up'],built:['ok','Set up'],done:['ok','Set up'],onboarding:['warn','Setting up'],failed:['bad','Needs a look']};
+  (el('al')||NOEL).innerHTML=rows.length?'<table><thead><tr><th>Business</th><th>Contact</th><th>Plan</th><th>Trade</th><th>Status</th><th>Setup</th><th>Joined</th></tr></thead><tbody>'+rows.map(function(x){
+    var left=Math.ceil((Date.parse(x.trial_ends_at)-Date.now())/864e5), se=SET[x.onboard_state]||['off','Not finished'];
+    return '<tr class="ac-row" title="Open their page" tabindex="0" onkeydown="if(event.key===\'Enter\')this.click()" onclick="acctOpen(\''+esc(x.user_id)+'\')"><td><b>'+esc(x.business||x.full_name||x.email)+'</b>'+kindTag(x)+'</td><td>'+esc(x.full_name)+'<div class="muted" style="font-size:12.5px">'+esc(x.email)+(x.phone?' · '+esc(x.phone):'')+'</div></td>'
+      +'<td>'+esc(PLAN_N[x.plan]||x.plan||'-')+(x.price_monthly?'<div class="muted" style="font-size:12.5px">$'+x.price_monthly+'/mo</div>':'')+'</td><td>'+esc(x.trade||'-')+'</td>'
+      +'<td>'+esc(ST[x.status]||x.status)+(x.status==='trial'&&!isNaN(left)?'<div class="muted" style="font-size:12.5px">'+(left>0?left+' days left':'ended')+'</div>':'')+'</td>'
+      +'<td><span class="st '+se[0]+'">'+se[1]+'</span></td>'
+      +'<td class="muted" style="white-space:nowrap">'+cuDate(x.created_at)+'</td></tr>'}).join('')+'</tbody></table>'
+    :'<div class="empty">'+(ACF==='customer'?'No customers yet. They show up here when a contractor starts a free trial on the website.':'None.')+'</div>';
 }
 /* Requests that need a person, on their own page */
-function viewReqsPage(){ (el('view')||NOEL).innerHTML='<h2>Requests</h2><p class="muted" style="margin:-8px 0 14px;font-size:13px">Homeowner quote requests, cancellations, website add-ons, phone numbers, walkthroughs and tasks the AI team left for you.</p><div class="card" id="reqC">Loading requests…</div>'; viewReqs(); }
-/* System: the morning health check, backups, and the paused HighLevel tools */
-function viewSystem(){
-  (el('view')||NOEL).innerHTML='<h2>Health</h2><div class="card" id="hcC" style="margin-bottom:14px">Loading system health…</div>'
-    +'<details class="card"><summary style="cursor:pointer"><b>HighLevel (paused)</b> <span class="muted" style="font-size:12.5px">BuilderPro no longer needs it for sign-ups, texts or automations</span></summary>'
-    +'<div id="backC" style="margin-top:12px"></div><div id="poolC" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">Loading…</div></details>';
-  viewHealth(); viewBack(); viewPool();
-}
-/* The ready pool: sub-accounts made ahead of time while the agency is on Agency Pro
-   (HighLevel only lets the API create them on that plan). Sign-ups take one when
-   HighLevel won't make a new one. */
-async function viewPool(){
-  var r=await api({op:'pool'}); var rows=r.data||[], cfg=r.cfg||{};
-  var PL={foundation:'Foundation',os:'BuilderPro OS',enterprise:'Enterprise'};
-  var free=function(k){return rows.filter(function(x){return x.plan===k&&!x.taken_by}).length};
-  var low=['foundation','os','enterprise'].some(function(k){return free(k)<2});
-  (el('poolC')||NOEL).innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><b>Ready pool</b>'
-    +'<button class="btn" style="padding:4px 10px;font-size:12px" onclick="fillPool(this)"><i class="ti ti-plus"></i> Fill pool</button></div>'
-    +'<div class="muted" style="font-size:12px;margin:4px 0 10px">Ready HighLevel sub-accounts for new sign-ups. Filling only works while your agency is on Agency Pro.</div>'
-    +'<div class="kpis" style="margin:0">'+['foundation','os','enterprise'].map(function(k){return '<div class="card kpi"><div class="l">'+PL[k]+'</div><div class="v">'+free(k)+'</div></div>'}).join('')+'</div>'
-    +(low&&rows.length?'<div style="margin-top:8px;font-size:13px;color:var(--danger)">Running low: refill on an Agency Pro day, or make sub-accounts by hand and use Add key.</div>':'')
-    +(cfg.pool_fill?'<div class="muted" style="margin-top:8px;font-size:12px">Still to make: '+esc(cfg.pool_fill)+' (a few every 5 minutes)</div>':'')
-    +(cfg.pool_log?'<details style="margin-top:8px"><summary class="muted" style="font-size:12px">Pool log</summary><pre style="white-space:pre-wrap;font-size:12px">'+esc(cfg.pool_log)+'</pre></details>':'')
-    +'<details style="margin-top:6px"><summary class="muted" style="font-size:12px">Your own customers in HighLevel</summary><div style="font-size:12px;margin-top:6px">House sub-account: <b>'+esc(cfg.house_location_id||'not set')+'</b>. Trials, payments and cancellations add the bp-* tags there.</div>'
-    +(cfg.house_log?'<pre style="white-space:pre-wrap;font-size:12px">'+esc(cfg.house_log)+'</pre>':'')+'</details>';
-}
+function viewReqsPage(){ (el('view')||NOEL).innerHTML='<h2>Requests</h2><p class="muted" style="margin:-8px 0 14px;font-size:13px">Homeowner quote requests, cancellations, website add-ons, phone numbers, walkthroughs and tasks the AI team left for you.</p><div class="card" id="reqC">'+sk(3)+'</div>'; viewReqs(); }
+/* System: the morning health check */
+function viewSystem(){ (el('view')||NOEL).innerHTML='<h2>Health</h2><div class="card" id="hcC">'+sk(5)+'</div>'; viewHealth(); }
 /* System health: the daily check (function health-check, every morning) of functions,
-   scheduled jobs, the HighLevel watcher, client setups, billing and secrets. */
+   scheduled jobs, client setups, billing and secrets. */
 function hcDraw(d,week,err){
   if(d&&(Array.isArray(d)||typeof d!=='object'))d=null;
   var when=d&&d.at?String(d.at).slice(0,16).replace('T',' ')+' UTC':'';
@@ -813,12 +1022,12 @@ function hcDraw(d,week,err){
     +'<span style="display:flex;gap:8px;align-items:center">'+(d?(d.ok?'<span class="st ok"><i class="ti ti-circle-check"></i>All working</span>':'<span class="st bad"><i class="ti ti-alert-triangle"></i>'+p.length+' problem'+(p.length>1?'s':'')+'</span>'):'')
     +'<button class="btn" style="padding:4px 10px;font-size:12px" onclick="hcRun(this)"><i class="ti ti-refresh"></i> Check now</button></span></div>'
     +'<div class="muted" style="font-size:12px;margin:4px 0 6px">'+(err?esc(err):d?'Checked '+esc(when)+'. Runs by itself every morning; nothing it checks costs money.':'No check yet. The first one runs tomorrow morning, or press Check now.')+'</div>'
-    +(week&&week.length?'<div style="display:flex;gap:4px;margin-bottom:6px" title="The last 7 days, newest first">'+week.slice(0,14).map(function(w){return '<span title="'+esc(String(w.at).slice(0,16).replace('T',' '))+'" style="width:10px;height:10px;border-radius:3px;background:'+(w.ok?'var(--ok,#16C79A)':'var(--danger)')+'"></span>'}).join('')+'</div>':'')
+    +(week&&week.length?'<div style="display:flex;gap:4px;margin-bottom:6px" title="The last 7 days, newest first">'+week.slice(0,14).map(function(w){return '<span title="'+esc(String(w.at).slice(0,16).replace('T',' '))+'" style="width:10px;height:10px;border-radius:3px;background:'+(w.ok?'var(--ok,var(--mint))':'var(--danger)')+'"></span>'}).join('')+'</div>':'')
     +p.map(function(x){return row(x,true)}).join('')
     +(n.length?'<details style="margin-top:4px"'+(p.length?'':' open')+'><summary class="muted" style="font-size:12px">'+n.length+' note'+(n.length>1?'s':'')+' (not errors)</summary>'+n.map(function(x){return row(x,false)}).join('')+'</details>':'');
 }
 async function viewHealth(){var r=await call('health-check',{op:'status'});hcDraw(r&&r.data,r&&r.week,r&&r.ok===false?(r.error||'Could not load the health check.'):'');}
-async function hcRun(b){b.disabled=true;b.innerHTML='<i class="ti ti-loader-2"></i> Checking…';var r=await call('health-check',{op:'run'});if(!r||r.ok===false){b.disabled=false;b.textContent='Check now';alert((r&&r.error)||'Failed');return}var s=await call('health-check',{op:'status'});hcDraw(r.data,s&&s.week,'');}
+async function hcRun(b){b.disabled=true;b.innerHTML='<i class="ti ti-loader-2"></i> Checking…';var r=await call('health-check',{op:'run'});if(!r||r.ok===false){b.disabled=false;b.textContent='Check now';say((r&&r.error)||'Failed');return}var s=await call('health-check',{op:'status'});hcDraw(r.data,s&&s.week,'');}
 /* Client requests that need a person: cancellations (already done in Stripe), website
    add-ons to build, phone numbers, failed setups. Enterprise first (priority support). */
 var REQKIND={walkthrough:['Wants a walkthrough','ti-calendar-event'],cancel:['Cancelled','ti-door-exit'],cancel_undone:['Kept their plan','ti-arrow-back-up'],website_addon:['Build a website','ti-world'],phone:['Phone number','ti-phone'],setup_failed:['Setup failed','ti-alert-triangle'],billing:['Billing','ti-receipt'],'account-delete':['Delete account','ti-trash'],listing_report:['Find a Pro report','ti-flag'],quote_request:['Homeowner wants quotes','ti-home-search']};
@@ -835,86 +1044,18 @@ async function viewReqs(){
           :'<button class="btn" style="padding:4px 10px;font-size:12px;flex:0 0 auto" onclick="reqDone(\''+esc(x.id)+'\',this)">Done</button>')+'</div>'}).join('')+'</div>'
       :'<div class="muted" style="font-size:13px;margin-top:6px">Nothing waiting on you.</div>');
 }
-async function reqListing(id,act,b){if(!confirm(act==='restore'?'Keep this listing in Find a Pro and close its reports?':'Hide this listing from Find a Pro?'))return;b.disabled=true;var r=await call('cc-requests',{op:'listing',id:id,action:act});if(!r||r.ok===false){b.disabled=false;alert((r&&r.error)||'Failed');return}viewReqs();}
-async function reqDone(id,b){b.disabled=true;var r=await call('cc-requests',{op:'done',id:id});if(!r||r.ok===false){b.disabled=false;alert((r&&r.error)||'Failed');return}viewReqs();}
-/* Things that need HighLevel itself, saved for when the agency is unfrozen.
-   Ticks are kept in this browser only. */
-var BACK=[['wallet','Wallet: turn on auto-recharge with a monthly cap (Agency Settings → Billing → Wallet), so phone costs can never run past an amount you pick.'],
-  ['limits','Check whether HighLevel offers per-sub-account limits for texts and call minutes, and set them if it does.'],
-  ['voice','Add the Voice AI call-log permission (voice-ai-dashboard.readonly) to the BuilderPro Connect app, so Lisa\'s minutes can be counted. The Call minutes card shows whether it\'s needed.'],
-  ['lisa','Check AZ Test → Settings → Custom Values: ridge_assistant_name says Lisa (the watcher fills it within 10 minutes of unfreezing).'],
-  ['phone','Test texts and calls with a real phone: missed-call text-back (S1–S5) and the estimate follow-up.'],
-  ['review','Add the review_link custom value (your Google review link) in BuilderPro OS.'],
-  ['demo','Give the Demo Account key the custom-fields permission (2 demo events failed).']];
-function viewBack(){
-  var done={}; try{done=JSON.parse(localStorage.getItem('bpBack')||'{}')}catch(e){}
-  var left=BACK.filter(function(x){return !done[x[0]]}).length;
-  (el('backC')||NOEL).innerHTML='<details'+(left?' open':'')+'><summary><b>When HighLevel is back</b> <span class="muted" style="font-size:12px">'+(left?left+' to do':'all done')+'</span></summary>'
-    +'<div class="muted" style="font-size:12px;margin:6px 0 8px">HighLevel is frozen, so these wait. Tick them off as they\'re done.</div>'
-    +BACK.map(function(x){return '<label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6px 0"><input type="checkbox" style="width:auto;flex:0 0 auto;margin:2px 0 0" '+(done[x[0]]?'checked ':'')+'onchange="backTick(\''+x[0]+'\',this.checked)"><span'+(done[x[0]]?' style="text-decoration:line-through;opacity:.6"':'')+'>'+esc(x[1])+'</span></label>'}).join('')+'</details>';
-}
-function backTick(k,on){var d={};try{d=JSON.parse(localStorage.getItem('bpBack')||'{}')}catch(e){} if(on)d[k]=1;else delete d[k]; try{localStorage.setItem('bpBack',JSON.stringify(d))}catch(e){} viewBack();}
-/* Lisa's call minutes per account this month (usage-sync, hourly), and the switch that
-   puts minutes over the plan on the client's next Stripe invoice at $0.25 each */
+async function reqListing(id,act,b){if(!await ask(act==='restore'?'Keep this listing in Find a Pro and close its reports?':'Hide this listing from Find a Pro?'))return;b.disabled=true;var r=await call('cc-requests',{op:'listing',id:id,action:act});if(!r||r.ok===false){b.disabled=false;say((r&&r.error)||'Failed');return}viewReqs();}
+async function reqDone(id,b){b.disabled=true;var r=await call('cc-requests',{op:'done',id:id});if(!r||r.ok===false){b.disabled=false;say((r&&r.error)||'Failed');return}viewReqs();}
+/* Lisa's call minutes per account this month (usage-sync counts them every hour) */
 async function viewUsage(){
   var r=await call('usage-sync',{op:'usage'}); var rows=(r&&r.data)||[];
   var a=await api({op:'accounts'}); var acc={}; (a.data||[]).forEach(function(x){acc[x.user_id]=x});
-  (el('useC')||NOEL).innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><b>Lisa call minutes this month</b>'
-    +'<label style="font-size:13px;display:flex;gap:6px;align-items:center"><input type="checkbox" style="width:auto;flex:0 0 auto;margin:0" '+(r&&r.bill_extra?'checked ':'')+'onchange="billExtra(this)"> Bill extra minutes ($0.25 each, on their next invoice)</label></div>'
-    +'<div class="muted" style="font-size:12px;margin:4px 0 10px">Counted every hour from HighLevel. Off means nobody is charged for going over; they still see the meter on their Plan page.</div>'
-    +(rows.length?'<table><thead><tr><th>Business</th><th>Used</th><th>Plan</th><th>Note</th></tr></thead><tbody>'+rows.map(function(u){var x=acc[u.user_id]||{}, over=Number(u.minutes)>=Number(u.included);
-      return '<tr><td>'+esc(x.business||u.user_id)+'</td><td'+(over?' style="color:var(--danger);font-weight:600"':'')+'>'+u.minutes+' min ('+u.calls+' calls)</td><td>'+u.included+'</td><td class="muted" style="font-size:12px">'+esc(u.last_error||u.source||'')+'</td></tr>'}).join('')+'</tbody></table>'
-      :'<span class="muted" style="font-size:13px">Nothing counted yet. It starts once HighLevel is unfrozen.</span>')
-    +(r&&r.log?'<details style="margin-top:8px"><summary class="muted" style="font-size:12px">Last count</summary><pre style="white-space:pre-wrap;font-size:12px">'+esc(r.log)+'</pre></details>':'');
-}
-async function billExtra(cb){
-  if(cb.checked&&!confirm('Turn on billing for extra minutes? At the start of each month, last month\'s minutes over a client\'s plan go on their next Stripe invoice at $0.25 each.')){cb.checked=false;return}
-  var r=await call('usage-sync',{op:'bill_extra',on:cb.checked}); if(!r||r.ok===false){alert((r&&r.error)||'Failed');cb.checked=!cb.checked}
-}
-async function fillPool(b){
-  var n=prompt('How many of each plan? (Foundation, OS, Enterprise)','5,5,5'); if(n==null)return;
-  var p=String(n).split(',').map(function(x){return Math.max(0,Math.min(25,parseInt(x,10)||0))});
-  b.disabled=true; var r=await api({op:'pool_fill',foundation:p[0]||0,os:p[1]||0,enterprise:p[2]||0}); b.disabled=false;
-  if(r.ok===false){alert(r.error||'Failed');return}
-  viewPool();
-}
-async function retrySetup(uid,b){
-  b.disabled=true; var r=await api({op:'onboard_retry',user_id:uid});
-  if(r.ok===false){b.disabled=false;alert(r.error||'Failed');return}
-  b.textContent='Retrying in a few minutes';
-}
-/* a client's HighLevel key: made inside their sub-account under Settings > Private Integrations.
-   The server checks it with HighLevel before saving; the key never comes back to this page. */
-/* Add key: one small form with both boxes (a sub-account made by hand in HighLevel) */
-function ghlKey(uid,loc,biz){
-  var old=el('gkM'); if(old) old.remove();
-  var m=document.createElement('div'); m.id='gkM';
-  m.style.cssText='position:fixed;inset:0;z-index:999;background:rgba(0,21,48,.45);display:flex;align-items:center;justify-content:center;padding:16px';
-  m.innerHTML='<div class="card" style="width:min(520px,100%);max-height:90vh;overflow:auto;padding:22px">'
-    +'<h3 style="margin:0 0 4px">HighLevel for '+esc(biz)+'</h3>'
-    +'<div class="muted" style="font-size:13px;margin-bottom:14px">Make the sub-account in HighLevel first (with the plan’s snapshot), then paste these two from inside it.</div>'
-    +'<label style="display:block;font-weight:600;font-size:13px;margin-bottom:4px">1. Location ID</label>'
-    +'<input id="gkLoc" value="'+esc(loc||'')+'" placeholder="Settings → Business Profile → Location ID" style="width:100%;margin-bottom:4px">'
-    +'<div class="muted" style="font-size:12px;margin-bottom:12px">In the sub-account: Settings → Business Profile.</div>'
-    +'<label style="display:block;font-weight:600;font-size:13px;margin-bottom:4px">2. Private Integration key</label>'
-    +'<input id="gkTok" type="password" placeholder="pit-…" autocomplete="off" style="width:100%;margin-bottom:4px">'
-    +'<div class="muted" style="font-size:12px;margin-bottom:12px">In the sub-account: Settings → Private Integrations → Create new integration. Scopes: contacts, contacts/tags, conversations/message, invoices, invoices/estimate, opportunities, calendars/events, locations/customFields, locations/customValues, users (read).</div>'
-    +'<div id="gkOut" style="font-size:13px;min-height:1em;margin-bottom:10px"></div>'
-    +'<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="gkNo">Cancel</button><button class="btn pri" id="gkGo">Save and set up</button></div></div>';
-  document.body.appendChild(m);
-  var close=function(){m.remove();};
-  m.onclick=function(e){if(e.target===m)close();}; (el('gkNo')||NOEL).onclick=close;
-  (loc?el('gkTok'):el('gkLoc')).focus();
-  (el('gkGo')||NOEL).onclick=async function(){
-    var l=(el('gkLoc')||NOEL).value.trim(), t=(el('gkTok')||NOEL).value.trim(), out=el('gkOut'), b=el('gkGo');
-    if(!l||!t){out.innerHTML='<span style="color:var(--danger)">Fill in both boxes.</span>';return;}
-    b.disabled=true;b.textContent='Checking with HighLevel…';out.textContent='';
-    var r=await api({op:'ghl_key_set',user_id:uid,location:l,token:t});
-    b.disabled=false;b.textContent='Save and set up';
-    if(!r.ok){out.innerHTML='<span style="color:var(--danger)">'+esc(r.error||'Could not save the key.')+'</span>';return;}
-    out.innerHTML='<span style="color:var(--ok-t)">Saved. BuilderPro now reaches '+esc(r.name||biz)+'’s HighLevel.</span>'+((r.steps||[]).length?'<div class="muted" style="margin-top:6px">Set up: '+esc(r.steps.join(' · '))+'. The Builder team finishes the rest within a few minutes.</div>':'');
-    b.textContent='Done';b.onclick=function(){close();viewAccounts();};
-  };
+  (el('useC')||NOEL).innerHTML='<b>Lisa call minutes this month</b>'
+    +'<div class="muted" style="font-size:12.5px;margin:4px 0 10px">Counted every hour. When a plan\u2019s minutes run out, calls ring through to the contractor until the 1st, so nobody is charged extra.</div>'
+    +(r&&r.ok===false?'<span class="muted" style="font-size:13px">'+esc(r.error||'Could not load the minutes.')+'</span>'
+      :rows.length?'<table><thead><tr><th>Business</th><th>Used</th><th>Plan includes</th></tr></thead><tbody>'+rows.map(function(u){var x=acc[u.user_id]||{}, over=Number(u.minutes)>=Number(u.included);
+      return '<tr><td>'+esc(x.business||'Account')+kindTag(x)+'</td><td>'+u.minutes+' min ('+(u.calls||0)+' calls)'+(over?' <span class="cu-tag warn">Used up</span>':'')+'</td><td>'+u.included+' min</td></tr>'}).join('')+'</tbody></table>'
+      :'<span class="muted" style="font-size:13px">No calls yet this month.</span>');
 }
 async function newAcct(b){
   var v={op:'account_create',name:(el('naName')||NOEL).value.trim(),business:(el('naBiz')||NOEL).value.trim(),email:(el('naEmail')||NOEL).value.trim(),phone:(el('naPhone')||NOEL).value.trim(),trade:(el('naTrade')||NOEL).value.trim()};
@@ -928,15 +1069,11 @@ async function newAcct(b){
   if(!r.error)setTimeout(viewAccounts,2500);
 }
 
-/* the last setup error, in plain words, under "Failed" */
-function setupWhy(x){var e=String((x.setup_log||[]).filter(function(l){return /^Error/.test(l)}).slice(-1)[0]||'');if(!e)return '';
-  var t=/does not have access to this feature/i.test(e)?'HighLevel plan doesn\u2019t allow creating sub-accounts by API. Make it by hand and Add key.':/not set/i.test(e)?'HighLevel keys missing in Supabase.':e.replace(/^Error:\s*/,'').slice(0,90);
-  return '<div class="muted" style="font-size:12px;margin-top:3px;max-width:240px;white-space:normal">'+esc(t)+'</div>';}
 /* ---------- Money (cc-money): profit after every cost, plan margins, price checks, the before-launch list ---------- */
 var MONEY=null;
 function usd(n){n=Number(n)||0;return (n<0?'-$':'$')+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:Math.abs(n)<1&&n%0.01?3:2});}
 async function viewMoney(){
-  (el('view')||NOEL).innerHTML='<h2>Money</h2><p class="muted" style="margin:-8px 0 14px;font-size:13px">This month after every cost: per-use (calls, texts, numbers, Stripe, AI) and fixed (servers, accounts, fees). The prices below drive every number here, so when Twilio or Anthropic change theirs, change them here.</p><div id="mnC"><div class="card">Loading…</div></div>';
+  (el('view')||NOEL).innerHTML='<h2>Money</h2><p class="muted" style="margin:-8px 0 14px;font-size:13px">This month after every cost: per-use (calls, texts, numbers, Stripe, AI) and fixed (servers, accounts, fees). The prices below drive every number here, so when Twilio or Anthropic change theirs, change them here.</p><div id="mnC"><div class="card">'+sk(3)+'</div></div>';
   var r=await call('cc-money',{op:'get'}); if(TAB!=='money')return;
   if(!r||r.ok===false){(el('mnC')||NOEL).innerHTML='<div class="card">Could not load: '+esc((r&&r.error)||'')+'</div>';return}
   if(!r.revenue||!r.unit||!r.usage){(el('mnC')||NOEL).innerHTML='<div class="card">Could not load the numbers. Try again in a moment.</div>';return}
@@ -984,14 +1121,14 @@ function moneyFixedDraw(){
     +'<button class="btn sm" title="Remove" aria-label="Remove" onclick="MONEY.fixed.splice('+i+',1);moneyFixedDraw()"><i class="ti ti-x"></i></button></div>';}).join('')||'<span class="muted" style="font-size:13px">None yet.</span>';
 }
 function moneyFixedAdd(){MONEY.fixed.push({name:'',usd:0,every:'month'});moneyFixedDraw();}
-async function moneySaveFixed(b){b.disabled=true;var r=await call('cc-money',{op:'save',fixed:MONEY.fixed});b.disabled=false;if(!r||r.ok===false){alert((r&&r.error)||'Failed');return}viewMoney();}
+async function moneySaveFixed(b){b.disabled=true;var r=await call('cc-money',{op:'save',fixed:MONEY.fixed});b.disabled=false;if(!r||r.ok===false){say((r&&r.error)||'Failed');return}viewMoney();}
 async function moneySaveUnit(b){var u={};['call_min','text','number_month','a2p_once','ai_msg','stripe_pct','stripe_fixed','tax_pct'].forEach(function(k){var i=el('mu-'+k);if(i)u[k]=+i.value;});
-  b.disabled=true;var r=await call('cc-money',{op:'save',unit:u});b.disabled=false;if(!r||r.ok===false){alert((r&&r.error)||'Failed');return}viewMoney();}
-async function moneyCheck(k,cb){var o={};o[k]=cb.checked;var r=await call('cc-money',{op:'save',checklist:o});if(!r||r.ok===false){cb.checked=!cb.checked;alert((r&&r.error)||'Failed');return}viewMoney();}
+  b.disabled=true;var r=await call('cc-money',{op:'save',unit:u});b.disabled=false;if(!r||r.ok===false){say((r&&r.error)||'Failed');return}viewMoney();}
+async function moneyCheck(k,cb){var o={};o[k]=cb.checked;var r=await call('cc-money',{op:'save',checklist:o});if(!r||r.ok===false){cb.checked=!cb.checked;say((r&&r.error)||'Failed');return}viewMoney();}
 /* ---------- Phone numbers (phone-admin) ---------- */
 var PH_PATH={port:'Move number',text:'Text-enable',fwd:'Forward'};
 async function viewPhones(){
-  (el('view')||NOEL).innerHTML='<h2>Phone numbers</h2><div class="muted" style="margin:-6px 0 12px">Two steps. <b>Connect</b> the Twilio number as soon as it\'s bought: calls work right away and Lisa answers. Carriers take 1 to 2 weeks to approve a business for texting (A2P 10DLC); mark <b>Texting approved</b> once Twilio says the campaign is verified. Until then missed calls go to the owner as a call-back alert, not a text.</div><div class="card tw" id="ph">Loading…</div>';
+  (el('view')||NOEL).innerHTML='<h2>Phone numbers</h2><div class="muted" style="margin:-6px 0 12px">Two steps. <b>Connect</b> the Twilio number as soon as it\'s bought: calls work right away and Lisa answers. Carriers take 1 to 2 weeks to approve a business for texting (A2P 10DLC); mark <b>Texting approved</b> once Twilio says the campaign is verified. Until then missed calls go to the owner as a call-back alert, not a text.</div><div class="card tw" id="ph">'+sk(3)+'</div>';
   var r=await call('phone-admin',{op:'list'}); var rows=r.data||[];
   if(r.ok===false){(el('ph')||NOEL).textContent='Could not load: '+(r.error||'');return}
   var st=function(x){return x.status==='live'?'<span class="st ok"><i class="ti ti-circle-check"></i>Calls and texts</span>'
@@ -1006,12 +1143,12 @@ async function viewPhones(){
       +'<td>'+st(x)+'</td><td style="text-align:right;white-space:nowrap">'+acts(x)+'</td></tr>'}).join('')+'</tbody></table>':'<span class="muted">No clients have started the Business number step yet.</span>';
 }
 async function phoneConnect(uid,num){
-  var n=prompt('The Twilio number for this client (10 digits). Calls go live right away; texting waits for approval.',num||''); if(n==null)return;
+  var n=await askText('The Twilio number for this client (10 digits). Calls go live right away; texting waits for approval.',num||''); if(n==null)return;
   var r=await call('phone-admin',{op:'connect',user_id:uid,number:n});
-  if(r.ok===false){alert(r.error||'Failed');return}
-  alert('Calls are live. '+(r.hooks||'')); viewPhones();
+  if(r.ok===false){say(r.error||'Failed');return}
+  say('Calls are live. '+(r.hooks||''),1); viewPhones();
 }
-async function phoneSet(uid,st){ if(!confirm(st==='live'?'Texting approved? Their texts start going out.':st==='pending'?'Turn texting off? Calls keep working.':'Switch this number off? Calls and texts stop.'))return; var r=await call('phone-admin',{op:'set',user_id:uid,status:st}); if(r.ok===false)alert(r.error||'Failed'); viewPhones(); }
+async function phoneSet(uid,st){ if(!await ask(st==='live'?'Texting approved? Their texts start going out.':st==='pending'?'Turn texting off? Calls keep working.':'Switch this number off? Calls and texts stop.'))return; var r=await call('phone-admin',{op:'set',user_id:uid,status:st}); if(r.ok===false)say(r.error||'Failed'); viewPhones(); }
 
 /* ---------- App errors: crashes people's devices reported (portal/errors.js -> app-errors) ---------- */
 var ERRF={status:'open',area:''};
@@ -1027,10 +1164,10 @@ var CU={id:null,d:null};
 var CU_PLANS={free:'Free',foundation:'Solo · $49',os:'Crew · $129',enterprise:'Unlimited · $249'};
 function cuDate(t){return t?new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'–';}
 function cuAgo(t){if(!t)return 'never';var m=Math.round((Date.now()-Date.parse(t))/6e4);return m<60?m+' min ago':m<2880?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago';}
-function cuTwice(a,b){ return confirm(a) && confirm('Are you sure? '+b); }
+function cuTwice(a,b){ return ask(a+' '+b); }
 async function acctOpen(id){
-  CU.id=id; CU.d=null; window.scrollTo(0,0);
-  (el('view')||NOEL).innerHTML='<button class="cu-back" onclick="tab(\'accounts\')"><i class="ti ti-chevron-left"></i>Accounts</button><div class="card">Loading…</div>';
+  CU.id=id; CU.d=null; window.scrollTo(0,0); title('Accounts'); enter();
+  (el('view')||NOEL).innerHTML='<button class="cu-back" onclick="tab(\'accounts\')"><i class="ti ti-chevron-left"></i>Accounts</button><div class="card">'+sk(3)+'</div>';
   var r=await call('cc-accounts',{op:'get',user_id:id});
   if(!r||!r.ok){ (el('view')||NOEL).innerHTML='<button class="cu-back" onclick="tab(\'accounts\')"><i class="ti ti-chevron-left"></i>Accounts</button><div class="card">'+esc((r&&r.error)||'Could not load this account.')+'</div>'; return; }
   CU.d=r.data; cuDraw();
@@ -1041,7 +1178,7 @@ function cuDraw(){
   var left=a.status==='trial'&&a.trial_ends_at?Math.ceil((Date.parse(a.trial_ends_at)-Date.now())/864e5):null;
   var stc={active:'ok',trial:'warn',past_due:'bad',cancelled:'bad',free:''}[a.status]||'';
   var tags='<span class="cu-tag">'+esc(CU_PLANS[a.plan]||a.plan||'No plan')+'</span><span class="cu-tag '+stc+'">'+esc(a.status||'')+(left!=null?' · '+(left>0?left+' days left':'ended'):'')+'</span>'
-    +(lg.locked?'<span class="cu-tag bad">Sign-in locked</span>':'')+(a.cancel_at?'<span class="cu-tag bad">Ends '+cuDate(a.cancel_at)+'</span>':'')+(a.pilot?'<span class="cu-tag ok">Pilot</span>':'');
+    +(lg.locked?'<span class="cu-tag bad">Sign-in locked</span>':'')+(a.cancel_at?'<span class="cu-tag bad">Ends '+cuDate(a.cancel_at)+'</span>':'')+(a.pilot?'<span class="cu-tag ok">Pilot</span>':'')+(a.kind==='demo'?'<span class="cu-tag">Demo, not counted</span>':a.kind==='ours'?'<span class="cu-tag">Our own, not counted</span>':'');
   var kv=function(rows){return '<dl class="cu-kv">'+rows.map(function(x){return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'}).join('')+'</dl>'};
   var list=function(arr,fn,empty){return arr&&arr.length?'<div class="cu-list">'+arr.map(fn).join('')+'</div>':'<div class="muted" style="font-size:13px">'+empty+'</div>'};
   var bill=!b?'<div class="muted" style="font-size:13px">No Stripe subscription'+(a.plan==='free'?' (Free plan)':' yet')+'.</div>'
@@ -1054,6 +1191,7 @@ function cuDraw(){
   var acts=act('ti-arrows-exchange','Change plan','Goes through Stripe right away, with a prorated charge or credit','<select id="cuPlan">'+planOpts+'</select><button class="btn sm" onclick="cuPlan()">Change</button>')
     +(a.status==='trial'?act('ti-calendar-plus','Extend trial','Now ends '+cuDate(a.trial_ends_at),'<select id="cuDays"><option>7</option><option>14</option><option>30</option></select><button class="btn sm" onclick="cuTrial()">Add days</button>'):'')
     +(a.stripe_subscription_id?act('ti-gift','Give free months','A 100% off coupon on their Stripe subscription','<select id="cuMonths"><option>1</option><option>2</option><option>3</option><option>6</option><option>12</option></select><button class="btn sm" onclick="cuFree()">Give</button>'):'')
+    +act('ti-tag','What this account is','Only real customers count in money, sign-ups and our emails','<select id="cuKind">'+[['customer','Customer'],['demo','Demo'],['ours','Our own']].map(function(k){return '<option value="'+k[0]+'"'+(k[0]===(a.kind||'customer')?' selected':'')+'>'+k[1]+'</option>'}).join('')+'</select><button class="btn sm" onclick="cuKind()">Save</button>')
     +act('ti-key','Send a password reset','Emails '+esc(a.email||'them')+' a link to set a new password','<button class="btn sm" onclick="cuReset()">Send</button>')
     +act(lg.locked?'ti-lock-open':'ti-lock',lg.locked?'Unlock sign-in':'Lock sign-in',lg.locked?'They can\'t sign in right now. Their data is safe.':'Blocks their sign-in (abuse, fraud, unpaid). Their data stays.','<button class="btn sm" onclick="cuLock('+(!lg.locked)+')">'+(lg.locked?'Unlock':'Lock')+'</button>',lg.locked?'':'danger')
     +(a.stripe_subscription_id&&a.status!=='cancelled'?act(a.cancel_at?'ti-arrow-back-up':'ti-door-exit',a.cancel_at?'Undo the cancellation':'Cancel their plan',a.cancel_at?'Keeps billing going as normal':'Ends at the end of what they\'ve paid for, no refund','<button class="btn sm" onclick="cuCancel('+(!a.cancel_at)+')">'+(a.cancel_at?'Undo':'Cancel')+'</button>',a.cancel_at?'':'danger'):'');
@@ -1078,15 +1216,16 @@ function cuDraw(){
 function cuSay(t,bad){var m=el('cuMsg'); if(m){m.style.color=bad?'var(--danger)':'var(--ok-t)'; m.textContent=t;}}
 async function cuDo(fn,body,okText){ cuSay('Working…'); var r=await call(fn,Object.assign({user_id:CU.id,as_user:CU.id},body)); if(!r||r.ok===false){cuSay((r&&r.error)||'That didn\'t work.',true);return r;} await acctOpen(CU.id); cuSay(okText); return r; }
 async function cuPlan(){ var a=CU.d.account, p=(el('cuPlan')||{}).value; if(!p||p===a.plan){cuSay('Pick a different plan.',true);return;}
-  if(!cuTwice('Move '+(a.business||a.email)+' from '+(CU_PLANS[a.plan]||a.plan)+' to '+CU_PLANS[p]+'?','Stripe changes their subscription now and charges or credits the difference.')) return;
+  if(!await cuTwice('Move '+(a.business||a.email)+' from '+(CU_PLANS[a.plan]||a.plan)+' to '+CU_PLANS[p]+'?','Stripe changes their subscription now and charges or credits the difference.')) return;
   var r=await cuDo('account-signup',{op:'change',plan:p},'Plan changed to '+CU_PLANS[p]+'.');
   if(r&&r.checkout_url){ cuSay('They have no card on file yet. Send them this link to finish: '+r.checkout_url); } }
-async function cuTrial(){ var n=+(el('cuDays')||{}).value||7, a=CU.d.account; if(!cuTwice('Add '+n+' days to '+(a.business||a.email)+'\'s trial?','Their first charge moves back '+n+' days in Stripe.')) return; await cuDo('cc-accounts',{op:'trial',days:n},'Trial extended by '+n+' days.'); }
-async function cuFree(){ var n=+(el('cuMonths')||{}).value||1, a=CU.d.account; if(!cuTwice('Give '+(a.business||a.email)+' '+n+' free month'+(n>1?'s':'')+'?','Their next '+n+' bill'+(n>1?'s':'')+' in Stripe will be $0. BuilderPro gets nothing for '+(n>1?'those months':'that month')+'.')) return; await cuDo('cc-accounts',{op:'free_months',months:n},n+' free month'+(n>1?'s':'')+' added.'); }
-async function cuReset(){ var a=CU.d.account; if(!confirm('Email '+a.email+' a password reset link?')) return; await cuDo('cc-accounts',{op:'reset'},'Reset link sent to '+a.email+'.'); }
-async function cuLock(on){ var a=CU.d.account; if(!confirm((on?'Lock':'Unlock')+' sign-in for '+(a.business||a.email)+'?'+(on?' They won\'t be able to sign in until you unlock it.':''))) return; await cuDo('cc-accounts',{op:on?'lock':'unlock'},on?'Sign-in locked.':'Sign-in unlocked.'); }
-async function cuCancel(on){ var a=CU.d.account; if(on){ var why=prompt('Cancel '+(a.business||a.email)+'\'s plan? It ends when their paid time runs out. Why (for the records)?',''); if(why===null) return; if(!confirm('Are you sure? Stripe stops billing them at the end of this period.')) return; await cuDo('account-signup',{op:'cancel',reason:'Cancelled from the Command Center',notes:why},'Plan set to end.'); }
-  else { if(!cuTwice('Undo the cancellation for '+(a.business||a.email)+'?','Stripe keeps billing them as normal.')) return; await cuDo('account-signup',{op:'uncancel'},'Cancellation undone. Billing continues.'); } }
+async function cuTrial(){ var n=+(el('cuDays')||{}).value||7, a=CU.d.account; if(!await cuTwice('Add '+n+' days to '+(a.business||a.email)+'\'s trial?','Their first charge moves back '+n+' days in Stripe.')) return; await cuDo('cc-accounts',{op:'trial',days:n},'Trial extended by '+n+' days.'); }
+async function cuFree(){ var n=+(el('cuMonths')||{}).value||1, a=CU.d.account; if(!await cuTwice('Give '+(a.business||a.email)+' '+n+' free month'+(n>1?'s':'')+'?','Their next '+n+' bill'+(n>1?'s':'')+' in Stripe will be $0. BuilderPro gets nothing for '+(n>1?'those months':'that month')+'.')) return; await cuDo('cc-accounts',{op:'free_months',months:n},n+' free month'+(n>1?'s':'')+' added.'); }
+async function cuKind(){ var a=CU.d.account, k=(el('cuKind')||{}).value; if(k===(a.kind||'customer')){cuSay('It already is.',true);return;} if(!await ask('Mark '+(a.business||a.email)+' as '+({customer:'a customer',demo:'a demo',ours:'our own account'})[k]+'? '+(k==='customer'?'It counts in the money pages again and can get our emails.':'It stops counting in the money pages and gets none of our emails.')))return; await cuDo('cc-accounts',{op:'kind',kind:k},'Saved.'); }
+async function cuReset(){ var a=CU.d.account; if(!await ask('Email '+a.email+' a password reset link?')) return; await cuDo('cc-accounts',{op:'reset'},'Reset link sent to '+a.email+'.'); }
+async function cuLock(on){ var a=CU.d.account; if(!await ask((on?'Lock':'Unlock')+' sign-in for '+(a.business||a.email)+'?'+(on?' They won\'t be able to sign in until you unlock it.':''))) return; await cuDo('cc-accounts',{op:on?'lock':'unlock'},on?'Sign-in locked.':'Sign-in unlocked.'); }
+async function cuCancel(on){ var a=CU.d.account; if(on){ var why=await askText('Cancel '+(a.business||a.email)+'\'s plan? It ends when their paid time runs out. Why (for the records)?',''); if(why===null) return; if(!await ask('Are you sure? Stripe stops billing them at the end of this period.')) return; await cuDo('account-signup',{op:'cancel',reason:'Cancelled from the Command Center',notes:why},'Plan set to end.'); }
+  else { if(!await cuTwice('Undo the cancellation for '+(a.business||a.email)+'?','Stripe keeps billing them as normal.')) return; await cuDo('account-signup',{op:'uncancel'},'Cancellation undone. Billing continues.'); } }
 async function cuNote(){ var t=(el('cuNote')||{}).value||''; if(!t.trim()){cuSay('Write a note first.',true);return;} await cuDo('cc-accounts',{op:'note',note:t.trim()},'Note saved.'); }
 /* ===== Status (2026-12-06): every part of BuilderPro checked every 5 minutes by status-check,
    with the last 24 hours as bars, 7-day uptime, and what people are doing today. It refreshes
@@ -1096,7 +1235,7 @@ var SS_ORDER=['site','auth','db','fn:lead-in','fn:book-public','fn:stripe-pay','
 function ssAgo(t){var m=Math.round((Date.now()-Date.parse(t))/6e4);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago';}
 function ssDraw(){
   var d=SS.data, v=el('view'); if(!v||TAB!=='status') return;
-  if(!d){v.innerHTML='<h2>Status</h2><div class="card">Loading…</div>';return;}
+  if(!d){v.innerHTML='<h2>Status</h2><div class="card">'+sk(3)+'</div>';return;}
   var st=d.status||{}, last=st.latest, comps=(last&&last.comps)||[], act=st.activity||{};
   var down=comps.filter(function(c){return !c.ok}), warn=comps.filter(function(c){return c.warn});
   var cls=!last?'warn':down.length?'bad':warn.length?'warn':'ok';
@@ -1133,7 +1272,7 @@ function viewStatus(){ SS.data=null; ssDraw(); ssLoad(); clearInterval(SS.t); SS
 async function viewErrors(){
   (el('view')||NOEL).innerHTML='<h2>App errors</h2><div class="muted" style="margin:-6px 0 12px">Crashes people\'s phones and computers reported, the same error merged into one row. Emails, phone numbers, tokens and ids are removed before a report leaves the device. Mark one Fixed once the fix is live: if it shows up again from a newer version it opens again by itself.</div>'
     +'<div class="ef">'+errSeg('status',[['open','Open'],['fixed','Fixed'],['ignored','Ignored'],['all','All']])+errSeg('area',[['','App and site'],['app','App'],['site','Website']])+'<button class="btn sm" onclick="viewErrors()"><i class="ti ti-refresh"></i> Refresh</button></div>'
-    +'<div class="card tw" id="er">Loading…</div>';
+    +'<div class="card tw" id="er">'+sk(3)+'</div>';
   var r=await call('app-errors',{op:'list',status:ERRF.status,area:ERRF.area}); var rows=r.data||[];
   if(r.ok===false){(el('er')||NOEL).textContent='Could not load: '+(r.error||'');return}
   if(ERRF.status==='open'){ERRS=rows.length;drawTabs();}
@@ -1152,25 +1291,25 @@ async function viewErrors(){
       +'<td><div class="eacts">'+acts+'</div></td></tr>';
   }).join('')+'</tbody></table>':'<div class="muted">'+(ERRF.status==='open'?'No open errors. Nothing has broken on anyone\'s device that hasn\'t been dealt with.':'Nothing here.')+'</div>';
 }
-async function errSet(id,st){ var r=await call('app-errors',{op:'set',id:id,status:st}); if(r.ok===false)alert(r.error||'Failed'); countErrors(); viewErrors(); }
+async function errSet(id,st){ var r=await call('app-errors',{op:'set',id:id,status:st}); if(r.ok===false)say(r.error||'Failed'); countErrors(); viewErrors(); }
 
-/* ---------- Automations (HighLevel-style workflow list) ---------- */
+/* ---------- Automations ---------- */
 var AUTO={f:'all',q:'',shut:{},open:'',d:null,who:'bp',h:null,view:'wf',p:null,acct:'',test:false};
-/* BuilderPro's own automations (functions/house): for our customers, the contractors. W1-W7 used to be HighLevel workflows */
+/* BuilderPro's own automations (functions/house): for our customers, the contractors */
 var HOUSE=[
-  {id:'H1',key:'house_demo',crm:'W1',name:'Unfinished sign-ups and walkthroughs',say:'Started signing up or asked for a walkthrough and has no account after 45 minutes: an email, then a reminder the next day.'},
-  {id:'H2',key:'house_trial',crm:'W2',name:'New account: welcome and setup help',say:'Welcome email, a nudge if the card step wasn\u2019t finished, quick wins on day 2, a call task for you on day 3, a phone tip on day 5.'},
-  {id:'H3',key:'house_trial_ending',crm:'W3',name:'Trial ending',say:'3 days and 1 day before the trial ends. Without a card on file, it asks them to add one.'},
-  {id:'H4',key:'house_paid',crm:'W4',name:'Paid: thank you, then a referral ask',say:'A thank-you when they start paying, and 30 days later a referral ask.'},
-  {id:'H5',key:'house_payment_failed',crm:'W5',name:'Card payment failed',say:'Day 0, 3 and 7 to update the card, then a call task for you.'},
-  {id:'H6',key:'house_cancelled',crm:'W6',name:'Cancelled: why, then win-back',say:'Asks why they cancelled, then what\u2019s new at 30 and 60 days.'},
-  {id:'H7',key:'house_inactive',crm:'W7',name:'Not using BuilderPro',say:'Hasn\u2019t opened BuilderPro in 7 days: an offer to set it up together.'}];
-function houseCat(){ var on=(AUTO.h&&AUTO.h.on)||{}; return HOUSE.map(function(x){ return {id:x.id,name:x.name,group:'BuilderPro\u2019s own',key:x.key,status:on[x.key]?'on':'off',since:on[x.key]||'',say:x.say,crm:x.crm+' (was in HighLevel)',plan:'',dflt:false,own:true}; }); }
+  {id:'H1',key:'house_demo',name:'Unfinished sign-ups and walkthroughs',say:'Started signing up or asked for a walkthrough and has no account after 45 minutes: an email, then a reminder the next day.'},
+  {id:'H2',key:'house_trial',name:'New account: welcome and setup help',say:'Welcome email, a nudge if the card step wasn\u2019t finished, quick wins on day 2, a call task for you on day 3, a phone tip on day 5.'},
+  {id:'H3',key:'house_trial_ending',name:'Trial ending',say:'3 days and 1 day before the trial ends. Without a card on file, it asks them to add one.'},
+  {id:'H4',key:'house_paid',name:'Paid: thank you, then a referral ask',say:'A thank-you when they start paying, and 30 days later a referral ask.'},
+  {id:'H5',key:'house_payment_failed',name:'Card payment failed',say:'Day 0, 3 and 7 to update the card, then a call task for you.'},
+  {id:'H6',key:'house_cancelled',name:'Cancelled: why, then win-back',say:'Asks why they cancelled, then what\u2019s new at 30 and 60 days.'},
+  {id:'H7',key:'house_inactive',name:'Not using BuilderPro',say:'Hasn\u2019t opened BuilderPro in 7 days: an offer to set it up together.'}];
+function houseCat(){ var on=(AUTO.h&&AUTO.h.on)||{}; return HOUSE.map(function(x){ return {id:x.id,name:x.name,group:'BuilderPro\u2019s own',key:x.key,status:on[x.key]?'on':'off',since:on[x.key]||'',say:x.say,crm:'',plan:'',dflt:false,own:true}; }); }
 function whoBar(){
   var seg=function(k,list){ return '<div class="seg">'+list.map(function(x){return '<button class="'+(AUTO[k]===x[0]?'on':'')+'" onclick="AUTO.'+k+'=\''+x[0]+'\';drawAutos()">'+x[1]+'</button>';}).join('')+'</div>'; };
   return '<div class="ef wf-who">'+seg('who',[['bp','Contractors\u2019 automations'],['own','BuilderPro\u2019s own']])+seg('view',[['wf','Workflows'],['pipe','Pipeline']])+'</div>';
 }
-/* ---------- Pipeline boards, like HighLevel's Opportunities: a column per stage, the automations that act there on top ---------- */
+/* ---------- Pipeline boards: a column per stage, the automations that act there on top ---------- */
 var PIPE_OWN=[['interested','Interested',['H1']],['trial','Trial',['H2','H3']],['active','Paid',['H4','H7']],['past_due','Past due',['H5']],['cancelled','Cancelled',['H6']]];
 var PIPE_LEAD=[['new','New lead',['01','02','S2']],['contacted','Contacted',['04','V1','S5']],['booked','Inspection booked',['05','05b','14','06']],['quoted','Estimate out',['07']],
   ['won','Won',['08','37','P1','30']],['done','Paid & done',['15','16','11']],['later','Not now',['03e','09']]];
@@ -1183,7 +1322,7 @@ async function loadPipe(){
 function drawPipe(){
   var h=whoBar();
   if(!AUTO.p){ loadPipe(); }
-  if(!AUTO.p||AUTO.p==='loading'){ (el('au')||NOEL).innerHTML=h+'<div class="card muted">Loading the pipeline\u2026</div>'; return; }
+  if(!AUTO.p||AUTO.p==='loading'){ (el('au')||NOEL).innerHTML=h+'<div class="card muted">'+sk(3)+'</div>'; return; }
   if(AUTO.p.error){ (el('au')||NOEL).innerHTML=h+'<div class="card muted">Couldn\u2019t load the pipeline: '+esc(AUTO.p.error)+' <button class="btn sm" onclick="AUTO.p=null;drawAutos()">Try again</button></div>'; return; }
   var own=AUTO.who==='own', cols=own?PIPE_OWN:PIPE_LEAD;
   var names={}; (window.bpAutoCatalog?bpAutoCatalog():[]).forEach(function(w){names[w.id]=w.name;}); houseCat().forEach(function(w){names[w.id]=w.name;});
@@ -1232,13 +1371,13 @@ function drawHouse(){
   (el('au')||NOEL).innerHTML=h;
 }
 async function houseSet(key,on){
-  if(on&&!confirm('Turn this on? From now on it emails BuilderPro customers when this happens (and texts them once BuilderPro\u2019s number is live).'))return;
+  if(on&&!await ask('Turn this on? From now on it emails BuilderPro customers when this happens (and texts them once BuilderPro\u2019s number is live).'))return;
   var r=await call('house',{op:'set',key:key,on:on});
-  if(!r||r.ok===false){ alert((r&&r.error)||'That didn\u2019t save.'); return; }
+  if(!r||r.ok===false){ say((r&&r.error)||'That didn\u2019t save.'); return; }
   AUTO.h=AUTO.h||{}; AUTO.h.on=r.on; if(WFB.id) drawBuilder(); else drawAutos();
 }
 async function viewAutos(){
-  (el('view')||NOEL).innerHTML='<h2>Automations</h2><div class="muted" style="margin:-6px 0 14px">Every automation in BuilderPro, which ones are live, and how they ran across all accounts. They run inside BuilderPro every 5 minutes, not in HighLevel.</div><div id="au">Loading…</div>';
+  (el('view')||NOEL).innerHTML='<h2>Automations</h2><div class="muted" style="margin:-6px 0 14px">Every automation in BuilderPro, which ones are live, and how they ran across all accounts. They run every 5 minutes.</div><div id="au">'+sk(3)+'</div>';
   var r=await call('automations-report',{op:'report'});
   if(!r||r.ok===false){ (el('au')||NOEL).innerHTML='<div class="card muted">Could not load: '+esc((r&&r.error)||'')+'</div>'; return; }
   AUTO.d=r; AUTO.h=await call('house',{op:'status'}).then(function(x){return x&&x.ok?x:null;},function(){return null;});
@@ -1261,7 +1400,7 @@ function drawAutos(){
     +'<div class="kpi"><div class="l">Live in BuilderPro</div><div class="v">'+live+'<span class="muted" style="font-size:15px;font-weight:500"> of '+cat.length+'</span></div></div>'
     +'<div class="kpi"><div class="l">Built, waiting on a business number</div><div class="v">'+wait+'</div></div>'
     +'<div class="kpi"><div class="l">Ran in the last 7 days</div><div class="v">'+week.toLocaleString()+'</div></div>'
-    +'<div class="kpi"><div class="l">Timer (every 5 minutes)</div><div class="v" style="font-size:17px;margin-top:10px"><span class="eng'+(stale?' stale':'')+'"><i></i>'+(last?(stale?'Check it':'Running')+' · '+(mins<1?'just now':mins+' min ago'):'No runs yet')+'</span></div>'+(errs.length?'<div style="font-size:12px;color:#c98a0b;margin-top:4px">'+esc(errs.join(' · ')).slice(0,200)+'</div>':'')+'</div>'
+    +'<div class="kpi"><div class="l">Timer (every 5 minutes)</div><div class="v" style="font-size:17px;margin-top:10px"><span class="eng'+(stale?' stale':'')+'"><i></i>'+(last?(stale?'Check it':'Running')+' · '+(mins<1?'just now':mins+' min ago'):'No runs yet')+'</span></div>'+(errs.length?'<div style="font-size:12px;color:var(--warn);margin-top:4px">'+esc(errs.join(' · ')).slice(0,200)+'</div>':'')+'</div>'
     +'</div>';
   h+='<div class="wf-bar"><div class="ef" style="margin:0"><div class="seg">'+[['all','All'],['pub','Published'],['drf','Draft']].map(function(x){return '<button class="'+(AUTO.f===x[0]?'on':'')+'" onclick="AUTO.f=\''+x[0]+'\';drawAutos()">'+x[1]+'</button>';}).join('')+'</div></div>'
     +'<input id="auq" placeholder="Search automations" value="'+esc(AUTO.q)+'" oninput="AUTO.q=this.value;drawAutoTable()"><button class="btn sm" style="margin-left:auto" onclick="viewAutos()"><i class="ti ti-refresh"></i> Refresh</button></div>'
@@ -1307,13 +1446,13 @@ function drawAutoTable(){
   (el('aut')||NOEL).innerHTML=h;
 }
 
-/* ---------- One workflow, opened like HighLevel's workflow builder ----------
+/* ---------- One workflow, opened ----------
    Top bar (back, name, status), Builder / Execution logs / Settings tabs, and the
    flow on a dotted canvas you can drag around and zoom. Drawn by portal/automations.js. */
 var WFB={id:'',tab:'build',z:1};
 function autoStatPill(w){ if(w.own)return w.status==='on'?'<span class="wfs pub">On</span>':'<span class="wfs drf">Off</span>'; if(w.status==='builtin')return '<span class="wfs blt">Built in</span>'; if(w.status==='live')return '<span class="wfs pub">Published</span>'; if(w.status==='ready')return '<span class="wfs rdy">Ready · needs number</span>'; return '<span class="wfs drf">Draft</span>'; }
-function autoOpen(id){ WFB.id=id; WFB.tab='build'; WFB.z=1; drawBuilder(); window.scrollTo(0,0); }
-function autoClose(){ WFB.id=''; (el('view')||NOEL).classList.remove('wfb-on'); drawAutos(); }
+function autoOpen(id){ WFB.id=id; WFB.tab='build'; WFB.z=1; drawBuilder(); window.scrollTo(0,0); enter(); }
+function autoClose(){ WFB.id=''; (el('view')||NOEL).classList.remove('wfb-on'); drawAutos(); enter(); }
 function drawBuilder(){
   var own=/^H\d$/.test(WFB.id), cat=own?houseCat():(window.bpAutoCatalog?bpAutoCatalog():[]), w=cat.filter(function(x){return x.id===WFB.id;})[0], f=window.bpAutoFlow?bpAutoFlow(WFB.id):null;
   if(!w||!f||!el('au')){ autoClose(); return; }
@@ -1348,7 +1487,7 @@ function drawBuilder(){
       +row('Accounts on',on===null?'Every account':on+' of '+st.N)
       +row('Plan',esc(w.plan||'All')))
       +row('Workflow settings',f.settings.map(function(x){return '<span class="wa-pill">'+x+'</span>';}).join(' '))
-      +row(own?'Was in HighLevel as':'In the HighLevel snapshot',esc(w.crm)+' <span class="mut">('+esc(w.id)+')</span>')
+      +row('Number',esc(w.id))
       +(w.key?row('Switch name','<code>'+esc(w.key)+'</code>'):'')
       +'</div>';
   }
@@ -1371,7 +1510,7 @@ function wfbZoom(dz){
 
 /* ---------- Memory ---------- */
 async function viewMemory(){
-  (el('view')||NOEL).innerHTML='<h2>Team memory</h2><div class="muted" style="margin:-6px 0 12px">Every agent reads this before it works. Tell any agent "remember that…" to add to it.</div><div class="card tw" id="mm">Loading…</div>';
+  (el('view')||NOEL).innerHTML='<h2>Team memory</h2><div class="muted" style="margin:-6px 0 12px">Every agent reads this before it works. Tell any agent "remember that…" to add to it.</div><div class="card tw" id="mm">'+sk(3)+'</div>';
   var r=await api({op:'memory'}); var rows=r.data||[];
   if(r.ok===false){ (el('mm')||NOEL).innerHTML='<span class="muted">Could not load the memory'+(r.error?' ('+esc(r.error)+')':'')+'.</span>'; return; }
   (el('mm')||NOEL).innerHTML=rows.length?'<table><tbody>'+rows.map(function(x){return '<tr><td>'+esc(x.note)+'</td><td class="muted" style="white-space:nowrap;font-size:12px">'+esc(String(x.created_at).slice(0,10))+'</td><td style="text-align:right"><button class="btn sm" onclick="forget(\''+esc(x.id)+'\')">Forget</button></td></tr>'}).join('')+'</tbody></table>':'<span class="muted">Nothing saved yet.</span>';
@@ -1391,7 +1530,7 @@ var SERVICES=[
   {k:'github',n:'GitHub',u:'https://api.githubcopilot.com/mcp/',t:['builder'],i:'ti-brand-github',d:'Your website code. Needs an access token.',token:1}];
 async function viewConn(){
   (el('view')||NOEL).innerHTML=(window._connNote||'')+'<h2>Connections</h2><div class="muted" style="margin:-6px 0 16px;max-width:70ch">Sign in once and your teams can use it from then on. Actions through these run right away (they skip Approvals), so each one only goes to the teams shown on it.</div>'
-    +'<div id="svcGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:22px"><div class="muted">Loading…</div></div>'
+    +'<div id="svcGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:22px">'+sk(3)+'</div>'
     +'<details class="card" id="cfBox"><summary style="cursor:pointer;font-weight:600">Add another service or edit one</summary><input type="hidden" id="cfId">'
     +'<div class="grid2" style="margin-top:12px"><input id="cfLabel" placeholder="Name"><input id="cfUrl" placeholder="MCP server address (https://...)">'
     +'<input id="cfTok" type="password" placeholder="Access key (leave blank to sign in instead)" autocomplete="off"><input id="cfOff" placeholder="Actions to switch off (optional, comma separated)"></div>'
@@ -1402,7 +1541,7 @@ async function viewConn(){
   var byName={}; rows.forEach(function(x){byName[x.name]=x;});
   var cards=SERVICES.map(function(sv){return {sv:sv,x:byName[sv.k]}}).concat(rows.filter(function(x){return !SERVICES.some(function(sv){return sv.k===x.name})}).map(function(x){return {sv:{k:x.name,n:x.label||x.name,u:x.url,t:x.agents,i:'ti-plug-connected',d:x.url,token:!x.signin},x:x}}));
   var mt=r.meta||{};
-  var metaCard='<div class="card" style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:10px;align-items:center"><span style="width:38px;height:38px;border-radius:10px;background:#e6f0ff;color:var(--pri);display:grid;place-items:center;font-size:20px"><i class="ti ti-brand-facebook"></i></span><div style="flex:1"><b>Facebook &amp; Instagram</b><div>'
+  var metaCard='<div class="card" style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:10px;align-items:center"><span style="width:38px;height:38px;border-radius:10px;background:var(--mint-s);color:var(--pri);display:grid;place-items:center;font-size:20px"><i class="ti ti-brand-facebook"></i></span><div style="flex:1"><b>Facebook &amp; Instagram</b><div>'
     +(mt.connected?'<span class="st ok"><i class="ti ti-circle-check"></i>Connected</span>':!mt.ready?'<span class="st warn"><i class="ti ti-settings"></i>One-time setup</span>':'<span class="st off">Not connected</span>')+'</div></div></div>'
     +'<div class="muted" style="font-size:13px;min-height:2.6em">'+(mt.connected?esc((mt.pages||[]).join(', ')):'Post to your Page and Instagram, and see how posts do. Posts wait for your approval.')+'</div><div class="muted" style="font-size:12px">For: Marketing Team, CEO</div><div>'
     +(mt.connected?'<button class="btn sm" onclick="metaGo(this)">Sign in again</button> <button class="btn sm" onclick="metaOff()">Disconnect</button>'
@@ -1414,12 +1553,12 @@ async function viewConn(){
     var btn=on?'<button class="btn sm" onclick="svcTeams(\''+sv.k+'\')">Teams</button> <button class="btn sm" onclick="svcOff(\''+sv.k+'\')">Disconnect</button>'
       :sv.token?'<button class="btn sm pri" onclick="svcToken(\''+sv.k+'\')">Add token</button>'
       :'<button class="btn sm pri" onclick="svcSignIn(\''+sv.k+'\',this)">Sign in with '+esc(sv.n)+'</button>';
-    return '<div class="card" style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:10px;align-items:center"><span style="width:38px;height:38px;border-radius:10px;background:#e6f0ff;color:var(--pri);display:grid;place-items:center;font-size:20px"><i class="ti '+sv.i+'"></i></span><div style="flex:1"><b>'+esc(sv.n)+'</b><div>'+st+'</div></div></div>'
+    return '<div class="card" style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:10px;align-items:center"><span style="width:38px;height:38px;border-radius:10px;background:var(--mint-s);color:var(--pri);display:grid;place-items:center;font-size:20px"><i class="ti '+sv.i+'"></i></span><div style="flex:1"><b>'+esc(sv.n)+'</b><div>'+st+'</div></div></div>'
       +'<div class="muted" style="font-size:13px;min-height:2.6em">'+esc(sv.d)+'</div><div class="muted" style="font-size:12px">For: '+esc(teams||'no team yet')+'</div><div>'+btn+'</div></div>';
   }).join('');
 }
-async function metaGo(b){ b.disabled=true; b.textContent='Opening Facebook\u2026'; var r=await api({op:'meta_start'}); if(r.url){location.href=r.url;return;} alert(r.error||'Could not start.'); viewConn(); }
-async function metaOff(){ if(!confirm('Disconnect Facebook & Instagram? Your teams can no longer post or read insights.'))return; await api({op:'meta_disconnect'}); viewConn(); }
+async function metaGo(b){ b.disabled=true; b.textContent='Opening Facebook\u2026'; var r=await api({op:'meta_start'}); if(r.url){location.href=r.url;return;} say(r.error||'Could not start.'); viewConn(); }
+async function metaOff(){ if(!await ask('Disconnect Facebook & Instagram? Your teams can no longer post or read insights.'))return; await api({op:'meta_disconnect'}); viewConn(); }
 function metaHow(){
   (el('view')||NOEL).insertAdjacentHTML('afterbegin','<div class="card" id="metaHelp" style="margin-bottom:14px"><b>Facebook &amp; Instagram: one-time setup (about 10 minutes)</b><ol style="margin:10px 0 0 18px;line-height:1.8;font-size:14px">'
     +'<li>Your Instagram must be a <b>Business or Creator</b> account, linked to your Facebook Page (Instagram app: Settings, Account type and tools).</li>'
@@ -1436,17 +1575,17 @@ async function svcSignIn(k,b){
   var sv=svcDef(k), x=(window._conns||[]).filter(function(c){return c.name===k})[0];
   b.disabled=true; b.textContent='Opening sign-in…';
   var id=x&&x.id;
-  if(!id){ var r=await api({op:'mcp_save',name:sv.k,label:sv.n,url:sv.u,agents:sv.t,enabled:true}); if(!r.ok){alert(r.error||'Could not set it up.');return viewConn();} id=r.id; }
+  if(!id){ var r=await api({op:'mcp_save',name:sv.k,label:sv.n,url:sv.u,agents:sv.t,enabled:true}); if(!r.ok){say(r.error||'Could not set it up.');return viewConn();} id=r.id; }
   connSignIn(id,b);
 }
 async function svcToken(k){
   var sv=svcDef(k), x=(window._conns||[]).filter(function(c){return c.name===k})[0];
-  var t=prompt('Paste your '+sv.n+' access token.'+(k==='github'?' Create one at github.com/settings/tokens (fine-grained, repo access).':'')); if(!t)return;
+  var t=await askText('Paste your '+sv.n+' access token.'+(k==='github'?' Create one at github.com/settings/tokens (fine-grained, repo access).':''),'',{type:'password'}); if(!t)return;
   var r=await api({op:'mcp_save',id:x&&x.id,name:sv.k,label:sv.n,url:sv.u,agents:x?x.agents:sv.t,token:t.trim(),enabled:true});
-  if(!r.ok)alert(r.error||'Could not save.'); viewConn();
+  if(!r.ok)say(r.error||'Could not save.'); viewConn();
 }
 function svcTeams(k){ var i=(window._conns||[]).findIndex(function(c){return c.name===k}); if(i<0)return; (el('cfBox')||NOEL).open=true; connEdit(i); }
-async function svcOff(k){ var x=(window._conns||[]).filter(function(c){return c.name===k})[0]; if(!x||!confirm('Disconnect '+(x.label||x.name)+'? Your teams lose access right away.'))return; await api({op:'mcp_delete',id:x.id}); viewConn(); }
+async function svcOff(k){ var x=(window._conns||[]).filter(function(c){return c.name===k})[0]; if(!x||!await ask('Disconnect '+(x.label||x.name)+'? Your teams lose access right away.'))return; await api({op:'mcp_delete',id:x.id}); viewConn(); }
 function connPreset(k){var p=PRESETS.filter(function(x){return x[0]===k})[0]; (el('cfLabel')||NOEL).value=p[1]; if(p[2])(el('cfUrl')||NOEL).value=p[2]; document.querySelectorAll('[data-team]').forEach(function(c){c.checked=c.getAttribute('data-team')===p[3];}); (el('cfUrl')||NOEL).focus();}
 function connEdit(i){var x=window._conns[i]; (el('cfId')||NOEL).value=x.id; (el('cfLabel')||NOEL).value=x.label||x.name; (el('cfUrl')||NOEL).value=x.url; (el('cfTok')||NOEL).value=''; (el('cfOff')||NOEL).value=(x.disabled_tools||[]).join(', '); if(el('cfBox'))(el('cfBox')||NOEL).scrollIntoView({behavior:'smooth'});
   document.querySelectorAll('[data-team]').forEach(function(c){c.checked=(x.agents||[]).indexOf(c.getAttribute('data-team'))>=0;});}
@@ -1463,12 +1602,12 @@ async function connSave(b){
 async function connSignIn(id,b){ if(b){b.disabled=true;b.textContent='Opening sign-in\u2026';}
   var r=await api({op:'mcp_oauth_start',id:id});
   if(r.url){location.href=r.url;return;}
-  if(b)b.disabled=false; alert(r.error||'Could not start sign-in.'); viewConn(); }
+  if(b)b.disabled=false; say(r.error||'Could not start sign-in.'); viewConn(); }
 async function connToggle(i){var x=window._conns[i]; await api({op:'mcp_save',id:x.id,name:x.name,label:x.label,url:x.url,agents:x.agents,disabled_tools:x.disabled_tools,enabled:!x.enabled}); viewConn();}
-async function connDel(id){ if(!confirm('Remove this connection? Teams lose access right away.'))return; await api({op:'mcp_delete',id:id}); viewConn(); }
+async function connDel(id){ if(!await ask('Remove this connection? Teams lose access right away.'))return; await api({op:'mcp_delete',id:id}); viewConn(); }
 
 (function(){var q=new URLSearchParams(location.search);var ok=q.get('connected'),er=q.get('conn_error');
-  if(ok||er){TAB='conn';history.replaceState(null,'',location.pathname);window._connNote=ok?'<div class="warnbar" style="background:#E8F9F4;color:#065C47;border-color:#C5F1E4">'+esc(ok)+' is connected. Your teams can use it now, and it stays connected.</div>':'<div class="warnbar" style="background:#fdecec;color:#7a1f1f;border-color:#f3c2c2">Sign-in didn\u2019t finish: '+esc(er)+'</div>';}})();
+  if(ok||er){TAB='conn';history.replaceState(null,'',location.pathname);window._connNote=ok?'<div class="warnbar" style="background:var(--mint-s);color:var(--ok-t);border-color:var(--mint-s)">'+esc(ok)+' is connected. Your teams can use it now, and it stays connected.</div>':'<div class="warnbar" style="background:var(--danger-s);color:var(--danger);border-color:var(--danger-s)">Sign-in didn\u2019t finish: '+esc(er)+'</div>';}})();
 if(TOKEN)start();
 </script>
 </body>

@@ -673,7 +673,7 @@
       go().then(function (r) { if (r && r.error) { toast('Couldn’t delete ' + (a.name || 'the equipment') + '. It’s back on your list.', 'error'); A.list = keep; A.back(); } });
     }, function () { A.list = keep; A.back(); });
   };
-  /* the next service date goes on the customer in HighLevel, for the reminder workflow */
+  /* the next service date goes on the customer in the old CRM, for the reminder workflow */
   function remind(a) {
     var x = facts(a);
     if (!x.next || !a.contact_id || !live() || !window.bpAuthApi) return;

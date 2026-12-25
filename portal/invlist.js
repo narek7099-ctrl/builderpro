@@ -1,4 +1,4 @@
-/* Invoices list, BuilderPro's own (2026-12-01; no HighLevel).
+/* Invoices list, BuilderPro's own (2026-12-01; nothing outside BuilderPro).
    Every row opens an action sheet: copy the customer's link, open it the way the customer
    sees it, send a reminder, mark it paid (cash, check, bank transfer), or cancel it.
    Marking it paid also counts the money on the job, the way a card payment does.

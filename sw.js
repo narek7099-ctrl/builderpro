@@ -16,7 +16,7 @@
      they are viewed, filed by the photo's path rather than its short-lived
      link, so a photo seen once still shows with no signal (2026-11-16). The
      newest 400 are kept.
-   - Nothing else from Supabase, HighLevel, Stripe or any other API is ever
+   - Nothing else from Supabase, the old CRM, Stripe or any other API is ever
      kept here: the app keeps its own data and queues its own changes
      (portal/offline.js). */
 const VERSION = 'bp-sw-7';

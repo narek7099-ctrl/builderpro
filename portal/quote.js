@@ -604,7 +604,7 @@
      that make sense for the trade) around it, through estimate-options.
      The contractor checks them, then sends ONE link with all three: the
      customer picks one and signs, BuilderPro marks it accepted and emails
-     the deposit invoice by the job's payment plan (no HighLevel since 2026-12-01).
+     the deposit invoice by the job's payment plan (nothing outside BuilderPro since 2026-12-01).
      ================================================================ */
   var OPT_URL = function () { return (window.BP_URL || '') + '/functions/v1/estimate-options'; };
   var TK = [['good', 'Good'], ['better', 'Better'], ['best', 'Best']];
@@ -980,7 +980,7 @@
   var biz = function () { try { return ((bpSettingsGet() || {}).company || {}).name || 'Your contractor'; } catch (e) { return 'Your contractor'; } };
   /* every estimate goes out as a BuilderPro link (#est=): one price to approve,
      or the options to choose from. The customer signs on that page; BuilderPro
-     marks it accepted and sends the deposit invoice (no HighLevel since 2026-12-01). */
+     marks it accepted and sends the deposit invoice (nothing outside BuilderPro since 2026-12-01). */
   Q.send = function () {
     var j = job(Q.id);
     if (j && gb(j).on && !gb(j).tiers) { Q.mode = 'edit'; return Q.go('opts'); }

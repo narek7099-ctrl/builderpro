@@ -726,7 +726,7 @@
     ];
   }
   /* New leads: contacts that came in during the period, with the change against the period
-     before. Until the contacts have loaded (or if they can't be read) it is HighLevel's count
+     before. Until the contacts have loaded (or if they can't be read) it is the old CRM's count
      for the month. (2026-11-20: the top four cards are the number alone, no graph or icon.) */
   function leadsCard(M) {
     if (!Array.isArray(D.leadRows)) return statCard('New leads', 'person_add', D.leads ? String(D.leads.n) : '&mdash;', D.leads ? 'this month' : 'not connected yet', 'contacts', 'See leads');
@@ -1235,7 +1235,7 @@
       ]).then(function (n) { D.wk = { leads: n[0], est: n[1], signed: n[2] + n[3] }; }));
     }
     if (D.contracts === undefined) jobs.push(BP_SB.from('contracts').select('id,title,customer_name,status,amount,sent_at,signed_at').order('created_at', { ascending: false }).limit(30).then(function (r) { D.contracts = (r && r.data) || []; }).catch(function () { D.contracts = []; }));
-    /* unread texts and emails come from the HighLevel inbox (there is no local conversations table) */
+    /* unread texts and emails come from the old CRM inbox (there is no local conversations table) */
     if (D.unread === undefined) jobs.push((window.GHL_MSG_URL && window.bpApi ? bpApi(GHL_MSG_URL, { action: 'list' }) : Promise.resolve(null)).then(function (d) { var c = (d && (d.conversations || d.items)) || []; D.unread = c.reduce(function (t, x) { return t + (+x.unread || 0); }, 0); }).catch(function () { D.unread = 0; }));
     if (D.deals === undefined && window.GHL_OPP_URL) jobs.push(window.bpApi(window.GHL_OPP_URL, { action: 'list' }).then(function (d) { var o = (d && d.opportunities) || []; D.deals = { n: o.length, v: o.reduce(function (t, x) { return t + (+x.value || 0); }, 0) }; }).catch(function () { D.deals = null; }));
     /* when each contact came in, for the New leads card's graph: the last two years, so the

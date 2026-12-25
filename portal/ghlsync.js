@@ -1,17 +1,17 @@
 /* ==================================================================
-   Project schedules -> the HighLevel Jobs calendar.
+   Project schedules -> the old CRM Jobs calendar.
 
    Every day booked on an active project is one appointment on the Jobs
-   calendar in HighLevel, at that day's time (the day's own slot, else the
+   calendar in the old CRM, at that day's time (the day's own slot, else the
    project's time, else 8:00-4:00). Wherever the dates change (the project
    sheet, the schedule board, dragging on the Calendar) the save goes
    through bpJobsSet, so that is the one place this listens: a short while
    after any save it compares each project's days with what it already put
-   in HighLevel and creates, moves or cancels to match.
+   in the old CRM and creates, moves or cancels to match.
 
    What it put there is remembered on the project, j.sched.ghl =
    { 'YYYY-MM-DD': { id, sig } }, so the Calendar page can leave those out
-   of the HighLevel list (it already draws project days itself) and nothing
+   of the old CRM list (it already draws project days itself) and nothing
    is booked twice. Customers are not texted: the calendar function books
    these with notifications off. Crew and subs never sync; example
    projects never sync.
@@ -25,7 +25,7 @@
     return (window.bpFx ? bpFx(url, body) : fetch(url, { method: 'POST', headers: { 'Authorization': 'Bearer ' + window.BP_ANON, 'apikey': window.BP_ANON, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }))
       .then(function (r) { return r.json(); });
   };
-  /* HighLevel not connected for this account: stop trying for the session, quietly */
+  /* the old CRM not connected for this account: stop trying for the session, quietly */
   var off = false, warned = false;
   var notConnected = function (r) { return !!(r && r.ok === false && /connect|not set up|no location|location id|403/i.test(String(r.error || r.message || '') + ' ' + (r.status || ''))); };
   var cal = function (b) {
@@ -55,7 +55,7 @@
   }
   var sigOf = function (w) { return w.start + '|' + w.end + '|' + w.title + '|' + w.address; };
 
-  /* the HighLevel contact for a project: the one it already has, else a match by phone/email/name, else a new one */
+  /* the old CRM contact for a project: the one it already has, else a match by phone/email/name, else a new one */
   async function contactFor(j) {
     if (j.contactId) return j.contactId;
     try { if (window.bpEnsureContacts) await window.bpEnsureContacts(); } catch (e) {}
@@ -114,7 +114,7 @@
           var w = want(j, move[b]);
           var rm = await cal({ action: 'update', id: have[move[b]].id, startTime: w.start, endTime: w.end, title: w.title, address: w.address }).catch(function () { return null; });
           if (rm && rm.ok) next[move[b]] = { id: have[move[b]].id, sig: sigOf(w) };
-          else if (rm && rm.status === 404) delete next[move[b]];   /* removed in HighLevel: book it again next pass */
+          else if (rm && rm.status === 404) delete next[move[b]];   /* removed in the old CRM: book it again next pass */
           else fail++;
         }
         for (var c = 0; c < add.length && cid; c++) {
@@ -122,7 +122,7 @@
           var rc = await cal({ action: 'create', contactId: cid, startTime: wa.start, endTime: wa.end, title: wa.title, address: wa.address }).catch(function () { return null; });
           if (rc && rc.ok && rc.id) next[add[c]] = { id: rc.id, sig: sigOf(wa) }; else fail++;
         }
-        if (add.length && !cid) off = true;   /* no HighLevel contact could be made: HighLevel isn't set up here */
+        if (add.length && !cid) off = true;   /* nothing outside BuilderPro contact could be made: the old CRM isn't set up here */
         j.sched = Object.assign({}, s, { ghl: next }); changed = true;
         seen[j.id] = next;
       }

@@ -22,7 +22,7 @@ function bpChkKind(c){var id=String(c.calc_id||'roofing'),m=id.match(/^(health|d
    where each came from is read from the intake logs: lead_log (calculators, website
    forms, online booking), lead_events (Angi, Thumbtack and the rest, from email) and
    roof_checks (the self-checks). A contact none of them knows came in by a call, a
-   text or by hand. Calls the receptionist answered come from the HighLevel dashboard. */
+   text or by hand. Calls the receptionist answered come from the old CRM dashboard. */
 var LS_SRC_COL={'Calculators':'#096D4F','Website forms':'#51BF9E','Online booking':'#13A27E','Lead services':'#1F2125','Calls, texts & added by hand':'#CDD5E0'};
 function bpLsSrcOf(src){ src=String(src||''); if(/book/i.test(src))return 'Online booking'; if(/calc|estimat|check|damage|health|quote/i.test(src))return 'Calculators'; return 'Website forms'; }
 function bpLsKey(r){ var p=String(r.phone||'').replace(/\D/g,'').slice(-10); return p||String(r.email||'').toLowerCase().trim(); }
