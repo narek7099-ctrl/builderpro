@@ -355,7 +355,7 @@
     ].join('\n');
     document.head.appendChild(c);
   }
-  var KC = { tool: '#096D4F', page: '#43B593', web: '#13A27E', mgr: 'var(--nv)', you: '#13A27E' };
+  var KC = { tool: '#096D4F', page: '#43B593', web: '#13A27E', mgr: '#096D4F' };
   var SC = { ready: '#13A27E', work: '#096D4F', queue: '#9aa6b6', need: '#096D4F' };
   function matches(k) {
     var g = A.grp || 'all', q = String(A.q || '').toLowerCase().trim(), f = A.flt || 'all', t = stateOf(k)[2];
@@ -373,94 +373,94 @@
     return MOTION ? '<circle r="3" style="fill:' + color + '"><animateMotion dur="' + (2.8 + (i % 4) * 0.45) + 's" begin="' + (i * 0.3) + 's" repeatCount="indefinite" keyPoints="' + (back ? '1;0' : '0;1') + '" keyTimes="0;1" calcMode="linear"><mpath href="#' + id + '"/></animateMotion></circle>' : '';
   }
   function cut(s, n) { return s.length > n ? s.slice(0, n - 1) + '…' : s; }
-  /* the whole team, as the same flow as one assistant up close: you on the left (you approve
-     what goes out), the AI CEO in the middle, the ten assistants on the right, each on a curve
-     with a dot running out along it (the CEO handing out work). The ring is the assistant's
-     status, the badge its open tasks; tap one to close in on it. */
+  /* the whole team, top to bottom (owner, 2026-12-25: "remove the you, the ceo on top, top to bottom"):
+     the AI CEO on top and the assistants in two rows under it, the back row in the gaps of the front
+     one so no line crosses a name. A dot runs down each line (the CEO handing out work). The ring is
+     the assistant's status, the badge its open tasks; tap one to close in on it. What waits for the
+     owner's OK is the button in the bar. */
+  function rowsUnder(list, W, x0, x1, y1, y2) {
+    var half = Math.ceil(list.length / 2), back = list.length - half, span = Math.max(half - 1, back ? back - 0.5 : 0) || 1, u = W * (x1 - x0) / span;
+    var one = list.length < 5, a = [];
+    if (one) { u = Math.min(W * (x1 - x0) / Math.max(1, list.length - 1), 190); list.forEach(function (d, j) { a.push({ x: W / 2 + (j - (list.length - 1) / 2) * u, y: y1, d: d }); }); }
+    else { u = Math.min(u, 210); list.forEach(function (d, j) { var b = j >= half; a.push({ x: W / 2 + ((b ? j - half + 0.5 : j) - span / 2) * u, y: b ? y2 : y1, b: b, d: d }); }); }
+    a.u = u; return a;
+  }
+  function downTo(cx, sy, p, y1, r) {
+    var e = p.b ? y1 - r - 10 : p.y, m = (sy + y1 - r) / 2 + 6;
+    return Math.abs(p.x - cx) < 2 ? 'M' + cx + ' ' + sy + ' L' + p.x + ' ' + p.y
+      : 'M' + cx + ' ' + sy + ' C' + cx + ' ' + m + ' ' + p.x + ' ' + m + ' ' + p.x + ' ' + e + (p.b ? ' L' + p.x + ' ' + p.y : '');
+  }
   function teamMap(W, H) {
     var small = W < 600, links = '', nodes = '', dots = '', i = 0;
-    var cx = small ? W / 2 : W * 0.36, cy = small ? 206 : H / 2 + 8;
-    var you = { x: small ? W / 2 : W * 0.08, y: small ? 100 : cy };
-    var pts = [];
+    var R = small ? 36 : 46, r = small ? 23 : 27, cx = W / 2, cy = 126, y1 = 0, y2 = 0, pts = [];
     if (small) {
-      /* phones: an org chart. You on top, the AI CEO under you, a bar under its name, then
-         three columns of assistants hanging from the bar (2026-11-21: the curves from the
-         CEO's middle crossed every name) */
-      var cols = 3, top = 352, step = Math.min(96, Math.max(84, (H - top - 52) / Math.max(1, Math.ceil(RING.length / cols) - 1)));
-      RING.forEach(function (k, j) { pts.push({ x: W * (0.18 + 0.32 * (j % cols)), y: top + Math.floor(j / cols) * step, k: k, c: j % cols }); });
+      /* phones: a bar under the CEO's name, then three columns hanging from it */
+      var cols = 3, top = 272, step = Math.min(112, Math.max(84, (H - top - 60) / Math.max(1, Math.ceil(RING.length / cols) - 1)));
+      RING.forEach(function (k, j) { pts.push({ x: W * (0.18 + 0.32 * (j % cols)), y: top + Math.floor(j / cols) * step, d: k }); });
     } else {
-      var half = Math.ceil(RING.length / 2), stp = Math.min(92, (H - 120) / Math.max(1, half - 1 + 0.5)), y0 = cy - ((half - 1) * stp + stp / 2) / 2;
-      RING.forEach(function (k, j) { var b = j >= half, jj = b ? j - half : j; pts.push({ x: W * (b ? 0.87 : 0.66), y: y0 + jj * stp + (b ? stp / 2 : 0), k: k }); });
+      cy = 132; y2 = Math.min(H - 104, cy + 390);
+      var sh = Math.max(0, (H - 104 - y2) / 2); cy += sh; y2 += sh; y1 = cy + (y2 - cy) * 0.56;
+      pts = rowsUnder(RING, W, 0.09, 0.91, y1, y2);
     }
-    /* you */
-    var yd = small ? 'M' + cx + ' ' + (cy - 40) + ' L' + you.x + ' ' + (you.y + 20)
-      : 'M' + cx + ' ' + cy + ' C' + (cx + you.x) / 2 + ' ' + cy + ' ' + (cx + you.x) / 2 + ' ' + you.y + ' ' + you.x + ' ' + you.y;
-    links += '<path id="aimty" class="aim-l" stroke="#13A27E" stroke-opacity=".55" d="' + yd + '"/>';
-    dots += dot('aimty', 0, '#13A27E', true);
-    var pend = (A.st && A.st.pending) || 0, ry = small ? 17 : 21;
-    nodes += '<g class="aim-n" data-go="wait" tabindex="0" role="button" aria-label="Waiting for you"><circle class="b" cx="' + you.x + '" cy="' + you.y + '" r="' + ry + '" stroke="#13A27E"/>' + icon(you.x, you.y, 'person', small ? 15 : 22, '#13A27E')
-      + (pend ? '<circle cx="' + (you.x + ry * .72) + '" cy="' + (you.y - ry * .72) + '" r="9" fill="#096D4F"/><text x="' + (you.x + ry * .72) + '" y="' + (you.y - ry * .72 + 3.5) + '" text-anchor="middle" style="fill:#fff;font-size:10px">' + pend + '</text>' : '')
-      + '<text x="' + you.x + '" y="' + (you.y + ry + 15) + '" text-anchor="middle" style="font-size:12px">You</text>'
-      + (small ? '' : '<text class="s" x="' + you.x + '" y="' + (you.y + ry + 28) + '" text-anchor="middle">' + (pend ? pend + ' waiting for your OK' : 'approve what goes out') + '</text>') + '</g>';
-    /* the assistants */
     pts.forEach(function (p) {
-      var k = p.k, s = stateOf(k), on = matches(k), id = 'aimt' + (i++), t = s[2], n = t.open + t.doing + t.blocked, col = s[0] === 'work' ? '#096D4F' : '#43B593';
-      var mx = (cx + p.x) / 2, my = (cy + p.y) / 2;
+      var k = p.d, s = stateOf(k), on = matches(k), id = 'aimt' + (i++), t = s[2], n = t.open + t.doing + t.blocked, col = s[0] === 'work' ? '#096D4F' : '#43B593';
       var bar = cy + 92, rc = 10, dx = p.x - cx, sg = dx > 0 ? 1 : -1;
       var d = small ? (Math.abs(dx) < 2 ? 'M' + cx + ' ' + (cy + 62) + ' L' + p.x + ' ' + p.y
           : 'M' + cx + ' ' + (cy + 62) + ' L' + cx + ' ' + (bar - rc) + ' Q' + cx + ' ' + bar + ' ' + (cx + sg * rc) + ' ' + bar + ' L' + (p.x - sg * rc) + ' ' + bar + ' Q' + p.x + ' ' + bar + ' ' + p.x + ' ' + (bar + rc) + ' L' + p.x + ' ' + p.y)
-        : 'M' + cx + ' ' + cy + ' C' + mx + ' ' + cy + ' ' + mx + ' ' + p.y + ' ' + p.x + ' ' + p.y;
+        : downTo(cx, cy + R, p, y1, r);
       links += '<path id="' + id + '" class="aim-l' + (on ? '' : ' dim') + '" stroke="' + col + '" stroke-opacity="' + (s[0] === 'work' ? '.85' : '.5') + '" d="' + d + '"/>';
       if (on) dots += dot(id, i, col);
-      var r = small ? 23 : 22;
       nodes += '<g class="aim-n' + (on ? '' : ' dim') + '" data-k="' + k + '" tabindex="0" role="button" aria-label="' + esc(AG[k].n) + '"><circle class="b" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + r + '" stroke="' + SC[s[0]] + '"/>'
         + icon(p.x, p.y, AG[k].ic, small ? 21 : 22, '#096D4F')
         + (n ? '<circle cx="' + (p.x + r * .72).toFixed(1) + '" cy="' + (p.y - r * .72).toFixed(1) + '" r="9" fill="#096D4F"/><text x="' + (p.x + r * .72).toFixed(1) + '" y="' + (p.y - r * .72 + 3.5).toFixed(1) + '" text-anchor="middle" style="fill:#fff;font-size:10px">' + n + '</text>' : '')
-        + '<text x="' + p.x.toFixed(1) + '" y="' + (p.y + r + 16).toFixed(1) + '" text-anchor="middle" style="font-size:' + (small ? 12.5 : 12) + 'px">' + esc(AG[k].n) + '</text>'
-        + (small ? '' : '<text class="s" x="' + p.x.toFixed(1) + '" y="' + (p.y + r + 28).toFixed(1) + '" text-anchor="middle">' + s[1] + '</text>') + '</g>';
+        + '<text x="' + p.x.toFixed(1) + '" y="' + (p.y + r + 17).toFixed(1) + '" text-anchor="middle" style="font-size:' + (small ? 12.5 : 13) + 'px">' + esc(AG[k].n) + '</text>'
+        + (small ? '' : '<text class="s" x="' + p.x.toFixed(1) + '" y="' + (p.y + r + 31).toFixed(1) + '" text-anchor="middle">' + s[1] + '</text>') + '</g>';
     });
-    /* the AI CEO */
-    var R = small ? 36 : 42, con = matches('ceo');
+    /* the AI CEO: on wide screens its name sits beside it, so the lines leave straight from the circle */
+    var con = matches('ceo');
     var ceo = '<g class="aim-n aim-ceo' + (con ? '' : ' dim') + '" data-k="ceo" tabindex="0" role="button" aria-label="AI CEO">'
       + '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 7) + '" fill="rgba(10,110,80,.12)"/><circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#096D4F" stroke="#fff" stroke-width="3"/>'
-      + icon(cx, cy, AG.ceo.ic, small ? 32 : 36, '#fff') + '<text x="' + cx + '" y="' + (cy + R + 20) + '" text-anchor="middle" style="font-size:' + (small ? 15 : 14) + 'px;font-weight:700">AI CEO</text>'
-      + (small ? '' : '<text class="s" x="' + cx + '" y="' + (cy + R + 32) + '" text-anchor="middle">manages ' + RING.length + ' assistants</text>') + '</g>';
+      + icon(cx, cy, AG.ceo.ic, small ? 32 : 36, '#fff')
+      + (small ? '<text x="' + cx + '" y="' + (cy + R + 20) + '" text-anchor="middle" style="font-size:15px;font-weight:700">AI CEO</text>'
+        : '<text x="' + (cx + R + 20) + '" y="' + (cy - 1) + '" style="font-size:16px;font-weight:700">AI CEO</text><text class="s" x="' + (cx + R + 20) + '" y="' + (cy + 16) + '" style="font-size:12px">manages ' + RING.length + ' assistants</text>') + '</g>';
     return '<g class="aim-in">' + links + dots + nodes + '</g>' + ceo;
   }
-  /* one assistant up close: the AI CEO and you on one side, everything it works from on the other */
+  /* one assistant up close, the same way down: the AI CEO on top, the assistant, everything it works from under it */
   function focusMap(k, W, H) {
-    var small = W < 600, c = connList(k), links = '', nodes = '', dots = '', i = 0;
-    var cx = small ? W / 2 : W * 0.4, cy = small ? 206 : H / 2;
-    var left = k === 'ceo' ? [{ n: 'You', ic: 'person', kind: 'you', s: 'approve what goes out' }] : [{ n: 'AI CEO', ic: 'monitoring', kind: 'mgr', s: 'hands out tasks', k: 'ceo' }, { n: 'You', ic: 'person', kind: 'you', s: 'approve what goes out' }];
-    var pts = [];
+    var small = W < 600, c = connList(k), links = '', nodes = '', dots = '', i = 0, boss = k !== 'ceo';
+    var R = small ? 36 : 40, r = small ? 22 : 21, cx = W / 2, cy = small ? (boss ? 206 : 126) : 0, uy = 100, y1 = 0, y2 = 0, pts = [];
     if (small) {
-      left.forEach(function (d, j) { pts.push({ x: left.length === 1 ? W / 2 : (j ? W * 0.78 : W * 0.22), y: 100, d: d, up: 1 }); });
-      var cols = 3, top = 352, step = Math.min(92, Math.max(80, (H - top - 52) / Math.max(1, Math.ceil(c.length / cols) - 1)));
+      var cols = 3, top = cy + 146, step = Math.min(92, Math.max(80, (H - top - 52) / Math.max(1, Math.ceil(c.length / cols) - 1)));
       c.forEach(function (d, j) { pts.push({ x: W * (0.18 + 0.32 * (j % cols)), y: top + Math.floor(j / cols) * step, d: d }); });
     } else {
-      left.forEach(function (d, j) { pts.push({ x: W * 0.1, y: left.length === 1 ? cy : H * (0.3 + 0.4 * j), d: d }); });
-      var half = Math.ceil(c.length / 2), stp = Math.min(78, (H - 110) / Math.max(1, half - 1 + 0.5));
-      var y0 = cy - ((half - 1) * stp + stp / 2) / 2;
-      c.forEach(function (d, j) { var b = j >= half, jj = b ? j - half : j; pts.push({ x: W * (b ? 0.88 : 0.7), y: y0 + jj * stp + (b ? stp / 2 : 0), d: d }); });
+      cy = boss ? uy + Math.min(138, Math.max(94, H * 0.19)) : 132;
+      y2 = Math.min(H - 88, cy + 310);
+      var sh = Math.max(0, (H - 88 - y2) / 2); uy += sh; cy += sh; y2 += sh; y1 = cy + (y2 - cy) * 0.55;
+      pts = rowsUnder(c, W, 0.07, 0.93, y1, y2);
+    }
+    var lim = small ? 14 : Math.max(9, Math.min(20, Math.floor(pts.u / 6.4)));
+    var node = function (p, d, side) {
+      var col = KC[d.kind] || '#43B593', tx = side ? p.x + r + 12 : p.x, a = side ? '' : ' text-anchor="middle"';
+      return '<g class="aim-n"' + (d.k ? ' data-k="' + d.k + '" tabindex="0" role="button" aria-label="' + esc(d.n) + '"' : ' style="cursor:default"') + '><circle class="b" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + r + '" style="stroke:' + col + '"/>' + icon(p.x, p.y, d.ic, small ? 20 : 21, col)
+        + '<text x="' + tx.toFixed(1) + '" y="' + (side ? p.y - 1 : p.y + r + 15).toFixed(1) + '"' + a + ' style="font-size:' + (small || side ? 12.5 : 12) + 'px;font-weight:600">' + esc(d.k ? d.n : cut(d.n, lim)) + '</text>'
+        + (d.s && side ? '<text class="s" x="' + tx.toFixed(1) + '" y="' + (p.y + 14).toFixed(1) + '">' + d.s + '</text>' : '') + '</g>';
+    };
+    if (boss) {
+      links += '<path id="aimfb" class="aim-l" style="stroke:#096D4F" stroke-opacity=".5" d="M' + cx + ' ' + uy + ' L' + cx + ' ' + (cy - R) + '"/>'; dots += dot('aimfb', 0, '#096D4F');
+      nodes += node({ x: cx, y: uy }, { n: 'AI CEO', ic: 'monitoring', kind: 'mgr', s: 'hands out tasks', k: 'ceo' }, true);
     }
     pts.forEach(function (p) {
-      var col = KC[p.d.kind] || '#43B593', id = 'aimf' + (i++), mx = (cx + p.x) / 2, my = (cy + p.y) / 2;
+      var col = KC[p.d.kind] || '#43B593', id = 'aimf' + (i++);
       var bar = cy + 92, rc = 10, dx = p.x - cx, sg = dx > 0 ? 1 : -1;
-      var ex = p.x + (p.x < cx ? 23 : -23);
-      var d = small && p.up ? 'M' + cx + ' ' + (cy - 44) + ' C' + cx + ' ' + p.y + ' ' + cx + ' ' + p.y + ' ' + ex + ' ' + p.y
-        : small ? (Math.abs(dx) < 2 ? 'M' + cx + ' ' + (cy + 62) + ' L' + p.x + ' ' + p.y
+      var d = small ? (Math.abs(dx) < 2 ? 'M' + cx + ' ' + (cy + 62) + ' L' + p.x + ' ' + p.y
           : 'M' + cx + ' ' + (cy + 62) + ' L' + cx + ' ' + (bar - rc) + ' Q' + cx + ' ' + bar + ' ' + (cx + sg * rc) + ' ' + bar + ' L' + (p.x - sg * rc) + ' ' + bar + ' Q' + p.x + ' ' + bar + ' ' + p.x + ' ' + (bar + rc) + ' L' + p.x + ' ' + p.y)
-        : 'M' + cx + ' ' + cy + ' C' + mx + ' ' + cy + ' ' + mx + ' ' + p.y + ' ' + p.x + ' ' + p.y;
+        : downTo(cx, cy + R, p, y1, r);
       links += '<path id="' + id + '" class="aim-l" style="stroke:' + col + '" stroke-opacity=".5" d="' + d + '"/>';
-      dots += dot(id, i, col, p.x < cx || (small && p.y < cy));
-      var r = small ? 22 : 20;
-      nodes += '<g class="aim-n"' + (p.d.k ? ' data-k="' + p.d.k + '" tabindex="0" role="button"' : ' style="cursor:default"') + '><circle class="b" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + r + '" style="stroke:' + col + '"/>' + icon(p.x, p.y, p.d.ic, small ? 20 : 21, col)
-        + '<text x="' + p.x.toFixed(1) + '" y="' + (p.y + r + 14).toFixed(1) + '" text-anchor="middle" style="font-size:' + (small ? 12 : 11.5) + 'px;font-weight:600">' + esc(cut(p.d.n, small ? 14 : 18)) + '</text>'
-        + (p.d.s && !small ? '<text class="s" x="' + p.x.toFixed(1) + '" y="' + (p.y + r + 27).toFixed(1) + '" text-anchor="middle">' + p.d.s + '</text>' : '') + '</g>';
+      dots += dot(id, i, col);
+      nodes += node(p, p.d);
     });
-    var R = small ? 36 : 40;
     var me = '<g class="aim-in aim-n aim-ceo">' + '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 7) + '" fill="rgba(10,110,80,.12)"/><circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#096D4F" stroke="#fff" stroke-width="3"/>' + icon(cx, cy, AG[k].ic, small ? 32 : 36, '#fff')
-      + '<text x="' + cx + '" y="' + (cy + R + 20) + '" text-anchor="middle" style="font-family:inherit;font-size:' + (small ? 15 : 14) + 'px;font-weight:700;fill:var(--ink)">' + esc(AG[k].n) + '</text></g>';
+      + '<text x="' + (small ? cx : cx + R + 20) + '" y="' + (small ? cy + R + 20 : cy + 5) + '"' + (small ? ' text-anchor="middle"' : '') + ' style="font-family:inherit;font-size:' + (small ? 15 : 16) + 'px;font-weight:700;fill:var(--ink)">' + esc(AG[k].n) + '</text></g>';
     return '<g class="aim-in">' + links + dots + nodes + '</g>' + me;
   }
   /* what used to be on the top bar: the task board, what's waiting for you, and the CEO's briefing */
@@ -484,11 +484,11 @@
   }
   function drawSvg() {
     var host = $('aimMap'), svg = $('aimSvg'); if (!host || !svg) return;
+    host.classList.toggle('aim-all', !A.focus);
     var W = Math.max(300, host.clientWidth), H = Math.max(360, host.clientHeight);
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     svg.innerHTML = '<defs><linearGradient id="aimG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#096D4F"/><stop offset="1" stop-color="#13A27E"/></linearGradient></defs>'
       + (A.focus ? focusMap(A.sel, W, H) : teamMap(W, H));
-    svg.querySelectorAll('.aim-n[data-go]').forEach(function (g) { g.onclick = function () { A.tab = g.getAttribute('data-go'); draw(); }; g.onkeydown = function (e) { if (e.key === 'Enter') g.onclick(); }; });
     svg.querySelectorAll('.aim-n[data-k]').forEach(function (g) {
       var go = function () { pick(g.getAttribute('data-k'), true); };
       g.onclick = go; g.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };

@@ -1850,6 +1850,34 @@ body.cmpon .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
 /* the fuller state record on a report (2026-12-18): a flagged badge, the license history, the Google rating */
 .lic-ok.off{background:var(--amber-s);color:var(--amber) !important}
 .cf b+span{margin-top:2px}
+/* company pages: our drawings, a few and no more (2026-12-25, owner: "make the profiles look better but in limit").
+   One scene behind the name, the trade's own picture, and one picture on each card that asks for something.
+   The fact list and the rating keep their quiet line icons. */
+.cv{position:relative;isolation:isolate;display:flex;align-items:center;gap:22px;min-height:172px;margin-top:14px;padding:26px 28px;border-radius:26px;overflow:hidden;background:linear-gradient(100deg,#E6F6EF 0,#EDF8F3 48%,#FFF3DA 100%)}
+.cv.off{background:#F1F4F3}
+.cv-a{position:absolute;z-index:-1;right:0;bottom:0;width:46%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
+.cv-t{flex:none;display:grid;place-items:center;width:92px;height:92px;border-radius:24px;background:#fff;box-shadow:0 1px 2px rgba(21,24,28,.05),0 10px 26px -12px rgba(21,60,46,.28)}
+.cv-t .ti{width:62px;height:62px}
+.cv .pf-h{margin:0;max-width:52%}
+@media (max-width:1000px){.cv-a{width:40%}.cv .pf-h{max-width:58%}}
+.cv .pf-h h1{text-wrap:balance}
+.pf-m{display:flex;align-items:center;gap:18px}
+.pf-m .cv-t{width:76px;height:76px;border-radius:20px;background:#EDF8F3;box-shadow:none}.pf-m .cv-t .ti{width:52px;height:52px}
+.ckt-p{flex:none;display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:#fff}
+.ckt-p .hxi{width:62px;height:62px;margin-top:-4px}
+.cpg .facts .hxi{flex:none;width:36px;height:36px}
+.claim>.hxi,.rv-empty>.hxi{flex:none;width:52px;height:52px}
+.claim{align-items:center}
+.cpg .cf>.ms{color:var(--em)}
+@media (max-width:700px){
+  .cv{display:block;min-height:0;padding:92px 18px 18px;background:linear-gradient(180deg,#DDF3E9 0,#FFF3DA 128px,#F3FAF7 129px)}
+  .cv.off{padding-top:18px;background:#F1F4F3}
+  .cv-a{top:0;bottom:auto;width:100%;height:129px;-webkit-mask-image:none;mask-image:none}
+  .cv-t{width:74px;height:74px;border-radius:20px;margin-bottom:12px}.cv-t .ti{width:50px;height:50px}
+  .cv .pf-h{max-width:none}
+  .pf-m{gap:14px}.pf-m .cv-t{width:60px;height:60px;margin:0;border-radius:16px}.pf-m .cv-t .ti{width:42px;height:42px}
+  .ckt-p{width:62px;height:62px}.ckt-p .hxi{width:46px;height:46px}
+}
 .rhx{list-style:none;margin:0;padding:4px 0 0}
 .rhx li{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:0 0 18px 24px}
 .rhx li::before{content:'';position:absolute;left:3px;top:5px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--em)}
@@ -3423,8 +3451,18 @@ var HX = {
   lic: '<rect x="2.500" y="6" width="23" height="17" rx="2.600" fill="#FFF1D2" stroke="#E0A26C" stroke-width="1.300"/><circle cx="9" cy="12.600" r="2.800" fill="#D2603A"/><path d="M4.800 19.500a4.300 4.300 0 0 1 8.400 0z" fill="#D2603A"/><path d="M15.500 11h7M15.500 14.500h5" stroke="#C98C5C" stroke-width="1.700" stroke-linecap="round"/><path d="M16.500 17.500c2.500 0 4.500-.8 6.200-2.100 1.700 1.300 3.700 2.100 6.200 2.100V22c0 4-2.300 6.300-6.200 8-3.900-1.700-6.200-4-6.200-8z" fill="#16A37F"/><path d="m19.800 22.500 2.200 2.200 3.900-4.200" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/>',
   permit: '<path d="M6 3h14l6 6v20H6z" fill="#F6FAF8" stroke="#A9B8B3" stroke-width="1.300" stroke-linejoin="round"/><path d="M20 3v6h6z" fill="#A9B8B3"/><path d="m10 16 6-4.600 6 4.600v7H10z" fill="#F3B63A"/><path d="m8.800 16.600 7.200-5.600 7.200 5.600" fill="none" stroke="#D2603A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="14.300" y="18.500" width="3.400" height="4.500" fill="#16A37F"/><path d="M10 26h9" stroke="#A9B8B3" stroke-width="1.500" stroke-linecap="round"/>',
   ask: '<path d="M4 5h18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H12l-5 5v-5H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#3FAF86"/><path d="M10.500 10.300a2.700 2.700 0 1 1 3.900 2.400c-.9.500-1.300 1-1.300 1.900" fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round"/><circle cx="13.100" cy="17" r="1.200" fill="#fff"/><path d="M18 22.500h8.500a2.300 2.300 0 0 0 2.300-2.300v-6.500a2.300 2.300 0 0 1 2.200 2.300v8a2.300 2.300 0 0 1-2.300 2.300v3.200l-3.200-3.200h-5.200a2.300 2.300 0 0 1-2.300-2.300z" fill="#F3B63A"/>',
+  review: '<path d="M5 4h22a3.200 3.200 0 0 1 3.200 3.200v13A3.200 3.200 0 0 1 27 23.400H16L9.500 29v-5.600H5a3.200 3.200 0 0 1-3.200-3.200v-13A3.200 3.200 0 0 1 5 4z" fill="#3FAF86"/><path d="m16 6.800 2.150 4.500 4.900.65-3.600 3.400.9 4.900L16 17.900l-4.350 2.350.9-4.900-3.600-3.400 4.900-.65z" fill="#F8CE6A"/>',
+  shop: '<path d="M5 13h22v15H5z" fill="#FFF1D2"/><path d="M8 17.500h7.500v6H8z" fill="#9FE0D3"/><path d="M18.500 17.500H24V28h-5.500z" fill="#16A37F"/><path d="M5.500 5h21l3 8h-27z" fill="#D2603A"/><path d="M10.200 5h3.900l-.9 8H8zM17.900 5h3.900L24 13h-5.200z" fill="#FFF1D2"/><path d="M2.500 13h27a2.700 2.700 0 0 1-5.400 0 2.700 2.700 0 0 1-5.400 0 2.700 2.700 0 0 1-5.400 0 2.700 2.700 0 0 1-5.400 0 2.700 2.700 0 0 1-5.400 0z" fill="#B9472A"/><path d="M3 28h26" stroke="#8C5633" stroke-width="2" stroke-linecap="round"/>',
   heart: '<path d="M5.500 14h21v14.500h-21z" fill="#FFF1D2"/><path d="M2.600 15.200 16 3.600l13.400 11.600" fill="none" stroke="#D2603A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 26c-5-3.300-7.300-5.500-7.300-8.200a3.800 3.800 0 0 1 7.300-1.500 3.800 3.800 0 0 1 7.300 1.500C23.300 20.500 21 22.700 16 26z" fill="#16A37F"/>'
 };
+/* a company page's one piece of scenery (2026-12-25): our hills, sun and house, faded in behind the name */
+var PF_ART = '<svg class="cv-a" viewBox="0 0 640 200" aria-hidden="true" preserveAspectRatio="xMaxYMax slice"><circle cx="318" cy="62" r="30" fill="#F7B267"/><circle cx="318" cy="62" r="44" fill="#F7B267" opacity=".25"/>'
+  + '<path d="M0 158Q110 96 236 136T468 108 640 122V200H0Z" fill="#A9DCC2"/><path d="M0 182Q150 128 300 162T640 142V200H0Z" fill="#7CC7A2"/>'
+  + '<g><path d="M452 164V104h96v60z" fill="#FFF6E2"/><path d="M516 60h13v30h-13z" fill="#B9472A"/><path d="M440 108 500 58l60 50" fill="#D2603A"/><path d="M440 108 500 58l60 50" fill="none" stroke="#B9472A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M488 164v-28a12 12 0 0 1 24 0v28z" fill="#16A37F"/><rect x="462" y="118" width="17" height="17" rx="2" fill="#9FE0D3"/><rect x="521" y="118" width="17" height="17" rx="2" fill="#9FE0D3"/></g>'
+  + '<g><path d="M411 128h6v38h-6z" fill="#8C5633"/><circle cx="414" cy="112" r="21" fill="#2C8465"/><circle cx="407" cy="105" r="11" fill="#3FAF86"/><path d="M587 124h7v44h-7z" fill="#8C5633"/><circle cx="590" cy="104" r="27" fill="#1F7D5E"/><circle cx="581" cy="95" r="14" fill="#3FAF86"/></g>'
+  + '<path d="M0 196Q180 158 372 180T640 162V200H0Z" fill="#54AD80"/></svg>';
+/* the picture for what they're licensed for, never guessed from the name */
+function tPic(t) { var i = catIdx(t); return tIcon(i < 14 || /general|build/i.test(t) ? CATS[i][0] : 'all'); }
 function hxIcon(k) { return '<svg class="ti hxi" viewBox="0 0 32 32" aria-hidden="true">' + HX[k] + '</svg>'; }
 /* the trades as one row of chips, on every results screen: tap one to search it */
 function tradeRow() {
@@ -4212,7 +4250,7 @@ function drawReport(p, id, rvd, crumb) {
     + ratingHtml(p, id, rvd)
     + reviewsHtml(id, rvd)
     + '<div class="sx">' + quoteCta(p.rvOff ? '' : p.lic) + '</div>'
-    + (p.rvOff ? '' : '<div class="sx"><div class="claim"><span class="ms">storefront</span><div><b>Is this your business?</b><span>Claim this listing free to add your details and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>')
+    + (p.rvOff ? '' : '<div class="sx"><div class="claim">' + hxIcon('shop') + '<div><b>Is this your business?</b><span>Claim this listing free to add your details and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>')
     + '</div>' + repPanel(p) + '</div></div>' + mobileBar(p, false);
   $('main').innerHTML = h;
   if (rev && B) scoreCount(B.s);
@@ -6096,7 +6134,7 @@ function drawProfile() {
   var photos = member ? (p.photos || (p.cover ? [p.cover] : [])).slice(0, 8) : [];
   var strip = photos.length ? '<div class="strip">' + photos.map(function (u, i) { return '<div class="md"><img src="' + esc(u) + '" alt="' + esc(name) + ' work photo ' + (i + 1) + '"' + (i > 1 ? ' loading="lazy"' : '') + '></div>'; }).join('') + '</div>'
     : '';
-  var h = '<div class="wrap pf">' + crumb + '<div class="pf-h"><h1>' + esc(name) + '</h1>' + (p.tagline ? '<p class="tagl">' + esc(p.tagline) + '</p>' : '') + '<div class="m">' + meta1 + '</div></div><div class="acts">' + acts + '</div>' + strip + '<div class="pf-b"><div>';
+  var h = '<div class="wrap pf">' + crumb + '<div class="pf-h pf-m"><span class="cv-t">' + tPic(trade) + '</span><div><h1>' + esc(name) + '</h1>' + (p.tagline ? '<p class="tagl">' + esc(p.tagline) + '</p>' : '') + '<div class="m">' + meta1 + '</div></div></div><div class="acts">' + acts + '</div>' + strip + '<div class="pf-b"><div>';
   if (member) {
     if (full && full.loading) h += '<div class="sx"><div class="skel" style="height:80px"></div></div>';
     h += workHtml(p);
@@ -6145,20 +6183,20 @@ function drawCompany(p, id, rvd, crumb) {
   fact('storefront', 'Also known as', p.dba ? esc(p.dba) : '');
   fact('apartment', 'Business type', p.more && BTYPE[p.more.btype] ? BTYPE[p.more.btype] : '');
   var susp = p.off ? '<div class="sx"><ul class="rck"><li class="k-stop"><span class="ms">error</span><div><b>License shows as suspended</b><span>The state\'s file' + (dLong(p.asOf) ? ' dated ' + dLong(p.asOf) : '') + ' lists this license as suspended. See the report for what that means, and check today\'s status on the state board\'s site.</span></div></li></ul></div>' : '';
-  var teaser = '<div class="ckt"><div class="sco lock" aria-hidden="true"><svg viewBox="0 0 80 80"><circle class="sco-t" cx="40" cy="40" r="34"/></svg><span class="sco-n"><span class="ms">lock_open</span></span></div>'
+  var teaser = '<div class="ckt"><span class="ckt-p">' + hxIcon('score') + '</span>'
     + '<div class="ckt-t"><b>How does ' + esc(name) + ' check out?</b><span>See their BuilderPro Score out of 100, with the license, insurance, bond and permit history behind it.</span></div>'
     + '<button type="button" class="btn mint" onclick="BPM.seeReport()">See report<span class="ms">arrow_forward</span></button></div>';
   var wq = name + (p.city ? ' ' + title(p.city) : '') + ' CA';
-  var h = '<div class="wrap pf cpg">' + crumb + '<div class="pf-h"><p class="eyebrow">' + (p.off ? 'California contractor license' : 'Licensed California contractor') + '</p><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div></div>'
+  var h = '<div class="wrap pf cpg">' + crumb + '<div class="cv' + (p.off ? ' off' : '') + '">' + (p.off ? '' : PF_ART) + '<span class="cv-t">' + tPic(tr[0] || '') + '</span><div class="pf-h"><p class="eyebrow">' + (p.off ? 'California contractor license' : 'Licensed California contractor') + '</p><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div></div></div>'
     + '<div class="acts">' + acts + '</div><div class="pf-b"><div>' + susp
     + '<div class="sx">' + teaser + '</div>'
     + '<div class="sx"><h2>About</h2><div class="cfx">' + fx.join('') + '</div><p class="muted">From the California Contractors State License Board\'s public list.</p></div>'
     + ratingHtml(p, id, rvd)
     + reviewsHtml(id, rvd)
-    + '<div class="sx"><div class="claim"><span class="ms">storefront</span><div><b>Is this your business?</b><span>Claim this listing free to add your details, photos and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>'
+    + '<div class="sx"><div class="claim">' + hxIcon('shop') + '<div><b>Is this your business?</b><span>Claim this listing free to add your details, photos and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>'
     + '</div><aside class="panel"><h3>Before you hire</h3><ul class="facts">'
-    + '<li><span class="ms ok">fact_check</span><div><b>Run the free check</b><span>A score out of 100 from public records</span></div></li>'
-    + '<li><span class="ms">request_quote</span><div><b>Compare a few quotes</b><span>We reach out to up to 3 licensed pros near you</span></div></li></ul>'
+    + '<li>' + hxIcon('lic') + '<div><b>Run the free check</b><span>A score out of 100 from public records</span></div></li>'
+    + '<li>' + hxIcon('ask') + '<div><b>Compare a few quotes</b><span>From up to 3 licensed pros near you</span></div></li></ul>'
     + '<div class="cta"><button type="button" class="btn mint wide" onclick="BPM.seeReport()">See report</button><button type="button" class="btn line wide" style="margin-top:8px" onclick="BPM.quoteReq(\'' + esc(String(p.lic || '').replace(/\D/g, '')) + '\')">Get quotes to compare</button>'
     + '<div class="fine"><span class="ms">lock</span>Free, and no account needed.</div></div></aside></div></div>'
     + '<div class="mbar"><div><b>Check before you hire</b><span>Score, license, insurance, permits</span></div><button type="button" class="btn mint sm" onclick="BPM.seeReport()">See report</button></div>';
@@ -6180,7 +6218,7 @@ function reviewsHtml(id, d) {
   var sid = qid(id);
   if (!d) return '<div class="sx"><h2>Reviews</h2><div class="skel" style="height:90px"></div></div>';
   var btn = '<button type="button" class="btn line sm" onclick="BPM.review(\'' + sid + '\')"><span class="ms">rate_review</span>' + (d.mine ? 'Edit your review' : 'Write a review') + '</button>';
-  if (!d.n) return '<div class="sx"><h2>Reviews</h2><div class="rv-empty"><div class="stars s">' + stars(0) + '</div><div><b>No reviews yet</b><span>Hired them or got a quote? Your review helps your neighbors. No account needed.</span></div>' + btn + '</div></div>';
+  if (!d.n) return '<div class="sx"><h2>Reviews</h2><div class="rv-empty">' + hxIcon('review') + '<div><b>No reviews yet</b><span>Hired them or got a quote? Your review helps your neighbors. No account needed.</span></div>' + btn + '</div></div>';
   var max = Math.max.apply(null, d.dist.concat([1]));
   var sum = '<div class="rv-sum"><div class="rv-big"><b>' + (+d.avg).toFixed(1) + '</b><div class="stars s">' + stars(+d.avg) + '</div><span>' + d.n + (d.n === 1 ? ' review' : ' reviews') + '</span>' + (d.hired ? '<span>' + d.hired + ' hired them</span>' : '') + '</div>'
     + '<div class="rv-bars">' + d.dist.map(function (n, i) { return '<div><span>' + (5 - i) + '</span><span class="ms f">star</span><i><em style="width:' + Math.round(100 * n / max) + '%"></em></i><span>' + n + '</span></div>'; }).join('') + '</div></div>';
