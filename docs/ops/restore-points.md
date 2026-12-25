@@ -739,3 +739,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-24 one mint look and motion across the app, payouts page, Find a Pro projects, My projects in the search (20261224k): restore to ab53e29
 - 2026-12-24 subcontractor app mint tiles, pick badge fits on phones (20261224l): restore to e690523
 - 2026-12-25 My projects and Account always in the search (homeowner portal), step-by-step Find a Pro profile and projects (20261224m): restore to 523f78e
+- 2026-12-25 project page in the search's frame, AI Team table removed (20261225a): restore to 35123c0

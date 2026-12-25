@@ -344,11 +344,6 @@
       '#bpx.bpx-dark .aim-st.ready{background:rgba(19,158,124,.14)}#bpx.bpx-dark .aim-st.work{background:rgba(10,110,80,.2);color:#7DCFB6}#bpx.bpx-dark .aim-st.queue{background:rgba(255,255,255,.08);color:#CCD4DE}',
       '.aim-pr{font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px;background:#096D4F;color:#fff;vertical-align:1px}',
       /* everyone, as a list under the map */
-      '.aim-list{margin-top:14px;padding:6px!important}',
-      '.aim-r{display:grid;grid-template-columns:minmax(150px,1.2fr) minmax(110px,.8fr) minmax(120px,1fr) 50px 96px;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;cursor:pointer}',
-      '.aim-r:hover{background:var(--soft)}.aim-r.on{background:#E8F7F3}#bpx.bpx-dark .aim-r.on{background:rgba(10,110,80,.12)}',
-      '.aim-r+.aim-r{box-shadow:inset 0 1px 0 var(--ln2)}',
-      '.aim-rh{cursor:default;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu2)}.aim-rh:hover{background:none}',
       '.aim-nm{display:flex;align-items:center;gap:10px;min-width:0}.aim-nm b{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.aim-nm .aim-av{width:30px;height:30px;border-radius:9px}.aim-nm .aim-av .ms{font-size:17px}',
       '.aim-g{color:var(--mu);font-size:12.5px}',
       '.aim-ic{display:flex;gap:4px;align-items:center}.aim-ic i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--soft);font-style:normal}.aim-ic i .ms{font-size:13px}.aim-ic small{color:var(--mu);font-size:11.5px}',
@@ -519,17 +514,6 @@
       + '<div class="aim-pane">' + body + '</div>'
       + '<div class="aim-cta"><button type="button" class="bpx-btn" data-chat="1"><span class="ms">chat</span>Chat with ' + esc(AG[k].n) + '</button><button type="button" class="bpx-btn ghost" data-give="1" style="flex:0 0 auto"><span class="ms">add_task</span>Task</button></div>';
   }
-  function listHtml() {
-    var rows = ORDER.filter(matches);
-    if (!rows.length) return '<div class="aim-empty">No one on your team matches that.</div>';
-    return '<div class="aim-r aim-rh"><span>Assistant</span><span class="aim-g">Group</span><span>Connected to</span><span style="text-align:center">Tasks</span><span>Status</span></div>' + rows.map(function (k) {
-      var s = stateOf(k), t = s[2], n = t.open + t.doing + t.blocked, c = connList(k);
-      return '<div class="aim-r' + (A.sel === k && A.focus ? ' on' : '') + '" data-k="' + k + '" role="button" tabindex="0"><span class="aim-nm"><span class="aim-av' + (k === 'ceo' ? ' ceo' : '') + '"><span class="ms">' + AG[k].ic + '</span></span><b>' + esc(AG[k].n) + '</b></span>'
-        + '<span class="aim-g">' + esc(k === 'ceo' ? 'Manager' : groupOf(k)[1]) + '</span>'
-        + '<span class="aim-ic">' + c.slice(0, 5).map(function (x) { return '<i title="' + esc(x.n) + '"><span class="ms" style="color:' + KC[x.kind] + '">' + x.ic + '</span></i>'; }).join('') + (c.length > 5 ? '<small>+' + (c.length - 5) + '</small>' : '') + '</span>'
-        + '<span class="aim-tn' + (n ? '' : ' z') + '">' + (n || '·') + '</span><span class="aim-st ' + s[0] + '"><i></i>' + s[1] + '</span></div>';
-    }).join('');
-  }
   function topHtml() {
     var st = A.st || {}, w = ORDER.filter(function (k) { return stateOf(k)[2].doing; }).length, wt = ORDER.filter(function (k) { var t = stateOf(k)[2]; return t.open + t.doing + t.blocked; }).length;
     var k = function (id, ic, lbl, v, go) { return '<button type="button" class="aim-k' + (!go && (A.flt || 'all') === id ? ' on' : '') + '" ' + (go ? 'data-go="' + go + '"' : 'data-f="' + id + '"') + '><span class="ms">' + ic + '</span>' + lbl + ' <b>' + v + '</b></button>'; };
@@ -541,7 +525,6 @@
     A.sel = k; if (focus) A.focus = true;
     var m = $('aimMap'); if (m) { m.innerHTML = mapHtml(); drawSvg(); wireMap(); if (focus && m.getBoundingClientRect().top < 0) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     var d = $('aimDet'); if (d) { d.innerHTML = detHtml(); wireDet(); }
-    var l = $('aimList'); if (l) { l.innerHTML = listHtml(); wireList(); }
   }
   function chatWith(k, text) { A.tab = 'chat'; A.agent = k; A.thread = null; draw(); if (text) setTimeout(function () { var i = $('aiIn'); if (i) { i.value = text; if (i.bpFit) i.bpFit(); i.focus(); } }, 400); }
   function wireMap() {
@@ -560,23 +543,16 @@
     d.querySelectorAll('[data-give]').forEach(function (b) { b.onclick = function () { var k = A.sel; A.tab = 'tasks'; draw(); setTimeout(function () { var w = $('tkWho'); if (w && k !== 'ceo') w.value = k; var t = $('tkT'); if (t) t.focus(); }, 60); }; });
     d.querySelectorAll('[data-task]').forEach(function (b) { b.onclick = function () { var t = (A.tk || []).filter(function (x) { return x.id === b.getAttribute('data-task'); })[0]; if (t && t.thread_id) { A.tab = 'chat'; A.agent = t.assignee; A.thread = t.thread_id; lastThread(t.assignee, t.thread_id); draw(); } else { A.tab = 'tasks'; draw(); } }; });
   }
-  function wireList() {
-    var l = $('aimList'); if (!l) return;
-    l.querySelectorAll('.aim-r[data-k]').forEach(function (r) {
-      var go = function () { pick(r.getAttribute('data-k'), true); var m = $('aimMap'); if (m && m.getBoundingClientRect().top < 60) m.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-      r.onclick = go; r.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
-    });
-  }
-  function refilter() { drawSvg(); var l = $('aimList'); if (l) { l.innerHTML = listHtml(); wireList(); } }
+  function refilter() { drawSvg(); }
   function consoleView() {
     aicCss(); boardCss();
     if (!A.sel || !AG[A.sel]) A.sel = 'ceo';
     var b = $('aiBody');
     /* the map is the page (2026-11-18): no counts row, no group buttons, no side card */
     A.flt = 'all'; A.grp = 'all';
-    b.innerHTML = '<div class="aim" id="aim"><div class="bpx-panel aim-map" id="aimMap">' + mapHtml() + '</div>'
-      + '<div class="bpx-panel aim-list" id="aimList">' + listHtml() + '</div></div>';
-    drawSvg(); wireMap(); wireList();
+    b.innerHTML = '<div class="aim" id="aim"><div class="bpx-panel aim-map" id="aimMap">' + mapHtml() + '</div></div>';
+    /* no table under it (owner, 2026-12-25): tap someone on the map */
+    drawSvg(); wireMap();
     /* the map is drawn to its box: draw it again when the box changes size (rotation, sidebar) */
     if (!window.__aimRs) { window.__aimRs = 1; var t = 0; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { var m = $('aimMap'); if (m && Math.abs((m._w || 0) - m.clientWidth) > 8) drawSvg(); }, 150); }); }
     api({ op: 'tasks' }).then(function (r) { if (r && r.ok) A.tk = r.data || []; });
