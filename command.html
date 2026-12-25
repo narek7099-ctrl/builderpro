@@ -309,22 +309,48 @@ html.dark .side .glide{background:var(--card2)}
 main>h2:first-child,main .bhead:not(.keep) h2{display:none}
 main>h2:first-child+.muted,main>h2:first-child+p.muted{margin-top:0!important;max-width:80ch}
 .tabbar{display:none}
+.sub{display:flex;gap:4px;margin:4px 24px 12px;padding:4px;background:var(--card);border-radius:999px;box-shadow:var(--sh);width:fit-content;max-width:calc(100% - 48px);overflow-x:auto;scrollbar-width:none}.sub::-webkit-scrollbar{display:none}
+html.dark .sub{border:1px solid var(--line)}
+.sub button{flex:0 0 auto;border:0;background:none;border-radius:999px;min-height:36px;padding:6px 16px;font-weight:600;font-size:13.5px;color:var(--mut);white-space:nowrap;transition:background .2s,color .2s}
+.sub button:hover{color:var(--ink)}.sub button.on{background:var(--mint-s);color:var(--mint-t)}
+.sub .n{display:inline-block;margin-left:6px;min-width:18px;padding:0 5px;border-radius:999px;background:var(--mint);color:#1F2125;font-size:11.5px;line-height:18px;text-align:center}
+.sub.hidden,.sub .n.hidden{display:none}
+.side button{min-height:44px;font-size:15px;margin-bottom:2px}
+/* the first page and Money, in big plain pieces */
+.now{display:flex;align-items:center;gap:16px;padding:20px 22px;margin-bottom:14px}
+.now>i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--mint-s);color:var(--ok-t);flex:0 0 auto}
+.now.warn>i{background:var(--warn-s);color:var(--warn)}
+.now b{display:block;font-size:20px;letter-spacing:-.02em;line-height:1.25}.now span{color:var(--mut);font-size:14px}
+.eq{display:grid;grid-template-columns:1fr auto 1fr auto 1.15fr;align-items:center;gap:8px 18px;padding:22px;margin-bottom:14px;width:100%;text-align:left;color:var(--ink)}
+.eq small{display:block;color:var(--mut);font-size:13.5px}.eq b{display:block;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}
+.eq u{text-decoration:none;font-size:24px;color:var(--dim)}.eq .r{background:var(--mint-s);border-radius:14px;padding:12px 16px}.eq .r small{color:var(--mint-t)}.eq .r.neg{background:var(--warn-s)}.eq .r.neg small{color:var(--warn)}
+.eq p{grid-column:1/-1;margin:4px 0 0;font-size:14px;color:var(--mut)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.three button{text-align:left;padding:16px 18px;color:var(--ink);transition:transform .2s var(--ease)}.three button:hover{transform:translateY(-2px)}
+.three small{display:block;font-size:13.5px;color:var(--mut)}.three b{font-size:28px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.card.now,.card.eq,.three .card{border-width:0}html.dark .card.now,html.dark .card.eq,html.dark .three .card{border-width:1px}
+.pay{list-style:none;margin:8px 0 0;padding:0}.pay li{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}.pay li:first-child{border-top:0}
+.pay span{flex:1;min-width:0}.pay small{display:block;color:var(--mut);font-size:12.5px}.pay b{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}.pay .tot{border-top:2px solid var(--line2);font-weight:700}
+.more{margin-top:12px}.more>summary{list-style:none;display:flex;align-items:center;gap:10px;font-weight:650;font-size:15px;min-height:28px}.more>summary::-webkit-details-marker{display:none}
+.more>summary:after{content:"\ea5f";font-family:tabler-icons;color:var(--dim);margin-left:auto;transition:transform .25s var(--ease)}.more[open]>summary:after{transform:rotate(180deg)}.more>summary small{color:var(--mut);font-weight:500;font-size:13px}
+.more>div{margin-top:12px;animation:ccLoad .28s ease-out both}
 @media (max-width:900px){
   .shell{grid-template-columns:minmax(0,1fr)}
   .shell{padding-top:56px}.top{position:fixed;left:0;right:0;height:56px;padding:0 16px}main .cu-act{flex-wrap:wrap}main .cu-act>div{flex:1 1 calc(100% - 40px)}main .cu-act>select{margin-left:30px;flex:1}main .cu-act>.btn{margin-left:auto}
   .top .lg{display:block;width:28px;height:28px}.top h1{font-size:19px;overflow:hidden;text-overflow:ellipsis}
-  .side{position:sticky;top:56px;height:auto;padding:4px 16px 8px;background:var(--glass);border:0;z-index:4;display:block;overflow-x:auto;scrollbar-width:none}.side::-webkit-scrollbar{display:none}
-  .side .lg,.side h6,.side .glide{display:none}.side .nv{display:flex;gap:8px}
-  .side button{display:none;width:auto;min-height:36px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line2);white-space:nowrap;opacity:1}
-  .side button.ing{display:inline-flex}.side button.on{background:var(--mint-s);border-color:var(--mint-s);color:var(--mint-t)}.side button i{display:none}
-  .side .nv.one{display:none}
+  .side{display:none}
   .pane main{padding:8px 16px calc(92px + env(safe-area-inset-bottom))}
-  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
   .tabbar button{position:relative;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);padding:4px 0;transition:color .2s}
   .tabbar button i{font-size:21px;width:48px;height:28px;display:grid;place-items:center;border-radius:999px;transition:background .25s var(--ease)}
   .tabbar button.on{color:var(--mint-t)}.tabbar button.on i{background:var(--mint-s)}
   .tabbar .dot{position:absolute;top:4px;left:calc(50% + 12px);width:8px;height:8px;border-radius:50%;background:var(--amb)}
   .btn{min-height:40px}.btn.sm{min-height:34px}input,select,textarea{font-size:16px}
+  .sub{margin:4px 16px 10px;max-width:calc(100% - 32px)}.sub button{padding:6px 13px}
+  .eq{grid-template-columns:1fr 1fr;padding:18px}.eq u{display:none}.eq .r{grid-column:1/-1}.eq b{font-size:26px}
+  .three{gap:8px}.three button{padding:12px}.three small{font-size:12.5px;line-height:1.25;min-height:2.5em}.three b{font-size:24px}
+  .now{padding:16px}.now b{font-size:18px}
+  #al th:nth-child(2),#al td:nth-child(2),#al th:nth-child(4),#al td:nth-child(4),#al th:nth-child(6),#al td:nth-child(6),#al th:nth-child(7),#al td:nth-child(7){display:none}
 }
 /* ===== motion: one short fade-up for every page and for what loads into it; nothing slides sideways ===== */
 @keyframes ccIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -453,7 +479,7 @@ tr.ac-row{cursor:pointer}tr.ac-row:hover td b{color:var(--pri)}
 <div id="app" class="hidden">
   <div class="shell"><nav class="side" id="tabs" aria-label="Command Center"></nav>
     <div class="pane"><header class="top"><img class="lg" src="assets/brand/logo-mark-64.png" alt=""><h1 id="ttl">Home</h1><div class="rt"><span class="muted" id="who"></span><button class="icb" id="thm" onclick="theme(1)" aria-label="Light or dark"><i class="ti ti-moon"></i></button><button class="btn sm" onclick="doLogout()">Sign out</button></div></header>
-      <div id="warn"></div><main id="view"></main></div></div>
+      <div id="warn"></div><nav class="sub hidden" id="sub" aria-label="In this section"></nav><main id="view"></main></div></div>
   <nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
 </div>
 
@@ -461,7 +487,7 @@ tr.ac-row{cursor:pointer}tr.ac-row:hover td b{color:var(--pri)}
 var SB_URL="https://ttzwzouhiwdwamuimhpo.supabase.co";
 var SB_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0end6b3VoaXdkd2FtdWltaHBvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxMTc2NjgsImV4cCI6MjA5ODY5MzY2OH0.oVqdHZlZLWJd_8nkgPRA9VgAqY4ytg51N1mT3Hqekso";
 /* sign out after 12 hours without using the Command Center */
-(function(){var seen=+localStorage.getItem('cc_seen')||0;if(seen&&Date.now()-seen>12*36e5){localStorage.removeItem('cc_tok');localStorage.removeItem('cc_rtok')}localStorage.setItem('cc_seen',Date.now())})();
+(function(){var seen=+localStorage.getItem('cc_seen')||0;if(seen&&Date.now()-seen>12*36e5){localStorage.removeItem('cc_home');localStorage.removeItem('cc_tok');localStorage.removeItem('cc_rtok')}localStorage.setItem('cc_seen',Date.now())})();
 var TOKEN=localStorage.getItem('cc_tok')||'', RTOK=localStorage.getItem('cc_rtok')||'';
 var ME=null, TAB='home', AGENT='ceo', THREAD=null, BUSY=false, PENDING=0, ERRS=0;
 var AG={ceo:{d:'Runs the company, delegates to the teams',h:['What should we focus on this week?','Get every team to report on where we stand','Which trials should we save before they end?']},
@@ -536,22 +562,35 @@ async function doLogin(){
     TOKEN=d.access_token;RTOK=d.refresh_token||'';localStorage.setItem('cc_tok',TOKEN);localStorage.setItem('cc_rtok',RTOK);start();
   }catch(x){(el('loginErr')||NOEL).textContent='Network error.'}
 }
-function doLogout(){localStorage.removeItem('cc_tok');localStorage.removeItem('cc_rtok');location.reload()}
-async function refresh(){
+function doLogout(){localStorage.removeItem('cc_home');localStorage.removeItem('cc_tok');localStorage.removeItem('cc_rtok');location.reload()}
+var RFR=null;
+/* several reports can find the login expired at the same moment: renew it once, for all of them */
+function refresh(){ if(!RFR) RFR=refresh1().catch(function(){return false;}).then(function(x){RFR=null;return x;}); return RFR; }
+async function refresh1(){
   if(!RTOK)return false;
   var r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB_ANON,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:RTOK})});
   var d=await r.json().catch(function(){return {}}); if(!r.ok||!d.access_token)return false;
   TOKEN=d.access_token;RTOK=d.refresh_token||RTOK;localStorage.setItem('cc_tok',TOKEN);localStorage.setItem('cc_rtok',RTOK);return true;
 }
-var CC_READS=/^(get|list|status|report|stats|me|search|threads|thread|usage|summary|overview)$/;
-async function call(fn,body,retried){
+function expired(){ try{ return JSON.parse(atob(TOKEN.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).exp*1000<Date.now()+20000; }catch(e){ return false; } }
+var CC_READS=/^(get|home|list|status|report|stats|me|search|threads|thread|usage|summary|overview|accounts|approvals|tasks|memory|mcp_list|activity|reviews|pipeline|count)$/;
+/* what the last two minutes already answered is shown at once when you open a page again; anything you change clears it */
+var MEMO={}, NAVAT=0;
+async function call(fn,body){
+  var read=!!(body&&CC_READS.test(String(body.op||''))), k=fn+JSON.stringify(body||{}), m=MEMO[k];
+  if(!read){ MEMO={}; var w=await call1(fn,body); MEMO={}; return w; }
+  if(m&&Date.now()-NAVAT<500&&Date.now()-m.at<12e4) return JSON.parse(m.d);
+  var d=await call1(fn,body); if(d&&d.ok) MEMO[k]={at:Date.now(),d:JSON.stringify(d)}; return d;
+}
+async function call1(fn,body,retried){
   try{localStorage.setItem('cc_seen',Date.now())}catch(e){}
   var r;
+  if(!retried&&RTOK&&expired()) await refresh();
   try{ r=await fetch(SB_URL+'/functions/v1/'+fn,{method:'POST',headers:{Authorization:'Bearer '+TOKEN,apikey:SB_ANON,'Content-Type':'application/json'},body:JSON.stringify(body)}); }
   catch(e){ return {ok:false,error:navigator.onLine===false?'You\'re offline. Check the connection and try again.':'Couldn\'t reach BuilderPro. Try again in a moment.'}; }
-  if(r.status===403&&!retried&&await refresh())return call(fn,body,true);
+  if(r.status===403&&!retried&&await refresh())return call1(fn,body,true);
   /* a busy database can time out a read now and then: look once more before showing an error (never repeat an action) */
-  if(r.status>=500&&!retried&&body&&CC_READS.test(String(body.op||''))){ await new Promise(function(f){setTimeout(f,1200)}); return call(fn,body,true); }
+  if(r.status>=500&&!retried&&body&&CC_READS.test(String(body.op||''))){ await new Promise(function(f){setTimeout(f,1200)}); return call1(fn,body,true); }
   var d=await r.json().catch(function(){return {ok:false,error:'HTTP '+r.status}});
   if(r.status===403&&!retried)d.denied=true;
   return d;
@@ -559,47 +598,50 @@ async function call(fn,body,retried){
 var api=function(b){return call('command',b)};
 
 async function start(){
-  (el('login')||NOEL).classList.add('hidden');
+  /* the page and its first numbers load together; the login is checked on the server for every answer */
+  (el('login')||NOEL).classList.add('hidden'); (el('app')||NOEL).classList.remove('hidden');
+  tab(TAB);
   var me=await api({op:'me'});
-  if(!me.ok){ (el('login')||NOEL).classList.remove('hidden'); (el('loginErr')||NOEL).textContent=me.denied?'This login is not an admin.':(me.error||'Could not sign in.'); return; }
-  ME=me; (el('app')||NOEL).classList.remove('hidden'); (el('who')||NOEL).textContent=me.email;
+  if(!me.ok){ if(!me.denied&&HOME) return; (el('app')||NOEL).classList.add('hidden'); (el('login')||NOEL).classList.remove('hidden'); if(me.denied){localStorage.removeItem('cc_home');HOME=null;} (el('loginErr')||NOEL).textContent=me.denied?'This login is not an admin.':(me.error||'Could not sign in.'); return; }
+  ME=me; (el('who')||NOEL).textContent=me.email;
   var w=[]; if(!me.ai)w.push('Add <b>ANTHROPIC_API_KEY</b> in Supabase to Edge Functions to Secrets so the team can think.');
   if(me.stripe===false)w.push('Add <b>STRIPE_SECRET_KEY</b> so sign-ups add a card for their trial.');
   (el('warn')||NOEL).innerHTML=w.length?'<div class="warnbar">'+w.join(' ')+'</div>':'';
-  countPending(); countErrors(); tab(TAB);
 }
 async function countPending(){ var r=await api({op:'approvals',status:'pending'}); PENDING=(r.data||[]).length; drawTabs(); }
-var NAV=[['Overview',[['home','Home','ti-layout-dashboard'],['money','Money','ti-report-money'],['web','Website','ti-world'],['activity','Activity','ti-chart-bar']]],
-  ['Customers',[['accounts','Accounts','ti-users'],['pipeline','Pipeline','ti-layout-kanban'],['reqs','Requests','ti-inbox'],['phones','Phone numbers','ti-phone']]],
-  ['Automations',[['autos','Automations','ti-bolt']]],
-  ['AI Team',[['team','Team','ti-sitemap'],['tasks','Tasks','ti-list-check'],['approvals','Approvals','ti-checks'],['memory','Memory','ti-brain'],['conn','Connections','ti-plug-connected']]],
-  ['System',[['security','Security','ti-shield-lock'],['status','Status','ti-activity'],['system','Health','ti-heartbeat'],['errors','App errors','ti-bug']]]];
+var NAV=[['Home',[['home','Home']],'ti-home'],
+  ['Money',[['money','Money']],'ti-coin'],
+  ['Customers',[['accounts','Accounts'],['pipeline','Sign-up steps'],['reqs','Requests'],['phones','Phone numbers']],'ti-users'],
+  ['Visitors',[['activity','App'],['web','Website']],'ti-chart-bar'],
+  ['AI team',[['team','Team'],['approvals','Needs your OK'],['tasks','Tasks'],['autos','Automations'],['memory','Memory'],['conn','Connections']],'ti-robot'],
+  ['Health',[['status','Is it working?'],['security','Security'],['system','Daily check'],['errors','App errors']],'ti-heartbeat']];
 /* the sidebar is drawn once; after that only the white card moves and the counts change */
 function groupOf(t){ for(var i=0;i<NAV.length;i++) if(NAV[i][1].some(function(x){return x[0]===t;})) return i; return 0; }
-var GI=['ti-layout-dashboard','ti-users','ti-bolt','ti-sitemap','ti-settings'], GN=['Overview','Customers','Automate','AI Team','System'];
 function drawTabs(){
-  var box=el('tabs'), bar=el('tabbar'); if(!box)return;
-  var badge={approvals:PENDING,errors:ERRS}, g=groupOf(TAB);
+  var box=el('tabs'), bar=el('tabbar'), sub=el('sub'); if(!box)return;
+  var badge={approvals:PENDING,errors:ERRS}, g=groupOf(TAB), sum=function(i){return NAV[i][1].reduce(function(t,x){return t+(badge[x[0]]||0);},0);};
   if(!box.querySelector('.nv')){
-    box.innerHTML='<div class="lg"><img src="assets/brand/logo-mark-64.png" alt=""><span><b>BuilderPro</b><small>Command Center</small></span></div><div class="nv"><span class="glide"></span>'+NAV.map(function(x,i){ return '<h6>'+x[0]+'</h6>'+x[1].map(function(t){
-      return '<button data-t="'+t[0]+'" data-g="'+i+'" onclick="tab(\''+t[0]+'\')"><i class="ti '+t[2]+'"></i>'+t[1]+'<span class="n hidden"></span></button>'; }).join(''); }).join('')+'</div>';
-    if(bar) bar.innerHTML=NAV.map(function(x,i){return '<button data-g="'+i+'" onclick="tab(NAV['+i+'][1][0][0])"><i class="ti '+GI[i]+'"></i>'+GN[i]+'</button>';}).join('');
+    box.innerHTML='<div class="lg"><img src="assets/brand/logo-mark-64.png" alt=""><span><b>BuilderPro</b><small>Command Center</small></span></div><div class="nv"><span class="glide"></span>'+NAV.map(function(x,i){
+      return '<button data-g="'+i+'" onclick="tab(NAV['+i+'][1][0][0])"><i class="ti '+x[2]+'"></i>'+x[0]+'<span class="n hidden"></span></button>'; }).join('')+'</div>';
+    if(bar) bar.innerHTML=NAV.map(function(x,i){return '<button data-g="'+i+'" onclick="tab(NAV['+i+'][1][0][0])"><i class="ti '+x[2]+'"></i>'+x[0]+'</button>';}).join('');
   }
   var on=null;
-  box.querySelectorAll('button').forEach(function(b){ var t=b.getAttribute('data-t'), is=t===TAB, n=badge[t]||0, s=b.querySelector('.n');
-    b.classList.toggle('on',is); if(is){on=b;b.setAttribute('aria-current','page');}else b.removeAttribute('aria-current'); b.classList.toggle('ing',+b.getAttribute('data-g')===g); s.textContent=n; s.classList.toggle('hidden',!n); });
-  box.querySelector('.nv').classList.toggle('one',NAV[g][1].length<2);
+  box.querySelectorAll('.nv button').forEach(function(b,i){ var n=sum(i), s=b.querySelector('.n'); b.classList.toggle('on',i===g); if(i===g){on=b;b.setAttribute('aria-current','page');}else b.removeAttribute('aria-current'); s.textContent=n; s.classList.toggle('hidden',!n); });
   var gl=box.querySelector('.glide'); if(on&&gl&&on.offsetHeight){ gl.style.transform='translateY('+on.offsetTop+'px)'; gl.style.height=on.offsetHeight+'px'; }
-  if(bar) bar.querySelectorAll('button').forEach(function(b,i){ b.classList.toggle('on',i===g); var has=NAV[i][1].some(function(t){return badge[t[0]];}), d=b.querySelector('.dot'); if(has&&!d) b.insertAdjacentHTML('beforeend','<span class="dot"></span>'); else if(!has&&d) d.classList.add('hidden'); else if(d) d.classList.remove('hidden'); });
+  if(bar) bar.querySelectorAll('button').forEach(function(b,i){ b.classList.toggle('on',i===g); var d=b.querySelector('.dot'); if(sum(i)&&!d) b.insertAdjacentHTML('beforeend','<span class="dot"></span>'); else if(d) d.classList.toggle('hidden',!sum(i)); });
+  if(sub){ var L=NAV[g][1]; sub.classList.toggle('hidden',L.length<2);
+    if(sub.getAttribute('data-g')!==String(g)){ sub.setAttribute('data-g',g); sub.innerHTML=L.length<2?'':L.map(function(t){return '<button data-t="'+t[0]+'" onclick="tab(\''+t[0]+'\')">'+t[1]+'<span class="n hidden"></span></button>';}).join(''); }
+    sub.querySelectorAll('button').forEach(function(b){ var t=b.getAttribute('data-t'), n=badge[t]||0, s=b.querySelector('.n'); b.classList.toggle('on',t===TAB); if(t===TAB) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); s.textContent=n; s.classList.toggle('hidden',!n); });
+  }
 }
-window.addEventListener('resize',function(){ if(ME) drawTabs(); });
+window.addEventListener('resize',function(){ drawTabs(); });
 function title(t){ var x=el('ttl'); if(x) x.textContent=t; }
 function enter(){ var v=el('view'); if(!v)return; v.classList.remove('cc-in'); void v.offsetWidth; v.classList.add('cc-in'); }
 var VIEWS={home:'viewHome',team:'viewTeam',tasks:'viewTasks',approvals:'viewApprovals',accounts:'viewAccounts',reqs:'viewReqsPage',system:'viewSystem',phones:'viewPhones',errors:'viewErrors',status:'viewStatus',memory:'viewMemory',conn:'viewConn',money:'viewMoney',web:'viewWeb',security:'viewSecurity',activity:'viewActivity'};
 function tab(t){
-  TAB=t; drawTabs(); window.scrollTo(0,0); (el('view')||NOEL).classList.remove('wfb-on');
-  NAV[groupOf(t)][1].forEach(function(x){ if(x[0]===t) title(x[1]); });
-  var on=document.querySelector('#tabs button.on'); if(on&&innerWidth<=900&&on.offsetParent) on.scrollIntoView({block:'nearest',inline:'center'});
+  TAB=t; NAVAT=Date.now(); drawTabs(); window.scrollTo(0,0); (el('view')||NOEL).classList.remove('wfb-on');
+  title(NAV[groupOf(t)][0]);
+  var on=document.querySelector('#sub button.on'), sb=el('sub'); if(on&&sb) sb.scrollLeft=on.offsetLeft-(sb.clientWidth-on.offsetWidth)/2;
   if(t==='autos'){ AUTO.view='wf'; viewAutos(); } else if(t==='pipeline'){ AUTO.view='pipe'; AUTO.who='own'; viewAutos(); } else window[VIEWS[t]]();
   enter();
 }
@@ -731,47 +773,49 @@ function barTip(g){ var t=el('tip'); if(!t){ t=document.createElement('div'); t.
   g.onpointerleave=function(){t.classList.remove('open');}; }
 
 /* ---------- Home: where BuilderPro stands, what needs you, what runs on its own ---------- */
+var HOME=null; try{ HOME=JSON.parse(localStorage.getItem('cc_home')||'null'); }catch(e){}
+function money0(n){ n=Math.round(+n||0); return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString(); }
+/* money in - money out = what's left, the same picture on Home and Money */
+function moneyEq(r,go){ var inn=r.revenue.mrr, out=r.variable_total+r.fixed_month, left=inn-out, t=go?'button onclick="tab(\'money\')"':'div';
+  return '<'+t+' class="card eq"><span><small>Money in</small><b>'+money0(inn)+'</b></span><u aria-hidden="true">\u2212</u><span><small>Money out</small><b>'+money0(out)+'</b></span><u aria-hidden="true">=</u><span class="r'+(left<0?' neg':'')+'"><small>'+(left<0?'You\u2019re paying out of pocket':'Yours to keep')+'</small><b>'+money0(Math.abs(left))+'</b></span>'
+    +'<p>Each month. '+(left<0&&r.break_even?r.break_even+' paying customer'+(r.break_even===1?'':'s')+' would cover it.':r.revenue.paying+' paying customer'+(r.revenue.paying===1?'':'s')+'.')+'</p></'+(go?'button':'div')+'>'; }
 async function viewHome(){
-  var hr=new Date().getHours();
-  (el('view')||NOEL).innerHTML='<div class="bhead keep"><div><h2>Good '+(hr<12?'morning':hr<18?'afternoon':'evening')+'</h2><p>Where BuilderPro stands right now.</p></div></div>'
-    +'<div class="kpis" id="hk">'+['Paying','Monthly revenue','On trial','Sign-ups this week','Automations sent (7 days)','AI spend this month'].map(function(l){return '<div class="kpi"><div class="l">'+l+'</div><div class="v muted">\u2013</div></div>';}).join('')+'</div>'
-    +'<div class="home-grid"><div class="card"><b>Needs you</b><div class="hl-list" id="hNeed">'+sk(3)+'</div></div>'
-    +'<div class="card"><b>Running in the background</b><div class="hl-list" id="hBg">'+sk(3)+'</div></div></div>';
-  countPending(); countErrors();
-  var safe=function(p){return p.then(function(x){return x||{};},function(){return {};});};
-  var R=await Promise.all([safe(api({op:'stats'})),safe(call('automations-report',{op:'report'})),safe(api({op:'status'})),safe(call('house',{op:'status'})),safe(call('cc-requests',{op:'list'})),safe(call('health-check',{op:'status'})),safe(call('cc-money',{op:'get'})),safe(call('security-check',{op:'status'}))]);
-  if(TAB!=='home'||!el('hk'))return;
-  var st=R[0].data||{}, rep=R[1], ai=R[2], hs=R[3], rq=(R[4].data||[]), hc=R[5].data;
-  var bs=st.by_status||{}, week=(rep.runs||[]).reduce(function(t,x){return t+(+x.week||0);},0), sp=ai.spend;
-  var kpi=function(l,v,sub){return '<div class="kpi"><div class="l">'+l+'</div><div class="v">'+v+'</div>'+(sub?'<div class="muted" style="font-size:12px">'+sub+'</div>':'')+'</div>';};
-  (el('hk')||NOEL).innerHTML=kpi('Paying',bs.active||0,st.demo?st.demo+' demo account'+(st.demo>1?'s':'')+' not counted':'')+kpi('Monthly revenue','$'+(st.mrr_paying||0).toLocaleString())+kpi('On trial',(bs.trial||0)+(bs.checkout||0),bs.checkout?bs.checkout+' without a card yet':'')
-    +kpi('Sign-ups this week',st.signups_7d||0)+kpi('Automations sent (7 days)',week)+kpi('AI spend this month',sp?'$'+(sp.cents/100).toFixed(2):'$0',sp?'limit $'+sp.limit:'');
-  var item=function(cls,icon,title,sub,go){return '<'+(go?'button onclick="'+go+'"':'div')+' class="hl-item '+cls+'"><i class="ti '+icon+'"></i><div><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>'+(go?'<i class="ti ti-chevron-right go"></i>':'')+'</'+(go?'button':'div')+'>';};
-  var need=[], end=st.trials_ending_3d||[], on=Object.keys((hs&&hs.on)||{}).length;
-  if(R[0].ok===false) (el('hk')||NOEL).querySelectorAll('.kpi .v').forEach(function(x){x.textContent='\u2013';});
-  var nBad=R.filter(function(x){return x.ok===false;}).length;
-  if(nBad) need.push(item('warn','ti-cloud-off',nBad===R.length?'Couldn\u2019t reach BuilderPro':'Part of this page didn\u2019t load','Tap to try again. If it keeps happening, open Status.',"tab('home')"));
-  if(PENDING) need.push(item('warn','ti-checks',PENDING+' AI action'+(PENDING>1?'s':'')+' waiting for your OK','The AI team asked before doing these.',"tab('approvals')"));
-  if(rq.length) need.push(item('','ti-inbox',rq.length+' open request'+(rq.length>1?'s':''),esc(rq.slice(0,2).map(function(x){return x.subject||(REQKIND[x.kind]||[x.kind])[0];}).join(' \u00b7 ')),"tab('reqs')"));
-  if(end.length) need.push(item('warn','ti-hourglass',end.length+' trial'+(end.length>1?'s':'')+' end in the next 3 days',esc(end.slice(0,3).map(function(x){return x.business;}).join(', ')),"tab('pipeline')"));
-  if(bs.past_due) need.push(item('warn','ti-credit-card',bs.past_due+' card payment'+(bs.past_due>1?'s':'')+' failed','Stripe is retrying. Card payment failed can follow up for you.',"tab('pipeline')"));
-  if(ERRS) need.push(item('','ti-bug',ERRS+' open app error'+(ERRS>1?'s':''),'From contractors\u2019 and homeowners\u2019 devices.',"tab('errors')"));
-  if(hc&&hc.ok===false) need.push(item('warn','ti-heartbeat','The health check found '+(hc.problems||[]).length+' problem'+((hc.problems||[]).length===1?'':'s'),esc(((hc.problems||[])[0]||{}).text||''),"tab('system')"));
-  ((R[6]&&R[6].warnings)||[]).filter(function(w){return w.level!=='info';}).slice(0,2).forEach(function(w){need.push(item('warn','ti-report-money','Money: check your prices',esc(w.text),"tab('money')"));});
-  var sec=R[7].data, sBad=sec?(sec.checks||[]).filter(function(x){return x.status==='bad'||x.status==='warn';}):[];
-  if(sBad.length) need.push(item('warn','ti-shield-exclamation',sBad.length+' security check'+(sBad.length>1?'s':'')+' to look at',esc(sBad.slice(0,2).map(function(x){return x.title;}).join(' \u00b7 ')),"tab('security')"));
-  if(hs&&hs.ok&&!on) need.push(item('','ti-bolt','BuilderPro\u2019s own automations are all off','Welcome, trial ending, card failed and win-back emails to your customers.',"AUTO.who='own';tab('autos')"));
-  (el('hNeed')||NOEL).innerHTML=need.length?need.join(''):item('ok','ti-circle-check','Nothing needs you right now','');
-  var last=(rep.cron||[])[0], mins=last?Math.round((Date.now()-Date.parse(last.start_time))/6e4):null;
-  var bg=[
-    item(last&&mins<=12?'ok':'warn','ti-clock','Automations timer',last?(mins<=12?'Running \u00b7 every 5 minutes \u00b7 last ran '+(mins<1?'just now':mins+' min ago'):'Last ran '+ago(last.start_time)+'. Check it.'):'No runs yet',"AUTO.who='bp';tab('autos')"),
-    item(on?'ok':'','ti-bolt','BuilderPro\u2019s own automations',on+' of 7 on'+(hs&&hs.mail?' \u00b7 email working':''),"AUTO.who='own';tab('autos')"),
-    item(ai.shifts_on===false?'':'ok','ti-sitemap','AI team',(ai.shifts_on===false?'Shifts paused':'Shifts on, only when a team has work')+(sp?' \u00b7 $'+(sp.cents/100).toFixed(2)+' of $'+sp.limit+' this month':''),"tab('team')"),
-    item(hc?(hc.ok?'ok':'warn'):'','ti-heartbeat','Morning health check',hc?(hc.ok?'All clear':'Found problems')+(ago(hc.at)?' \u00b7 '+ago(hc.at):''):'No check yet',"tab('system')"),
-    item(sec?(sBad.length?'warn':'ok'):'','ti-shield-lock','Security team',sec?(sBad.length?sBad.length+' to look at':'All locked')+(ago(sec.at)?' \u00b7 checked '+ago(sec.at):''):'No check yet',"tab('security')"),
-    item(hs&&hs.number?'ok':'','ti-message','Texting and calls',hs&&hs.number?'Live on '+esc(hs.number):'Waiting on the business number (Twilio)','')
-  ];
-  (el('hBg')||NOEL).innerHTML=bg.join('');
+  /* last time's numbers show right away, then the fresh ones take their place */
+  if(HOME&&HOME.home&&HOME.revenue) homeDraw(HOME,true);
+  else (el('view')||NOEL).innerHTML='<h2>Home</h2><div class="card now">'+sk(2)+'</div><div class="card eq" style="display:block">'+sk(3)+'</div><div class="three">'+[1,2,3].map(function(){return '<div class="card">'+sk(2)+'</div>';}).join('')+'</div>';
+  var r=await call('cc-money',{op:'home'});
+  if(r&&r.ok&&r.home&&r.revenue){ HOME=r; r.seen=Date.now(); try{localStorage.setItem('cc_home',JSON.stringify(r))}catch(e){} PENDING=r.home.approvals||0; ERRS=r.home.errors||0; drawTabs(); }
+  if(TAB!=='home')return;
+  if(r&&r.ok&&r.home&&r.revenue) homeDraw(r);
+  else if(HOME&&HOME.home) homeDraw(HOME,false,1);
+  else (el('view')||NOEL).innerHTML='<h2>Home</h2><div class="card now warn"><i class="ti ti-cloud-off"></i><div><b>Couldn\u2019t load the numbers</b><span>'+esc((r&&r.error)||'Try again in a moment.')+'</span></div><button class="btn sm" style="margin-left:auto" onclick="tab(\'home\')">Try again</button></div>';
+}
+function homeDraw(r,old,failed){
+  var h=r.home, bs=h.by_status||{}, need=[], n=function(x,one,many){return x+' '+(x===1?one:many);};
+  var add=function(icon,title,sub,go,w){ need.push('<button class="hl-item'+(w?' warn':'')+'" onclick="'+go+'"><i class="ti '+icon+'"></i><div><b>'+title+'</b><small>'+sub+'</small></div><i class="ti ti-chevron-right go"></i></button>'); };
+  var down=(h.site&&h.site.down)||[], sec=(h.security&&h.security.open)||[], hp=(h.health&&h.health.ok===false&&h.health.problems)||[], mins=h.timer?(Date.now()-Date.parse(h.timer))/6e4:999;
+  if(!old){ if(down.length) add('ti-plug-connected-x',esc(down.slice(0,2).join(' and '))+(down.length>1?' aren\u2019t':' isn\u2019t')+' working','See what\u2019s wrong.',"tab('status')",1);
+    if(mins>16) add('ti-clock-exclamation','Automations stopped running','They should run every 5 minutes.',"tab('status')",1); }
+  if(bs.past_due) add('ti-credit-card',n(bs.past_due,'customer\u2019s card','customers\u2019 cards')+' didn\u2019t go through','Stripe keeps trying. You could call them.',"tab('accounts')",1);
+  if(h.requests) add('ti-inbox',n(h.requests,'person is','people are')+' waiting to hear from you','Quote requests, questions and cancellations.',"tab('reqs')",1);
+  if((h.trials_ending||[]).length) add('ti-hourglass',n(h.trials_ending.length,'free trial ends','free trials end')+' in 3 days',esc(h.trials_ending.slice(0,3).join(', '))+'. A quick call helps.',"tab('accounts')");
+  if(h.approvals) add('ti-checks','The AI team needs your OK on '+n(h.approvals,'thing','things'),'Say yes or no.',"tab('approvals')");
+  if(sec.length) add('ti-shield-exclamation',n(sec.length,'security item','security items')+' to look at',esc(sec.slice(0,2).join(', ')),"tab('security')");
+  if(hp.length) add('ti-heartbeat','The daily check found '+n(hp.length,'problem','problems'),esc((hp[0]||{}).text||''),"tab('system')");
+  if(h.errors) add('ti-bug',n(h.errors,'error','errors')+' in the app','Something didn\u2019t work on someone\u2019s phone or computer.',"tab('errors')");
+  (r.warnings||[]).filter(function(w){return w.level==='high'&&/^\w+ keeps only/.test(w.text);}).slice(0,1).forEach(function(w){ add('ti-coin','A plan is priced too low',esc(w.text),"tab('money')"); });
+  var bad=!old&&(down.length||mins>16), t=failed?'Couldn\u2019t get fresh numbers':old?'Getting the latest\u2026':bad?'Something needs fixing':'BuilderPro is working', sub=failed||old?'These are from '+(ago(r.seen)||'last time')+'.':bad?'Start with the first thing below.':need.length?n(need.length,'thing','things')+' for you to do below.':'Nothing needs you right now.';
+  var tile=function(l,v,go){return '<button class="card" onclick="tab(\''+go+'\')"><small>'+l+'</small><b>'+v+'</b></button>';}, line=function(ok,l,x){return '<div class="hl-item '+(ok?'ok':'')+'"><i class="ti '+(ok?'ti-circle-check':'ti-circle-dashed')+'"></i><div><b>'+l+'</b><small>'+x+'</small></div></div>';};
+  (el('view')||NOEL).innerHTML='<h2>Home</h2><div class="card now'+(bad||failed?' warn':'')+'"><i class="ti '+(failed?'ti-cloud-off':old?'ti-refresh':bad?'ti-alert-triangle':'ti-check')+'"></i><div role="status"><b>'+t+'</b><span>'+sub+'</span></div>'+(failed?'<button class="btn sm" style="margin-left:auto" onclick="tab(\'home\')">Try again</button>':'')+'</div>'
+    +moneyEq(r,1)
+    +'<div class="three">'+tile('Paying customers',bs.active||0,'accounts')+tile('On a free trial',bs.trial||0,'accounts')+tile('New this week',h.signups_7d||0,'accounts')+'</div>'
+    +'<div class="card"><b>To do</b><div class="hl-list">'+(need.join('')||'<div class="hl-item ok"><i class="ti ti-circle-check"></i><div><b>All done</b></div></div>')+'</div></div>'
+    +'<details class="card more"><summary>Running by itself</summary><div class="hl-list">'
+      +line(mins<=16,'Automations',mins<=16?'Checked in '+(mins<1.5?'just now':Math.round(mins)+' minutes ago')+'. '+(h.sent_7d||0)+' ran this week.':'Haven\u2019t run lately.')
+      +line(h.shifts_on,'AI team',(h.shifts_on?'On':'Paused')+'. Spent $'+(+r.variable.command_center_ai||0).toFixed(2)+' of $'+h.ai_limit+' this month.')
+      +line(h.security&&!sec.length,'Security',h.security?'Last checked '+(ago(h.security.at)||'just now')+'.':'Not checked yet.')
+      +line(h.own_on,'Emails to your customers',h.own_on?h.own_on+' of 7 kinds are on.':'All off. Turn them on under AI team, Automations.')+'</div></details>'
+    +(h.demo?'<p class="muted" style="font-size:12.5px;margin-top:12px">'+n(h.demo,'demo account isn\u2019t','demo accounts aren\u2019t')+' counted.</p>':'');
 }
 
 /* ---------- the task board: what the CEO (or you) assigned, and what came back ---------- */
@@ -978,16 +1022,14 @@ var ACF='customer', ACR=null;
 var PLAN_N={free:'Free',foundation:'Solo',os:'Crew',enterprise:'Unlimited'};
 function kindTag(x){ return x&&x.kind==='demo'?'<span class="kd">Demo</span>':x&&x.kind==='ours'?'<span class="kd">Our own</span>':''; }
 async function viewAccounts(){
-  (el('view')||NOEL).innerHTML='<h2>Accounts</h2><div class="kpis" id="kp">'+['Customers','On trial','Paying','Monthly revenue','Sign-ups, 7 days','Trials ending soon'].map(function(l){return '<div class="kpi"><div class="l">'+l+'</div><div class="v">'+sk(1)+'</div></div>';}).join('')+'</div>'
+  (el('view')||NOEL).innerHTML='<h2>Accounts</h2>'
     +'<div class="ef" id="acf" style="margin:0 0 12px"></div>'
     +'<div class="card tw" id="al" style="margin-bottom:14px">'+sk(5)+'</div>'
     +'<details class="card newacct" style="margin-bottom:14px"><summary><b>+ New account</b></summary><div class="muted" style="font-size:12.5px;margin-bottom:8px">Makes their BuilderPro login (they get an email to set a password), their settings and Lisa. Add their services and prices on their AI page after.</div>'
     +'<div class="grid2"><input id="naName" placeholder="Owner name"><input id="naBiz" placeholder="Business name"><input id="naEmail" type="email" placeholder="Email"><input id="naPhone" placeholder="Phone"><input id="naTrade" placeholder="Trade (roofing, HVAC…)"><button class="btn pri" onclick="newAcct(this)">Create account</button></div><div id="naOut" style="margin-top:8px;font-size:13px"></div></details>'
     +'<div class="card tw" id="useC">'+sk(3)+'</div>';
   viewUsage();
-  var R=await Promise.all([api({op:'stats'}),api({op:'accounts'})]), s=R[0], r=R[1], st=s.data||{}; if(TAB!=='accounts'||!el('kp'))return;
-  var bad=s.ok===false, by=st.by_status||{};
-  (el('kp')||NOEL).innerHTML=[['Customers',st.total||0],['On trial',by.trial||0],['Paying',by.active||0],['Monthly revenue','$'+(st.mrr_paying||0).toLocaleString()],['Sign-ups, 7 days',st.signups_7d||0],['Trials ending soon',(st.trials_ending_3d||[]).length]].map(function(k){return '<div class="kpi"><div class="l">'+k[0]+'</div><div class="v">'+(bad?'\u2013':k[1])+'</div></div>'}).join('');
+  var r=await api({op:'accounts'}); if(TAB!=='accounts'||!el('al'))return;
   if(r.ok===false){ (el('al')||NOEL).innerHTML='<span class="muted">Could not load the accounts'+(r.error?' ('+esc(r.error)+')':'')+'.</span> <button class="btn sm" onclick="viewAccounts()">Try again</button>'; return; }
   ACR=r.data||[]; acDraw();
 }
@@ -1073,45 +1115,40 @@ async function newAcct(b){
 var MONEY=null;
 function usd(n){n=Number(n)||0;return (n<0?'-$':'$')+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:Math.abs(n)<1&&n%0.01?3:2});}
 async function viewMoney(){
-  (el('view')||NOEL).innerHTML='<h2>Money</h2><p class="muted" style="margin:-8px 0 14px;font-size:13px">This month after every cost: per-use (calls, texts, numbers, Stripe, AI) and fixed (servers, accounts, fees). The prices below drive every number here, so when Twilio or Anthropic change theirs, change them here.</p><div id="mnC"><div class="card">'+sk(3)+'</div></div>';
+  if(HOME&&HOME.revenue&&HOME.unit&&!MONEY){ MONEY=HOME; moneyDraw(); } else if(MONEY) moneyDraw();
+  else (el('view')||NOEL).innerHTML='<h2>Money</h2><div class="card eq" style="display:block">'+sk(3)+'</div><div class="card">'+sk(5)+'</div>';
   var r=await call('cc-money',{op:'get'}); if(TAB!=='money')return;
-  if(!r||r.ok===false){(el('mnC')||NOEL).innerHTML='<div class="card">Could not load: '+esc((r&&r.error)||'')+'</div>';return}
-  if(!r.revenue||!r.unit||!r.usage){(el('mnC')||NOEL).innerHTML='<div class="card">Could not load the numbers. Try again in a moment.</div>';return}
-  MONEY=r; var u=r.unit, v=r.variable;
-  var kpi=function(l,val,sub){return '<div class="kpi"><div class="l">'+l+'</div><div class="v">'+val+'</div>'+(sub?'<div class="muted" style="font-size:12px">'+sub+'</div>':'')+'</div>';};
-  var W=(r.warnings||[]).map(function(w){return '<div class="hl-item '+(w.level==='info'?'':'warn')+'"><i class="ti '+(w.level==='info'?'ti-info-circle':'ti-alert-triangle')+'"></i><div><small style="font-size:13px;color:inherit">'+esc(w.text)+'</small></div></div>';}).join('');
-  var row=function(l,n,sub){return '<tr><td>'+l+(sub?'<div class="muted" style="font-size:12px">'+sub+'</div>':'')+'</td><td style="text-align:right">'+usd(n)+'</td></tr>';};
-  var tw=r.twilio;
+  if(!r||r.ok===false||!r.revenue||!r.unit||!r.usage){ if(!MONEY) (el('view')||NOEL).innerHTML='<h2>Money</h2><div class="card now warn"><i class="ti ti-cloud-off"></i><div><b>Couldn\u2019t load your money</b><span>'+esc((r&&r.error)||'Try again in a moment.')+'</span></div><button class="btn sm" style="margin-left:auto" onclick="tab(\'money\')">Try again</button></div>'; else say('Couldn\u2019t get fresh numbers. These are the last ones.'); return; }
+  if(MFED||document.querySelector('#view details[open] input:focus')) return; /* never redraw under someone who's typing */
+  MONEY=r; moneyDraw();
+}
+var MFED=false, MOPEN={};
+function moneyDraw(){
+  var r=MONEY, u=r.unit, v=r.variable||{}, tw=r.twilio, F=(r.fixed||[]).slice(), plans=r.plans||[], ck=r.checklist||[];
+  var li=function(l,sub,b){return '<li><span>'+l+(sub?'<small>'+sub+'</small>':'')+'</span><b>'+b+'</b></li>';};
+  var reg=F.filter(function(x){return x.every!=='once';}).sort(function(a,b){return (b.every==='year'?b.usd/12:b.usd)-(a.every==='year'?a.usd/12:a.usd);}), once=F.filter(function(x){return x.every==='once';});
+  var use=[['Lisa\u2019s phone calls',v.calls,r.usage.minutes+' minutes'],['Texts',v.texts,r.usage.texts+' sent'],['Phone numbers',v.numbers,r.usage.numbers+' live'],['Card fees (Stripe)',v.stripe,''],['Sales tax service',v.tax,''],['AI team for customers',v.ai_team,''],['Your own AI team',v.command_center_ai,'In this Command Center']].filter(function(x){return +x[1]>0;});
   var inp=function(k,l,step,pre,post){return '<label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600">'+l+'<span style="display:flex;align-items:center;gap:4px">'+(pre||'')+'<input id="mu-'+k+'" type="number" step="'+step+'" min="0" value="'+esc(u[k])+'" style="width:100%">'+(post||'')+'</span></label>';};
-  (el('mnC')||NOEL).innerHTML=
-    '<div class="kpis">'+kpi('Monthly revenue',usd(r.revenue.mrr),r.revenue.paying+' paying'+(r.revenue.free?' · '+r.revenue.free+' on Free':''))+kpi('Per-use costs',usd(r.variable_total),r.usage.minutes+' Lisa min · '+r.usage.texts+' texts')
-      +kpi('Fixed costs',usd(r.fixed_month)+'/mo',r.one_time?usd(r.one_time)+' one-time':'')+kpi('Profit this month',usd(r.profit),r.break_even!=null?r.break_even+' customer'+(r.break_even===1?'':'s')+' cover the fixed costs':'')+'</div>'
-    +(W?'<div class="card" style="margin-bottom:14px"><b>Check these</b><div class="hl-list">'+W+'</div></div>':'')
-    +'<div class="home-grid">'
-    +'<div class="card"><b>Each plan if a customer uses everything</b><div class="muted" style="font-size:12px;margin:2px 0 8px">Every included Lisa minute and text, the number, Stripe\'s fee'+(r.tax_on?', sales tax':'')+(r.plans.some(function(p){return p.plan==='enterprise';})?', and the AI Team on Enterprise':'')+'. Most customers use far less.</div>'
-      +'<table><thead><tr><th>Plan</th><th style="text-align:right">Price</th><th style="text-align:right">Worst-case cost</th><th style="text-align:right">Keeps</th></tr></thead><tbody>'
-      +r.plans.map(function(p){return '<tr><td>'+esc(p.name)+'<div class="muted" style="font-size:12px">'+p.minutes+' min · '+p.texts+' texts</div></td><td style="text-align:right">'+usd(p.price)+'</td><td style="text-align:right">'+usd(p.worst_cost)+'</td><td style="text-align:right"><span class="st '+(p.margin>=30?'ok':'warn')+'">'+p.margin+'%</span></td></tr>';}).join('')+'</tbody></table></div>'
-    +'<div class="card"><b>Where this month\'s money goes</b><table style="margin-top:8px"><tbody>'
-      +row('Lisa call minutes',v.calls,r.usage.minutes+' min × '+usd(u.call_min))+row('Texts',v.texts,r.usage.texts+' × '+usd(u.text))+row('Business numbers',v.numbers,r.usage.numbers+' live'+(r.usage.texting_pending?' ('+r.usage.texting_pending+' waiting on texting approval)':''))
-      +row('Stripe fees',v.stripe)+(r.tax_on?row('Stripe Tax',v.tax):'')+row('AI Team (customers)',v.ai_team)+row('Command Center AI',v.command_center_ai)+row('<b>Fixed costs</b>',r.fixed_month,'per month, yearly ones spread out')
-      +'<tr><td><b>Profit</b></td><td style="text-align:right"><b>'+usd(r.profit)+'</b></td></tr></tbody></table></div>'
-    +'</div>'
-    +'<div class="card" style="margin-top:14px"><b>Twilio\'s bill this month</b><div class="muted" style="font-size:13px;margin-top:4px">'
-      +(!tw?'Shows once Twilio is connected (TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN). Then the real price per text and per call minute is compared with the prices below every time this page opens.'
-        :tw.error?esc(tw.error):usd(tw.total)+' so far: calls '+usd(tw.calls.usd)+' ('+tw.calls.minutes+' min'+(tw.per_min!=null?', '+usd(tw.per_min)+'/min with speech':'')+'), texts '+usd(tw.sms.usd)+' ('+tw.sms.count+(tw.per_text!=null?', '+usd(tw.per_text)+' each':'')+'), numbers '+usd(tw.numbers.usd)+'.')
-      +'</div></div>'
-    +'<div class="card" style="margin-top:14px"><b>What things cost us</b><div class="muted" style="font-size:12px;margin:2px 0 10px">A whole Lisa minute includes the phone call, speech and the AI. Last checked: '+(u.checked_at?esc(String(u.checked_at).slice(0,10)):'never')+'.</div>'
-      +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">'
+  var more=function(k,t,sub,b){return '<details class="card more"'+(MOPEN[k]?' open':'')+' ontoggle="MOPEN.'+k+'=this.open"><summary>'+t+(sub?'<small>'+sub+'</small>':'')+'</summary><div>'+b+'</div></details>';};
+  var W=(r.warnings||[]).map(function(w){return '<div class="hl-item '+(w.level==='info'?'':'warn')+'"><i class="ti '+(w.level==='info'?'ti-info-circle':'ti-alert-triangle')+'"></i><div><small style="font-size:13.5px;color:inherit">'+esc(w.text)+'</small></div></div>';}).join('');
+  var done=ck.filter(function(c){return c.done;}).length;
+  (el('view')||NOEL).innerHTML='<h2>Money</h2>'+moneyEq(r)
+    +'<div class="home-grid"><div class="card"><div style="display:flex;align-items:center;gap:10px"><b style="flex:1">Bills you always pay</b>'+(MFED?'':'<button class="btn sm" onclick="MFED=true;moneyDraw()"><i class="ti ti-pencil"></i>Change</button>')+'</div>'
+      +(MFED?'<div id="mfList" style="margin-top:12px"></div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn pri sm" onclick="moneySaveFixed(this)">Save</button><button class="btn sm" onclick="moneyFixedAdd()">Add a bill</button><button class="btn sm" onclick="MFED=false;MONEY=null;viewMoney()">Cancel</button></div>'
+        :'<ul class="pay">'+(reg.map(function(x){return li(esc(x.name),x.every==='year'?usd(x.usd)+' once a year':'',usd(x.every==='year'?x.usd/12:x.usd));}).join('')||'<li><span class="muted">None yet.</span></li>')+'<li class="tot"><span>Every month</span><b>'+usd(r.fixed_month)+'</b></li></ul>'
+          +(once.length?'<p class="muted" style="font-size:13px;margin-top:8px">One-time costs, not in the total: '+once.map(function(x){return esc(x.name)+' '+usd(x.usd);}).join(', ')+'.</p>':''))+'</div>'
+    +'<div class="card"><b>Pay as you go this month</b><ul class="pay">'+(use.map(function(x){return li(x[0],x[2],usd(x[1]));}).join('')||'<li><span class="muted">Nothing yet. Calls, texts, card fees and AI show up here.</span></li>')+'<li class="tot"><span>So far</span><b>'+usd(r.variable_total)+'</b></li></ul></div></div>'
+    +(W?'<div class="card" style="margin-top:14px"><b>Good to know</b><div class="hl-list">'+W+'</div></div>':'')
+    +more('p','Do the plans make money?','',
+      '<p class="muted" style="font-size:13px;margin:0 0 4px">If a customer used every minute and text they get. Most use far less.</p><ul class="pay">'+plans.map(function(p){return li(esc(p.name)+', '+money0(p.price)+' a month','Costs you up to '+usd(p.worst_cost)+' \u00b7 '+p.minutes+' minutes, '+p.texts+' texts','<span class="st '+(p.margin>=30?'ok':'warn')+'">You keep '+usd(p.price-p.worst_cost)+'</span>');}).join('')+'</ul>')
+    +more('t','Phone company bill',tw&&!tw.error?usd(tw.total)+' this month':'','<div class="muted" style="font-size:13.5px">'+(!tw?'Shows once Twilio is connected.':tw.error?esc(tw.error):'Calls '+usd(tw.calls.usd)+' ('+tw.calls.minutes+' minutes), texts '+usd(tw.sms.usd)+' ('+tw.sms.count+'), numbers '+usd(tw.numbers.usd)+'.')+'</div>')
+    +more('u','Prices we\u2019re charged',u.checked_at?'Checked '+esc(String(u.checked_at).slice(0,10)):'Not checked yet',
+      '<p class="muted" style="font-size:13px;margin:0 0 10px">Change these only when Twilio, Stripe or Anthropic change their prices.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">'
       +inp('call_min','Lisa, per minute','0.001','$')+inp('text','Per text','0.001','$')+inp('number_month','Number, per month','0.01','$')+inp('a2p_once','Texting registration (once)','1','$')
-      +inp('ai_msg','AI Team, per message','0.01','$')+inp('stripe_pct','Stripe fee','0.1','','%')+inp('stripe_fixed','Stripe per charge','0.01','$')+inp('tax_pct','Stripe Tax','0.1','','%')+'</div>'
-      +'<div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button class="btn pri sm" onclick="moneySaveUnit(this)">Save prices</button><span class="muted" style="font-size:12px" id="muOut"></span></div></div>'
-    +'<div class="home-grid" style="margin-top:14px">'
-    +'<div class="card"><b>Fixed costs</b><div class="muted" style="font-size:12px;margin:2px 0 8px">Things we pay no matter how many customers there are.</div><div id="mfList"></div>'
-      +'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" onclick="moneyFixedAdd()">Add a cost</button><button class="btn pri sm" onclick="moneySaveFixed(this)">Save</button></div></div>'
-    +'<div class="card"><b>Before launch: put these in the LLC\'s name</b><div class="muted" style="font-size:12px;margin:2px 0 8px">Stripe, Twilio and Anthropic have to belong to an adult or the business. Tick each one as it moves.</div><div class="hl-list">'
-      +r.checklist.map(function(c){return '<label class="hl-item '+(c.done?'ok':'')+'" style="cursor:pointer"><input type="checkbox" style="width:auto;flex:0 0 auto;margin:2px 0 0" '+(c.done?'checked ':'')+'onchange="moneyCheck(\''+esc(c.key)+'\',this)"><div><b>'+esc(c.title)+'</b>'+(c.note||c.done?'<small>'+esc(c.note)+(c.done?(c.note?' · ':'')+'done '+esc(c.done):'')+'</small>':'')+'</div></label>';}).join('')+'</div></div>'
-    +'</div>';
-  moneyFixedDraw();
+      +inp('ai_msg','AI Team, per message','0.01','$')+inp('stripe_pct','Stripe fee','0.1','','%')+inp('stripe_fixed','Stripe per charge','0.01','$')+inp('tax_pct','Stripe Tax','0.1','','%')+'</div><button class="btn pri sm" style="margin-top:12px" onclick="moneySaveUnit(this)">Save prices</button>')
+    +more('l','Before launch',done+' of '+ck.length+' done','<p class="muted" style="font-size:13px;margin:0 0 6px">Accounts to put in the business\u2019s name. Tick each one when it\u2019s done.</p><div class="hl-list">'
+      +ck.map(function(c){return '<label class="hl-item '+(c.done?'ok':'')+'" style="cursor:pointer"><input type="checkbox" style="width:auto;flex:0 0 auto;margin:2px 0 0" '+(c.done?'checked ':'')+'onchange="moneyCheck(\''+esc(c.key)+'\',this)"><div><b>'+esc(c.title)+'</b>'+(c.note||c.done?'<small>'+esc(c.note)+(c.done?(c.note?' \u00b7 ':'')+'done '+esc(c.done):'')+'</small>':'')+'</div></label>';}).join('')+'</div>');
+  if(MFED) moneyFixedDraw();
 }
 function moneyFixedDraw(){
   var f=(MONEY&&MONEY.fixed)||[];
@@ -1121,9 +1158,9 @@ function moneyFixedDraw(){
     +'<button class="btn sm" title="Remove" aria-label="Remove" onclick="MONEY.fixed.splice('+i+',1);moneyFixedDraw()"><i class="ti ti-x"></i></button></div>';}).join('')||'<span class="muted" style="font-size:13px">None yet.</span>';
 }
 function moneyFixedAdd(){MONEY.fixed.push({name:'',usd:0,every:'month'});moneyFixedDraw();}
-async function moneySaveFixed(b){b.disabled=true;var r=await call('cc-money',{op:'save',fixed:MONEY.fixed});b.disabled=false;if(!r||r.ok===false){say((r&&r.error)||'Failed');return}viewMoney();}
+async function moneySaveFixed(b){b.disabled=true;var r=await call('cc-money',{op:'save',fixed:MONEY.fixed});b.disabled=false;if(!r||r.ok===false){say((r&&r.error)||'Failed');return}MFED=false;viewMoney();say('Saved.',1);}
 async function moneySaveUnit(b){var u={};['call_min','text','number_month','a2p_once','ai_msg','stripe_pct','stripe_fixed','tax_pct'].forEach(function(k){var i=el('mu-'+k);if(i)u[k]=+i.value;});
-  b.disabled=true;var r=await call('cc-money',{op:'save',unit:u});b.disabled=false;if(!r||r.ok===false){say((r&&r.error)||'Failed');return}viewMoney();}
+  b.disabled=true;var r=await call('cc-money',{op:'save',unit:u});b.disabled=false;if(!r||r.ok===false){say((r&&r.error)||'Failed');return}b.blur();viewMoney();say('Saved.',1);}
 async function moneyCheck(k,cb){var o={};o[k]=cb.checked;var r=await call('cc-money',{op:'save',checklist:o});if(!r||r.ok===false){cb.checked=!cb.checked;say((r&&r.error)||'Failed');return}viewMoney();}
 /* ---------- Phone numbers (phone-admin) ---------- */
 var PH_PATH={port:'Move number',text:'Text-enable',fwd:'Forward'};
