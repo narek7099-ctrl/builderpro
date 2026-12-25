@@ -141,9 +141,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261225-20261225h">
-<link rel="stylesheet" href="site/present.css?v=20261225-20261225h">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261225h"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261225-20261225i">
+<link rel="stylesheet" href="site/present.css?v=20261225-20261225i">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261225i"}}</script>
 
 
 <style id="bpi-icons">
@@ -3876,7 +3876,7 @@ function bpCalcPreview(){
 var AI_BRAIN_URL=BP_URL+'/functions/v1/ai-brain-sync';
 var AI_CHAT_URL=BP_URL+'/functions/v1/ai-chat';
 var LISA_URL=BP_URL+'/functions/v1/lisa';
-var _bpRgTab='knowledge', _bpRgRemote=null, _bpRgLinked=false, _bpRgHist=[], _bpRgLoaded=false;
+var _bpRgRemote=null, _bpRgLinked=false, _bpRgHist=[], _bpRgLoaded=false;
 async function bpJwt(){ try{ var r=await BP_SB.auth.getSession(); return (r&&r.data&&r.data.session&&r.data.session.access_token)||''; }catch(e){ return ''; } }
 async function bpAuthApi(url,payload){
   var t=await bpJwt();
@@ -3896,55 +3896,12 @@ function bpHoursText(h){
   return Object.keys(L).map(function(k){var d=h[k]||{};return L[k]+' '+(d.open?fmt(d.from)+'–'+fmt(d.to):'closed');}).join(', ');
 }
 function bpRgDraft(){ var s=bpSettingsGet(); return s.ridge||s.atlas||{}; }
-function bpRgFromForm(){
-  var g=function(id){var e=q(id);return e?e.value.trim():'';};
-  var d=bpRgDraft();
-  return {services:q('bpx-rg-services')?g('bpx-rg-services'):(d.services||''),pricing:q('bpx-rg-pricing')?g('bpx-rg-pricing'):(d.pricing||''),faq:q('bpx-rg-faq')?g('bpx-rg-faq'):(d.faq||''),rules:q('bpx-rg-rules')?g('bpx-rg-rules'):(d.rules||''),tone:(window._bpRgTone||d.tone||'Friendly'),updated:Date.now()};
-}
 function bpRgCompany(){
   var s=bpSettingsGet(),c=s.company||{};
   return {name:c.name||'',trade:c.trade||'',phone:c.phone||'',serviceArea:c.serviceArea||'',hours:bpHoursText(s.hours)};
 }
-function bpRgDirty(){
-  var d=bpRgDraft(),r=_bpRgRemote; if(!r)return !!(d.services||d.pricing||d.faq||d.rules);
-  return (d.services||'')!==(r.services||'')||(d.pricing||'')!==(r.pricing||'')||(d.faq||'')!==(r.faqs||'')||(d.rules||'')!==(r.custom_instructions||'')||((d.tone||'Friendly')!==(r.tone||'Friendly'));
-}
-/* compact pill for the header strip */
-function bpRgStatusHTML(){
-  var r=_bpRgRemote, dirty=bpRgDirty();
-  if(!r||!r.published_at) return '<span class="bpx-rg-st amber"><i></i>Answering from your Settings</span>';
-  if(dirty) return '<span class="bpx-rg-st amber"><i></i>Unpublished changes</span>';
-  return '<span class="bpx-rg-st green"><i></i>Live · published '+bpRgAgo(r.published_at)+'</span>';
-}
-/* the fuller explanation, shown only beside the Publish button */
-function bpRgStatusDetail(){
-  var r=_bpRgRemote, dirty=bpRgDirty();
-  if(!r||!r.published_at) return '<b>Knows your Settings so far</b><div class="bpx-mut">Add your services, prices and common questions below, then publish so '+BP_AI_NAME+' can answer them too.</div>';
-  var line='Published '+bpRgAgo(r.published_at)+' · '+(r.ghl_synced_at?'web, text and your phone line':(_bpRgLinked?'the phone line didn\'t update last time':'web &amp; text only — phone line not linked'));
-  return '<b>'+(dirty?'You have unpublished changes':'Live')+'</b><div class="bpx-mut">'+line+'</div>';
-}
-function bpAtlasView(hostId){
-  var s=bpSettingsGet(), c=s.company||{}, d=bpRgDraft();
-  var host=q(hostId||'bpxViewArea'); if(!host)return;
-  window._bpRgTone=d.tone||'Friendly';
-  var ph=BP_ATLAS_PHONE||'';
-  var phFmt=ph.replace(/^\+1?/,'').replace(/(\d{3})(\d{3})(\d{4})/,'($1) $2-$3');
-  var tabs=[['knowledge','Knowledge'],['voice','Voice & tone'],['test','Test '+BP_AI_NAME],['stats','Performance'],['learn','Learns from your work']];
-  host.innerHTML=
-    /* a small status card (2026-12-03: "neater and simple"): who she is, which line, whether she's live */
-    '<div class="bpx-rg-card">'
-      +'<span class="bpx-rg-av ms" aria-hidden="true">support_agent</span>'
-      +'<div class="bpx-rg-cm"><b>'+bpEsc(BP_AI_NAME)+' answers your calls and texts 24/7</b>'
-        +'<span>Every call and text to '+bpEsc(phFmt||'your business line')+'</span></div>'
-      +'<div class="bpx-rg-herostatus" id="bpx-rg-status">'+bpRgStatusHTML()+'</div>'
-    +'</div>'
-    /* one row for everything about her: no second row of tabs above this one */
-    +'<div class="bpx-jobtabs bpx-rg-tabs" role="tablist">'+tabs.map(function(t){return '<button class="bpx-jt'+(_bpRgTab===t[0]?' on':'')+'" role="tab" data-rg-tab="'+t[0]+'" onclick="bpRgTab(\''+t[0]+'\')">'+t[1]+'</button>';}).join('')+'</div>'
-    +'<div id="bpx-rg-panes">'+bpRgPane(_bpRgTab)+'</div>';
-  bpRgStats();
-  if(_bpRgTab==='learn'&&window.bpBrainRender) bpBrainRender();
-  if(window.BP_LIVE&&!_bpRgLoaded)bpRgLoadRemote();
-}
+/* Settings > Lisa: portal/lisaset.js draws it, step by step */
+function bpAtlasView(){ if(window.bpLisaSet) bpLisaSet.draw(); if(window.BP_LIVE&&!_bpRgLoaded) bpRgLoadRemote(); }
 function bpRgLoadRemote(){
   bpAuthApi(AI_BRAIN_URL,{op:'get'}).then(function(r){
     _bpRgLoaded=true;
@@ -3952,114 +3909,19 @@ function bpRgLoadRemote(){
     _bpRgRemote=r.brain||null; _bpRgLinked=!!r.ghl_linked;
     // first visit on this device: seed the draft from what's already published
     var s=bpSettingsGet(), d=s.ridge||s.atlas;
-    if(_bpRgRemote&&!(d&&(d.services||d.pricing||d.faq||d.rules))){
+    if(_bpRgRemote&&!(s.brain&&s.brain.taughtAt)&&!(d&&(d.services||d.pricing||d.faq||d.rules))){
       s.ridge={services:_bpRgRemote.services||'',pricing:_bpRgRemote.pricing||'',faq:_bpRgRemote.faqs||'',rules:_bpRgRemote.custom_instructions||'',tone:_bpRgRemote.tone||'Friendly',updated:Date.now()};
       bpSettingsSet(s);
-      if(window._bpCurView==='ai')bpRgTab(_bpRgTab);
     }
-    var st=q('bpx-rg-status'); if(st)st.innerHTML=bpRgStatusHTML();
-    var st2=q('bpx-rg-status2'); if(st2)st2.innerHTML=bpRgStatusDetail();
+    if(window.bpLisaSet) bpLisaSet.fresh();
   }).catch(function(){ _bpRgLoaded=true; });
-}
-window.bpRgTab=function(t){
-  if(q('bpx-rg-services'))bpRgKeepDraft();
-  _bpRgTab=t;
-  document.querySelectorAll('[data-rg-tab]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-rg-tab')===t);});
-  var p=q('bpx-rg-panes'); if(p)p.innerHTML=bpRgPane(t);
-  if(t==='learn'&&window.bpBrainRender) bpBrainRender();
-  if(t==='stats')bpRgStats();
-};
-function bpRgKeepDraft(){ var s=bpSettingsGet(); s.ridge=bpRgFromForm(); delete s.atlas; bpSettingsSet(s); }
-window.bpRgSetName=function(v){
-  v=String(v||'').replace(/[^A-Za-z0-9 .'-]/g,'').trim().slice(0,24);
-  var st=bpSettingsGet(); st.ai=st.ai||{}; st.ai.name=v; bpSettingsSet(st);
-  try{ BPVIEWS.ai.t=BP_AI_NAME+' AI'; }catch(e){}
-  var d=bpRgDraft(); d.updated=Date.now(); var s2=bpSettingsGet(); s2.ridge=d; bpSettingsSet(s2);
-  _bpRgTab='voice';
-  if(window._bpCurView==='settings'){ bpSettings(); } else if(q('bpx-rg-host')) bpRidgeView('bpx-rg-host'); else bpRidgeView();
-};
-function bpRgPane(t){
-  if(t==='learn') return '<p class="st-subd">'+bpEsc(BP_AI_NAME)+' learns your prices, services and answers from your calculator, finished jobs and reviews. Answer the questions she couldn\'t, then teach her.</p><div id="bpx-br-host"></div>';
-  var s=bpSettingsGet(), c=s.company||{}, d=bpRgDraft();
-  var ta=function(id,label,hint,val,ph){return '<div class="bpx-fld"><label>'+label+'</label>'+(hint?'<div class="bpx-fldhint" style="margin:0 0 6px">'+hint+'</div>':'')+'<textarea id="'+id+'" placeholder="'+ph+'" oninput="bpRgTouched()">'+bpEsc(val||'')+'</textarea></div>';};
-  if(t==='stats'){
-    return '<div class="bpx-stats">'
-      +'<div class="bpx-stat"><div class="lbl">Calls recovered</div><div class="val" id="bpxAtCalls">—</div><div class="note">this month</div></div>'
-      +'<div class="bpx-stat"><div class="lbl">Texts recovered</div><div class="val" id="bpxAtTexts">—</div><div class="note">this month</div></div>'
-      +'<div class="bpx-stat"><div class="lbl">Leads reactivated</div><div class="val" id="bpxAtReact">—</div><div class="note">this month</div></div>'
-      +'<div class="bpx-stat"><div class="lbl">Appointments booked</div><div class="val blue" id="bpxAtAppts">—</div><div class="note">this month</div></div>'
-      +'</div>'
-      +'<div class="bpx-panel"><div class="bpx-ptitle">What these mean</div>'
-      +'<div class="bpx-rg-kv"><span>Calls recovered</span><b>Missed calls '+BP_AI_NAME+' texted back before the lead went cold</b></div>'
-      +'<div class="bpx-rg-kv"><span>Texts recovered</span><b>Unanswered texts it picked up and carried on</b></div>'
-      +'<div class="bpx-rg-kv"><span>Leads reactivated</span><b>Old, quiet leads it re-opened a conversation with</b></div>'
-      +'<div class="bpx-rg-kv"><span>Appointments booked</span><b>Inspections it put on your calendar by itself</b></div>'
-      +'<div class="bpx-fldhint" style="margin-top:12px">Counted for the current month, straight from your live account.</div></div>';
-  }
-  if(t==='knowledge'){
-    var known=[['Business',c.name],['Trade',c.trade],['Phone',c.phone],['Service area',c.serviceArea],['Hours',bpHoursText(s.hours)]];
-    var shorten=function(v){ v=String(v||''); return v.length>38?v.slice(0,36)+'…':v; };
-    var chips=known.map(function(k){return '<span class="bpx-rg-chip'+(k[1]?'':' off')+'"'+(k[1]?' title="'+bpEsc(k[1])+'"':'')+'>'+k[0]+': <b>'+(k[1]?bpEsc(shorten(k[1])):'not set')+'</b></span>';}).join('');
-    return '<div class="bpx-rg-col">'
-      +'<div class="bpx-rg-known"><span class="bpx-mut" style="font-size:12px">'+BP_AI_NAME+' already knows this from Settings:</span>'+chips
-        +'<button class="bpx-rg-editset" onclick="bpNav(\'settings\')">Edit</button></div>'
-      +'<div class="bpx-panel"><div class="bpx-ptitle">What '+BP_AI_NAME+' knows<span class="lg2">plain English — write it like you\'d brief a new office hire</span></div>'
-        +ta('bpx-rg-services','Services','What you do — and what you don\'t.',d.services,'e.g. Full roof replacements, repairs, storm & hail damage, insurance claims, gutters. We do NOT do flat commercial roofs.')
-        +ta('bpx-rg-pricing','Pricing guidance','Ballpark ranges '+BP_AI_NAME+' may quote. It never invents exact prices.',d.pricing,'e.g. Repairs from $450. Full replacements $9k–$25k depending on size & material. Free inspections.')
-        +ta('bpx-rg-faq','Common questions & answers','The questions customers always ask — and exactly how to answer.',d.faq,'e.g. Licensed & insured? — Yes, CA lic #33373D, fully insured.\nFinancing? — Yes, through Acorn, 0% for 12 months.')
-        +ta('bpx-rg-rules','Rules & boundaries','Things '+BP_AI_NAME+' must always or never do.',d.rules,'e.g. Always offer the free inspection. Emergencies: we can be out within 24 hours. Never promise a start date.')
-      +'</div>'
-      +'<div class="bpx-rg-pubbar">'
-        +'<div class="bpx-rg-pubtext" id="bpx-rg-status2">'+bpRgStatusDetail()+'</div>'
-        +'<span class="bpx-mmsg" id="bpx-rg-msg"></span>'
-        +'<button class="bpx-btn ghost" onclick="bpRgSaveDraft()">Save draft</button>'
-        +'<button class="bpx-btn" id="bpx-rg-pub" onclick="bpRgPublish()">Publish to '+BP_AI_NAME+'</button>'
-      +'</div>'
-    +'</div>';
-  }
-  if(t==='voice'){
-    var tones=[['Friendly','Warm and upbeat. Uses first names, keeps it light.'],['Professional','Calm, precise, no slang. Reads like a seasoned office manager.'],['Bold','Confident and direct. Moves fast toward booking.']];
-    return '<div class="bpx-rg-grid">'
-      +'<div class="bpx-panel"><div class="bpx-ptitle">Name<span class="lg2">what it calls itself on every call and text</span></div>'
-        +'<div class="bpx-rg-name"><input id="bpx-rg-name" maxlength="24" value="'+bpEsc(BP_AI_NAME)+'" placeholder="'+BP_AI_DEFAULT+'" onchange="bpRgSetName(this.value)"><button class="bpx-rowbtn" onclick="bpRgSetName(\'\')">Use '+BP_AI_DEFAULT+'</button></div>'
-        +'<div class="bpx-mut" style="font-size:12px;margin-top:8px">Short and easy to say on the phone. Publish afterwards so the phone line and texts pick it up.</div></div>'
-      +'<div class="bpx-panel"><div class="bpx-ptitle">Tone<span class="lg2">how '+BP_AI_NAME+' sounds on every call and text</span></div>'
-        +'<div class="bpx-rg-tones">'+tones.map(function(x){return '<div class="bpx-rg-tone'+(window._bpRgTone===x[0]?' on':'')+'" data-tone="'+x[0]+'" onclick="bpRgSetTone(\''+x[0]+'\')"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join('')+'</div>'
-        +'<div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="bpx-btn" style="width:auto;margin-top:0;padding:10px 20px" onclick="bpRgPublish()">Publish to '+BP_AI_NAME+'</button><span class="bpx-mmsg" id="bpx-rg-msg" style="margin:0;align-self:center"></span></div>'
-      +'</div>'
-      +'<div class="bpx-panel"><div class="bpx-ptitle">How a call opens<span class="lg2">preview</span></div>'
-        +'<div class="bpx-rg-greet" id="bpx-rg-greet">'+bpEsc(bpRgGreeting(window._bpRgTone,c))+'</div>'
-        +'<div class="bpx-fldhint" style="margin-top:10px">The opener adapts to the caller. This is the style, not a script.</div>'
-      +'</div></div>';
-  }
-  var asks=['How much does a new roof cost?','Are you licensed and insured?','Can I book an inspection for Saturday?','Do you handle insurance claims?','What areas do you cover?'];
-  return '<div class="bpx-rg-grid">'
-    +'<div class="bpx-panel" style="display:flex;flex-direction:column;min-height:440px"><div class="bpx-ptitle">Chat with '+BP_AI_NAME+'<span class="lg2">uses what you\'ve typed, even before you publish. Test chats don\'t save, book or text anyone.</span></div>'
-      +'<div class="bpx-rg-chat" id="bpx-rg-chat">'+(_bpRgHist.length?_bpRgHist.map(function(m){return '<div class="bpx-rg-msg '+(m.role==='user'?'me':'ai')+'">'+bpEsc(m.content)+'</div>';}).join(''):'<div class="bpx-rg-msg ai">'+bpEsc(bpRgGreeting(window._bpRgTone,c))+'</div>')+'</div>'
-      +'<div class="bpx-rg-input"><input id="bpx-rg-in" placeholder="Ask like a customer would…" onkeydown="if(event.key===\'Enter\')bpRgSend()"><button class="bpx-btn" style="width:auto;margin-top:0;padding:10px 18px" onclick="bpRgSend()">Send</button></div>'
-    +'</div>'
-    +'<div><div class="bpx-panel" style="margin-bottom:16px"><div class="bpx-ptitle">Try asking</div>'+asks.map(function(x){return '<div class="bpx-rg-ask" onclick="bpRgAsk(this.textContent)">'+x+'</div>';}).join('')+'</div>'
-      +'<div class="bpx-panel"><div class="bpx-ptitle">On the phone</div><div class="bpx-mut" style="font-size:13px">Call or text your own number to hear the live voice. Every conversation shows up in Messaging; bookings land on your Calendar.</div>'
-      +(BP_ATLAS_PHONE?'<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><a class="bpx-btn" style="width:auto;margin-top:0;padding:9px 15px;text-decoration:none;display:inline-block" href="tel:'+bpEsc(BP_ATLAS_PHONE)+'">Call now</a><a class="bpx-btn ghost" style="width:auto;margin-top:0;padding:9px 15px;text-decoration:none;display:inline-block" href="sms:'+bpEsc(BP_ATLAS_PHONE)+'">Text</a></div>':'')
-      +'</div></div></div>';
 }
 function bpRgGreeting(tone,c){
   var biz=c.name||'our company', tr=(c.trade||'').toLowerCase()||'home service';
   if(tone==='Professional')return 'Thank you for calling '+biz+', this is '+BP_AI_NAME+'. I can answer questions about our '+tr+' services, give pricing guidance, and get an inspection on the calendar. How can I help?';
-  if(tone==='Bold')return 'Hey, you\'ve reached '+biz+' — this is '+BP_AI_NAME+'. Tell me what\'s going on with the '+tr+' and I\'ll get you a ballpark and a time on the calendar right now.';
+  if(tone==='Bold')return 'Hey, you\'ve reached '+biz+'! This is '+BP_AI_NAME+'. Tell me what\'s going on with the '+tr+' and I\'ll get you a ballpark and a time on the calendar right now.';
   return 'Hi, thanks for calling '+biz+'! This is '+BP_AI_NAME+'. I can answer questions, give you a ballpark on '+tr+' work, and book a free inspection. What can I help with today?';
 }
-window.bpRgSetTone=function(t){
-  window._bpRgTone=t;
-  document.querySelectorAll('[data-tone]').forEach(function(el){el.classList.toggle('on',el.getAttribute('data-tone')===t);});
-  var g=q('bpx-rg-greet'); if(g)g.textContent=bpRgGreeting(t,bpSettingsGet().company||{});
-  bpRgKeepDraft(); bpRgTouched();
-};
-window.bpRgTouched=function(){
-  if(q('bpx-rg-services'))bpRgKeepDraft();
-  var st=q('bpx-rg-status2'); if(st)st.innerHTML=bpRgStatusDetail();
-  var st1=q('bpx-rg-status'); if(st1)st1.innerHTML=bpRgStatusHTML();
-};
 function bpRgStats(){
   if(!window.BP_LIVE||!q('bpxAtCalls'))return;
   bpApi(GHL_DASH_URL,{}).then(function(r){
@@ -4068,34 +3930,6 @@ function bpRgStats(){
     if(r.appointmentsBookedMonth!=null)bpSet('bpxAtAppts',bpNum(r.appointmentsBookedMonth));
   }).catch(function(){});
 }
-window.bpRgSaveDraft=function(){
-  bpRgKeepDraft();
-  var m=q('bpx-rg-msg'); if(m){m.style.color='#087F61';m.textContent='Draft saved on this device';}
-  bpSettingsPush(bpSettingsGet()).then(function(ok){ if(m){m.textContent=ok?'Draft saved · synced to your account':'Draft saved on this device '; setTimeout(function(){if(m)m.textContent='';},3000);} });
-};
-window.bpRgPublish=function(){
-  if(q('bpx-rg-services'))bpRgKeepDraft();
-  var m=q('bpx-rg-msg'), btn=q('bpx-rg-pub');
-  if(!window.BP_LIVE){ if(m){m.style.color='#07503A';m.textContent='Sign in to publish.';} return; }
-  if(m){m.style.color='var(--blue)';m.textContent='Publishing…';}
-  if(btn){btn.disabled=true;}
-  var d=bpRgDraft();
-  bpAuthApi(AI_BRAIN_URL,{op:'publish',brain:{services:d.services,pricing:d.pricing,faq:d.faq,rules:d.rules,tone:d.tone||'Friendly',assistant_name:BP_AI_NAME},company:bpRgCompany()}).then(function(r){
-    if(btn)btn.disabled=false;
-    if(!(r&&r.ok)){ if(m){m.style.color='#B54A3C';m.textContent='Could not publish — '+bpEsc((r&&r.error)||'try again');} return; }
-    _bpRgRemote=r.brain||_bpRgRemote; _bpRgLoaded=true;
-    bpSettingsPush(bpSettingsGet());
-    if(m){
-      var ok=r.ghl==='synced';
-      m.style.color=ok?'#087F61':'#07503A';
-      m.textContent=ok?'Published · live on web, text, and your phone line'
-        :(r.ghl==='failed'?'Published · saved, but the phone line didn\'t update — publish again in a minute'
-                          :'Published · live on web & text · phone line not linked yet');
-    }
-    bpRgTouched();
-    setTimeout(function(){if(m)m.textContent='';},4500);
-  }).catch(function(){ if(btn)btn.disabled=false; if(m){m.style.color='#B54A3C';m.textContent='Could not publish — check your connection.';} });
-};
 window.bpRgAsk=function(t){ var i=q('bpx-rg-in'); if(i){i.value=t;} bpRgSend(); };
 window.bpRgSend=function(){
   var i=q('bpx-rg-in'), box=q('bpx-rg-chat'); if(!i||!box)return;
@@ -4103,8 +3937,8 @@ window.bpRgSend=function(){
   _bpRgHist.push({role:'user',content:t});
   box.insertAdjacentHTML('beforeend','<div class="bpx-rg-msg me">'+bpEsc(t)+'</div><div class="bpx-rg-msg ai typing" id="bpx-rg-typing">…</div>');
   box.scrollTop=box.scrollHeight;
-  var d=bpRgDraft(), co=bpRgCompany();
-  var business={assistant_name:BP_AI_NAME,business_name:co.name||'your company',industry:co.trade||'',tone:d.tone||'Friendly',services:d.services||'',pricing:d.pricing||'',faqs:d.faq||'',custom_instructions:d.rules||'',hours:co.hours||'',service_area:co.serviceArea||'',phone:co.phone||''};
+  var d=bpRgDraft(), co=bpRgCompany(), k=window.bpBrainCompile?bpBrainCompile().fields:{services:d.services,pricing:d.pricing,faq:d.faq,rules:d.rules};   /* the same words Publish sends */
+  var business={assistant_name:BP_AI_NAME,business_name:co.name||'your company',industry:co.trade||'',tone:d.tone||'Friendly',services:k.services||'',pricing:k.pricing||'',faqs:k.faq||'',custom_instructions:k.rules||'',hours:co.hours||'',service_area:co.serviceArea||'',phone:co.phone||''};
   var done=function(reply,acts){
     _bpRgHist.push({role:'assistant',content:reply});
     var ty=q('bpx-rg-typing'); if(ty){ty.classList.remove('typing');ty.id='';ty.textContent=reply;
@@ -13814,7 +13648,7 @@ function bpSettings(){
   var _trIn=q('set-ctrade'); if(_trIn)_trIn.setAttribute('list','bpTradeList');
   if(window.bpSetCards) bpSetCards(q('bpxViewArea'));
   bpSettingsPull();
-  if(_bpSetSec==='ridge'){ var rh=q('bpx-rg-host'); if(rh)bpAtlasView('bpx-rg-host'); if(window.bpBrainRender) bpBrainRender(); }
+  if(_bpSetSec==='ridge'){ var rh=q('bpx-rg-host'); if(rh)bpAtlasView(); if(window.bpBrainRender) bpBrainRender(); }
   var sw=q('bpx-sec-who'); if(sw)sw.textContent=window._bpEmail||'';
   if(window.bpAcctPaint) bpAcctPaint();
   if(_bpSetSec==='phone') bpPhoneRender();
@@ -13833,7 +13667,7 @@ window.bpSetFind=function(v){
   });
   var no=q('st-none'); if(no) no.hidden=any;
 };
-window.bpSetSub=function(k){ if(window.bpRgTab) bpRgTab(k==='brain'?'learn':'knowledge'); };
+window.bpSetSub=function(k){ if(window.bpLisaSet&&k==='brain') bpLisaSet.go('learn'); };
 window.bpSetFindGo=function(){ var b=document.querySelector('#bpxViewArea .st-navg [data-kw]:not([hidden])'); if(b) b.click(); };
 window.bpAiView=function(){ _bpSetSec='ridge'; bpSettings(); };
 window.bpSetTab=function(t){
@@ -13844,7 +13678,7 @@ window.bpSetTab=function(t){
   document.querySelectorAll('#bpxViewArea .st-sec').forEach(function(el){ el.style.display=(el.id==='set-sec-'+t?'':'none'); });
   document.querySelectorAll('[data-set-tab]').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-set-tab')===t); });
   /* the save bar: portal/stpage.js */
-  if(t==='ridge'){ var h=q('bpx-rg-host'); if(h&&!h.firstChild)bpAtlasView('bpx-rg-host'); if(window.bpBrainRender) bpBrainRender(); if(toBrain) setTimeout(function(){ bpSetSub('brain'); },60); }
+  if(t==='ridge'){ var h=q('bpx-rg-host'); if(h)bpAtlasView(); if(window.bpBrainRender) bpBrainRender(); if(toBrain) setTimeout(function(){ bpSetSub('brain'); },60); }
   if(t==='phone') bpPhoneRender();
   if(t==='brain'&&window.bpBrainRender) bpBrainRender();
   if(t==='signature') bpUsSettings();
@@ -14186,7 +14020,7 @@ function bpEnsureLeaflet(cb){
     {key:"social",label:"Social Media",desc:"under Marketing. Connect Facebook, Instagram and other social accounts, see followers, reach and engagement, and write and schedule posts from one calendar"},
     {key:"competitors",label:"Competitors",desc:"under Marketing. A scoreboard of the other contractors in their area from Yelp — rating, review count, reviews gained in the last 30 days, services listed. 'Find competitors' searches by trade and city and tracks the ones they pick; 'Where to win' lists specific gaps (fewer reviews, lower rating, missing photos or services) with a button to the part of the app that fixes each"},
     {key:"calculator",label:"My Calculators",desc:"the instant quote calculator, health check and damage check for their trade (preview, embed code, direct link, QR code, social sharing); edit the prices behind the estimator on their website, with a live preview of exactly what the customer sees sitting right beside the editor. Save pricing and the preview reloads"},
-    {key:"ai",label:""+BP_AI_NAME+" AI",desc:"their 24/7 AI receptionist. The Knowledge tab holds services, pricing guidance, common questions and rules — filling those in and tapping Publish pushes it live to web chat, texts and the phone line. Voice & tone sets how it sounds; Test "+BP_AI_NAME+" lets them chat with it like a customer would"},
+    {key:"ai",label:""+BP_AI_NAME+" AI",desc:"their 24/7 AI receptionist. Settings, then "+BP_AI_NAME+", goes one step at a time: name and voice, what they do, prices, common questions, rules, what it learns from their work, then a test chat and Publish, which puts it live on web chat, texts and the phone line"},
     {key:"settings",label:"Settings",desc:"business name, trade, phone, email, address, service area, license number, logo, opening hours, the missed-call auto-reply, owner details, their plan and billing, and Team. Team (owner only): add other people to the account by email with a role. Office sees everything the owner sees except billing and the Team page. Crew sees projects, calendar, materials, contacts and messages, and nothing about money or settings. The person gets an email with a link to set a password, then signs in at the normal login; if they already have a BuilderPro login they just sign in. The owner can change a role or remove someone at any time; it applies on their next sign-in. Everyone on the team works on the same account and the same data"}
   ];
   if(!BP_MARKETING_ON)A_NAV=A_NAV.filter(function(n){return BP_MKT_VIEWS.indexOf(n.key)<0;});
@@ -15880,7 +15714,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=2ba63c0909" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=db59cbbbd2" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261225c"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15913,7 +15747,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/payplan.js?v=20261225e"></script>
 <script src="portal/bpedit.js?v=20261224k"></script>
 <script src="portal/crewapp.js?v=20261224k"></script>
-<script src="portal/live.js?v=20261225g"></script>
+<script src="portal/live.js?v=20261225i"></script>
 <script src="portal/teamchat.js?v=20261224k"></script>
 <script src="portal/subapp.js?v=20261206p1"></script>
 <script src="portal/subs.js?v=20261224k"></script>
@@ -15937,7 +15771,8 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/reviews.js?v=20261004a"></script>
 <script src="portal/autoflows.js?v=20261201h1"></script>
 <script src="portal/automations.js?v=20261224k"></script>
-<script src="portal/aibrain.js?v=20261224k"></script>
+<script src="portal/aibrain.js?v=20261225i"></script>
+<script src="portal/lisaset.js?v=20261225i"></script>
 <script src="portal/qr.js?v=20261001a"></script>
 <script src="portal/tools-share.js?v=20261224k"></script>
 <script src="portal/calclaunch.js?v=20261224k"></script>
@@ -15948,11 +15783,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261224k"></script>
 <script src="portal/website.js?v=20261225e"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261225-20261225h"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261225h"></script>
-<script src="site/vendor/SplitText.min.js?v=20261225-20261225h"></script>
-<script src="site/site.js?v=20261225-20261225h"></script>
-<script src="site/present.js?v=20261225-20261225h"></script>
+<script src="site/vendor/gsap.min.js?v=20261225-20261225i"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261225i"></script>
+<script src="site/vendor/SplitText.min.js?v=20261225-20261225i"></script>
+<script src="site/site.js?v=20261225-20261225i"></script>
+<script src="site/present.js?v=20261225-20261225i"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261224k"></script>
@@ -15970,7 +15805,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/share.js?v=20261208c1"></script>
 <script src="portal/lstprev.js?v=20261225e"></script>
 <script src="portal/guide.js?v=20261210d1"></script>
-<script src="portal/appfeel.js?v=20261225g"></script>
+<script src="portal/appfeel.js?v=20261225i"></script>
 <script src="portal/appnav.js?v=20261209s1"></script>
 <script src="portal/weather.js?v=20261207w6"></script>
 <script src="portal/homemap.js?v=20261225f"></script>

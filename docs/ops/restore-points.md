@@ -747,3 +747,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-25 Jobs map always there, Settings loop on phones fixed (20261225f): restore to 6316a65
 - 2026-12-25 Settings and Find a Pro steps stay open after saving (20261225g): restore to ffea398
 - 2026-12-25 Take payment with a QR code; Payouts line about Stripe (20261225h): restore to ba3e01d
+- 2026-12-25 Lisa settings step by step (20261225i): restore to d725f99

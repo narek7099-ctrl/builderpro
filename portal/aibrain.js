@@ -1,5 +1,5 @@
 /* ==================================================================
-   AI Brain (Settings → AI Brain): teaches the AI receptionist from what
+   AI Brain (part of Settings → Lisa, drawn by lisaset.js): teaches the AI receptionist from what
    the portal already knows.
 
    Sources (each can be switched off, each shows the text it produces):
@@ -78,7 +78,7 @@
     try {
       BP_SB.from('calculator_pricing').select('pricing,owner').eq('calc_id', cid).then(function (r) {
         var row = r && r.data && (r.data.filter(function (x) { return x.owner; })[0] || r.data[0]);
-        if (row && row.pricing) { _calcRemote = { cid: cid, p: row.pricing }; if ($('brn')) render(); }
+        if (row && row.pricing) { _calcRemote = { cid: cid, p: row.pricing }; if (window.bpLisaSet) bpLisaSet.fresh(); }
       }, function () {});
     } catch (e) {}
   }
@@ -212,7 +212,7 @@
     return true;
   }
   /* other parts of the app (or a future server log) can drop questions in */
-  window.bpBrainNoteQuestion = function (q, from) { var b = B(); if (addQ(b, q, from || 'Conversation')) { saveB(b, true); if ($('brn')) render(); } };
+  window.bpBrainNoteQuestion = function (q, from) { var b = B(); if (addQ(b, q, from || 'Conversation')) { saveB(b, true); if (window.bpLisaSet) bpLisaSet.fresh(); } };
 
   /* ---------------- compile ---------------- */
   function compile() {
@@ -237,15 +237,21 @@
     return { fields: out, raw: raw, tone: d.tone || 'Friendly' };
   }
   window.bpBrainCompile = compile;
+  /* a short mark of everything the owner wrote or switched, to tell when what is live is out of date */
+  function sig() {
+    var b = B(), d = window.bpRgDraft ? bpRgDraft() : {}, t = JSON.stringify([d.services || '', d.pricing || '', d.faq || '', d.rules || '', d.tone || 'Friendly', NAME(), b.src, b.docs, EXTRAS.map(function (x) { return b.extras[x[0]] || ''; }), b.qs.filter(function (q) { return q.a; }).map(function (q) { return q.q + q.a; }), window.bpRgCompany ? bpRgCompany() : 0]), h = 5381;
+    for (var i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0;
+    return h.toString(36) + t.length;
+  }
 
   /* ---------------- teach (publish) ---------------- */
   var _busy = false;
   function teach(silent) {
     if (_busy) return Promise.resolve(null);
-    if (!window.bpAuthApi || typeof AI_BRAIN_URL === 'undefined') { setStatus('err', 'The publish service isn\'t available in this build.'); return Promise.resolve(null); }
+    if (!window.bpAuthApi || typeof AI_BRAIN_URL === 'undefined') return Promise.resolve(null);
+    if (!silent && !window.BP_LIVE) return Promise.resolve({ ok: false, error: 'Sign in to publish.' });
     _busy = true;
-    var c = compile(), f = c.fields;
-    if (!silent) setStatus('busy', 'Teaching ' + NAME() + '…');
+    var mark = sig(), c = compile(), f = c.fields;
     var company = window.bpRgCompany ? bpRgCompany() : {};
     return Promise.resolve(bpAuthApi(AI_BRAIN_URL, { op: 'publish', brain: { services: f.services, pricing: f.pricing, faq: f.faq, rules: f.rules, tone: c.tone, assistant_name: NAME() }, company: company }))
       .then(function (r) {
@@ -253,28 +259,21 @@
         var b = B(), now = Date.now();
         if (!(r && r.ok)) {
           b.last = { at: now, ok: false, ghl: '', msg: (r && r.error) || 'The server said no.' }; saveB(b, false);
-          setStatus('err', 'Could not teach ' + NAME() + ' — ' + ((r && r.error) || 'try again') + '.'); return r;
+          return { ok: false, error: 'That didn’t go through: ' + b.last.msg };
         }
-        b.last = { at: now, ok: true, ghl: r.ghl || '', msg: '' }; b.taughtAt = now; saveB(b, true);
-        setStatus(r.ghl === 'synced' ? 'ok' : 'warn', statusText(b.last));
+        b.last = { at: now, ok: true, ghl: r.ghl || '', msg: '' }; b.taughtAt = now; b.sig = mark; saveB(b, true); if (r.brain) window._bpRgRemote = r.brain;
         return r;
       }, function () {
         _busy = false; var b = B(); b.last = { at: Date.now(), ok: false, ghl: '', msg: 'No connection.' }; saveB(b, false);
-        setStatus('err', 'Could not reach the server — check your connection and try again.'); return null;
+        return { ok: false, error: 'Couldn’t reach the server. Check your connection and try again.' };
       });
   }
   function statusText(l) {
-    if (!l) return 'Not taught yet. ' + NAME() + ' is using only what\'s on her receptionist page.';
-    var ago = window.bpRgAgo ? bpRgAgo(l.at) : new Date(l.at).toLocaleString();
-    if (!l.ok) return 'Last try ' + ago + ' failed: ' + l.msg;
-    if (l.ghl === 'synced') return 'Taught ' + ago + ' · live on web, text and your phone line.';
-    if (l.ghl === 'failed') return 'Saved ' + ago + ' for web and text, but the phone line (GHL) didn\'t update. Try again in a minute.';
-    return 'Saved ' + ago + ' for web and text. Your phone line isn\'t linked to a GHL location yet, so the phone AI didn\'t get it.';
-  }
-  function setStatus(k, t) {
-    var el = $('brn-status'); if (!el) return;
-    el.className = 'brn-st ' + k; el.innerHTML = '<i></i><span>' + esc(t) + '</span>';
-    var btn = $('brn-teach'); if (btn) btn.disabled = (k === 'busy');
+    if (!l) return '';
+    if (!l.ok) return 'The last try didn’t go through. ' + l.msg;
+    if (l.ghl === 'synced') return 'Live on calls and texts.';
+    if (l.ghl === 'failed') return 'Live for texts and web. Your phone line didn’t update, so publish again in a minute.';
+    return 'Live for texts and web. Your phone line isn’t linked yet.';
   }
 
   /* weekly auto re-teach: once per portal open, if on and older than 7 days */
@@ -290,140 +289,11 @@
   window.bpBrainAutoCheck = autoCheck;
   (function poll(n) { if (_autoTried || n > 40) return; setTimeout(function () { try { autoCheck(); } catch (e) {} poll(n + 1); }, 15000); })(0);
 
-  /* ---------------- UI ---------------- */
-  var _open = { calc: false };
-  function css() {
-    if ($('brn-css')) return;
-    var s = document.createElement('style'); s.id = 'brn-css';
-    s.textContent =
-      '#brn{display:flex;flex-direction:column;gap:18px;margin-top:18px}'
-      + '#brn .brn-card{border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);padding:18px}'
-      + '#brn .brn-ch{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}'
-      + '#brn .brn-ch .ms{font-size:20px;color:var(--blue,#096D4F);background:color-mix(in srgb,var(--blue,#096D4F) 10%,transparent);border-radius:9px;padding:6px}'
-      + '#brn .brn-ch b{display:block;font-size:15px;color:var(--ink)}#brn .brn-ch p{margin:2px 0 0;font-size:12.5px;color:var(--grey);line-height:1.5}'
-      + '#brn .brn-src{border-top:1px solid var(--line-2,var(--line));padding:12px 0}#brn .brn-src:first-of-type{border-top:0}'
-      + '#brn .brn-sh{display:flex;align-items:center;gap:10px}#brn .brn-sh .t{flex:1;min-width:0}#brn .brn-sh .t b{font-size:13.5px;color:var(--ink)}#brn .brn-sh .t span{display:block;font-size:12px;color:var(--grey);line-height:1.45}'
-      + '#brn .brn-tg{position:relative;width:38px;height:22px;flex:none;border-radius:99px;border:0;background:var(--line);cursor:pointer;transition:background .15s}'
-      + '#brn .brn-tg::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(31,33,37,.25);transition:transform .15s}'
-      + '#brn .brn-tg.on{background:var(--blue,#096D4F)}#brn .brn-tg.on::after{transform:translateX(16px)}'
-      + '#brn .brn-pv{margin:10px 0 0;white-space:pre-wrap;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:var(--bg-2,rgba(127,127,127,.07));border-radius:10px;padding:10px 12px;max-height:180px;overflow:auto;word-break:break-word}'
-      + '#brn .brn-pv.off{opacity:.45}#brn .brn-pv.none{font-family:inherit;color:var(--grey)}'
-      + '#brn .brn-more{background:none;border:0;color:var(--blue,#096D4F);font-size:12px;font-weight:600;cursor:pointer;padding:6px 0 0}'
-      + '#brn textarea,#brn input[type=text]{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;font-size:13px;background:var(--card,#fff);color:var(--ink)}'
-      + '#brn textarea{min-height:64px;resize:vertical}#brn .brn-docs{min-height:130px}'
-      + '#brn .brn-lab{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:12px 0 2px}#brn .brn-hint{font-size:12px;color:var(--grey);margin:0 0 6px;line-height:1.45}'
-      + '#brn .brn-q{border:1px solid var(--line-2,var(--line));border-radius:11px;padding:10px 12px;margin-top:10px}'
-      + '#brn .brn-qh{display:flex;gap:8px;align-items:flex-start}#brn .brn-qh b{flex:1;font-size:13.5px;color:var(--ink);line-height:1.4}#brn .brn-qh small{font-size:11px;color:var(--grey);white-space:nowrap}'
-      + '#brn .brn-qx{background:none;border:0;color:var(--grey);cursor:pointer;padding:0}#brn .brn-q textarea{margin-top:8px;min-height:44px}'
-      + '#brn .brn-q.done{border-color:color-mix(in srgb,#087F61 35%,transparent)}#brn .brn-ok{font-size:11px;font-weight:700;color:#087F61;margin-top:6px;display:flex;align-items:center;gap:4px}#brn .brn-ok .ms{font-size:14px}'
-      + '#brn .brn-add{display:flex;gap:8px;margin-top:10px}#brn .brn-add input{flex:1}'
-      + '#brn .brn-empty{text-align:center;padding:18px 10px;color:var(--grey);font-size:13px;line-height:1.5}#brn .brn-empty .ms{display:block;font-size:28px;margin-bottom:4px;opacity:.6}'
-      + '#brn .brn-meters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}'
-      + '#brn .brn-m{font-size:12px;color:var(--grey)}#brn .brn-m b{display:flex;justify-content:space-between;color:var(--ink);font-size:12.5px;margin-bottom:5px}'
-      + '#brn .brn-bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}#brn .brn-bar i{display:block;height:100%;background:var(--blue,#096D4F);border-radius:9px}'
-      + '#brn .brn-bar.full i{background:#07503A}#brn .brn-m em{font-style:normal;color:#07503A;display:block;margin-top:3px;font-size:11px}'
-      + '#brn .brn-fh{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--grey-l,var(--grey));margin:12px 0 4px}'
-      + '#brn .brn-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}#brn .brn-foot .bpx-btn{width:auto;padding:12px 22px}'
-      + '#brn .brn-st{display:flex;align-items:flex-start;gap:8px;flex:1;min-width:220px;font-size:12.5px;color:var(--grey);line-height:1.45}'
-      + '#brn .brn-st i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:5px;background:#94a3b8}'
-      + '#brn .brn-st.ok i{background:#087F61}#brn .brn-st.warn i{background:#07503A}#brn .brn-st.err i{background:#B54A3C}#brn .brn-st.err{color:#B54A3C}#brn .brn-st.busy i{background:var(--blue,#096D4F)}'
-      + '#brn .brn-wk{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink);margin-top:12px}'
-      + '#brn .brn-file{font-size:12px;color:var(--blue,#096D4F);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin-top:8px}#brn .brn-file .ms{font-size:16px}'
-      + '@media(max-width:720px){#brn .brn-meters{grid-template-columns:repeat(2,minmax(0,1fr))}#brn .brn-card{padding:14px}}';
-    document.head.appendChild(s);
-  }
-  function tg(on, click, label) { return '<button type="button" class="brn-tg' + (on ? ' on' : '') + '" role="switch" aria-checked="' + !!on + '" aria-label="' + esc(label) + '" onclick="' + click + '"></button>'; }
-  function card(ic, t, p, body) { return '<div class="brn-card"><div class="brn-ch"><span class="ms">' + ic + '</span><div><b>' + t + '</b><p>' + p + '</p></div></div>' + body + '</div>'; }
-
-  function render() {
-    var host = $('bpx-br-host'); if (!host) return;
-    css();
-    var b = B(); if (seedFromChat(b)) saveB(b, true);
-    var nm = esc(NAME());
-    var srcHtml = SOURCES.map(function (x) {
-      var on = b.src[x[0]], txt = ''; try { txt = SRC_FN[x[0]]() || ''; } catch (e) { txt = ''; }
-      var long = txt.length > 420 && !_open[x[0]];
-      return '<div class="brn-src"><div class="brn-sh"><span class="ms" style="color:var(--grey)">' + x[2] + '</span><div class="t"><b>' + x[1] + '</b><span>' + x[3] + '</span></div>'
-        + tg(on, 'bpBrainSrc(\'' + x[0] + '\')', x[1]) + '</div>'
-        + (txt ? '<div class="brn-pv' + (on ? '' : ' off') + '">' + esc(long ? txt.slice(0, 420) + ' …' : txt) + '</div>'
-          + (txt.length > 420 ? '<button class="brn-more" onclick="bpBrainMore(\'' + x[0] + '\')">' + (_open[x[0]] ? 'Show less' : 'Show all') + '</button>' : '')
-          : '<div class="brn-pv none">' + esc(EMPTY[x[0]]) + '</div>')
-        + '</div>';
-    }).join('');
-
-    var open = b.qs.filter(function (q) { return !(q.a && q.a.trim()); }).length;
-    var qHtml = (b.qs.length ? b.qs.map(function (q) {
-      var done = !!(q.a && q.a.trim());
-      return '<div class="brn-q' + (done ? ' done' : '') + '"><div class="brn-qh"><b>' + esc(q.q) + '</b><small>' + esc(q.from || '') + '</small>'
-        + '<button class="brn-qx" title="Remove" aria-label="Remove question" onclick="bpBrainQDel(\'' + q.id + '\')"><span class="ms" style="font-size:18px">close</span></button></div>'
-        + '<textarea placeholder="Your answer. Once answered, ' + nm + ' uses it as an FAQ." onchange="bpBrainQAns(\'' + q.id + '\',this.value)">' + esc(q.a || '') + '</textarea>'
-        + (done ? '<div class="brn-ok"><span class="ms">check_circle</span>Added to FAQs</div>' : '') + '</div>';
-    }).join('') : '<div class="brn-empty"><span class="ms">forum</span>No unanswered questions yet.<br>When ' + nm + ' can\'t answer something in a Test chat it lands here. You can also add questions customers ask you.</div>')
-      + '<div class="brn-add"><input type="text" id="brn-newq" placeholder="Add a question customers ask, e.g. Do you do gutter guards?" onkeydown="if(event.key===\'Enter\')bpBrainQAdd()"><button class="bpx-rowbtn" style="margin:0" onclick="bpBrainQAdd()">Add</button></div>';
-
-    var exHtml = EXTRAS.map(function (x) {
-      return '<label class="brn-lab" for="brn-x-' + x[0] + '">' + x[1] + '</label><div class="brn-hint">' + x[2] + '</div>'
-        + '<textarea id="brn-x-' + x[0] + '" onchange="bpBrainExtra(\'' + x[0] + '\',this.value)">' + esc(b.extras[x[0]] || '') + '</textarea>';
-    }).join('');
-
-    var docsHtml = '<textarea class="brn-docs" id="brn-docs" placeholder="Paste warranty terms, a brochure, a price sheet, anything you\'d hand a new office hire." onchange="bpBrainDocs(this.value)">' + esc(b.docs) + '</textarea>'
-      + '<label class="brn-file"><span class="ms">upload_file</span>Add a .txt file<input type="file" accept=".txt,text/plain" style="display:none" onchange="bpBrainFile(event)"></label>'
-      + '<span id="brn-docmsg" class="brn-hint" style="margin-left:10px"></span>';
-
-    host.innerHTML = '<div id="brn">'
-      + card('auto_awesome', 'What ' + nm + ' learns on her own', 'Pulled from what BuilderPro already knows about your business. Switch off anything you don\'t want her to say.', srcHtml)
-      + card('contact_support', 'Questions ' + nm + ' couldn\'t answer' + (open ? ' <span class="bpx-badge" style="margin-left:6px">' + open + ' open</span>' : ''), 'Answer them once and she\'ll know next time.', qHtml)
-      + card('edit_note', 'Your rules', 'How you want her to handle the tricky parts of a call.', exHtml)
-      + card('description', 'Paste in documents', 'Warranty, brochure or FAQ text. Kept to what fits; put the most important part first.', docsHtml)
-      + card('psychology', 'What ' + nm + ' knows', 'Everything above merged with her receptionist page, as it will be published.', '<div id="brn-compiled"></div>'
-        + '<div class="brn-foot"><button class="bpx-btn" id="brn-teach" onclick="bpBrainTeach()"><span class="ms">school</span> Teach ' + nm + '</button><div id="brn-status" class="brn-st"></div></div>'
-        + '<label class="brn-wk">' + tg(b.weekly, 'bpBrainWeekly()', 'Re-teach every week') + '<span>Re-teach ' + nm + ' every week<span class="brn-hint" style="display:block;margin:0">Checks when you open BuilderPro and re-teaches if it\'s been 7 days, so new jobs and prices flow in.</span></span></label>')
-      + '</div>';
-    renderCompiled();
-    var l = b.last; setStatus(!l ? '' : !l.ok ? 'err' : l.ghl === 'synced' ? 'ok' : 'warn', statusText(l));
-  }
-  function renderCompiled() {
-    var el = $('brn-compiled'); if (!el) return;
-    var c = compile(), L = { services: 'Services', pricing: 'Pricing', faq: 'FAQs & background', rules: 'Rules' };
-    var meters = '<div class="brn-meters">' + Object.keys(LIMIT).map(function (k) {
-      var n = c.fields[k].length, pct = Math.min(100, Math.round(n / LIMIT[k] * 100)), cut = c.raw[k] > LIMIT[k];
-      return '<div class="brn-m"><b><span>' + L[k] + '</span><span>' + n + ' / ' + LIMIT[k] + '</span></b><div class="brn-bar' + (cut ? ' full' : '') + '"><i style="width:' + pct + '%"></i></div>'
-        + (cut ? '<em>' + (c.raw[k] - LIMIT[k]) + ' chars trimmed</em>' : '') + '</div>';
-    }).join('') + '</div>';
-    var body = Object.keys(LIMIT).map(function (k) {
-      return '<div class="brn-fh">' + L[k] + '</div><div class="brn-pv' + (c.fields[k] ? '' : ' none') + '">' + (c.fields[k] ? esc(c.fields[k]) : 'Nothing yet.') + '</div>';
-    }).join('');
-    el.innerHTML = meters + body;
-  }
-
-  /* ---------------- handlers ---------------- */
-  window.bpBrainRender = render;
-  /* re-render after the current event: a change handler fired by blur must
-     not replace the node that is blurring */
-  var later = function () { setTimeout(render, 0); };
-  window.bpBrainSrc = function (k) { var b = B(); b.src[k] = !b.src[k]; saveB(b, true); render(); };
-  window.bpBrainMore = function (k) { _open[k] = !_open[k]; render(); };
-  window.bpBrainQAdd = function () { var i = $('brn-newq'); if (!i) return; var b = B(); if (addQ(b, i.value, 'You')) { saveB(b, true); setTimeout(function () { render(); var n = $('brn-newq'); if (n) n.focus(); }, 0); } };
-  window.bpBrainQAns = function (id, v) { var b = B(); b.qs.forEach(function (q) { if (q.id === id) { q.a = String(v || '').trim().slice(0, 600); q.answeredAt = Date.now(); } }); saveB(b, true); later(); };
-  window.bpBrainQDel = function (id) { var b = B(); b.qs = b.qs.filter(function (q) { return q.id !== id; }); saveB(b, true); later(); };
-  window.bpBrainExtra = function (k, v) { var b = B(); b.extras[k] = String(v || '').trim().slice(0, 1500); saveB(b, true); renderCompiled(); };
-  window.bpBrainDocs = function (v) { var b = B(); b.docs = String(v || '').slice(0, 20000); saveB(b, true); renderCompiled(); };
-  window.bpBrainFile = function (e) {
-    var f = e.target.files && e.target.files[0], m = $('brn-docmsg'); if (!f) return;
-    if (f.size > 500000) { if (m) m.textContent = 'That file is too big. Paste the key part instead.'; return; }
-    var r = new FileReader();
-    r.onload = function () {
-      var b = B(); b.docs = ((b.docs ? b.docs.trim() + '\n\n' : '') + String(r.result || '')).slice(0, 20000); saveB(b, true);
-      var t = $('brn-docs'); if (t) t.value = b.docs; renderCompiled(); if (m) m.textContent = 'Added ' + f.name;
-    };
-    r.readAsText(f);
+  /* what Settings > Lisa draws from (portal/lisaset.js) */
+  window.bpBrain = {
+    seed: function () { var b = B(); if (seedFromChat(b)) saveB(b, true); },
+    get: B, save: saveB, add: function (b, q) { return addQ(b, q, 'You'); }, sources: SOURCES, empty: EMPTY, limit: LIMIT, compile: compile, sig: sig, status: statusText,
+    text: function (k) { try { return SRC_FN[k]() || ''; } catch (e) { return ''; } }, publish: function () { return teach(false); }
   };
-  window.bpBrainWeekly = function () { var b = B(); b.weekly = !b.weekly; saveB(b, true); render(); };
-  window.bpBrainTeach = function () {
-    /* pick up anything typed but not yet blurred */
-    var b = B(); EXTRAS.forEach(function (x) { var t = $('brn-x-' + x[0]); if (t) b.extras[x[0]] = t.value.trim().slice(0, 1500); });
-    var d = $('brn-docs'); if (d) b.docs = d.value.slice(0, 20000); saveB(b, false);
-    renderCompiled();
-    return teach(false);
-  };
+  window.bpBrainRender = function () { var b = B(); if (seedFromChat(b)) saveB(b, true); if (window.bpLisaSet) bpLisaSet.fresh(); };
 })();

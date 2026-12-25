@@ -38,6 +38,7 @@
   function busy() {
     /* a pop-up (job sheet, a form) or a field being typed in: don't pull the page out from under it */
     if (document.getElementById('bpx-modal')) return true;
+    if (window.bpLisaSet && bpLisaSet.busy()) return true;
     if (window.bpPro && bpPro.busy && bpPro.busy()) return true;   /* words typed in the Find a Pro steps, not saved yet */
     var a = document.activeElement;
     if (a && a !== document.body && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) && a.closest && a.closest('#bpx')) return true;
