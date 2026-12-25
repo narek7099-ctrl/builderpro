@@ -452,8 +452,8 @@
     if (!M.on()) return;
     var sec = document.getElementById('set-sec-appearance'); if (!sec || role() !== 'owner') return;   /* the crew's phone menu has one look */
     var old = sec.querySelector('.mh4-look'); var html = lookSwitch();
-    if (old) { old.outerHTML = html; return; }
-    var div = document.createElement('div'); div.innerHTML = html; sec.insertBefore(div.firstChild, sec.querySelector('.st-end'));
+    if (old) { if (old._h === html) return; old.outerHTML = html; sec.querySelector('.mh4-look')._h = html; return; }   /* only when it changed: redrawing it every time set off this tidy-up again, ten times a second, on every Settings page (2026-12-25) */
+    var div = document.createElement('div'); div.innerHTML = html; div.firstChild._h = html; sec.insertBefore(div.firstChild, sec.querySelector('.st-end'));
   }
   function lookSwitch() {
     var l = look();
@@ -804,7 +804,7 @@
   }
   function watch() {
     var a = $('bpxViewArea'); if (!a || a._bpmw || !window.MutationObserver) return;
-    a._bpmw = 1; new MutationObserver(function () { setBack(); if (M.on()) tidy(); }).observe(a, { childList: true, subtree: true });
+    a._bpmw = 1; new MutationObserver(function () { setBack(); if (M.on()) { var jh = document.querySelector('#pjkMapHost'), ch = jh && a.querySelector(':scope > .bpx-chead:not(.bp-mpin)'); if (ch) { pageAdds(); pinSwitch(); } tidy(); } }).observe(a, { childList: true, subtree: true });
   }
 
   /* 2026-11-23: a new screen slides in a little, like an app (not when the same page redraws) */

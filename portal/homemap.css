@@ -87,3 +87,19 @@
 @top.bpx-dark .bpx-modal.pjr-pop .bpx-modalcard { background: #191B1E !important }
 @al .bpx-modal.pjr-pop .bpx-modalcard { background: #EEF1F6 !important }
 @al.bpx-dark .bpx-modal.pjr-pop .bpx-modalcard { background: #191B1E !important }
+
+/* the last picture of the map, under the live one, so it never pops in; and where Jobs' map waits (portal/homemap.js, 2026-12-25) */
+#bpx .bp-hmap-s { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: center / auto no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%) }
+#bpx :is(.bp-hmap.dk, .bp-hmap.aj) .bp-hmap-s {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 80%, transparent 100%), linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 80%, transparent 100%), linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%); mask-composite: intersect }
+@al .bp-hmap.aj .bp-hmap-s { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 80%, transparent 100%) !important; mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 80%, transparent 100%) !important }
+#bpx .bp-hmap-s i { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px }
+#bpx .bp-hmap.is-live .bp-hmap-s { display: none }
+#bpx #bpMapPark { position: fixed; left: 0; top: 0; visibility: hidden; pointer-events: none; z-index: -1; overflow: hidden; contain: strict; height: 320px }
+#bpx #bpMapPark .bp-hmap { margin: 0 !important; width: 100% !important }
+/* Jobs opens with its map in place: the page's fade-in leaves the map out */
+@uf #bpxViewArea[data-h~="jmap"] { animation: none !important }
+@uf #bpxViewArea > #pjkMapHost { animation: none !important; opacity: 1 !important }
+html[data-h~="open"] #dlRibbons { display: none !important }
