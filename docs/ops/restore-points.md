@@ -751,3 +751,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-25 Google and Yelp marks, BuilderPro rating step in sign-up, Command Center in the app's look, security team, demo accounts, usage counts, HighLevel wording out (20261225j): restore to addc00c
 - 2026-12-25 command center: fast first page, six sections, plain Money page (command.html): restore to 82e29c9
 - 2026-12-25 Command Center dashboard with charts and every page in the sidebar; maps keep their look when the map service is slow (20261225k): restore to 8f988be
+- 2026-12-25 Command Center: wavy line charts for income, expenses and when it makes money: restore to 93ad80c
