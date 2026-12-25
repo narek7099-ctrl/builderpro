@@ -2,7 +2,7 @@
 //   { op: "get" }   this month: revenue, what it costs (per-use + fixed), profit, each plan's worst-case
 //                   margin, the Twilio bill vs our estimate, warnings, and the before-launch checklist
 //   { op: "home" }  the first page in one answer: the money above plus rpc cc_home (customers, requests,
-//                   errors, checks); Twilio's own bill is skipped so it stays quick
+//                   errors, checks) and rpc cc_charts (sign-ups, visitors, saved months); Twilio's own bill is skipped so it stays quick
 //   { op: "save", unit?, fixed?, checklist? }   change the per-use prices, the fixed costs, or tick checklist items
 //
 // Why: launch risks 13 (fixed costs aren't in the per-plan numbers) and 14 (Twilio or AI prices go up).
@@ -175,9 +175,10 @@ Deno.serve(async (req) => {
     return json({ ok: true });
   }
   if (b.op === "home") {
-    const [money, h] = await Promise.all([report(true), sb("rpc/cc_home", { method: "POST", body: "{}" }).then((r) => r.ok ? r.json() : null).catch(() => null)]);
+    const rpc = (n: string) => sb("rpc/" + n, { method: "POST", body: "{}" }).then((r) => r.ok ? r.json() : null).catch(() => null);
+    const [money, h, charts] = await Promise.all([report(true), rpc("cc_home"), rpc("cc_charts")]);
     if (!h) return json({ ok: false, error: "Couldn't read the numbers. Try again in a moment." }, 500);
-    return json({ ...money, email: who, home: h });
+    return json({ ...money, email: who, home: h, charts });
   }
   return json(await report());
 });

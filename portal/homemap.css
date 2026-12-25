@@ -27,7 +27,7 @@
 /* dark: the same map, turned down */
 /* (the map itself is recolored for dark in portal/homemap.js) */
 #bpx.bpx-dark .bp-hmap-pin span { border-color: #1F2125; background: #379679 }
-#bpx.bpx-dark .bp-hmap-m img.leaflet-tile { filter: brightness(.55) saturate(.6) }
+#bpx.bpx-dark .bp-hmap-m img.leaflet-tile { filter: grayscale(1) invert(1) contrast(.85) brightness(1.15) }
 #bpx.bpx-dark .bp-hmap-go { background: #353A40; color: #E8ECF3; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 6px 18px rgba(0,0,0,.35) }
 /* the phone home zeroes its sections' margins (dash5 .h6>*): the map still runs edge to edge */
 @al #bpxViewArea .h6 > .bp-hmap.ph { margin: -10px calc(50% - 50vw) -6px !important; width: 100vw !important; max-width: none !important }

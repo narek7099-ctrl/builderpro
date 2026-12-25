@@ -142,9 +142,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261225-20261225j">
-<link rel="stylesheet" href="site/present.css?v=20261225-20261225j">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261225j"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261225-20261225k">
+<link rel="stylesheet" href="site/present.css?v=20261225-20261225k">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261225k"}}</script>
 
 
 <style id="bpi-icons">
@@ -13903,17 +13903,16 @@ var BP_TILES={
   street:[
     /* the clean gray CARTO-style look, from OpenFreeMap: free, no key, no watermark.
        Vector tiles drawn by MapLibre; if the library or the tiles can't load we
-       drop to the raster chain below. */
+       drop to the raster chain below. Every stand-in is light grey as well, so the
+       map never changes its look (owner, 2026-12-25), and the real one comes back by itself. */
     {gl:'https://tiles.openfreemap.org/styles/positron',attribution:'&copy; <a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> &copy; OpenStreetMap contributors'},
-    {url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-     opt:{maxZoom:19,attribution:'Tiles &copy; Esri'}},
     {url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-     opt:{maxZoom:16,maxNativeZoom:16,attribution:'Tiles &copy; Esri'},
+     opt:{maxZoom:19,maxNativeZoom:16,attribution:'Tiles &copy; Esri'},
      over:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}'},
     {url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-     opt:{maxZoom:19,attribution:'Tiles &copy; Esri'}},
+     opt:{maxZoom:19,className:'bp-gray',attribution:'Tiles &copy; Esri'}},
     {url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-     opt:{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}}
+     opt:{maxZoom:19,className:'bp-gray',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}}
   ],
   satellite:[
     {url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
@@ -13949,32 +13948,43 @@ function bpEnsureGL(){
 }
 function bpTileLayer(map,kind,onSwap){
   var chain=BP_TILES[kind]||BP_TILES.street, i=0, layer=null;
-  var over=null, dead=false;
+  var over=null, dead=false, glx=null;
   var drop=function(){ try{if(layer)map.removeLayer(layer);}catch(e){} if(over){try{map.removeLayer(over);}catch(e){}over=null;} };
   /* a map that was thrown away (the page redrew) before its tiles arrived: nothing to attach to */
   var gone=function(){ try{ return !map.getPane||!map.getPane('tilePane'); }catch(e){ return true; } };
+  /* the vector map. Slow: a grey stand-in goes up after 12 seconds while this one keeps loading, and leaves when it's
+     ready. Failed: the stand-in, and more tries after 10, 20, 45 and 60 seconds, never while offline or hidden. */
+  var vector=function(c,n){
+    var up=false, over_=false, ok=false;
+    var stand=function(){ if(!up&&!layer&&!dead&&!gone()){ up=true; mount(); if(onSwap)onSwap(chain[i]); } };
+    var fail=function(){
+      if(over_||dead) return; over_=true; if(glx){try{map.removeLayer(glx);}catch(e){} glx=null;}
+      stand(); if(gone()) return;
+      var again=function(){ if(dead||gone()) return; if(document.hidden||navigator.onLine===false){ setTimeout(again,15000); return; } vector(c,n+1); };
+      if(n<4) setTimeout(again,[10000,20000,45000,60000][n]);
+    };
+    bpEnsureGL().then(function(){
+      if(dead||gone()) return;
+      try{
+        glx=L.maplibreGL({style:c.gl,attribution:c.attribution||'',interactive:false});
+        var errs=0, mine=glx;
+        glx.addTo(map);
+        var gl=glx.getMaplibreMap&&glx.getMaplibreMap();
+        if(gl){
+          gl.on('load',function(){ if(ok||over_||dead) return; ok=true; if(layer||over) gl.once('idle',function(){ if(!dead&&glx===mine){ drop(); i=1; if(onSwap)onSwap(c); } }); try{gl.triggerRepaint();}catch(e){} });
+          /* no style at all: nothing more will come, so don't wait */
+          var styled=false; gl.on('style.load',function(){ styled=true; });
+          gl.on('error',function(){ if(!ok&&(!styled||++errs>=4)) fail(); });
+        }
+        setTimeout(function(){ if(!ok&&!dead&&!over_) stand(); },12000);
+        setTimeout(function(){ if(!ok) fail(); },90000);
+      }catch(e){ fail(); }
+    },fail);
+  };
   var mount=function(){
     if(dead||gone()) return;
-    var c=chain[i];
-    if(c.gl){
-      /* vector style: try it, and quietly step down the chain if it can't load */
-      var next=function(){ if(dead)return; drop(); i++; mount(); if(onSwap)onSwap(chain[i]); };
-      bpEnsureGL().then(function(){
-        if(dead||gone()) return;
-        try{
-          layer=L.maplibreGL({style:c.gl,attribution:c.attribution||'',interactive:false});
-          var errs=0, settled=false;
-          layer.addTo(map);
-          var gl=layer.getMaplibreMap&&layer.getMaplibreMap();
-          if(gl){
-            gl.on('load',function(){settled=true;});
-            gl.on('error',function(){ if(++errs>=4&&!settled) next(); });
-          }
-          setTimeout(function(){ if(!settled&&!dead&&layer&&(!gl||!gl.loaded||!gl.loaded())) next(); },12000);
-        }catch(e){ next(); }
-      },function(){ next(); });
-      return;
-    }
+    var c=chain[i]; if(!c) return;
+    if(c.gl){ i++; vector(c,0); return; }
     layer=L.tileLayer(c.url,c.opt);
     var errs=0;
     layer.on('tileerror',function(){
@@ -13987,7 +13997,7 @@ function bpTileLayer(map,kind,onSwap){
     if(c.over){ over=L.tileLayer(c.over,{maxZoom:(c.opt&&c.opt.maxZoom)||19,maxNativeZoom:(c.opt&&c.opt.maxNativeZoom),attribution:''}).addTo(map); }
   };
   mount();
-  return {remove:function(){ dead=true; drop(); }};
+  return {remove:function(){ dead=true; drop(); if(glx){try{map.removeLayer(glx);}catch(e){} glx=null;} }};
 }
 function bpEnsureLeaflet(cb){
   if(window.L){cb();return;}
@@ -15274,6 +15284,8 @@ window.bpRepCopy=function(text,btn){
 #bpx.bpx-dark .leaflet-gl-layer{filter:invert(1) hue-rotate(185deg) brightness(.86) contrast(.9) saturate(.5)}
 #bpx.bpx-dark #bgMap .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.82) contrast(.88) saturate(.55)}
 #bpx.bpx-dark #bgMap .leaflet-tile-pane.sat{filter:brightness(.92) saturate(.9)}
+#bpx img.leaflet-tile.bp-gray{filter:grayscale(1) contrast(.6) brightness(1.22)}
+#bpx.bpx-dark .bp-hmap-m img.leaflet-tile.bp-gray{filter:grayscale(1) invert(1) contrast(.6) brightness(.55)}
 #bpx #bgMap{background:var(--bg-2) !important}
 #bpx .bg-legend{background:rgba(255,255,255,.9) !important;border-radius:12px !important;backdrop-filter:blur(8px)}
 #bpx.bpx-dark .bg-legend{background:rgba(29,31,35,.9) !important;color:var(--ink);border-color:var(--line) !important}
@@ -15715,7 +15727,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=db59cbbbd2" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=fe6457943e" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261225c"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15747,7 +15759,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/custportal.js?v=20261208h1"></script>
 <script src="portal/payplan.js?v=20261225j"></script>
 <script src="portal/bpedit.js?v=20261224k"></script>
-<script src="portal/crewapp.js?v=20261224k"></script>
+<script src="portal/crewapp.js?v=20261225k"></script>
 <script src="portal/live.js?v=20261225i"></script>
 <script src="portal/teamchat.js?v=20261224k"></script>
 <script src="portal/subapp.js?v=20261206p1"></script>
@@ -15784,11 +15796,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261225j"></script>
 <script src="portal/website.js?v=20261225e"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261225-20261225j"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261225j"></script>
-<script src="site/vendor/SplitText.min.js?v=20261225-20261225j"></script>
-<script src="site/site.js?v=20261225-20261225j"></script>
-<script src="site/present.js?v=20261225-20261225j"></script>
+<script src="site/vendor/gsap.min.js?v=20261225-20261225k"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261225k"></script>
+<script src="site/vendor/SplitText.min.js?v=20261225-20261225k"></script>
+<script src="site/site.js?v=20261225-20261225k"></script>
+<script src="site/present.js?v=20261225-20261225k"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261224k"></script>

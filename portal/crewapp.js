@@ -324,7 +324,7 @@
       }
       area().innerHTML = '<div class="ca-wrap chm">'
         + '<div class="chm-hero">' + AV.html(e.photo, e.name, 'chm-av') + '<div><small>' + new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }) + '</small>'
-          + '<h2>' + hello() + ', ' + esc((e.name || '').split(' ')[0]) + '</h2><span>' + esc((me.business && me.business.name) || '') + (me.crew ? ' · ' + esc(me.crew.name) : '') + '</span></div></div>'
+          + '<h2>' + hello() + ', ' + esc((e.name || '').split(' ')[0]) + '</h2><span>' + [me.business && me.business.name, me.crew && me.crew.name].filter(Boolean).map(esc).join(' · ') + '</span></div></div>'
         + '<div class="chm-grid"><div class="ck-col">' + status
           + '<div class="bpx-panel"><div class="chm-h"><b>Today’s jobs</b><button type="button" onclick="bpNav(\'crewprojects\')">All jobs</button></div>'
             + (today.length || vToday.length ? today.map(jobRow).join('') + vToday.map(visitRow).join('')
@@ -398,7 +398,7 @@
       + (H.jobs.length ? H.jobs.slice(0, 4).map(row).join('') : '<div class="h6-free"><span>No jobs yet. Your boss adds you to jobs on the schedule.</span></div>') + '</section>';
     area().innerHTML = '<div class="mh2 mh3 mh5 h6 ch6">'
       + '<header class="h6-hi"><h1>' + hello() + ', ' + esc((e.name || '').split(' ')[0]) + '</h1>'
-      + '<span class="ch6-sub">' + esc((me.business && me.business.name) || '') + (me.crew ? ' · ' + esc(me.crew.name) : '') + '</span></header>'
+      + '<span class="ch6-sub">' + [me.business && me.business.name, me.crew && me.crew.name].filter(Boolean).map(esc).join(' · ') + '</span></header>'
       + clock + weekCard + acts + hours + jobs + '</div>';
     /* today's weather beside the greeting: where today's job is, else the company (portal/weather.js) */
     try { if (window.bpWeather && !sel) { var tj = H.today[0] || H.jobs[0] || {}; bpWeather.mount(area().querySelector('.h6-wh'), tj.addr || (me.business && me.business.address) || ''); } } catch (e) {}
