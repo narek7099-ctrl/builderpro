@@ -28,12 +28,11 @@
 @uf#bpx .tp .tp-list div + div { border-top: 1px solid #E6EAF0 }
 @uf#bpx .tp .tp-list dt { flex: none; margin: 0; font-size: 15px; font-weight: 400; color: #5B6472 }
 @uf#bpx .tp .tp-list dd { margin: 0; text-align: right; font-size: 15px; font-weight: 600; color: #1F2125; overflow-wrap: anywhere }
-@uf#bpx .tp .tp-warn { display: flex; gap: 12px; padding: 14px 16px; border-radius: 16px; background: #FFF4DF; color: #7A5200 }
-@uf#bpx .tp .tp-warn .ms { flex: none; font-size: 24px !important; color: inherit !important }
-@uf#bpx .tp .tp-warn > div { flex: 1; min-width: 0 }
-@uf#bpx .tp .tp-warn b { display: block; font-size: 15px; font-weight: 600; line-height: 1.4 }
-@uf#bpx .tp .tp-warn label { display: block; margin: 8px 0 6px; font-size: 14px }
-@uf#bpx .tp #tp-again { box-sizing: border-box !important; width: 100% !important; min-height: 48px !important; margin: 0 !important; padding: 0 14px !important; border-radius: 12px !important; background: #FFFFFF !important; font-size: 18px !important; font-weight: 600 !important; color: #1F2125 !important }
+@uf#bpx .tp .tp-in { display: flex; align-items: center; gap: 4px; box-sizing: border-box; min-height: 52px; padding: 0 16px; border: 1px solid #DCE2E9; border-radius: 14px; background: #F6F8FB }
+@uf#bpx .tp .tp-in:focus-within { border-color: #16C79A; box-shadow: 0 0 0 3px rgba(22,199,154,.25) }
+@uf#bpx .tp .tp-in span { font-size: 20px; font-weight: 600; color: #5B6472 }
+@uf#bpx .tp #tp-again { all: unset; flex: 1; min-width: 0; font: 600 20px/1.2 var(--sans, inherit) !important; font-variant-numeric: tabular-nums; color: #1F2125 !important; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important }
+@uf#bpx .tp #tp-again::placeholder { color: #A9B2BF !important }
 @uf#bpx .tp .tp-turn { display: flex !important; align-items: center; justify-content: center; gap: 8px; width: fit-content; margin: 0 auto !important; padding: 8px 16px !important; border-radius: 999px; background: #D5F4E9; font-size: 15px !important; font-weight: 600 !important; color: #075E46 !important }
 @uf#bpx .tp .tp-turn .ms { font-size: 20px !important; color: inherit !important }
 @uf#bpx .tp .tp-ask { padding: 34px 0 26px; text-align: center }
@@ -73,5 +72,18 @@
 @uf#bpx#bpx.bpx-dark .tp :is(.tp-list dt, .tp-ask span, .tp-hint) { color: #A6AEBB !important }
 @uf#bpx#bpx.bpx-dark .tp .tp-list dd { color: #E8ECF3 }
 @uf#bpx#bpx.bpx-dark .tp .tp-turn { background: #153F34; color: #8FDCC5 !important }
-@uf#bpx#bpx.bpx-dark .tp .tp-warn { background: #3A3120; color: #F0C878 }
-@uf#bpx#bpx.bpx-dark .tp #tp-again { background: #17191D !important; color: #E8ECF3 !important }
+@uf#bpx#bpx.bpx-dark .tp .tp-in { background: #17191D; border-color: #34383E }
+@uf#bpx#bpx.bpx-dark .tp #tp-again { color: #E8ECF3 !important }
+/* the phone home's one-tap bar (portal/mobile.js), 2026-12-25 */
+@al #bpxViewArea .h6 > .h6-pay { all: unset; box-sizing: border-box; display: flex !important; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 14px 10px 12px !important; border-radius: var(--al-r, 16px); background: #FFFFFF; box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05); cursor: pointer; transition: transform .15s }
+@al #bpxViewArea .h6 > .h6-pay:active { transform: scale(.98) }
+@al #bpxViewArea .h6 > .h6-pay:focus-visible { box-shadow: 0 0 0 3px rgba(22,199,154,.45) }
+@al .h6-pay .h6-pi { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: #16C79A; color: #1F2125 }
+@al .h6-pay .h6-pi .ms { font-size: 24px !important; color: inherit !important }
+@al .h6-pay .h6-pt { flex: 1; min-width: 0 }
+@al .h6-pay b { display: block; font-size: 16px; font-weight: 650; color: #1F2125 }
+@al .h6-pay small { display: block; margin-top: 1px; font-size: 13.5px; color: #5B6472 }
+@al .h6-pay > .ms { font-size: 22px !important; color: #8E97A8 !important }
+@al.bpx-dark #bpxViewArea .h6 > .h6-pay { background: #24272B; box-shadow: none }
+@al.bpx-dark .h6-pay b { color: #E8ECF3 }
+@al.bpx-dark .h6-pay small { color: #A6AEBB }

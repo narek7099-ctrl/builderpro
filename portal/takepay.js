@@ -1,7 +1,7 @@
 /* Take a payment in person with a QR code (owner, 2026-12-25: "build the QR code version").
      1  how much, and which job (or a name)
-     2  check it: the amount, the job and who it's for, big. An amount that looks wrong (large, more than is left on
-        the job, or the same one again minutes later) has to be typed a second time
+     2  check it: the amount, the job and who it's for, big, and the amount typed a second time (owner, 2026-12-25:
+        "just make them retype the number no need for a warning")
      3  the customer looks and says yes, before there is a code
      4  the code fills the screen; the customer scans it and pays. Only the server's answer turns it into "Paid"
    Leaving or cancelling while it isn't paid asks first (owner, 2026-12-25: "a couple double confirmation to ensure no errors").
@@ -25,9 +25,6 @@
   var toast = function (t, k) { if (window.bpToast) bpToast(t, k); };
   var P = null, T = 0, lock = null;
   var biz = function () { try { return crew() ? ((bpCrewMe().business || {}).name || '') : ((bpSettingsGet().company || {}).name || ''); } catch (e) { return ''; } };
-  var KEY = 'bpTpLast', BIG = 5000;   /* codes made on this device lately, to catch the same payment twice */
-  function lately() { try { return (JSON.parse(localStorage.getItem(KEY) || '[]') || []).filter(function (x) { return x && Date.now() - x.at < 15 * 60000; }); } catch (e) { return []; } }
-  function keep(x) { try { localStorage.setItem(KEY, JSON.stringify(lately().filter(function (y) { return y.id !== x.id; }).concat(x.gone ? [] : [x]).slice(-12))); } catch (e) {} }
   function uid() { var a = new Uint8Array(12); crypto.getRandomValues(a); return [].map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
   function step(n) { return '<div class="tp-steps" role="img" aria-label="Step ' + n + ' of 4">' + [1, 2, 3, 4].map(function (i) { return '<i class="' + (i <= n ? 'on' : '') + '"></i>'; }).join('') + '</div>'; }
   function row(k, v) { return v ? '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>' : ''; }
@@ -103,29 +100,22 @@
     if (crew() && !job(P.job)) { err('Pick the job this is for.'); $('tp-job').focus(); return; }
     P.again = ''; review();
   }
-  /* what looks like a slip: said in words, and the amount has to be typed again */
-  function odd(n, j) {
-    var L = left(j), d = P.inv ? null : lately().filter(function (x) { return x.amount === n && (x.job || '') === (P.job || '') && (x.job || (x.name || '') === P.name.trim()); })[0];
-    if (d) return 'You already made a ' + usd(n) + ' payment ' + (j ? 'on this job ' : '') + Math.max(1, Math.round((Date.now() - d.at) / 60000)) + ' min ago.';
-    if (j && L > 0 && n > L + 0.004 && !P.inv) return 'That’s ' + usd(n - L) + ' more than what’s left on this job (' + usd(L) + ').';
-    if (n >= BIG) return 'That’s a big payment.';
-    return '';
-  }
   function amount() { return P.inv ? P.inv.amount : parse(P.amt); }
   function what(j) { return P.note.trim() || (P.inv && P.inv.title) || (j && j.title) || ''; }
   /* 2: read it back before anything is made */
   function review() {
-    var j = job(P.job), n = amount(), w = P.warn = odd(n, j);
-    modal(step(2) + '<h3>Is this right?</h3><p class="tp-sub">Check it before your customer sees it.</p>'
+    var j = job(P.job), n = amount();
+    modal(step(2) + '<h3>Is this right?</h3><p class="tp-sub">Check it, then type the amount again.</p>'
       + '<b class="tp-big tp-mid">' + usd(n) + '</b>'
       + '<dl class="tp-list">' + row('Customer', (j ? j.name : P.name.trim()) || 'No name') + row('Job', j ? j.title || j.name : '') + row('For', P.note.trim() || (P.inv && P.inv.title)) + row('Address', j && j.addr) + row('Invoice', P.inv && P.inv.number ? '#' + P.inv.number : '') + '</dl>'
-      + (w ? '<div class="tp-warn"><span class="ms">error</span><div><b>' + esc(w) + '</b><label for="tp-again">Type the amount again to go on</label><input id="tp-again" inputmode="decimal" autocomplete="off" placeholder="0.00" value="' + esc(P.again) + '"></div></div>' : '')
+      + '<label class="tp-l" for="tp-again">Type the amount again</label><div class="tp-in"><span>$</span><input id="tp-again" inputmode="decimal" autocomplete="off" placeholder="0.00" value="' + esc(P.again) + '"></div>'
       + '<p class="tp-err" id="tp-err" role="alert"></p>'
-      + '<button type="button" class="bpx-btn tp-go" id="tp-go" data-tp="right">Yes, ' + usd(n) + ' is right</button>'
+      + '<button type="button" class="bpx-btn tp-go" id="tp-go" data-tp="right">Next</button>'
       + '<button type="button" class="tp-x" data-tp="' + (P.inv ? 'end' : 'edit') + '">' + (P.inv ? 'Not now' : 'Change it') + '</button>');
+    var a = $('tp-again'); if (a) setTimeout(function () { try { a.focus({ preventScroll: true }); } catch (e) {} }, 60);
   }
   function right() {
-    if (P.warn && parse(P.again) !== amount()) { err(P.again ? 'That doesn’t match ' + usd(amount()) + '.' : 'Type the amount again.'); var a = $('tp-again'); if (a) a.focus(); return; }
+    if (parse(P.again) !== amount()) { err(P.again ? 'That isn’t the same as ' + usd(amount()) + '.' : 'Type the amount again.'); var a = $('tp-again'); if (a) a.focus(); return; }
     ask();
   }
   /* 3: the customer's own yes */
@@ -152,8 +142,7 @@
       if (!d || !d.ok || !d.link) { back((d && d.error) || 'The code couldn’t be made. Try again.'); return; }
       bill(j, d.id, n); q.key = '';
       if (q !== P || !here()) { api({ op: 'void', id: d.id }).then(function () { bill(j, d.id, 0); }, function () {}); return; }   /* closed while it was being made: no stray invoice */
-      P.busy = false; P.made = true; P.inv = { id: d.id, number: d.number, link: d.link, amount: n, name: name, title: t, phone: j && j.phone, email: j && j.email };
-      keep({ id: d.id, amount: n, job: P.job, name: name, at: Date.now() }); code();
+      P.busy = false; P.made = true; P.inv = { id: d.id, number: d.number, link: d.link, amount: n, name: name, title: t, phone: j && j.phone, email: j && j.email }; code();
     }, function () { back('Couldn’t reach the server. Try again.'); });
   }
   /* the estimate builder counts it as billed, so it isn't invoiced twice. 0 takes it off again */
@@ -245,7 +234,7 @@
     else if (k === 'void') {
       b.disabled = true; var q = P;
       api({ op: 'void', id: q.inv.id }).then(function (d) {
-        if (d && d.ok) { bill(job(q.job), q.inv.id, 0); keep({ id: q.inv.id, gone: 1 }); end(); toast('Payment cancelled. The code no longer works.'); if (window.bpInvReload) bpInvReload(); }
+        if (d && d.ok) { bill(job(q.job), q.inv.id, 0); end(); toast('Payment cancelled. The code no longer works.'); if (window.bpInvReload) bpInvReload(); }
         else { code(); toast((d && d.error) || 'That didn’t go through.', 'error'); }
       }, function () { b.disabled = false; toast('Couldn’t reach the server. Try again.', 'error'); });
     }
