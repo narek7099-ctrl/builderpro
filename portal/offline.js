@@ -818,8 +818,8 @@
         '#bpSync.off i{background:#8a97ab}#bpSync.wait i{background:#096D4F;animation:bpSyncP 1.2s ease-in-out infinite}#bpSync.ok i{background:#13A27E}#bpSync.bad i{background:#096D4F}' +
         '#bpSync small{font-weight:500;color:#5b6b82}' +
         '@keyframes bpSyncP{50%{opacity:.35}}' +
-        '#bpx.bp-m ~ #bpSync,body:has(#bpx.bp-m.open) #bpSync{bottom:calc(84px + env(safe-area-inset-bottom))}' +
-        'body:has(#bpx.bpx-dark) #bpSync{background:rgba(26,28,31,.96);color:#EBEFF4;border-color:rgba(255,255,255,.1)}body:has(#bpx.bpx-dark) #bpSync small{color:#9fb0c6}' +
+        '#bpx.bp-m ~ #bpSync,body[data-h~=phone]:not(#x-x) #bpSync{bottom:calc(84px + env(safe-area-inset-bottom))}' +
+        'body[data-h~=dark]:not(#x-x) #bpSync{background:rgba(26,28,31,.96);color:#EBEFF4;border-color:rgba(255,255,255,.1)}body[data-h~=dark]:not(#x-x) #bpSync small{color:#9fb0c6}' +
         '@media (prefers-reduced-motion:reduce){#bpSync,#bpSync i{animation:none;transition:none}}';
       document.head.appendChild(css);
     }
@@ -904,9 +904,9 @@
         '#bpSyncSh .acts{display:flex;gap:6px;margin-top:6px}#bpSyncSh .acts button,#bpSyncSh .foot button{border:1px solid #DDE3EA;background:#fff;color:#202226;border-radius:9px;padding:6px 11px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}' +
         '#bpSyncSh .foot{display:flex;gap:8px;margin-top:18px}#bpSyncSh .foot button{flex:1;padding:11px}#bpSyncSh .foot .pri{background:#096D4F;border-color:#096D4F;color:#fff}' +
         '#bpSyncSh .none{color:#5b6b82;padding:8px 0}' +
-        'body:has(#bpx.bpx-dark) #bpSyncSh .c{background:#1A1C1F;color:#EBEFF4}body:has(#bpx.bpx-dark) #bpSyncSh li{border-color:#2d3136}' +
-        'body:has(#bpx.bpx-dark) #bpSyncSh .st,body:has(#bpx.bpx-dark) #bpSyncSh h4,body:has(#bpx.bpx-dark) #bpSyncSh li small,body:has(#bpx.bpx-dark) #bpSyncSh .none{color:#9fb0c6}' +
-        'body:has(#bpx.bpx-dark) #bpSyncSh .acts button,body:has(#bpx.bpx-dark) #bpSyncSh .foot button:not(.pri){background:#212428;border-color:#363b41;color:#EBEFF4}' +
+        'body[data-h~=dark]:not(#x-x) #bpSyncSh .c{background:#1A1C1F;color:#EBEFF4}body[data-h~=dark]:not(#x-x) #bpSyncSh li{border-color:#2d3136}' +
+        'body[data-h~=dark]:not(#x-x) #bpSyncSh .st,body[data-h~=dark]:not(#x-x) #bpSyncSh h4,body[data-h~=dark]:not(#x-x) #bpSyncSh li small,body[data-h~=dark]:not(#x-x) #bpSyncSh .none{color:#9fb0c6}' +
+        'body[data-h~=dark]:not(#x-x) #bpSyncSh .acts button,body[data-h~=dark]:not(#x-x) #bpSyncSh .foot button:not(.pri){background:#212428;border-color:#363b41;color:#EBEFF4}' +
         '@keyframes bpShF{from{opacity:0}}@keyframes bpShU{from{transform:translateY(24px);opacity:.6}}' +
         '@media (prefers-reduced-motion:reduce){#bpSyncSh,#bpSyncSh .c{animation:none}}';
       document.head.appendChild(css);

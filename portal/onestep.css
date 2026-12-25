@@ -1,0 +1,61 @@
+/* One step at a time (portal/onestep.js), 2026-12-25. Same bar, type and buttons as the Find a Pro steps (portal/profile.css). */
+:is(@uf#bpx, .bp-inst) .os { box-sizing: border-box !important; padding: 24px 28px !important; border-radius: 16px !important; background: #FFFFFF !important; box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05) !important; text-align: left !important; scroll-margin-top: 80px; color: #1F2125 !important }
+:is(@uf#bpx, .bp-inst) .os.os-p { padding: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important }
+:is(@uf#bpx, .bp-inst) .os [hidden] { display: none !important }
+:is(@uf#bpx, .bp-inst) .os-n { font-size: 14px !important; font-weight: 600 !important; color: #5B6472 !important }
+:is(@uf#bpx, .bp-inst) .os .os-seg { display: flex !important; gap: 6px !important; margin: 4px 0 20px !important; padding: 0 !important; border: 0 !important; background: none !important; list-style: none !important; counter-reset: none !important }
+:is(@uf#bpx, .bp-inst) .os .os-seg li { display: block !important; flex: 1 1 0 !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important }
+:is(@uf#bpx, .bp-inst) .os .os-seg li::before { content: none !important }
+:is(@uf#bpx, .bp-inst) .os .os-seg button { all: unset; box-sizing: border-box !important; display: block !important; width: 100% !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 10px 0 6px !important; background: none !important; border: 0 !important; box-shadow: none !important; cursor: pointer !important }
+:is(@uf#bpx, .bp-inst) .os .os-seg i { display: block !important; width: auto !important; height: 5px !important; margin: 0 !important; border-radius: 99px !important; background: #DCE2E9 !important; transition: background-color .3s !important }
+:is(@uf#bpx, .bp-inst) .os .os-seg button:hover i { background: #B4E8D7 !important }
+:is(@uf#bpx, .bp-inst) .os .os-seg button.ok i { background: #8FDCC5 !important }
+:is(@uf#bpx, .bp-inst) .os .os-seg button.on i { background: #16C79A !important }
+:is(@uf#bpx, .bp-inst) .os .os-seg button:focus-visible i { box-shadow: 0 0 0 3px rgba(22,199,154,.4) !important }
+:is(@uf#bpx, .bp-inst) .os .os-seg span { display: block !important; width: auto !important; height: auto !important; margin: 7px 0 0 !important; padding: 0 !important; background: none !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; font-size: 13px !important; font-weight: 500 !important; line-height: 1.3 !important; text-align: left !important; color: #5B6472 !important }
+:is(@uf#bpx, .bp-inst) .os .os-seg .on span { color: #1F2125 !important; font-weight: 650 !important }
+:is(@uf#bpx, .bp-inst) .os h4 { margin: 0 !important; font-size: 21px !important; font-weight: 650 !important; line-height: 1.3 !important; letter-spacing: -.02em !important; text-transform: none !important; color: #1F2125 !important; outline: 0 !important; box-shadow: none !important; text-wrap: pretty }
+:is(@uf#bpx, .bp-inst) .os.os-p h4 { font-size: 18px !important }
+:is(@uf#bpx, .bp-inst) .os .os-b { margin: 8px 0 0 !important; font-size: 15px !important; line-height: 1.55 !important; color: #5B6472 !important }
+:is(@uf#bpx, .bp-inst) .os .os-b > p { margin: 0 0 14px !important; max-width: 62ch }
+:is(@uf#bpx, .bp-inst) .os .os-nav { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important; margin: 22px 0 0 !important }
+:is(@uf#bpx, .bp-inst) .os .os-nav button { width: auto !important; min-height: 44px !important; margin: 0 !important; padding: 0 24px !important; border-radius: 999px !important; font: 600 15px/1 var(--sans, inherit) !important; cursor: pointer }
+.bp-inst .os .os-nx { border: 0; background: #16C79A !important; color: #1F2125 !important }
+.bp-inst .os .os-bk { border: 1px solid #DCE2E9 !important; background: #FFFFFF !important; color: #1F2125 !important }
+:is(@uf#bpx, .bp-inst) .os-in { animation: osIn .28s cubic-bezier(.22,1,.36,1) both }
+@keyframes osIn { from { opacity: 0; transform: translate3d(0,8px,0) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { :is(@uf#bpx, .bp-inst) .os-in { animation: none } }
+@uf#bpx#bpx.bpx-dark .os:not(.os-p) { background: #1E2024 !important; box-shadow: none !important; border: 1px solid #34383E !important }
+@uf#bpx#bpx.bpx-dark .os :is(h4, .os-seg .on span) { color: #E8ECF3 !important }
+@uf#bpx#bpx.bpx-dark .os :is(.os-n, .os-b, .os-seg button:not(.on) span) { color: #A6AEBB !important }
+@uf#bpx#bpx.bpx-dark .os .os-seg button:not(.on, .ok) i { background: #34383E !important }
+@media (max-width: 640px) {
+  :is(@uf#bpx, .bp-inst) .os { padding: 20px 18px !important }
+  :is(@uf#bpx, .bp-inst) .os .os-seg span { display: none !important }
+  :is(@uf#bpx, .bp-inst) .os .os-seg { margin-bottom: 14px !important }
+  :is(@uf#bpx, .bp-inst) .os .os-nav button:last-child { flex: 1 !important }
+}
+/* business number, website, QuickBooks: their boxes sit straight in the step */
+@uf .os :is(.ph-foot) { justify-content: flex-end !important; margin: 0 !important; padding: 0 !important; border: 0 !important; flex: 1 }
+@uf .os .qb-h > b { display: none !important }
+:is(@uf#bpx, .bp-inst) .os .os-seg { flex-direction: row !important }
+:is(@uf#bpx, .bp-inst) .os .os-nav button { height: 44px !important; border-radius: 999px !important }
+:is(@uf#bpx, .bp-inst) .os .os-s { padding: 0 !important; margin: 0 !important; background: none !important }
+.bp-inst .os { margin-bottom: 18px !important }
+@uf .os .os-b :is(p, li, span, small) { -webkit-line-clamp: none !important; overflow: visible !important }
+@uf#bpx#bpx.bpx-dark .os :is(.os-b p, .os-b li) { color: #A6AEBB !important }
+@uf#bpx#bpx.bpx-dark .ls-way { background: #26292E !important }
+@uf#bpx#bpx.bpx-dark .ls-way button { color: #A6AEBB !important }
+@uf#bpx#bpx.bpx-dark .ls-way button.on { background: #173A32 !important; color: #8FDCC5 !important }
+@uf#bpx#bpx.bpx-dark :is(.ph-why, .ph-note, .bpx-pay-band.warn) { background: #17302A !important; border-color: #24483E !important }
+@uf#bpx#bpx.bpx-dark :is(.ph-why, .ph-note, .bpx-pay-band.warn), @uf#bpx#bpx.bpx-dark :is(.ph-why, .ph-note, .bpx-pay-band.warn) :is(div, a, .ms) { color: #CDEFE4 !important }
+:is(@uf#bpx, .bp-inst) .os .os-nav:not(:has(button)) { display: none !important }
+@uf#bpx .os.os-p { margin-top: 18px !important }
+@uf#bpx .os .os-b > :is(.qb-map, .qb-send) { padding: 0 !important; margin: 0 !important }
+@uf#bpx .os .os-b > .qb-map .qb-h { padding: 0 !important; margin: 0 0 14px !important }
+@uf#bpx .os .os-b > .qb-map :is(.qb-grid, .qb-row) { padding-left: 0 !important; padding-right: 0 !important }
+@media (max-width: 640px) { :is(@uf#bpx, .bp-inst) .os .os-nav > span:empty { display: none !important } }
+@uf#bpx#bpx.bpx-dark .pp-opt { background: #1E2024 !important; border-color: #34383E !important }
+@uf#bpx#bpx.bpx-dark .pp-opt.on { background: #17302A !important; border-color: #16C79A !important }
+@uf#bpx#bpx.bpx-dark .pp-opt b { color: #E8ECF3 !important }
+@uf#bpx#bpx.bpx-dark .pp-opt :is(small, .ms) { color: #A6AEBB !important }

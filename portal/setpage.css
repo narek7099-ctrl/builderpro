@@ -8,7 +8,7 @@
 @uf:not(.bp-m) .bp-setfull #bpxSide { transform: translateX(-100%) !important; opacity: 0 !important; visibility: hidden !important }
 @uf:not(.bp-m) .bp-setfull #hlTop { display: none !important }
 @uf #bpxViewArea .st.st-dk { max-width: 760px !important; padding: 0 0 48px !important }
-@uf #bpxViewArea .st.st-dk:has(#set-sec-listing:not([style*="none"])):not(.st-menu) { max-width: 1180px !important }
+@uf #bpxViewArea .st.st-dk.st-listing:not(.st-menu) { max-width: 1180px !important }
 @uf:not(.bp-m) .bp-setfull :is(.st:not(.st-menu) .st-back, .set-back) { display: inline-flex !important; align-items: center; gap: 4px; width: auto !important; height: 42px !important; min-height: 42px !important; margin: 0 0 22px !important; padding: 0 18px 0 10px !important; border: 1px solid var(--uf-line) !important; border-radius: 999px !important; background: #FFFFFF !important; box-shadow: 0 1px 2px rgba(31,33,37,.05) !important; color: var(--uf-ink) !important; font: 600 14.5px/1 var(--sans) !important; cursor: pointer; transition: background-color .2s, border-color .2s, transform .15s !important }
 @uf:not(.bp-m) .bp-setpage .st:not(.st-menu) .st-back { position: sticky !important; top: 18px !important; z-index: 7; margin-top: 18px !important }
 @uf:not(.bp-m) .bp-setfull :is(.st-back, .set-back) .ms { font-size: 20px !important }
@@ -16,7 +16,7 @@
 @uf:not(.bp-m) .bp-setfull :is(.st-back, .set-back):active { transform: scale(.97) !important }
 @uf.bpx-dark:not(.bp-m) .bp-setfull :is(.st:not(.st-menu) .st-back, .set-back) { background: #24272B !important }
 /* room beside the back button on wide screens: it sits in the corner, the page stays centered */
-@media (min-width: 1240px) { @uf:not(.bp-m) .bp-setpage .st:not(.st-menu):not(:has(#set-sec-listing:not([style*="none"]))) .st-back { margin-left: -150px !important; margin-bottom: -42px !important } }
+@media (min-width: 1240px) { @uf:not(.bp-m) .bp-setpage .st:not(.st-menu):not(.st-listing) .st-back { margin-left: -150px !important; margin-bottom: -42px !important } }
 
 /* ---- every page: the same head, cards and rows ---- */
 @uf #bpxViewArea .st .st-sec { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important }
@@ -174,7 +174,7 @@ html[data-bpmotion=less]::view-transition-group(*), html[data-bpmotion=less]::vi
 /* the parts this step changes are tinted, not boxed */
 @uf .lp-ed { outline: 0 !important; border-radius: 8px !important; transition: background-color .2s, box-shadow .2s !important }
 @uf .lp-ed.lp-now, @uf .lp-ed:hover { background-color: #E4F6EF !important; box-shadow: 0 0 0 4px #E4F6EF !important }
-@uf .lp-ed-block:is(.lp-now, :hover):has(img) { box-shadow: 0 0 0 3px #16C79A !important; background: none !important }
+@uf .lp-ed-img:is(.lp-now, :hover) { box-shadow: 0 0 0 3px #16C79A !important; background: none !important }
 @uf .lp-ed:focus-visible { box-shadow: 0 0 0 3px rgba(22,199,154,.45) !important }
 @uf .lp-ed > .lp-pen { display: none !important }
 @uf .lp-full .lp-btn.pri { box-shadow: none !important; background: #16C79A !important; color: #1F2125 !important }
@@ -203,4 +203,9 @@ html[data-bpmotion=less]::view-transition-group(*), html[data-bpmotion=less]::vi
 @uf .set-ttl p { margin: 6px 0 0 !important; font-size: 14.5px !important; color: var(--uf-mu) !important }
 @uf.bp-m .set-ttl { display: none !important }
 /* the Find a Pro steps save with their own button */
-@uf #bpxViewArea .st:has(#set-sec-listing:not([style*="none"])) #bpx-setfoot { display: none !important }
+@uf #bpxViewArea .st.st-listing #bpx-setfoot { display: none !important }
+@uf .po-how, @uf .pp-howt { margin: 26px 0 10px !important; font-size: 16px !important; font-weight: 650 !important; color: var(--uf-ink) !important }
+@uf .ls-way { display: inline-flex; margin: 4px 0 16px; padding: 3px; border-radius: 999px; background: #EEF1F6 }
+@uf .ls-way button { height: 36px !important; min-height: 36px !important; padding: 0 16px !important; border: 0 !important; border-radius: 999px !important; background: transparent !important; box-shadow: none !important; font: 600 14px/1 var(--sans) !important; color: #5B6472 !important }
+@uf .ls-way button.on { background: #D5F4E9 !important; color: #075E46 !important }
+@uf .ls-w[hidden] { display: none !important }

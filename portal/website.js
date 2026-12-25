@@ -204,7 +204,6 @@
     if (hasData && !ck) {
       return '<div class="bpx-panel ws-inst ws-compact"><div class="ws-inst-h"><span class="ms ws-ok">check_circle</span><div><b>Tracking is on</b><div class="bpx-mut">Your site is sending visits. No cookies, no personal data.</div></div></div>' + acts + '</div>';
     }
-    var step = function (n, t, body, on) { return '<li class="ws-step' + (on ? '' : ' ws-dim') + '"><span class="ws-sn">' + n + '</span><div class="ws-sb"><b>' + t + '</b>' + body + '</div></li>'; };
     var d = W.det, bk = d && d.builder ? d.builder.key : '', known = bk && PLATFORMS.some(function (p) { return p[0] === bk; });
     if (known && W.platform !== bk && !W.platPicked) W.platform = bk;
     pl = PLATFORMS.filter(function (p) { return p[0] === W.platform; })[0] || PLATFORMS[0];
@@ -232,11 +231,8 @@
     return '<div class="bpx-panel ws-inst">'
       + '<div class="ws-inst-h"><div><b>Connect your website</b>'
       + '<div class="bpx-mut">Type your website and we’ll take you to the right place. No cookies, no personal data.</div></div></div>'
-      + '<ol class="ws-steps">'
-      + step(1, 'Your website', s1, true)
-      + step(2, d ? 'Sign in and paste' : 'Sign in and paste', s2, !!d)
-      + step(3, 'Done', s3, !!(d && (W.watch || (ck && ck.ok))))
-      + '</ol>'
+      + bpSteps('website', [{ s: 'Your website', t: 'What’s your website?', b: s1, act: 1, need: function () { return W.det ? '' : 'Type your website and tap Find my site first.'; } },
+        { s: 'Paste the code', t: 'Sign in and paste', b: s2 }, { s: 'Done', t: ck && ck.ok ? 'You’re connected' : 'Waiting for your site', b: s3 }], { plain: 1, at: !d ? 0 : W.watch || (ck && ck.ok) ? 2 : 1, name: 'Connect your website' })
       + (W.uid ? '' : '<div class="bpx-mut" style="font-size:12px;margin-top:8px">Sign in so the code carries your account and visits land in your portal.</div>')
       + '</div>';
   }

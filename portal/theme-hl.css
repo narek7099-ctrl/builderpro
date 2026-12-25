@@ -357,7 +357,7 @@
 /* ---------- toasts + progress bar (ui-kit.js) ---------- */
 /* 2026-12-09: the website's blue full-screen loader (.dl-pre, site/site.css) stayed under the app, and iPadOS
    colors the status bar from what is pinned at the top of the page: a bright blue bar over the app. Gone in the app. */
-body:has(#bpx) .dl-pre{display:none !important}
+body:not(#x-x) .dl-pre{display:none !important}
 #hlBar{position:fixed;left:0;top:0;height:2px;width:0;z-index:99999;background:#16C79A;box-shadow:0 0 8px rgba(22,199,154,.5);
   opacity:0;transition:width .2s ease,opacity .2s ease;pointer-events:none}
 #hlBar.on{opacity:1}
@@ -461,7 +461,7 @@ body:has(#bpx) .dl-pre{display:none !important}
    of modal footers. Keep sticky save bars clear of it, and hide it while a
    portal modal is open. */
 #bpx .st-foot,#bpx .bpx-set-foot{padding-right:84px}
-body:has(#bpx-modal) .oaw-btn,body:has(#bpx-mc) .oaw-btn{display:none !important}
+body[data-h~="modal"]:not(#x-x) .oaw-btn{display:none !important}
 
 /* Automations draws its own light canvas and list (portal/automations.js) but
    leaves node titles to inherit the page colour, so in dark mode they came out

@@ -141,9 +141,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261225-20261225d">
-<link rel="stylesheet" href="site/present.css?v=20261225-20261225d">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261225d"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261225-20261225e">
+<link rel="stylesheet" href="site/present.css?v=20261225-20261225e">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261225e"}}</script>
 
 
 <style id="bpi-icons">
@@ -2102,7 +2102,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;margin-top:20px;}
     <span id="bpxUemail" hidden></span>
   </div>
 </div>
-<script src="portal/offline.js?v=20261224k"></script>
+<script src="portal/offline.js?v=20261225e"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js"></script>
 <!--/app-only-->
 <script>
@@ -11052,10 +11052,9 @@ window.bpInstall=function(){
 function bpInstallHelp(){
   var ios=bpIsIOS(), old=document.getElementById('bpInstHelp'); if(old)old.remove();
   var d=document.createElement('div'); d.id='bpInstHelp'; d.className='bp-inst'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label','Install BuilderPro');
-  var step=function(n,t){return '<li><span>'+n+'</span><div>'+t+'</div></li>';};
   d.innerHTML='<div class="bp-inst-bg" onclick="this.parentNode.remove()"></div><div class="bp-inst-card"><img src="/assets/app/icon-192.png" alt="" width="56" height="56"><h2>Install BuilderPro</h2>'
-    +(ios?'<ol>'+step(1,'Tap the <b>Share</b> button <span class="bp-inst-ic" aria-hidden="true">&#x2191;&#xFE0E;</span> at the bottom of Safari.')+step(2,'Scroll down and tap <b>Add to Home Screen</b>.')+step(3,'Tap <b>Add</b>. BuilderPro opens from your home screen like any other app.')+'</ol>'
-      :'<ol>'+step(1,'Open your browser menu (<b>&#8942;</b> or <b>&#8943;</b>).')+step(2,'Choose <b>Install BuilderPro</b> or <b>Add to Home screen</b>.')+step(3,'Open BuilderPro from your home screen, dock or Start menu.')+'</ol>')
+    +bpSteps('install',(ios?['Tap the <b>Share</b> button <span class="bp-inst-ic" aria-hidden="true">&#x2191;&#xFE0E;</span> at the bottom of Safari.','Scroll down and tap <b>Add to Home Screen</b>.','Tap <b>Add</b>. BuilderPro opens from your home screen like any other app.']
+      :['Open your browser menu (<b>&#8942;</b> or <b>&#8943;</b>).','Choose <b>Install BuilderPro</b> or <b>Add to Home screen</b>.','Open BuilderPro from your home screen, dock or Start menu.']).map(function(x){return {t:x};}),{plain:1,name:'Install BuilderPro'})
     +'<button type="button" onclick="document.getElementById(\'bpInstHelp\').remove()">Got it</button></div>';
   /* the homeowner pages hide everything outside #bpSign, so it goes inside */
   (document.getElementById('bpSign')||document.body).appendChild(d);
@@ -13887,25 +13886,24 @@ function bpPhoneRender(){
   var status=(ph.status==='requested'||ph.status==='pending')?'<div class="ph-status"><span class=ms>hourglass_top</span><div><b>Pending A2P authorization</b><span>Request sent '+(ph.requestedAt?bpEsc(new Date(ph.requestedAt).toLocaleDateString()):'')+'. Texting turns on once the carriers approve your registration, usually 1 to 2 weeks. We email you the forms within 1 business day; you can change your choice below and send it again.</span></div></div>'
     :ph.status==='calls'?'<div class="ph-status ok"><span class=ms>phone_in_talk</span><div><b>Calls are live</b><span>'+bpEsc(BP_AI_NAME)+' answers calls to '+bpEsc(num)+' now (and tells callers she\'s an AI assistant). Texting turns on once the carriers approve your registration, usually 1 to 2 weeks.</span></div></div>'
     :ph.status==='live'?'<div class="ph-status ok"><span class=ms>check_circle</span><div><b>Your number is connected</b><span>Texts to '+bpEsc(num)+' arrive in Texts, and '+bpEsc(BP_AI_NAME)+' answers them.</span></div></div>':'';
-  var step=function(n,title,body){ return '<div class="ph-step"><div class="ph-n">'+n+'</div><div class="ph-sb"><div class="ph-st">'+title+'</div>'+body+'</div></div>'; };
+  var foot='<div class="ph-foot"><span class="bpx-mmsg" id="ph-msg"></span><button type="button" class="bpx-btn" onclick="bpPhoneSend()">'+(ph.status==='requested'?'Send updated request':'Send to BuilderPro')+'</button></div>';
   el.innerHTML=status
     +'<div class="ph-why"><span class=ms>info</span><div>BuilderPro gives you a number for '+bpEsc(BP_AI_NAME)+' and texting, but your customers text the number they already have. Bring that number in and you only ever have one.</div></div>'
-    +step(1,'Your business number','<input id="ph-num" class="ph-in" type="tel" placeholder="(555) 555-5555" value="'+bpEsc(num)+'" onchange="bpPhoneSave({number:this.value.trim()})">')
-    +step(2,'What kind of number is it?','<div class="ph-types">'+types.map(function(t){return '<button type="button" class="ph-type'+(ph.type===t[0]?' on':'')+'" onclick="bpPhoneType(\''+t[0]+'\')"><span class=ms>'+t[2]+'</span>'+t[1]+'</button>';}).join('')+'</div>')
-    +(ph.type?step(3,'Pick how to bring it in','<div class="ph-paths">'+['port','text','fwd'].map(function(k){
+    +bpSteps('phone',[{s:'Your number',t:'What’s your business number?',need:function(){var e=q('ph-num');return e&&e.value.replace(/\D/g,'').length<10?'Type your business number first (10 digits).':'';},b:'<input id="ph-num" class="ph-in" type="tel" placeholder="(555) 555-5555" value="'+bpEsc(num)+'" onchange="bpPhoneSave({number:this.value.trim()})">'}
+    ,{s:'Type',t:'What kind of number is it?',need:function(){return bpPhoneState().type?'':'Pick the kind of number first.';},b:'<div class="ph-types">'+types.map(function(t){return '<button type="button" class="ph-type'+(ph.type===t[0]?' on':'')+'" onclick="bpPhoneType(\''+t[0]+'\')"><span class=ms>'+t[2]+'</span>'+t[1]+'</button>';}).join('')+'</div>'}
+    ,{s:'How',t:'Pick how to bring it in',need:function(){return bpPhoneState().path?'':'Pick one to go on.';},b:'<div class="ph-paths">'+['port','text','fwd'].map(function(k){
         var P=BP_PH_PATHS[k], bad=(k==='text'&&ph.type==='cell');
         return '<button type="button" class="ph-path'+(path===k?' on':'')+(bad?' off':'')+'" '+(bad?'disabled title="Cell numbers cannot be text-enabled"':'onclick="bpPhonePath(\''+k+'\')"')+'>'
           +'<div class="ph-ph"><span class=ms>'+P.ic+'</span><b>'+P.t+'</b>'+(k===(ph.type==='landline'||ph.type==='voip'?'text':'port')?'<em>Best fit</em>':'<em class="g">'+P.tag+'</em>')+'</div>'
           +'<p>'+P.who+'</p><small>'+P.time+'</small></button>';
-      }).join('')+'</div>'):'')
-    +(ph.type&&path?step(4,'What happens, and what we need',(function(P){
+      }).join('')+'</div>'}
+    ,{s:'What we need',t:'What happens, and what we need',b:!path?'':(function(P){
         return '<p class="ph-what">'+P.what+'</p><div class="ph-need"><b>Have these ready</b><ul>'+P.need.map(function(x){return '<li><span class=ms>check</span>'+x+'</li>';}).join('')+'</ul></div>'
           +(P.note?'<div class="ph-note"><span class=ms>error</span>'+P.note+'</div>':'');
-      })(BP_PH_PATHS[path])):'')
-    +(ph.type&&path?step(5,'Texting registration','<p class="ph-what">US carriers require every business that texts customers to register first (it is called A2P 10DLC). It takes 1 to 2 weeks and without it texts get blocked. We file it for you; we just need:</p>'
+      })(BP_PH_PATHS[path])}
+    ,{s:'Texting',t:'Texting registration',b:'<p class="ph-what">US carriers require every business that texts customers to register first (it is called A2P 10DLC). It takes 1 to 2 weeks and without it texts get blocked. We file it for you; we just need:</p>'
         +'<div class="ph-need"><ul>'+['Your legal business name, exactly as registered','Your EIN (tax ID). Sole proprietors can use their name and address instead','Your business address and website'].map(function(x){return '<li><span class=ms>check</span>'+x+'</li>';}).join('')+'</ul></div>'
-        +'<div class="ph-two"><input id="ph-legal" class="ph-in" placeholder="Legal business name" value="'+bpEsc(ph.legal||'')+'"><input id="ph-ein" class="ph-in" placeholder="EIN (optional for sole proprietors)" value="'+bpEsc(ph.ein||'')+'"></div>'):'')
-    +(ph.type&&path?'<div class="ph-foot"><span class="bpx-mmsg" id="ph-msg"></span><button class="bpx-btn" style="width:auto;padding:12px 22px" onclick="bpPhoneSend()">'+(ph.status==='requested'?'Send updated request':'Send to BuilderPro')+'</button></div>':'');
+        +'<div class="ph-two"><input id="ph-legal" class="ph-in" onchange="bpPhoneSave({legal:this.value.trim()})" placeholder="Legal business name" value="'+bpEsc(ph.legal||'')+'"><input id="ph-ein" class="ph-in" placeholder="EIN (optional for sole proprietors)" value="'+bpEsc(ph.ein||'')+'"></div>'}],{end:foot,name:'Bring your number in'});
 }
 /* why the Find a Pro listing is or isn't live (bp_my_listing), with the fix */
 window.bpListingStatus=async function(){
@@ -14659,14 +14657,15 @@ window.lsHowTo=function(id){
   bpModal('<h3>Send '+bpEsc(nm)+' leads to BuilderPro</h3>'
     +'<div class="bpx-sub">This source\u2019s own address. Anything '+bpEsc(nm)+' sends to it becomes a lead here within seconds, and '+bpEsc(BP_AI_NAME)+' replies to the homeowner.</div>'
     +code
-    +'<div class="ls-steps"><b>In '+bpEsc(nm)+'</b><ol>'+plat.map(function(t){return '<li>'+bpEsc(t)+'</li>';}).join('')+'</ol></div>'
-    +'<div class="ls-steps"><b>Or forward from your inbox</b><ol>'
-      +'<li>Gmail: Settings → See all settings → Forwarding and POP/IMAP → Add a forwarding address → paste the address above.</li>'
-      +'<li>Google emails a confirmation code to that address. We catch it: it appears in <b>Leads received</b> on this page within a minute. Type it back into Gmail.</li>'
-      +'<li>Then create a filter: <b>From</b> '+bpEsc((window.mailSenders?mailSenders.domainsFor(v,s.sender_domains):[]).join(' OR ')||'the platform\u2019s sending address')+' → <b>Forward it to</b> the address above.</li>'
-      +'<li>Outlook: simpler still, use <b>Connect Outlook</b> at the top of this page.</li></ol></div>'
+    +'<div class="ls-way" role="group" aria-label="How to send them"><button type="button" class="on" onclick="lsWay(this,0)">In '+bpEsc(nm)+'</button><button type="button" onclick="lsWay(this,1)">From your inbox</button></div>'
+    +'<div class="ls-w">'+bpSteps('ls-'+v,plat.map(function(t){return {t:bpEsc(t)};}),{plain:1,name:'In '+nm})+'</div>'
+    +'<div class="ls-w" hidden>'+bpSteps('ls-fwd',[
+      {s:'Add address',t:'Add a forwarding address in Gmail',b:'Settings → See all settings → Forwarding and POP/IMAP → Add a forwarding address → paste the address above.<br><br>On Outlook it’s simpler: use <b>Connect Outlook</b> at the top of this page.'},
+      {s:'Confirm',t:'Type in the code',b:'Google emails a confirmation code to that address. We catch it: it appears in <b>Leads received</b> on this page within a minute. Type it back into Gmail.'},
+      {s:'Filter',t:'Create a filter',b:'<b>From</b> '+bpEsc((window.mailSenders?mailSenders.domainsFor(v,s.sender_domains):[]).join(' OR ')||'the platform\u2019s sending address')+' → <b>Forward it to</b> the address above.'}],{plain:1,name:'Forward from your inbox'})+'</div>'
     +'<div class="row"><button class="bpx-btn ghost" onclick="lsTest(\''+s.id+'\');bpCloseModal()">Send a test lead</button><button class="bpx-btn" onclick="bpCloseModal()">Done</button></div>');
 };
+window.lsWay=function(b,n){var r=b.parentNode;[].forEach.call(r.children,function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});var w=r.parentNode.querySelectorAll('.ls-w');for(var i=0;i<w.length;i++)w[i].hidden=i!==n;};
 window.lsCopy=function(btn,id){
   var s=_lsSources.filter(function(x){return x.id===id;})[0]; if(!s)return;
   bpRepCopy(lsHookUrl(s),btn);
@@ -14812,22 +14811,12 @@ window.lsGmail=function(id){
        actually on screen, in Google's own wording rather than a paraphrase,
        because both places people get stuck are moments where the screen does
        not look like the instruction. */
-    +'<ol class="ls-steps">'
-      +'<li><i>1</i><span><b>Empty the editor.</b> Google starts you with three lines beginning '
-        +'<code>function myFunction()</code>. Tap into the code, select it all (<b>⌘A</b> or <b>Ctrl+A</b>) and delete. '
-        +'It has to be completely blank — paste on top of those lines and your script ends up inside theirs, '
-        +'where nothing can run it.</span></li>'
-      +'<li><i>2</i><span><b>Paste</b> (<b>⌘V</b> or <b>Ctrl+V</b>) — it is already on your clipboard. '
-        +'Line 1 should now read <code>/**</code>. If it still says <code>function myFunction()</code>, go back to step 1.</span></li>'
-      +'<li><i>3</i><span><b>Save</b> — the floppy-disk icon above the code, or <b>⌘S</b>. '
-        +'The gray <b>Unsaved changes</b> beside the project name disappears.</span></li>'
-      +'<li><i>4</i><span>In the bar above the code, open the dropdown next to <b>Debug</b>, choose <b>install</b>, '
-        +'then press <b>Run</b>.'
-        +'<span class="ls-note">Says <b>No functions</b>? The old code is still in there — do steps 1 and 2 again.</span></span></li>'
-      +'<li><i>5</i><span>Google asks you to <b>Review permissions</b>. Pick your account. It then warns '
-        +'<b>Google hasn’t verified this app</b> — expected, since you wrote it a minute ago. '
-        +'Choose <b>Advanced</b>, then <b>Go to Untitled project (unsafe)</b>, then <b>Allow</b>.</span></li>'
-    +'</ol>'
+    +bpSteps('gmail',[
+      {s:'Empty',t:'Empty the editor',b:'Google starts you with three lines beginning <code>function myFunction()</code>. Tap into the code, select it all (<b>⌘A</b> or <b>Ctrl+A</b>) and delete. It has to be completely blank: paste on top of those lines and your script ends up inside theirs, where nothing can run it.'},
+      {s:'Paste',t:'Paste',b:'Press <b>⌘V</b> or <b>Ctrl+V</b>. It is already on your clipboard. Line 1 should now read <code>/**</code>. If it still says <code>function myFunction()</code>, go back a step.'},
+      {s:'Save',t:'Save',b:'Use the floppy-disk icon above the code, or <b>⌘S</b>. The gray <b>Unsaved changes</b> beside the project name disappears.'},
+      {s:'Run',t:'Run it',b:'In the bar above the code, open the dropdown next to <b>Debug</b>, choose <b>install</b>, then press <b>Run</b>.<span class="ls-note">Says <b>No functions</b>? The old code is still in there. Do steps 1 and 2 again.</span>'},
+      {s:'Allow',t:'Allow it',b:'Google asks you to <b>Review permissions</b>. Pick your account. It then warns <b>Google hasn’t verified this app</b>. That’s expected, since you wrote it a minute ago. Choose <b>Advanced</b>, then <b>Go to Untitled project (unsafe)</b>, then <b>Allow</b>.'}],{plain:1,name:'Set up the Gmail reader'})
     +'<div class="ls-done"><span class="ms">check_circle</span><span><b>Done — it runs immediately, then every five minutes.</b> '
       +'Any '+bpEsc(lsVendorName(s.vendor))+' lead from the last day should appear in <b>Leads received</b> within a minute. '
       +'Older mail is left alone, so you will not get a year of history in one go.</span></div>'
@@ -15885,7 +15874,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=cf31bdc018" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=4b56cb8b46" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261225c"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15896,7 +15885,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/supply-catalog.js?v=20261024q36"></script>
 <script src="portal/supply-scan.js?v=20260930c"></script>
 <script src="portal/receipts.js?v=20261224k"></script>
-<script src="portal/quickbooks.js?v=20261224k"></script>
+<script src="portal/quickbooks.js?v=20261225e"></script>
 <script src="portal/ghlsync.js?v=20261201c1"></script>
 <script src="portal/autopause.js?v=20261224k"></script>
 <script src="portal/supply-kits.js?v=20260919cq"></script>
@@ -15915,7 +15904,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/gcal.js?v=20261224k"></script>
 <script src="portal/inspect.js?v=20261208c1"></script>
 <script src="portal/custportal.js?v=20261208h1"></script>
-<script src="portal/payplan.js?v=20261208c1"></script>
+<script src="portal/payplan.js?v=20261225e"></script>
 <script src="portal/bpedit.js?v=20261224k"></script>
 <script src="portal/crewapp.js?v=20261224k"></script>
 <script src="portal/live.js?v=20261120c"></script>
@@ -15945,32 +15934,34 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/qr.js?v=20261001a"></script>
 <script src="portal/tools-share.js?v=20261224k"></script>
 <script src="portal/calclaunch.js?v=20261224k"></script>
-<script src="portal/corners-rt.js?v=20261204al1"></script>
+<script src="portal/corners-rt.js?v=20261225e"></script>
+<script src="portal/hasmarks.js?v=20261225e"></script>
 <script src="portal/tablet.js?v=20261205a4"></script>
 <script src="portal/expchoose.js?v=20261208x1"></script>
 <script src="portal/checks.js?v=20261224k"></script>
-<script src="portal/website.js?v=20261224k"></script>
+<script src="portal/website.js?v=20261225e"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261225-20261225d"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261225d"></script>
-<script src="site/vendor/SplitText.min.js?v=20261225-20261225d"></script>
-<script src="site/site.js?v=20261225-20261225d"></script>
-<script src="site/present.js?v=20261225-20261225d"></script>
+<script src="site/vendor/gsap.min.js?v=20261225-20261225e"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261225e"></script>
+<script src="site/vendor/SplitText.min.js?v=20261225-20261225e"></script>
+<script src="site/site.js?v=20261225-20261225e"></script>
+<script src="site/present.js?v=20261225-20261225e"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261224k"></script>
 <script src="portal/slidetabs.js?v=20261209a2"></script>
 <script src="portal/unify.js?v=20261225c"></script>
-<script src="portal/payouts.js?v=20261224k"></script>
-<script src="portal/portfolio.js?v=20261224m"></script>
-<script src="portal/prolist.js?v=20261224m"></script>
+<script src="portal/payouts.js?v=20261225e"></script>
+<script src="portal/portfolio.js?v=20261225e"></script>
+<script src="portal/prolist.js?v=20261225e"></script>
 <script src="portal/motion.js?v=20261224k"></script>
 <script src="portal/shell.js?v=20261225c"></script>
-<script src="portal/mobile.js?v=20261225d"></script>
-<script src="portal/stpage.js?v=20261225d"></script>
+<script src="portal/mobile.js?v=20261225e"></script>
+<script src="portal/stpage.js?v=20261225e"></script>
+<script src="portal/onestep.js?v=20261225e"></script>
 <script src="portal/setmore.js?v=20261225d"></script>
 <script src="portal/share.js?v=20261208c1"></script>
-<script src="portal/lstprev.js?v=20261225d"></script>
+<script src="portal/lstprev.js?v=20261225e"></script>
 <script src="portal/guide.js?v=20261210d1"></script>
 <script src="portal/appfeel.js?v=20261209s1"></script>
 <script src="portal/appnav.js?v=20261209s1"></script>

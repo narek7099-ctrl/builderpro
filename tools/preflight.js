@@ -44,6 +44,14 @@ for (const p of PAGES) {
 }
 if (!fails.length) ok(`${nFiles} files and ${nInline} inline scripts`);
 
+/* ---------- 1b. no page-wide :has() ---------- */
+/* asked of an element that holds the whole app, it restyles everything on every change (portal/hasmarks.js) */
+for (const f of ['portal/app.css', 'site/present.css']) {
+  const p = path.join(ROOT, f); if (!fs.existsSync(p)) continue;
+  const m = fs.readFileSync(p, 'utf8').match(/(?:^|[\s,{}(>])(?:html|body(?!\.bp-home)|#bpxApp|#bpxViewArea|#bpx)(?![\w-])[^\s,{}()>]*:has\([^{]{0,60}/);
+  if (m) fail(`${f}: page-wide :has(), use a mark from portal/hasmarks.js instead: ${m[0].trim().slice(-90)}`);
+}
+
 /* ---------- 2. pages in a browser ---------- */
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.gif': 'image/gif' };
 function serve() {

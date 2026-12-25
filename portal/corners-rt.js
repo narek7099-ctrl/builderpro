@@ -7,7 +7,10 @@
    rule sets) and tiny radii (2px and under) stay; pills go square. */
 (function () {
   'use strict';
-  var NOT = 'html:not([data-bpcorner=round]):not(:has(>body.bp-home)):not(:has(>body.bp-signing))'; /* homeowner pages and customer link pages (estimate, invoice, signing) stay rounded */
+  var NOT = 'html:not([data-bpcorner=round]):not([data-bppage]):not([data-bppage]):not(x-a x-b)'; /* homeowner pages and customer link pages (estimate, invoice, signing) stay rounded */
+  /* one mark on <html> instead of :has() in every rule: that made each small change restyle the whole app (2026-12-25) */
+  function mark() { var c = document.body.classList; document.documentElement.toggleAttribute('data-bppage', c.contains('bp-home') || c.contains('bp-signing')); }
+  mark(); try { new MutationObserver(mark).observe(document.body, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
   /* kept round on purpose: the sign-in screen and the crew clock-in button */
   var EXEMPT = /al-x|bpxLogin|bpxSetPw|\.lg-|\.ck-btn|\.chm-go|#ca-go|#chm-go/;
   var PROPS = ['border-radius', 'border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius'];

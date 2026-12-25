@@ -223,7 +223,7 @@
 
 /* No double-tap zoom anywhere in the app (phones already had it; iPad didn't). Pinch-to-zoom
    still works; maps set their own touch handling. Taps also respond without the zoom wait. */
-html:has(#bpx),html:has(#bpSign){touch-action:manipulation}
+html{touch-action:manipulation}
 @top :is(button,a,[role=button],[onclick],label,select,input,textarea){touch-action:manipulation}
 
 /* one calendar (2026-12-01): "Something else" in the Add chooser, and the options (⋯) button */

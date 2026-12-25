@@ -18,7 +18,7 @@
   function draw() {
     var h = $('pf-host'); if (!h) return; var a = L(), miss = Math.max(0, 3 - a.length);
     h.className = 'pf';
-    h.innerHTML = '<div class="pf-g">' + a.map(function (x, i) { var n = (x.photos || []).length; return '<div class="pf-c"><button type="button" class="pf-o" data-pf="edit" data-i="' + i + '" aria-label="Edit ' + esc(x.title) + '">' + (n ? '<span class="pf-p"><img src="' + esc(x.photos[0]) + '" alt=""><i>' + n + (n === 1 ? ' photo' : ' photos') + '</i></span>' : '<span class="pf-no"><span class="ms">add_a_photo</span>Add a photo to show this one</span>')
+    h.innerHTML = '<div class="pf-g">' + a.map(function (x, i) { var n = (x.photos || []).length; return '<div class="pf-c"><button type="button" class="pf-o" data-pf="edit" data-i="' + i + '" aria-label="Edit ' + esc(x.title) + '">' + (n ? '<span class="pf-p"><img src="' + esc(window.bpPic ? bpPic(x.photos[0]) : x.photos[0]) + '" alt="" decoding="async"><i>' + n + (n === 1 ? ' photo' : ' photos') + '</i></span>' : '<span class="pf-no"><span class="ms">add_a_photo</span>Add a photo to show this one</span>')
         + '<b>' + esc(x.title) + '</b><small>' + esc([x.city, x.cost || x.year].filter(Boolean).join(' · ') || 'Add where and what it cost') + '</small></button>' + (i ? '<button type="button" class="pf-m" data-pf="up" data-i="' + i + '" aria-label="Move ' + esc(x.title) + ' earlier"><span class="ms">arrow_back</span></button>' : '') + '</div>'; }).join('')
       + (a.length < MAXP ? '<button type="button" class="pf-add" data-pf="new"><span class="ms">add</span><b>' + (DR ? 'Finish your project' : a.length ? 'Add another project' : 'Add your first project') + '</b><span>' + (DR ? 'Pick up where you left off.' : miss && a.length ? miss + ' more for a strong start' : a.length ? a.length + ' of ' + MAXP + ' added' : 'Four short steps, about two minutes') + '</span></button>' : '') + '</div>'
       + (a.length > 1 ? '<p class="pf-tip">The first project shows first. Use the arrow to move one earlier.</p>' : '');
@@ -28,7 +28,7 @@
   /* one project, in four steps: photos, name, story, details. A new one that gets closed halfway is kept (DR). */
   function pics() {
     var n = E.x.photos.length;
-    return E.x.photos.map(function (u, i) { return '<div class="st-ph"><img src="' + esc(u) + '" alt="">' + (i ? '' : '<em>Cover</em>') + '<div class="st-ph-a">' + (i ? '<button type="button" data-pf="cover" data-i="' + i + '" aria-label="Make this the cover"><span class="ms">star</span></button>' : '') + '<button type="button" data-pf="nopic" data-i="' + i + '" aria-label="Take this photo off"><span class="ms">close</span></button></div></div>'; }).join('')
+    return E.x.photos.map(function (u, i) { return '<div class="st-ph"><img src="' + esc(window.bpPic ? bpPic(u) : u) + '" alt="" decoding="async">' + (i ? '' : '<em>Cover</em>') + '<div class="st-ph-a">' + (i ? '<button type="button" data-pf="cover" data-i="' + i + '" aria-label="Make this the cover"><span class="ms">star</span></button>' : '') + '<button type="button" data-pf="nopic" data-i="' + i + '" aria-label="Take this photo off"><span class="ms">close</span></button></div></div>'; }).join('')
       + (n < MAXI ? '<label class="st-ph-add' + (n ? '' : ' big') + '"><input type="file" accept="image/*" multiple id="pf-file" class="sr"><span class="ms">add_photo_alternate</span><span>' + (n ? 'Add more' : 'Choose photos') + '</span></label>' : '');
   }
   function pick(k, label, list) {

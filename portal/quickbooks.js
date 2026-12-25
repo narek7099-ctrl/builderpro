@@ -108,11 +108,10 @@
       a.innerHTML = err + '<div class="bpx-panel qb-hero">' + logo
         + '<div><b>Send your books to QuickBooks</b><span>Customers, jobs, receipts and the payments you collect go across on their own, tagged to each job, so your accountant sees real job profit. Nothing in QuickBooks is changed or deleted, and nothing comes back the other way.</span></div>'
         + '<button class="bpx-addbtn" onclick="QB.connect()"' + (QB.busy ? ' disabled' : '') + '>' + (QB.busy === 'connect' ? 'Opening Intuit…' : 'Connect QuickBooks') + '</button></div>'
-        + '<div class="qb-how">'
-        + step(1, 'Connect', 'Sign in to Intuit and press Allow. BuilderPro only asks for access to your accounting.')
-        + step(2, 'Pick your accounts', 'Choose the bank you pay from, where payments land, and an account for each kind of cost.')
-        + step(3, 'Send', 'Press Send whenever you like. Each item goes once; anything QuickBooks refuses shows in the log with the reason.')
-        + '</div>';
+        + '<div style="margin-top:16px">' + bpSteps('qb-how', [
+          { s: 'Connect', t: 'Connect', b: 'Sign in to Intuit and press Allow. BuilderPro only asks for access to your accounting.' },
+          { s: 'Accounts', t: 'Pick your accounts', b: 'Choose the bank you pay from, where payments land, and an account for each kind of cost.' },
+          { s: 'Send', t: 'Send', b: 'Press Send whenever you like. Each item goes once; anything QuickBooks refuses shows in the log with the reason.' }], { name: 'How it works' }) + '</div>';
       return;
     }
 
@@ -122,7 +121,7 @@
       + '<span>Connected ' + ago(s.connected_at) + ' · last sent ' + ago(s.last_sync) + '</span></div>'
       + '<button class="bpx-rowbtn" onclick="QB.disconnect()"' + (QB.busy ? ' disabled' : '') + '>Disconnect</button></div>';
 
-    h += '<div class="bpx-panel qb-map"><div class="qb-h"><b>1. Where things go</b><span>Match BuilderPro to your chart of accounts. Ask your accountant if you are not sure.</span></div>';
+    var top = h; h = '<div class="qb-map"><div class="qb-h"><b>Where things go</b><span>Match BuilderPro to your chart of accounts. Ask your accountant if you are not sure.</span></div>';
     if (!QB.acc) h += '<div class="bpx-skel" style="width:60%"></div><div class="bpx-skel"></div>';
     else {
       h += '<div class="qb-grid">';
@@ -133,13 +132,15 @@
     }
     h += '</div>';
 
-    h += '<div class="bpx-panel qb-send"><div class="qb-h"><b>2. Send to QuickBooks</b><span>' + (saved ? 'New customers, jobs, expenses and payments since the last send.' : 'Save your accounts first.') + '</span></div>'
+    var s1 = h; h = '<div class="qb-send"><div class="qb-h"><b>Send to QuickBooks</b><span>' + (saved ? 'New customers, jobs, expenses and payments since the last send.' : 'Save your accounts first.') + '</span></div>'
       + '<button class="bpx-addbtn" onclick="QB.sync()"' + (!saved || QB.busy ? ' disabled' : '') + '>' + (QB.busy === 'sync' ? 'Sending…' : 'Send now') + '</button></div>';
 
-    h += '<div class="bpx-panel qb-send"><div class="qb-h"><b>3. Crew hours and payroll</b><span>For QuickBooks Payroll: the hours your crew logs here go across as timesheets, tagged to the job, so payroll is ready to run. '
+    var s2 = h; h = '<div class="qb-send"><div class="qb-h"><b>Crew hours and payroll</b><span>For QuickBooks Payroll: the hours your crew logs here go across as timesheets, tagged to the job, so payroll is ready to run. '
       + 'When QuickBooks Payroll pays someone, Employees \u203a Pay period marks them paid by itself. People are matched by name, so use the same name in both.</span>'
       + (QB.missing && QB.missing.length ? '<span class="qb-why">Not found in QuickBooks: ' + QB.missing.map(esc).join(', ') + '. Add them in QuickBooks Payroll (or as a vendor for 1099) with the same name, then send again.</span>' : '') + '</div>'
       + '<button class="bpx-addbtn" onclick="QB.hours()"' + (QB.busy ? ' disabled' : '') + '>' + (QB.busy === 'hours' ? 'Sending\u2026' : 'Send hours') + '</button></div>';
+    h = top + bpSteps('qb', [{ s: 'Accounts', t: 'Where things go', b: s1, act: 1, need: function () { return saved ? '' : 'Save your accounts first.'; } },
+      { s: 'Send', t: 'Send to QuickBooks', b: s2 }, { s: 'Payroll', t: 'Crew hours and payroll', b: h }], { at: saved ? 1 : 0, name: 'QuickBooks setup' });
 
     var log = s.log || [];
     h += '<div class="bpx-chead" style="margin:18px 0 8px"><div class="bpx-ptitle" style="margin:0">Sync log<span class="lg2">the last 40 things sent</span></div></div>'
@@ -150,7 +151,6 @@
       }).join('') : '<div class="bpx-mut" style="padding:16px;text-align:center;font-size:13px">Nothing sent yet.</div>') + '</div>';
     a.innerHTML = h;
   }
-  function step(n, t, d) { return '<div class="qb-step"><i>' + n + '</i><b>' + t + '</b><span>' + d + '</span></div>'; }
 
   /* back from Intuit: builderpro-os.com/#qb=connected|canceled|expired|error */
   (function () {
