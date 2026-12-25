@@ -1,8 +1,8 @@
 /* ==================================================================
-   Leads → Automations: every workflow in the account's GHL template,
+   Leads → Automations: every workflow in the account's old CRM template,
    drawn the way it sits in the GHL builder. Opens on the account's own
    plan (Foundation / OS / Enterprise); higher plans can be previewed.
-   The data mirrors the three snapshots built from GHL-BUILD-SPEC.md.
+   The data mirrors the three snapshots built from BUILD-SPEC.md.
    ================================================================== */
 (function () {
   'use strict';
@@ -67,7 +67,7 @@
   }
   function v(from, o) { o.from = from; return o; }
   /* The list is grouped by what the customer goes through, with plain names.
-     The HighLevel name and number stay visible (in gray) so the owner can
+     The the old CRM name and number stay visible (in gray) so the owner can
      find the same workflow in their CRM. */
   var GROUPS = [[1, 'New leads to booked'], [2, 'Missed calls and messages'], [3, 'Inspections and visits'], [4, 'Estimates and deposits'],
     [5, 'Job updates to customers'], [6, 'Getting paid'], [7, 'Reviews and repeat work'], [8, 'Heads-ups to you']];
@@ -433,7 +433,7 @@
 
   var fmt = function (s) { return String(s).replace(/\{\{([^}]+)\}\}/g, function (m, k) { return '<span class="wa-chip">' + k.trim() + '</span>'; }); };
   var S = { plan: null, sel: '01', mine: 1, open: null, linked: undefined };
-  /* ---- BuilderPro runs these itself (2026-12-01, functions/automations; no HighLevel) ----
+  /* ---- BuilderPro runs these itself (2026-12-01, functions/automations; nothing outside BuilderPro) ----
      key -> [who it goes to, on by default]. Must match CATALOG in supabase/functions/automations. */
   var NATIVE = {
     over_budget: ['owner', 1], crew_no_show: ['owner', 1], job_stalled: ['owner', 1], materials_not_ready: ['owner', 1], weather_risk: ['owner', 1],
@@ -687,7 +687,7 @@
       }, function () {});
     } catch (e) {}
   }
-  /* is this account's own HighLevel connected? (the same answer Lisa's Publish uses) */
+  /* is this account's own old CRM connected? (the same answer Lisa's Publish uses) */
   var linkedP = null;
   function loadLinked() {
     if (S.linked !== undefined) return linkedP || Promise.resolve(S.linked);

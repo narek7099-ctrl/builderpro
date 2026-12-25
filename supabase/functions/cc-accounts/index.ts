@@ -6,6 +6,7 @@
 //   { op: "free_months", user_id, months } a 100%-off coupon on their subscription for N months (Stripe)
 //   { op: "lock" | "unlock", user_id }     block or allow their sign-in (their data stays)
 //   { op: "reset", user_id }               email them a password reset link
+//   { op: "kind", user_id, kind }         customer | demo | ours: only customers count in money and sign-ups
 //   { op: "note", user_id, note }          save a note about them
 // Plan changes and cancelling go through account-signup with as_user (the same code a customer uses).
 // Every action is written to audit_log. Deploy: --no-verify-jwt (the admin check below)
@@ -84,6 +85,14 @@ async function act(op: string, b: Record<string, unknown>, who: string) {
     const r = await sb("account_notes", { method: "POST", body: JSON.stringify({ account: id, note, by_email: who }) });
     return { ok: r.ok };
   }
+  if (op === "kind") {
+    const kind = String(b.kind ?? "");
+    if (!["customer", "demo", "ours"].includes(kind)) return { ok: false, error: "Pick customer, demo or ours." };
+    // a card being charged is a customer, whatever we'd like to call it
+    if (kind !== "customer" && a.stripe_subscription_id) return { ok: false, error: "They have a real subscription, so they count as a customer." };
+    const r = await sb(`accounts?user_id=eq.${id}`, { method: "PATCH", body: JSON.stringify({ kind }) });
+    return r.ok ? { ok: true, kind } : { ok: false, error: "Couldn't save that." };
+  }
   if (op === "trial") {
     const days = Math.max(1, Math.min(90, Number(b.days) || 0));
     if (a.status !== "trial") return { ok: false, error: "They aren't on a trial." };
@@ -121,7 +130,7 @@ Deno.serve(async (req) => {
   if (op === "get") return json(await get(String(b.user_id ?? "")));
   try {
     const r = await act(op, b, who);
-    if (op !== "note") await audit(who, op, { user_id: b.user_id, days: b.days ?? null, months: b.months ?? null }, !!r.ok);
+    if (op !== "note") await audit(who, op, { user_id: b.user_id, days: b.days ?? null, months: b.months ?? null, ...(op === "kind" ? { kind: b.kind } : {}) }, !!r.ok);
     return json(r, r.ok ? 200 : 400);
   } catch (e) {
     await audit(who, op, { user_id: b.user_id, error: String((e as Error).message).slice(0, 160) }, false);

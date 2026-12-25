@@ -132,6 +132,18 @@ details.more>div{padding:6px 0 18px}
 .steps{list-style:none;display:grid;gap:16px;margin:26px 0}.steps li{display:flex;gap:14px;align-items:center;font-size:17px;color:var(--mut)}.steps i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line2);position:relative}
 .steps .done{color:var(--ink)}.steps .done i{background:var(--deep);border-color:var(--deep)}.steps .done i:after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}.steps .run i{border-color:var(--deep);border-top-color:transparent;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .note{background:var(--soft);color:#0B5F48;border-radius:14px;padding:14px 16px;margin:0 0 20px}
+/* their BuilderPro rating (2026-12-25, owner: "a step where it finds their builderpro rating and explanation and how to improve it") */
+.rt{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:center;padding:22px;border-radius:18px;background:var(--side)}
+.rt svg{width:132px;height:132px;transform:rotate(-90deg)}.rt circle{fill:none;stroke-width:9}.rt .r0{stroke:#E2E7EE}.rt .r1{stroke:var(--mint);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--s));animation:ring 1.1s var(--ease) both .15s}.rt.lo .r1{stroke:#E0A32E}
+@keyframes ring{from{stroke-dashoffset:100}}
+.rt .d{position:relative}.rt .d span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;color:var(--mut);line-height:1.2}.rt .d b{font-size:36px;font-weight:700;letter-spacing:-.04em;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+.rt h2{margin:0;font-size:20px}.rt p{color:var(--mut);font-size:15px;margin-top:4px}
+.str{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}.str small{font-weight:400;font-size:14px;color:var(--mut)}
+.st5{flex:none;position:relative;display:inline-block;width:100px;height:20px;background:#D5DCE5;-webkit-mask:var(--stars) 0 0/20px 20px repeat-x;mask:var(--stars) 0 0/20px 20px repeat-x;--stars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.5.9-4.700 4.600 1.100 6.500L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z'/%3E%3C/svg%3E")}.st5 i{position:absolute;left:0;top:0;bottom:0;background:#F0B429}
+.up{list-style:none;display:grid;gap:10px}.up li{display:flex;gap:14px;align-items:flex-start;padding:15px 16px;border-radius:16px;box-shadow:0 0 0 1px var(--line2) inset}.up div{flex:1}.up b{display:block;font-weight:600;font-size:16px}.up span{display:block;color:var(--mut);font-size:14.5px;line-height:1.42;margin-top:2px}.up em{flex:none;font-style:normal;font-weight:600;font-size:14px;background:var(--soft);color:#0B5F48;border-radius:999px;padding:3px 11px;white-space:nowrap}
+.pts{display:grid;gap:14px;padding-top:4px}.pts div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-size:15px}.pts b{font-weight:600}.pts i{font-style:normal;color:var(--mut);font-variant-numeric:tabular-nums}.pts u{grid-column:1/3;height:6px;border-radius:9px;background:#E8EDF2;overflow:hidden;text-decoration:none}.pts u:after{content:"";display:block;height:100%;border-radius:9px;width:var(--w);background:var(--mint)}.pts span{grid-column:1/3;color:var(--mut);font-size:14px}
+.lk{display:flex;gap:10px;align-items:flex-end}.lk .f{flex:1}.lk button{flex:none;height:56px;padding:0 22px;border-radius:12px;background:var(--ground);font-weight:600}
+.sk{border-radius:16px;background:linear-gradient(90deg,#EEF2F6 25%,#F7F9FB 50%,#EEF2F6 75%) 0 0/200% 100%;animation:shim 1.300s linear infinite}@keyframes shim{to{background-position:-200% 0}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media(max-width:1240px) and (min-width:901px){.pv{padding:28px 24px 100px}.win{grid-template-columns:62px minmax(0,1fr)}.win nav .co{font-size:0;padding-left:5px}.win nav span.n{font-size:0;gap:0;padding:0 12px}.win main{padding:18px 14px}.win main>header small{display:none}}
 @media(max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.q{padding-left:28px;padding-right:28px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.shell.solo .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -144,6 +156,7 @@ details.more>div{padding:6px 0 18px}
   .rv>div{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.rv dt{grid-column:1}.rv dd{grid-column:1}.rv button{grid-column:2;grid-row:1/3}
   .hr{grid-template-columns:112px minmax(0,1fr) minmax(0,1fr);gap:8px}.hr input[type=time]{padding:0 6px;font-size:15px}
   .addon{flex-wrap:wrap;gap:8px 14px}.addon>span:first-child{flex-basis:100%}.addon em{margin-right:auto}}
+@media(max-width:480px){.rt{grid-template-columns:104px minmax(0,1fr);gap:16px;padding:16px}.rt svg{width:104px;height:104px}.rt .d b{font-size:29px}.up li{flex-wrap:wrap}.up div{flex:1 1 100%}}
 @media(max-width:374px){.top .have{font-size:0}.top .have a{font-size:15px}.bar .tot{white-space:nowrap}.bar .in{gap:8px}.btn.pri{min-width:92px;padding:0 18px}.logo{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -218,9 +231,9 @@ if(qs.get('website'))S.addons.website=true;
 if(qs.get('plan')&&PLANS.some(function(p){return p.k===qs.get('plan')})){S.plan=qs.get('plan');S.given=true;}
 ['name','email','phone','business'].forEach(function(k){if(qs.get(k))S[k]=qs.get(k).slice(0,200);});
 /* the questions, in three parts. Free has no receptionist or add-ons, so those are left out */
-var PART={trade:0,biz:0,where:0,team:0,plan:1,services:1,hours:1,lisa:1,extras:1,login:2,review:2};
+var PART={trade:0,biz:0,score:0,where:0,team:0,plan:1,services:1,hours:1,lisa:1,extras:1,login:2,review:2};
 var PARTN=['Your business','How you work','Your account'];
-function steps(){var a=['trade','biz','where','team'];if(!S.given)a.push('plan');a.push('services','hours');if(S.plan!=='free')a.push('lisa','extras');return a.concat('login','review');}
+function steps(){var a=['trade','biz','score','where','team'];if(!S.given)a.push('plan');a.push('services','hours');if(S.plan!=='free')a.push('lisa','extras');return a.concat('login','review');}
 var AT='trade', EDIT=false, DEEP=(history.state&&history.state.n)||0;
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -246,6 +259,7 @@ trade:function(){return head('What kind of work do you do?','Pick your main trad
 biz:function(){var P=S.profile;return head('What’s your business called?','This is the name customers see on estimates, invoices and your Find a Pro listing.')
   +'<div class="grid">'+fld('iBiz','Business name',S.business,{ac:'organization',c:'big',e:'Add your business name to continue.',after:'<div id="found" aria-live="polite">'+foundHtml()+'</div>'})
   +fld('iLic','License number',P.license,{opt:1,c:'h',mode:'numeric'})+fld('iSite','Website',P.website,{opt:1,c:'h',ph:'yourcompany.com',ac:'url'})+'</div>';},
+score:function(){return scoreHtml();},
 where:function(){var P=S.profile;return head('Where do you work?','We use this for your listing, your job map, and what callers are told about your area.')
   +'<div class="grid">'+fld('iZip','ZIP code',P.zip,{c:'t',ac:'postal-code',mode:'numeric',ph:'91506',e:'5 numbers'})+fld('iCity','City',P.city,{c:'t',ac:'address-level2',e:'Add your city'})+fld('iState','State',P.state,{c:'t',ac:'address-level1',ph:'CA',e:'Add your state'})+'</div>'
   +'<h2>How far do you go for a job?</h2><div class="chips" id="far">'+farHtml()+'</div><div class="grid" style="margin-top:18px">'+fld('iArea','Service area',P.serviceArea,{ph:'Burbank, Glendale and Pasadena',hint:'Pick a distance above, or type the cities you cover.',e:'Pick a distance or type your cities.'})
@@ -311,8 +325,47 @@ function foundHtml(){if(S.lic)return '<div class="got"><span class="tick">Filled
   if(!FOUND.length)return '';return '<div class="found"><p>Is one of these you? We’ll fill in the rest.</p>'+FOUND.map(function(r,i){return '<button type="button" onclick="useBiz('+i+')"><b>'+esc(tc(r.name))+'</b><small>License #'+esc(r.lic)+(r.city?' · '+esc(tc(r.city)):'')+'</small></button>';}).join('')+'</div>';}
 function find(q){clearTimeout(FT);var n=++FN;if(S.lic)return;if(q.replace(/[^a-z0-9]/gi,'').length<4){FOUND=[];$('found').innerHTML='';return;}
   FT=setTimeout(function(){fetch(SB_URL+'/rest/v1/rpc/market_find_business',{method:'POST',headers:HDR,body:JSON.stringify({q:q.slice(0,80),near:''})}).then(function(r){return r.json()}).then(function(d){if(n!==FN||!$('found')||S.lic)return;FOUND=Array.isArray(d)?d.slice(0,3):[];$('found').innerHTML=foundHtml();}).catch(function(){});},350);}
-function useBiz(i){var r=FOUND[i];if(!r)return;FN++;S.lic=String(r.lic);S.business=$('iBiz').value=tc(r.name);S.profile.license=$('iLic').value=S.lic;S.profile.city=tc(r.city);S.profile.zip=String(r.zip||'').slice(0,5);S.profile.state='CA';if(r.issued){var y=(Date.now()-new Date(r.issued))/315576e5;S.profile.years=y<1?'Under 1':y<6?'1 to 5':y<16?'6 to 15':'More than 15';}$('iBiz').closest('.f').classList.remove('err');$('found').innerHTML=foundHtml();persist();pv();}
+function useBiz(i){var r=FOUND[i];if(!r)return;FN++;S.lic=String(r.lic);S.business=$('iBiz').value=tc(r.name);S.profile.license=$('iLic').value=S.lic;S.profile.city=tc(r.city);S.profile.zip=String(r.zip||'').slice(0,5);S.profile.state='CA';if(r.issued){var y=(Date.now()-new Date(r.issued))/315576e5;S.profile.years=y<1?'Under 1':y<6?'1 to 5':y<16?'6 to 15':'More than 15';}$('iBiz').closest('.f').classList.remove('err');$('found').innerHTML=foundHtml();persist();pv();loadRate(S.lic);}
 function unfind(){var P=S.profile;S.lic='';P.license=P.city=P.zip=P.state=P.years='';FOUND=[];$('iLic').value='';$('found').innerHTML='';$('iBiz').focus();persist();pv();}
+
+/* ---------- their BuilderPro rating: the same numbers homeowners see on Find a Pro (assets/market/score.js is made
+   from the search page by tools/build-score.py). Public records only; a plan never changes it ---------- */
+var RT={},RTN=[],RTQ='',SJS=null;
+function licNo(){return String(S.profile.license||'').replace(/\D/g,'').replace(/^0+/,'').slice(0,9);}
+function rpc(n,b){var c=window.AbortController?new AbortController():null,t=c&&setTimeout(function(){c.abort();},12000);return fetch(SB_URL+'/rest/v1/rpc/'+n,{method:'POST',headers:HDR,body:JSON.stringify(b),signal:c?c.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.json();}).finally(function(){clearTimeout(t);});}
+function scoreJs(){return SJS||(SJS=new Promise(function(ok,no){if(window.BPScore)return ok();var s=document.createElement('script');s.src='assets/market/score.js?v=20261225j';s.onload=ok;s.onerror=function(){SJS=null;no();};document.head.appendChild(s);}));}
+function loadRate(l){if(!l||(RT[l]&&!RT[l].fail))return;RT[l]={busy:true};
+  Promise.all([rpc('market_contractor_report',{p_lic:l}),rpc('market_review_stats',{ids:['ca:'+l]}).catch(function(){return null;}),scoreJs()]).then(function(d){var r=d[0];
+    if(!r||!r.lic){RT[l]={none:true};return;}
+    var p=BPScore.from(r),st=d[1]&&d[1][p.id],rv=st?{avg:+st[0],n:+st[1]}:null,b=BPScore.score(p,rv);RT[l]=b?{p:p,b:b,r:BPScore.rate(p,rv),n:rv?rv.n:0,name:tc(r.name||p.name)}:{none:true};
+  }).catch(function(){RT[l]={fail:true};}).then(function(){if(AT==='score'&&licNo()===l){draw();$('view').firstChild.setAttribute('aria-busy','false');}else pv();});}
+/* the parts they can do something about, biggest gain first */
+function tips(R){var b=R.b,p=R.p,pt=b.pt,F=BPScore.flags(p),T=[],add=function(g,t,d){if(g>0)T.push([g,t,d]);};
+  var exp=p.expires&&new Date(p.expires+'T12:00:00')<new Date();
+  if(pt.lic<25)add(25-pt.lic,p.rvOff?'Settle the revoked license with the state':F.off?'Clear the suspension':exp?'Renew your license':b.held?'Clear what the board has on file':'Renew before it expires',p.rvOff||F.off?'Until it’s in good standing, your rating stays at 2 stars or less. Call the state license board to see what they need.':exp?'The state shows it as expired, which holds your rating at 2 stars or less. Renew it with the state license board.':b.held?'The state license board has something open on your record. When they close it, these points come back.':'It runs out within 60 days. Renewing early keeps these points.');
+  if(!p.rvOff){if(pt.wc<15)add(15-pt.wc,'Put workers’ comp on file',pt.wc===8?'You’re listed as exempt, which is fine if you work alone. If you hire, have your insurer send the policy to the state license board.':pt.wc===10?'Your policy is about to change. Have your insurer send the new certificate to the state license board.':'The state shows no current policy. Have your insurer send the certificate to the state license board.');
+  if(pt.bond<10)add(10-pt.bond,'Get your contractor bond on file','California requires one. Your bond company sends it to the state license board.');}
+  if(pt.rev<10)add(10-pt.rev,R.n?'Get more good reviews':'Ask past customers for a review',R.n?'Every review left on BuilderPro counts in your stars. Ask when a job is done.':'You have none on BuilderPro yet, so this part sits in the middle. Homeowners can leave one on your Find a Pro page.');
+  if(pt.permits<15)add(15-pt.permits,'Pull permits under your license',b.mid.permits?'We found none in the cities we cover, so this part sits in the middle. New ones show up when the city publishes them.':b.q<0?'Close out old permits and get the final inspection. Expired permits and failed inspections cost points.':'Recent, signed-off permits count the most. Always get the final inspection.');
+  return T.sort(function(a,z){return z[0]-a[0];}).slice(0,3);}
+function st5(x){return '<span class="st5" aria-hidden="true"><i style="width:'+Math.round(x/5*100)+'%"></i></span>';}
+function lookHtml(m){return '<div class="lk">'+fld('iLic','California license number',S.profile.license,{mode:'numeric',ph:'1012345'})+'<button type="button" onclick="lookup()">Find it</button></div>'+(m?'<div class="note" style="margin-top:16px">'+m+'</div>':'')+(RTN.length?'<div class="found"><p>Is one of these you?</p>'+RTN.map(function(r,i){return '<button type="button" onclick="rtPick('+i+')"><b>'+esc(tc(r.name))+'</b><small>License #'+esc(r.lic)+(r.city?' · '+esc(tc(r.city)):'')+'</small></button>';}).join('')+'</div>':'');}
+function scoreHtml(){var l=licNo(),R=RT[l];
+  if(l&&!R){loadRate(l);R=RT[l];}
+  if(R&&R.busy)return head('Finding your BuilderPro rating','Checking the state license record, permits and reviews.')+'<div class="sk" style="height:176px" role="status" aria-label="Loading"></div><div class="sk" style="height:78px;margin-top:30px"></div><div class="sk" style="height:78px;margin-top:10px"></div>';
+  if(!R||!R.b){if(!l&&S.business&&RTQ!==S.business){RTQ=S.business;RTN=[];var q=S.business;if(q.replace(/[^a-z0-9]/gi,'').length>3)rpc('market_find_business',{q:q.slice(0,80),near:''}).then(function(d){RTN=Array.isArray(d)?d.slice(0,3):[];if(AT==='score'&&!licNo()&&RTN.length){keep();draw(true);}}).catch(function(){});}
+    return head('See your BuilderPro rating','Homeowners see a rating for every licensed California contractor, worked out from public records and reviews. Find yours now, or skip this.')+lookHtml(R&&R.none?'We couldn’t find license #'+esc(l)+' in California’s list. Check the number, or keep going without it.':R&&R.fail?'We couldn’t load it just now. Try again, or keep going. You can see it later on Find a Pro.':'')
+      +'<p class="fine">Licensed in another state, or no license needed for your work? Tap Next. Your listing works without a rating.</p>';}
+  var b=R.b,r=R.r,T=tips(R),W={lic:'License in good standing',yrs:'Years licensed',wc:'Workers’ comp',bond:'Contractor bond',permits:'Permits and inspections',rev:'Homeowner reviews'};
+  var D={lic:b.pt.lic===25?'Active, nothing flagged':b.label.indexOf('License')===0?b.label:b.held?'The board has something on file':'Expires soon',yrs:(R.p.years||0)+(+R.p.years===1?' year':' years')+'. This grows on its own, up to 25 years',wc:b.pt.wc===15?'On file with the state':b.pt.wc===8?'Exempt, no employees':b.pt.wc===10?'On file, changing soon':'No current policy on file',bond:b.pt.bond?'On file with the state':'Not on file',permits:b.mid.permits?'None in the cities we cover, so it counts as the middle':'Permits found in city, county or state records',rev:R.n?R.n+(R.n===1?' review':' reviews')+' on BuilderPro':'None yet, so it counts as the middle'};
+  return head(r.r.toFixed(1)+' stars on BuilderPro','This is what homeowners see when they look up '+esc(R.name)+' on Find a Pro.')
+    +'<div class="rt'+(b.s<70?' lo':'')+'" style="--s:'+b.s+'"><div class="d" role="img" aria-label="Score: '+b.s+' out of 100"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="r0" cx="40" cy="40" r="34"/><circle class="r1" cx="40" cy="40" r="34" pathLength="100"/></svg><span><b>'+b.s+'</b>out of 100</span></div><div><h2>'+esc(b.label)+'</h2><p>'+(r.down?'A license problem holds the rating at 2 stars or less until it’s fixed.':'Your score comes from public records. Divided by 20, it becomes your stars, and each review left here is mixed in.')+'</p><span class="str">'+st5(r.r)+r.r.toFixed(1)+'<small>'+(R.n?R.n+(R.n===1?' review':' reviews'):'no reviews yet')+'</small></span></div></div>'
+    +(T.length?'<h2>How to raise it</h2><ul class="up">'+T.map(function(t){return '<li><div><b>'+t[1]+'</b><span>'+t[2]+'</span></div><em>up to +'+t[0]+'</em></li>';}).join('')+'</ul>':'<h2>Nothing to fix</h2><p class="sub" style="margin:0">Every part you control is at full points.</p>')
+    +'<details class="more"><summary>Where the '+b.s+' points come from</summary><div><div class="pts">'+BPScore.parts.map(function(x){return '<div><b>'+W[x[0]]+'</b><i>'+b.pt[x[0]]+' of '+x[1]+'</i><u style="--w:'+Math.round(b.pt[x[0]]/x[1]*100)+'%"></u><span>'+D[x[0]]+'</span></div>';}).join('')+'</div>'+(b.cap?'<p class="fine">The parts add up to more, but a license problem holds the score at 40.</p>':'')+'</div></details>'
+    +'<p class="fine">It’s worked out the same way for everyone. Paying BuilderPro never changes it. <button type="button" style="text-decoration:underline;font-weight:600" onclick="notMe()">Not your business?</button></p>';}
+function lookup(){keep();var l=licNo();if(!l){say('Type your license number first.');$('iLic').focus();return;}S.lic='';if(RT[l]&&RT[l].fail)delete RT[l];draw();}
+function rtPick(i){var r=RTN[i];if(!r)return;S.lic=String(r.lic);S.profile.license=S.lic;S.profile.city=S.profile.city||tc(r.city);S.profile.zip=S.profile.zip||String(r.zip||'').slice(0,5);S.profile.state=S.profile.state||'CA';RTN=[];persist();draw();}
+function notMe(){S.lic='';S.profile.license='';RTN=[];persist();draw();$('iLic').focus();}
 
 /* ---------- moving between screens ---------- */
 function bar(){var a=steps(),i=a.indexOf(AT),n=[0,0,0],d=[0,0,0];a.forEach(function(s,j){n[PART[s]]++;if(j<i)d[PART[s]]++;if(j===i)d[PART[s]]+=.5;});
@@ -334,6 +387,7 @@ function keep(){var P=S.profile;[['iLic','license'],['iSite','website'],['iZip',
 function check(){var P=S.profile;
   if(AT==='trade'&&!S.trade)return say('Pick your trade to continue.'),false;
   if(AT==='biz')return need(['iBiz']);
+  if(AT==='score'){var l0=licNo();if($('iLic')&&l0&&!RT[l0]){lookup();return false;}}
   if(AT==='where')return need(['iZip','iCity','iState','iArea']);
   if(AT==='team'&&!P.crewSize)return say('Pick how many people work with you.'),false;
   if(AT==='team'&&!P.years)P.years='1 to 5';
@@ -375,6 +429,7 @@ function talk(){var P=S.profile,n=esc(P.assistantName||'Lisa'),t=P.tone||'Friend
 var PV={
 trade:function(){return win('Jobs','Your jobs, all in one place','<div class="pc">'+row('<span class="time">8:00</span>',job(0),'Example customer · on site today','<span class="pill">Today</span>')+row('<span class="time">1:30</span>',job(1),'Example customer · 2 days','<span class="pill g">Tomorrow</span>')+row('<span class="time">9:00</span>',job(2),'Example customer · estimate sent','<span class="pill g">Friday</span>')+'</div><div class="pc"><h3>Next step</h3><p>'+job(0)+': crew arrives at 8:00</p></div>');},
 biz:function(){return win('Leads','People who asked you for a quote',listing()+'<div class="pc"><h3>New quote request</h3>'+row('<span class="av">EC</span>','Example customer',job(0)+' · from Find a Pro','<span class="pill">New</span>')+'</div>');},
+score:function(){return win('Leads','People who asked you for a quote',listing()+'<div class="pc"><h3>Homeowners compare ratings</h3><p>They see your stars in the search, on the map and on your page, with the reasons behind them.</p></div><div class="pc"><h3>New quote request</h3>'+row('<span class="av">EC</span>','Example customer',job(0)+' · from Find a Pro','<span class="pill">New</span>')+'</div>');},
 where:function(){return win('Leads','People who asked you for a quote',listing()+'<div class="pc"><h3>Near you</h3>'+row('<span class="av m">1</span>',job(0),'Example request in '+city(),'<span class="pill">New</span>')+row('<span class="av">2</span>',job(1),'Example request nearby','<span class="pill g">Called back</span>')+'</div>');},
 team:function(){var c=S.profile.crewSize,n=c==='Just me'?1:c==='2 to 5'?4:c?5:3,N=['You','Crew lead','Installer','Helper','Office'];return win('Employees','Who’s on today','<div class="pc">'+N.slice(0,n).map(function(x,i){return row('<span class="av'+(i?'':' m')+'">'+x.charAt(0)+'</span>',x,i===4?'Office':job(i>1?1:0),'<span class="pill'+(i<2?'':' g')+'">'+(i<2?'On site':'Off today')+'</span>');}).join('')+'</div>'+(n>1?'<div class="pc"><h3>Time clock</h3><p>Your crew clocks in from their phones.</p></div>':'<div class="pc"><h3>Just you for now</h3><p>Add people any time as you grow.</p></div>'));},
 services:function(){var a=svc();return win('Finances','New estimate','<div class="pc"><h3>'+esc(biz())+'</h3><p>Estimate for Example customer, '+city()+'</p>'+(a.length?a.slice(0,5).map(function(x){return row('',esc(x),'Labor and materials','<span class="pill g">Add price</span>');}).join(''):'<div class="row"><div><small>Tap a service and it shows up here, ready to price.</small></div></div>')+'</div>'+(a.length>5?'<div class="pc"><p>and '+(a.length-5)+' more</p></div>':''));},
@@ -387,7 +442,7 @@ extras:function(){var A=S.addons,o='';if(A.website)o+='<div class="pc"><div clas
 login:function(){return '<div class="phwrap"><div class="phn"><h3>Good morning'+(first()?', '+esc(first()).slice(0,14):'')+'</h3><small>'+esc(biz()).slice(0,34)+'</small><div class="pc">'+row('<span class="time">8:00</span>',job(0),'Example customer')+row('<span class="time">1:30</span>',job(1),'Example customer')+'</div><div class="pc"><h3>Needs you</h3><p>1 estimate to send</p></div></div><p class="cap">Your account on your phone</p></div>';},
 review:function(){return win('Dashboard','Ready when you are','<div class="pc"><h3>Good morning'+(first()?', '+esc(first()):'')+'</h3><p>'+esc(biz())+' is ready to go.</p></div><div class="pc"><h3>Already done for you</h3>'+['Your '+svc().length+' service'+(svc().length===1?'':'s')+' and hours',S.plan==='free'?'Your Find a Pro listing':'Calls answered by '+esc(S.profile.assistantName||'Lisa'),'Your booking calendar','Estimates and invoices with your name'].map(function(x){return '<div class="row"><div><span class="tick">'+x+'</span></div></div>';}).join('')+'</div>');}
 };
-function listing(){return '<div class="pc"><div class="lst"><span class="pic">'+pic(S.trade)+'</span><div><h3>'+esc(biz())+'</h3><small>'+esc(S.trade&&S.trade!=='Other'?S.trade:'Contractor')+' · '+city()+'</small><br>'+(S.profile.license?'<span class="tick">License #'+esc(S.profile.license)+'</span>':'')+(S.profile.serviceArea?'<span class="tick">'+esc(S.profile.serviceArea)+'</span>':'')+'</div></div></div>';}
+function listing(){return '<div class="pc"><div class="lst"><span class="pic">'+pic(S.trade)+'</span><div><h3>'+esc(biz())+'</h3><small>'+esc(S.trade&&S.trade!=='Other'?S.trade:'Contractor')+' · '+city()+'</small><br>'+(RT[licNo()]&&RT[licNo()].r?'<span class="str" style="font-size:14.500px;margin:5px 12px 0 0">'+st5(RT[licNo()].r.r)+RT[licNo()].r.r.toFixed(1)+'</span>':'')+(S.profile.license?'<span class="tick">License #'+esc(S.profile.license)+'</span>':'')+(S.profile.serviceArea?'<span class="tick">'+esc(S.profile.serviceArea)+'</span>':'')+'</div></div></div>';}
 function pv(){var f=PV[AT];$('pv').innerHTML=f?'<div class="pvb">'+f()+'</div>':'';if($('mpv'))$('mpv').innerHTML=talk();}
 
 /* ---------- making the account ---------- */
@@ -440,5 +495,8 @@ if(qs.get('done'))done(); else if(qs.get('step')==='pay')payAgain();
 else{/* a reload stays on the same question, but never past the furthest one they reached */
   var a0=steps(),h0=location.hash.slice(1),i0=a0.indexOf(h0);show(i0>0&&S.trade&&i0<=S.max?h0:a0[0]);}
 </script>
+<script>window.BPT_SCREEN=function(){return /[?&]done=1/.test(location.search)?'signup-done':'signup-'+AT;};
+if(/[?&]done=1/.test(location.search))addEventListener('load',function(){if(window.bpTrack)bpTrack('done','signup');});</script>
+<script defer src="portal/track.js?v=20261225j"></script>
 </body>
 </html>

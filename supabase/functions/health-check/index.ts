@@ -25,21 +25,19 @@ async function admin(req: Request) {
 }
 
 // what each function is for, in words the card shows when one is down. Supabase lets one
-// function call about 30 others per run, so this is the 24 that matter most; the scheduled
+// function call about 30 others per run, so these are the ones that matter most; the scheduled
 // ones left out (usage-sync, mail-connect, ai-ceo) are watched through their schedules.
 const FUNCS: Record<string, string> = {
   "account-signup": "sign-ups and Cancel", "billing-webhook": "plan payments from Stripe", "stripe-pay": "invoice payments",
   "stripe-webhook": "invoice payment updates", "customer-portal": "customer project pages", "contract-sign": "contract signing",
   "book-public": "booking pages", "lead-in": "new leads", "lead-intake": "website lead forms", "estimate-accepted": "estimate approvals",
   "homeowner-signup": "homeowner accounts", "command": "the Command Center", "cc-requests": "Requests", "account-delete": "Delete account",
-  "push-send": "phone notifications", "ghl-dashboard": "HighLevel dashboard", "ghl-messaging": "texts and inbox", "ghl-invoice": "invoice sync",
-  "ghl-diag": "the HighLevel watcher", "ghl-oauth": "the BuilderPro Connect app", "ghl-events": "HighLevel events",
-  "ghl-schedule": "scheduled texts", "ai-chat": "AI chat", "ai-team": "the AI Team",
+  "push-send": "phone notifications", "inbox": "texts, calls and email", "invoices": "invoices", "automations": "automations",
+  "house": "BuilderPro's own emails", "security-check": "the security check", "ai-chat": "AI chat", "ai-team": "the AI Team",
 };
 const SECRETS: Record<string, string> = {
   STRIPE_SECRET_KEY: "payments and Cancel", STRIPE_BILLING_WEBHOOK_SECRET: "plan payment updates", STRIPE_WEBHOOK_SECRET: "invoice payment updates",
   ADMIN_EMAILS: "the Command Center login", ANTHROPIC_API_KEY: "the AI Team and AI chat", GEMINI_API_KEY: "photo tools",
-  GHL_CLIENT_ID: "the BuilderPro Connect app", GHL_CLIENT_SECRET: "the BuilderPro Connect app", GHL_COMPANY_ID: "HighLevel setup",
 };
 // minutes between runs: weekly (day-of-week set) and monthly (day-of-month set) jobs get their own gap, so a
 // Sunday-only job isn't "late" on Saturday; "*/5" and "1-59/5" both mean every 5 minutes
@@ -69,6 +67,7 @@ async function check() {
   // 2. scheduled jobs ran, and background calls mostly worked
   const db = await (await sb("rpc/bp_health_db", { method: "POST", body: "{}" })).json().catch(() => null);
   for (const j of db?.jobs ?? []) {
+    if (/ghl/.test(j.name)) continue; // the old CRM's timers, switched off for good
     if (!j.active) { notes.push({ area: "Schedule", text: `${j.name} is switched off` }); continue; }
     const last = j.last ? Date.parse(j.last) : 0, gap = every(j.schedule);
     if (!last) notes.push({ area: "Schedule", text: `${j.name} hasn't had its first run yet` });
@@ -78,28 +77,17 @@ async function check() {
   const c = db?.calls ?? { total: 0, failed: 0 };
   if (c.total >= 20 && c.failed / c.total > 0.05) problems.push({ area: "Schedule", text: `${c.failed} of ${c.total} background calls failed or timed out in the last 6 hours` });
   else if (c.failed) notes.push({ area: "Schedule", text: `${c.failed} of ${c.total} background calls timed out in the last 6 hours (normal now and then)` });
-  // 3. HighLevel: the watcher stamps every run
-  const mint = await cfg("ghl_mint"), at = Date.parse((mint.match(/at (\d{4}-\d\d-\d\d \d\d:\d\d)/)?.[1] ?? "").replace(" ", "T") + ":00Z");
-  const frozen = /not active/i.test(mint);
-  // HighLevel is paused (2026-12-01): its watcher only matters when the HighLevel build is switched back on
-  const ghlOn = (await cfg("ghl_provision")) === "on";
-  if (ghlOn && (!at || Date.now() - at > 20 * 6e4)) problems.push({ area: "HighLevel", text: `The HighLevel watcher last ran ${at ? ago(at) : "never"} (it runs every 5 min)` });
-  if (frozen) notes.push({ area: "HighLevel", text: "HighLevel is frozen. BuilderPro doesn't need it for sign-ups, texts or automations" });
-  else if (/^no /.test(mint)) problems.push({ area: "HighLevel", text: `HighLevel won't let BuilderPro in: ${mint.slice(3, 120)}` });
-  // 4. client accounts
-  const accts = await (await sb("accounts?select=business,status,plan,onboard_state,ghl_location_id,created_at&status=in.(trial,active,past_due)")).json().catch(() => []);
+  // 3. client accounts
+  const accts = await (await sb("accounts?kind=eq.customer&select=business,status&status=in.(trial,active,past_due)")).json().catch(() => []);
   for (const a of Array.isArray(accts) ? accts : []) {
-    const fresh = Date.now() - Date.parse(a.created_at) < 14 * 864e5, age = Date.now() - Date.parse(a.created_at);
     if (a.status === "past_due") problems.push({ area: "Billing", text: `${a.business}: their card payment failed (Stripe is retrying)` });
-    // BuilderPro sets accounts up itself (onboard_state "ready"); only an account sent down the old HighLevel build is checked
-    if (["new", "provisioned", "failed"].includes(String(a.onboard_state)) && !a.ghl_location_id && age > 36e5 && fresh) (frozen ? notes : problems).push({ area: "Clients", text: `${a.business}: HighLevel setup isn't finished${a.onboard_state === "failed" ? " (it failed; Accounts → Retry setup)" : ""}${frozen ? ", waiting for HighLevel" : ""}` });
   }
   const old = await (await sb(`support_requests?status=eq.open&created_at=lt.${new Date(Date.now() - 2 * 864e5).toISOString()}&select=id`)).json().catch(() => []);
   if (Array.isArray(old) && old.length) notes.push({ area: "Clients", text: `${old.length} request${old.length > 1 ? "s have" : " has"} been waiting more than 2 days` });
-  // 5. secrets exist (names only)
+  // 4. secrets exist (names only)
   for (const [k, why] of Object.entries(SECRETS)) if (!Deno.env.get(k)) problems.push({ area: "Settings", text: `The secret ${k} is missing (${why})` });
   if (!Deno.env.get("APNS_KEY_P8") || !Deno.env.get("FCM_SERVICE_ACCOUNT")) notes.push({ area: "Settings", text: "Phone notifications are off until the Apple and Firebase keys are added (docs/APP-STORES.md, step 2)" });
-  // 6. the website: the daily GitHub check (tools/site-check.js) reports here before this runs
+  // 5. the website: the daily GitHub check (tools/site-check.js) reports here before this runs
   const cfgSite = await cfg("site_check");
   const site = (() => { try { return JSON.parse(cfgSite); } catch { return null; } })();
   if (!site) notes.push({ area: "Website", text: "The daily website check hasn't reported yet (it needs the SITE_CHECK_KEY secret in GitHub)" });

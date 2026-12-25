@@ -1,10 +1,10 @@
 /* Google Calendar in BuilderPro (functions/v1/gcal does the syncing).
 
    - Their Google events show on the calendar as grey "Google" blocks (busy time:
-     Lisa won't book over them once HighLevel is on).
+     Lisa won't book over them once the old CRM is on).
    - A new Google event in work hours gets one question in the calendar's side
      panel: "Customer appointment?" Yes -> pick the customer -> it becomes a real
-     appointment (HighLevel workflows and pipeline). No -> it just stays busy.
+     appointment (the old CRM workflows and pipeline). No -> it just stays busy.
    - The same panel connects, shows when it last synced, and disconnects.
    - BuilderPro's project days (and Lisa's bookings) are written to their Google
      Calendar by the function; nothing to do here for that. */
@@ -39,7 +39,7 @@
     return Promise.resolve(BP_SB.from('gcal_events').select('id,title,starts_at,ends_at,all_day,kind,contact_name,ghl_appt_id').gte('ends_at', from).order('starts_at', { ascending: true }).limit(1000))
       .then(function (r) { G.ev = (r && r.data) || []; }, function () {});
   };
-  /* what the calendar draws: an appointment already in HighLevel shows as that, not twice */
+  /* what the calendar draws: an appointment already in the old CRM shows as that, not twice */
   function shown() { return G.ev.filter(function (e) { return !(e.kind === 'appt' && e.ghl_appt_id); }); }
   /* the Google events on one local day, for the month grid */
   window.bpGcalDay = function (key) {

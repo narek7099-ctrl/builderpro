@@ -6,7 +6,7 @@
    everything goes through functions/invoices. They see the contractor's
    brand, every line and what's due, and pay by card on the contractor's own
    Stripe (Checkout). Paying marks the invoice paid in BuilderPro and on the
-   job, and the contractor is told at once. Nothing goes through HighLevel.
+   job, and the contractor is told at once. Nothing goes through the old CRM.
    Stripe sends them back to #inv=<token>&paid=1.
    ================================================================== */
 (function () {

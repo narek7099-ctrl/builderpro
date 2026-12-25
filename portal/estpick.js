@@ -6,7 +6,7 @@
    They see the three options side by side, pick one, sign with a finger,
    and that's their yes. The contractor is told at once, and BuilderPro
    marks it accepted and emails the deposit invoice (#inv=) by the job's
-   payment plan. No HighLevel since 2026-12-01.
+   payment plan. No the old CRM since 2026-12-01.
    ================================================================== */
 (function () {
   'use strict';

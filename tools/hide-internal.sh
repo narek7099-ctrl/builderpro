@@ -4,5 +4,5 @@
 # (it stages the removal; the caller commits). tools/preflight.js fails on main if one gets back.
 set -e
 cd "$(git rev-parse --show-toplevel)"
-git ls-files | sort -u | grep -E '^(docs|supabase|workers|embed-src|tools)/|\.md$|^skills-lock\.json$' | grep -vE '^\.(claude|agents)/skills/|CREDITS\.md$|^tools/(preflight|site-check)\.js$|^tools/hide-internal\.sh$' | tr '\n' '\0' \
+git ls-files | sort -u | grep -E '^(docs|supabase|workers|embed-src|tools)/|\.md$|^skills-lock\.json$|^test-system\.html$' | grep -vE '^\.(claude|agents)/skills/|CREDITS\.md$|^tools/(preflight|site-check)\.js$|^tools/hide-internal\.sh$' | tr '\n' '\0' \
   | xargs -0 -r git rm -rqf --ignore-unmatch --

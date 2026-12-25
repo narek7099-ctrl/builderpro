@@ -8,7 +8,7 @@
        Only text on screen changes: form fields are left alone, so saving a
        form never drops the label from the data.
      - the Texts inbox shows sample conversations instead
-       of asking HighLevel, so the missed-call text-back can be filmed while
+       of asking the old CRM, so the missed-call text-back can be filmed while
        texting isn't connected. Nothing is sent anywhere: a message typed in a
        sample conversation only appears on this screen.
    Nothing else changes, and nothing is saved. */

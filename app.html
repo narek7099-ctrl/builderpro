@@ -27,6 +27,7 @@ html.bp-intro #bpIntro.out{opacity:0;pointer-events:none}
 </style>
 <link rel="preload" as="image" href="assets/brand/logo-mark-256.png" fetchpriority="high"><!--/app-only-->
 <script src="portal/errors.js?v=20261118c"></script>
+<script defer src="portal/track.js?v=20261225j"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!--app-only--><meta name="robots" content="noindex"><!--/app-only-->
 <script>
@@ -141,9 +142,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261225-20261225i">
-<link rel="stylesheet" href="site/present.css?v=20261225-20261225i">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261225i"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261225-20261225j">
+<link rel="stylesheet" href="site/present.css?v=20261225-20261225j">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261225j"}}</script>
 
 
 <style id="bpi-icons">
@@ -1239,7 +1240,7 @@ if(document.documentElement.classList.contains('bp-intro')) setTimeout(bpIntroDo
 
 
 <!-- ===================== 7. LISA ========================================= -->
-<!-- Lisa live-demo section: off while HighLevel is paused. To bring it back, see site/lisa-section.html -->
+<!-- Lisa live-demo section: off while the old CRM is paused. To bring it back, see site/lisa-section.html -->
 <!-- /site:top -->
 <!-- ======== INDUSTRY CALCULATORS ======== -->
 
@@ -1476,7 +1477,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;margin-top:20px;}
       <div class="card pl-add"><span class="pl-add_ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2"/></svg></span><div><b>Calculators <span class="pl-add_tag">Add-on</span></b><p>Instant-quote calculators for your website, and the leads they bring in. Included on Unlimited.</p></div><div class="pl-add_p">$29<small>/mo</small></div></div>
       <div class="card pl-add"><span class="pl-add_ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Website <span class="pl-add_tag">Add-on</span></b><p>We build and host your site, with your calculators and Lisa built in.</p></div><div class="pl-add_p">$49<small>/mo</small></div></div>
     </div>
-    <div class="card pl-trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>14 days free</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>No contracts, cancel anytime</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Extra call minutes $0.25 each</span></div>
+    <div class="card pl-trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>14 days free</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>No contracts, cancel anytime</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>No extra charge if call minutes run out</span></div>
     <div class="card pl-walk" id="walkthrough">
       <div class="pl-walk_t"><b>Want to see it first?</b><p>Get a free 20-minute walkthrough of BuilderPro. Leave your number and we'll text you to set up a time that works.</p></div>
       <form class="pl-walk_f" id="walkForm" onsubmit="return bpWalk(event)" novalidate>
@@ -2439,7 +2440,7 @@ function sendAtlas(){var i=document.getElementById('atlasInput'),t=i.value.trim(
 /* ===== Lisa inline "build your AI" wizard + chat ===== */
 var aiState={trade:'',biz:'',tone:'Friendly',step:1};
 /* Set this to your GHL AI voice line to enable the "Call "+BP_AI_NAME+"" test-call button, e.g. '+18185551234' */
-var BP_ATLAS_PHONE='';  /* Lisa's demo line, +13503331230: blank while HighLevel is paused, so no "Call Lisa" buttons show. Put the number back when it answers again. */
+var BP_ATLAS_PHONE='';  /* Lisa's demo line, +13503331230: blank while the old CRM is paused, so no "Call Lisa" buttons show. Put the number back when it answers again. */
 var BP_AI_DEFAULT='Lisa';   /* the AI receptionist's name unless the client renames it in Settings */
 Object.defineProperty(window,'BP_AI_NAME',{configurable:true,get:function(){ try{ var st=JSON.parse(localStorage.getItem('bpSettings')||'{}'); var n=(st.ai&&st.ai.name)||''; return n?String(n).slice(0,24):BP_AI_DEFAULT; }catch(e){ return BP_AI_DEFAULT; } }});
 /* The trades BuilderPro supports — the same ten the calculator has models
@@ -2640,7 +2641,7 @@ bpPlexus(document.getElementById('atlasNet'));
 <!--app-only-->
 <script>
 /* ==================== CLIENT PORTAL ==================== */
-/* ---- live backend (Supabase auth + GoHighLevel data) ---- */
+/* ---- live backend (Supabase auth + the old CRM data) ---- */
 var BP_URL="https://ttzwzouhiwdwamuimhpo.supabase.co";
 var BP_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0end6b3VoaXdkd2FtdWltaHBvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxMTc2NjgsImV4cCI6MjA5ODY5MzY2OH0.oVqdHZlZLWJd_8nkgPRA9VgAqY4ytg51N1mT3Hqekso";
 /* the stored sign-in goes through portal/offline.js, so an expired one doesn't hold up an offline start (round eleven) */
@@ -2650,9 +2651,9 @@ var BP_SB=(window.supabase&&window.supabase.createClient)?window.supabase.create
 var BP_LIVE=!!BP_SB;
 var GHL_DASH_URL=BP_URL+'/functions/v1/ghl-dashboard';
 var GHL_CONTACTS_URL=BP_URL+'/functions/v1/ghl-contacts';
-/* the calendar is BuilderPro's own since 2026-12-01 (functions/calendar, table appointments): no HighLevel */
+/* the calendar is BuilderPro's own since 2026-12-01 (functions/calendar, table appointments): nothing outside BuilderPro */
 var GHL_CAL_URL=BP_URL+'/functions/v1/calendar';
-/* Texts and Email are BuilderPro's own since 2026-12-01 (functions/inbox): no HighLevel */
+/* Texts and Email are BuilderPro's own since 2026-12-01 (functions/inbox): nothing outside BuilderPro */
 var GHL_MSG_URL=BP_URL+'/functions/v1/inbox';
 var GHL_OPP_URL=BP_URL+'/functions/v1/ghl-opportunities';
 var BP_HED={'Authorization':'Bearer '+BP_ANON,'apikey':BP_ANON,'Content-Type':'application/json'};
@@ -2660,7 +2661,7 @@ var BP_HED={'Authorization':'Bearer '+BP_ANON,'apikey':BP_ANON,'Content-Type':'a
    functions refuse the public key on its own */
 async function bpHed(){ var t=''; try{ t=window.bpJwt?await bpJwt():''; }catch(e){} return {'Authorization':'Bearer '+(t||BP_ANON),'apikey':BP_ANON,'Content-Type':'application/json'}; }
 function bpFx0(url,payload){return bpHed().then(function(h){return fetch(url,{method:'POST',headers:h,body:JSON.stringify(payload||{})});});}
-/* HighLevel calls: once one answers "isn't connected", the rest of this page
+/* the old CRM calls: once one answers "isn't connected", the rest of this page
    visit gets that same answer locally instead of asking (and failing) again.
    The first call goes alone so a dashboard's burst doesn't all fail at once. */
 var _bpGhlOff=null,_bpGhlFirst=null;
@@ -2917,9 +2918,9 @@ async function bpUsageMeter(){
     var used=Number(u.minutes)||0, pct=Math.min(100,Math.round(used/inc*100)), over=Math.max(0,used-inc);
     var col=used>=inc?'#d92d20':pct>=80?'#085F45':'#0A7152';
     el.innerHTML='<div class="st-plan-card" style="margin:12px 0"><b>'+bpEsc(BP_AI_NAME)+' call minutes this month</b>'
-      +'<p style="margin:6px 0 8px">'+used+' of '+inc+' used'+(over?' · '+over+' extra at $0.25 each':'')+'</p>'
+      +'<p style="margin:6px 0 8px">'+used+' of '+inc+' used'+(over?' · '+over+' over':'')+'</p>'
       +'<div style="height:8px;border-radius:4px;background:#E8ECF2;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:'+col+'"></div></div>'
-      +(used>=inc?'<p class="bpx-mut" style="font-size:12px;margin-top:8px">You\'re past your plan\'s minutes. Extra minutes are $0.25 each, or upgrade for more.</p>':pct>=80?'<p class="bpx-mut" style="font-size:12px;margin-top:8px">You\'ve used '+pct+'% of this month\'s minutes.</p>':'')
+      +(used>=inc?'<p class="bpx-mut" style="font-size:12px;margin-top:8px">You\'re past your plan\'s minutes. Calls ring through to you until the 1st. Upgrade to have '+bpEsc(BP_AI_NAME)+' keep answering.</p>':pct>=80?'<p class="bpx-mut" style="font-size:12px;margin-top:8px">You\'ve used '+pct+'% of this month\'s minutes.</p>':'')
       +'</div>';
   }catch(e){}
 }
@@ -4904,7 +4905,7 @@ function bpCalUnsched(){
       bpWkSay((kind==='note'?'Note':'To-do')+' added to '+new Date(day+'T12:00:00').toLocaleDateString('en-US',{weekday:'long'})+' at '+bpClock(mins)+'.'); });
   };
 
-/* ==== notes & to-dos: the owner's own entries, outside GoHighLevel ==== */
+/* ==== notes & to-dos: the owner's own entries, outside the old CRM ==== */
   var _bpNotes=null;
   function bpNotesGet(){ if(_bpNotes) return _bpNotes; try{ _bpNotes=JSON.parse(localStorage.getItem('bpCalNotes')||'[]'); }catch(e){ _bpNotes=[]; } return _bpNotes; }
   function bpNotesCache(list){ _bpNotes=list; try{ localStorage.setItem('bpCalNotes',JSON.stringify(list)); }catch(e){} }
@@ -5390,7 +5391,7 @@ function bpCalUnsched(){
       bpMdtDraw(el);
     }catch(e){ bpMdtManual(el); }
   }
-  /* no booking calendar to read open times from (HighLevel not connected, or it is down):
+  /* no booking calendar to read open times from (the old CRM not connected, or it is down):
      pick the day and time by hand; the visit is kept on the BuilderPro calendar */
   var _bpBookManual=false;
   function bpMdtManual(el){
@@ -5620,10 +5621,10 @@ async function bpEnsureContacts(){ if(_bpContacts&&_bpContacts.length) return; t
 /* ===== Contacts live in BuilderPro (2026-10) ==================================
    Every contact is a row in public.contacts (owner-scoped): leads from Find a
    Pro, calculators, vendors, and the ones the owner adds here. The house
-   account also lists its HighLevel contacts (ghl-dashboard), with BuilderPro
-   rows added that HighLevel doesn't have. Before this, the page read and wrote
-   only the house HighLevel account, so every other contractor saw an empty list
-   and "New contact" failed. A new contact can be handed to their own HighLevel
+   account also lists its the old CRM contacts (ghl-dashboard), with BuilderPro
+   rows added that the old CRM doesn't have. Before this, the page read and wrote
+   only the house the old CRM account, so every other contractor saw an empty list
+   and "New contact" failed. A new contact can be handed to their own old CRM
    as a new lead (lead-in op push), which starts Lisa's follow-up. */
 async function bpFetchContacts(){
   var mine=[],ghl=[];
@@ -5634,7 +5635,7 @@ async function bpFetchContacts(){
     }catch(e){}
   }
   try{ var g=await bpFx(GHL_DASH_URL,{view:'contacts'}); var d=await g.json(); ghl=((d&&d.contactsList)||[]).map(function(c){c.src='ghl';return c;}); }catch(e){}
-  /* one person, one row: HighLevel's copy wins (the inbox and calendar use its id) */
+  /* one person, one row: the old CRM's copy wins (the inbox and calendar use its id) */
   var key=function(c){var p=String(c.phone||'').replace(/\D/g,'').slice(-10);return p||String(c.email||'').toLowerCase();};
   var seen={}; ghl.forEach(function(c){var k=key(c);if(k)seen[k]=1;});
   return ghl.concat(mine.filter(function(c){var k=key(c);return !k||!seen[k];}));
@@ -6320,7 +6321,7 @@ var BPSCHED_NOTE='<div class="bpx-when-note">Scheduled sending switches on once 
    evening. Mixed together, the urgent one is buried under the other.
 
    So: two pages over one conversation list. The awkward part is deciding
-   which conversation belongs where, because GoHighLevel's conversation
+   which conversation belongs where, because the old CRM's conversation
    search does not put a channel on every row, and the edge function in
    front of it is deployed rather than checked in — so what it actually
    forwards cannot be read from here.
@@ -6642,7 +6643,7 @@ window.bpMailComposeSend=async function(){
       if(!cid) return fail('Could not add '+to+' as a contact, so the email was not sent.');
     }
     var res=await bpFx(GHL_MSG_URL,{action:'send',msgType:'Email',contactId:cid,message:text,text:text,html:html,attachments:_bpMcFiles.filter(function(f){return f.url;}).map(function(f){return f.url;}),subject:sub||'Message from your BuilderPro team'}).then(function(r){return r.json();});
-    if(res&&res.ok===false) return fail(/HighLevel isn.t connected/i.test(res.error||'')?'Your business email isn’t set up yet, so this wasn’t sent. We set it up for you as part of your account: email support@builderpro-os.com and we’ll finish it.':'Could not send. '+(res.error||''));
+    if(res&&res.ok===false) return fail(/isn.t connected/i.test(res.error||'')?'Your business email isn’t set up yet, so this wasn’t sent. We set it up for you as part of your account: email support@builderpro-os.com and we’ll finish it.':'Could not send. '+(res.error||''));
     msg.style.color='#087F61'; msg.textContent='Sent.';
     setTimeout(function(){ bpMailComposeClose(); bpRenderInbox(); },700);
   }catch(e){ fail('Could not send. Please try again.'); }
@@ -10986,7 +10987,7 @@ function bpFinEstimates(){_bpFinView='estimates';bpFinances();}
 function bpFinLedger(){_bpFinView='ledger';bpFinances();}
 function bpFinIncome(){_bpFinView='income';bpFinances();}
 function bpFinExpenses(){_bpFinView='expense';bpFinances();}
-/* invoices are BuilderPro's own since 2026-12-01 (functions/invoices): no HighLevel */
+/* invoices are BuilderPro's own since 2026-12-01 (functions/invoices): nothing outside BuilderPro */
 var GHL_INV_URL=BP_URL+'/functions/v1/invoices';
 var GHL_EST_URL=BP_URL+'/functions/v1/ghl-estimate';
 var BPEST_NOTE='<div class="bpx-when-note">Sent estimates couldn\u2019t load just now. Pull down or reopen the page to try again.</div>';
@@ -15726,25 +15727,25 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/supply-scan.js?v=20260930c"></script>
 <script src="portal/receipts.js?v=20261224k"></script>
 <script src="portal/quickbooks.js?v=20261225e"></script>
-<script src="portal/ghlsync.js?v=20261201c1"></script>
-<script src="portal/autopause.js?v=20261224k"></script>
+<script src="portal/ghlsync.js?v=20261225j"></script>
+<script src="portal/autopause.js?v=20261225j"></script>
 <script src="portal/supply-kits.js?v=20260919cq"></script>
 <script src="portal/supply-dir.js?v=20261024q36"></script>
 <script src="portal/matlists.js?v=20261224k"></script>
 <script src="portal/moneyok.js?v=20261224k"></script>
-<script src="portal/quote.js?v=20261225c"></script>
+<script src="portal/quote.js?v=20261225j"></script>
 <script src="portal/prices.js?v=20261224k"></script>
-<script src="portal/dash.js?v=20261224k"></script>
+<script src="portal/dash.js?v=20261225j"></script>
 <script src="portal/archive.js?v=20261001b"></script>
 <script src="portal/pfiles.js?v=20261116a"></script>
 <script src="portal/permits.js?v=20261225c"></script>
 <script src="portal/permit-kit.js?v=20261208c1"></script>
 <script src="portal/projsheet.js?v=20261225h"></script>
 <script src="portal/contact.js?v=20261124zc1"></script>
-<script src="portal/gcal.js?v=20261224k"></script>
+<script src="portal/gcal.js?v=20261225j"></script>
 <script src="portal/inspect.js?v=20261208c1"></script>
 <script src="portal/custportal.js?v=20261208h1"></script>
-<script src="portal/payplan.js?v=20261225e"></script>
+<script src="portal/payplan.js?v=20261225j"></script>
 <script src="portal/bpedit.js?v=20261224k"></script>
 <script src="portal/crewapp.js?v=20261224k"></script>
 <script src="portal/live.js?v=20261225i"></script>
@@ -15758,19 +15759,19 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/aiceo-map.js?v=20261224k"></script>
 <script src="portal/mapstyle.js?v=20261224k"></script>
 <script src="portal/installs.js?v=20261224k"></script>
-<script src="portal/assets.js?v=20261224k"></script>
+<script src="portal/assets.js?v=20261225j"></script>
 <script src="portal/custlink.js?v=20261224m"></script>
 <script src="portal/hreview.js?v=20261127rv"></script>
 <script src="portal/bizreviews.js?v=20261127rv"></script>
 <script src="portal/hodash.js?v=20261130h5"></script>
 <script src="portal/hnav.js?v=20261128n5"></script>
-<script src="portal/estpick.js?v=20261224k"></script>
-<script src="portal/invpage.js?v=20261208b1"></script>
-<script src="portal/invlist.js?v=20261225h"></script>
+<script src="portal/estpick.js?v=20261225j"></script>
+<script src="portal/invpage.js?v=20261225j"></script>
+<script src="portal/invlist.js?v=20261225j"></script>
 <script src="portal/takepay.js?v=20261225h"></script>
 <script src="portal/reviews.js?v=20261004a"></script>
-<script src="portal/autoflows.js?v=20261201h1"></script>
-<script src="portal/automations.js?v=20261224k"></script>
+<script src="portal/autoflows.js?v=20261225j"></script>
+<script src="portal/automations.js?v=20261225j"></script>
 <script src="portal/aibrain.js?v=20261225i"></script>
 <script src="portal/lisaset.js?v=20261225i"></script>
 <script src="portal/qr.js?v=20261001a"></script>
@@ -15780,14 +15781,14 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/hasmarks.js?v=20261225f"></script>
 <script src="portal/tablet.js?v=20261205a4"></script>
 <script src="portal/expchoose.js?v=20261208x1"></script>
-<script src="portal/checks.js?v=20261224k"></script>
+<script src="portal/checks.js?v=20261225j"></script>
 <script src="portal/website.js?v=20261225e"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261225-20261225i"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261225i"></script>
-<script src="site/vendor/SplitText.min.js?v=20261225-20261225i"></script>
-<script src="site/site.js?v=20261225-20261225i"></script>
-<script src="site/present.js?v=20261225-20261225i"></script>
+<script src="site/vendor/gsap.min.js?v=20261225-20261225j"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261225j"></script>
+<script src="site/vendor/SplitText.min.js?v=20261225-20261225j"></script>
+<script src="site/site.js?v=20261225-20261225j"></script>
+<script src="site/present.js?v=20261225-20261225j"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261224k"></script>
@@ -15812,7 +15813,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/faceid.js?v=20261225c"></script>
 <script src="portal/account.js?v=20261208c1"></script>
 <script src="portal/calday.js?v=20261205al2"></script>
-<script src="portal/filming.js?v=20261201t1"></script>
+<script src="portal/filming.js?v=20261225j"></script>
 <script src="portal/notify.js?v=20261225c"></script>
 <script src="portal/contacts-import.js?v=20261208c1"></script>
 <script src="portal/pipeline.js?v=20261028a"></script>

@@ -80,7 +80,7 @@ async function report() {
   const month = new Date().toISOString().slice(0, 7);
   const [unitS, fixedS, checkS, accts, um, cai, cc, nums, lims, tw] = await Promise.all([
     cfg("unit_costs"), cfg("fixed_costs"), cfg("launch_checklist"),
-    rows("accounts?select=status,plan,price_monthly,email"),
+    rows("accounts?kind=eq.customer&select=status,plan,price_monthly,email,stripe_subscription_id"),
     rows(`usage_month?month=eq.${month}&select=user_id,lisa_minutes,minutes,texts`),
     rows(`cai_usage?month=eq.${month}&select=cost_cents`),
     rows(`cc_usage?month=eq.${month}&select=cost_cents`),
@@ -92,6 +92,7 @@ async function report() {
   const fixed: Fixed[] = parse<Fixed[]>(fixedS, []);
   const checked: Record<string, string> = parse<Record<string, string>>(checkS, {});
 
+  // our own and demo accounts (accounts.kind) are never revenue
   const paying = accts.filter((a) => a.status === "active" && a.plan !== "free" && !/\+test|@example\./i.test(String(a.email ?? "")));
   const freeCount = accts.filter((a) => a.plan === "free").length;
   const mrr = paying.reduce((s, a) => s + (Number(a.price_monthly) || 0), 0);
@@ -137,7 +138,7 @@ async function report() {
 
   return {
     ok: true, month, unit, fixed, tax_on: TAX_ON,
-    revenue: { mrr, paying: paying.length, free: freeCount },
+    revenue: { mrr, paying: paying.length, free: freeCount, no_card: paying.filter((a) => !a.stripe_subscription_id).length },
     usage: { minutes, texts, numbers: nums.length, texting_pending: nums.filter((n) => n.texts_ok === false).length },
     variable: varCost, variable_total: variable, fixed_month: fixedMonth, one_time: oneTime, profit, break_even: breakEven,
     plans, twilio, warnings,

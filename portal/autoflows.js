@@ -1,6 +1,6 @@
 /* ==================================================================
    What each automation does in BuilderPro (2026-12-01), drawn the way
-   HighLevel's workflow builder draws it: triggers on top, then the steps.
+   the old CRM's workflow builder draws it: triggers on top, then the steps.
    portal/automations.js shows these on Settings > Automations (and the
    Command Center's Automations tab). They describe what actually runs:
    functions/automations (the 5-minute timer), functions/inbox (texts and

@@ -9,7 +9,7 @@
                          first check (ACV), supplements, held-back depreciation
 
    Money is never tracked twice. Everything paid lands in j.collected, as it
-   already does (card payments through stripe-webhook, the HighLevel "Invoice
+   already does (card payments through stripe-webhook, the old CRM "Invoice
    Paid" workflow through payment-sync, and "Paid so far" typed by hand).
    A plan's steps are paid in order out of that one number, so a payment
    from anywhere moves the plan along.

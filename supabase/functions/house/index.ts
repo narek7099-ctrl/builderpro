@@ -1,5 +1,4 @@
 // house — BuilderPro's own automations, for BuilderPro's own customers (2026-12-01).
-// These used to be workflows W1–W7 in a HighLevel account (docs/GHL-BUILD-GUIDE.md section 1).
 // Now BuilderPro runs them itself, and the Command Center's Automations tab shows them
 // ("BuilderPro's own").
 //
@@ -145,7 +144,7 @@ async function run(): Promise<Row> {
   const c: Ctx = { house, number, on, out, stop: false };
   const now = Date.now();
 
-  const accts = (await rest("accounts?select=user_id,email,full_name,business,phone,plan,status,trial_ends_at,created_at,last_seen_at,house_state,checkout_url,price_monthly&order=created_at.desc&limit=1000"))
+  const accts = (await rest("accounts?kind=eq.customer&select=user_id,email,full_name,business,phone,plan,status,trial_ends_at,created_at,last_seen_at,house_state,checkout_url,price_monthly&order=created_at.desc&limit=1000"))
     .filter((a) => !owners.includes(String(a.user_id)) && !/@(example\.(com|org|net)|test\.com)$/i.test(String(a.email)));
   const emails = new Set(accts.map((a) => String(a.email).toLowerCase()));
 
@@ -299,7 +298,7 @@ async function pipeline(): Promise<Row> {
   const owners = (await cfg("ghl_house_owners")).split(",").map((x) => x.trim()).filter(Boolean);
   const now = Date.now(), since = new Date(now - 180 * DAY).toISOString();
   const [accts, interest, contacts, settings] = await Promise.all([
-    rest("accounts?select=user_id,email,full_name,business,plan,status,price_monthly,created_at,trial_ends_at,house_state,last_seen_at,pilot&order=created_at.desc&limit=1000"),
+    rest("accounts?select=user_id,email,full_name,business,plan,status,kind,price_monthly,created_at,trial_ends_at,house_state,last_seen_at,pilot&order=created_at.desc&limit=1000"),
     rest(`signup_interest?created_at=gte.${new Date(now - 60 * DAY).toISOString()}&select=email,name,business,plan,source,created_at&order=created_at.desc&limit=300`).catch(() => []),
     rest(`contacts?date_added=gte.${since}&select=id,owner,name,tags,date_added,updated_at&order=date_added.desc&limit=3000`).catch(() => []),
     rest("client_settings?select=user_id,data->company->>name&limit=2000").catch(() => []),
@@ -308,10 +307,10 @@ async function pipeline(): Promise<Row> {
   for (const x of settings) if (x.name) biz.set(String(x.user_id), clean(x.name, 80));
   for (const a of accts) biz.set(String(a.user_id), clean(a.business, 80) || biz.get(String(a.user_id)) || "");
   const emails = new Set(accts.map((a) => String(a.email).toLowerCase()));
-  const customers = accts.filter((a) => !owners.includes(String(a.user_id))).map((a) => ({
+  const customers = accts.filter((a) => a.kind !== "ours" && !owners.includes(String(a.user_id))).map((a) => ({
     id: a.user_id, name: clean(a.business, 80) || a.email, who: clean(a.full_name, 80), email: a.email, plan: a.plan, price: a.price_monthly, pilot: !!a.pilot,
     stage: a.status === "checkout" ? "trial" : a.status, card: a.status !== "checkout", since: a.house_state?.since || a.created_at,
-    trial_ends: a.trial_ends_at, seen: a.last_seen_at, test: /\+[^@]*@|@(example\.(com|org|net)|test\.com)$/i.test(String(a.email)),
+    trial_ends: a.trial_ends_at, seen: a.last_seen_at, test: a.kind === "demo" || /\+[^@]*@|@(example\.(com|org|net)|test\.com)$/i.test(String(a.email)),
   }));
   for (const s of interest) if (!emails.has(String(s.email).toLowerCase()))
     customers.push({ id: "i:" + s.email, name: clean(s.business, 80) || clean(s.name, 80) || s.email, who: clean(s.name, 80), email: s.email, plan: s.plan, price: 0, pilot: false,

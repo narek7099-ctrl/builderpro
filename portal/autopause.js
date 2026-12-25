@@ -24,7 +24,7 @@
 
   /* ---------- 1. the pause switch on the project ---------- */
   function pauseRow(j) {
-    /* nothing goes out on its own until HighLevel is connected, so don't claim it does */
+    /* nothing goes out on its own until the old CRM is connected, so don't claim it does */
     if (window.bpGhlLinkedNow && bpGhlLinkedNow() === false) return '<div class="ap-row off" id="ap-row"><span class="ms">notifications_off</span>'
       + '<div class="ap-t"><b>Automatic texts</b><span>Start once your setup is finished</span></div></div>';
     if (window.bpGhlLinked && !pauseRow.asked) { pauseRow.asked = true; bpGhlLinked().then(function (v) { var r = document.getElementById('ap-row'); if (v === false && r && window._bpProjId) { var jj = bpJobsGet().filter(function (x) { return x.id === window._bpProjId; })[0]; if (jj) r.outerHTML = pauseRow(jj); } }); }

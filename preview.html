@@ -32,6 +32,7 @@
 (function(){try{var app=/^\/app(\.html)?\/?$/.test(location.pathname)||/[?&](portal|source=app)\b/.test(location.search)||/^#(home|est|sign|pay|my|pros)\b/.test(location.hash)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true||!!window.Capacitor;
 if(app){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover');document.documentElement.classList.add('bp-applock');}}catch(e){}})();</script>
 <script src="portal/errors.js?v=20261118c"></script>
+<script defer src="portal/track.js?v=20261225j"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 /* Never run inside someone else's frame (clickjacking). The calculators and
@@ -145,9 +146,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.mint.css?v=20261225-20261225i">
-<link rel="stylesheet" href="site/present.mint.css?v=20261225-20261225i">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261225i"}}</script>
+<link rel="stylesheet" href="site/site.mint.css?v=20261225-20261225j">
+<link rel="stylesheet" href="site/present.mint.css?v=20261225-20261225j">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261225j"}}</script>
 
 
 <style id="bpi-icons">
@@ -1390,7 +1391,7 @@ html body.dl .sol_shot{object-fit:contain;object-position:center;aspect-ratio:1.
 
 
 <!-- ===================== 7. LISA ========================================= -->
-<!-- Lisa live-demo section: off while HighLevel is paused. To bring it back, see site/lisa-section.html -->
+<!-- Lisa live-demo section: off while the old CRM is paused. To bring it back, see site/lisa-section.html -->
 <!-- /site:top -->
 <!-- ======== INDUSTRY CALCULATORS ======== -->
 
@@ -1627,7 +1628,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;margin-top:20px;}
       <div class="card pl-add"><span class="pl-add_ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2"/></svg></span><div><b>Calculators <span class="pl-add_tag">Add-on</span></b><p>Instant-quote calculators for your website, and the leads they bring in. Included on Unlimited.</p></div><div class="pl-add_p">$29<small>/mo</small></div></div>
       <div class="card pl-add"><span class="pl-add_ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Website <span class="pl-add_tag">Add-on</span></b><p>We build and host your site, with your calculators and Lisa built in.</p></div><div class="pl-add_p">$49<small>/mo</small></div></div>
     </div>
-    <div class="card pl-trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>14 days free</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>No contracts, cancel anytime</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Extra call minutes $0.25 each</span></div>
+    <div class="card pl-trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>14 days free</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>No contracts, cancel anytime</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>No extra charge if call minutes run out</span></div>
     <div class="card pl-walk" id="walkthrough">
       <div class="pl-walk_t"><b>Want to see it first?</b><p>Get a free 20-minute walkthrough of BuilderPro. Leave your number and we'll text you to set up a time that works.</p></div>
       <form class="pl-walk_f" id="walkForm" onsubmit="return bpWalk(event)" novalidate>
@@ -2518,7 +2519,7 @@ function sendAtlas(){var i=document.getElementById('atlasInput'),t=i.value.trim(
 /* ===== Lisa inline "build your AI" wizard + chat ===== */
 var aiState={trade:'',biz:'',tone:'Friendly',step:1};
 /* Set this to your GHL AI voice line to enable the "Call "+BP_AI_NAME+"" test-call button, e.g. '+18185551234' */
-var BP_ATLAS_PHONE='';  /* Lisa's demo line, +13503331230: blank while HighLevel is paused, so no "Call Lisa" buttons show. Put the number back when it answers again. */
+var BP_ATLAS_PHONE='';  /* Lisa's demo line, +13503331230: blank while the old CRM is paused, so no "Call Lisa" buttons show. Put the number back when it answers again. */
 var BP_AI_DEFAULT='Lisa';   /* the AI receptionist's name unless the client renames it in Settings */
 Object.defineProperty(window,'BP_AI_NAME',{configurable:true,get:function(){ try{ var st=JSON.parse(localStorage.getItem('bpSettings')||'{}'); var n=(st.ai&&st.ai.name)||''; return n?String(n).slice(0,24):BP_AI_DEFAULT; }catch(e){ return BP_AI_DEFAULT; } }});
 /* The trades BuilderPro supports — the same ten the calculator has models
@@ -2808,9 +2809,9 @@ function ccSubmit(e){
 }
 </style>
 </body>
-<script src="site/vendor/gsap.min.js?v=20261225-20261225i"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261225i"></script>
-<script src="site/vendor/SplitText.min.js?v=20261225-20261225i"></script>
-<script src="site/site.js?v=20261225-20261225i"></script>
-<script src="site/present.js?v=20261225-20261225i"></script>
+<script src="site/vendor/gsap.min.js?v=20261225-20261225j"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261225j"></script>
+<script src="site/vendor/SplitText.min.js?v=20261225-20261225j"></script>
+<script src="site/site.js?v=20261225-20261225j"></script>
+<script src="site/present.js?v=20261225-20261225j"></script>
 </html>
