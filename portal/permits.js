@@ -130,9 +130,8 @@
   }
   window.bpPermitGoLicenses = function () {
     if (window.bpCloseModal) bpCloseModal();
-    try { window._bpSetSec = 'business'; } catch (e) {}
-    if (window.bpNav) bpNav('settings');
-    setTimeout(function () { if (window.bpSetTab) bpSetTab('licenses'); var c = document.getElementById('lic-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120);
+    if (window.bpSetOpen) bpSetOpen('licenses');
+    setTimeout(function () { var c = document.getElementById('lic-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120);
   };
 
   /* ------------------------------------------------------------- the pane --- */

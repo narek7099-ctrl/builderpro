@@ -741,3 +741,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-25 My projects and Account always in the search (homeowner portal), step-by-step Find a Pro profile and projects (20261224m): restore to 523f78e
 - 2026-12-25 project page in the search's frame, AI Team table removed (20261225a): restore to 35123c0
 - 2026-12-25 colourful section pictures on the project page (20261225b): restore to cb452a5
+- 2026-12-25 Settings rebuilt: two panes, save bar, more options, settings for crew and subs (20261225c): restore to 46550f3

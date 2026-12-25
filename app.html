@@ -141,9 +141,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261225-20261225b">
-<link rel="stylesheet" href="site/present.css?v=20261225-20261225b">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261225b"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261225-20261225c">
+<link rel="stylesheet" href="site/present.css?v=20261225-20261225c">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261225-20261225c"}}</script>
 
 
 <style id="bpi-icons">
@@ -2840,7 +2840,7 @@ function bpUpgradeCard(v){
     +'<h2 style="margin:0 0 8px;font-size:22px;color:#1F2125">'+(BP_WHY[v]||'This page')+(addon?' is an add-on':' is on '+P.name)+'</h2>'
     +'<p style="color:#5b6b7f;margin:0 0 20px;line-height:1.5">It is not part of your '+bpEsc(cur)+' plan. '+(addon?addon.about+' $'+addon.price+' a month.':BP_GIVES[tp]+' $'+P.price+' a month.')+'</p>'
     +btn
-    +'<div style="margin-top:12px"><a href="#" onclick="bpNav(\'settings\');setTimeout(function(){bpSetTab(\'plan\')},300);return false" style="color:#096D4F;font-size:14px">Compare plans</a></div></div>';
+    +'<div style="margin-top:12px"><a href="#" onclick="bpSetOpen(\'plan\');return false" style="color:#096D4F;font-size:14px">Compare plans</a></div></div>';
 }
 /* the Free plan's limits: 30 contacts, 3 active jobs at a time (the server checks them too) */
 var BP_FREE={contacts:30,jobs:3,photos:50};
@@ -2979,7 +2979,7 @@ function bpEnterPortal2(email){
   bpBuildMobbar();
   if(window.bpShell)bpShell.enter(email);
   var landed=(function(){try{if(/[?&]aiteam=/.test(location.search)){history.replaceState(null,'',location.pathname+location.hash);return 'aiteam';}var c=new URLSearchParams(location.search).get('connected');if(c){history.replaceState(null,'',location.pathname+location.hash);return c==='social'?'social':'marketing';}if(/[?&]mail=/.test(location.search))return 'leadsources';}catch(e){}return null;})();
-  bpNav(landed||(window.bpTeamHome?bpTeamHome():'dashboard'));
+  bpNav(landed||(window.bpStartView?bpStartView():window.bpTeamHome?bpTeamHome():'dashboard'));   /* the page picked in Settings > Appearance */
   if(window._bpCurView==='closedeals')window._bpCurView='dashboard';
   requestAnimationFrame(function(){ requestAnimationFrame(bpIntroDone); });
   /* business settings (company, crews, business number) follow the account, not the device */
@@ -6823,7 +6823,7 @@ function bpTextsPendingBanner(){
   return '<div class="bpx-a2p"><span class=ms>'+(sent?'hourglass_top':'info')+'</span><div><b>'+(sent?'Pending A2P authorization':'Connect your business number to start texting')+'</b>'
     +'<span>'+(sent?'Texting turns on once the carriers approve your registration, usually 1 to 2 weeks. Nothing to do on your side.'
       :'Bring in the number your customers already text, and every text lands here.')+'</span></div>'
-    +(sent?'':'<button class="bpx-rowbtn" onclick="bpNav(\'settings\');setTimeout(function(){bpSetTab(\'phone\')},300)">Set it up</button>')+'</div>';
+    +(sent?'':'<button class="bpx-rowbtn" onclick="bpSetOpen(\'phone\')">Set it up</button>')+'</div>';
 }
 function bpRenderInbox(){
   var isMail=_bpMsgView==='email';
@@ -13626,6 +13626,8 @@ var BPDAYS=[['mon','Monday'],['tue','Tuesday'],['wed','Wednesday'],['thu','Thurs
 var BPLOGO='';
 function bpHrsDefault(){var h={};BPDAYS.forEach(function(d){var wk=d[0]!=='sat'&&d[0]!=='sun';h[d[0]]={open:wk,from:'08:00',to:'17:00'};});return h;}
 function bpSettings(){
+  /* employees and subs have their own, smaller Settings (portal/setmore.js) */
+  if(window.bpTeamIsCrew&&bpTeamIsCrew()&&window.bpMySettings) return bpMySettings();
   /* Settings, third layout. A section rail on the left, one column of
      label-left form rows on the right, the way settings read in tools people
      trust with money. Every field id, handler and save path is unchanged from
@@ -13661,6 +13663,7 @@ function bpSettings(){
     ['calcs','Calculators','calculate','Instant-quote calculators for your website.','calculator'],
     ['autos','Automations','bolt','Texts and follow-ups that run on their own.','automations'],
     /* (owner, 2026-12-09: "for finances make tax years, card payments and quickbooks in settings") */
+    ['estdef','Estimates & invoices','request_quote','Your mark-ups, tax, deposit and due dates.'],
     ['cardpay','Payments & payouts','account_balance','Connect your bank and get paid by card or bank transfer.','payouts'],
     ['qbooks','QuickBooks','sync_alt','Send your invoices, payments and hours to QuickBooks.','quickbooks'],
     ['taxyears','Tax years','inventory_2','Finished years, ready for taxes.','finarchive'],
@@ -13670,11 +13673,11 @@ function bpSettings(){
     ['team','Team','group','Who else can sign in, and what they can see.'],
     ['plan','Plan & billing','credit_card','Your BuilderPro membership.']].filter(function(t){ return !window.bpTeamIsOwner||bpTeamIsOwner()||(t[0]!=='team'&&t[0]!=='plan'); });
   /* the rail in groups, with a search (2026-11-27): thirteen items in one list was hard to scan */
-  var SGROUPS=[['Your business',['business','hours','phone','listing','licenses']],['Money',['cardpay','qbooks','taxyears']],[BP_AI_NAME+' & automations',['ridge','autos','calcs']],['You',['owner','signature','notify','appearance']],['Account',['team','plan']]];
-  var SKW={business:'name trade license number phone email website address service area company',hours:'hours open closed schedule missed call auto reply text after hours',
+  var SGROUPS=[['Your business',['business','hours','phone','listing','licenses']],['Money',['estdef','cardpay','qbooks','taxyears']],[BP_AI_NAME+' & automations',['ridge','autos','calcs']],['You',['owner','signature','notify','appearance']],['Account',['team','plan']]];
+  var SKW={estdef:'estimate quote invoice markup mark-up tax sales tax deposit due days terms good better best valid price',business:'name trade license number phone email website address service area company',hours:'hours open closed schedule missed call auto reply text after hours',
     phone:'business number phone number port texting text enable sms',listing:'find a pro listing services about photos yelp homeowners search',licenses:'license insurance bond policy expire permit',
     ridge:'lisa receptionist ai calls answer voice greeting knows prices faq questions',autos:'automations follow up texts reminders reviews workflows',calcs:'calculators instant quote website calculator widget',
-    owner:'account owner my name my phone my email profile sign in email change email password change password face id touch id passkey sign out log out devices delete account security',signature:'signature sign contract e-sign esign',notify:'notifications bell alerts push email sound',appearance:'theme dark mode light colors dashboard layout look',
+    owner:'account owner my name my phone my email profile sign in email change email password change password face id touch id passkey sign out log out devices delete account security',signature:'signature sign contract e-sign esign',notify:'notifications bell alerts push email sound',appearance:'theme dark mode light colors dashboard layout look text size font motion animations start page side menu corners',
     security:'password sign out log out devices delete account',cardpay:'stripe bank account payouts get paid card payments deposit balance routing',team:'team members invite crew office logins roles access',plan:'plan billing subscription cancel invoice price upgrade card payment'};
   /* (2026-12-24) each row on the list says what is inside, and where it stands when that is known */
   var stat=function(id){
@@ -13698,8 +13701,6 @@ function bpSettings(){
     /* Free: the business number and Lisa cost per use, so these sections offer Solo instead */
     var lockV=({phone:'messaging',ridge:'lisa'})[id]; if(lockV&&bpLocked(lockV)) body=bpUpgradeCard(lockV);
     return '<section id="set-sec-'+id+'" class="st-sec"'+(_bpSetSec===id?'':' style="display:none"')+'><div class="st-head"><h2>'+t[1]+'</h2><p>'+t[3]+'</p></div>'+body+'</section>';};
-  var themeSeg='<div class="bpx-jobtabs" id="bpx-theme-seg">'+[['light','Light','light_mode'],['dark','Dark','dark_mode'],['system','System','contrast']].map(function(o2){
-      return '<button class="bpx-jt'+((localStorage.getItem('bpxTheme')||'light')===o2[0]?' on':'')+'" onclick="bpApplyTheme(\''+o2[0]+'\');bpSettings()"><span class="ms">'+o2[2]+'</span> '+o2[1]+'</button>';}).join('')+'</div>';
   var _pk=(window._bpAcct||{}).plan||'os', _ad=((window._bpAcct||{}).profile||{}).addons||{};
   var PLAN_FEATS={free:['1 login','30 contacts, 3 active jobs at a time','Calendar with Google Calendar sync','Estimates and invoices, card payments','Income and expenses','Supply order lists','Your Find a Pro listing'],
     foundation:['Everything in Free, with no limits on contacts or jobs',BP_AI_NAME+' answers calls and texts, 100 minutes','Business number and texting','Automations and review requests','1 login'],
@@ -13743,9 +13744,10 @@ function bpSettings(){
       +sec('licenses','<div id="lic-host"></div>')
       +sec('hours',
         grp('Opening hours')
-        +'<div class="st-row"><div class="st-lab"><label>Days and times</label><div class="st-hint">Sets your booking windows, and tells '+BP_AI_NAME+' when you\'re closed.</div>'
-          +'<button class="bpx-rowbtn" style="margin-top:12px" onclick="bpHrsCopy()">Copy Monday to weekdays</button></div>'
-          +'<div class="st-ctl"><div class="st-hrs">'+hrsRows+'</div></div></div>'
+        +'<div class="st-row st-hr"><div class="st-hrt"><p class="st-hint">Sets your booking windows, and tells '+BP_AI_NAME+' when you\'re closed.</p>'
+          +'<div class="st-chips" role="group" aria-label="Fill in the hours">'+[['wk','Mon to Fri, 8 to 5'],['six','Mon to Sat, 7 to 6'],['all','Every day, 8 to 6']].map(function(x){return '<button type="button" class="st-chip" onclick="bpHrsPreset(\''+x[0]+'\')">'+x[1]+'</button>';}).join('')
+          +'<button type="button" class="st-chip" onclick="bpHrsCopy()">Copy Monday to weekdays</button></div></div>'
+          +'<div class="st-hrs">'+hrsRows+'</div></div>'
         +grp('Missed-call auto-reply')
         +row('Text sent on a missed call or after hours','Goes out within seconds. Leave blank to use BuilderPro\'s default recovery text.',
           '<textarea id="set-autoreply" placeholder="Thanks for reaching '+(c.name?bpEsc(c.name):'us')+'. Sorry we missed you. What can we help with?">'+bpEsc(s.autoReply||'')+'</textarea>','set-autoreply'))
@@ -13782,22 +13784,8 @@ function bpSettings(){
       +sec('signature','<div id="bpx-us-host"></div>')
       +sec('security','')   /* moved into Your account (2026-12-06) */
       +sec('notify','<div id="bpx-nt-host"></div>')
-      +sec('appearance',
-        row('Theme','Light and dark are both designed, not one dimmed. System follows your device.',themeSeg)
-        /* 2026-11-29: one font on computer and phone, and a smaller text size by default (portal/type.css) */
-        +row('Text size','Compact fits more on the screen. Larger is the old size.',(function(){ var cur='compact'; try{cur=localStorage.getItem('bpTextSize')==='large'?'large':'compact';}catch(e){}
-            return '<div class="bpx-jobtabs" id="bpx-text-seg">'+[['compact','Compact'],['large','Larger']].map(function(o2){
-              return '<button type="button" class="bpx-jt'+(cur===o2[0]?' on':'')+'" onclick="bpTypeSet(\'size\',\''+o2[0]+'\',this)">'+o2[1]+'</button>'; }).join('')+'</div>'; })())
-        +row('Corners on the computer','Rounded is the app look. The phone app is always rounded.',(function(){ var cur='round'; try{cur=localStorage.getItem('bpCornersPc')==='sharp'?'sharp':'round';}catch(e){}
-            return '<div class="bpx-jobtabs" id="bpx-corner-seg">'+[['sharp','Sharp'],['round','Rounded']].map(function(o2){
-              return '<button type="button" class="bpx-jt'+(cur===o2[0]?' on':'')+'" onclick="bpTypeSet(\'corners\',\''+o2[0]+'\',this)">'+o2[1]+'</button>'; }).join('')+'</div>'; })())
-        +row('Font','Inter Tight is BuilderPro\'s font. Phone font is San Francisco on an iPhone.',(function(){ var cur='geist'; try{cur=localStorage.getItem('bpFont')||'geist';}catch(e){}
-            return '<div class="bpx-jobtabs" id="bpx-font-seg">'+[['geist','Inter Tight'],['inter','Inter'],['system','Phone font']].map(function(o2){
-              return '<button type="button" class="bpx-jt'+(cur===o2[0]?' on':'')+'" style="font-family:'+(o2[0]==='geist'?'Inter Tight':o2[0]==='inter'?'Inter':'-apple-system,system-ui')+',sans-serif" onclick="bpTypeSet(\'font\',\''+o2[0]+'\',this)">'+o2[1]+'</button>'; }).join('')+'</div>'; })())
-        +row('Dashboard layout','Overview opens on the charts. Command center keeps your numbers and to-dos in a column on the right. Projects first leads with your jobs.',
-          (function(){ var cur='overview'; try{cur=localStorage.getItem('bpDashLayout')||'overview';}catch(e){}
-            return '<div class="bpx-jobtabs" id="bpx-dash-seg">'+[['overview','Overview'],['command','Command center'],['projects','Projects first']].map(function(o2){
-              return '<button type="button" class="bpx-jt'+(cur===o2[0]?' on':'')+'" onclick="try{localStorage.setItem(\'bpDashLayout\',\''+o2[0]+'\')}catch(e){};var p=this.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle(\'on\',p[i]===this)">'+o2[1]+'</button>'; }).join('')+'</div>'; })()))
+      +sec('appearance',window.bpAppearanceHtml?bpAppearanceHtml():'')   /* portal/setmore.js */
+      +sec('estdef',window.bpEstDefHtml?bpEstDefHtml():'')
       +(SECS.some(function(t){return t[0]==='team';})?sec('team',window.bpTeamPanel?bpTeamPanel():''):'')
       +(SECS.some(function(t){return t[0]==='plan';})?sec('plan',
         '<div class="st-plan">'
@@ -13813,7 +13801,8 @@ function bpSettings(){
             ?'<div class="st-plan-card"><div class="st-plan-ic warn"><span class=ms>event_busy</span></div><b>Your plan is set to end</b><p>'+bpEsc(bpPlanInfo().note)+' Changed your mind? Keep it and nothing changes.</p><button class="bpx-rowbtn" style="margin:0" onclick="bpCancelUndo()">Keep my plan</button></div>'
             :'<div class="st-plan-card"><div class="st-plan-ic warn"><span class=ms>logout</span></div><b>Cancel</b><p>Ends the membership at the end of the current period. On a free trial you\'re never charged. Your data stays for 30 days.</p><button class="bpx-rowbtn st-danger" style="margin:0" onclick="bpCancelOpen()">Cancel my plan</button></div>')
         +'</div>'):'')
-      +'<div class="bpx-set-foot st-foot" id="bpx-setfoot"'+((_bpSetSec==='plan'||_bpSetSec==='team'||_bpSetSec==='security'||_bpSetSec==='ridge'||_bpSetSec==='brain'||_bpSetSec==='appearance'||_bpSetSec==='phone'||_bpSetSec==='signature'||_bpSetSec==='notify'||_bpSetSec==='licenses'||_bpSetSec==='listing')?' hidden style="display:none"':'')+'><span class="bpx-mmsg" id="bpx-setmsg"></span><button class="bpx-btn" onclick="bpSettingsSave()">Save changes</button></div>'
+      /* shows only while something is changed (portal/stpage.js) */
+      +'<div class="bpx-set-foot st-foot" id="bpx-setfoot" hidden><span class="st-foot-t"><b>Unsaved changes</b><span class="bpx-mmsg" id="bpx-setmsg"></span></span><button type="button" class="bpx-btn ghost" onclick="bpSetDiscard()">Discard</button><button type="button" class="bpx-btn" onclick="bpSettingsSave()">Save changes</button></div>'
       +'</div>'
     +'</div>';
   /* the trade box suggests every trade with a calculator (Concrete & Paving, Flooring, ...) */
@@ -13827,6 +13816,7 @@ function bpSettings(){
   if(_bpSetSec==='brain'&&window.bpBrainRender) bpBrainRender();
   if(_bpSetSec==='signature') bpUsSettings();
   if(_bpSetSec==='notify'&&window.bpNotifySettings) bpNotifySettings();
+  if(window.bpSetPage) bpSetPage();   /* list or page, and the save bar, before the first paint (portal/stpage.js) */
 }
 var _bpSetSec='business';
 /* Search settings (2026-11-27): matches the page names and everyday words ("logo", "password", "missed call") */
@@ -13844,15 +13834,17 @@ window.bpAiView=function(){ _bpSetSec='ridge'; bpSettings(); };
 window.bpSetTab=function(t){
   if(t==='security') t='owner';   /* Security is part of Your account now */
   var toBrain=t==='brain'; if(toBrain) t='ridge';   /* "What Lisa knows" is part of Lisa's page */
-  _bpSetSec=t;
-  ['business','listing','licenses','hours','owner','phone','ridge','brain','signature','notify','appearance','team','plan','security'].forEach(function(k){ var el=q('set-sec-'+k); if(el)el.style.display=(k===t?'':'none'); });
+  if(!q('set-sec-'+t)) return;
+  var was=_bpSetSec; _bpSetSec=t;
+  document.querySelectorAll('#bpxViewArea .st-sec').forEach(function(el){ el.style.display=(el.id==='set-sec-'+t?'':'none'); });
   document.querySelectorAll('[data-set-tab]').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-set-tab')===t); });
-  var foot=q('bpx-setfoot'); if(foot){var hide=(t==='plan'||t==='team'||t==='ridge'||t==='brain'||t==='appearance'||t==='phone'||t==='signature'||t==='notify'||t==='licenses'||t==='listing');foot.hidden=hide;foot.style.display=hide?'none':'';}   /* those tabs save themselves */
+  /* the save bar: portal/stpage.js */
   if(t==='ridge'){ var h=q('bpx-rg-host'); if(h&&!h.firstChild)bpAtlasView('bpx-rg-host'); if(window.bpBrainRender) bpBrainRender(); if(toBrain) setTimeout(function(){ bpSetSub('brain'); },60); }
   if(t==='phone') bpPhoneRender();
   if(t==='brain'&&window.bpBrainRender) bpBrainRender();
   if(t==='signature') bpUsSettings();
   if(t==='notify'&&window.bpNotifySettings) bpNotifySettings();
+  if(window.bpSetShown) bpSetShown(t,was);
 };
 /* ===== Business number =====================================================
    Customers text the number they already know, not the BuilderPro one. This
@@ -13984,7 +13976,7 @@ window.bpPhoneSend=async function(){
   bpPhoneSave({number:num.trim(),legal:legal,status:(ph.status==='calls'||ph.status==='live')?ph.status:'requested',requestedAt:new Date().toISOString()});   /* an update never turns a connected number back to pending */
   bpPhoneRender(); var m2=q('ph-msg'); if(m2){ m2.style.color='#087F61'; m2.textContent='Sent. Watch your email for the forms.'; }
 };
-window.bpHrsCopy=function(){
+window.bpHrsCopy=function(){ setTimeout(function(){ if(window.bpSetCheck) bpSetCheck(); },0);
   var from=(q('hrs-mon-from')||{}).value||'08:00', to=(q('hrs-mon-to')||{}).value||'17:00';
   var open=(q('hrs-mon-o')||{}).checked;
   ['tue','wed','thu','fri'].forEach(function(d){
@@ -15884,15 +15876,18 @@ window.BP_TABLET_APP=false;
 window.bpAppLayout=function(){return !!window.bpIsTablet||!!(window.matchMedia&&matchMedia('(max-width: 760px)').matches);};
 window.bpCornersPaint=function(){var d=document.documentElement,r=true;try{r=localStorage.getItem('bpCornersPc')!=='sharp';}catch(e){}   /* 2026-12-05: the computer is rounded too (the app look); Appearance can still pick Sharp */if(r||bpAppLayout())d.setAttribute('data-bpcorner','round');else d.removeAttribute('data-bpcorner');};})();
 (function(){try{var d=document.documentElement,z=localStorage.getItem('bpTextSize'),f=localStorage.getItem('bpFont');if(z==='large')d.setAttribute('data-bptext','large');if(f==='inter'||f==='system')d.setAttribute('data-bpfont',f);}catch(e){}bpCornersPaint();})();
+/* Settings > Appearance > Motion: Less. Works at once, both ways: styles by the attribute, scripted moves by a 1 ms play */
+window.bpMotionPaint=function(){var l=false;try{l=localStorage.getItem('bpMotion')==='less';}catch(e){}window.bpCalm=l;if(l)document.documentElement.setAttribute('data-bpmotion','less');else document.documentElement.removeAttribute('data-bpmotion');};bpMotionPaint();
+(function(){var P=window.Element&&Element.prototype,o=P&&P.animate;if(!o)return;P.animate=function(k,t){if(window.bpCalm&&!(t&&t.iterations===Infinity))t=Object.assign({},typeof t==='object'?t:{},{duration:1,delay:0});return o.call(this,k,t);};})();
 window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corners')try{localStorage.setItem(k==='size'?'bpTextSize':'bpFont',v);}catch(e){}
   if(k==='corners'){try{localStorage.setItem('bpCornersPc',v);}catch(e){}bpCornersPaint();}
   else if(k==='size'){if(v==='large')d.setAttribute('data-bptext','large');else d.removeAttribute('data-bptext');}
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=b285ccaccc" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=65430c2e10" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
-<script src="portal/team.js?v=20261202p1"></script>
+<script src="portal/team.js?v=20261225c"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
 <script src="portal/crew.js?v=20261224k"></script>
 <script src="portal/charts.js?v=20261224k"></script>
@@ -15908,12 +15903,12 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/supply-dir.js?v=20261024q36"></script>
 <script src="portal/matlists.js?v=20261224k"></script>
 <script src="portal/moneyok.js?v=20261224k"></script>
-<script src="portal/quote.js?v=20261224k"></script>
+<script src="portal/quote.js?v=20261225c"></script>
 <script src="portal/prices.js?v=20261224k"></script>
 <script src="portal/dash.js?v=20261224k"></script>
 <script src="portal/archive.js?v=20261001b"></script>
 <script src="portal/pfiles.js?v=20261116a"></script>
-<script src="portal/permits.js?v=20261127st"></script>
+<script src="portal/permits.js?v=20261225c"></script>
 <script src="portal/permit-kit.js?v=20261208c1"></script>
 <script src="portal/projsheet.js?v=20261206c1"></script>
 <script src="portal/contact.js?v=20261124zc1"></script>
@@ -15956,23 +15951,24 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261224k"></script>
 <script src="portal/website.js?v=20261224k"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261225-20261225b"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261225b"></script>
-<script src="site/vendor/SplitText.min.js?v=20261225-20261225b"></script>
-<script src="site/site.js?v=20261225-20261225b"></script>
-<script src="site/present.js?v=20261225-20261225b"></script>
+<script src="site/vendor/gsap.min.js?v=20261225-20261225c"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261225-20261225c"></script>
+<script src="site/vendor/SplitText.min.js?v=20261225-20261225c"></script>
+<script src="site/site.js?v=20261225-20261225c"></script>
+<script src="site/present.js?v=20261225-20261225c"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261224k"></script>
 <script src="portal/slidetabs.js?v=20261209a2"></script>
-<script src="portal/unify.js?v=20261224k"></script>
+<script src="portal/unify.js?v=20261225c"></script>
 <script src="portal/payouts.js?v=20261224k"></script>
 <script src="portal/portfolio.js?v=20261224m"></script>
 <script src="portal/prolist.js?v=20261224m"></script>
 <script src="portal/motion.js?v=20261224k"></script>
-<script src="portal/shell.js?v=20261224k"></script>
-<script src="portal/mobile.js?v=20261224d"></script>
-<script src="portal/stpage.js?v=20261208s1"></script>
+<script src="portal/shell.js?v=20261225c"></script>
+<script src="portal/mobile.js?v=20261225c"></script>
+<script src="portal/stpage.js?v=20261225c"></script>
+<script src="portal/setmore.js?v=20261225c"></script>
 <script src="portal/share.js?v=20261208c1"></script>
 <script src="portal/lstprev.js?v=20261224m"></script>
 <script src="portal/guide.js?v=20261210d1"></script>
@@ -15980,11 +15976,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/appnav.js?v=20261209s1"></script>
 <script src="portal/weather.js?v=20261207w6"></script>
 <script src="portal/homemap.js?v=20261224d"></script>
-<script src="portal/faceid.js?v=20261208c1"></script>
+<script src="portal/faceid.js?v=20261225c"></script>
 <script src="portal/account.js?v=20261208c1"></script>
 <script src="portal/calday.js?v=20261205al2"></script>
 <script src="portal/filming.js?v=20261201t1"></script>
-<script src="portal/notify.js?v=20261204w1"></script>
+<script src="portal/notify.js?v=20261225c"></script>
 <script src="portal/contacts-import.js?v=20261208c1"></script>
 <script src="portal/pipeline.js?v=20261028a"></script>
 <script src="portal/tour.js?v=20261109b"></script>

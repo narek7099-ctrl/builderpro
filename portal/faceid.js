@@ -149,10 +149,11 @@
     var slot = $('bpFidSlot'); if (!slot || slot.querySelector('#bpFidRow')) return;   /* Settings > Your account */
     var row = document.createElement('div'); row.className = 'st-row'; row.id = 'bpFidRow';
     row.innerHTML = '<div class="st-row-t"><b>Sign in with ' + esc(F.name) + '</b><p id="bpFidSub">Checking…</p></div><div class="st-row-c" id="bpFidCtl"></div>';
-    slot.appendChild(row);
+    row.hidden = true; row.style.display = 'none'; slot.appendChild(row);   /* no "coming soon" row: it shows once it can be used */
     F.enabled().then(function (on) {
       var sub = $('bpFidSub'), ctl = $('bpFidCtl'); if (!sub || !ctl) return;
-      if (!on) { sub.textContent = 'Coming soon: sign in with ' + F.name + ' instead of your password.'; return; }
+      if (!on) return;
+      row.hidden = false; row.style.display = '';
       if (!ready()) { sub.textContent = 'This browser can’t use ' + F.name + '. Try Safari on iPhone or Chrome.'; return; }
       sub.textContent = 'Skip the password: sign in with ' + F.name + ' on this device. Your email and password still work.';
       var list = document.createElement('div'); list.className = 'fid-list';
