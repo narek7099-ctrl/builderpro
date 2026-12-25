@@ -106,7 +106,7 @@
 @uf .nt-grp { border: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important }
 @uf .nt-grp > legend { display: block; width: 100% }
 @uf #bpxVtitle { line-height: 1.3 !important; padding-bottom: 2px }
-@uf:has(.st-body .st-back) .bp-ltitle { display: none !important }
+@uf[data-h~="stback"][data-h~="stback"][data-h~="stback"] .bp-ltitle { display: none !important }
 @uf.bpx-dark :is(.bpx-btn, .bpx-addbtn, .bp-cta, .cl-open):not(.ghost):not(.sec):not(.danger):not(:disabled) { background: #16C79A !important; border-color: #16C79A !important; color: #1F2125 !important }
 @uf.bpx-dark :is(.bpx-btn, .bpx-addbtn, .bp-cta, .cl-open):not(.ghost):not(.sec):not(.danger):not(:disabled) :is(.ms, span) { color: inherit !important }
 @uf .bpx-reply button:not(.bpx-clockbtn):not(.bpx-rowbtn):not(.ghost) { background: #16C79A !important; color: #1F2125 !important; font-weight: 600 !important }

@@ -154,8 +154,8 @@
 #bpx#bpx.bp-m .sb-top{flex-direction:column;align-items:stretch;gap:10px}
 #bpx#bpx#bpx#bpx#bpx.bp-m table.bp-mcards td{height:auto !important;min-height:0 !important;line-height:1.35 !important;padding:0 !important;vertical-align:middle}
 #bpx#bpx#bpx#bpx#bpx.bp-m table.bp-mcards td.bp-mdash{display:none}
-#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea:has(.bpx-csearch) .hl-tbar{display:none !important}
-#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea:has(.bpx-csearch) table.bp-mcards tr:has(.hl-tbar){display:none !important}
+#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea[data-h~="search"] .hl-tbar{display:none !important}
+#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea[data-h~="search"] table.bp-mcards tr:has(.hl-tbar){display:none !important}
 #bpx#bpx#bpx#bpx#bpx.bp-m .bpx-searchwrap .bpx-csearch{padding:0 12px 0 40px !important}
 /* labeled cards: one tidy value block per row, right side, wrapping inside itself */
 #bpx#bpx#bpx#bpx#bpx.bp-m table.bp-mcards td>.bp-mv{display:block;min-width:0;flex:1 1 auto;text-align:right;line-height:1.35}
@@ -183,8 +183,8 @@
 #bpx#bpx#bpx#bpx.bp-m .cal-left>.cal-view{flex:0 0 auto !important}
 #bpx#bpx#bpx#bpx.bp-m .cal-left>.cal-tabs{flex:1 1 100% !important}
 /* ---- app feel: one scroller, no page behind it moving, no tap zoom ---- */
-html:has(#bpx.open){overflow:hidden !important;height:100% !important;overscroll-behavior:none !important}
-body:has(> #bpx.open){position:fixed !important;inset:0 !important;width:100% !important;overflow:hidden !important;overscroll-behavior:none !important}
+html[data-h~="open"]:not(#x-x){overflow:hidden !important;height:100% !important;overscroll-behavior:none !important}
+body[data-h~="open"]:not(#x-x){position:fixed !important;inset:0 !important;width:100% !important;overflow:hidden !important;overscroll-behavior:none !important}
 #bpx.open{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #bpx.open .bpx-main{overscroll-behavior:contain !important;-webkit-overflow-scrolling:touch}
 html.bp-applock body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -217,7 +217,7 @@ html.bp-applock body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   #bpx#bpx#bpx .bpx-panel{padding:16px}
 }
 /* toasts float above the bottom tabs, never over them */
-#bpx.bp-m ~ #hlToasts,body:has(#bpx.bp-m.open) #hlToasts,#bpx.bp-m #hlToasts{bottom:calc(84px + env(safe-area-inset-bottom)) !important;left:12px !important;right:12px !important}
+#bpx.bp-m ~ #hlToasts,body[data-h~="phone"][data-h~="phone"]:not(#x-x) #hlToasts,#bpx.bp-m #hlToasts{bottom:calc(84px + env(safe-area-inset-bottom)) !important;left:12px !important;right:12px !important}
 /* calendar day header: "Nothing booked" on one line, the capacity note under it */
 @media (max-width:759px){#bpx#bpx#bpx .cd-cap-t{display:block;text-align:right}#bpx#bpx#bpx .cd-cap-t b{display:block;white-space:nowrap;font-size:14px}#bpx#bpx#bpx .cd-cap-t span{display:block;font-size:12px}}
 
@@ -438,7 +438,7 @@ html.bp-applock body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* job cards: tap the card to open it; finishing a job happens inside it */
 #bpx#bpx#bpx#bpx.bp-m #bpxViewArea .bpx-donebtn{display:none !important}
 #bpx#bpx#bpx#bpx.bp-m #bpxViewArea .ml-sec:has(+ .ml-sec){display:none !important}
-#bpx#bpx#bpx#bpx.bp-m #bpxViewArea:has(.pjk-bar) .pjl-a .pjl-b{display:none !important}
+#bpx#bpx#bpx#bpx.bp-m #bpxViewArea[data-h~="pjk"] .pjl-a .pjl-b{display:none !important}
 @media (min-width:761px){#bpx#bpx#bpx#bpx.bp-m .pjs-hero .pjs-act{background:var(--nv-2) !important;border:0 !important;color:#fff !important;border-radius:16px !important;min-height:58px !important;box-shadow:none !important}}
 @media (min-width:761px){#bpx#bpx#bpx#bpx.bp-m .pjs-hero .pjs-act *{color:#fff !important}}
 @media (min-width:761px){#bpx#bpx#bpx#bpx.bp-m .pjs-hero .pjs-act.primary{background:var(--bl) !important}}
@@ -462,7 +462,7 @@ html.bp-applock body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #bpx .mj-bar i{display:block;height:100%;border-radius:4px;background:#0A6F51}
 #bpx .mj-ft{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mu)}
 #bpx .mj-ft b{color:var(--ink);font-weight:600}
-#bpx#bpx#bpx#bpx.bp-m #bpxViewArea:has(.pjk-bar) .ml-sec{display:none !important}
+#bpx#bpx#bpx#bpx.bp-m #bpxViewArea[data-h~="pjk"] .ml-sec{display:none !important}
 #bpx#bpx#bpx#bpx.bp-m .pjk-chip{min-height:44px}
 
 @media (min-width:761px){#bpx#bpx#bpx#bpx.bp-m .pjs-hero .pjs-job{color:var(--nv-mu) !important}}

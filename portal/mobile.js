@@ -804,7 +804,7 @@
   }
   function watch() {
     var a = $('bpxViewArea'); if (!a || a._bpmw || !window.MutationObserver) return;
-    a._bpmw = 1; new MutationObserver(function () { if (M.on()) tidy(); }).observe(a, { childList: true, subtree: true });
+    a._bpmw = 1; new MutationObserver(function () { setBack(); if (M.on()) tidy(); }).observe(a, { childList: true, subtree: true });
   }
 
   /* 2026-11-23: a new screen slides in a little, like an app (not when the same page redraws) */

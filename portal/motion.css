@@ -90,7 +90,7 @@
 @media (any-hover:hover){
   #bpx#bpx#bpx#bpx#bpx #bpxViewArea :is(.bpx-panel,.bpx-stat,.bpx-mk-card,.rp-plat,.ls-pv,.pj-card,.cd-it,.conn-chip,.pjk-stat,.st-plan,.sp-pk-box){
     transition:translate .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1),border-color .3s !important}
-  #bpx#bpx#bpx#bpx#bpx #bpxViewArea :is(.bpx-panel,.bpx-stat,.bpx-mk-card,.rp-plat,.ls-pv,.pj-card,.conn-chip,.pjk-stat,.st-plan,.sp-pk-box):not(.cal-panel):not(.tc):not(:has(input:focus,textarea:focus,select:focus)):hover{
+  #bpx#bpx#bpx#bpx#bpx #bpxViewArea :is(.bpx-panel,.bpx-stat,.bpx-mk-card,.rp-plat,.ls-pv,.pj-card,.conn-chip,.pjk-stat,.st-plan,.sp-pk-box):not(.cal-panel):not(.tc):not(.h-type):not(x-a x-b):hover{
     translate:0 -5px;box-shadow:0 2px 4px rgba(29,31,35,.05),0 22px 40px -22px rgba(29,31,35,.38) !important;border-color:#D9DFE7 !important}
   #bpx#bpx#bpx#bpx#bpx #bpxViewArea .cd-it:hover{translate:0 -2px}
   /* the cursor spotlight on every card */

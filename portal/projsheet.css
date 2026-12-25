@@ -239,9 +239,9 @@
 @media (min-width:761px){#bpx#bpx.bpx-dark .pjs-pill.live,#bpx#bpx.bpx-dark .pjs-n,#bpx#bpx.bpx-dark .pjs-av,#bpx#bpx.bpx-dark .pjs-empty > .ms{background:#34383e;color:#98DDC8}}
 @media (min-width:761px){#bpx#bpx.bpx-dark .pjs-ring .tr{stroke:#34383e}}
 
-body:has(.bpe) .oaw-btn{display:none !important}
+body[data-h~="bpe"] .oaw-btn{display:none !important}
 
-@media (min-width:761px){body:has(.bpx-modal.pjs) .oaw-btn{display:none !important}}
+@media (min-width:761px){body[data-h~="pjs"][data-h~="pjs"] .oaw-btn{display:none !important}}
 
 /* ---------- Crew tab: crews above people (index.html bpProjCrewsSec) ---------- */
 #bpx .pjcw-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);opacity:.75;margin:4px 0 8px}

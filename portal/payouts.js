@@ -33,10 +33,10 @@
     return '<div class="po-opts">'
       + opt('account_balance', 'Connect your bank', 'New to this? Add your business details and the bank account you want paid into. About two minutes.', 'Connect bank', 1)
       + opt('link', 'Use your Stripe account', 'Already take cards with Stripe? Sign in and keep the bank and payouts you have there.', 'Connect Stripe') + '</div>'
-      + '<div class="bpx-panel"><div class="bpx-ptitle">How you get paid</div><ol class="po-steps">'
-      + '<li><b>Your customer pays the invoice</b><span>By card or straight from their bank, from the link you send.</span></li>'
-      + '<li><b>It lands in your account</b><span>Under your business name. The invoice marks itself paid.</span></li>'
-      + '<li><b>It’s sent to your bank</b><span>Cards usually arrive in about 2 business days. Bank payments take about 4 to clear.</span></li></ol></div>';
+      + '<h3 class="po-how">How you get paid</h3>' + bpSteps('payouts', [
+        { s: 'They pay', t: 'Your customer pays the invoice', b: 'By card or straight from their bank, from the link you send.' },
+        { s: 'You have it', t: 'It lands in your account', b: 'Under your business name. The invoice marks itself paid.' },
+        { s: 'In your bank', t: 'It’s sent to your bank', b: 'Cards usually arrive in about 2 business days. Bank payments take about 4 to clear.' }], { name: 'How you get paid' });
   }
   function live(a) {
     var p = P(), o = p.ov, w = !o && !p.ovErr, sk = '<i class="bpx-skel po-sk"></i>';

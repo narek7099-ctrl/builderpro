@@ -2,7 +2,7 @@
    White cards, one mint button, the same type sizes as the rest of Settings (portal/unify.css). */
 @top .lp { padding: 0 !important; margin: 0 !important; border-radius: 0 !important; background: transparent !important }
 /* wider than the other settings pages: the step and the preview sit side by side */
-@dk #bpxViewArea .st.st-dk:has(#set-sec-listing:not([style*="none"])):not(.st-menu) { max-width: 1120px !important }
+@dk #bpxViewArea .st.st-dk.st-listing:not(.st-menu) { max-width: 1120px !important }
 /* the page: one step on the left, the homeowner's view on the right */
 #bpx .pl .sr, #bpx .pf-e .sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important }
 @top #set-sec-listing.pl-in-step .st-head { display: none !important }

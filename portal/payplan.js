@@ -233,19 +233,20 @@
       return '<div class="pp-grid2">' + fld('Lender', '<select onchange="BPP.dSet(\'lender\',this.value)">' + opts.map(function (n) { return '<option' + (d.lender === n ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select>')
         + fld('Your apply link from the lender', inp('link', d.link, 'https://…'), 'Every lender gives you a link for your customers. It shows on their project page.') + '</div>'
         + '<label class="pp-chk"><input type="checkbox"' + (d.saveLender ? ' checked' : '') + ' onchange="BPP.dSet(\'saveLender\',this.checked)">Offer this lender to all my customers</label>'
-        + '<ol class="pp-how"><li>Your customer applies with the lender from their project page, or a link you text them. It is their loan; you never see their credit.</li>'
-        + '<li>You see Approved here with the amount.</li><li>You do the job. When it is done, the lender pays you, usually in 1 to 3 days, less their fee.</li>'
-        + '<li>Mark it Funded with what landed in your bank. The fee is booked as a cost on the job.</li></ol>';
+        + '<h4 class="pp-howt">How it works</h4>' + bpSteps('pp-fin', [{ s: 'Apply', t: 'Your customer applies', b: 'They apply with the lender from their project page, or a link you text them. It is their loan; you never see their credit.' },
+          { s: 'Approved', t: 'They get approved', b: 'You see Approved here with the amount.' },
+          { s: 'Do the job', t: 'You do the job', b: 'When it is done, the lender pays you, usually in 1 to 3 days, less their fee.' },
+          { s: 'Funded', t: 'Mark it Funded', b: 'Enter what landed in your bank. The fee is booked as a cost on the job.' }], { plain: 1, name: 'How it works' });
     }
     return '<div class="pp-grid2">' + fld('Insurance company', inp('carrier', d.carrier, 'e.g. State Farm')) + fld('Claim number', inp('claim', d.claim, ''))
       + fld('Deductible', inp('deductible', d.deductible, '1000', 'money'), 'What the homeowner pays you.') + fld('First check (ACV)', inp('acv', d.acv, 'from the adjuster’s estimate', 'money'), 'Optional now. Add it when the estimate comes in.')
       + fld('Depreciation held back', inp('dep', d.dep, '', 'money'), 'Released when the work is finished.') + '<div></div>'
       + fld('Adjuster', inp('adjuster', d.adjuster, 'Name')) + fld('Adjuster phone', inp('adjPhone', d.adjPhone, '')) + '</div>'
       + '<label class="pp-chk"><input type="checkbox"' + (d.acvMortgage ? ' checked' : '') + ' onchange="BPP.dSet(\'acvMortgage\',this.checked)">The checks are made out to a mortgage company too</label>'
-      + '<ol class="pp-how"><li>The homeowner pays you the deductible. It shows up in Ready to invoice.</li>'
-      + '<li>The insurer sends the first check (the price less depreciation and the deductible). Mark it received when you have it.</li>'
-      + '<li>Found damage the adjuster missed? Add a supplement and track it until it is paid.</li>'
-      + '<li>When the work is done, send the insurer the completion invoice from here. They release the held-back depreciation, and you get a reminder if it is late.</li></ol>';
+      + '<h4 class="pp-howt">How it works</h4>' + bpSteps('pp-ins', [{ s: 'Deductible', t: 'The homeowner pays you the deductible', b: 'It shows up in Ready to invoice.' },
+          { s: 'First check', t: 'The insurer sends the first check', b: 'That is the price less depreciation and the deductible. Mark it received when you have it.' },
+          { s: 'Supplements', t: 'Found damage the adjuster missed?', b: 'Add a supplement and track it until it is paid.' },
+          { s: 'Finish', t: 'Finish and get the rest', b: 'When the work is done, send the insurer the completion invoice from here. They release the held-back depreciation, and you get a reminder if it is late.' }], { plain: 1, name: 'How it works' });
   }
   function drawSum() {
     var d = P.draft, el = $('pp-sum'); if (!el || !d) return;

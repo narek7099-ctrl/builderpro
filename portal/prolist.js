@@ -64,6 +64,8 @@
   function done(s, k) { return s[k] ? s[k][1] >= .999 : S.set; }
   function next(s) { var o = STEPS.filter(function (x) { return s[x[0]] && !done(s, x[0]); }); return o[0] || null; }
 
+  /* draw only what changed: a box that would come out the same is left alone (2026-12-25, it lagged with photos) */
+  function put(h, x) { if (h && (h._x !== x || !h.firstChild)) { h._x = x; h.innerHTML = x; } }
   /* ---- the page ---- */
   function fld(id, label, hint, ctl) { return '<div class="pl-f"><label for="' + id + '">' + label + '</label>' + (hint ? '<p>' + hint + '</p>' : '') + ctl + '</div>'; }
   function mir(id, to, v, ph, type, x) { return '<input id="' + id + '" data-m="' + to + '" type="' + (type || 'text') + '" value="' + esc(v || '') + '" placeholder="' + ph + '"' + (x || '') + '>'; }
@@ -95,18 +97,18 @@
 
   function bar(d) {
     var h = $('pl-bar'), n = $('pl-nav'); if (!h) return;
-    if (S.view === 'hub') { h.innerHTML = ''; n.innerHTML = ''; return; }
+    if (S.view === 'hub') { put(h, ''); put(n, ''); return; }
     var s = score(d), x = STEPS[S.i], last = S.i === STEPS.length - 1;
-    h.innerHTML = '<div class="pl-bar-t"><span><b>Step ' + (S.i + 1) + ' of ' + STEPS.length + '</b><em id="pl-saved" aria-live="polite">' + (S.msg || '') + '</em></span><button type="button" class="pl-x pl-eye" data-pl="eye"><span class="ms">visibility</span>Preview</button><button type="button" class="pl-x" data-pl="exit">' + (S.set ? 'All steps' : 'Save and exit') + '</button></div>'
-      + '<ol class="pl-seg">' + STEPS.map(function (y, i) { return '<li><button type="button" data-pl="step" data-i="' + i + '" class="' + (i === S.i ? 'on' : done(s, y[0]) ? 'ok' : '') + '"' + (i === S.i ? ' aria-current="step"' : '') + ' aria-label="Step ' + (i + 1) + ', ' + y[1] + (done(s, y[0]) && i !== S.i ? ', done' : '') + '"><i></i><span>' + y[1] + '</span></button></li>'; }).join('') + '</ol>';
-    n.innerHTML = (S.i && !S.one ? '<button type="button" class="bpx-btn ghost" data-pl="back">Back</button>' : '<span></span>')
-      + '<button type="button" class="bpx-btn" data-pl="' + (S.one ? 'one' : last ? 'finish' : 'next') + '">' + (S.one ? 'Save' : last ? 'Finish' : s[x[0]] && s[x[0]][1] === 0 && x[0] !== 'basics' ? 'Skip for now' : 'Save and continue') + '</button>';
+    put(h, '<div class="pl-bar-t"><span><b>Step ' + (S.i + 1) + ' of ' + STEPS.length + '</b><em id="pl-saved" aria-live="polite">' + (S.msg || '') + '</em></span><button type="button" class="pl-x pl-eye" data-pl="eye"><span class="ms">visibility</span>Preview</button><button type="button" class="pl-x" data-pl="exit">' + (S.set ? 'All steps' : 'Save and exit') + '</button></div>'
+      + '<ol class="pl-seg">' + STEPS.map(function (y, i) { return '<li><button type="button" data-pl="step" data-i="' + i + '" class="' + (i === S.i ? 'on' : done(s, y[0]) ? 'ok' : '') + '"' + (i === S.i ? ' aria-current="step"' : '') + ' aria-label="Step ' + (i + 1) + ', ' + y[1] + (done(s, y[0]) && i !== S.i ? ', done' : '') + '"><i></i><span>' + y[1] + '</span></button></li>'; }).join('') + '</ol>');
+    put(n, (S.i && !S.one ? '<button type="button" class="bpx-btn ghost" data-pl="back">Back</button>' : '<span></span>')
+      + '<button type="button" class="bpx-btn" data-pl="' + (S.one ? 'one' : last ? 'finish' : 'next') + '">' + (S.one ? 'Save' : last ? 'Finish' : s[x[0]] && s[x[0]][1] === 0 && x[0] !== 'basics' ? 'Skip for now' : 'Save and continue') + '</button>');
   }
   function hub(d) {
     var h = $('pl-hub'); if (!h || S.view !== 'hub') return;
     var s = score(d), p = pts(s), nx = next(s), L = srv(), n = STEPS.filter(function (x) { return s[x[0]] && done(s, x[0]); }).length, all = Object.keys(s).length;
     var st = !d.listed ? ['', 'Hidden'] : L && L.listed ? ['ok', 'Live'] : L && L.block ? ['bad', 'Not showing yet'] : null;
-    h.innerHTML = '<div class="pl-card pl-top"><div class="pl-top-h"><div><h3>Profile strength: ' + (p >= 100 ? 'complete' : p >= 75 ? 'strong' : p >= 45 ? 'good start' : 'just getting going') + '</h3><p>' + n + ' of ' + all + ' steps finished</p></div><strong>' + p + '%</strong></div>'
+    put(h, '<div class="pl-card pl-top"><div class="pl-top-h"><div><h3>Profile strength: ' + (p >= 100 ? 'complete' : p >= 75 ? 'strong' : p >= 45 ? 'good start' : 'just getting going') + '</h3><p>' + n + ' of ' + all + ' steps finished</p></div><strong>' + p + '%</strong></div>'
       + '<div class="lp-bar" role="img" aria-label="Profile ' + p + ' percent complete"><i style="width:' + p + '%"></i></div>'
       + '<div class="pl-top-a">' + (nx ? '<button type="button" class="bpx-btn" data-pl="step" data-i="' + IDX[nx[0]] + '" data-one="1">Next: ' + nx[1] + '</button>' : '<button type="button" class="bpx-btn" data-pl="step" data-i="' + IDX.projects + '" data-one="1">Add a new project</button>')
       + (L && L.id && L.listed ? '<a class="bpx-btn ghost" href="/?id=' + encodeURIComponent(L.id) + '" target="_blank" rel="noopener">Open my page</a>' : '') + '<button type="button" class="bpx-btn ghost pl-eye" data-pl="eye">Preview</button></div></div>'
@@ -114,7 +116,7 @@
         var k = x[0], ok = k === 'check' ? st && st[0] === 'ok' : done(s, k);
         return '<button type="button" class="pl-row" data-pl="step" data-i="' + i + '" data-one="1"><span class="pl-num' + (ok ? ' ok' : '') + '">' + (ok ? '<span class="ms">check</span>' : i + 1) + '</span><span class="pl-row-t"><b>' + (k === 'check' ? 'Visibility' : x[1]) + '</b><small>' + esc(k === 'check' ? (st ? st[1] + (st[0] === 'bad' ? '. Tap to see why' : st[0] ? ' on Find a Pro' : ' from homeowners') : 'Show or hide your page') : s[k][2]) + '</small></span><span class="ms pl-go">chevron_right</span></button>';
       }).join('') + '</div>'
-      + (window.bpListPreview ? bpListPreview.stats() : '') + '<button type="button" class="pl-x pl-again" data-pl="again">Go through all the steps again</button>';
+      + (window.bpListPreview ? bpListPreview.stats() : '') + '<button type="button" class="pl-x pl-again" data-pl="again">Go through all the steps again</button>');
   }
   function chips() {
     var h = $('pl-svcs'); if (!h) return; var a = svcs(), low = a.map(function (x) { return x.toLowerCase(); }), t = val('set-ctrade'), al = ALIAS.filter(function (x) { return x[0].test(t); })[0];
@@ -132,7 +134,7 @@
   function from(d) {
     var h = $('pl-from'); if (!h) return; var have = window.BPPHOTOS || [], a = [];
     d.projects.forEach(function (x) { x.photos.forEach(function (u) { if (have.indexOf(u) < 0 && a.indexOf(u) < 0) a.push(u); }); });
-    h.innerHTML = a.length && have.length < 10 ? '<div class="pl-f"><label>From your projects</label><p>Tap one to use it here.' + (have.length ? '' : ' Until you pick, we use the first photo of each project.') + '</p><div class="pl-strip">' + a.slice(0, 12).map(function (u) { return '<button type="button" data-pl="use" data-v="' + esc(u) + '" aria-label="Use this photo"><img src="' + esc(u) + '" alt=""></button>'; }).join('') + '</div></div>' : '';
+    S.from = a; put(h, a.length && have.length < 10 ? '<div class="pl-f"><label>From your projects</label><p>Tap one to use it here.' + (have.length ? '' : ' Until you pick, we use the first photo of each project.') + '</p><div class="pl-strip">' + a.slice(0, 12).map(function (u, i) { return '<button type="button" data-pl="use" data-i="' + i + '" aria-label="Use this photo"><img src="' + esc(window.bpPic ? bpPic(u) : u) + '" alt="" decoding="async"></button>'; }).join('') + '</div></div>' : '');
   }
   function todo(d) {
     var h = $('pl-todo'); if (!h) return; var s = score(d), o = STEPS.filter(function (x) { return s[x[0]] && !done(s, x[0]); });
@@ -140,7 +142,11 @@
   }
   function count() { document.querySelectorAll('#pl .pl-n').forEach(function (e) { e.textContent = String(($(e.getAttribute('data-n')) || {}).value || '').length + ' of ' + e.getAttribute('data-max'); }); }
   /* everything that follows what was typed; pv = the preview too */
-  function sync(pv) { if (!$('pl')) return; var d = D(); count(); tags(d); from(d); todo(d); if (S.view === 'hub') hub(d); else bar(d); if (pv && window.bpListPreview) bpListPreview.draw(); }
+  function sync(pv) {
+    if (!$('pl')) return; var d = D(), k = S.view === 'step' ? STEPS[S.i][0] : '';
+    if (k === 'story') { count(); tags(d); } if (k === 'photos') from(d); if (k === 'check') todo(d);
+    if (S.view === 'hub') hub(d); else bar(d); if (pv && window.bpListPreview) bpListPreview.draw();
+  }
 
   /* ---- moving around ---- */
   function show(view, i, o) {
@@ -158,7 +164,8 @@
     if (k === 'check' && window.bpListingStatus) bpListingStatus();
     sync();
     var el = view === 'hub' ? $('pl-hub') : $('pl-' + k);
-    el.classList.remove('pl-rise'); void el.offsetWidth; el.classList.add('pl-rise');
+    STEPS.forEach(function (x) { $('pl-' + x[0]).classList.remove('pl-rise'); }); $('pl-hub').classList.remove('pl-rise');
+    requestAnimationFrame(function () { el.classList.add('pl-rise'); });
     if (!o.quiet) { var b = root.getBoundingClientRect().top; if (b < 0 || b > 300) try { root.scrollIntoView({ block: 'start' }); } catch (e) {} var t = el.querySelector('h3'); if (t && !o.focus) { t.setAttribute('tabindex', '-1'); try { t.focus({ preventScroll: true }); } catch (e) {} } }
     if (o.focus) setTimeout(function () { var f = $(o.focus); if (f) { try { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} } }, 60);
   }
@@ -193,7 +200,7 @@
     addsvc: function (b) { addSvc(b.getAttribute('data-v')); },
     unsvc: function (b) { var a = svcs(); a.splice(+b.getAttribute('data-i'), 1); setSvcs(a); },
     tag: function (b) { var e = $('set-ctag'); e.value = b.getAttribute('data-v'); sync(true); e.focus(); },
-    use: function (b) { if ((window.BPPHOTOS || []).length >= 10) return; BPPHOTOS.push(b.getAttribute('data-v')); if (window.bpListPhotosDraw) bpListPhotosDraw(); photos(); }
+    use: function (b) { if ((window.BPPHOTOS || []).length >= 10) return; BPPHOTOS.push(S.from[+b.getAttribute('data-i')]); if (window.bpListPhotosDraw) bpListPhotosDraw(); photos(); }
   };
   function photos() { sync(true); save(); }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('#pl [data-pl]'); if (b && ACT[b.getAttribute('data-pl')]) { e.preventDefault(); ACT[b.getAttribute('data-pl')](b); } });
@@ -216,5 +223,5 @@
   }
   window.bpPro = { sync: sync, photos: photos, save: save, go: function (f) { var w = WHERE[f]; if (!w) return; eye(false); if (S.view === 'step' && !save()) return; show('step', IDX[w[0]], { one: S.view === 'hub' || S.one, focus: w[1] }); } };
   var T = 0, was = null, vis = false;
-  try { new MutationObserver(function () { if (!T) T = requestAnimationFrame(function () { T = 0; var r = $('pl'), on = !!(r && r.offsetParent); if (r && (r !== was)) { was = r; vis = on; start(); } else if (r && on && !vis) { vis = true; pull(); sync(true); } else if (!on) vis = false; }); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] }); } catch (e) {}
+  try { new MutationObserver(function () { if (!T) T = requestAnimationFrame(function () { T = 0; var r = $('pl'), sc = r && r.closest('.st-sec'), on = !!(sc && sc.style.display !== 'none'); if (r && (r !== was)) { was = r; vis = on; start(); } else if (r && on && !vis) { vis = true; pull(); sync(true); } else if (!on) vis = false; }); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] }); } catch (e) {}
 })();

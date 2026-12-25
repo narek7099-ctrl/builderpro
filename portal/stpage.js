@@ -26,7 +26,7 @@
 
   /* ---------- list or page ---------- */
   function layout(s) {
-    if (s) { s.classList.toggle('st-dk', !phone()); s.classList.toggle('st-menu', !S.open); }
+    if (s) { s.classList.toggle('st-dk', !phone()); s.classList.toggle('st-menu', !S.open); s.classList.toggle('st-listing', window._bpSetSec === 'listing'); }
     full();
   }
   var OWN = /^(payouts|quickbooks|finarchive|automations|calculator)$/;

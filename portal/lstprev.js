@@ -71,6 +71,14 @@
   function verLic() { var L = V.lic; return L && L.lic && /^(CLEAR|ACTIVE)$/i.test(String(L.status || '')) ? String(L.lic) : ''; }
   /* "In search" (redone 2026-12-25): one clean card with only what homeowners really see. What is still
      missing is a short list under it (todo), not dashed boxes inside it. */
+  /* photos kept as text in the page (not uploaded yet) are turned into a file link once; the text is huge */
+  var PIC = new Map();
+  function pic(u) {
+    u = String(u || ''); if (u.slice(0, 5) !== 'data:') return u; if (PIC.has(u)) return PIC.get(u);
+    var out = u; try { var c = u.indexOf(','), b = atob(u.slice(c + 1)), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); out = URL.createObjectURL(new Blob([a], { type: u.slice(5, u.indexOf(';')) })); } catch (e) {}
+    PIC.set(u, out); return out;
+  }
+  window.bpPic = pic;
   function card(d) {
     var ph = d.photos[0] || (d.projects[0] && d.projects[0].photos[0]) || '', s = V.srv || {};
     var line = [d.trade ? ed('set-ctrade', esc(d.trade), '', 'trade') : '', d.city ? ed('set-caddr', esc(d.city), '', 'address') : ''].filter(Boolean).join(' · ');
@@ -78,7 +86,7 @@
       + (verLic() ? ed('set-calic', '<span class="lp-t"><span class="ms">check</span>License verified</span>', '', 'license') : '')
       + (calcOn() ? '<span><span class="ms">calculate</span>Price calculator</span>' : '')
       + (d.web ? ed('set-cweb', '<span class="lp-t"><span class="ms">language</span>Website</span>', '', 'website') : '');
-    return '<div class="lp-c">' + (ph ? ed(d.photos.length ? 'st-photos' : 'pf-host', '<img src="' + esc(ph) + '" alt="">', 'lp-ed-block lp-cph', 'photos') : '')
+    return '<div class="lp-c">' + (ph ? ed(d.photos.length ? 'st-photos' : 'pf-host', '<img src="' + esc(pic(ph)) + '" alt="" decoding="async">', 'lp-ed-block lp-ed-img lp-cph', 'photos') : '')
       + '<div class="lp-cb">' + ed('set-cname', '<b class="lp-nm' + (d.name ? '' : ' no') + '">' + esc(d.name || 'Your business name') + '</b>', '', 'business name')
       + (line ? '<span class="lp-cl">' + line + '</span>' : '') + (s.bp_count > 0 || s.yelp_count > 0 ? rates(d) : '')
       + '<span class="lp-tg">' + tags + '</span></div>'
@@ -92,7 +100,7 @@
   /* "Full listing": the company page (builderpro-os.com/?id=...) */
   function full(d) {
     var own = d.photos.length > 0; if (!own) d.photos = d.projects.map(function (x) { return x.photos[0]; });   /* the website does the same */
-    var gal = d.photos.length ? ed(own ? 'st-photos' : 'pf-host', '<span class="lp-gal n' + Math.min(d.photos.length, 3) + '">' + d.photos.slice(0, 3).map(function (u) { return '<img src="' + esc(u) + '" alt="">'; }).join('') + (d.photos.length > 3 ? '<span class="lp-pc"><span class="ms">photo_library</span>' + d.photos.length + '</span>' : '') + '</span>', 'lp-ed-block', 'listing photos') : '';
+    var gal = d.photos.length ? ed(own ? 'st-photos' : 'pf-host', '<span class="lp-gal n' + Math.min(d.photos.length, 3) + '">' + d.photos.slice(0, 3).map(function (u) { return '<img src="' + esc(pic(u)) + '" alt="" decoding="async">'; }).join('') + (d.photos.length > 3 ? '<span class="lp-pc"><span class="ms">photo_library</span>' + d.photos.length + '</span>' : '') + '</span>', 'lp-ed-block lp-ed-img', 'listing photos') : '';
     var acts = '<span class="lp-acts"><span class="lp-btn pri"><span class="ms">request_quote</span>Get a quote</span>'
       + (d.phone ? ed('set-cphone', '<span class="lp-btn"><span class="ms">call</span>Call</span>', '', 'business phone') : '')
       + (calcOn() ? '<span class="lp-btn"><span class="ms">calculate</span>Price calculator</span>' : '')
@@ -101,7 +109,7 @@
       + (d.name ? ed('set-cname', '<b>' + esc(d.name) + '</b>', '', 'business name') : ed('set-cname', '<b>Your business name</b>', '', 'business name'))
       + (d.tagline ? ed('set-ctag', '<span class="lp-tagl">' + esc(d.tagline) + '</span>', 'lp-ed-block', 'headline') : '')
       + '<span class="lp-sub">' + [d.trade ? ed('set-ctrade', esc(d.trade), '', 'trade') : '', d.city ? ed('set-caddr', esc(d.city), '', 'address') : ''].filter(Boolean).join('<i>·</i>') + '</span></span></div>' + rates(d, true) + acts
-      + (d.projects.length ? '<h4>Projects</h4>' + ed('pf-host', '<span class="lp-pj">' + d.projects.slice(0, 4).map(function (x) { return '<span><img src="' + esc(x.photos[0]) + '" alt=""><b>' + esc(x.title) + '</b></span>'; }).join('') + '</span>', 'lp-ed-block', 'projects') : '')
+      + (d.projects.length ? '<h4>Projects</h4>' + ed('pf-host', '<span class="lp-pj">' + d.projects.slice(0, 4).map(function (x) { return '<span><img src="' + esc(pic(x.photos[0])) + '" alt="" decoding="async"><b>' + esc(x.title) + '</b></span>'; }).join('') + '</span>', 'lp-ed-block', 'projects') : '')
       + (d.about ? '<h4>About</h4>' + ed('set-cabout', '<p class="lp-about">' + esc(d.about) + '</p>', 'lp-ed-block', 'about') : '')
       + (d.services.length ? '<h4>Services</h4>' + chips(d, 8) : '')
       + (d.area ? '<h4>Where they work</h4>' + ed('set-carea', '<p class="lp-about">' + esc(d.area) + '</p>', 'lp-ed-block', 'service area') : '')
@@ -127,7 +135,15 @@
   }
   function draw() {
     var host = $('lp-prev'); if (!host) return;
-    var y = host.scrollTop; host.innerHTML = html(); host.scrollTop = y;
+    /* only when something changed, and pictures already on screen are kept, so they are never decoded twice (2026-12-25) */
+    var h = html();
+    if (V.html !== h || !host.firstChild) {
+      var y = host.scrollTop, box = document.createElement('template'), old = {}; box.innerHTML = h;
+      host.querySelectorAll('img').forEach(function (i) { old[i.getAttribute('src')] = i; });
+      box.content.querySelectorAll('img').forEach(function (i) { var k = i.getAttribute('src'), o = old[k]; if (o) { delete old[k]; o.className = i.className; i.replaceWith(o); } });
+      host.replaceChildren(box.content); V.html = h; if (y) host.scrollTop = y;
+    }
+    host.querySelectorAll('.lp-now').forEach(function (e) { e.classList.remove('lp-now'); });
     /* the parts this step changes are outlined */
     (V.now || []).forEach(function (f) { host.querySelectorAll('.lp-ed[data-edit="' + f + '"]').forEach(function (e) { e.classList.add('lp-now'); }); });
   }
@@ -171,6 +187,6 @@
     }
   };
   var T = 0;
-  try { new MutationObserver(function () { if (!T) T = requestAnimationFrame(function () { T = 0; hookPhotos(); var k = (window.BPPHOTOS || []).join('|') + (window.BPPROJ || []).length + '#' + String(window.BPLOGO || '').slice(-40); if ($('lp-prev') && V.k !== k) { V.k = k; soon(); } }); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  try { new MutationObserver(function () { if (!T) T = requestAnimationFrame(function () { T = 0; hookPhotos(); if (!$('lp-prev')) return; var k = (window.BPPHOTOS || []).map(function (u) { return String(u).length + String(u).slice(-12); }).join() + (window.BPPROJ || []).length + '#' + String(window.BPLOGO || '').slice(-40); if (V.k !== k) { V.k = k; soon(); } }); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
   window.bpListPreview = { draw: draw, data: data, focus: focus, refresh: refresh, stats: stats, verLic: verLic, licKnown: function () { return V.lic !== null; }, srv: function () { return V.srv; } };
 })();

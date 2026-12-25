@@ -113,7 +113,7 @@
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .bpx-msgbar-btns>.bpx-ghostbtn .ms{display:none !important}
 
 /* Marketing pages (Ads, Social, Competitors): Refresh + the main action, even */
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea .bpx-chead>div:has(>.bpx-btn.ghost+:is(.bpx-addbtn,.bpx-btn,.bp-cta)){display:grid !important;grid-template-columns:auto 1fr;gap:10px !important;width:100%}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea .bpx-chead>div:not(:where(#bpx,#bpxApp,#bpxViewArea,.st,.st-body,#pl)):has(>.bpx-btn.ghost+:is(.bpx-addbtn,.bpx-btn,.bp-cta)){display:grid !important;grid-template-columns:auto 1fr;gap:10px !important;width:100%}
 
 /* Calendar month on a phone: a dot per booking (the names did not fit) */
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpx-calgrid .bpx-day{display:flex !important;flex-wrap:wrap;align-content:flex-start;gap:3px;border-top-color:var(--fl-line,#E2E8F0) !important}
@@ -155,9 +155,9 @@
 
 /* Equipment and Subcontractors with nothing yet: the empty card has the
    button, so the same button above it goes; its text stays short */
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea:has(.eq-empty:not(.sm)) .eq-acts{display:none !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea[data-h~="eqempty"][data-h~="eqempty"] .eq-acts{display:none !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .eq-head :is(p,.bpx-mut){display:none !important}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea:has(.ca-empty) .sb-top>.bpx-btn{display:none !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea[data-h~="caempty"] .sb-top>.bpx-btn{display:none !important}
 @media (min-width:761px){#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea :is(.eq-empty,.ca-empty,.pjs-empty) p{display:-webkit-box !important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:300px;margin-left:auto !important;margin-right:auto !important}}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea :is(.eq-empty,.ca-empty)>:is(button,.bpx-btn,.bpx-addbtn){margin-top:14px !important}
 
@@ -176,10 +176,10 @@
 #bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .qx-st td{color:#CDD5DF !important}
 #bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .qx-st tr.sub td,#bpx#bpx#bpx#bpx#bpx#bpx.bpx-dark .qx-st tr.tot td{color:#F2F5F8 !important}
 /* Suppliers: the main add button first and full width, the two helpers side by side under it */
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea .bpx-chead>div:has(>.sp-inline){display:grid !important;grid-template-columns:1fr 1fr;gap:10px !important;width:100%}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea .bpx-chead>div:has(>.sp-inline)>.bpx-addbtn{order:-1;grid-column:1/-1;width:100% !important;margin:0 !important}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea .bpx-chead>div:has(>.sp-inline)>.sp-inline:only-of-type{grid-column:1/-1}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea .bpx-chead>div:has(>.sp-inline)>*{min-width:0;padding:0 8px !important;font-size:14px !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea .bpx-chead>div:not(:where(#bpx,#bpxApp,#bpxViewArea,.st,.st-body,#pl)):has(>.sp-inline){display:grid !important;grid-template-columns:1fr 1fr;gap:10px !important;width:100%}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea .bpx-chead>div:not(:where(#bpx,#bpxApp,#bpxViewArea,.st,.st-body,#pl)):has(>.sp-inline)>.bpx-addbtn{order:-1;grid-column:1/-1;width:100% !important;margin:0 !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea .bpx-chead>div:not(:where(#bpx,#bpxApp,#bpxViewArea,.st,.st-body,#pl)):has(>.sp-inline)>.sp-inline:only-of-type{grid-column:1/-1}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m #bpxViewArea .bpx-chead>div:not(:where(#bpx,#bpxApp,#bpxViewArea,.st,.st-body,#pl)):has(>.sp-inline)>*{min-width:0;padding:0 8px !important;font-size:14px !important}
 
 /* ---------------------------------------------------------------------
    9. One brand blue. Older sheets each set their own (#0A7454, #0A6E50,
@@ -345,12 +345,12 @@
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m :is(.sp-aisle-txt,.sp-chain-t) small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;font-size:13px}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m.bpx-dark :is(.sp-aisles,.sp-chains){background:#15181e}
 /* Customize: the sections as one list */
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .cz-left>div:has(>details.cz-sec){background:var(--fl-2,#fff);border-radius:14px;box-shadow:0 0 0 .5px rgba(29,31,35,.08);overflow:hidden;display:block !important;gap:0 !important}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .cz-left>div:not(:where(#bpx,#bpxApp,#bpxViewArea,.st,.st-body,#pl)):has(>details.cz-sec){background:var(--fl-2,#fff);border-radius:14px;box-shadow:0 0 0 .5px rgba(29,31,35,.08);overflow:hidden;display:block !important;gap:0 !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .cz-left>div>details.cz-sec{margin:0 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important;border-bottom:.5px solid var(--fl-line,rgba(29,31,35,.1)) !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .cz-left>div>details.cz-sec:last-of-type{border-bottom:0 !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m details.cz-sec>summary{display:flex !important;align-items:center;min-height:50px}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m details.cz-sec>summary>.ms{margin-left:auto !important;font-size:22px !important;color:#98a2b3 !important}
-#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m.bpx-dark .cz-left>div:has(>details.cz-sec){background:#15181e}
+#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m.bpx-dark .cz-left>div:not(:where(#bpx,#bpxApp,#bpxViewArea,.st,.st-body,#pl)):has(>details.cz-sec){background:#15181e}
 /* Jobs: one list of jobs, not cards inside a card */
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .pjl>.mj{margin:0 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important;border-bottom:.5px solid var(--fl-line,rgba(29,31,35,.1)) !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m .pjl>.mj:last-of-type{border-bottom:0 !important}
@@ -637,9 +637,9 @@ html{overscroll-behavior-y:none}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .chm-visit b{white-space:normal !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx .chm-visit>div>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* computer: the swirl stays bright on the Dashboard; behind work pages it's faint so text and buttons read cleanly (2026-11-24) */
-#bpx#bpx#bpx:not(.bp-m):not(:has(#bpxViewArea>.db4)) #bpxRib{opacity:.18 !important;transition:opacity .3s ease}
-#bpx#bpx#bpx.bpx-dark:not(.bp-m):not(:has(#bpxViewArea>.db4)) #bpxRib{opacity:.22 !important}
-#bpx#bpx#bpx:not(.bp-m):has(#bpxViewArea>.db4) #bpxRib{transition:opacity .3s ease}
+#bpx#bpx#bpx:not(.bp-m):not([data-h~="dash"]:not(#x-x)) #bpxRib{opacity:.18 !important;transition:opacity .3s ease}
+#bpx#bpx#bpx.bpx-dark:not(.bp-m):not([data-h~="dash"]:not(#x-x)) #bpxRib{opacity:.22 !important}
+#bpx#bpx#bpx:not(.bp-m)[data-h~="dash"]:not(#x-x) #bpxRib{transition:opacity .3s ease}
 /* real iPhones (2026-11-24): keyboard up, the tab bar and sticky Save steps aside; landscape keeps clear of the notch */
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m.bp-kb .bpx-app.on .bp-tabbar,#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m.bp-kb #bpPtr{display:none !important}
 #bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx.bp-m.bp-kb #bpxViewArea{padding-bottom:16px !important}
