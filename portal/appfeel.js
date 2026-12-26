@@ -120,7 +120,7 @@
   document.addEventListener('touchstart', function (e) {
     if (!on() || e.touches.length !== 1) return;
     var card = e.target.closest && e.target.closest('.bpx-modal:not(.pjs)>.bpx-modalcard');
-    if (!card || card.scrollTop > 0 || (e.target.closest('input, textarea, select, [contenteditable]'))) return;
+    if (!card || card.scrollTop > 0 || (e.target.closest('input, textarea, select, [contenteditable], .leaflet-container'))) return;   /* a map in a pop-up is dragged, not the pop-up */
     W.card = card; W.y0 = e.touches[0].clientY; W.d = 0;
   }, { passive: true });
   document.addEventListener('touchmove', function (e) {
