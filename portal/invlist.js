@@ -66,6 +66,7 @@
     bpModal('<div class="xc"><h3>Invoice #' + esc(v.number) + '</h3>'
       + '<div class="bpx-sub">' + esc(v.contact || 'Customer') + ' · ' + esc(v.name || 'Invoice') + '</div>'
       + '<div class="ivl-sum"><div><small>Total</small><b>' + money(v.total) + '</b></div><div><small>Paid</small><b>' + money(v.paid) + '</b></div><div><small>Status</small><b class="ivl-st ' + s[1] + '">' + esc(s[0]) + '</b></div></div>'
+      + (v.paid > 0 ? '<div class="ivl-refs" id="ivl-refs-' + esc(id) + '"></div>' : '')
       + (v.viewedAt && o ? '<div class="bpx-sub" style="margin:-4px 0 10px">Opened ' + esc(new Date(v.viewedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</div>' : '')
       + (o && window.bpTakePay ? row('qr_code_2', 'Take payment now', 'They scan a code on your screen', 'bpTakePay({inv:{id:\'' + esc(id) + '\'}})') : '')
       + row('ios_share', 'Share the invoice', 'Text, email, QR code or team chat', 'bpInvLink(\'' + esc(id) + '\')')
@@ -73,7 +74,13 @@
       + (o ? row('payments', 'Mark paid', 'Cash, check or bank transfer', 'bpInvPaid(\'' + esc(id) + '\')') : '')
       + (o && !(v.paid > 0) ? row('block', 'Cancel this invoice', 'The link stops taking payments', 'bpInvVoid(\'' + esc(id) + '\')', 'ivl-off') : '')
       + '<div class="row"><a class="bpx-btn ghost" href="' + esc(v.link) + '" target="_blank" rel="noopener">See what they see</a><button class="bpx-btn" type="button" onclick="bpCloseModal()">Close</button></div></div>');
+    if (v.paid > 0) refs(id);
   };
+  /* the payments on this invoice, each with its tracking number */
+  function refs(id) {
+    if (!window.bpTrackInv) return;
+    bpTrackInv(id).then(function (r) { var h = q('ivl-refs-' + id); if (h && r.length) h.innerHTML = r.map(function (x) { return '<div><small>Tracking number' + (r.length > 1 ? ' · ' + money(x.amount) : '') + '</small><b>' + esc(x.ref) + '</b></div>'; }).join(''); });
+  }
   window.bpInvLink = function (id) {
     var v = byId(id); if (!v) return;
     bpLinkBox({ title: 'Invoice #' + v.number, link: v.link, name: v.contact, phone: v.phone, email: v.email, text: 'Here’s your invoice: ' });
@@ -111,7 +118,8 @@
         try { var all = bpJobsGet() || [], j = all.filter(function (x) { return x && x.id === d.jobId; })[0]; if (j) { j.collected = Math.round(((+j.collected || 0) + (+d.amount || amt)) * 100) / 100; bpJobsSet(all); } } catch (e) {}
       }
       bpCloseModal();
-      if (window.bpToast) bpToast(money(amt) + ' recorded on invoice #' + v.number + '.', 'success');
+      var said = money(amt) + ' recorded on invoice #' + v.number + '.';
+      (window.bpTrackInv ? bpTrackInv(id) : Promise.resolve([])).then(function (r) { if (window.bpToast) bpToast(said + (r[0] ? ' Tracking number ' + r[0].ref + '.' : ''), 'success'); });
       bpInvReload();
     }, function () { if (btn) btn.disabled = false; bad('Couldn’t reach the server. Try again.'); });
   };
@@ -124,5 +132,5 @@
       else if (window.bpToast) bpToast((d && d.error) || 'That didn’t go through.', 'error');
     }, function () { if (window.bpToast) bpToast('Couldn’t reach the server. Try again.', 'error'); });
   };
-  window.bpInvReload = function () { if (window.bpInvLoad && q('bpxInvList')) bpInvLoad(); if (window.bpQbInvs) try { bpQbInvs(); } catch (e) {} };
+  window.bpInvReload = function () { if (window.bpInvLoad && q('bpxInvList')) bpInvLoad(); if (window.bpQbInvs) try { bpQbInvs(); } catch (e) {} if (window.bpMoneyDraw) bpMoneyDraw(); };
 })();

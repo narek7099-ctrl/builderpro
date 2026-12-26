@@ -59,6 +59,8 @@
       + q('Does BuilderPro hold my money?', 'No. It goes from your customer to your own account, then to your bank. We only mark the invoice paid.')
       + q('Who sees my bank details?', 'Only you and Stripe. You type them on Stripe’s page, so they never pass through BuilderPro.')
       + q('Can I still take cash or a check?', 'Yes. Mark the invoice paid yourself and it counts in Finances the same way.')
+      + q('What if a customer finances the job?', 'Their lender pays you, straight to the bank account you gave the lender, less the lender’s fee. That money doesn’t show here, because it doesn’t go through Stripe. Set it up on the project: Money, then Payment plan, then Financing.')
+      + q('How do I look up one payment?', 'Every payment has a tracking number, like BP-7K4M-92QX. Find it in Finances, under Invoices.')
       + q('What if a customer disputes a payment?', 'You handle it with Stripe, the same as any card payment.') + '</div>';
   }
   window.bpPayRender = function () {

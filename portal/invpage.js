@@ -50,14 +50,20 @@
     host().innerHTML = '<div class="sg-wrap"><div class="sg-card ep-card"><div class="sg-load">Loading your invoice…</div></div></div>';
     api({ op: 'get', token: TOKEN }).then(function (d) {
       if (!d || !d.ok) { fail('We couldn’t find this invoice. Check the link, or ask your contractor to send it again.'); return; }
-      S.v = d.invoice;
+      S.v = d.invoice; if (S.v.paid > 0) refs();
       var co = S.v.business || {}, st = window.bpBrandVars ? bpBrandVars(co.color) : '', h = host();
       if (st) { h.setAttribute('style', st); h.classList.add('br'); }
       document.title = (co.name ? co.name + ' · ' : '') + 'Invoice #' + S.v.number;
       draw();
       /* back from checkout: the card can take a few seconds to be recorded, so look again once */
-      if (BACK && S.v.status !== 'paid') setTimeout(function () { api({ op: 'get', token: TOKEN }).then(function (d2) { if (d2 && d2.ok) { S.v = d2.invoice; draw(); } }).catch(function () {}); }, 4000);
+      if (BACK && S.v.status !== 'paid') setTimeout(function () { api({ op: 'get', token: TOKEN }).then(function (d2) { if (d2 && d2.ok) { S.v = d2.invoice; if (S.v.paid > 0) refs(); draw(); } }).catch(function () {}); }, 4000);
     }, function () { fail('We couldn’t load your invoice just now. Check your connection and reload the page.'); });
+  }
+  /* the same tracking number the contractor sees (portal/moneylog.js) */
+  function refs() {
+    var k = window.BP_ANON || '';
+    fetch((window.BP_URL || 'https://ttzwzouhiwdwamuimhpo.supabase.co') + '/rest/v1/rpc/money_log_receipt', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: k, Authorization: 'Bearer ' + k }, body: JSON.stringify({ p_token: TOKEN }) })
+      .then(function (r) { return r.ok ? r.json() : []; }).then(function (a) { if (Array.isArray(a) && a.length) { S.refs = a; draw(); } }).catch(function () {});
   }
   function lines(v) {
     var it = v.items || [];
@@ -92,6 +98,7 @@
     h.innerHTML = '<div class="sg-wrap"><div class="sg-card ep-card iv-card">' + head() + top + meta
       + '<div class="ep-opt ep-solo">' + lines(v)
       + '<div class="ep-tot"><span>' + (paid ? 'Total paid' : v.paid > 0 ? 'Left to pay' : 'Amount due') + '</span><b>' + money(paid ? v.total : v.due) + '</b></div></div>'
+      + (S.refs ? '<div class="ep-scope iv-refs"><b>Tracking number' + (S.refs.length > 1 ? 's' : '') + '</b>' + S.refs.map(function (x) { return '<p>' + esc(x.ref) + (S.refs.length > 1 ? ' · ' + money(x.amount) + ' · ' + esc(date(x.at)) : '') + '</p>'; }).join('') + '</div>' : '')
       + (v.note ? '<div class="ep-scope"><b>Note</b><p>' + esc(v.note) + '</p></div>' : '')
       + pay
       + '<div class="iv-acts"><button type="button" class="sg-decline" onclick="window.print()"><span class="ms">print</span>Print or save as PDF</button></div>'

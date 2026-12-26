@@ -68,4 +68,5 @@ portal/hosite.css
 portal/setpage.css
 portal/onestep.css
 portal/takepay.css
+portal/moneylog.css
 portal/lisaset.css
