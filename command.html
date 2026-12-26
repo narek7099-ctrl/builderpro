@@ -352,14 +352,41 @@ html.dark .sub{border:1px solid var(--line)}
 .now>i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--mint-s);color:var(--ok-t);flex:0 0 auto}
 .now.warn>i{background:var(--warn-s);color:var(--warn)}
 .now b{display:block;font-size:20px;letter-spacing:-.02em;line-height:1.25}.now span{color:var(--mut);font-size:14px}
-.eq{display:grid;grid-template-columns:1fr auto 1fr auto 1.15fr;align-items:center;gap:8px 18px;padding:22px;margin-bottom:14px;width:100%;text-align:left;color:var(--ink)}
-.eq small{display:block;color:var(--mut);font-size:13.5px}.eq b{display:block;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}
-.eq u{text-decoration:none;font-size:24px;color:var(--dim)}.eq .r{background:var(--mint-s);border-radius:14px;padding:12px 16px}.eq .r small{color:var(--mint-t)}.eq .r.neg{background:var(--warn-s)}.eq .r.neg small{color:var(--warn)}
-.eq p{grid-column:1/-1;margin:4px 0 0;font-size:14px;color:var(--mut)}
+/* Money (2026-12-26): the answer, a what-if slider, the bills as a picture */
+:root{--r0:#075E46;--r1x:#0B8E69;--r2x:#16C79A;--r3x:#6FD9BD;--r4x:#A5E3D1;--r5x:#CBD5DF}html.dark{--r0:#0A5E49;--r5x:#596273;--r4x:#3D7A69}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.mh{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:26px 26px 24px!important;background:linear-gradient(150deg,#D9F5EB,#EAF8F2 55%,#fff)!important}
+html.dark .mh{background:linear-gradient(150deg,#17392F,#1F2B2A 60%,var(--card))!important}
+.mh>small{font-size:14.5px;font-weight:600;color:var(--mint-t)}.mh>b{font-size:clamp(46px,6vw,64px);font-weight:700;letter-spacing:-.05em;line-height:1.05;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.mh>p{font-size:15px;color:var(--mut);margin:0 0 26px;max-width:34ch}
+.mio{margin-top:auto;display:grid;gap:14px}.mio div{display:grid;grid-template-columns:1fr auto;gap:7px 10px;font-size:14px}.mio span{color:var(--mut)}.mio b{font-weight:650;font-variant-numeric:tabular-nums}
+.mio u{grid-column:1/-1;height:12px;border-radius:99px;background:rgba(11,142,105,.12);overflow:hidden;text-decoration:none}.mio u i{display:block;height:100%;border-radius:99px;background:var(--mint);transform-origin:left;animation:mgrow .7s var(--ease) both}.mio .o u i{background:var(--r0)}
+@keyframes mgrow{from{transform:scaleX(0)}}
+.mw{padding:24px 26px!important;display:flex;flex-direction:column}.mw .dseg{align-self:flex-start;margin:14px 0 20px}.ms-t{font-size:16.5px;font-weight:650;letter-spacing:-.015em}
+.mw .q{display:flex;align-items:baseline;gap:8px;font-size:15px;color:var(--mut)}.mw .q b{font-size:34px;font-weight:700;letter-spacing:-.04em;color:var(--ink);min-width:1.2ch;font-variant-numeric:tabular-nums}
+.mw input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:2px 0 4px;padding:0;border:0;background:none;cursor:pointer;touch-action:pan-y;box-shadow:none}
+.mw input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--mint) var(--p,0%),var(--card2) var(--p,0%))}
+.mw input[type=range]::-moz-range-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--mint) var(--p,0%),var(--card2) var(--p,0%))}
+.mw input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 1px rgba(31,33,37,.08),0 3px 10px rgba(31,33,37,.24)}
+.mw input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0;box-shadow:0 3px 10px rgba(31,33,37,.24)}
+.mw input[type=range]:focus-visible{outline:3px solid var(--mint);outline-offset:2px;border-radius:12px}
+.mo{margin-top:auto;padding:15px 18px;border-radius:16px;background:var(--card2);transition:background .25s}.mo small{display:block;font-size:13.5px;color:var(--mut)}.mo b{font-size:27px;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.mo.up{background:var(--mint-s)}.mo.up small{color:var(--mint-t)}
+.mc{padding:22px 24px!important;margin-bottom:14px}.mc-h{display:flex;align-items:center;gap:12px}.mc-h>div{flex:1;min-width:0}.mc-h p{font-size:13.5px;color:var(--mut);margin:2px 0 0}.mc-h>b{font-size:23px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mbar{display:flex;gap:3px;height:34px;margin:18px 0 16px;transform-origin:left;animation:mgrow .7s var(--ease) both}.mbar i{min-width:6px;border-radius:5px}.mbar i:first-child{border-radius:12px 5px 5px 12px}.mbar i:last-child{border-radius:5px 12px 12px 5px}.mbar i:only-child{border-radius:12px}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mfr{display:grid;grid-template-columns:minmax(0,1fr) 90px 120px 40px;gap:8px;margin-bottom:8px;align-items:center}.mi{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--bg2);min-width:0;text-align:left;border:0;color:var(--ink);font:inherit;width:100%}html.dark .mi{background:var(--card2)}
+button.mi{cursor:pointer;transition:transform .2s var(--ease)}button.mi:hover{transform:translateY(-2px)}
+.mi .ic{position:relative;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card);font-size:20px;flex:none;color:var(--ink)}.mi .ic em{position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2.5px var(--bg2)}html.dark .mi .ic em{box-shadow:0 0 0 2.5px var(--card2)}
+.mi span:not(.ic){flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.25}.mi small{display:block;font-size:12.5px;font-weight:400;color:var(--mut)}.mi>b{font-size:15.5px;font-weight:650;font-variant-numeric:tabular-nums}
+.mn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:13.5px;color:var(--mut)}.mn button{border:0;border-radius:999px;background:var(--card2);color:var(--ink);font:600 13px/1 var(--sans);min-height:34px;padding:0 13px}.mn button:hover{background:var(--mint-s)}
+.mp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.mp>div{padding:16px;border-radius:16px;background:var(--bg2)}html.dark .mp>div{background:var(--card2)}.mp small{display:block;font-size:13px;color:var(--mut)}.mp b{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em;margin:8px 0 1px;font-variant-numeric:tabular-nums}.mp .n{font-size:15px;font-weight:650}
+.mp u{display:flex;gap:2px;height:10px;margin:14px 0 9px;text-decoration:none}.mp u i{border-radius:4px;background:var(--mint)}.mp u i+i{background:var(--r5x)}.mp .k{display:flex;justify-content:space-between;gap:8px}
+.mm{padding:6px 24px!important}.mm .more{margin:0;padding:15px 0;border-radius:0;box-shadow:none;background:none}.mm .more+.more{border-top:1px solid var(--line)}
+@media (max-width:900px){.mt{grid-template-columns:minmax(0,1fr);gap:12px}.mh{padding:20px 20px 22px!important}.mw,.mc{padding:20px 18px!important}.mw .dseg{align-self:stretch}.mw .dseg button{flex:1}.mg{grid-template-columns:minmax(0,1fr);gap:8px}.mm{padding:4px 18px!important}.mo{margin-top:8px}}
+@media (max-width:620px){.mfr{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;padding:12px;margin-bottom:10px;border-radius:14px;background:var(--bg2)}.mfr>input:first-child{grid-column:1/-1}html.dark .mfr{background:var(--card2)}.mp{grid-template-columns:minmax(0,1fr)}}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
 .three button{text-align:left;padding:16px 18px;color:var(--ink);transition:transform .2s var(--ease)}.three button:hover{transform:translateY(-2px)}
 .three small{display:block;font-size:13.5px;color:var(--mut)}.three b{font-size:28px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.card.now,.card.eq,.three .card{border-width:0}html.dark .card.now,html.dark .card.eq,html.dark .three .card{border-width:1px}
+.card.now,.card.mh,.three .card{border-width:0}html.dark .card.now,html.dark .card.mh,html.dark .three .card{border-width:1px}
 .pay{list-style:none;margin:8px 0 0;padding:0}.pay li{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}.pay li:first-child{border-top:0}
 .pay span{flex:1;min-width:0}.pay small{display:block;color:var(--mut);font-size:12.5px}.pay b{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}.pay .tot{border-top:2px solid var(--line2);font-weight:700}
 .more{margin-top:12px}.more>summary{list-style:none;display:flex;align-items:center;gap:10px;font-weight:650;font-size:15px;min-height:28px}.more>summary::-webkit-details-marker{display:none}
@@ -903,10 +930,6 @@ function barTip(g){ var t=el('tip'); if(!t){ t=document.createElement('div'); t.
 /* ---------- Home: where BuilderPro stands, what needs you, what runs on its own ---------- */
 var HOME=null; try{ HOME=JSON.parse(localStorage.getItem('cc_home')||'null'); }catch(e){}
 function money0(n){ n=Math.round(+n||0); return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString(); }
-/* money in - money out = what's left, the same picture on Home and Money */
-function moneyEq(r,go){ var inn=r.revenue.mrr, out=r.variable_total+r.fixed_month, left=inn-out, t=go?'button onclick="tab(\'money\')"':'div';
-  return '<'+t+' class="card eq"><span><small>Money in</small><b>'+money0(inn)+'</b></span><u aria-hidden="true">\u2212</u><span><small>Money out</small><b>'+money0(out)+'</b></span><u aria-hidden="true">=</u><span class="r'+(left<0?' neg':'')+'"><small>'+(left<0?'You\u2019re paying out of pocket':'Yours to keep')+'</small><b>'+money0(Math.abs(left))+'</b></span>'
-    +'<p>Each month. '+(left<0&&r.break_even?r.break_even+' paying customer'+(r.break_even===1?'':'s')+' would cover it.':r.revenue.paying+' paying customer'+(r.revenue.paying===1?'':'s')+'.')+'</p></'+(go?'button':'div')+'>'; }
 async function viewHome(){
   /* last time's numbers show right away, then the fresh ones take their place */
   if(HOME&&HOME.home&&HOME.revenue) homeDraw(HOME,true);
@@ -1331,43 +1354,61 @@ var MONEY=null;
 function usd(n){n=Number(n)||0;return (n<0?'-$':'$')+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:Math.abs(n)<1&&n%0.01?3:2});}
 async function viewMoney(){
   if(HOME&&HOME.revenue&&HOME.unit&&!MONEY){ MONEY=HOME; moneyDraw(); } else if(MONEY) moneyDraw();
-  else (el('view')||NOEL).innerHTML='<h2>Money</h2><div class="card eq" style="display:block">'+sk(3)+'</div><div class="card">'+sk(5)+'</div>';
+  else (el('view')||NOEL).innerHTML='<h2>Money</h2><div class="mt"><div class="card">'+sk(5)+'</div><div class="card">'+sk(5)+'</div></div><div class="card">'+sk(5)+'</div>';
   var r=await call('cc-money',{op:'get'}); if(TAB!=='money')return;
   if(!r||r.ok===false||!r.revenue||!r.unit||!r.usage){ if(!MONEY) (el('view')||NOEL).innerHTML='<h2>Money</h2><div class="card now warn"><i class="ti ti-cloud-off"></i><div><b>Couldn\u2019t load your money</b><span>'+esc((r&&r.error)||'Try again in a moment.')+'</span></div><button class="btn sm" style="margin-left:auto" onclick="tab(\'money\')">Try again</button></div>'; else say('Couldn\u2019t get fresh numbers. These are the last ones.'); return; }
   if(MFED||document.querySelector('#view details[open] input:focus')) return; /* never redraw under someone who's typing */
   MONEY=r; moneyDraw();
 }
 var MFED=false, MOPEN={};
+/* a picture for a bill, by its name */
+var BILL_IC=[[/claude|anthropic|openai|\bai\b/i,'sparkles'],[/supabase|database|hosting|server/i,'database'],[/resend|e-?mail/i,'mail'],[/higgsfield|video/i,'movie'],[/apple/i,'brand-apple'],[/google play|android/i,'brand-google-play'],[/google/i,'brand-google'],[/domain|website/i,'world'],[/llc|legal|state|tax/i,'building-bank'],[/insur/i,'shield-check'],[/twilio|phone/i,'phone'],[/github/i,'brand-github'],[/yelp|ads?\b|market/i,'speakerphone']];
+function billIc(n){ for(var i=0;i<BILL_IC.length;i++) if(BILL_IC[i][0].test(n)) return BILL_IC[i][1]; return 'receipt'; }
+/* what if: this many customers on one plan, every one using all they get, less the bills */
+var WIF={plan:'foundation',n:null};
+function wifPlan(){ var P=MONEY.plans||[]; return P.filter(function(x){return x.plan===WIF.plan;})[0]||P[0]; }
+function wifNeed(p){ var k=p.price-p.worst_cost, out=MONEY.fixed_month+(+(MONEY.variable||{}).command_center_ai||0); return {k:k,out:out,be:k>0?Math.max(1,Math.ceil(out/k)):0}; }
+function wifPick(k){ WIF.plan=k; WIF.n=null; moneyWif(1); }
+function moneyWif(all){ var p=wifPlan(), box=el('mwB'); if(!p||!box) return; var d=wifNeed(p), max=Math.max(20,Math.ceil(d.be*2/10)*10); if(WIF.n==null) WIF.n=d.be||1;
+  if(all) box.innerHTML='<span class="dseg">'+MONEY.plans.map(function(x){return '<button class="'+(x.plan===p.plan?'on':'')+'" onclick="wifPick(\''+esc(x.plan)+'\')">'+esc(x.name)+'</button>';}).join('')+'</span><div class="q"><b id="mwN"></b><span id="mwL"></span></div><input type="range" id="mwR" min="0" max="'+max+'" value="'+WIF.n+'" aria-label="How many customers" oninput="WIF.n=+this.value;moneyWif()"><div class="mo" id="mwO"></div>';
+  var left=Math.round(WIF.n*d.k-d.out), r=el('mwR'), o=el('mwO'), t=WIF.n+' '+p.name+' customer'+(WIF.n===1?'':'s'); r.style.setProperty('--p',(WIF.n/ +r.max*100)+'%'); r.setAttribute('aria-valuetext',t+', '+(left<0?'you cover ':'you keep ')+money0(Math.abs(left)));
+  el('mwN').textContent=WIF.n; el('mwL').textContent=p.name+' customer'+(WIF.n===1?'':'s')+' at '+money0(p.price)+' a month';
+  o.className='mo'+(left>=0?' up':''); o.innerHTML='<small>'+(left<0?'You\u2019d still cover, each month':'You\u2019d keep, each month')+'</small><b>'+money0(Math.abs(left))+'</b><small>'+(d.be?d.be+' '+esc(p.name)+' customer'+(d.be===1?'':'s')+' pay'+(d.be===1?'s':'')+' all your bills.':'This plan costs more than it brings in.')+'</small>'; }
 function moneyDraw(){
   var r=MONEY, u=r.unit, v=r.variable||{}, tw=r.twilio, F=(r.fixed||[]).slice(), plans=r.plans||[], ck=r.checklist||[];
   var li=function(l,sub,b){return '<li><span>'+l+(sub?'<small>'+sub+'</small>':'')+'</span><b>'+b+'</b></li>';};
   var reg=F.filter(function(x){return x.every!=='once';}).sort(function(a,b){return (b.every==='year'?b.usd/12:b.usd)-(a.every==='year'?a.usd/12:a.usd);}), once=F.filter(function(x){return x.every==='once';});
-  var use=[['Lisa\u2019s phone calls',v.calls,r.usage.minutes+' minutes'],['Texts',v.texts,r.usage.texts+' sent'],['Phone numbers',v.numbers,r.usage.numbers+' live'],['Card fees (Stripe)',v.stripe,''],['Sales tax service',v.tax,''],['AI team for customers',v.ai_team,''],['Your own AI team',v.command_center_ai,'In this Command Center']].filter(function(x){return +x[1]>0;});
+  var use=[['Lisa\u2019s calls',v.calls,pl(+r.usage.minutes||0,'minute','minutes'),'phone'],['Texts',v.texts,(+r.usage.texts||0).toLocaleString()+' sent','message'],['Phone numbers',v.numbers,(+r.usage.numbers||0)+' live','device-mobile'],['Card fees',(+v.stripe||0)+(+v.tax||0),'Stripe','credit-card'],['Customers\u2019 AI team',v.ai_team,'','robot'],['Your AI team',v.command_center_ai,'','sparkles']];
   var inp=function(k,l,step,pre,post){return '<label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600">'+l+'<span style="display:flex;align-items:center;gap:4px">'+(pre||'')+'<input id="mu-'+k+'" type="number" step="'+step+'" min="0" value="'+esc(u[k])+'" style="width:100%">'+(post||'')+'</span></label>';};
-  var more=function(k,t,sub,b){return '<details class="card more"'+(MOPEN[k]?' open':'')+' ontoggle="MOPEN.'+k+'=this.open"><summary>'+t+(sub?'<small>'+sub+'</small>':'')+'</summary><div>'+b+'</div></details>';};
+  var more=function(k,t,sub,b){return '<details class="more"'+(MOPEN[k]?' open':'')+' ontoggle="MOPEN.'+k+'=this.open"><summary>'+t+(sub?'<small>'+sub+'</small>':'')+'</summary><div>'+b+'</div></details>';};
   var W=(r.warnings||[]).map(function(w){return '<div class="hl-item '+(w.level==='info'?'':'warn')+'"><i class="ti '+(w.level==='info'?'ti-info-circle':'ti-alert-triangle')+'"></i><div><small style="font-size:13.5px;color:inherit">'+esc(w.text)+'</small></div></div>';}).join('');
   var done=ck.filter(function(c){return c.done;}).length;
-  (el('view')||NOEL).innerHTML='<h2>Money</h2>'+moneyEq(r)
-    +'<div class="home-grid"><div class="card"><div style="display:flex;align-items:center;gap:10px"><b style="flex:1">Bills you always pay</b>'+(MFED?'':'<button class="btn sm" onclick="MFED=true;moneyDraw()"><i class="ti ti-pencil"></i>Change</button>')+'</div>'
-      +(MFED?'<div id="mfList" style="margin-top:12px"></div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn pri sm" onclick="moneySaveFixed(this)">Save</button><button class="btn sm" onclick="moneyFixedAdd()">Add a bill</button><button class="btn sm" onclick="MFED=false;MONEY=null;viewMoney()">Cancel</button></div>'
-        :'<ul class="pay">'+(reg.map(function(x){return li(esc(x.name),x.every==='year'?usd(x.usd)+' once a year':'',usd(x.every==='year'?x.usd/12:x.usd));}).join('')||'<li><span class="muted">None yet.</span></li>')+'<li class="tot"><span>Every month</span><b>'+usd(r.fixed_month)+'</b></li></ul>'
-          +(once.length?'<p class="muted" style="font-size:13px;margin-top:8px">One-time costs, not in the total: '+once.map(function(x){return esc(x.name)+' '+usd(x.usd);}).join(', ')+'.</p>':''))+'</div>'
-    +'<div class="card"><b>Pay as you go this month</b><ul class="pay">'+(use.map(function(x){return li(x[0],x[2],usd(x[1]));}).join('')||'<li><span class="muted">Nothing yet. Calls, texts, card fees and AI show up here.</span></li>')+'<li class="tot"><span>So far</span><b>'+usd(r.variable_total)+'</b></li></ul></div></div>'
-    +(W?'<div class="card" style="margin-top:14px"><b>Good to know</b><div class="hl-list">'+W+'</div></div>':'')
-    +more('p','Do the plans make money?','',
-      '<p class="muted" style="font-size:13px;margin:0 0 4px">If a customer used every minute and text they get. Most use far less.</p><ul class="pay">'+plans.map(function(p){return li(esc(p.name)+', '+money0(p.price)+' a month','Costs you up to '+usd(p.worst_cost)+' \u00b7 '+p.minutes+' minutes, '+p.texts+' texts','<span class="st '+(p.margin>=30?'ok':'warn')+'">You keep '+usd(p.price-p.worst_cost)+'</span>');}).join('')+'</ul>')
+  var inn=+r.revenue.mrr||0, out=r.variable_total+r.fixed_month, left=inn-out, top=Math.max(inn,out,1), pay=r.revenue.paying, mo=new Date().toLocaleDateString('en-US',{month:'long'});
+  var each=function(x){return x.every==='year'?x.usd/12:+x.usd;}, set=reg.filter(function(x){return +x.usd>0;}), unset=reg.filter(function(x){return !(+x.usd>0);}), col=function(i){return 'var(--r'+(i?Math.min(i,5)+'x':'0')+')';}, edit='MFED=true;moneyDraw()';
+  var io=function(c,l,n){return '<div class="'+c+'"><span>'+l+'</span><b>'+money0(n)+'</b><u><i style="width:'+(n>0?Math.max(2,n/top*100):0)+'%"></i></u></div>';};
+  (el('view')||NOEL).innerHTML='<h2>Money</h2><div class="mt"><div class="card mh"><small>'+mo+'</small><b>'+money0(Math.abs(left))+'</b><p>'+(left<0?'is what you\u2019re covering yourself. ':'is yours to keep. ')+(pay?pl(pay,'customer is','customers are')+' paying.':'Nobody is paying yet.')+'</p><div class="mio">'+io('i','Came in',inn)+io('o','Went out',out)+'</div></div>'
+      +(plans.length?'<div class="card mw"><b class="ms-t">What if you had more customers?</b><div id="mwB" style="display:contents"></div></div>':'')+'</div>'
+    +'<div class="card mc"><div class="mc-h"><div><b class="ms-t">Your bills</b><p>every month</p></div><b>'+usd(r.fixed_month)+'</b>'+(MFED?'':'<button class="btn sm" onclick="'+edit+'"><i class="ti ti-pencil"></i>Change</button>')+'</div>'
+      +(MFED?'<div id="mfList" style="margin-top:16px"></div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn pri sm" onclick="moneySaveFixed(this)">Save</button><button class="btn sm" onclick="moneyFixedAdd()">Add a bill</button><button class="btn sm" onclick="MFED=false;MONEY=null;viewMoney()">Cancel</button></div>'
+        :(set.length?'<div class="mbar" aria-hidden="true">'+set.map(function(x,i){return '<i style="flex:'+each(x)+' 1 0;background:'+col(i)+'"></i>';}).join('')+'</div><div class="mg">'+set.map(function(x,i){return '<div class="mi"><span class="ic"><i class="ti ti-'+billIc(x.name)+'"></i><em style="background:'+col(i)+'"></em></span><span>'+esc(x.name)+(x.every==='year'?'<small>'+usd(x.usd)+' a year</small>':'')+'</span><b>'+usd(each(x))+'</b></div>';}).join('')+'</div>':'<p class="muted" style="margin-top:14px">No bills yet.</p>')
+          +(unset.length?'<div class="mn">No price yet:'+unset.map(function(x){return '<button onclick="'+edit+'">'+esc(x.name)+'</button>';}).join('')+'</div>':'')
+          +(once.length?'<div class="mn">Paid once, not counted: '+once.map(function(x){return esc(x.name)+' '+usd(x.usd);}).join(', ')+'</div>':''))+'</div>'
+    +'<div class="card mc"><div class="mc-h"><div><b class="ms-t">Pay as you go</b><p>goes up when people use it</p></div><b>'+usd(r.variable_total)+'</b></div><div class="mg" style="margin-top:16px">'+use.map(function(x){return '<div class="mi"><span class="ic"><i class="ti ti-'+x[3]+'"></i></span><span>'+x[0]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span><b>'+usd(x[1])+'</b></div>';}).join('')+'</div></div>'
+    +(plans.length?'<div class="card mc"><b class="ms-t">What each customer leaves you</b><p class="muted" style="font-size:13.5px;margin-top:2px">If they use every minute and text they get. Most use far less.</p><div class="mp">'+plans.map(function(p){var k=p.price-p.worst_cost, w=Math.max(0,Math.min(100,k/p.price*100)); return '<div><span class="n">'+esc(p.name)+'</span><small>'+money0(p.price)+' a month</small><b>'+usd(k)+'</b><small>you keep</small><u aria-hidden="true"><i style="flex:'+w+'"></i><i style="flex:'+(100-w)+'"></i></u><small>Costs you up to '+usd(p.worst_cost)+' for '+p.minutes+' minutes and '+p.texts+' texts</small></div>';}).join('')+'</div></div>':'')
+    +(W?'<div class="card mc"><b class="ms-t">Good to know</b><div class="hl-list">'+W+'</div></div>':'')
+    +'<div class="card mm">'
     +more('t','Phone company bill',tw&&!tw.error?usd(tw.total)+' this month':'','<div class="muted" style="font-size:13.5px">'+(!tw?'Shows once Twilio is connected.':tw.error?esc(tw.error):'Calls '+usd(tw.calls.usd)+' ('+tw.calls.minutes+' minutes), texts '+usd(tw.sms.usd)+' ('+tw.sms.count+'), numbers '+usd(tw.numbers.usd)+'.')+'</div>')
     +more('u','Prices we\u2019re charged',u.checked_at?'Checked '+esc(String(u.checked_at).slice(0,10)):'Not checked yet',
       '<p class="muted" style="font-size:13px;margin:0 0 10px">Change these only when Twilio, Stripe or Anthropic change their prices.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">'
       +inp('call_min','Lisa, per minute','0.001','$')+inp('text','Per text','0.001','$')+inp('number_month','Number, per month','0.01','$')+inp('a2p_once','Texting registration (once)','1','$')
       +inp('ai_msg','AI Team, per message','0.01','$')+inp('stripe_pct','Stripe fee','0.1','','%')+inp('stripe_fixed','Stripe per charge','0.01','$')+inp('tax_pct','Stripe Tax','0.1','','%')+'</div><button class="btn pri sm" style="margin-top:12px" onclick="moneySaveUnit(this)">Save prices</button>')
     +more('l','Before launch',done+' of '+ck.length+' done','<p class="muted" style="font-size:13px;margin:0 0 6px">Accounts to put in the business\u2019s name. Tick each one when it\u2019s done.</p><div class="hl-list">'
-      +ck.map(function(c){return '<label class="hl-item '+(c.done?'ok':'')+'" style="cursor:pointer"><input type="checkbox" style="width:auto;flex:0 0 auto;margin:2px 0 0" '+(c.done?'checked ':'')+'onchange="moneyCheck(\''+esc(c.key)+'\',this)"><div><b>'+esc(c.title)+'</b>'+(c.note||c.done?'<small>'+esc(c.note)+(c.done?(c.note?' \u00b7 ':'')+'done '+esc(c.done):'')+'</small>':'')+'</div></label>';}).join('')+'</div>');
-  if(MFED) moneyFixedDraw();
+      +ck.map(function(c){return '<label class="hl-item '+(c.done?'ok':'')+'" style="cursor:pointer"><input type="checkbox" style="width:auto;flex:0 0 auto;margin:2px 0 0" '+(c.done?'checked ':'')+'onchange="moneyCheck(\''+esc(c.key)+'\',this)"><div><b>'+esc(c.title)+'</b>'+(c.note||c.done?'<small>'+esc(c.note)+(c.done?(c.note?' \u00b7 ':'')+'done '+esc(c.done):'')+'</small>':'')+'</div></label>';}).join('')+'</div>')+'</div>';
+  moneyWif(1); if(MFED) moneyFixedDraw();
 }
 function moneyFixedDraw(){
   var f=(MONEY&&MONEY.fixed)||[];
-  (el('mfList')||NOEL).innerHTML=f.map(function(x,i){return '<div style="display:grid;grid-template-columns:minmax(0,1fr) 80px 112px 34px;gap:6px;margin-bottom:6px;align-items:center">'
+  (el('mfList')||NOEL).innerHTML=f.map(function(x,i){return '<div class="mfr">'
     +'<input value="'+esc(x.name)+'" oninput="MONEY.fixed['+i+'].name=this.value" aria-label="Name"><input type="number" min="0" step="1" value="'+esc(x.usd)+'" oninput="MONEY.fixed['+i+'].usd=+this.value" aria-label="Dollars">'
     +'<select onchange="MONEY.fixed['+i+'].every=this.value" aria-label="How often">'+[['month','a month'],['year','a year'],['once','once']].map(function(o){return '<option value="'+o[0]+'"'+(x.every===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select>'
     +'<button class="btn sm" title="Remove" aria-label="Remove" onclick="MONEY.fixed.splice('+i+',1);moneyFixedDraw()"><i class="ti ti-x"></i></button></div>';}).join('')||'<span class="muted" style="font-size:13px">None yet.</span>';
