@@ -61,6 +61,7 @@ def faq(s):
 def kind(name):
     """(share card, page type, trade) for a page"""
     if name == 'index.html': return 'default', 'home', None
+    if name.startswith('contractors') or name in ('signup.html', 'help.html'): return 'contractors', 'other', None
     if name == 'compare.html' or name.endswith('-alternative.html'): return 'compare', 'compare', None
     words = re.split(r'[-.]', name)
     trade = next((WORD.get(w, w) for w in words if WORD.get(w, w) in TRADES + ['countertops', 'pools', 'trim']), None)
