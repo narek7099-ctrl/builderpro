@@ -529,7 +529,7 @@ html,body{margin:0;background:#f6f8fb;font-family:'Inter','Space Grotesk',system
 #est-embed .e-vizphoto,#est-embed .e-vizsplit>.e-vizphoto{display:none !important;}
 #est-embed .e-vizsplit{display:block !important;}
 </style>
-<link rel="stylesheet" href="tool-skin-est.css?v=6dff0134"><script src="tool-skin-est.js?v=398f5030" defer></script></head>
+<link rel="stylesheet" href="tool-skin-est.css?v=c7c84c24"><script src="tool-skin-est.js?v=398f5030" defer></script></head>
 <body><div class="est-stage"><div id="est-embed-shell"></div></div>
 <script>
 /* ═══════════════════════════════════════════════════
@@ -1063,7 +1063,7 @@ function eSetTool(t){
   if(db) db.classList.toggle('on',t==='draw');
   if(pb) pb.classList.toggle('on',t==='pan');
   if(mb) mb.classList.toggle('on',t==='measure');
-  if(eLmap){ eLmap.getContainer().style.cursor=(t==='pan')?'':'crosshair'; if(t==='pan') eLmap.dragging.enable(); else eLmap.dragging.disable(); }
+  if(eLmap){ eLmap.getContainer().style.cursor=(t==='pan')?'':'crosshair'; eLmap.dragging.enable();  /* the map can be dragged in every mode; a tap marks a corner (2026-12-26) */ }
 }
 function eSetDrawMode(active){ eSetTool(active?'draw':'pan'); }
 function eOnMapClick(e) {
@@ -2099,7 +2099,7 @@ html body #est-embed#est-embed .e-mresult{border:0 !important;border-radius:14px
       .then(function(r){return r.ok?r.json():[];}).then(function(rows){ if(Array.isArray(rows)&&rows[0]&&rows[0].theme) apply(rows[0].theme); }).catch(function(){});
   }
 })();
-</script><script src="result-plus.js?v=2bdc66ea" data-trade="general" defer></script></body><style>
+</script><script src="tool-art.js?v=346cf5bb" data-trade="general"></script><script src="result-plus.js?v=2bdc66ea" data-trade="general" defer></script></body><style>
 #est-embed button,#est-embed [class*=btn]{transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,filter .2s;}
 #est-embed button:hover,#est-embed [class*=btn]:hover{transform:translateY(-2px);filter:brightness(1.06);}
 #est-embed button:active{transform:scale(.95);}

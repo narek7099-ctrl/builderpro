@@ -76,8 +76,9 @@
 
   /* the dashboard's map is just the map (2026-12-07: no "View all"); the one on Active jobs says what a tap does */
   function html(aj) {
-    return '<div class="bp-hmap-m" aria-hidden="true"></div>'
+    return '<div class="bp-hmap-m" aria-hidden="true" data-no-ptr></div>'
       + (aj ? '<button type="button" class="bp-hmap-go" aria-label="Open Driving routes"><span class="ms" aria-hidden="true">route</span>Driving routes</button>' : '')
+      + '<div class="bp-hmap-z" role="group" aria-label="Map"><button type="button" class="fit" data-z="fit" aria-label="Show all jobs"><span class="ms" aria-hidden="true">my_location</span></button><button type="button" data-z="in" aria-label="Zoom in"><span class="ms" aria-hidden="true">add</span></button><button type="button" data-z="out" aria-label="Zoom out"><span class="ms" aria-hidden="true">remove</span></button></div>'
       + '<span class="bp-hmap-c">&copy; OpenStreetMap</span>';
   }
   /* dashboard → the map on Active jobs */
@@ -103,7 +104,8 @@
         else if (P.length === 1) map.setView([P[0].lat, P[0].lng], 11, { animate: false });
       } catch (e) {}
     };
-    fit(); setTimeout(fit, 250);
+    box._fit = fit; box._moved = false; box.classList.remove('is-moved');
+    fit(); setTimeout(function () { if (!box._moved) fit(); }, 250);
     /* no pinned job yet: center on the business (looked up once, then remembered) */
     if (!P.length && !emp()) {
       var co = (window.bpSettingsGet && bpSettingsGet().company) || {}, a = String(co.address || '').trim();
@@ -130,6 +132,7 @@
     var map = box._map, gl = box._gl, el = box.querySelector('.bp-hmap-m'); if (!map || !gl || !el) return;
     gl.once('render', function () {
       try {
+        if (box._moved) return;   /* only the view that shows every job is kept */
         var c = gl.getCanvas(), r = c.getBoundingClientRect(), b = el.getBoundingClientRect(); if (b.width < 50 || r.width < 50) return;
         var f = c.width / r.width, z = Math.min(1, 900 / b.width), o = document.createElement('canvas'); o.width = Math.round(b.width * z); o.height = Math.round(b.height * z);
         o.getContext('2d').drawImage(c, (b.left - r.left) * f, (b.top - r.top) * f, b.width * f, b.height * f, 0, 0, o.width, o.height);
@@ -143,17 +146,32 @@
 
   function draw(box) {
     var el = box.querySelector('.bp-hmap-m'); if (!el || !window.L || box._map) return;
-    var map = L.map(el, { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false, tap: false, zoomSnap: 0.25, fadeAnimation: false, zoomAnimation: false }).setView(US, 3);
+    /* one finger or the mouse moves it, two fingers or the buttons zoom (owner, 2026-12-26: "make the map draggable and
+       moveable"). The wheel still scrolls the page. A tap that isn't a drag works as before. */
+    var map = L.map(el, { zoomControl: false, attributionControl: false, dragging: true, inertia: true, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: true, zoomSnap: 0.25, zoomDelta: 1, minZoom: 3, maxZoom: 18, fadeAnimation: false, zoomAnimation: false }).setView(US, 4);
+    L.DomEvent.disableClickPropagation(box.querySelector('.bp-hmap-z'));
+    box.querySelector('.bp-hmap-z').addEventListener('click', function (e) {
+      var b = e.target.closest('button'), k = b && b.getAttribute('data-z'); if (!k) return; e.stopPropagation();
+      if (k === 'fit') { box._moved = false; box.classList.remove('is-moved'); if (box._fit) box._fit(); return; }
+      map.setZoom(map.getZoom() + (k === 'in' ? 1 : -1)); moved();
+    });
+    var moved = function () { box._moved = true; box.classList.add('is-moved'); };
+    map.on('dragstart', function () { box._drag = true; moved(); });
+    map.on('dragend', function () { setTimeout(function () { box._drag = false; }, 60); });
+    el.addEventListener('touchstart', function (e) { if (e.touches.length > 1) { box._drag = true; moved(); } }, { passive: true });
+    el.addEventListener('touchend', function (e) { if (!e.touches.length) setTimeout(function () { box._drag = false; }, 60); }, { passive: true });
     box._map = el._map = map; box._dark = dark();
     map.on('layeradd', function (e) { var gl = e.layer && e.layer.getMaplibreMap && e.layer.getMaplibreMap(); if (!gl) return; box._gl = gl; if (box._dark) night(gl); gl.on('idle', function () { if (box._gl === gl && (!box.classList.contains('is-live') || box._ps !== key())) { box._ps = key(); settled(box); } }); });
     try { bpTileLayer(map, 'street'); } catch (e) {}
     pins(box);
     box.addEventListener('click', function (e) {
-      if (emp()) {   /* the pin under the finger opens its job; anywhere else, all of them */
-        var at = map.mouseEventToContainerPoint(e), hit = null, far = 34;
-        pts(jobs()).forEach(function (p) { var d = map.latLngToContainerPoint([p.lat, p.lng]).distanceTo(at); if (d < far) { far = d; hit = p; } });
-        if (hit && window.bpCrewOpen) bpCrewOpen(hit.id); else bpNav('crewprojects'); return;
-      }
+      if (box._drag) return;   /* the end of a drag, not a tap */
+      /* the pin under the finger opens its job; anywhere else, all of them */
+      var at = map.mouseEventToContainerPoint(e), hit = null, far = emp() ? 34 : 24;
+      if (e.target.closest('.bp-hmap-go')) at = L.point(-99, -99);
+      pts(jobs()).forEach(function (p) { var d = map.latLngToContainerPoint([p.lat, p.lng]).distanceTo(at); if (d < far) { far = d; hit = p; } });
+      if (emp()) { if (hit && window.bpCrewOpen) bpCrewOpen(hit.id); else bpNav('crewprojects'); return; }
+      if (hit && window.bpProjOpen) { bpProjOpen(hit.id); return; }
       if (box.classList.contains('aj')) { if (window.bpRoutesOpen) bpRoutesOpen(); } else toJobs(); });
   }
   /* the kept map, back on the page: same tiles, only the pins catch up */

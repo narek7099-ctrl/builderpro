@@ -1,5 +1,20 @@
 /* The jobs map on the home screen (portal/homemap.js), 2026-12-07: no frame, the edges fade into the page */
 #bpx .bp-hmap { position: relative; cursor: pointer; isolation: isolate }
+/* drag it (2026-12-26) */
+#bpx .bp-hmap-m { touch-action: none }
+#bpx .bp-hmap-m.leaflet-grab { cursor: grab }
+#bpx .bp-hmap-m.leaflet-dragging, #bpx .bp-hmap-m.leaflet-dragging * { cursor: grabbing !important }
+#bpx .bp-hmap-z { position: absolute; right: 4%; top: 22%; z-index: 2; display: flex; flex-direction: column; gap: 6px }
+#bpx .bp-hmap-z button { all: unset; box-sizing: border-box; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #1F2125; cursor: pointer; box-shadow: 0 1px 2px rgba(31,33,37,.08), 0 6px 18px rgba(31,33,37,.12) }
+#bpx .bp-hmap-z button:focus-visible { outline: 3px solid #16C79A; outline-offset: 2px }
+#bpx .bp-hmap-z .ms { font-size: 20px }
+#bpx .bp-hmap-z .fit { visibility: hidden; opacity: 0; transition: opacity .2s }
+#bpx .bp-hmap.is-moved .bp-hmap-z .fit { visibility: visible; opacity: 1; color: #0B8E69 }
+#bpx .bp-hmap:not(.is-live) .bp-hmap-z { visibility: hidden }
+#bpx.bpx-dark .bp-hmap-z button { background: #353A40; color: #E8ECF3; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 6px 18px rgba(0,0,0,.35) }
+@al .bp-hmap-z { right: 16px !important; top: 16% !important }
+/* phones pinch: only "show all jobs" stays, and only after moving */
+@al .bp-hmap-z button:not(.fit) { display: none !important }
 #bpx .bp-hmap-m { position: absolute; inset: 0; background: transparent !important; z-index: 0;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
           mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%) }

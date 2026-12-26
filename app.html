@@ -4255,6 +4255,7 @@ var _bpContacts=[];
   function bpDrawCalendar(){
     var mn=['January','February','March','April','May','June','July','August','September','October','November','December'];
     var y=_bpCalDate.getFullYear(), m=_bpCalDate.getMonth();
+    if(!q('bpx-calmonth')) return;   /* booked from another screen */
     q('bpx-calmonth').textContent=mn[m]+' '+y;
     var first=new Date(y,m,1), startDow=first.getDay(), days=new Date(y,m+1,0).getDate();
     var today=new Date(); var isThisMonth=(today.getFullYear()===y&&today.getMonth()===m);
@@ -4285,12 +4286,12 @@ var _bpContacts=[];
     q('bpx-upnext').innerHTML=uh;
   }
   function bpFindEv(id){ for(var i=0;i<_bpEvents.length;i++){ if(_bpEvents[i].id===id) return _bpEvents[i]; } return null; }
-  function bpLAOffset(dateStr,timeStr){ try{ var probe=new Date(dateStr+'T'+(timeStr||'12:00')+':00'); var tz=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',timeZoneName:'longOffset'}).formatToParts(probe).find(function(x){return x.type==='timeZoneName';}).value; return (tz.replace('GMT','')||'-08:00'); }catch(e){ return '-08:00'; } }
-  function bpFormatLA(d){ var g={}; new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d).forEach(function(x){g[x.type]=x.value;}); var off; try{ off=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',timeZoneName:'longOffset'}).formatToParts(d).find(function(x){return x.type==='timeZoneName';}).value.replace('GMT',''); }catch(e){ off='-08:00'; } if(g.hour==='24') g.hour='00'; return g.year+'-'+g.month+'-'+g.day+'T'+g.hour+':'+g.minute+':00'+(off||'-08:00'); }
+  function bpLAOffset(dateStr,timeStr){ var o=-new Date(dateStr+'T'+(timeStr||'12:00')+':00').getTimezoneOffset()||0, a=Math.abs(o), p=function(n){return (n<10?'0':'')+n;}; return (o<0?'-':'+')+p(Math.floor(a/60))+':'+p(a%60); }   /* the zone this phone or computer is in, the one times are shown in (it was always California's, 2026-12-26) */
+  function bpFormatLA(d){ var p=function(n){return (n<10?'0':'')+n;}, day=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()), t=p(d.getHours())+':'+p(d.getMinutes()); return day+'T'+t+':00'+bpLAOffset(day,t); }
   function bpLAParts(iso){ var f=bpFormatLA(new Date(iso)); return {date:f.slice(0,10), time:f.slice(11,16)}; }
   function bpMkISO(dateStr,timeStr){ return dateStr+'T'+timeStr+':00'+bpLAOffset(dateStr,timeStr); }
   function bpSlotMsg(res){ var m=''; try{ m=JSON.parse(res.detail||'{}').message||''; }catch(e){} if(/no longer available|not available/i.test(m)) return 'That time isn\'t available. Please pick another.'; return 'Could not save'+(res.status?(' ('+res.status+')'):'')+'. Please try again.'; }
-  async function bpCalWrite(payload){ if(payload.cal===undefined) payload.cal=(_bpCalKind==='all'?(window._bpApptCal||'inspection'):_bpCalKind); return bpFx(GHL_CAL_URL,payload).then(function(r){return r.json();}); }
+  async function bpCalWrite(payload){ if(payload.cal===undefined) payload.cal=(_bpCalKind==='all'?(window._bpApptCal||'inspection'):_bpCalKind); return bpFx(GHL_CAL_URL,payload).then(function(r){return r.json();}).catch(function(){ return {ok:false}; }); }   /* never leaves a button on "Booking…" */
   var _bpSlotSel=null;
   async function bpLoadSlots(containerId){
     var el=q(containerId); if(!el) return;
@@ -5160,10 +5161,12 @@ function bpCalUnsched(){
   window.bpCalRedrawMonth=function(){ bpDrawCalendar(); };
   function bpDrawCalendar(){
     if(window.bpCalDayRedraw) bpCalDayRedraw();
+    if(!q('bpx-calmonth')&&!q('bpx-calgrid')&&!q('bpx-dayview')) return;
     if(_bpCalView==='day'){ bpDrawDay(); bpCalSide(); return; }
     if(_bpCalView==='week'){ bpDrawWeek(); bpCalSide(); return; }
     var mn=['January','February','March','April','May','June','July','August','September','October','November','December'];
     var y=_bpCalDate.getFullYear(), m=_bpCalDate.getMonth();
+    if(!q('bpx-calmonth')) return;   /* booked from another screen */
     q('bpx-calmonth').textContent=mn[m]+' '+y;
     var first=new Date(y,m,1), startDow=first.getDay(), days=new Date(y,m+1,0).getDate();
     var today=new Date(); var isThisMonth=(today.getFullYear()===y&&today.getMonth()===m);
@@ -5397,7 +5400,7 @@ function bpCalUnsched(){
   var _bpBookManual=false;
   function bpMdtManual(el){
     _bpBookManual=true; var d=new Date(Date.now()+86400000), p=function(n){return (n<10?'0':'')+n;};
-    el.innerHTML='<div class="bpx-slotempty" style="text-align:left;margin-bottom:8px">Your booking calendar isn’t connected, so pick the day and time yourself. It goes on your BuilderPro calendar.</div>'
+    el.innerHTML='<div class="bpx-slotempty" style="text-align:left;margin-bottom:8px">Open times didn’t load, so pick the day and time yourself. It goes on your BuilderPro calendar.</div>'
       +'<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px"><label style="margin:0">Day<input type="date" id="bpx-bk-mday" value="'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'"></label>'
       +'<label style="margin:0">Time<input type="time" id="bpx-bk-mtime" value="09:00"></label></div>';
   }
@@ -5500,7 +5503,7 @@ function bpCalUnsched(){
     btn.disabled=true; btn.textContent='Booking\u2026';
     var who=bpBookCrewName();
     var res=await bpCalWrite({action:'create',cal:'inspection',contactId:cid,startTime:startISO,endTime:endISO,title:(q('bpx-bk-title').value.trim()||'Roof Inspection')+(who?' · '+who:''),address:q('bpx-bk-addr').value.trim()});
-    if(res.ok&&who){ var sd=new Date(startISO), p2=function(n){return (n<10?'0':'')+n;}; bpBookCrewVisit(cid,String(startISO).slice(0,10),String(startISO).slice(11,16)||(p2(sd.getHours())+':'+p2(sd.getMinutes())),60,'inspection',q('bpx-bk-title').value.trim()||'Inspection',q('bpx-bk-addr').value.trim()); }
+    if(res.ok&&who){ var sl=bpLAParts(startISO); bpBookCrewVisit(cid,sl.date,sl.time,60,'inspection',q('bpx-bk-title').value.trim()||'Inspection',q('bpx-bk-addr').value.trim()); }
     if(res.ok){ msg.style.color='#087F61'; msg.textContent=(res.queued?'Booked on this phone. It goes on your calendar when you’re back online.':'Booked.')+(who?' '+who+' will see it in their app.':''); setTimeout(function(){ bpCloseModal(); bpLoadCalendar(); },who?1300:700); }
     else { msg.style.color='#B54A3C'; msg.textContent=bpSlotMsg(res); btn.disabled=false; btn.textContent='Book'; }
   };
@@ -5592,13 +5595,13 @@ function bpCalUnsched(){
   function bpMkISO(dateStr,timeStr){ return dateStr+'T'+timeStr+':00'+bpLAOffset(dateStr,timeStr); }
 
 /* ==== bpLAOffset ==== */
-  function bpLAOffset(dateStr,timeStr){ try{ var probe=new Date(dateStr+'T'+(timeStr||'12:00')+':00'); var tz=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',timeZoneName:'longOffset'}).formatToParts(probe).find(function(x){return x.type==='timeZoneName';}).value; return (tz.replace('GMT','')||'-08:00'); }catch(e){ return '-08:00'; } }
+  function bpLAOffset(dateStr,timeStr){ var o=-new Date(dateStr+'T'+(timeStr||'12:00')+':00').getTimezoneOffset()||0, a=Math.abs(o), p=function(n){return (n<10?'0':'')+n;}; return (o<0?'-':'+')+p(Math.floor(a/60))+':'+p(a%60); }   /* the zone this phone or computer is in, the one times are shown in (it was always California's, 2026-12-26) */
 
 /* ==== bpLAParts ==== */
   function bpLAParts(iso){ var f=bpFormatLA(new Date(iso)); return {date:f.slice(0,10), time:f.slice(11,16)}; }
 
 /* ==== bpFormatLA ==== */
-  function bpFormatLA(d){ var g={}; new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d).forEach(function(x){g[x.type]=x.value;}); var off; try{ off=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',timeZoneName:'longOffset'}).formatToParts(d).find(function(x){return x.type==='timeZoneName';}).value.replace('GMT',''); }catch(e){ off='-08:00'; } if(g.hour==='24') g.hour='00'; return g.year+'-'+g.month+'-'+g.day+'T'+g.hour+':'+g.minute+':00'+(off||'-08:00'); }
+  function bpFormatLA(d){ var p=function(n){return (n<10?'0':'')+n;}, day=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()), t=p(d.getHours())+':'+p(d.getMinutes()); return day+'T'+t+':00'+bpLAOffset(day,t); }
 
 /* ==== bpModal ==== */
   function bpModal(html){ var old=q('bpx-modal'); if(old) old.remove(); var m=document.createElement('div'); m.className='bpx-modal'; m.id='bpx-modal'; m.innerHTML='<div class="bpx-modalcard">'+html+'</div>'; m.onclick=function(e){ if(e.target===m) bpCloseModal(); }; if(!old) window._bpModalRet=document.activeElement; document.getElementById('bpx').appendChild(m);
@@ -7544,6 +7547,7 @@ window.bpCrewBookSave=function(){
   bpJobsSet(jobs); bpCloseModal(); pjAfterEdit();
 };
 window.bpPjBookOpen=function(crewId,iso,t){
+  if(!/^\d{4}-\d\d-\d\d/.test(iso||'')) iso=bpFormatLA(new Date()).slice(0,10);
   var c=pjCrew(crewId), jobs=bpJobsGet().filter(function(j){return j.status==='active';});
   var already=pjOnDay(iso);
   var d=new Date(iso+'T12:00:00').toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'});
@@ -7765,7 +7769,7 @@ async function bpPjDraw(jobs){
   var el=q('pjMap'); if(!el||!window.L)return;
   if(_pjMap){ try{_pjMap.remove();}catch(e){} _pjMap=null; }
   el.innerHTML='';
-  _pjMap=L.map('pjMap',{zoomControl:true,scrollWheelZoom:false}).setView([39.5,-98.35],4);
+  _pjMap=L.map('pjMap',{zoomControl:true,scrollWheelZoom:true}).setView([39.5,-98.35],4);
   /* the shared keyless basemap chain (map kit), with its fallbacks */
   bpTileLayer(_pjMap,'street');
   _pjLayer={pins:L.layerGroup().addTo(_pjMap),route:null,mk:{}};
@@ -8571,7 +8575,7 @@ window.bpProjPhotoDel=function(i){
   var gone=(j.photos||[]).splice(i,1)[0]; if(window.bpPF)bpPF.remove(gone); bpProjPhotosRender(j);
 };
 /* "Paid so far" typed by hand: the difference gets its own tracking number (portal/moneylog.js) */
-function bpTrackTyped(j,was){ var d=Math.round(((+j.collected||0)-was)*100)/100; if(!d||!window.bpTrack) return; var r=bpTrack({amount:d,method:'typed',job:j}); if(r&&d>0&&window.bpToast) setTimeout(function(){ bpToast(bpMoneyIn(d)+' recorded. Tracking number '+r+'.','success'); },400); }
+function bpTrackTyped(j,was){ var d=Math.round(((+j.collected||0)-was)*100)/100; if(!d||!window.bpMoneyTrack) return; var r=bpMoneyTrack({amount:d,method:'typed',job:j}); if(r&&d>0&&window.bpToast) setTimeout(function(){ bpToast(bpMoneyIn(d)+' recorded. Tracking number '+r+'.','success'); },400); }
 window.bpProjSave=function(){
   var jobs=bpJobsGet(), j=jobs.filter(function(x){return x.id===_bpProjId;})[0]; if(!j)return;
   var g=function(id){var e2=document.getElementById(id);return e2?e2.value:'';};
@@ -15736,7 +15740,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=263d6ea1b5" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=3453f2add5" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261225c"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15831,7 +15835,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/appfeel.js?v=20261225i"></script>
 <script src="portal/appnav.js?v=20261209s1"></script>
 <script src="portal/weather.js?v=20261207w6"></script>
-<script src="portal/homemap.js?v=20261225m"></script>
+<script src="portal/homemap.js?v=20261226b"></script>
 <script src="portal/faceid.js?v=20261225c"></script>
 <script src="portal/account.js?v=20261208c1"></script>
 <script src="portal/calday.js?v=20261205al2"></script>
