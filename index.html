@@ -2532,10 +2532,20 @@ html body .dlg.au .au-h h2{margin:0;font-size:25px;letter-spacing:-.025em;text-a
   .ai2>span:nth-child(2){flex:1}.ai2 b{display:block;font-size:15.5px}
   body.hmp .empty{margin:0 22px 34px}
   /* the tab bar */
-  .pnav{position:fixed;left:0;right:0;bottom:0;z-index:42;display:grid;grid-template-columns:repeat(5,1fr);padding:0 8px env(safe-area-inset-bottom);background:#fff;border-top:1px solid rgba(21,24,28,.11)}
+  .pnav{position:fixed;left:0;right:0;bottom:0;z-index:42;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 6px env(safe-area-inset-bottom);background:#fff;border-top:1px solid rgba(21,24,28,.11)}
   .pnav[hidden],body.mapon .pnav{display:none}
   .pnav>*{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--pn);font-size:11px;font-weight:500;color:#5F6965}
   .pnav .ms{font-size:27px;font-weight:300}
+  .pnav [data-ck] .ms{width:44px;height:29px;display:grid;place-items:center;border-radius:11px;background:#D5F4E9;color:#075E46;font-size:23px;font-variation-settings:'FILL' 1}
+  .pnav [data-ck]{color:#075E46;font-weight:650}
+  .ckc{margin:4px 22px 30px;padding:18px;border-radius:22px;background:linear-gradient(130deg,#D3F4E8,#EDFAF5)}
+  .ckc-t{display:flex;align-items:center;gap:13px}.ckc-t svg{flex:none;width:52px;height:52px}
+  .ckc h2{margin:0;font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:#0E2A22}.ckc p{margin:4px 0 0;font-size:14px;line-height:1.38;color:#2F5A4C}
+  .ckc-f{display:flex;gap:6px;margin-top:15px;height:52px;padding:0 5px 0 18px;align-items:center;border-radius:999px;background:#fff;box-shadow:0 2px 10px -3px rgba(14,59,46,.2)}
+  html body .lc-out:not(:empty){margin-bottom:30px}
+  .ckc-f:focus-within{box-shadow:0 0 0 2px #0B8E69}
+  .ckc-f input{all:unset;flex:1;min-width:0;font:500 16px var(--sans);color:var(--ink)}.ckc-f input::placeholder{color:#6B7672}
+  .ckc-f button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;height:42px;line-height:42px;padding:0 20px;border-radius:999px;background:#16C79A;color:#0E2A22;font-size:15px;font-weight:650}.ckc-f button:focus-visible{outline:2px solid #0B8E69;outline-offset:2px}
   .pnav .on{color:#0B7A5B;font-weight:650}.pnav .on .ms{font-weight:500}
   .pnav i{position:absolute;top:7px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#16C79A;color:#06281F;font-style:normal;font-size:11px;font-weight:700;line-height:17px;text-align:center}
   .pnav>:focus-visible{outline:2px solid #0B8E69;outline-offset:-4px;border-radius:14px}
@@ -3196,7 +3206,7 @@ function drawTopPhone(sl, fk) {
   drawNav();
 }
 window.jumpTop = function () { window.scrollTo({ top: 0, behavior: CALM ? 'auto' : 'smooth' }); };
-/* the tab bar: Explore, Saved, Projects, Compare, Log in (Check a contractor is on the home page, in the account sheet and the footer). Pages with their own button at the bottom don't have it */
+/* the tab bar: Explore, Saved, Check (in a mint tile so it's easy to find), Projects, Compare, Log in. Pages with their own button at the bottom don't have it */
 function drawNav() {
   var n = $('pnav'), show = !S.id && S.view !== 'match' && S.view !== 'compare';
   document.body.classList.toggle('pn', show);
@@ -3206,6 +3216,7 @@ function drawNav() {
   var v = S.view, t = function (on, ic, lab, js, h, c) { var a = ' class="' + (on ? 'on' : '') + '"' + (on ? ' aria-current="page"' : '') + ' onclick="' + js + '"'; var b = '<span class="ms">' + ic + '</span>' + (c ? '<i>' + c + '</i>' : '') + '<span>' + lab + '</span>'; return h ? '<a href="' + h + '"' + a + '>' + b + '</a>' : '<button type="button"' + a + '>' + b + '</button>'; };
   n.innerHTML = t(v === 'results', 'search', 'Explore', S.home && v === 'results' ? 'jumpTop();return false' : 'return BPM.home(event)', '/')
     + t(v === 'saved', 'favorite', 'Saved', 'BPM.saved()', '', S.saved.length)
+    + t(v === 'check', 'verified_user', 'Check', 'return BPM.goCheck(event)', '/check.html').replace('<a ', '<a aria-label="Check a contractor" data-ck ')
     + t(v === 'projects', 'home_work', 'Projects', 'return BPM.projects(event)', '/?view=projects')
     + t(v === 'cmpstart', 'compare_arrows', 'Compare', 'return BPM.goCmp(event)', '/?view=compare')
     + t(v === 'account', 'account_circle', S.session ? 'Account' : 'Log in', S.session ? 'BPM.acct()' : "BPM.auth('in')", '');
@@ -3472,7 +3483,13 @@ function tradeRow() {
     + CATS.map(function (c) { return '<button type="button" class="chip' + (on(c) ? ' on' : '') + '" data-pre="' + esc(c[0]) + '" onclick="BPM.cat(\'' + c[0] + '\')"><span class="ms">' + c[2] + '</span>' + c[1] + '</button>'; }).join('') + '</nav>';
 }
 /* "Got a quote already?": the homepage's way into the contractor check (its own page, check.html) */
+/* the phone home page's first card: type a name or license number right there */
+function checkCard() {
+  return '<section class="ckc" aria-labelledby="ckcH"><div class="ckc-t">' + hxIcon('lic') + '<div><h2 id="ckcH">Check a contractor</h2><p>Got a quote? See their license, insurance and score before you sign.</p></div></div>'
+    + '<form class="ckc-f" onsubmit="return BPM.ckHome(this)" role="search"><label class="sr" for="ckcq">Business name or license number</label><input id="ckcq" name="q" autocomplete="off" enterkeyhint="search" maxlength="80" placeholder="Name or license #"><button type="submit">Check</button></form></section>';
+}
 function checkPromo() {
+  if (phone()) return '';
   return '<section class="hsec lc"><div class="lc-card ckp"><div class="lc-hd"><span class="lc-badge"><span class="ms">verified_user</span></span><div><p class="eyebrow">Free contractor check</p><h2>Got a quote already? Check the contractor first.</h2><p>Type their name or license number and see their license, insurance, bond and permit history from public records before you sign.</p></div></div>'
     + '<a class="btn mint" href="/check.html" onclick="return BPM.goCheck(event)">Check a contractor<span class="ms">arrow_forward</span></a></div></section>';
 }
@@ -3527,6 +3544,10 @@ function drawCheck() {
   $('main').innerHTML = '<div class="page hpg hxp">' + checkHead() + nbBox() + checkFoot() + '</div>';
   drawTray();
 }
+BPM.ckHome = function (f) {
+  var q = String(f.elements.q.value || '').trim(); if (q.length < 3) { f.elements.q.focus(); return false; }
+  LC.q = q; BPM.goCheck(); setTimeout(function () { var g = document.querySelector('.hx .lc-f'); if (g) BPM.lic(g); }, 0); return false;
+};
 BPM.goCheck = function (e) { if (e && (e.metaKey || e.ctrlKey)) return true; S.menu = false; go({ check: true }); return false; };
 
 /* ---------- the license check: a license number or a business name -> what the state board's list says ---------- */
@@ -5534,7 +5555,7 @@ function homePhone() {
   var all = S.res || [], nr = title(S.near);
   var sec = hsec2;
   var where = '<button type="button" class="linkb" onclick="BPM.searchSheet()">' + (S.nearGuess ? 'Use your ZIP' : 'Change area') + '</button>';
-  var h = projRow();
+  var h = checkCard() + projRow();
   if (S.err) h += '<div class="empty"><h2>Something went wrong</h2><p>' + esc(S.err) + '</p><button type="button" class="btn mint" onclick="BPM.retry()">Try again</button></div>';
   else if (!S.res || S.busy) h += sec('wait', 'Top rated near ' + esc(nr), '', '', '<div class="pc sk"></div><div class="pc sk"></div>');
   else if (!all.length) h += '<div class="empty"><h2>No pros found near ' + esc(nr) + '</h2><p>BuilderPro covers every licensed contractor in California. Try another ZIP code.</p>' + where + '</div>';

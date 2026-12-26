@@ -754,3 +754,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-25 Command Center: wavy line charts for income, expenses and when it makes money: restore to 93ad80c
 - 2026-12-25 Employee map and Take payment with checks (20261225l): restore to 7a8d532
 - 2026-12-25 AI team map top to bottom, plain green AI mark, drawings on company pages (20261225n): restore to f50c462
+- 2026-12-26 Check a contractor on phones, Command Center looks like the contractor app (20261226a): restore to 836d480
