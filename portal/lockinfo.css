@@ -1,0 +1,48 @@
+/* Settings > Private info (portal/lockinfo.js), 2026-12-26 */
+@uf #pi-host { transition: filter .2s, opacity .2s }
+@uf #pi-host.pi-veil { filter: blur(14px); opacity: .5; pointer-events: none }
+@uf .pi-lock { display: flex; flex-direction: column; align-items: center; padding: 44px 24px 30px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(31,33,37,.05), 0 4px 14px rgba(31,33,37,.05); text-align: center }
+@uf .pi-ic { display: grid; place-items: center; width: 68px; height: 68px; margin: 0 0 18px; border-radius: 22px; background: linear-gradient(150deg, #D5F4E9, #E9F8F2) }
+@uf .pi-ic .ms { font-size: 32px !important; color: #075E46 !important }
+@uf .pi-lock h3 { margin: 0 0 6px !important; font-size: 21px !important; font-weight: 650 !important; letter-spacing: -.02em !important; color: var(--uf-ink) !important }
+@uf .pi-lock p { max-width: 36ch; margin: 0 0 22px !important; font-size: 14.5px !important; line-height: 1.5 !important; color: var(--uf-mu) !important; text-wrap: balance }
+@uf .pi-lock p b { color: var(--uf-ink) }
+@uf .pi-lock > .bpx-btn { width: auto !important }
+@uf .pi-code { position: relative !important; display: block !important; margin: 0 !important; padding: 0 !important; cursor: text }
+@uf .pi-code > span { display: flex; gap: 9px }
+@uf .pi-code i { position: relative; display: block; width: 46px; height: 56px; border: 1.5px solid #D5DCE4; border-radius: 14px; background: #F8FAFC; transition: border-color .15s, background-color .15s }
+@uf .pi-code i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: #0B8E69; transform: scale(0); transition: transform .18s cubic-bezier(.34,1.56,.64,1) }
+@uf .pi-code i.on { border-color: #8FDCC5; background: #EFFAF6 }
+@uf .pi-code i.on::after { transform: none }
+@uf .pi-code:focus-within i.at { border-color: #16C79A; background: #FFFFFF; box-shadow: 0 0 0 3px rgba(22,199,154,.18) }
+@uf .pi-code #pi-in { position: absolute !important; inset: 0 !important; z-index: 1; width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; opacity: 0 !important; font-size: 16px !important }
+@uf .pi-code.no > span { animation: piNo .36s ease }
+@keyframes piNo { 20% { transform: translateX(-8px) } 45% { transform: translateX(7px) } 70% { transform: translateX(-4px) } }
+@uf .pi-msg { min-height: 21px; margin: 14px 0 0; font-size: 14px; line-height: 1.5; font-weight: 500; color: #7A5200 }
+@uf .pi-link { width: auto !important; min-height: 44px !important; margin: 4px 0 0 !important; padding: 0 14px !important; border: 0 !important; border-radius: 12px !important; background: none !important; box-shadow: none !important; color: #087355 !important; font: 600 14px/1 var(--sans) !important; cursor: pointer }
+@uf .pi-link:hover { background: #E4F6EF !important }
+@uf #pi-form { width: 100%; max-width: 340px }
+@uf #pi-form input { width: 100% !important; height: 48px !important; border-radius: 12px !important; font-size: 16px !important }
+@uf .pi-two { display: flex; gap: 10px; margin-top: 8px }
+@uf .pi-two .bpx-btn { flex: 1 1 auto; width: auto !important; margin: 0 !important; white-space: nowrap }
+@uf .pi-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 18px; border-radius: 16px; background: #E4F6EF }
+@uf .pi-ok { display: flex; align-items: center; gap: 10px; min-width: 0; color: #075E46 }
+@uf .pi-ok .ms { font-size: 22px !important; color: #075E46 !important }
+@uf .pi-ok b { font-size: 15px; font-weight: 650 }
+@uf .pi-ok small { font-size: 13.5px; color: #087355 }
+@uf .pi-bar .bpx-btn { display: inline-flex !important; align-items: center; gap: 7px; flex: none; width: auto !important; min-height: 44px !important; margin: 0 !important; padding: 0 18px !important }
+@uf .pi-bar .bpx-btn .ms { font-size: 18px !important; color: inherit !important }
+@uf #bpxViewArea .st .pi-area { display: block !important }
+@uf .pi-area .st-row-t { margin: 0 0 10px }
+@uf .pi-area textarea { width: 100% !important; min-height: 110px !important; resize: vertical }
+@uf .pi-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 14px 4px 0; font-size: 13.5px; color: var(--uf-mu) }
+@media (max-width: 420px) { @uf .pi-code i { width: 41px; height: 52px } @uf .pi-code > span { gap: 7px } @uf .pi-lock { padding: 34px 16px 22px } }
+@uf.bpx-dark .pi-lock { background: #1E2024; box-shadow: none; border: 1px solid #34383E }
+@uf.bpx-dark :is(.pi-ic, .pi-bar) { background: #17392F }
+@uf.bpx-dark :is(.pi-ic .ms, .pi-ok, .pi-ok .ms, .pi-ok small, .pi-link) { color: #6FE0C2 !important }
+@uf.bpx-dark .pi-link:hover { background: rgba(22,199,154,.12) !important }
+@uf.bpx-dark .pi-code i { border-color: #3E444C; background: #24272B }
+@uf.bpx-dark .pi-code i.on { border-color: #2A7D66; background: #17392F }
+@uf.bpx-dark .pi-code i::after { background: #6FE0C2 }
+@uf.bpx-dark .pi-msg { color: #E9C46A }
+@media (prefers-reduced-motion: reduce) { @uf .pi-code.no > span { animation: none } }

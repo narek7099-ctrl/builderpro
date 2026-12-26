@@ -71,3 +71,4 @@ portal/takepay.css
 portal/moneylog.css
 portal/lisaset.css
 portal/round.css
+portal/lockinfo.css
