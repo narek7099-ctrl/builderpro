@@ -9,7 +9,7 @@ back as it was. Pages that must keep working are left alone: the app, sign-up,
 legal pages (stores and payment companies link to them), the offline page and
 internal tools. Run by site/assemble.py after tools/seo.py.
 """
-import glob, io, os, re
+import glob, io, os, re, runpy
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ON = os.path.exists(os.path.join(ROOT, 'site', 'COMING_SOON'))
@@ -21,6 +21,11 @@ KEEP = {'index.html', 'app.html', 'preview.html', 'signup.html', 'privacy.html',
         'check.html'}
 LINE = '<script data-soon>/* coming soon: tools/coming_soon.py */location.replace("/")</script>\n'
 MARK = re.compile(r'<script data-soon>.*?</script>\n?')
+
+
+def green(s):
+    """the site's green in place of the old blue (tools/mintify.py), for the marketing pages and their nav stylesheet"""
+    return runpy.run_path(os.path.join(ROOT, 'tools', 'mintify.py'))['mint'](s)
 
 
 def run():
@@ -36,6 +41,7 @@ def run():
             if not m:
                 continue
             t = t[:m.end()] + LINE + t[m.end():]
+        if 'mkt-nav.css' in t: t = green(t)
         if t != s:
             io.open(f, 'w', encoding='utf-8').write(t)
             changed += 1

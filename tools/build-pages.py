@@ -12,20 +12,19 @@
 
 The city pages are how the site gets found on Google ("roofers in fresno"): one real page per trade and city, made
 from the state license board's public list (data/ca-city-pages.json, no street addresses). Refresh the data:
-  1. in SQL:  grant execute on function public.ca_city_pages(jsonb) to anon;
-  2. curl -s -X POST "$BP_URL/rest/v1/rpc/ca_city_pages" -H "apikey: $ANON" -H "Authorization: Bearer $ANON" \
-       -H "Content-Type: application/json" -d '{"trades": <TRADES below as {slug: classes}>}' -o data/ca-city-pages.json
-  3. in SQL:  revoke execute on function public.ca_city_pages(jsonb) from anon;
+grant execute on public.ca_city_pages_n to anon, call it 25 cities at a time up to 150 (the trades below as
+{slug: classes}), revoke, join the parts into data/ca-city-pages.json, and set DATA_DAY.
 Then: python3 tools/build-pages.py (site/assemble.py runs it too).
 
 Every page counts visits and clicks (phone taps, contractor sign-up clicks) through market_track, like the search.
 """
-import datetime, html, io, json, os, re
+import datetime, gzip, hashlib, html, io, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://builderpro-os.com'
 E = html.escape
 YEAR = datetime.date.today().year
+DATA_DAY = '2026-12-26'   # when data/ca-city-pages.json was last read
 
 # slug, plural, singular, what the search box searches for, license classes, a line about the work
 TRADES = [
@@ -54,6 +53,7 @@ PICS = trade_pics()
 def pic(q):
     d = PICS.get(q); assert d, q
     return '<svg class="ti" viewBox="0 0 32 32" aria-hidden="true">%s</svg>' % d.replace(' id="hv"', '')
+OUT_OF_STATE = {'RENO', 'LAS VEGAS', 'PHOENIX', 'HENDERSON', 'PORTLAND'}
 MIN_N = 5   # fewer licensed than this in a city: no page (too thin to help anyone)
 CA_LABEL = {'A': 'General engineering', 'B': 'General building', 'B2': 'Residential remodeling', 'C2': 'Insulation', 'C4': 'Boilers', 'C5': 'Framing',
     'C6': 'Cabinets & millwork', 'C7': 'Low voltage', 'C8': 'Concrete', 'C9': 'Drywall', 'C10': 'Electrical', 'C11': 'Elevators', 'C12': 'Grading & paving',
@@ -83,7 +83,7 @@ def crumb(items): return {'@type': 'BreadcrumbList', 'itemListElement': [{'@type
 TRACK = r"""<script>
 /* counts this visit and clicks (phone taps, contractor sign-ups) for Command Center > Website. No names, numbers or IPs. */
 (function(){try{
-var on=/[?&]track=1\b/.test(location.search)||(!/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)&&!navigator.webdriver);
+var on=/[?&]track=1\b/.test(location.search)||(!/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)&&!navigator.webdriver&&!/bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent));
 if(!on)return;var K='__ANON__',U='https://ttzwzouhiwdwamuimhpo.supabase.co/rest/v1/rpc/market_track';
 function rid(){var a='';for(var i=0;i<20;i++)a+='abcdefghijklmnopqrstuvwxyz0123456789'.charAt(Math.floor(Math.random()*36));return a;}
 function g(s,k){try{return s.getItem(k)||''}catch(e){return ''}}function p(s,k,v){try{s.setItem(k,v)}catch(e){}}
@@ -113,7 +113,7 @@ def page(path, title, desc, body, kind='visit', q='', near='', graph=None, nav='
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
             '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">',
             '<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block" rel="stylesheet">',
-            '<link rel="stylesheet" href="/assets/market/pages.css?v=%s">' % VER]
+            '<link rel="stylesheet" href="/assets/market/pages.css?v=%s">' % VER] + (['<link rel="stylesheet" href="/assets/market/pro.css">'] if path.startswith(('ca/', 'guides/')) else [])
     if depth:  # pages at the root get the share image from tools/seo.py, like every other page there
         head.append('<meta property="og:site_name" content="BuilderPro"><meta property="og:image" content="%s/assets/og/default.png"><meta name="twitter:image" content="%s/assets/og/default.png">' % (SITE, SITE))
     if graph: head.append(ld({'@context': 'https://schema.org', '@graph': graph}))
@@ -128,7 +128,7 @@ def page(path, title, desc, body, kind='visit', q='', near='', graph=None, nav='
            '<nav class="nav" aria-label="Main">%s</nav>%s</div></header>' % (navh, right))
     foot = ('<footer class="ft"><div class="wrap"><div class="ft-g">'
             '<div><span class="ft-brand"><img src="/assets/brand/logo-mark-64.png" alt="" width="24" height="24">BuilderPro</span><p>Find a licensed contractor in California. Free for homeowners, and no account needed.</p></div>'
-            '<nav aria-label="Homeowners"><b>Homeowners</b><a href="/">Search pros</a><a href="/?view=saved">Saved pros</a><a href="/ca/">Pros by city</a><a href="/?view=projects">My projects</a></nav>'
+            '<nav aria-label="Homeowners"><b>Homeowners</b><a href="/">Search pros</a><a href="/?view=saved">Saved pros</a><a href="/ca/">Pros by city</a><a href="/guides/">Hiring guides</a><a href="/?view=projects">My projects</a></nav>'
             '<nav aria-label="Contractors"><b>Contractors</b><a href="/contractors.html" data-t="pro_cta">For contractors</a><a href="/contractors-how-it-works.html" data-t="pro_cta">How it works</a><a href="/contractors-pricing.html" data-t="pro_cta">Pricing</a><a href="/app.html">Contractor log in</a></nav>'
             '<nav aria-label="Company"><b>BuilderPro</b><a href="mailto:support@builderpro-os.com">Contact us</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="tel:+18184531111">818-453-1111</a></nav>'
             '</div><div class="ft-b"><span>© BuilderPro · California</span><span>License facts come from the California Contractors State License Board\'s public list.</span></div></div></footer>')
@@ -136,7 +136,7 @@ def page(path, title, desc, body, kind='visit', q='', near='', graph=None, nav='
     doc = '\n'.join(head) + '\n<body%s>\n%s\n<main>\n%s\n</main>\n%s\n%s\n</body>\n</html>\n' % (attrs, top, body, foot, TRACK.replace('__ANON__', ANON))
     out = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    io.open(out, 'w', encoding='utf-8').write(doc)
+    if not os.path.exists(out) or io.open(out, encoding='utf-8').read() != doc: io.open(out, 'w', encoding='utf-8').write(doc)
     return path
 
 
@@ -264,16 +264,22 @@ def pricing():
 # ------------------------------------------------------------------ city pages
 def search_form(q, near, label):
     return ('<form class="sq" action="/" method="get" role="search"><span class="ms" aria-hidden="true">search</span>'
-            '<input name="s" value="%s" aria-label="What do you need?"><input class="loc" name="near" value="%s" aria-label="ZIP code or city">'
+            '<input name="s" value="%s" placeholder="Trade or company name" aria-label="What do you need?"><input class="loc" name="near" value="%s" placeholder="ZIP or city" aria-label="ZIP code or city">'
             '<button type="submit">%s</button></form>') % (E(q), E(near), E(label))
 
 
 OKROW = '<div class="okrow"><span><span class="ms">check</span>No account needed</span><span><span class="ms">check</span>Call pros directly</span><span><span class="ms">check</span>Free quotes</span></div>'
 
 
+def pro_links():
+    """who has a page of their own (tools/build-pros.py), and the ones with the most permits per trade and city"""
+    f = os.path.join(ROOT, 'tools', 'data', 'pro-links.json.gz')
+    return json.load(gzip.open(f, 'rt', encoding='utf-8')) if os.path.exists(f) else {'url': {}, 'busy': {}, 'hubs': []}
+
+
 def cities_pages(data):
-    cities = data['cities']
-    pages = {(p['t'], p['c']): p for p in data['pages'] if p['n'] >= MIN_N and p['t'] in TR}
+    cities = [c for c in data['cities'] if c not in OUT_OF_STATE]; links = pro_links()
+    pages = {(p['t'], p['c']): p for p in data['pages'] if p['n'] >= MIN_N and p['t'] in TR and p['c'] not in OUT_OF_STATE}
     made = []
     for (t, c), p in pages.items():
         slug, plural, one, q, cls, work = TR[t]
@@ -285,6 +291,7 @@ def cities_pages(data):
             nm = title_case(name); tel = re.sub(r'\D', '', ph or '')
             labels = [CA_LABEL[x] for x in classes if x in CA_LABEL][:3]
             prof = '/?s=%s&near=%s&id=ca:%s' % (q.replace(' ', '+'), cn.replace(' ', '+'), lic)
+            prof = links['url'].get(lic, prof)
             facts = ['Licensed %d %s' % (yrs, 'year' if yrs == 1 else 'years') if yrs else 'Newly licensed']
             if wc: facts.append('<span class="ok">Workers\' comp</span>')
             if bonded: facts.append('Bonded')
@@ -298,7 +305,7 @@ def cities_pages(data):
         qa = [
             ('How many licensed %s are in %s, CA?' % (plural.lower(), cn), 'There are %d %s in %s with an active California contractor license, according to the Contractors State License Board\'s public list.' % (n, plural.lower(), cn)),
             ('How do I check a %s\'s license in California?' % one, 'Look up their license number on the Contractors State License Board\'s website (cslb.ca.gov). Check that it\'s active, that it covers your kind of work, and whether they carry workers\' comp and a bond. Every listing on BuilderPro shows these facts.'),
-            ('How much can a contractor ask for up front in California?', 'For most home improvement jobs, California law limits the down payment to 10%% of the contract price or $1,000, whichever is less. Be wary of anyone asking for more before work starts.'),
+            ('How much can a contractor ask for up front in California?', 'For most home improvement jobs, California law limits the down payment to 10% of the contract price or $1,000, whichever is less. Be wary of anyone asking for more before work starts.'),
             ('Do I need an account to contact a %s on BuilderPro?' % one, 'No. You can search, call and ask for quotes without making an account. Your name and number only go to the pros you ask.'),
         ]
         body = ('<section class="hero" style="padding-bottom:26px"><div class="wrap"><div class="crumbs"><a href="/">BuilderPro</a> › <a href="/ca/">California</a> › <a href="/ca/%s/">%s</a> › %s</div>'
@@ -308,6 +315,11 @@ def cities_pages(data):
                  '<div class="res">%s</div><div class="more"><a class="btn mint" href="/?s=%s&near=%s">See all %d %s in %s</a></div>'
                  '<p class="note">License facts come from the California Contractors State License Board\'s public list. Check a license before you hire.</p></div></section>') % (
             E(plural.lower()), E(cn), ''.join(rows), q.replace(' ', '+'), cn.replace(' ', '+'), n, E(plural.lower()), E(cn))
+        busy = links['busy'].get(slug + '|' + c, [])
+        if len(busy) >= 3:
+            body += ('<section class="sec"><div class="wrap"><h2>%s in %s with the most permits</h2><p class="sub">Based here, counted from Los Angeles, San Francisco, San Diego County and Marin County permit records.</p><div class="prs">%s</div>%s</div></section>') % (
+                E(plural), E(cn), ''.join('<a class="pr" href="%s"><b>%s</b><span>%s permits on record</span></a>' % (u, E(nm), format(k, ',')) for nm, u, k, _ in busy),
+                '<p class="lk"><a href="/ca/contractors/%s/">All contractors in %s with permits on record</a></p>' % (cs, E(cn)) if cs in links['hubs'] else '')
         body += ('<section class="sec"><div class="wrap narrow prose"><h2>How to hire a %s in %s</h2><ul>'
                  '<li><b>Check the license.</b> Make sure it\'s active and covers %s. Each listing above links to the state\'s record.</li>'
                  '<li><b>Ask about insurance.</b> A contractor with workers\' comp covers their crew if someone gets hurt at your home.</li>'
@@ -344,6 +356,7 @@ def cities_pages(data):
         if cs:
             body += '<section class="sec" style="padding:18px 0"><div class="wrap"><h2 class="th"><a href="/ca/%s/">%s%s</a></h2><nav class="links">%s</nav></div></section>' % (
                 slug, pic(q), E(plural), ''.join('<a href="/ca/%s/%s/">%s</a>' % (slug, city_slug(c), E(title_case(c))) for c in cs[:16]))
+    body += '<section class="sec"><div class="wrap"><div class="band"><div><h2>See who has real permits</h2><p>%s California contractors with city permits in their name: what they build, where, and since when.</p></div><div><a class="btn mint" href="/ca/contractors/">Browse contractors by city</a></div></div></div></section>' % format(len(links['url']), ',') if links['url'] else ''
     made.append(page('ca/index.html', 'Licensed contractors in California by trade and city · BuilderPro',
                      'Find licensed roofers, plumbers, electricians, HVAC and more in California, by city. License, insurance and years in business for every contractor. No account needed.',
                      body, nav='city', graph=[crumb([('BuilderPro', '/'), ('California', '/ca/')])]))
@@ -356,19 +369,88 @@ def cities_pages(data):
     return made
 
 
+# ------------------------------------------------------------------ homeowner guides (facts checked 2026-12-26 against the statutes linked on each page)
+LAW = 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=%s'
+def ref(sec): return '<a href="%s" target="_blank" rel="noopener">Business and Professions Code %s</a>' % (LAW % sec, sec)
+GUIDES = [
+    ('check-a-contractor-license-california', 'How to check a contractor\'s license in California',
+     'Check a California contractor\'s license in two minutes: what active means, which license covers your job, and what the bond and workers\' comp lines tell you.',
+     'It takes two minutes and it\'s free. Do it before you sign anything or hand over a deposit.',
+     [('Get the license number', ['Ask for it. Licensed contractors have to put it on their ads and contracts, so nobody serious will mind.', 'No number? Search the company name on <a href="/check.html">our contractor check</a> or on the state\'s own site, <a href="https://www.cslb.ca.gov" target="_blank" rel="noopener">cslb.ca.gov</a>.']),
+      ('Look at four things', ['<b>Status.</b> It should say active. Expired or suspended means they can\'t legally do the job right now.', '<b>Name.</b> The business on the license should match the business on your quote. If it doesn\'t, ask why.', '<b>Classification.</b> A C-39 covers roofing, C-10 electrical, C-36 plumbing, C-20 heating and air. A class B general contractor runs jobs with several trades.', '<b>Bond and workers\' comp.</b> Both are listed on the record. <a href="/guides/contractor-bond-and-workers-comp/">What they mean for you</a>.']),
+      ('When a license isn\'t needed', ['Small jobs under $1,000 in total can be done without a license, but only if the work needs no building permit and the person has no help and doesn\'t advertise as a contractor. Splitting a bigger job into small bills doesn\'t count. (' + "%s" + ')']),
+      ('Then look at their work', ['A license says they\'re allowed to work. Permits show what they\'ve really done. <a href="/ca/contractors/">Browse contractors with permits on record</a>, or open anyone\'s report from the search.'])], ['7048'],
+     [('Is it free to check a license?', 'Yes, on the state\'s site and on BuilderPro. You don\'t need an account.'), ('What does "suspended" mean?', 'The state has paused the license. Common reasons are a lapsed bond or missing workers\' comp. They can\'t take on work until it\'s fixed.')]),
+    ('contractor-down-payment-california', 'How much can a contractor ask for up front in California?',
+     'California caps the down payment on home improvement jobs at 10% of the price or $1,000, whichever is less. How the rule works, with examples.',
+     'For a home improvement job, the most they can ask for up front is $1,000 or 10% of the contract price, whichever is less.',
+     [('What that means in dollars', ['A $5,000 job: 10% is $500, so $500 is the most.', 'A $10,000 job: 10% is $1,000, so $1,000 is the most.', 'A $60,000 remodel: still $1,000.']),
+      ('After the down payment', ['Payments follow the work. The law says a contractor can\'t collect for work that isn\'t done yet or materials that haven\'t been delivered.', 'Your contract should list each payment: how much, and what has to be finished first. (' + "%s" + ')']),
+      ('If they ask for more', ['Point to the rule and ask them to change the contract. Many will.', 'If they won\'t, walk away. A deposit you can\'t get back is your biggest risk.', 'You can report it to the state license board at <a href="https://www.cslb.ca.gov" target="_blank" rel="noopener">cslb.ca.gov</a>.'])], ['7159'],
+     [('Do special-order materials change the limit?', 'The limit on the down payment stays the same. Materials can be billed once they\'re delivered.'), ('Are there exceptions?', 'A small number of contractors file a special bond with the state that lets them ask for more. It shows on their license record, so check there first.')]),
+    ('cancel-home-improvement-contract-california', 'Can you cancel a contract with a contractor in California?',
+     'You usually have 3 business days to cancel a home improvement contract in California, 5 if you\'re 65 or older, and 7 after a declared disaster. How to do it.',
+     'Usually yes, for a few days after you sign. You don\'t have to give a reason.',
+     [('How long you have', ['<b>Three business days</b> for most home improvement contracts.', '<b>Five business days</b> if you\'re 65 or older.', '<b>Seven business days</b> when the work repairs a home damaged in a declared disaster. (' + "%s" + ')']),
+      ('How to cancel', ['Do it in writing, before midnight on the last day. The contract should come with a notice of cancellation form you can use.', 'Keep a copy, and proof of when you sent it: a photo, an email or a mail receipt.', 'The contractor has to return what you paid within 10 days of getting your notice.']),
+      ('When it doesn\'t apply', ['Some urgent repairs are treated differently when you called the contractor out yourself. The state\'s <a href="https://www.cslb.ca.gov/Resources/GuidesAndPublications/HomeImprovementContractsConsumerGuide.pdf" target="_blank" rel="noopener">guide to home improvement contracts</a> explains the exceptions.', 'After the window closes, what you owe depends on the contract. For a large job, talk to a lawyer first.'])], ['7159'],
+     [('Does Saturday count as a business day?', 'Rules on counting days have details, so don\'t cut it close. Send your notice as early as you can.'), ('Does the contract have to be in writing?', 'For home improvement work, get everything in writing: the scope, price, dates and payment schedule.')]),
+    ('contractor-bond-and-workers-comp', 'Contractor bond and workers\' comp: what they mean for homeowners',
+     'What a California contractor\'s $25,000 bond covers, why workers\' comp matters at your house, and what "exempt" means on a license record.',
+     'Two lines on a license record that are easy to skip. Here\'s what each one does for you.',
+     [('The bond', ['Every licensed contractor in California has to keep a $25,000 bond on file. (' + "%s" + ')', 'It isn\'t insurance for your project. It\'s a limited pot of money that people harmed by a contractor breaking the license law can claim from, and everyone shares the same $25,000.', 'So treat it as a minimum, not as protection for a $100,000 remodel.']),
+      ('Workers\' comp', ['It pays when a worker gets hurt on the job. Without it, an injury at your house can turn into your problem.', 'Concrete, heating and air, asbestos, roofing and tree service contractors must carry it even if they have no employees.', 'Others can file as exempt when they have no employees. The state plans to end that exemption on January 1, 2028. (' + "%s" + ')']),
+      ('If the record says exempt', ['It means they told the state they work alone.', 'Ask who will be at your house. If a crew shows up, ask to see a current workers\' comp certificate.']),
+      ('Ask for liability insurance too', ['General liability covers damage to your home. It isn\'t on most license records, so ask for a certificate from their insurer.'])], ['7071.6', '7125'],
+     [('Where do I see this for a contractor?', 'Search them on <a href="/">BuilderPro</a> and open the report. The insurer and bond company are listed when the state has them.'), ('Does an active license mean they\'re insured?', 'Not fully. It means the bond is on file and workers\' comp is on file or they claimed the exemption. Liability insurance is separate.')]),
+]
+
+
+def guides():
+    made = []
+    for slug, h1, desc, lead, secs, laws, qa in GUIDES:
+        n = iter(laws); html_ = ''
+        for t, items in secs:
+            items = [x.replace('%s', ref(next(n)), 1) if '%s' in x else x for x in items]
+            html_ += '<h2>%s</h2><ul>%s</ul>' % (E(t), ''.join('<li>%s</li>' % x for x in items))
+        path = 'guides/%s/index.html' % slug
+        body = ('<section class="hero ph"><div class="wrap"><div class="crumbs"><a href="/">BuilderPro</a> › <a href="/guides/">Hiring guides</a></div><h1>%s</h1><p class="lead">%s</p></div></section>'
+                '<section class="sec s0"><div class="wrap narrow prose gd">%s<p class="note">Checked December 2026 against the state law linked above. This is general information, not legal advice.</p></div></section>'
+                '<section class="sec"><div class="wrap"><div class="band"><div><h2>Check a contractor before you sign</h2><p>License, insurance, bond, permits and any state board action, free and with no account.</p></div><div><a class="btn mint" href="/check.html">Check a contractor</a></div></div></div></section>'
+                '<section class="sec"><div class="wrap narrow"><h2>Questions</h2>%s</div></section>'
+                '<section class="sec"><div class="wrap"><h2>More guides</h2><div class="prs">%s</div></div></section>') % (E(h1), E(lead), html_, faq_html(qa), ''.join('<a class="pr" href="/guides/%s/"><b>%s</b></a>' % (g[0], E(g[1])) for g in GUIDES if g[0] != slug))
+        made.append(page(path, h1 + ' · BuilderPro', desc, body, kind='more', graph=[crumb([('BuilderPro', '/'), ('Hiring guides', '/guides/'), (h1, '/guides/%s/' % slug)]),
+            {'@type': 'Article', 'headline': h1, 'description': desc, 'datePublished': '2026-12-26', 'dateModified': '2026-12-26', 'author': {'@type': 'Organization', 'name': 'BuilderPro', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'BuilderPro', 'url': SITE + '/'}, 'mainEntityOfPage': SITE + '/guides/%s/' % slug}, faq_ld(qa)]))
+    body = ('<section class="hero ph"><div class="wrap"><div class="crumbs"><a href="/">BuilderPro</a> › Hiring guides</div><h1>Hiring a contractor in California</h1><p class="lead">Short guides to the rules that protect you, in plain words.</p></div></section>'
+            '<section class="sec s0"><div class="wrap"><div class="grid2">%s</div></div></section>') % ''.join('<div class="card"><h3><a href="/guides/%s/">%s</a></h3><p>%s</p></div>' % (g[0], E(g[1]), E(g[2])) for g in GUIDES)
+    made.append(page('guides/index.html', 'Guides to hiring a contractor in California · BuilderPro', 'Plain guides for California homeowners: check a license, know the down payment limit, cancel a contract, and read the bond and workers\' comp lines.', body, kind='more', graph=[crumb([('BuilderPro', '/'), ('Hiring guides', '/guides/')])]))
+    return made
+
+
+def not_found():
+    """404.html: GitHub Pages shows it for any address that isn't there"""
+    page('404.html', 'Page not found · BuilderPro', 'That page isn\'t here. Search for a licensed contractor instead.',
+         '<section class="hero"><div class="wrap"><h1>That page isn\'t here.</h1><p class="lead">It may have moved. Search for a contractor by trade or company name, or start from one of these.</p>%s<nav class="tchips"><a href="/check.html">Check a contractor</a><a href="/ca/">Pros by city</a><a href="/guides/">Hiring guides</a><a href="/contractors.html">For contractors</a></nav></div></section>' % search_form('', '', 'Search'))
+    p = os.path.join(ROOT, '404.html'); s = io.open(p, encoding='utf-8').read()
+    s = re.sub(r'<link rel="canonical"[^>]*>', '<meta name="robots" content="noindex">', s, count=1)
+    s = s.replace('/assets/market/pages.css', '/assets/market/pages.css')
+    io.open(p, 'w', encoding='utf-8').write(s)
+
+
 def sitemap_extra(paths):
     """the city and contractor pages for tools/seo.py's sitemap"""
-    today = datetime.date.today().isoformat()
+    today = DATA_DAY
     io.open(os.path.join(ROOT, 'data', 'pages-sitemap.json'), 'w', encoding='utf-8').write(json.dumps(
         [[SITE + '/' + p.replace('index.html', ''), today, '0.7'] for p in sorted(paths)]))
 
 
 if __name__ == '__main__':
     import sys
-    VER = datetime.date.today().strftime('%Y%m%d') + ('-' + sys.argv[1] if len(sys.argv) > 1 else '')
+    VER = hashlib.md5(open(os.path.join(ROOT, 'assets', 'market', 'pages.css'), 'rb').read()).hexdigest()[:8]   # by content, so a page only changes when it really does
     ANON = anon()
     how(); pricing()   # contractors.html is the whole contractor homepage now (tools/build-home.py)
     data = json.load(io.open(os.path.join(ROOT, 'data', 'ca-city-pages.json'), encoding='utf-8'))
-    made = cities_pages(data)
+    made = cities_pages(data) + guides()
+    not_found()
     sitemap_extra(made)
     print('pages: 3 contractor pages, %d California pages' % len(made))

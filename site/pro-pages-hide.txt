@@ -1,0 +1,2 @@
+# License numbers that must not have a public page (one per line; anything after # is a note).
+# A contractor asked us to take the page down, or the record turned out wrong. Then: python3 tools/build-pros.py

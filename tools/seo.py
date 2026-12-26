@@ -129,15 +129,20 @@ def main():
         k = kind(n)[1]
         return {'home': '1.0', 'calc': '0.9', 'trade': '0.8', 'compare': '0.8'}.get(k, '0.5')
     order = sorted(pages, key=lambda n: (-float(pri(n)), n))
-    xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    xml += ['  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>' % (SITE + ('/' if n == 'index.html' else '/' + n), lastmod(n), pri(n)) for n in order]
-    # the California city pages (/ca/..., tools/build-pages.py), which live in folders
-    extra = os.path.join(ROOT, 'data', 'pages-sitemap.json')
-    if os.path.exists(extra):
-        xml += ['  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>' % tuple(x) for x in json.load(open(extra))]
-    xml.append('</urlset>\n')
-    open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('\n'.join(xml))
-    print('%d pages tagged (%d changed), sitemap has %d' % (len(pages), changed, len(pages)))
+    head = '<?xml version="1.0" encoding="UTF-8"?>\n<%s xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    def urlset(name, rows):
+        xml = head % 'urlset' + ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % r for r in rows) + '</urlset>\n'
+        open(os.path.join(ROOT, name), 'w').write(xml)
+        return name, max(r[1] for r in rows), len(rows)
+    data = lambda f: json.load(open(os.path.join(ROOT, 'data', f))) if os.path.exists(os.path.join(ROOT, 'data', f)) else []
+    # sitemap.xml points at three lists, so Search Console shows how each kind of page is doing:
+    # the site's own pages, the trade and city pages (tools/build-pages.py), a page per contractor (tools/build-pros.py)
+    maps = [urlset('sitemap-main.xml', [(SITE + ('/' if n == 'index.html' else '/' + n), lastmod(n)) for n in order] + [(x[0], x[1]) for x in data('pages-sitemap.json') if '/guides/' in x[0]])]
+    for f, rows in (('sitemap-cities.xml', [(x[0], x[1]) for x in data('pages-sitemap.json') if '/guides/' not in x[0]]), ('sitemap-pros.xml', [(SITE + x[0], x[1]) for x in data('pros-sitemap.json')])):
+        if rows: maps.append(urlset(f, rows))
+    open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(head % 'sitemapindex' + ''.join('  <sitemap><loc>%s/%s</loc><lastmod>%s</lastmod></sitemap>\n' % (SITE, n, d) for n, d, _ in maps) + '</sitemapindex>\n')
+    print('sitemaps: ' + ', '.join('%s %d' % (n, k) for n, _, k in maps))
+    print('%d pages tagged (%d changed)' % (len(pages), changed))
 
 
 if __name__ == '__main__':

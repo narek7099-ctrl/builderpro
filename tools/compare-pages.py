@@ -43,7 +43,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
 .cmp thead th.bp{color:var(--blue)}
 .cmp tbody th{font-weight:600;width:22%;color:var(--ink-2)}
 .cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
-.cmp .g{color:#16794a}.cmp .w{color:#9a3b2e}
+.cmp .g{color:#0B7457}.cmp .w{color:#5A6070}
 .cmp .g:before{content:"\\2713  ";font-weight:700}
 .cmp .w:before{content:"\\2013  ";font-weight:700}
 .note{font-size:12.5px;color:var(--grey);margin-top:12px;line-height:1.6}
@@ -125,7 +125,7 @@ def page(slug, title, desc, h1, lead, cols, intro, fit):
   </div>
   <div class="wrap">
     <div class="grid3">
-      <div class="card"><div class="ci">&#128222;</div><div class="ct">Answers every call</div><p class="cs">Lisa, the AI receptionist, answers calls and texts 24/7, answers questions and books the visit, on every plan. No per-conversation charges.</p></div>
+      <div class="card"><div class="ci">&#128222;</div><div class="ct">Answers every call</div><p class="cs">Lisa, the AI receptionist, answers calls and texts 24/7, answers questions and books the visit, on every paid plan. No per-conversation charges.</p></div>
       <div class="card"><div class="ci">&#127959;&#65039;</div><div class="ct">Built for real projects</div><p class="cs">Good, better and best estimates, signed contracts, payment plans, insurance claims and material orders on one project card.</p></div>
       <div class="card"><div class="ci">&#128200;</div><div class="ct">Brings the work in</div><p class="cs">Cost calculators on your website turn visitors into leads, review requests go out after every job, and we can build your website for $49 a month.</p></div>
     </div>

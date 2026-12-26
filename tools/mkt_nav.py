@@ -25,7 +25,7 @@ LOGO = '<img src="/assets/brand/logo-mark-128.png" alt="" width="26" height="26"
 
 
 def nav(trade='roofing', local=False):
-    t = (lambda k: f'href="#try" data-tool="{k}"') if local else (lambda k: f'href="/?calc={trade}:{k}"')
+    t = (lambda k: f'href="#try" data-tool="{k}"') if local else (lambda k: f'href="/contractors.html?calc={trade}:{k}"')
     return f'''<div class="pnav" role="navigation" aria-label="Primary">
   <div class="pnav_bar">
     <a class="pnav_logo" href="/" aria-label="BuilderPro, home">{LOGO}</a>
@@ -33,9 +33,9 @@ def nav(trade='roofing', local=False):
       <div class="pnav_dd">
         <button type="button" class="pnav_link" aria-expanded="false" aria-haspopup="true">Product{CHEV}</button>
         <div class="pnav_panel" role="menu">
-          <a href="/#simple" role="menuitem"><b>Why BuilderPro</b><small>Built to win the job, then run it</small></a>
-          <a href="/#how" role="menuitem"><b>How it works</b><small>From first call to final payment</small></a>
-          <a href="/#trades" role="menuitem"><b>Every trade</b><small>Roofing, HVAC, remodeling and more</small></a>
+          <a href="/contractors.html#simple" role="menuitem"><b>Why BuilderPro</b><small>Built to win the job, then run it</small></a>
+          <a href="/contractors.html#how" role="menuitem"><b>How it works</b><small>From first call to final payment</small></a>
+          <a href="/contractors.html#trades" role="menuitem"><b>Every trade</b><small>Roofing, HVAC, remodeling and more</small></a>
           <a href="/compare.html" role="menuitem"><b>Compare</b><small>vs Jobber, Housecall Pro, ServiceTitan</small></a>
         </div>
       </div>
@@ -47,8 +47,8 @@ def nav(trade='roofing', local=False):
           <a {t("health")} role="menuitem"><b>Health check</b><small>Six taps to a health score</small></a>
         </div>
       </div>
-      <a href="/#pricing" class="pnav_link">Pricing</a>
-      <a href="/app.html#pros" class="pnav_link">Find a pro</a>
+      <a href="/contractors.html#pricing" class="pnav_link">Pricing</a>
+      <a href="/" class="pnav_link">Find a pro</a>
     </div>
     <div class="pnav_ctas">
       <a href="/app.html?portal=1" class="pnav_login">Log in</a>
@@ -65,18 +65,18 @@ def nav(trade='roofing', local=False):
   </div>
   <div class="pnav_sheet_body">
     <span class="pnav_k">Product</span>
-    <a href="/#simple">Why BuilderPro</a>
-    <a href="/#how">How it works</a>
-    <a href="/#trades">Every trade</a>
-    <a href="/#pricing">Pricing</a>
-    <a href="/#faq">FAQ</a>
+    <a href="/contractors.html#simple">Why BuilderPro</a>
+    <a href="/contractors.html#how">How it works</a>
+    <a href="/contractors.html#trades">Every trade</a>
+    <a href="/contractors.html#pricing">Pricing</a>
+    <a href="/contractors.html#faq">FAQ</a>
     <span class="pnav_k">Tools</span>
     <div class="pnav_tools">
       <a {t("cost")}><b>Cost calculator</b><small>Price range in a minute</small></a>
       <a {t("damage")}><b>Damage check</b><small>Photo to damage report</small></a>
       <a {t("health")}><b>Health check</b><small>Six taps to a score</small></a>
     </div>
-    <a href="/app.html#pros">Find a pro</a>
+    <a href="/">Find a pro</a>
     <a href="/compare.html">Compare</a>
   </div>
   <div class="pnav_sheet_foot">

@@ -23,6 +23,16 @@ site more useful to homeowners.
   - **Each contractor** sees their own numbers in Settings > Find a Pro listing: how often they were shown
     in searches, opened, called, and sent quote requests.
 
+- **A page for every contractor with real permits** (2026-12-26, `tools/build-pros.py`): 14,366 pages at
+  `/ca/pro/<name>-<license>/` with license, insurance, permits by year and kind, areas and similar pros, plus 400
+  city lists at `/ca/contractors/<city>/`. Only contractors with 10+ permits, an active license and no open
+  discipline; one-person businesses only under a business name. To take one down: `site/pro-pages-hide.txt`.
+- **City pages went from 40 to 150 cities** (about 1,850 pages) and list the pros with the most permits.
+- **The 44 trade, calculator and compare pages are back** (they had been sending visitors to the homepage since
+  2026-11-29), recolored green.
+- **Hiring guides** at `/guides/`: license check, down payment limit, cancelling, bond and workers' comp.
+- **Sitemaps** split in three (`sitemap-main`, `-cities`, `-pros`), all listed in `sitemap.xml`. A real 404 page.
+
 ## Next steps, in order
 
 ### 1. Get Google to read the site (this week, needs you, free)
@@ -34,12 +44,10 @@ site more useful to homeowners.
   "City pages (from Google)" in Command Center > Website.
 
 ### 2. More pages Google can find (weeks 2 to 6)
-- Grow from 40 cities to 150 or more. Change `limit 40` in `ca_city_pages`, refresh the data (steps in
-  `tools/build-pages.py`) and rebuild.
 - Add cost guides, for example "How much does a roof replacement cost in Fresno?". Only write them once
   there is real price data from BuilderPro estimates. Made-up numbers hurt trust and rankings.
-- Add a page for each BuilderPro contractor at a stable address, such as `/pro/<name>/`, so their name shows
-  up on Google too. It's also a selling point for the contractor pages.
+- Refresh the license and permit data every month or two and rebuild the contractor pages, so they stay right.
+- When Search Console shows the first pages doing well, lower the 10-permit bar and add more.
 
 ### 3. Get contractors to claim their listings (supply)
 - Command Center > Website lists "Pros people chose" who are **not on BuilderPro yet**. Homeowners already

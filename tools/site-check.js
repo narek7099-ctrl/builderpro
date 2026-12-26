@@ -46,8 +46,12 @@ const noSideScroll = (pg) => pg.evaluate(() => document.documentElement.scrollWi
   // 1. sitemap
   let urls = [];
   try {
-    const xml = await (await fetch(BASE + '/sitemap.xml')).text();
-    urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace('https://builderpro-os.com', BASE));
+    /* sitemap.xml lists the sitemaps: every main page, and a different sample of the city and contractor pages each day */
+    const locs = async (u) => [...(await (await fetch(u)).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace('https://builderpro-os.com', BASE));
+    for (const m of await locs(BASE + '/sitemap.xml')) {
+      const l = await locs(m), k = /-main/.test(m) ? 1 : Math.ceil(l.length / 60), o = Math.floor(Date.now() / 864e5) % k;
+      urls.push(...l.filter((_, i) => i % k === o));
+    }
     if (urls.length < 10) bad('Sitemap', 'only ' + urls.length + ' pages listed');
   } catch (e) { bad('Sitemap', 'could not be read'); }
   for (let i = 0; i < urls.length; i += 8) {
