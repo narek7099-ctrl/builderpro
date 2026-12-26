@@ -3754,7 +3754,7 @@ function sourcesHtml(p, id) {
   f('star', 'Homeowner reviews', 'Left here on BuilderPro by homeowners. A Google rating, when one is shown, comes from Google Maps and isn\'t part of the score.');
   f('visibility_off', 'Not in this report', 'The details of complaints, citations and court cases, and liability insurance.'
     + (p.check ? ' <a href="' + esc(p.check) + '" target="_blank" rel="noopener" data-t="license_click" data-pro="' + esc(id) + '">See them on the state board\'s site</a>.' : ''));
-  return '<div class="sx"><h2>Records checked</h2><ul class="tips rcp">' + li.join('') + '</ul></div>';
+  return '<div class="sx"><h2>Records checked</h2><ul class="tips rcp rcx">' + li.join('') + '</ul></div>';
 }
 /* the rating on Google (2026-12-18, owner: "show the google rating"). Looked up live by the place-rating
    function, only when Google's phone number for the business matches the one on the license, and shown as
@@ -5340,7 +5340,8 @@ var CN_WANT = [['local', 'Lots of permitted work'], ['yrs', 'Years of experience
 var CN_SIZE = [['small', 'Small repair', 'under $5,000'], ['mid', 'Medium project', '$5,000 to $50,000'], ['big', 'Big remodel or build', 'over $50,000'], ['', 'Not sure', '']];
 BPM.cmpOpen = function (skip) {
   var L = S.cmp.slice(0, 3); if (L.length < 2) return;
-  if (skip !== true) {
+  var asked = false; try { asked = sessionStorage.getItem('bpm_cnask') === '1'; } catch (e) {}
+  if (skip !== true && (skip === 'ask' || !asked)) {   /* asked once a visit; "Change answers" asks again */
     var N = CNEED || {}, job = N.job || ls.get('bpm_job') || '';
     var opts = function (name, list, cur) { return '<div class="cnq-o">' + list.map(function (o) { return '<label><input type="radio" name="' + name + '" value="' + o[0] + '"' + (o[0] === (cur || '') ? ' checked' : '') + '><span>' + o[1] + '</span></label>'; }).join('') + '</div>'; };
     T('filter', { q: 'compare:ask' });
@@ -5362,10 +5363,10 @@ BPM.cmpNeed = function (f) {
     if (CNEED.job) ls.set('bpm_job', CNEED.job);
     T('filter', { q: 'compare:need:' + [CNEED.job || '-', CNEED.size || '-', CNEED.want].join(',') });
   } else CNEED = null;
-  try { if (CNEED) sessionStorage.setItem('bpm_cneed', JSON.stringify(CNEED)); else sessionStorage.removeItem('bpm_cneed'); } catch (e) {}
+  try { sessionStorage.setItem('bpm_cnask', '1'); if (CNEED) sessionStorage.setItem('bpm_cneed', JSON.stringify(CNEED)); else sessionStorage.removeItem('bpm_cneed'); } catch (e) {}
   closeDlg(true); BPM.cmpOpen(true);
 };
-BPM.cmpAsk = function () { S.cmp = (S.cids || []).map(function (id) { return cmpPro(id); }).filter(function (p) { return !p.err; }); BPM.cmpOpen(); };
+BPM.cmpAsk = function () { S.cmp = (S.cids || []).map(function (id) { return cmpPro(id); }).filter(function (p) { return !p.err; }); BPM.cmpOpen('ask'); };
 /* who fits the job they described: [points, lines] for each contractor */
 function cmpFit(L, B, fRev) {
   var N = CNEED; if (!N) return '';
