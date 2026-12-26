@@ -142,6 +142,7 @@
 
   /* ================= Settings for employees and subs ================= */
   var MY = [['owner', 'Your account', 'account_circle', 'Your sign-in, password and devices.', 'account password email sign out log out devices face id id badge phone'],
+    ['private', 'Private info', 'lock', 'Your personal details, locked with a code only you know.', 'private personal info locked code pin emergency contact address birthday'],
     ['notify', 'Notifications', 'notifications', 'What you hear about, and when.', 'notifications bell alerts sound quiet hours'],
     ['appearance', 'Appearance', 'palette', 'Light or dark, text size and layout.', 'theme dark light text size font motion start page layout menu']];
   window.bpMySettings = function () {
@@ -164,6 +165,7 @@
         + '<div class="ac-h">Devices</div>'
         + line('Sign out', 'Sign out of BuilderPro on this device.', btn('Sign out', 'bpLogout()'))
         + line('Sign out everywhere', 'Lost a phone? This signs every device out, including this one.', btn('Sign out of all devices', 'bpSecOut()')))
+      + sec('private', '<div id="pi-host"></div>')
       + sec('notify', '<div id="bpx-nt-host"></div>')
       + sec('appearance', bpAppearanceHtml())
       + '</div></div>';
@@ -171,6 +173,7 @@
     if (window.bpSetCards) bpSetCards(area);
     if (cur === 'notify' && window.bpNotifySettings) bpNotifySettings();
     if (window.bpSetPage) bpSetPage();
+    if (cur === 'private' && window.bpPrivShow) bpPrivShow();
     if (window.bpSpin) bpSpin(false);
   };
 })();
