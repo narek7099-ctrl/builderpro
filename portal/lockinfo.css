@@ -46,3 +46,6 @@
 @uf.bpx-dark .pi-code i::after { background: #6FE0C2 }
 @uf.bpx-dark .pi-msg { color: #E9C46A }
 @media (prefers-reduced-motion: reduce) { @uf .pi-code.no > span { animation: none } }
+@uf.bpx-dark .pi-code:focus-within i.at { border-color: #16C79A; background: #24272B }
+@uf.bpx-dark #pi-host input[type=date] { color-scheme: dark }
+@uf #bpxViewArea .st #pi-host .st-row-c > input { width: 100% !important; max-width: none !important }

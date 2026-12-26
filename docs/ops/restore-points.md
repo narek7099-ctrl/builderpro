@@ -758,3 +758,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-26 Tracking numbers on payments, where financing money goes (20261226b): restore to 4c6bc37. The new database table money_log can stay
 - 2026-12-26 draggable maps, calculator pictures, rounded booking choices, booking time zone fix (20261226b): restore to 4c6bc37
 - 2026-12-26 Command Center Money page redesign: restore to a263ac6
+- 2026-12-26 Settings: Private info with a code (20261226d): restore to f02fe10
