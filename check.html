@@ -283,6 +283,36 @@ body.cmpon main{padding-bottom:96px}
 .tips li.w>.ms{color:var(--amber)}
 .tips-src{margin:8px 0 0;font-size:13px;color:var(--mut)}
 .tips-src a{color:var(--blue);font-weight:600}
+/* 2026-12-26: job fit, deposit checker, job values */
+.fit-c{padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.8);border:1px solid rgba(21,24,28,.08)}
+.fit-h{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.fit-h>.ms{flex:none;font-size:24px;color:var(--mint-d);margin-top:1px}
+.fit-h h2{margin:0;font-family:var(--disp);font-size:18px;font-weight:600;letter-spacing:-.02em}
+.fit-h p{margin:3px 0 0;font-size:14px;color:var(--mut)}
+.dep-f input,.fit-c select{font:inherit;font-size:16px;padding:11px 13px;border-radius:12px;border:1px solid rgba(21,24,28,.16);background:#fff;width:100%;box-sizing:border-box;color:inherit}
+.fit-c select{appearance:auto;cursor:pointer}
+.fit-r{margin-top:12px;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--mint-s)}
+.fit-r.k-ask{background:#F1F3F6}
+.fit-r>.ms{flex:none;font-size:21px;font-variation-settings:'FILL' 1;color:var(--em);margin-top:1px}
+.fit-r.k-ask>.ms{color:var(--amber)}
+.fit-r b{display:block;font-size:15px}
+.fit-r span:not(.ms){font-size:14px;line-height:1.5;color:var(--ink2)}
+.dep{margin-top:16px;padding-top:16px;border-top:1px solid var(--line2)}
+.dep>b{font-size:15.5px}
+.dep>p{margin:3px 0 12px;font-size:14px;color:var(--ink2)}
+.dep-f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dep-f label{display:grid;gap:5px;font-size:13.5px;font-weight:600}
+.dep .muted{margin-top:10px}
+.jv{list-style:none;margin:0;padding:0}
+.jv li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--line2)}
+.jv li:last-child{border-bottom:0}
+.jv li>span{font-size:15px;font-weight:600}
+.jv small{display:block;font-size:13px;font-weight:500;color:var(--mut)}
+.jv li>div{text-align:right}
+.jv b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.jv em{display:block;font-style:normal;font-size:13px;color:var(--mut)}
+@media (max-width:520px){.dep-f{grid-template-columns:1fr}}
+@media print{.fit,.dep{display:none !important}}
 @media (max-width:640px){.tray-in{gap:10px}}
 .pl.bp{background:var(--mint-s);color:var(--mint-d)}
 .pl.bp .ms,.pl.ok .ms{font-variation-settings:'FILL' 1}
@@ -3632,6 +3662,8 @@ function inspOf(p) {
   var lo = a.filter(function (x) { return x.low; })[0];
   return Object.assign({}, lo || a[0], { low: !!lo, high: !lo && a[0].high, areas: a });
 }
+/* p.extra.asb: Cal/OSHA's list of registered asbestos contractors (reg = registration number, to = the day it runs out) */
+function asbOf(p) { var x = p && p.extra && p.extra.asb; if (!x || !x.to || x.to < new Date().toISOString().slice(0, 10)) return null; var d = new Date(x.to + 'T12:00:00'); return { reg: x.reg, until: d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) }; }
 function solarOf(p) { var x = p && p.extra && p.extra.solar; return x && +x.n >= 1 ? x : null; }
 function debarOf(p) {
   var a = ((p && p.flags) || []).filter(function (g) { return g && g.kind === 'debar' && dAt(g.from); }), now = new Date();
@@ -3708,6 +3740,7 @@ function sourcesHtml(p, id) {
     F ? (+F.permits).toLocaleString('en-US') + (+F.permits === 1 ? ' permit' : ' permits') : 'None found', F ? '' : 'n');
   if (ins) f('fact_check', 'Inspection results', andList(ins.areas.map(function (a) { return a.where; })) + ' building inspections on the permits that name this license.', ins.areas.reduce(function (s, a) { return s + a.n; }, 0).toLocaleString('en-US') + ' results');
   if (solarOf(p)) f('solar_power', 'Solar installs', 'California\'s public record of solar systems connected to PG&amp;E, Southern California Edison and SDG&amp;E, listed under the installer\'s license number.');
+  if (asbOf(p)) f('masks', 'Asbestos registration', 'Cal/OSHA\'s list of registered asbestos contractors, dated December 23, 2026.', 'Registered');
   f('gavel', 'Public works bans', 'The state Labor Commissioner\'s list of contractors barred from public works jobs, checked ' + 'December 18, 2026' + '.', DB.all.length ? 'Listed' : 'Not listed', DB.all.length ? 'w' : '');
   f('star', 'Homeowner reviews', 'Left here on BuilderPro by homeowners. A Google rating, when one is shown, comes from Google Maps and isn\'t part of the score.');
   f('visibility_off', 'Not in this report', 'The details of complaints, citations and court cases, and liability insurance.'
@@ -3749,7 +3782,7 @@ function soon(pr, ms) { return Promise.race([pr, new Promise(function (ok) { set
 function loadReport(id) {
   if (REP[id]) return; REP[id] = { loading: true };
   loadGL().catch(function () {});
-  Promise.all([rpc('market_contractor_report', { p_lic: id.slice(3) }), loadZips(), soon(rpc('market_peer_rank', { p_lic: id.slice(3) }), 1800)]).then(function (both) {
+  Promise.all([rpc('market_contractor_report', { p_lic: id.slice(3) }), loadZips(), soon(rpc('market_peer_rank', { p_lic: id.slice(3) }), 1800), soon(loadJV(), 1500)]).then(function (both) {
     var r = both[0];
     if (!r || !r.lic) REP[id] = { err: true };
     else { var p = Object.assign({}, lcPro(r)); p.phone = fmtTel(r.phone); p.zip = r.zip || ''; p.wc = r.wc || ''; p.facts = r.facts || null; p.asOf = r.as_of || ''; p.more = r.more || null; p.dba = r.dba ? title(r.dba) : ''; p.classes = r.classes || []; p.linked = r.linked || null; p.peers = r.peers || null; p.extra = r.extra || null; p.flags = r.flags || null;
@@ -4071,6 +4104,77 @@ function linkedHtml(p) {
       + (x.issued ? ' · since ' + esc(String(x.issued).slice(0, 4)) : '') + ' · ' + (x.off ? 'shows as suspended' : 'in good standing') + '. <button type="button" class="linkb" onclick="BPM.open(\'ca:' + esc(String(x.lic).replace(/\D/g, '')) + '\',1)">See its report</button></span></div></li>';
   }).join('') + '</ul><p class="muted">From the state license file. A shared number often just means the same owner runs more than one company' + (bad ? ', but it is worth asking how they are connected' : '') + '. It doesn\'t change the score.</p></div>';
 }
+/* ---------- more from the records we already hold (2026-12-26, owner: "build all five") ---------- */
+/* no employees on file with the state, yet a recent year with a lot of permits after the exemption was filed */
+var WATCH_ON = false;   /* the Get alerts button: off until the daily alert sender is running on the server */
+var WCB_MIN = 12;
+function wcBusy(p) {
+  if (!p || p.wc !== 'exempt' || p.workers) return null;
+  var x = p.extra && p.extra.act; if (!x || !x.y) return null;
+  var from = dAt((p.more || {}).wc_from), fy = from ? from.getFullYear() : 0, now = new Date().getFullYear(), best = null;
+  for (var y = now - 3; y <= now; y++) { var v = +x.y[y] || 0; if (y > fy && v >= WCB_MIN && (!best || v > best.n)) best = { y: y, n: v }; }
+  return best;
+}
+/* "Does their license cover your job?": the homeowner's job against the classes on the license. A general
+   building (B) license takes a single trade only as part of a job with two or more other trades, or through
+   a licensed specialty subcontractor (Business and Professions Code 7057). */
+var JOBFIT = [['remodel', 'Kitchen or bath remodel', ['B', 'B2']], ['addition', 'Room addition or new home', ['B']], ['roof', 'Roof repair or new roof', ['C39']], ['elec', 'Electrical work', ['C10']],
+  ['plumb', 'Plumbing or water heater', ['C36']], ['hvac', 'Heating or air conditioning', ['C20']], ['solar', 'Solar panels', ['C46', 'C10', 'B']], ['pool', 'Pool or spa', ['C53']], ['paint', 'Painting', ['C33']],
+  ['floor', 'Flooring', ['C15']], ['tile', 'Tile', ['C54']], ['concrete', 'Concrete or driveway', ['C8']], ['fence', 'Fence or gate', ['C13']], ['land', 'Landscaping', ['C27']], ['window', 'Windows or glass', ['C17']],
+  ['cab', 'Cabinets or finish carpentry', ['C6', 'B']], ['drywall', 'Drywall', ['C9']], ['insul', 'Insulation', ['C2']], ['mason', 'Brick, block or stone', ['C29']]];
+function clsName(c) { c = String(c || ''); var code = c === 'B2' ? 'B-2' : /^[CD]\d+$/.test(c) ? c.charAt(0) + '-' + (+c.slice(1)) : c; return code + (CA_LABEL[c] ? ' ' + CA_LABEL[c] : /^D/.test(c) ? ' Limited specialty' : ''); }
+function fitOut(p, k) {
+  var J = null; JOBFIT.forEach(function (j) { if (j[0] === k) J = j; }); if (!J) return '';
+  var cl = p.classes || [], has = J[2].filter(function (c) { return cl.indexOf(c) >= 0; }), spec = J[2].filter(function (c) { return c !== 'B' && c !== 'B2'; });
+  var job = J[1].toLowerCase(), r;
+  if (has.length) r = ['ok', 'check_circle', 'Yes, their license covers it', 'It lists ' + esc(andList(has.map(clsName))) + '.'];
+  else if (cl.indexOf('B') >= 0) r = ['ask', 'help', 'Only as part of a bigger job', 'They hold a general building license, not ' + esc(clsName(spec[0])) + '. California lets a general contractor take this work when the job has at least two other trades in it, or when a licensed specialty subcontractor does it. If your job is only ' + esc(job) + ', ask who will do the work and check that license too.'];
+  else r = ['ask', 'help', 'Their license doesn\'t list this work', 'It lists ' + esc(andList(cl.map(clsName))) + '. For ' + esc(job) + ' the usual license is ' + esc(andList(J[2].map(clsName)).replace(/ and /, ' or ')) + '. Ask them about it before you sign: in California a job of $1,000 or more needs a license that covers the work.'];
+  return '<div class="fit-r k-' + r[0] + '"><span class="ms" aria-hidden="true">' + r[1] + '</span><div><b>' + r[2] + '</b><span>' + r[3] + '</span></div></div>';
+}
+function fitHtml(p) {
+  if (p.rvOff || !(p.classes || []).length) return '';
+  var cur = ls.get('bpm_job') || '';
+  return '<div class="sx fit"><div class="fit-c"><div class="fit-h"><span class="ms" aria-hidden="true">rule</span><div><h2>Does their license cover your job?</h2><p>Pick your job and we check it against the work their license lists.</p></div></div>'
+    + '<select id="fitSel" onchange="BPM.fit(this.value)" aria-label="Your job"><option value="">Choose your job</option>' + JOBFIT.map(function (j) { return '<option value="' + j[0] + '"' + (j[0] === cur ? ' selected' : '') + '>' + j[1] + '</option>'; }).join('') + '</select>'
+    + '<div id="fitOut" aria-live="polite">' + (cur ? fitOut(p, cur) : '') + '</div></div></div>';
+}
+BPM.fit = function (k) { ls.set('bpm_job', k || ''); var p = REP[S.id], o = $('fitOut'); if (o && p && !p.loading) o.innerHTML = fitOut(p, k); if (k) T('filter', { q: 'report:fit:' + k }); };
+/* the deposit checker: California caps a home improvement down payment at $1,000 or 10% of the price,
+   whichever is less (Business and Professions Code 7159) */
+function depHtml() {
+  return '<div class="dep"><b>Check a deposit</b><p>Type the contract price and the deposit they asked for.</p><div class="dep-f"><label>Contract price<input id="depP" inputmode="decimal" autocomplete="off" placeholder="$12,000" oninput="BPM.dep()"></label>'
+    + '<label>Deposit they asked for<input id="depD" inputmode="decimal" autocomplete="off" placeholder="$3,000" oninput="BPM.dep()"></label></div><div id="depO" aria-live="polite"></div>'
+    + '<p class="muted">The limit covers work on a home that already exists, pools included. It doesn\'t cover building a new home, and the few contractors who keep a special bond on file with the state board may ask for more.</p></div>';
+}
+BPM.dep = function () {
+  var n = function (id) { var e = $(id), v = e ? parseFloat(String(e.value).replace(/[^0-9.]/g, '')) : NaN; return isFinite(v) && v > 0 ? v : 0; }, o = $('depO'); if (!o) return;
+  var pr = n('depP'), d = n('depD'), has = $('depD') && /\d/.test($('depD').value); if (!pr) { o.innerHTML = ''; return; }
+  var lim = Math.min(1000, pr * .1), r;
+  if (!has) r = ['ok', 'info', 'The most they can ask for up front is ' + usd(lim), 'On a ' + usd(pr) + ' job. After that, payments should follow the work as it gets done.'];
+  else if (d > lim + .5) r = ['ask', 'help', 'That\'s over California\'s limit', 'On a ' + usd(pr) + ' job the most a contractor can ask for up front is ' + usd(lim) + ', and they asked for ' + usd(d) + '. Ask them to lower it, and don\'t pay ahead of the work.'];
+  else r = ['ok', 'check_circle', 'That\'s within the limit', 'On a ' + usd(pr) + ' job the limit is ' + usd(lim) + '. After the deposit, pay as the work gets done.'];
+  o.innerHTML = '<div class="fit-r k-' + r[0] + '"><span class="ms" aria-hidden="true">' + r[1] + '</span><div><b>' + r[2] + '</b><span>' + r[3] + '</span></div></div>';
+  if (has && !BPM._depT) { BPM._depT = 1; T('filter', { q: 'report:deposit:' + (d > lim + .5 ? 'over' : 'ok') }); }
+};
+/* what permits say jobs cost: data/job-values.json from tools/permit-prices.py (quartiles of the value written on
+   permits for homes, by kind of job and area). Shown for the kinds of work this contractor does, in the area
+   most of their permits are from. */
+var JV = null, JVP = null;
+function loadJV() { if (!JVP) JVP = fetch('/data/job-values.json?v=20261226').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { JV = d && d.kinds ? d : null; }).catch(function () {}); return JVP; }
+function valuesOf(p) {
+  if (!JV) return null;
+  var x = (p.extra && p.extra.act) || {}, s = x.s || {}, area = '', top = 0, A = actOf(p);
+  ['la', 'sf', 'sdc', 'marin'].forEach(function (k) { var n = (+s[k] || 0) + (k === 'la' ? +s.la2 || 0 : 0); if (n > top) { top = n; area = k; } });
+  var want = (A ? A.kinds.map(function (q) { return q.k; }) : []).filter(function (k) { return JV.kinds[k] && k !== 'New building' && k !== 'Demolition'; });   /* those two take in whole apartment blocks */
+  ['Remodel or repair', 'Roofing', 'Heating and air', 'Electrical', 'Plumbing', 'Solar', 'Pool or spa', 'Addition'].forEach(function (k) { if (want.length < 5 && want.indexOf(k) < 0 && JV.kinds[k]) want.push(k); });
+  var rows = want.slice(0, 6).map(function (k) { var K = JV.kinds[k], loc = area && K[area] ? area : 'all', v = K[loc]; return { k: k, v: v, where: loc === 'all' ? 'All the areas we cover' : JV.areas[loc] }; });
+  return rows.length ? { rows: rows, area: area && JV.areas[area] ? JV.areas[area] : '' } : null;
+}
+function valuesHtml(V) {
+  return '<ul class="jv">' + V.rows.map(function (r) { return '<li><span>' + esc(r.k) + '<small>' + esc(r.where) + ' · ' + (+r.v[0]).toLocaleString('en-US') + ' permits</small></span><div><b>' + usdR(r.v[2]) + '</b><em>' + usdR(r.v[1]) + ' to ' + usdR(r.v[3]) + '</em></div></li>'; }).join('')
+    + '</ul><p class="muted">The value written on building permits for homes over the last six years on file. The big number is the middle permit, and half of all permits fall inside the range under it. Permit values often leave out design, finishes and profit, so a real quote usually runs higher. Use this to spot a number that is far off, not to set a price.</p>';
+}
 function repChecks(p, rvd) {
   var c = [], exp = p.expires ? new Date(p.expires + 'T12:00:00') : null, now = Date.now(), F = p.facts && +p.facts.permits ? p.facts : null, m = p.more || {}, fl = recFlags(p);
   var mon = function (d) { return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); };
@@ -4112,12 +4216,14 @@ function repChecks(p, rvd) {
   if (p.wc === 'none') add('ask', 'health_and_safety', 'No current workers\' comp on file', 'The state\'s record says this license doesn\'t have current workers\' comp coverage, and no exemption is on file. Ask for a current certificate before a crew works at your home.', 'wc', 1);
   else if (p.workers && fl.wcPend) add('ask', 'health_and_safety', 'Workers\' comp on file, but check it\'s current', (m.wc_to && dAt(m.wc_to) < (dAt(p.asOf) || new Date()) ? 'The policy the state has on file ran through ' + dLong(m.wc_to) + '. ' : '') + 'The state shows a suspension pending unless proof of current coverage is filed. It may have been renewed since: ask for a current certificate.', 'wc', 1);
   else if (p.workers) add('ok', 'health_and_safety', 'Workers\' comp insurance on file', 'It covers their crew if someone is hurt working at your home.', 'wc');
+  else if (wcBusy(p)) add('ask', 'health_and_safety', 'No employees on file, but ' + wcBusy(p).n + ' permits in ' + wcBusy(p).y, 'They told the state they have no employees, so they carry no workers\' comp. ' + wcBusy(p).n + ' permits in one year is usually more than one person can do alone. They may use licensed subcontractors, which is allowed. Ask who will be working at your home, and ask to see workers\' comp for each company.', 'wc');
   else add('ask', 'health_and_safety', 'No workers\' comp on file', (p.wc === 'exempt' ? 'They told the state they have no employees. ' : '') + 'That\'s normal for someone who works alone. If a crew shows up, ask who covers them.', 'wc');
   if (p.bonded) add('ok', 'shield', 'Contractor bond on file', (m.cb_amount ? 'A ' + usd(m.cb_amount) + ' bond. ' : '') + 'California requires every licensed contractor to carry one.', 'bond');
   else add('ask', 'shield', 'No contractor bond listed', 'California requires one. Ask for proof of their bond.', 'bond');
   if (F) add('ok', 'description', (+F.permits).toLocaleString('en-US') + (+F.permits === 1 ? ' permit' : ' permits') + ' on record' + (+F.homes ? ', ' + (+F.homes).toLocaleString('en-US') + ' on homes' : ''), 'From city and county permit records. Details are below.', 'permits');
   else if (solarOf(p)) add('ok', 'solar_power', (+solarOf(p).n).toLocaleString('en-US') + (+solarOf(p).n === 1 ? ' solar system' : ' solar systems') + ' on record', 'From the state\'s record of solar systems connected to the grid. Details are below.', 'permits');
   else add('note', 'description', 'No permits in the records we have', 'We have the City of Los Angeles, San Francisco, San Diego County and Marin County. Small repairs often don\'t need a permit, so this part sits in the middle.', 'permits');
+  if (asbOf(p)) add('ok', 'masks', 'Registered for asbestos work', 'Cal/OSHA lists them as a registered asbestos contractor through ' + asbOf(p).until + '. That matters if your job disturbs old flooring, ceilings, siding or pipe wrap.', 'permits');
   var ins = inspOf(p);
   if (ins && ins.low) add('ask', 'rule', ins.fix.toLocaleString('en-US') + ' of ' + ins.n.toLocaleString('en-US') + ' inspection results weren\'t approvals', 'The inspector asked for corrections, or the work wasn\'t ready when they came. That happens on every job, but this is more often than nine in ten ' + ins.who + ' contractors. Ask how they get work ready for inspection, and tie payments to inspections that pass.', 'insp');
   var so = signoff(F);
@@ -4163,6 +4269,7 @@ function repAnswers(p) {
   if (p.wc === 'none') add('ask', q3, 'No current coverage on file', 'Ask for a current workers\' comp certificate before a crew starts.');
   else if (p.workers && fl.wcPend) add('ask', q3, 'Covered, but check it\'s current', 'The state shows the policy needs renewing. Ask for a current certificate.');
   else if (p.workers) add('ok', q3, 'Covered by workers\' comp', ins ? ins + (m.wc_to ? ', through ' + dMon(m.wc_to) : '') + '.' : 'On file with the state.');
+  else if (wcBusy(p)) add('ask', q3, 'No employees on file, but a busy year', wcBusy(p).n + ' permits in ' + wcBusy(p).y + ' with no workers\' comp. Ask who does the work and who covers them.');
   else add('ask', q3, 'No employees on file', 'So no workers\' comp. Normal for someone who works alone. If a crew shows up, ask who covers them.');
   var q4 = 'Is there a bond?';
   if (p.bonded) add('ok', q4, (m.cb_amount ? usd(m.cb_amount) + ' bond' : 'Bond') + ' on file', m.cb_co ? esc(coName(m.cb_co)) + '.' : 'California requires one.');
@@ -4227,6 +4334,7 @@ function drawReport(p, id, rvd, crumb) {
   var acts = '<button type="button" class="act pri" onclick="BPM.share()"><span class="ms">ios_share</span>Share this report</button>'
     + (tel ? '<a class="act" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(id) + '"><span class="ms">call</span>Call</a>' : '')
     + '<button type="button" class="act' + (on ? ' on' : '') + '" onclick="BPM.save(\'' + sid + '\')" aria-pressed="' + on + '"><span class="ms">favorite</span>' + (on ? 'Saved' : 'Save') + '</button>'
+    + (p.rvOff || !WATCH_ON ? '' : '<button type="button" class="act" onclick="BPM.watch()"><span class="ms">notifications</span>Get alerts</button>')
     + '<button type="button" class="act" onclick="BPM.printRep()"><span class="ms">print</span>Print or save PDF</button>'
     + '<button type="button" class="act" onclick="BPM.review(\'' + sid + '\')"><span class="ms">rate_review</span>' + (rvd && rvd.mine ? 'Edit your review' : 'Write a review') + '</button>';
   var rev = S.reveal === id; S.reveal = '';
@@ -4258,7 +4366,11 @@ function drawReport(p, id, rvd, crumb) {
   if (ST) fold('stand', 'leaderboard', 'How they compare', standSum(p), ST);
   var SOL = solarOf(p);
   if (SOL) fold('solar', 'solar_power', 'Solar installs', (+SOL.n).toLocaleString('en-US') + (+SOL.n === 1 ? ' system' : ' systems') + ' connected' + (dMon(SOL.last_on) ? ' · latest ' + dMon(SOL.last_on) : ''), bare(solarHtml(p)));
-  fold('tips', 'contract', 'Before you hire', 'California\'s rules on deposits, contracts and cancelling', bare(hireTips(p, false)));
+  var ASB = asbOf(p);
+  if (ASB) fold('asb', 'masks', 'Asbestos registration', 'Registered with Cal/OSHA through ' + ASB.until, bare('<p class="tips-src" style="margin:0">Cal/OSHA lists this license as a registered asbestos contractor (registration ' + esc(ASB.reg) + '), good through ' + ASB.until + '. California requires this registration for jobs that disturb 100 square feet or more of material that contains asbestos, which can turn up in old flooring, ceilings, siding and pipe wrap. From Cal/OSHA\'s public list dated December 23, 2026.</p>'));
+  var JVV = valuesOf(p);
+  if (JVV) fold('values', 'payments', 'What jobs like these cost', 'By the value on permits' + (JVV.area ? ' · ' + esc(JVV.area) : ''), valuesHtml(JVV));
+  fold('tips', 'contract', 'Before you hire', 'California\'s rules on deposits, contracts and cancelling, and a deposit checker', bare(hireTips(p, false)) + depHtml());
   fold('sources', 'fact_check', 'Records checked', 'State license file' + (dMon(p.asOf) ? ', ' + dMon(p.asOf) : '') + ' · revoked lists · permits and inspections · public works bans', bare(sourcesHtml(p, id)));
   var wq = name + (p.city ? ' ' + title(p.city) : '') + ' CA';
   var h = '<div class="wrap pf crep' + (rev ? ' in' : '') + '">' + crumb + '<div class="pf-h"><p class="eyebrow">Contractor check</p><h1>' + esc(name) + '</h1><div class="m">' + meta1 + '</div>' + stamp + '</div>' + locHtml(p, id)
@@ -4266,7 +4378,7 @@ function drawReport(p, id, rvd, crumb) {
     + (B ? (function () { var R = brate(p, rvd); return R ? '<span class="vd-br"><span role="img" aria-label="BuilderPro rating ' + R.r.toFixed(1) + ' out of 5" class="vd-brs">' + bstars(R.r) + '<b>' + R.r.toFixed(1) + '</b></span><a href="#brs" class="linkb" onclick="event.preventDefault();var e=document.getElementById(\'brs\');if(e)e.scrollIntoView({behavior:\'smooth\',block:\'start\'})">BuilderPro rating</a></span>' : ''; })() : '')
     + (B ? '<span class="sco-l"><em>' + B.label + '</em><button type="button" class="linkb" onclick="BPM.scoreHow()">How the score works</button></span>' : '') + '</div></div>'
     + '<div class="acts">' + acts + '</div><div class="pf-b"><div>'
-    + answers + ask
+    + answers + fitHtml(p) + ask
     + '<div class="sx r2-full"><h2>The full record</h2><div class="r2-acc">' + acc.join('') + '</div></div>'
     + ratingHtml(p, id, rvd)
     + reviewsHtml(id, rvd)
@@ -4278,6 +4390,42 @@ function drawReport(p, id, rvd, crumb) {
   locMount(p, id, 'r');
   drawTray();
 }
+/* "Get alerts": an email when this license's public record changes (public.market_watch_add). Nothing is sent
+   on sign-up; the watch-send function emails after a data refresh shows a change, with a link to stop. */
+BPM.watch = function () {
+  var p = REP[S.id]; if (!p || p.loading || p.err) return;
+  var em = (S.session && S.session.user.email) || me().email || '';
+  T('filter', { q: 'report:watch:open' });
+  openDlg('Get alerts', '<h2>Get an email if this changes</h2><p>We\'ll email you if the license, workers\' comp or bond for ' + esc(p.name || 'this contractor') + ' changes, or if the state takes action against the license. Handy while they\'re working on your home.</p>'
+    + '<form class="fm" onsubmit="event.preventDefault();BPM.watchGo(this)" novalidate>'
+    + '<label>Your email<input name="email" type="email" autocomplete="email" inputmode="email" value="' + esc(em) + '" maxlength="120" required></label>'
+    + '<label class="ck"><input type="checkbox" name="agree"><span>Email me when this contractor\'s public record changes<small>Only these alerts. Every email has a link to stop them.</small></span></label>'
+    + '<div class="err" id="wtErr" role="alert" hidden></div>'
+    + '<button type="submit" class="btn mint wide">Turn on alerts</button>'
+    + '<p class="fine2"><span class="ms">lock</span><span>We check each time the state\'s records are refreshed here, about once a month. Your email is only used for these alerts. <a href="/privacy.html" target="_blank">Privacy Policy</a></span></p></form>');
+};
+BPM.watchGo = function (f) {
+  var p = REP[S.id], b = f.querySelector('button[type=submit]'), err = $('wtErr'), email = String(f.elements.email.value || '').trim();
+  var bad = function (t) { err.textContent = t; err.hidden = false; b.disabled = false; b.textContent = 'Turn on alerts'; };
+  if (!p) return;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad('Add your email address.');
+  if (!f.elements.agree.checked) return bad('Tick the box so we can email you.');
+  b.disabled = true; b.textContent = 'Saving…';
+  rpc('market_watch_add', { r: { v: vid(), email: email, lic: p.lic, agree: true } }).then(function (d) {
+    if (!d) return bad('Couldn\'t reach BuilderPro. Try again.');
+    if (!d.ok) return bad(d.error || 'We couldn\'t save that. Try again.');
+    if (!d.dup) T('filter', { q: 'report:watch:on' });
+    openDlg('Alerts on', '<div class="done"><span class="ok"><span class="ms">check</span></span><h2>Alerts are on</h2><p>' + (d.dup ? 'You already had alerts on for this contractor.' : 'We\'ll email ' + esc(email) + ' if this contractor\'s public record changes.') + ' Every email has a link to stop them.</p><button type="button" class="btn mint wide" onclick="BPM.close()">Done</button></div>');
+  });
+};
+/* the "stop these alerts" link in an alert email: /?unwatch=<token> */
+BPM.unwatch = function (tok, all) {
+  rpc('market_watch_off', { p_token: tok, p_all: !!all }).then(function (d) {
+    if (!d || !d.ok) return openDlg('Alerts', '<div class="done"><h2>That link didn\'t work</h2><p>The alert may already be off. If emails keep coming, write to support@builderpro-os.com and we\'ll stop them.</p><button type="button" class="btn mint wide" onclick="BPM.close()">Done</button></div>');
+    openDlg('Alerts off', '<div class="done"><span class="ok"><span class="ms">check</span></span><h2>' + (all ? 'All your alerts are off' : 'Alerts are off') + '</h2><p>' + (all ? 'We won\'t send any more alert emails to this address.' : 'We won\'t email you about ' + esc(title(d.name || 'this contractor')) + ' again.') + '</p>'
+      + '<button type="button" class="btn mint wide" onclick="BPM.close()">Done</button>' + (all ? '' : '<p style="margin-top:14px"><button type="button" class="linkb" onclick="BPM.unwatch(\'' + esc(tok) + '\',1)">Turn off all my alerts</button></p>') + '</div>');
+  });
+};
 function repPanel(p) {
   var tel = String(p.phone || '').replace(/[^\d+]/g, ''), li = [];
   var f = function (ic, b, s) { li.push('<li><span class="ms">' + ic + '</span><div><b>' + b + '</b>' + (s ? '<span>' + s + '</span>' : '') + '</div></li>'); };
@@ -6798,7 +6946,9 @@ try { if (!sessionStorage.getItem('bpm_seen')) { sessionStorage.setItem('bpm_see
 var boot = sb ? Promise.resolve(sb.auth.getSession()).then(function (r) { S.session = r && r.data && r.data.session || null; return loadSaved(); }).catch(function () {}) : Promise.resolve();
 var wantMatch = /[?&]match=1\b/.test(location.search);
 if (wantMatch) try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]match=1\b/, '').replace(/^&/, '?') + location.hash); } catch (e) {}
-boot.then(function () { route(false); if (wantMatch) BPM.match(); });
+var unw = (/[?&]unwatch=([0-9a-f-]{36})\b/i.exec(location.search) || [])[1] || '';
+if (unw) try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]unwatch=[0-9a-f-]{36}/i, '').replace(/^&/, '?') + location.hash); } catch (e) {}
+boot.then(function () { route(false); if (wantMatch) BPM.match(); if (unw) BPM.unwatch(unw); });
 if (sb) sb.auth.onAuthStateChange(function (ev, s) { if (ev === 'SIGNED_OUT') { S.session = null; S.saved = localSaved(); drawTop(); } else if (ev === 'TOKEN_REFRESHED' && s) S.session = s; });
 })();
 </script>
