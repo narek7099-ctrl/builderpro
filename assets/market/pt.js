@@ -1,0 +1,15 @@
+/* the contractor pages' counter (tools/build-pros.py), the same as TRACK in tools/build-pages.py */
+/* counts this visit and clicks (phone taps, contractor sign-ups) for Command Center > Website. No names, numbers or IPs. */
+(function(){try{
+var on=/[?&]track=1\b/.test(location.search)||(!/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)&&!navigator.webdriver&&!/bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent));
+if(!on)return;var K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0end6b3VoaXdkd2FtdWltaHBvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxMTc2NjgsImV4cCI6MjA5ODY5MzY2OH0.oVqdHZlZLWJd_8nkgPRA9VgAqY4ytg51N1mT3Hqekso',U='https://ttzwzouhiwdwamuimhpo.supabase.co/rest/v1/rpc/market_track';
+function rid(){var a='';for(var i=0;i<20;i++)a+='abcdefghijklmnopqrstuvwxyz0123456789'.charAt(Math.floor(Math.random()*36));return a;}
+function g(s,k){try{return s.getItem(k)||''}catch(e){return ''}}function p(s,k,v){try{s.setItem(k,v)}catch(e){}}
+var v=g(localStorage,'bpm_vid');if(!v){v=rid();p(localStorage,'bpm_vid',v);}var s=g(sessionStorage,'bpm_sid');if(!s){s=rid();p(sessionStorage,'bpm_sid',s);}
+var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:'';}catch(e){}if(ref===location.hostname)ref='';
+var u=new URLSearchParams(location.search),d=/iPad|Tablet/i.test(navigator.userAgent)?'tablet':/Mobi|Android|iPhone/i.test(navigator.userAgent)?'phone':'desktop';
+function send(ev){try{fetch(U,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:JSON.stringify({e:{v:v,s:s,d:d,src:(u.get('utm_source')||'').slice(0,40),ref:ref,e:ev}})}).catch(function(){});}catch(e){}}
+var path=location.pathname.slice(0,200),k=document.body.getAttribute('data-k')||'visit',first=!g(sessionStorage,'bpm_seen');p(sessionStorage,'bpm_seen','1');
+var ev=[{k:k,p:path,q:document.body.getAttribute('data-q')||undefined,near:document.body.getAttribute('data-near')||undefined,pro:document.body.getAttribute('data-pro')||undefined}];if(first&&k!=='visit')ev.unshift({k:'visit',p:path});send(ev);
+document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('[data-t]');if(el)send([{k:el.getAttribute('data-t'),p:path,pro:el.getAttribute('data-pro')||undefined}]);},true);
+}catch(e){}})();
