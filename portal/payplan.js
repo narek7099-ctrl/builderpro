@@ -139,8 +139,11 @@
   function collect(j, delta) {
     j.collected = r2(Math.max(0, (+j.collected || 0) + delta));
     /* the open project sheet keeps its own "Paid so far" until Save: keep it in step */
-    if (window._bpProjId === j.id) { var inp = $('bpx-pj-paid'); if (inp) { inp.value = m0(j.collected); if (window.bpProjBal) try { bpProjBal(); } catch (e) {} } }
+    if (window._bpProjId === j.id) { var inp = $('bpx-pj-paid'); if (inp) { inp.value = window.bpMoneyIn ? bpMoneyIn(j.collected) : m2(j.collected); if (window.bpProjBal) try { bpProjBal(); } catch (e) {} } }
   }
+  /* its tracking number (portal/moneylog.js), and the words for the message */
+  function track(j, amt, method, note, who) { return window.bpTrack ? bpTrack({ amount: r2(amt), method: method, job: j, note: note, who: who }) : ''; }
+  function tn(r) { return r ? ' Tracking number ' + r + '.' : ''; }
   function addExpense(j, key, amt, note) {
     var e = { cat: 'Other', amt: r2(amt), note: note, key: key, when: Date.now() };
     j.expenses = (j.expenses || []).filter(function (x) { return x.key !== key; });
@@ -235,7 +238,7 @@
         + '<label class="pp-chk"><input type="checkbox"' + (d.saveLender ? ' checked' : '') + ' onchange="BPP.dSet(\'saveLender\',this.checked)">Offer this lender to all my customers</label>'
         + '<h4 class="pp-howt">How it works</h4>' + bpSteps('pp-fin', [{ s: 'Apply', t: 'Your customer applies', b: 'They apply with the lender from their project page, or a link you text them. It is their loan; you never see their credit.' },
           { s: 'Approved', t: 'They get approved', b: 'You see Approved here with the amount.' },
-          { s: 'Do the job', t: 'You do the job', b: 'When it is done, the lender pays you, usually in 1 to 3 days, less their fee.' },
+          { s: 'Do the job', t: 'You do the job', b: 'When it is done, the lender sends the money to the bank account you gave them, usually in 1 to 3 business days, less their fee. It doesn’t go through BuilderPro.' },
           { s: 'Funded', t: 'Mark it Funded', b: 'Enter what landed in your bank. The fee is booked as a cost on the job.' }], { plain: 1, name: 'How it works' });
     }
     return '<div class="pp-grid2">' + fld('Insurance company', inp('carrier', d.carrier, 'e.g. State Farm')) + fld('Claim number', inp('claim', d.claim, ''))
@@ -384,7 +387,7 @@
   P.paidBy = function (jid, stepId) {
     var j = job(jid), s = j && P.step(j, stepId); if (!s) return;
     if (j.sample) { toast('This is the sample, so nothing is recorded.'); return; }
-    var go = function () { collect(j, s.left); save(); P.render(jid); if (window.bpQbInvs) bpQbInvs(); toast(m2(s.left) + ' recorded as paid.', 'success'); };
+    var go = function () { var amt = s.left; collect(j, amt); save(); var r = track(j, amt, 'hand', s.name); P.render(jid); if (window.bpQbInvs) bpQbInvs(); toast(m2(amt) + ' recorded as paid.' + tn(r), 'success'); };
     /* double confirmation for money (2026-11-26) */
     if (window.bpMoneyOk) return bpMoneyOk({ kind: 'pay', title: 'Record this as paid?', amount: s.left, who: (j.name || 'Customer') + ' \u00b7 ' + s.name,
       how: 'Paid by check, cash or transfer', lines: ['It counts as money in on this job and in Finances.', 'Card payments come in on their own; you don\u2019t need this for those.'], cta: 'Yes, mark ' + m2(s.left) + ' paid' }).then(function (ok) { if (ok) go(); });
@@ -401,23 +404,33 @@
 
   /* ---------- financing ---------- */
   var FIN = [['offered', 'Offered'], ['applied', 'Applied'], ['approved', 'Approved'], ['funded', 'Funded']];
+  /* where the money goes: lender to contractor, never through BuilderPro */
+  function wayHtml(f, first) {
+    var L = esc(f.lender || 'The lender'), box = function (ic, t, d) { return '<div><span class="ms" aria-hidden="true">' + ic + '</span><b>' + t + '</b><small>' + d + '</small></div>'; }, go = '<span class="ms" aria-hidden="true">arrow_forward</span>';
+    return '<div class="pp-way">' + box('person', esc(first || 'Customer'), 'pays monthly') + go + box('account_balance', L, 'pays you') + go + box('savings', 'Your bank', 'less their fee') + '</div>'
+      + (f.status === 'funded' ? '' : '<p class="pp-note">' + L + ' sends the money to the bank account you gave them when you signed up as a contractor. It doesn’t go through BuilderPro or Stripe. Not signed up with them yet? Do that first, or they can’t pay you. Most lenders ask your customer to confirm the work is done before they pay.</p>');
+  }
   function finHtml(j) {
     var f = j.pay.fin || {}, C = P.contract(j), paid = r2(+j.collected || 0), ix = Math.max(0, FIN.map(function (x) { return x[0]; }).indexOf(f.status || 'offered'));
     var first = String(j.name || '').split(' ')[0], ph = String(j.phone || '').replace(/[^\d+]/g, '');
     var text = 'Hi ' + first + ', you can apply for monthly payments for your project with ' + (f.lender || 'our lender') + ' here: ' + (f.link || '');
     var h = money3(C, paid, C - paid)
       + '<ol class="pp-fin">' + FIN.map(function (x, i) { return '<li class="' + (i < ix ? 'done' : i === ix ? 'now' : '') + '"><i>' + (i < ix || (i === ix && x[0] === 'funded') ? '<span class="ms">check</span>' : i + 1) + '</i><span>' + x[1] + '</span></li>'; }).join('') + '</ol>'
+      + wayHtml(f, first)
       + '<div class="pp-finbox"><div><small>Lender</small><b>' + esc(f.lender || 'Not set') + '</b></div>'
       + (f.approved ? '<div><small>Approved</small><b>' + m2(f.approved) + '</b></div>' : '')
-      + (f.funded ? '<div><small>Paid to you</small><b>' + m2(f.funded) + '</b></div><div><small>Lender fee</small><b>' + m2(f.fee || 0) + '</b></div>' : '') + '</div>';
+      + (f.funded ? '<div><small>Paid to you</small><b>' + m2(f.funded) + '</b></div><div><small>Lender fee</small><b>' + m2(f.fee || 0) + '</b></div>' : '') + (f.ref ? '<div><small>Tracking number</small><b>' + esc(f.ref) + '</b></div>' : '') + '</div>';
     if (f.link) h += '<div class="pp-link"><code>' + esc(f.link) + '</code><button type="button" class="bpx-rowbtn" onclick="BPP.copy(\'' + escA(f.link) + '\',this)">Copy</button>'
       + (ph ? '<a class="bpx-rowbtn" href="sms:' + escA(ph) + '?&body=' + escA(encodeURIComponent(text)) + '">Text it to ' + esc(first || 'them') + '</a>' : '') + '</div>';
     else h += '<p class="pp-note">Add your lender’s apply link (Change) so the customer can apply from their project page.</p>';
     if (f.status === 'offered' || !f.status) h += '<div class="pp-row"><button type="button" class="bpx-rowbtn" onclick="BPP.fin(\'' + j.id + '\',\'applied\')">They applied</button></div>';
     if (f.status === 'applied' || f.status === 'offered' || !f.status) h += '<div class="pp-row pp-inl"><span class="qx-in"><i>$</i><input type="number" min="0" step="any" id="pp-fin-appr" placeholder="Approved amount" value="' + (f.approved || C || '') + '"></span><button type="button" class="bpx-addbtn sm" onclick="BPP.fin(\'' + j.id + '\',\'approved\')">Mark approved</button></div>';
     if (f.status === 'approved') {
-      h += '<p class="pp-note">' + (finished(j) ? 'The job is done. Ask ' + esc(f.lender || 'the lender') + ' to pay you (in their merchant portal), then record it here.' : 'Do the job. When it is done, ask ' + esc(f.lender || 'the lender') + ' to pay you, then record it here.') + '</p>'
-        + '<div class="pp-row pp-inl"><span class="qx-in"><i>$</i><input type="number" min="0" step="any" id="pp-fin-paid" placeholder="What landed in your bank"></span><span class="qx-in"><i>$</i><input type="number" min="0" step="any" id="pp-fin-fee" placeholder="Lender fee"></span><button type="button" class="bpx-addbtn sm" onclick="BPP.fin(\'' + j.id + '\',\'funded\')">Mark funded</button></div>';
+      var L0 = esc(f.lender || 'the lender');
+      h += '<p class="pp-note">' + (f.askedAt ? 'You asked ' + L0 + ' to pay you ' + day(f.askedAt) + '. When it lands in your bank, record it here.'
+          : finished(j) ? 'The job is done. Ask ' + L0 + ' to pay you, on their website or app.' : 'Do the job. When it is done, ask ' + L0 + ' to pay you, on their website or app.') + '</p>'
+        + (f.askedAt ? '' : '<div class="pp-row"><button type="button" class="bpx-rowbtn" onclick="BPP.fin(\'' + j.id + '\',\'asked\')">I asked them to pay me</button></div>')
+        + '<div class="pp-row pp-inl"><span class="qx-in"><i>$</i><input type="number" min="0" step="any" id="pp-fin-paid" placeholder="What landed in your bank" aria-label="What landed in your bank"></span><span class="qx-in"><i>$</i><input type="number" min="0" step="any" id="pp-fin-fee" placeholder="Lender fee" aria-label="Lender fee"></span><button type="button" class="bpx-addbtn sm" onclick="BPP.fin(\'' + j.id + '\',\'funded\')">Mark funded</button></div>';
     }
     if (f.status === 'funded') h += '<div class="pp-row"><span class="pjk-tag ok">Funded ' + day(f.fundedAt) + '</span><button type="button" class="bpx-rowbtn" onclick="BPP.fin(\'' + j.id + '\',\'undo\')">Undo</button></div>';
     return h;
@@ -426,6 +439,7 @@
     var j = job(jid); if (!j || !j.pay) return;
     var f = j.pay.fin = j.pay.fin || {};
     if (to === 'applied') { f.status = 'applied'; f.appliedAt = Date.now(); }
+    if (to === 'asked') { f.askedAt = Date.now(); toast('Saved. We’ll remind you if it hasn’t come in after 5 days.', 'success'); }
     if (to === 'approved') {
       var a = num(($('pp-fin-appr') || {}).value); if (!(a > 0)) { toast('Type the approved amount.', 'error'); return; }
       f.status = 'approved'; f.approved = r2(a); f.approvedAt = Date.now();
@@ -434,14 +448,25 @@
       var got = num(($('pp-fin-paid') || {}).value), fee = num(($('pp-fin-fee') || {}).value);
       if (!(got > 0)) { toast('Type what the lender paid you.', 'error'); return; }
       if (j.sample) { toast('This is the sample, so nothing is recorded.'); return; }
-      f.status = 'funded'; f.funded = r2(got); f.fee = r2(fee); f.fundedAt = Date.now();
-      /* the customer's price is paid in full: what landed plus the fee the lender kept */
-      collect(j, r2(got + fee)); addExpense(j, 'finfee:' + j.id, fee, 'Financing fee (' + (f.lender || 'lender') + ')');
+      var put = function () {
+        if (f.status === 'funded') return;
+        f.status = 'funded'; f.funded = r2(got); f.fee = r2(fee); f.fundedAt = Date.now();
+        /* the customer's price is paid in full: what landed plus the fee the lender kept */
+        collect(j, r2(got + fee)); addExpense(j, 'finfee:' + j.id, fee, 'Financing fee (' + (f.lender || 'lender') + ')');
+        f.ref = track(j, got, 'lender', 'Financing' + (fee > 0 ? ', after a ' + m2(fee) + ' fee' : ''), f.lender || 'Lender');
+        save(); P.render(jid); if (window.bpQbInvs) bpQbInvs();
+        toast(m2(got) + ' from ' + (f.lender || 'the lender') + ' recorded.' + tn(f.ref), 'success');
+      };
+      /* double confirmation for money, like every other payment */
+      if (window.bpMoneyOk) { bpMoneyOk({ kind: 'pay', title: 'Did this land in your bank?', amount: got, who: 'From ' + (f.lender || 'the lender') + ' \u00b7 ' + (j.name || 'Customer'),
+        lines: [fee > 0 ? 'They kept ' + m2(fee) + '. It counts as a cost on this job.' : 'No lender fee.', m2(got + fee) + ' comes off what the customer owes.'], cta: 'Yes, record ' + m2(got) }).then(function (ok) { if (ok) put(); }); return; }
+      put(); return;
     }
     if (to === 'undo' && f.status === 'funded') {
       if (!confirm('Undo the funding? ' + m2((f.funded || 0) + (f.fee || 0)) + ' comes off Paid so far.')) return;
+      track(j, -(f.funded || 0), 'lender', 'Financing', f.lender || 'Lender');
       collect(j, -r2((f.funded || 0) + (f.fee || 0))); addExpense(j, 'finfee:' + j.id, 0, '');
-      f.status = 'approved'; delete f.funded; delete f.fee; delete f.fundedAt;
+      f.status = 'approved'; delete f.funded; delete f.fee; delete f.fundedAt; delete f.ref;
     }
     save(); P.render(jid); if (window.bpQbInvs) bpQbInvs();
   };
@@ -493,16 +518,17 @@
     if (j.sample) { toast('This is the sample, so nothing is recorded.'); return; }
     if (!(+c.amount > 0)) { toast('This check has no amount yet. Use Change to add it.', 'error'); return; }
     if (c.mortgage) { c.status = 'endorse'; c.at = Date.now(); save(); P.render(jid); toast('Waiting on the mortgage company to endorse it. Mark it when it is deposited.'); return; }
-    c.status = 'received'; c.at = Date.now(); collect(j, +c.amount); save(); P.render(jid); toast(m2(c.amount) + ' received from the insurer.', 'success');
+    c.status = 'received'; c.at = Date.now(); collect(j, +c.amount); save(); var r = track(j, +c.amount, 'insurer', c.name, (j.pay.ins || {}).carrier || j.name); P.render(jid); toast(m2(c.amount) + ' received from the insurer.' + tn(r), 'success');
   };
   P.insEndorsed = function (jid, id) {
     var j = job(jid), c = j && insCheck(j, id); if (!c) return;
-    c.status = 'received'; c.at = Date.now(); collect(j, +c.amount || 0); save(); P.render(jid); toast(m2(c.amount) + ' deposited.', 'success');
+    c.status = 'received'; c.at = Date.now(); collect(j, +c.amount || 0); save(); var r = track(j, +c.amount, 'insurer', c.name, (j.pay.ins || {}).carrier || j.name); P.render(jid); toast(m2(c.amount) + ' deposited.' + tn(r), 'success');
   };
   P.insUndo = function (jid, id) {
     var j = job(jid), c = j && insCheck(j, id); if (!c || c.status !== 'received') return;
     if (!confirm('Undo? ' + m2(c.amount) + ' comes off Paid so far.')) return;
     collect(j, -(+c.amount || 0)); c.status = c.kind === 'dep' ? ((j.pay.ins || {}).completionAt ? 'requested' : 'held') : c.kind === 'supp' ? 'approved' : 'expected'; delete c.at;
+    track(j, -(+c.amount || 0), 'insurer', c.name, (j.pay.ins || {}).carrier || j.name);
     save(); P.render(jid);
   };
   P.insSt = function (jid, id, st) { var j = job(jid), c = j && insCheck(j, id); if (!c) return; c.status = st; save(); P.render(jid); };
@@ -561,7 +587,8 @@
     var pane = document.querySelector('[data-pj-pane="money"]'), id = window._bpProjId;
     if (!pane || !id || (window.bpTeamIsCrew && bpTeamIsCrew())) return;
     if (!$('bpx-pj-pay')) { var s = document.createElement('section'); s.className = 'pjs-sec pp-sec'; s.id = 'bpx-pj-pay'; pane.insertBefore(s, pane.firstChild); }
-    P.render(id);
+    if (!$('bpx-pj-log')) { var lg = document.createElement('section'); lg.className = 'pjs-sec'; lg.id = 'bpx-pj-log'; $('bpx-pj-pay').after(lg); }
+    P.render(id); if (window.bpMoneyJob) bpMoneyJob(id, $('bpx-pj-log'));
   }
   function hook() {
     if (!window.bpProjOpen || window.bpProjOpen._pp) return;
@@ -591,7 +618,8 @@
       }
       if (j.pay.method === 'financing') {
         var f = j.pay.fin || {};
-        if (f.status === 'approved' && finished(j)) ring('reminder', 'Collect from ' + (f.lender || 'the lender') + ': ' + nm, 'The job is done. Ask the lender to fund it, then mark it funded.', 'activejobs:' + j.id, 'high', 'fin:' + j.id);
+        if (f.status === 'approved' && f.askedAt) { if (Date.now() - f.askedAt > 5 * 864e5) ring('reminder', (f.lender || 'The lender') + ' hasn’t paid yet: ' + nm, 'You asked ' + day(f.askedAt) + '. Check your bank, then call them if it isn’t there.', 'activejobs:' + j.id, 'high', 'fin-late:' + j.id); }
+        else if (f.status === 'approved' && finished(j)) ring('reminder', 'Collect from ' + (f.lender || 'the lender') + ': ' + nm, 'The job is done. Ask the lender to fund it, then mark it funded.', 'activejobs:' + j.id, 'high', 'fin:' + j.id);
       }
     });
   }

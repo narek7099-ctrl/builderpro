@@ -202,6 +202,7 @@
     modal('<div class="tp-ok"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M20 33l8.5 8.5L45 25"/></svg><b class="tp-big">' + usd(got) + '</b><h3 role="status">Paid</h3><p class="tp-sub">' + esc(v.name && v.name !== 'Customer' ? v.name + ' paid' : 'Your customer paid') + '. Stripe confirmed it.</p></div>'
       + '<dl class="tp-list">' + row('Job', P.job && job(P.job) ? job(P.job).title || job(P.job).name : '') + row('Invoice', v.number ? '#' + v.number : '') + row('Time', new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) + '</dl>'
       + '<button type="button" class="bpx-btn tp-go" data-tp="end">Done</button>');
+    if (window.bpTrackInv) bpTrackInv(v.id).then(function (r) { var l = document.querySelector('#tp .tp-ok ~ .tp-list'); if (r[0] && l) l.insertAdjacentHTML('afterbegin', row('Tracking number', r[0].ref)); });
     if (window.bpHaptic) bpHaptic('success');
     if (window.bpInvReload) bpInvReload();
     if (window.bpLive && bpLive.now) bpLive.now('jobs');

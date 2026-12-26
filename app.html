@@ -142,9 +142,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261226-20261226a">
-<link rel="stylesheet" href="site/present.css?v=20261226-20261226a">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261226-20261226a"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261226-20261226b">
+<link rel="stylesheet" href="site/present.css?v=20261226-20261226b">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261226-20261226b"}}</script>
 
 
 <style id="bpi-icons">
@@ -2103,7 +2103,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;margin-top:20px;}
     <span id="bpxUemail" hidden></span>
   </div>
 </div>
-<script src="portal/offline.js?v=20261225e"></script>
+<script src="portal/offline.js?v=20261226b"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js"></script>
 <!--/app-only-->
 <script>
@@ -3128,6 +3128,7 @@ function bpLogout(force){
   var uid=window.bpOffline&&bpOffline.who?bpOffline.who():'';
   if(BP_LIVE){BP_SB.auth.signOut().catch(function(){});}
   if(window.bpOffline&&bpOffline.forget) bpOffline.forget(uid);
+  if(window.bpMoneyForget) bpMoneyForget();
   if(window.bpDeviceForget) bpDeviceForget();
   if(window.bpShell)bpShell.closeAll();
   document.getElementById('bpxApp').classList.remove('on');
@@ -7013,9 +7014,11 @@ function bpStamp(kind,list){
   bpSnapTake(kind,list);
 }
 function bpJobsGet(){ if(_bpJobs) return _bpJobs; try{_bpJobs=JSON.parse(localStorage.getItem('bpJobs')||'[]');}catch(e){_bpJobs=[];} bpSnapTake('jobs',_bpJobs); return _bpJobs; }
-function bpJobsSet(a){ if(!_bpJobs) bpJobsGet(); a=bpFreeJobCap(a); bpStamp('jobs',a); bpUnsentMark(); _bpJobs=a; try{localStorage.setItem('bpJobs',JSON.stringify(a));}catch(e){} bpFinCloudPush(); if(window.bpGeoFreshSoon) bpGeoFreshSoon(); }
+function bpJobsSet(a){ if(!_bpJobs) bpJobsGet(); a=bpFreeJobCap(a); bpTrackSave('jobs',a); bpStamp('jobs',a); bpUnsentMark(); _bpJobs=a; try{localStorage.setItem('bpJobs',JSON.stringify(a));}catch(e){} bpFinCloudPush(); if(window.bpGeoFreshSoon) bpGeoFreshSoon(); }
 function bpFinGet(){ if(_bpFin) return _bpFin; try{_bpFin=JSON.parse(localStorage.getItem('bpFin')||'[]');}catch(e){_bpFin=[];} bpSnapTake('fin',_bpFin); return _bpFin; }
-function bpFinSet(a){ if(!_bpFin) bpFinGet(); bpStamp('fin',a); bpUnsentMark(); _bpFin=a; try{localStorage.setItem('bpFin',JSON.stringify(a));}catch(e){} bpFinCloudPush(); }
+/* money added, changed or removed since the last save gets its tracking number here (portal/moneylog.js) */
+function bpTrackSave(kind,a){ if(window.bpTrackSaved) try{ bpTrackSaved(kind,_bpSnap[kind]||{},a||[],bpSnapStr); }catch(e){} }
+function bpFinSet(a){ if(!_bpFin) bpFinGet(); bpTrackSave('fin',a); bpStamp('fin',a); bpUnsentMark(); _bpFin=a; try{localStorage.setItem('bpFin',JSON.stringify(a));}catch(e){} bpFinCloudPush(); }
 /* BuilderPro open in two tabs: when the other tab saves, take its copy, so this tab's
    next save can't put back an older list over it (that lost payment plans and edits) */
 window.addEventListener('storage',function(e){
@@ -8567,6 +8570,8 @@ window.bpProjPhotoDel=function(i){
   var j=bpJobsGet().filter(function(x){return x.id===_bpProjId;})[0]; if(!j)return;
   var gone=(j.photos||[]).splice(i,1)[0]; if(window.bpPF)bpPF.remove(gone); bpProjPhotosRender(j);
 };
+/* "Paid so far" typed by hand: the difference gets its own tracking number (portal/moneylog.js) */
+function bpTrackTyped(j,was){ var d=Math.round(((+j.collected||0)-was)*100)/100; if(!d||!window.bpTrack) return; var r=bpTrack({amount:d,method:'typed',job:j}); if(r&&d>0&&window.bpToast) setTimeout(function(){ bpToast(bpMoneyIn(d)+' recorded. Tracking number '+r+'.','success'); },400); }
 window.bpProjSave=function(){
   var jobs=bpJobsGet(), j=jobs.filter(function(x){return x.id===_bpProjId;})[0]; if(!j)return;
   var g=function(id){var e2=document.getElementById(id);return e2?e2.value:'';};
@@ -8577,7 +8582,9 @@ window.bpProjSave=function(){
   var tt=g('bpx-pj-title').trim(); if(tt)j.title=tt;
   j.estimate=bpParseMoney(g('bpx-pj-est'));
   var paidRaw=g('bpx-pj-paid').trim();
+  var paidWas=+j.collected||0;
   j.collected=paidRaw?bpParseMoney(paidRaw):null;
+  bpTrackTyped(j,paidWas);
   /* crew is written the moment it is toggled, so it is read back rather
      than rebuilt from the form here */
   j.budget={};
@@ -8640,7 +8647,9 @@ window.bpJobDoneSave=function(id,skip){
   var wasDone=(j.status==='done');
   if(!skip){
     var col=bpParseMoney((q('bpx-jd-col')||{}).value);
+    var colWas=+j.collected||0;
     j.collected= col>0 ? col : (j.collected!=null?j.collected:null);
+    bpTrackTyped(j,colWas);
     var expBefore=j.expenses||[], byKey={};
     expBefore.forEach(function(e){ if(e&&e.key)byKey[e.key]=e; });
     /* keep what the form doesn't show (receipt links, crew marks) on expenses it kept */
@@ -8841,13 +8850,13 @@ function bpFinances(){
     +vp('invoices',
       '<div id="bpxQbInvs"></div><div class="bpx-panel"><div class="bpx-ptitle">Invoices<span class="lg2">real invoices — payment updates your account automatically</span></div>'
       +'<div class="bpx-chead" style="margin-bottom:10px"><span class="bpx-mut" id="bpxInvCount" style="font-size:12.5px"></span></div>'
-      +'<div id="bpxInvList" class="bpx-mut" style="font-size:13px">Loading invoices…</div></div>')
+      +'<div id="bpxInvList" class="bpx-mut" style="font-size:13px">Loading invoices…</div></div><div id="bpxMoneyLog"></div>')
     +vp('estimates',
       '<div id="bpxQbSheets"></div><div class="bpx-panel"><div class="bpx-ptitle">Sent to customers<span class="lg2">they can approve and sign from their phone</span></div>'
       +'<div class="bpx-chead" style="margin-bottom:10px"><span class="bpx-mut" id="bpxEstCount" style="font-size:12.5px"></span></div>'
       +'<div id="bpxQbSent"></div><div id="bpxEstList" class="bpx-mut" style="font-size:13px">Loading estimates…</div></div>')
 
-  bpInvLoad();
+  bpInvLoad(); if(window.bpMoneyDraw) bpMoneyDraw();
   bpEstLoad();
   if(window.bpQbSheets) bpQbSheets();
   if(window.bpQbInvs) bpQbInvs();
@@ -15727,11 +15736,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=664e873abd" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=263d6ea1b5" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261225c"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
-<script src="portal/crew.js?v=20261224k"></script>
+<script src="portal/crew.js?v=20261226b"></script>
 <script src="portal/charts.js?v=20261224k"></script>
 <script src="portal/progress.js?v=20261110a"></script>
 <script src="portal/supply.js?v=20261224k"></script>
@@ -15757,13 +15766,14 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/gcal.js?v=20261225j"></script>
 <script src="portal/inspect.js?v=20261208c1"></script>
 <script src="portal/custportal.js?v=20261208h1"></script>
-<script src="portal/payplan.js?v=20261225j"></script>
+<script src="portal/moneylog.js?v=20261226b"></script>
+<script src="portal/payplan.js?v=20261226b"></script>
 <script src="portal/bpedit.js?v=20261224k"></script>
 <script src="portal/crewapp.js?v=20261225m"></script>
 <script src="portal/live.js?v=20261225i"></script>
 <script src="portal/teamchat.js?v=20261224k"></script>
 <script src="portal/subapp.js?v=20261206p1"></script>
-<script src="portal/subs.js?v=20261224k"></script>
+<script src="portal/subs.js?v=20261226b"></script>
 <script src="portal/aiteam.js?v=20261225n"></script>
 <script src="portal/aiboard.js?v=20261224k"></script>
 <script src="portal/aiceo.js?v=20261224k"></script>
@@ -15778,9 +15788,9 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/hodash.js?v=20261130h5"></script>
 <script src="portal/hnav.js?v=20261128n5"></script>
 <script src="portal/estpick.js?v=20261225j"></script>
-<script src="portal/invpage.js?v=20261225j"></script>
-<script src="portal/invlist.js?v=20261225j"></script>
-<script src="portal/takepay.js?v=20261225m"></script>
+<script src="portal/invpage.js?v=20261226b"></script>
+<script src="portal/invlist.js?v=20261226b"></script>
+<script src="portal/takepay.js?v=20261226b"></script>
 <script src="portal/reviews.js?v=20261004a"></script>
 <script src="portal/autoflows.js?v=20261225j"></script>
 <script src="portal/automations.js?v=20261225j"></script>
@@ -15796,17 +15806,17 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261225j"></script>
 <script src="portal/website.js?v=20261225e"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261226-20261226a"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261226-20261226a"></script>
-<script src="site/vendor/SplitText.min.js?v=20261226-20261226a"></script>
-<script src="site/site.js?v=20261226-20261226a"></script>
-<script src="site/present.js?v=20261226-20261226a"></script>
+<script src="site/vendor/gsap.min.js?v=20261226-20261226b"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261226-20261226b"></script>
+<script src="site/vendor/SplitText.min.js?v=20261226-20261226b"></script>
+<script src="site/site.js?v=20261226-20261226b"></script>
+<script src="site/present.js?v=20261226-20261226b"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261224k"></script>
 <script src="portal/slidetabs.js?v=20261209a2"></script>
 <script src="portal/unify.js?v=20261225c"></script>
-<script src="portal/payouts.js?v=20261225h"></script>
+<script src="portal/payouts.js?v=20261226b"></script>
 <script src="portal/portfolio.js?v=20261225e"></script>
 <script src="portal/prolist.js?v=20261225g"></script>
 <script src="portal/motion.js?v=20261224k"></script>

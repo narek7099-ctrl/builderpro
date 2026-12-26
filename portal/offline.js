@@ -97,7 +97,8 @@
   /* ------------------------------------------------- what kind of call --- */
   /* functions that change something: queued when there's no signal */
   var WRITE_RPC = { crew_clock: 1, crew_clock_at: 1, crew_break: 1, crew_break_at: 1, crew_clock_for: 1, crew_clock_dispute: 1, crew_check: 1, crew_finish: 1,
-    crew_add_file: 1, crew_material_add: 1, crew_material_remove: 1, crew_receipt_add: 1, crew_set_photo: 1, team_chat_mark_read: 1 };
+    crew_add_file: 1, crew_material_add: 1, crew_material_remove: 1, crew_receipt_add: 1, crew_set_photo: 1, team_chat_mark_read: 1,
+    money_log_add: 1 /* a payment recorded without a signal keeps its tracking number (portal/moneylog.js) */ };
   /* tables whose new rows may wait for a signal */
   var WRITE_TABLE = { team_messages: 1, calendar_notes: 1, contacts: 1, inspection_reports: 1, time_entries: 1, assets: 1 };
   /* rows that may be edited offline (round three) */
@@ -158,7 +159,7 @@
   function isSave(u, method, k, body) {
     if (u.origin !== SB || method === 'GET' || method === 'HEAD' || method === 'OPTIONS') return false;
     var p = u.pathname;
-    if (/^\/(auth|realtime)\//.test(p) || /\/rpc\/bp_report_error$/.test(p)) return false;
+    if (/^\/(auth|realtime)\//.test(p) || /\/rpc\/(bp_report_error|money_log_add)$/.test(p)) return false;
     if (k === 'write') return true;
     if (k === 'read') return false;
     if (/^\/rest\/v1\/rpc\//.test(p)) return false;
