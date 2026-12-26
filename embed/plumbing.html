@@ -529,7 +529,7 @@ html,body{margin:0;background:#f6f8fb;font-family:'Inter','Space Grotesk',system
 #est-embed .e-vizphoto,#est-embed .e-vizsplit>.e-vizphoto{display:none !important;}
 #est-embed .e-vizsplit{display:block !important;}
 </style>
-<link rel="stylesheet" href="tool-skin-est.css?v=6dff0134"><script src="tool-skin-est.js?v=398f5030" defer></script></head>
+<link rel="stylesheet" href="tool-skin-est.css?v=c7c84c24"><script src="tool-skin-est.js?v=398f5030" defer></script></head>
 <body><div class="est-stage"><div id="est-embed-shell"></div></div>
 <script>
 /* ═══════════════════════════════════════════════════
@@ -725,11 +725,6 @@ shell.innerHTML = `
           <div class="e-oi" onclick="ePick(this,'quality','pre60')"><div class="e-oi-em">🏚️</div><div class="e-oi-info"><div class="e-oi-lbl">Before 1960</div><div class="e-oi-desc">Galvanised supply and cast-iron drains · expect surprises</div></div><div class="e-oi-radio">✓</div></div>
         </div>
         </div>
-        <div class="e-card" style="padding:14px 16px;margin-top:10px">
-          <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#087355;font-weight:700;margin-bottom:4px">Also preview new cabinet color?</div>
-          <div style="font-size:11px;color:#5B6472;margin-bottom:10px">Optional — see your kitchen with repainted cabinets. Cabinet work is quoted separately.</div>
-          <div class="e-colorrow" id="e-cabrow"></div>
-        </div>
         </div>
         <div class="e-vizphoto" data-viz="preview"></div>
       </div>
@@ -853,7 +848,7 @@ shell.innerHTML = `
           <div class="e-fg"><label class="e-fl">Phone Number *</label><input class="e-fi" id="e-ph" type="tel" placeholder="(555) 000-0000" oninput="eChkForm()"></div>
           <div class="e-fg"><label class="e-fl">Email Address *</label><input class="e-fi" id="e-em" type="email" placeholder="john@email.com" oninput="eChkForm()"></div>
         </div>
-        <div class="e-fg"><label class="e-fl">Additional Notes (Optional)</label><input class="e-fi" id="e-nt" type="text" placeholder="Material/color preference, sink type, backsplash, timeline..."></div>
+        <div class="e-fg"><label class="e-fl">Additional Notes (Optional)</label><input class="e-fi" id="e-nt" type="text" placeholder="Where the leak or problem is, fixtures you want, timeline..."></div>
         <div class="e-consent">By submitting you consent to receive communications from <b id="e-cco">Your Company</b> regarding your plumbing estimate. Message &amp; data rates may apply. Reply STOP to opt out. We never sell your information.</div>
       </div>
       <div class="e-btnrow">
@@ -898,7 +893,7 @@ shell.innerHTML = `
         <div class="e-rbox"><div class="e-rbv" id="e-rv5">—</div><div class="e-rbl">Region</div></div>
         <div class="e-rbox"><div class="e-rbv" id="e-rv6">—</div><div class="e-rbl">Access</div></div>
       </div>
-      <div class="e-disc">This is a preliminary estimate based on your inputs. Final pricing varies based on local labor rates, exact slab and color chosen, edge profile, cutouts, seams, old-counter removal, and template/install access. An in-home measure is required for a firm quote.</div>
+      <div class="e-disc">This is a preliminary estimate based on your inputs. Final pricing varies based on local labor rates, the age and material of your pipes, how easy they are to reach, the fixtures you choose, and permits in your city. An on-site look is required for a firm quote.</div>
       <div class="e-rcta">
         <button class="e-btnmain" id="e-rctabtn">Book a Free Inspection</button>
         <div class="e-rctasub">Free · No obligation · Response within 24 hours</div>
@@ -1085,7 +1080,7 @@ function eSetTool(t){
   if(db) db.classList.toggle('on',t==='draw');
   if(pb) pb.classList.toggle('on',t==='pan');
   if(mb) mb.classList.toggle('on',t==='measure');
-  if(eLmap){ eLmap.getContainer().style.cursor=(t==='pan')?'':'crosshair'; if(t==='pan') eLmap.dragging.enable(); else eLmap.dragging.disable(); }
+  if(eLmap){ eLmap.getContainer().style.cursor=(t==='pan')?'':'crosshair'; eLmap.dragging.enable();  /* the map can be dragged in every mode; a tap marks a corner (2026-12-26) */ }
 }
 function eSetDrawMode(active){ eSetTool(active?'draw':'pan'); }
 function eOnMapClick(e) {
@@ -2115,7 +2110,7 @@ html body #est-embed#est-embed .e-mresult{border:0 !important;border-radius:14px
       .then(function(r){return r.ok?r.json():[];}).then(function(rows){ if(Array.isArray(rows)&&rows[0]&&rows[0].theme) apply(rows[0].theme); }).catch(function(){});
   }
 })();
-</script><script src="result-plus.js?v=2bdc66ea" data-trade="plumbing" defer></script></body><style>
+</script><script src="tool-art.js?v=346cf5bb" data-trade="plumbing"></script><script src="result-plus.js?v=2bdc66ea" data-trade="plumbing" defer></script></body><style>
 #est-embed button,#est-embed [class*=btn]{transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,filter .2s;}
 #est-embed button:hover,#est-embed [class*=btn]:hover{transform:translateY(-2px);filter:brightness(1.06);}
 #est-embed button:active{transform:scale(.95);}

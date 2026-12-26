@@ -623,7 +623,7 @@ shell.innerHTML = `
       <div class="e-mapwrap" id="e-mapwrap">
         <div class="e-maptb">
           <button class="e-mtbtn on" id="e-btndraw" onclick="eSetTool('draw')">Draw Area</button>
-          <button class="e-mtbtn" id="e-btnpan" onclick="eSetTool('pan')">Pan / Zoom</button>
+          <button class="e-mtbtn" id="e-btnpan" onclick="eSetTool('pan')">Move only</button>
           <button class="e-mtbtn del" onclick="eClearDrawing()">Clear</button>
           <button class="e-mtbtn" id="e-btnhd" onclick="eToggleImagery()">HD: On</button>
           <div class="e-mstat" id="e-mstat">Trace the house outline (exterior) or a room floor (interior)</div>
@@ -1065,7 +1065,7 @@ function eSetTool(t){
   if(db) db.classList.toggle('on',t==='draw');
   if(pb) pb.classList.toggle('on',t==='pan');
   if(mb) mb.classList.toggle('on',t==='measure');
-  if(eLmap){ eLmap.getContainer().style.cursor=(t==='pan')?'':'crosshair'; if(t==='pan') eLmap.dragging.enable(); else eLmap.dragging.disable(); }
+  if(eLmap){ eLmap.getContainer().style.cursor=(t==='pan')?'':'crosshair'; eLmap.dragging.enable();  /* the map can be dragged in every mode; a tap marks a corner (2026-12-26) */ }
 }
 function eSetDrawMode(active){ eSetTool(active?'draw':'pan'); }
 function eOnMapClick(e) {

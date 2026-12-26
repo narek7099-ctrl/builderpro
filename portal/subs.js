@@ -352,7 +352,7 @@
         }
       }
     }
-    var ref = kind === 'inv' && act === 'paid' && window.bpTrack ? bpTrack({ dir: 'out', amount: x.amount, method: 'sub', job: j, who: String(expOf(j, x).note).split(' invoice')[0], note: x.note || j.title }) : '';
+    var ref = kind === 'inv' && act === 'paid' && window.bpMoneyTrack ? bpMoneyTrack({ dir: 'out', amount: x.amount, method: 'sub', job: j, who: String(expOf(j, x).note).split(' invoice')[0], note: x.note || j.title }) : '';
     if (ref) x.ref = ref;
     bpJobsSet(all);
     toast(kind === 'inv' ? (act === 'approve' ? 'Invoice approved. It’s now a Subcontractor cost on the job.' : act === 'paid' ? 'Marked paid.' + (ref ? ' Tracking number ' + ref + '.' : '') : 'Invoice rejected.') : (act === 'approve' ? 'Change order approved. The agreed amount went up.' : 'Change order rejected.'));

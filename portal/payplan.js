@@ -142,7 +142,7 @@
     if (window._bpProjId === j.id) { var inp = $('bpx-pj-paid'); if (inp) { inp.value = window.bpMoneyIn ? bpMoneyIn(j.collected) : m2(j.collected); if (window.bpProjBal) try { bpProjBal(); } catch (e) {} } }
   }
   /* its tracking number (portal/moneylog.js), and the words for the message */
-  function track(j, amt, method, note, who) { return window.bpTrack ? bpTrack({ amount: r2(amt), method: method, job: j, note: note, who: who }) : ''; }
+  function track(j, amt, method, note, who) { return window.bpMoneyTrack ? bpMoneyTrack({ amount: r2(amt), method: method, job: j, note: note, who: who }) : ''; }
   function tn(r) { return r ? ' Tracking number ' + r + '.' : ''; }
   function addExpense(j, key, amt, note) {
     var e = { cat: 'Other', amt: r2(amt), note: note, key: key, when: Date.now() };

@@ -52,3 +52,7 @@ Q .ck-shot{border-radius:18px !important}
   Q .ck-opts{grid-template-columns:1fr !important;gap:10px !important}
   Q .ck-opt{min-height:66px !important}
 }
+
+/* the trade's own picture over the question (embed-src/tool-art.js, 2026-12-26) */
+.ta{display:block;width:100%;height:100%;fill:none;overflow:visible}
+Q .ta-ck{display:block;width:72px;height:72px;margin:0 0 18px;padding:12px;box-sizing:border-box;border-radius:22px;background:linear-gradient(#F1FAF6,#E4F3EC)}

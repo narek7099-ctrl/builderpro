@@ -63,18 +63,19 @@ PAGE = '''<!doctype html><!-- built by tools/build-checkers.py from embed-src/ch
 %(trades)s</script>
 <script>%(engine)s</script>
 <!--ST-BEGIN-->%(theme)s<!--ST-END-->
-<script id="bp-theme-applier">%(applier)s</script></body></html>
+<script id="bp-theme-applier">%(applier)s</script><script src="tool-art.js?v=%(art)s" data-trade="%(trade)s"></script></body></html>
 '''
 
 import hashlib
 SKIN = '<link rel="stylesheet" href="tool-skin-ck.css?v=%s">' % hashlib.md5(io.open(os.path.join(OUT, 'tool-skin-ck.css'), 'rb').read()).hexdigest()[:8]
 
+ART = hashlib.md5(io.open(os.path.join(OUT, 'tool-art.js'), 'rb').read()).hexdigest()[:8]
 n = 0
 for t in TRADES:
     hook = webhook(t)
     for tool in ('health', 'damage'):
         title = '%s %s Check' % (names[t], 'Health' if tool == 'health' else 'Damage')
-        doc = PAGE % dict(powered=POWERED, title=title, css=css, tool=tool, trade=t, tool_js=json.dumps(tool), trade_js=json.dumps(t),
+        doc = PAGE % dict(art=ART, powered=POWERED, title=title, css=css, tool=tool, trade=t, tool_js=json.dumps(tool), trade_js=json.dumps(t),
                           hook_js=json.dumps(hook), skin=SKIN, og=og_meta.head(tool, t, names[t], '%s-%s.html' % (tool, t)), trades=trades, engine=engine, theme=theme, applier=applier)
         io.open(os.path.join(OUT, '%s-%s.html' % (tool, t)), 'w', encoding='utf-8').write(doc)
         n += 1

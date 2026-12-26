@@ -1160,7 +1160,7 @@ function eInitMap(lat, lon) {
 }
 function eSetTool(t){
   eTool=t; eDrawModeActive=(t==='draw');
-  if(eLmap){ eLmap.getContainer().style.cursor=(t==='pan')?'':'crosshair'; if(t==='pan') eLmap.dragging.enable(); else eLmap.dragging.disable(); }
+  if(eLmap){ eLmap.getContainer().style.cursor=(t==='pan')?'':'crosshair'; eLmap.dragging.enable();  /* the map can be dragged in every mode; a tap marks a corner (2026-12-26) */ }
 }
 function eSetDrawMode(active){ eSetTool(active?'draw':'pan'); }
 function eMstat(t){ var st=document.getElementById('e-mstat'); if(st) st.textContent=t; }
@@ -1174,7 +1174,7 @@ function ePoolMode(m){
   var sh=document.getElementById('e-sldwrap'); if(sh) sh.style.display=(m==='rect')?'block':'none';
   if(!eLmap) return;
   if(m==='rect'){ eSetTool('pan'); eEnsurePoolShape(eShapeCenter||eLmap.getCenter()); }
-  else if(m==='straight'){ eSetTool('draw'); eMstat('Click each corner of the pool, then double-click to finish.'); }
+  else if(m==='straight'){ eSetTool('draw'); eMstat('Click each corner of the pool, then double-tap to finish.'); }
   else if(m==='freeform'){ eSetTool('free'); eMstat('Press and drag on the map to draw a smooth pool outline.'); }
   eCheckBtn1();
 }

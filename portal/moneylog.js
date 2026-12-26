@@ -1,9 +1,9 @@
 /* A tracking number for every payment (owner, 2026-12-26: "make sure every transaction has a tracking number").
    Card and bank payments, and invoices marked paid, get theirs on the server (table money_log). Everything recorded by
-   hand here gets one from bpTrack(): the number is made on the device, so it shows at once and works without a signal.
+   hand here gets one from bpMoneyTrack(): the number is made on the device, so it shows at once and works without a signal.
    Lines are never changed or removed: an undo is its own line, with its own number.
 
-     bpTrack({ amount, dir:'in'|'out', method, who, note, job }) -> 'BP-7K4M-92QX'   (a minus amount is an undo)
+     bpMoneyTrack({ amount, dir:'in'|'out', method, who, note, job }) -> 'BP-7K4M-92QX'   (a minus amount is an undo)
      bpTrackInv(invoiceId) -> Promise<[{ref, amount, method, at}]>                    the numbers on one invoice
      bpMoneyDraw()  Finances > Invoices > Payments       bpMoneyJob(id, el)  a project's Money tab */
 (function () {
@@ -22,7 +22,7 @@
     while (r.length < 8) { if (i % 16 === 0) crypto.getRandomValues(b); if (b[i % 16] < 248) r += A[b[i % 16] % 31]; i++; }
     return 'BP-' + r.slice(0, 4) + '-' + r.slice(4);
   }
-  window.bpTrack = function (o) {
+  window.bpMoneyTrack = function (o) {
     var amt = Math.round((+(o && o.amount) || 0) * 100) / 100, j = o && o.job; if (!amt || crew() || (j && j.sample)) return '';
     var x = { ref: make(), dir: o.dir === 'out' ? 'out' : 'in', amount: amt, method: o.method || 'other', who: String(o.who || (j && j.name) || '').slice(0, 120), note: String(o.note || (j && j.title) || '').slice(0, 200), job_id: j ? String(j.id) : null, at: new Date().toISOString() };
     mine.unshift(x);
@@ -38,7 +38,7 @@
     var old = function (id) { var p = snap[id]; try { return p ? JSON.parse(p.s) : null; } catch (e) { return null; } }, c = function (v) { return Math.round((+v || 0) * 100); };
     if (kind === 'fin') {
       var here = {}, add = [];
-      var line = function (x, amt) { var pay = !!x.payKey, m = pay && /^Pay — (.+?), (.+)$/.exec(x.note || ''); return bpTrack({ amount: amt, dir: x.kind === 'income' ? 'in' : 'out', method: pay ? 'pay' : x.receiptId ? 'receipt' : 'finances', who: m ? m[1] : x.note || x.category, note: m ? 'Pay, ' + m[2] : x.category }); };
+      var line = function (x, amt) { var pay = !!x.payKey, m = pay && /^Pay — (.+?), (.+)$/.exec(x.note || ''); return bpMoneyTrack({ amount: amt, dir: x.kind === 'income' ? 'in' : 'out', method: pay ? 'pay' : x.receiptId ? 'receipt' : 'finances', who: m ? m[1] : x.note || x.category, note: m ? 'Pay, ' + m[2] : x.category }); };
       list.forEach(function (x) {
         if (!x || x.id == null) return; here[x.id] = 1; if (x.recur || x.sample) return;
         if (!snap[x.id]) { add.push(x); return; }
@@ -55,7 +55,7 @@
       var o = old(j.id); if (!o) return;
       var skip = function (e) { return !e || /^(subinv|finfee):/.test(e.key || ''); }, was = (o.expenses || []).filter(function (e) { return !skip(e); }), fresh = [];
       var take = function (f) { for (var i = 0; i < was.length; i++) if (f(was[i])) return was.splice(i, 1)[0]; return null; };
-      var line = function (e, amt) { return bpTrack({ amount: amt, dir: 'out', method: e.receiptId ? 'receipt' : 'cost', who: e.note || e.cat, note: e.cat, job: j }); };
+      var line = function (e, amt) { return bpMoneyTrack({ amount: amt, dir: 'out', method: e.receiptId ? 'receipt' : 'cost', who: e.note || e.cat, note: e.cat, job: j }); };
       (j.expenses || []).filter(function (e) { return !skip(e); }).map(function (e) {
         return [e, e.key ? take(function (w) { return w.key === e.key; }) : take(function (w) { return !w.key && (e.ref ? w.ref === e.ref : w.cat === e.cat && (w.note || '') === (e.note || '') && c(w.amt) === c(e.amt)); })];
       }).forEach(function (p) {

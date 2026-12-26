@@ -55,6 +55,16 @@ POWERED = '<a class="bp-pw" href="https://builderpro-os.com/?ref=calculator" tar
 # one shared file, copied next to the pages and versioned so a change reaches visitors
 import shutil
 shutil.copyfile(os.path.join(SRC_DIR, 'result-plus.js'), os.path.join(OUT, 'result-plus.js'))
+# our own pictures (embed-src/tool-art.js) with the search's trade pictures put in, so the two always match
+import json
+_m = io.open(os.path.join(ROOT, 'site', 'market.html'), encoding='utf-8').read()
+_ti = re.search(r'^var TI = \{\n(.*?)^\};', _m, re.S | re.M).group(1)
+TI = {(a or b): v for a, b, v in re.findall(r"^  (?:'([^']+)'|(\w+)): '(.*)',?$", _ti, re.M)}
+if len(TI) < 14:
+    print('trade pictures not found in site/market.html'); sys.exit(1)
+io.open(os.path.join(OUT, 'tool-art.js'), 'w', encoding='utf-8').write(
+    io.open(os.path.join(SRC_DIR, 'tool-art.js'), encoding='utf-8').read().replace('var TI = __TI__;', 'var TI = ' + json.dumps(TI, ensure_ascii=False) + ';'))
+ART = '<script src="tool-art.js?v=%s" data-trade="%%s"></script>' % _v('tool-art.js')
 RESULT = '<script src="result-plus.js?v=%s" data-trade="%%s" defer></script>' % _v('result-plus.js')
 # the contractor's saved pricing row, kept whole for result-plus.js (financing lives in it)
 KEEP_PRICING = ('var p=rows[0].pricing||{};', 'var p=rows[0].pricing||{};window.__bpPricing=p;')
@@ -82,9 +92,9 @@ for t in TRADES:
     applier = io.open(os.path.join(ROOT, 'tools', 'theme-applier.js'), encoding='utf-8').read().replace('__KIND__', 'calc')
     # a small, quiet credit under the tool (outside #est-embed, so it stays when a contractor hides their own brand line)
     if '</body>' in doc:
-        doc = doc.replace('</body>', POWERED + '<script id="bp-theme-applier">' + applier + '</script>' + RESULT % t + '</body>', 1)
+        doc = doc.replace('</body>', POWERED + '<script id="bp-theme-applier">' + applier + '</script>' + ART % t + RESULT % t + '</body>', 1)
     else:
-        doc += POWERED + '<script id="bp-theme-applier">' + applier + '</script>' + RESULT % t
+        doc += POWERED + '<script id="bp-theme-applier">' + applier + '</script>' + ART % t + RESULT % t
     # the BuilderPro tool look (tools/tool-skin.py): last in the head so it wins over the page's own styles
     doc = doc.replace('</head>', SKIN + '</head>', 1)
     io.open(os.path.join(OUT, t + '.html'), 'w', encoding='utf-8').write(doc)
