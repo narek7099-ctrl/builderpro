@@ -102,7 +102,7 @@ def build():
         # on #home would be sent on to the app as a customer link).
         ctr = s
         for a, b in (('<link rel="canonical" href="https://builderpro-os.com/">', '<link rel="canonical" href="https://builderpro-os.com/contractors.html">'),
-                     ('<title>BuilderPro OS. Simple software for growing contractors.</title>', '<title>BuilderPro for contractors. Simple software for growing contractors.</title>'),
+                     ('<title>BuilderPro. Simple software for growing contractors.</title>', '<title>BuilderPro for contractors. Simple software for growing contractors.</title>'),
                      ('href="/app.html#pros"', 'href="/"'), ('id="home"', 'id="top"'), ('href="#home"', 'href="#top"')):
             assert a in ctr, a
             ctr = ctr.replace(a, b)

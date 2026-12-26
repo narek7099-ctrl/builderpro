@@ -43,7 +43,7 @@ ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'BuilderPro', 'ur
 
 
 def software():
-    return {'@type': 'SoftwareApplication', '@id': SITE + '/#software', 'name': 'BuilderPro OS',
+    return {'@type': 'SoftwareApplication', '@id': SITE + '/#software', 'name': 'BuilderPro',
             'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Web',
             'description': 'Simple software for growing contractors: Lisa, an AI receptionist that answers every call and text, plus estimates, jobs, invoices and payments.',
             'publisher': {'@id': SITE + '/#org'},
@@ -94,7 +94,7 @@ def block(name, s):
         {'@type': 'ListItem', 'position': 2, 'name': (text(h1.group(1)) if h1 else title).rstrip('.'), 'item': url}]}
     graph = None
     if k == 'home':
-        graph = [ORG, {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': 'BuilderPro', 'publisher': {'@id': SITE + '/#org'}},
+        graph = [ORG, {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': 'BuilderPro', 'alternateName': ['Builder Pro', 'builderpro-os.com'], 'publisher': {'@id': SITE + '/#org'}},
                  software()] + ([faq(s[s.index('<!-- site:bottom -->'):s.index('<!-- /site:bottom -->')])] if '<!-- site:bottom -->' in s else [])
     elif k in ('trade', 'compare'):
         graph = [crumb, ORG, software()]

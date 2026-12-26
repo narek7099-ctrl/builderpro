@@ -162,7 +162,7 @@ def page(slug, title, desc, h1, lead, cols, intro, fit):
       <a class="xlink" href="https://builderpro-os.com/servicetitan-alternative.html">ServiceTitan alternative</a>
       <a class="xlink" href="https://builderpro-os.com/help.html">Help Center</a>
     </div>
-    <p class="fcopy">Jobber, Housecall Pro and ServiceTitan are trademarks of their owners, who are not affiliated with BuilderPro.<br>&copy; 2026 BuilderPro OS<!-- LLC: "[LLC legal name]" --> &middot; <a href="https://builderpro-os.com/privacy.html">Privacy</a> &middot; <a href="https://builderpro-os.com/terms.html">Terms</a></p>
+    <p class="fcopy">Jobber, Housecall Pro and ServiceTitan are trademarks of their owners, who are not affiliated with BuilderPro.<br>&copy; 2026 BuilderPro<!-- LLC: "[LLC legal name]" --> &middot; <a href="https://builderpro-os.com/privacy.html">Privacy</a> &middot; <a href="https://builderpro-os.com/terms.html">Terms</a></p>
   </div>
 </footer>
 </body>
