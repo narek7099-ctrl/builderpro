@@ -773,3 +773,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-27 badge earned at 4.0 stars, given at sign-up (20261227f): restore to 348466c
 
 - 2026-12-27 badge code needs an account (20261227g): restore to 4049783
+- 2026-12-27 five homeowner guides and link preview pictures (20261227h): restore to ea7e3f6
