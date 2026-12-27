@@ -5977,6 +5977,8 @@ BPM.mapToggle = function (v) {
 };
 /* ---------- the map: pins at each pro's ZIP (never an address) ----------
    MapLibre with OpenFreeMap's grey style, like the app's maps; a plain grey tile map if that can't load. */
+  /* the map's label fonts come from our own site: the free map service drops them now and then, and town names went missing (2026-12-27) */
+  var mapFont = function(u,t){var m=t==='Glyphs'&&/Noto(?:%20| )Sans(?:%20| )(Regular|Bold|Italic)\/(0-255|256-511|7680-7935|8192-8447)\.pbf/.exec(u);return{url:m?location.origin+'/assets/map-fonts/'+m[1].toLowerCase()+'/'+m[2]+'.pbf':u}};
 var MAP = { el: null, gl: null, loading: null, zips: null, marks: {}, list: [] };
 function loadZips() {
   if (MAP.zips) return Promise.resolve(MAP.zips);
@@ -6005,7 +6007,7 @@ function mapMount(list) {
   if (!MAP.list.length && !S.busy) return;
   Promise.all([loadGL(), loadZips()]).then(function () {
     if (MAP.gl || !window.maplibregl) return;
-    var gl = MAP.gl = new maplibregl.Map({ container: MAP.el, style: 'https://tiles.openfreemap.org/styles/liberty', center: [-118.3, 34.1], zoom: 9, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, cooperativeGestures: false });
+    var gl = MAP.gl = new maplibregl.Map({ container: MAP.el, style: 'https://tiles.openfreemap.org/styles/liberty', transformRequest: mapFont, center: [-118.3, 34.1], zoom: 9, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, cooperativeGestures: false });
     gl.touchZoomRotate.disableRotation();
     gl.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
     var ok = false; gl.on('load', function () { ok = true; gTone(gl); if (PHONE.matches) { var at = MAP.el.querySelector('.maplibregl-ctrl-attrib'); if (at) { at.classList.remove('maplibregl-compact-show'); at.removeAttribute('open'); } } });
@@ -6110,7 +6112,7 @@ function locMount(p, id, kind) {
     var fresh = !LOC.gl, gl;
     try {
       if (fresh) {
-        gl = LOC.gl = new maplibregl.Map({ container: LOC.el, style: 'https://tiles.openfreemap.org/styles/liberty', center: wide.center, zoom: wide.zoom, attributionControl: { compact: true }, scrollZoom: false, dragRotate: false, pitchWithRotate: false, minZoom: 3.5, maxZoom: 16 });
+        gl = LOC.gl = new maplibregl.Map({ container: LOC.el, style: 'https://tiles.openfreemap.org/styles/liberty', transformRequest: mapFont, center: wide.center, zoom: wide.zoom, attributionControl: { compact: true }, scrollZoom: false, dragRotate: false, pitchWithRotate: false, minZoom: 3.5, maxZoom: 16 });
         gl.touchZoomRotate.disableRotation(); gl.keyboard.disableRotation();
         gl.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
         gl.on('zoom', function () { if (LOC.ring) LOC.ring(); });
