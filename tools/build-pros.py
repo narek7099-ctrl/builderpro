@@ -250,6 +250,12 @@ def main():
         k = p['kind'][1] + '|' + p['city'].upper()
         if p['kind'][1] and len(busy[k]) < 9: busy[k].append([p['nm'], p['url'], p['n'], p['since']])
     gzip.GzipFile(os.path.join(ROOT, 'tools', 'data', 'pro-links.json.gz'), 'wb', mtime=0).write(json.dumps({'url': {p['lic']: p['url'] for p in pros}, 'busy': busy, 'hubs': sorted(cities)}, separators=(',', ':')).encode())
+    # the badge page (contractors-badge.html) looks a license's page up here, 100 small files by the number's last two digits
+    sh = {}
+    for p in pros: sh.setdefault(p['lic'][-2:].zfill(2), {})[p['lic']] = p['url'].split('/')[3]
+    os.makedirs(os.path.join(ROOT, 'data', 'pro-url'), exist_ok=True)
+    for k in ['%02d' % n for n in range(100)]:
+        io.open(os.path.join(ROOT, 'data', 'pro-url', k + '.json'), 'w', encoding='utf-8').write(json.dumps(sh.get(k, {}), separators=(',', ':'), sort_keys=True))
     print('contractor pages: %d, city lists: %d, changed %d, removed %d' % (len(pros), len(cities), changed, gone))
 
 

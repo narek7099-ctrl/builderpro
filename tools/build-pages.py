@@ -211,6 +211,7 @@ def how():
              '<div class="step"><div><h3>You win the job</h3><p>Call or text them back from the app. Send a good, better and best estimate, then a contract they sign on their phone. On paid plans, Lisa answers when you can\'t and texts back missed calls.</p></div></div>'
              '<div class="step"><div><h3>Run it and get paid</h3><p>The job gets a project page the homeowner can follow: the schedule, photos as the work goes, the agreement and the payments. Send invoices, take card payments and see the profit on every job.</p></div></div>'
              '<div class="step"><div><h3>Get reviewed, get found again</h3><p>A review request goes out the day the job wraps. Reviews show on your listing, so the next homeowner picks you.</p></div></div>'
+             '<div class="step"><div><h3>Put the badge on your own website</h3><p>A free badge shows visitors your state license is active and links to your BuilderPro page. <a href="/contractors-badge.html" data-t="pro_cta">Get your badge</a></p><small>No account needed.</small></div></div>'
              '</div></div></section>')
     body += ('<section class="sec"><div class="wrap"><div class="grid2">'
              '<div class="card"><span class="ic"><span class="ms">home</span></span><h3>What the homeowner sees</h3><ul>%s</ul></div>'
@@ -229,6 +230,61 @@ def how():
     page('contractors-how-it-works.html', 'How BuilderPro works for contractors · BuilderPro',
          'How homeowners find you on BuilderPro, how quote requests reach you with no fee per lead, and how BuilderPro runs the job from estimate to paid invoice.',
          body, kind='pro_cta', graph=[crumb([('BuilderPro', '/'), ('For contractors', '/contractors.html'), ('How it works', '/contractors-how-it-works.html')])], nav='how')
+
+
+def badge():
+    qa = [
+        ('What does the badge say?', 'Your business name, your California license number and, when the state\'s record shows the license active, "License active". It links to your page on BuilderPro, where a homeowner can see the full record.'),
+        ('Is it free?', 'Yes. You don\'t need a BuilderPro account to use it.'),
+        ('What if my license status changes?', 'The badge checks the record each time it loads. If the license isn\'t active it shows only the license number and the link, without "License active".'),
+        ('Does it slow down my site or track my visitors?', 'No. It is one small script that loads after your page. It doesn\'t read your page, set cookies or record your visitors.'),
+    ]
+    body = ('<section class="hero"><div class="wrap"><span class="kick"><span class="ms">verified</span>Free badge</span><h1>Show homeowners your license checks out.</h1>'
+            '<p class="lead">Put a BuilderPro badge on your website. It shows your California license is active and links to your full record: license, insurance, bond and permits.</p></div></section>')
+    body += ('<section class="sec" style="padding-top:0"><div class="wrap narrow"><h2>1. Find your business</h2><p class="sub">Type your business name or your license number.</p>'
+             '<form id="bgf" class="bg-f" onsubmit="return bgFind(this)"><input id="bgq" name="q" type="search" autocomplete="off" placeholder="Business name or license number" aria-label="Business name or license number">'
+             '<button class="btn mint" type="submit">Find</button></form><div id="bgr" class="bg-r" aria-live="polite"></div></div></section>')
+    body += ('<section class="sec" id="bgs2" hidden><div class="wrap narrow"><h2>2. Pick a look</h2><div class="bg-st" role="radiogroup" aria-label="Badge look">'
+             '<label><input type="radio" name="bgst" value="" checked onchange="bgDraw()"> White</label><label><input type="radio" name="bgst" value="mint" onchange="bgDraw()"> Mint</label>'
+             '<label><input type="radio" name="bgst" value="small" onchange="bgDraw()"> Small</label></div><div id="bgp" class="bg-p"></div>'
+             '<h2 style="margin-top:28px">3. Copy this onto your website</h2><p class="sub">Paste it where you want the badge to show, for example in your footer or on your About page. On WordPress, Wix or Squarespace, use a "Custom HTML" or "Embed code" block.</p>'
+             '<textarea id="bgc" class="bg-c" readonly rows="4" aria-label="Badge code" onclick="this.select()"></textarea>'
+             '<div class="acts"><button class="btn mint" type="button" onclick="bgCopy(this)"><span class="ms">content_copy</span>Copy the code</button><a class="btn line" id="bgv" href="/" target="_blank" rel="noopener">See your page</a></div></div></section>')
+    body += '<section class="sec"><div class="wrap narrow"><h2>Questions</h2>%s</div></section>' % faq_html(qa)
+    body += ('<style>.bg-f{display:flex;gap:10px;flex-wrap:wrap}.bg-f input{flex:1 1 260px;height:46px;border:1px solid var(--line);border-radius:999px;padding:0 18px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}'
+             '.bg-f input:focus{outline:2px solid var(--mint);outline-offset:1px}.bg-r{margin-top:14px;display:grid;gap:8px}'
+             '.bg-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left;font:inherit;color:var(--ink);cursor:pointer;width:100%}'
+             '.bg-row:hover,.bg-row.on{border-color:var(--mint);background:var(--mint-s)}.bg-row b{display:block;font-size:15.5px}.bg-row small{color:var(--mut);font-size:13.5px}.bg-row .ms{color:var(--mint-d)}'
+             '.bg-msg{color:var(--mut);font-size:15px}.bg-st{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 16px;font-size:15px}.bg-st label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.bg-st input{accent-color:#16C79A}'
+             '.bg-p{padding:28px;border:1px dashed var(--line);border-radius:16px;background:var(--card);display:grid;place-items:center;min-height:64px}'
+             '.bg-c{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;padding:14px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card);color:var(--ink);resize:vertical}'
+             '.sec .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}</style>')
+    body += ('<script src="/badge.js?v=%s"></script><script>(function(){' % VER +
+             'var K=' + json.dumps(anon()) + ',U="https://ttzwzouhiwdwamuimhpo.supabase.co/rest/v1/rpc/market_license_check",SITE="https://builderpro-os.com",rows=[],pick=null,n=0;'
+             'function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]})}'
+             'function nice(s){s=String(s||"");return s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\\s\\-&.\\/(])([a-z])/g,function(m,a,b){return a+b.toUpperCase()}):s}'
+             'function $(i){return document.getElementById(i)}'
+             'function msg(t){$("bgr").innerHTML=\'<div class="bg-msg">\'+t+"</div>"}'
+             'window.bgFind=function(f){var q=String(f.elements.q.value||"").trim();if(q.length<3){f.elements.q.focus();return false}var me=++n;msg("Looking…");'
+             'fetch(U,{method:"POST",headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K},body:JSON.stringify({q:q})}).then(function(r){return r.ok?r.json():null}).then(function(d){if(me!==n)return;'
+             'if(!Array.isArray(d)){msg("We couldn’t look that up just now. Please try again.");return}rows=d.filter(function(x){return x.status==="CLEAR"}).slice(0,8);'
+             'if(!rows.length){msg(d.length?"That license isn’t active in the state’s record, so there’s no badge for it.":"No California license found with that name or number. Try the license number.");return}'
+             '$("bgr").innerHTML=rows.map(function(x,i){return \'<button type="button" class="bg-row" onclick="bgPick(\'+i+\')"><span><b>\'+esc(nice(x.dba||x.name))+"</b><small>"+esc(nice(x.city||""))+(x.city?" · ":"")+"License #"+esc(x.lic)+\'</small></span><span class="ms">chevron_right</span></button>\'}).join("");'
+             'if(rows.length===1)bgPick(0)}).catch(function(){if(me===n)msg("We couldn’t look that up just now. Please try again.")});return false};'
+             'window.bgPick=function(i){var x=rows[i];if(!x)return;[].forEach.call(document.querySelectorAll(".bg-row"),function(b,j){b.classList.toggle("on",j===i)});'
+             'var lic=String(x.lic),done=function(slug){pick={lic:lic,name:nice(x.dba||x.name),url:slug?SITE+"/ca/pro/"+slug+"/":SITE+"/?id=ca%3A"+lic+"&rep=1"};$("bgs2").hidden=false;bgDraw();'
+             'if(i>=0&&$("bgs2").scrollIntoView&&rows.length>1)$("bgs2").scrollIntoView({behavior:"smooth",block:"start"})};'
+             'fetch("/data/pro-url/"+("0"+lic).slice(-2)+".json").then(function(r){return r.ok?r.json():{}}).then(function(m){done(m[lic]||"")}).catch(function(){done("")})};'
+             'window.bgDraw=function(){if(!pick)return;var st=(document.querySelector("input[name=bgst]:checked")||{}).value||"";'
+             'var a=\'<a href="\'+pick.url+\'" data-bp-badge="\'+pick.lic+\'"\'+(st?\' data-style="\'+st+\'"\':"")+">"+esc(pick.name)+" on BuilderPro</a>";'
+             '$("bgp").innerHTML=a;$("bgc").value=a+"\\n<script async src=\\""+SITE+"/badge.js\\"><\\/script>";$("bgv").href=pick.url;if(window.bpBadge)bpBadge()};'
+             'window.bgCopy=function(b){var t=$("bgc");t.select();var ok=function(){b.lastChild.textContent="Copied";setTimeout(function(){b.lastChild.textContent="Copy the code"},1800)};'
+             'if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok,function(){try{document.execCommand("copy");ok()}catch(e){}});else{try{document.execCommand("copy");ok()}catch(e){}}};'
+             'var l=(/[?&]lic=(\\d{3,8})/.exec(location.search)||[])[1];if(l){$("bgq").value=l;bgFind($("bgf"))}'
+             '})();</script>')
+    page('contractors-badge.html', 'Free license badge for your website · BuilderPro',
+         'A free badge for California contractors: show homeowners your state license is active, with a link to your full record on BuilderPro. Copy one line onto your website.',
+         body, kind='pro_cta', graph=[crumb([('BuilderPro', '/'), ('For contractors', '/contractors.html'), ('Free badge', '/contractors-badge.html')]), faq_ld(qa)], nav='pros')
 
 
 def pricing():
@@ -448,7 +504,7 @@ if __name__ == '__main__':
     import sys
     VER = hashlib.md5(open(os.path.join(ROOT, 'assets', 'market', 'pages.css'), 'rb').read()).hexdigest()[:8]   # by content, so a page only changes when it really does
     ANON = anon()
-    how(); pricing()   # contractors.html is the whole contractor homepage now (tools/build-home.py)
+    how(); pricing(); badge()   # contractors.html is the whole contractor homepage now (tools/build-home.py)
     data = json.load(io.open(os.path.join(ROOT, 'data', 'ca-city-pages.json'), encoding='utf-8'))
     made = cities_pages(data) + guides()
     not_found()
