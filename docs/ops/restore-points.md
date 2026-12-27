@@ -771,3 +771,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-27 California contractor numbers page (20261227d): restore to 1f15238
 - 2026-12-27 share buttons on contractor pages and reports, badge in the app (20261227e): restore to 89d974a
 - 2026-12-27 badge earned at 4.0 stars, given at sign-up (20261227f): restore to 348466c
+
