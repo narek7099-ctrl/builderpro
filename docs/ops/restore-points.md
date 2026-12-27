@@ -769,3 +769,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-27 loader: clear message when the state site sends nothing: restore to bd1807b
 - 2026-12-27 free license badge for contractor websites (20261227c): restore to 55cea1b
 - 2026-12-27 California contractor numbers page (20261227d): restore to 1f15238
+- 2026-12-27 share buttons on contractor pages and reports, badge in the app (20261227e): restore to 89d974a
