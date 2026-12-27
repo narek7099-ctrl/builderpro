@@ -18,8 +18,8 @@ if '--changed' in sys.argv:
     want.add('https://%s/' % HOST) if 'index.html' in out else None
     urls = [u for u in urls if u in want]
 print(len(urls), 'pages')
-for i in range(0, len(urls), 10000):
-    body = json.dumps({'host': HOST, 'key': key, 'keyLocation': 'https://%s/%s.txt' % (HOST, key), 'urlList': urls[i:i + 10000]}).encode()
+for i in range(0, len(urls), 2000):
+    body = json.dumps({'host': HOST, 'key': key, 'keyLocation': 'https://%s/%s.txt' % (HOST, key), 'urlList': urls[i:i + 2000]}).encode()
     req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body, headers={'Content-Type': 'application/json; charset=utf-8'})
     try: print(i, urllib.request.urlopen(req, timeout=60).status)
     except Exception as e: print(i, 'failed', getattr(e, 'code', ''), e)
