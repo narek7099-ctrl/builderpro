@@ -98,6 +98,13 @@ document.addEventListener('click',function(e){var el=e.target.closest&&e.target.
 </script>"""
 
 
+def og(path):
+    """the picture a shared link shows (assets/og, made by tools/og-home.js)"""
+    a = path.split('/')
+    n = 'h-find-%s' % a[1] if a[0] == 'ca' and len(a) > 2 else 'h-numbers' if 'california-contractor-numbers' in path else 'h-guide-%s' % a[1] if a[0] == 'guides' and len(a) > 2 else ''
+    return 'assets/og/%s.jpg' % n if n and os.path.exists(os.path.join(ROOT, 'assets', 'og', n + '.jpg')) else 'assets/og/default.png'
+
+
 def page(path, title, desc, body, kind='visit', q='', near='', graph=None, nav=''):
     url = SITE + '/' + path.replace('index.html', '')
     depth = path.count('/')
@@ -115,7 +122,7 @@ def page(path, title, desc, body, kind='visit', q='', near='', graph=None, nav='
             '<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block" rel="stylesheet">',
             '<link rel="stylesheet" href="/assets/market/pages.css?v=%s">' % VER] + (['<link rel="stylesheet" href="/assets/market/pro.css">'] if path.startswith(('ca/', 'guides/')) else [])
     if depth:  # pages at the root get the share image from tools/seo.py, like every other page there
-        head.append('<meta property="og:site_name" content="BuilderPro"><meta property="og:image" content="%s/assets/og/default.png"><meta name="twitter:image" content="%s/assets/og/default.png">' % (SITE, SITE))
+        head.append('<meta property="og:site_name" content="BuilderPro"><meta property="og:image" content="%s/%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="%s/%s">' % (SITE, og(path), SITE, og(path)))
     if graph: head.append(ld({'@context': 'https://schema.org', '@graph': graph}))
     head.append('</head>')
     pro_side = nav in ('pros', 'how', 'price')
@@ -435,7 +442,10 @@ def cities_pages(data):
 
 # ------------------------------------------------------------------ homeowner guides (facts checked 2026-12-26 against the statutes linked on each page)
 LAW = 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=%s'
-def ref(sec): return '<a href="%s" target="_blank" rel="noopener">Business and Professions Code %s</a>' % (LAW % sec, sec)
+def ref(sec):
+    if ' ' in sec:
+        c, n = sec.split(' '); return '<a href="%s" target="_blank" rel="noopener">%s %s</a>' % ((LAW % n).replace('BPC', c), {'CIV': 'Civil Code', 'CCP': 'Code of Civil Procedure', 'HSC': 'Health and Safety Code'}[c], n)
+    return '<a href="%s" target="_blank" rel="noopener">Business and Professions Code %s</a>' % (LAW % sec, sec)
 GUIDES = [
     ('check-a-contractor-license-california', 'How to check a contractor\'s license in California',
      'Check a California contractor\'s license in two minutes: what active means, which license covers your job, and what the bond and workers\' comp lines tell you.',
@@ -467,7 +477,50 @@ GUIDES = [
       ('If the record says exempt', ['It means they told the state they work alone.', 'Ask who will be at your house. If a crew shows up, ask to see a current workers\' comp certificate.']),
       ('Ask for liability insurance too', ['General liability covers damage to your home. It isn\'t on most license records, so ask for a certificate from their insurer.'])], ['7071.6', '7125'],
      [('Where do I see this for a contractor?', 'Search them on <a href="/">BuilderPro</a> and open the report. The insurer and bond company are listed when the state has them.'), ('Does an active license mean they\'re insured?', 'Not fully. It means the bond is on file and workers\' comp is on file or they claimed the exemption. Liability insurance is separate.')]),
+    ('contractor-walked-off-job-california', 'Contractor walked off the job? What to do in California',
+     'Your contractor stopped showing up or did bad work. The steps to take in California: records, a state complaint, the $25,000 bond and small claims court, with the deadlines.',
+     'Leaving a job without a legal reason can cost a contractor their license. Here is the order to do things in, and how long you have.',
+     [('First, stop and write it down', ['Don\'t pay for work that isn\'t done. After the deposit, a contractor can\'t ask for more than the value of the work done or materials delivered. (%s)', 'Take dated photos of everything. Save the contract, texts, checks and card receipts.', 'Write to the contractor: what is unfinished, and a date to come back by. Keep a copy.', 'Get one or two licensed contractors to price what it takes to finish or fix the job. You\'ll need that number later.']),
+      ('File a complaint with the state', ['Walking off without a legal excuse is grounds for discipline (%s). So is poor workmanship (%s), and not finishing for the price in the contract (%s).', 'You generally have 4 years for problems you can see and 10 years for hidden structural ones. (%s) Sooner is better.', 'It\'s free. File at <a href="https://www.cslb.ca.gov" target="_blank" rel="noopener">cslb.ca.gov</a>.']),
+      ('Claim on their bond', ['Licensed contractors carry a $25,000 bond. (%s) Other claims can use only $7,500 of it, and the rest is kept for people fixing up the home they live in.', 'The bond company is named on the license record. Open the contractor\'s report on <a href="/check.html">our contractor check</a> to find the bond, then write to that company.', 'A lawsuit on the bond has to be filed within 2 years after the license period in which the problem happened. (%s)']),
+      ('Small claims court', ['A person can ask for up to $12,500, and no lawyer is needed. The <a href="https://selfhelp.courts.ca.gov/small-claims-california" target="_blank" rel="noopener">state courts\' guide</a> walks you through it.', 'If you name the bond company too, the most a judge can order it to pay is $8,125. (%s)', 'If you lost more than that, talk to a lawyer before you file.'])], ['7159.5', '7107', '7109', '7113', '7091', '7071.6', '7071.11', 'CCP 116.220'],
+     [('Can I hire someone else to finish the job?', 'Usually, but take photos and write to the first contractor before new work covers the old. Your contract may also say how it can be ended, so read that part first.'), ('What if they weren\'t licensed?', 'There is no license bond to claim on, but you may be able to get back what you paid. See our guide on unlicensed contractors.')]),
+    ('hired-unlicensed-contractor-california', 'Hired an unlicensed contractor in California? Know your rights',
+     'In California an unlicensed contractor usually can\'t sue you for payment, and you may be able to get your money back. The rules, the $1,000 exception and the deadline.',
+     'On most home jobs, someone who needed a license and didn\'t have one can\'t sue you for payment, and you can sue to get back what you paid.',
+     [('What the law says', ['Contracting without a license is a crime unless an exception applies. The customer counts as a victim, even if they knew. (%s)', 'They can\'t sue for payment unless they were licensed the whole time they did the work. (%s)', 'You can sue to get back everything you paid them. That is in the same law.']),
+      ('The deadline is short', ['A 2020 appeals court decision gave customers one year, counted from when the contractor finished or stopped the work. Talk to a lawyer early if a lot of money is involved.', 'A person can ask for up to $12,500 in <a href="https://selfhelp.courts.ca.gov/small-claims-california" target="_blank" rel="noopener">small claims court</a>.']),
+      ('When a license isn\'t needed', ['The whole job, labor and materials, is under $1,000, it needs no permit, and it isn\'t part of a bigger job.', 'The person also can\'t have anyone working for them on it, and can\'t advertise as a contractor. (%s)']),
+      ('What to do now', ['Look up the name and number on <a href="/check.html">our contractor check</a>. A license that belongs to someone else, or has expired, matters just as much as having none.', 'Stop paying, and keep every text, receipt and photo.', 'Report it at <a href="https://www.cslb.ca.gov" target="_blank" rel="noopener">cslb.ca.gov</a>.'])], ['7028', '7031', '7048'],
+     [('What if their license expired halfway through?', 'The law asks whether they were licensed the whole time they did the work, but courts can excuse some short lapses. Ask a lawyer about your dates.'), ('Did this law change in 2027?', 'A change that starts January 1, 2027 softens the rule for public, commercial and larger residential projects, and some shared housing such as condos. Law firms that reviewed it say smaller home projects keep the old rule.')]),
+    ('mechanics-lien-homeowner-california', 'Can a contractor put a lien on your house in California?',
+     'Yes, and so can subcontractors and suppliers you never hired. How a mechanics lien works in California, the deadlines, and the release forms that protect you.',
+     'Yes. So can a subcontractor or supplier you never met, even if you already paid your contractor. Release forms are how you protect yourself.',
+     [('How you end up with one', ['You pay the contractor. The contractor doesn\'t pay the roofer or the lumber yard. They can then put a claim on your home.', 'Subcontractors and suppliers must first send you a preliminary notice, normally within 20 days of starting. (%s, %s) It isn\'t a lien. It tells you who to get releases from.', 'The contractor you hired doesn\'t have to send you that notice.']),
+      ('Get a release every time you pay', ['Ask for a <b>conditional</b> release with each bill. It counts only once the payment is received. (%s)', 'After the payment clears, get the <b>unconditional</b> one. (%s)', 'For the last payment there are two final versions. (%s, %s) The law sets the wording of all four, so use those forms.', 'Your contractor has to give you releases for work you\'ve already paid for if you ask, and you can hold further payments until they do. (%s)']),
+      ('The deadlines they face', ['The contractor you hired has 90 days after the work is completed to record a lien, or 60 days if you record a notice of completion. (%s)', 'For subcontractors and suppliers it\'s 90 days, or 30 after that notice. (%s)', 'After recording, they have 90 days to file a lawsuit. Without one, the lien generally expires. (%s)']),
+      ('Getting an old lien off', ['If they didn\'t sue in time, write and ask them to release it. If they don\'t, you can ask a court to remove it, at least 10 days after you send that notice. (%s, %s)', 'If a lawsuit was filed, get a lawyer.'])],
+     ['CIV 8200', 'CIV 8204', 'CIV 8132', 'CIV 8134', 'CIV 8136', 'CIV 8138', '7159.5', 'CIV 8412', 'CIV 8414', 'CIV 8460', 'CIV 8480', 'CIV 8482'],
+     [('I got a preliminary notice. Is something wrong?', 'No. It\'s routine and protects their right to be paid. Keep it, and get a release from that company when you pay.'), ('Can an unlicensed contractor put a lien on my house?', 'The lien rules are for people who can legally charge for the work, and an unlicensed contractor generally can\'t. If one records a lien anyway, talk to a lawyer.')]),
+    ('owner-builder-permit-california', 'Your contractor wants you to pull the permit. Should you?',
+     'If you pull the permit as an owner-builder in California, you become the responsible party on record. What you sign, what it can cost you, and what to say instead.',
+     'Usually not. If you sign as the owner-builder, you become the person responsible for the job on the city\'s record.',
+     [('What you\'d be signing', ['The owner-builder form is signed under penalty of perjury. It says you are the responsible party on the permit. (%s)', 'The state\'s own form warns that unlicensed people often ask owners to do this, because it makes it look like you are doing the work yourself.', 'If a worker without a license gets hurt, you may be liable, and your homeowner\'s insurance may not cover it.']),
+      ('What to say instead', ['"Please pull the permit under your license." The form itself says that is how an owner limits the risk.', 'Contractors who skip permits on purpose face discipline from the state, and working without one is presumed to be on purpose. (%s)', 'If they won\'t, look up their license on <a href="/check.html">our contractor check</a> before you go any further.']),
+      ('When it does make sense', ['You\'re really doing the work yourself, or running the job and hiring each licensed trade directly.', 'Then you\'re the one who schedules inspections, fixes what fails and answers for the people working there.'])], ['HSC 19825', '7090'],
+     [('How do I know if a permit was pulled?', 'Ask for the permit number and look it up with your city or county building department. It should show the contractor\'s license number.'), ('Can I see permits a contractor pulled before?', 'Often. Our reports show permits from Los Angeles, San Francisco, San Diego County and Marin County.')]),
+    ('contractor-raising-price-california', 'Can a contractor raise the price after you sign?',
+     'In California a change to a home improvement contract should be in writing and signed before the extra work starts. What a change order must say and what to do if there wasn\'t one.',
+     'Not on their own. A change to a home improvement contract should be written down and signed by both of you before the extra work starts.',
+     [('What a change order must say', ['What extra work is being done.', 'How much it adds to or takes off the price.', 'How it changes the payment schedule or the finish date. (%s covers all three, for home improvement contracts over $500.)']),
+      ('If the bill is just higher', ['Not finishing the job for the price in the contract, or a signed change to it, is grounds for discipline. (%s)', 'Ask for the signed change order that explains the difference. If there isn\'t one, say so in writing.', 'Pay what you agreed to and don\'t dispute, and ask for a release for that part. See <a href="/guides/mechanics-lien-homeowner-california/">how liens work</a>.']),
+      ('If you said yes out loud', ['You may still owe something. The law lets a contractor ask a court for the fair value of extra work even when the paperwork is missing.', 'Offer what the work is worth, get a second price from another contractor, and put your offer in writing.']),
+      ('Before you sign', ['Ask what could change the price: rot, old wiring, soil. Have them write down how each would be charged.', 'Ask for prices for the main materials you haven\'t picked yet.'])], ['7159', '7113'],
+     [('Can they stop work until I agree to pay more?', 'If they leave without a legal reason, that can be abandonment, which the state can discipline them for. Read our guide on contractors who walk off.'), ('Do rising material prices count?', 'Only if your contract says the price can move. Read that part closely before signing.')]),
 ]
+
+
+GDATE = {k: '2026-12-27' for k in ('contractor-walked-off-job-california', 'hired-unlicensed-contractor-california', 'mechanics-lien-homeowner-california', 'owner-builder-permit-california', 'contractor-raising-price-california')}
 
 
 def guides():
@@ -475,8 +528,9 @@ def guides():
     for slug, h1, desc, lead, secs, laws, qa in GUIDES:
         n = iter(laws); html_ = ''
         for t, items in secs:
-            items = [x.replace('%s', ref(next(n)), 1) if '%s' in x else x for x in items]
+            items = [re.sub('%s', lambda m: ref(next(n)), x) for x in items]
             html_ += '<h2>%s</h2><ul>%s</ul>' % (E(t), ''.join('<li>%s</li>' % x for x in items))
+        assert next(n, None) is None, slug
         path = 'guides/%s/index.html' % slug
         body = ('<section class="hero ph"><div class="wrap"><div class="crumbs"><a href="/">BuilderPro</a> › <a href="/guides/">Hiring guides</a></div><h1>%s</h1><p class="lead">%s</p></div></section>'
                 '<section class="sec s0"><div class="wrap narrow prose gd">%s<p class="note">Checked December 2026 against the state law linked above. This is general information, not legal advice.</p></div></section>'
@@ -484,10 +538,10 @@ def guides():
                 '<section class="sec"><div class="wrap narrow"><h2>Questions</h2>%s</div></section>'
                 '<section class="sec"><div class="wrap"><h2>More guides</h2><div class="prs">%s</div></div></section>') % (E(h1), E(lead), html_, faq_html(qa), ''.join('<a class="pr" href="/guides/%s/"><b>%s</b></a>' % (g[0], E(g[1])) for g in GUIDES if g[0] != slug))
         made.append(page(path, h1 + ' · BuilderPro', desc, body, kind='more', graph=[crumb([('BuilderPro', '/'), ('Hiring guides', '/guides/'), (h1, '/guides/%s/' % slug)]),
-            {'@type': 'Article', 'headline': h1, 'description': desc, 'datePublished': '2026-12-26', 'dateModified': '2026-12-26', 'author': {'@type': 'Organization', 'name': 'BuilderPro', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'BuilderPro', 'url': SITE + '/'}, 'mainEntityOfPage': SITE + '/guides/%s/' % slug}, faq_ld(qa)]))
+            {'@type': 'Article', 'headline': h1, 'description': desc, 'datePublished': GDATE.get(slug, '2026-12-26'), 'dateModified': GDATE.get(slug, '2026-12-26'), 'author': {'@type': 'Organization', 'name': 'BuilderPro', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'BuilderPro', 'url': SITE + '/'}, 'mainEntityOfPage': SITE + '/guides/%s/' % slug}, faq_ld(qa)]))
     body = ('<section class="hero ph"><div class="wrap"><div class="crumbs"><a href="/">BuilderPro</a> › Hiring guides</div><h1>Hiring a contractor in California</h1><p class="lead">Short guides to the rules that protect you, in plain words.</p></div></section>'
-            '<section class="sec s0"><div class="wrap"><div class="grid2">%s</div></div></section>') % ''.join('<div class="card"><h3><a href="/guides/%s/">%s</a></h3><p>%s</p></div>' % (g[0], E(g[1]), E(g[2])) for g in GUIDES) + '<div class="card"><h3><a href="/guides/california-contractor-numbers/">California contractor licenses, by the numbers</a></h3><p>How many are active, how many are suspended and why, by trade and county.</p></div>'
-    made.append(page('guides/index.html', 'Guides to hiring a contractor in California · BuilderPro', 'Plain guides for California homeowners: check a license, know the down payment limit, cancel a contract, and read the bond and workers\' comp lines.', body, kind='more', graph=[crumb([('BuilderPro', '/'), ('Hiring guides', '/guides/')])]))
+            '<section class="sec s0"><div class="wrap"><div class="grid2">%s</div></div></section>') % (''.join('<div class="card"><h3><a href="/guides/%s/">%s</a></h3><p>%s</p></div>' % (g[0], E(g[1]), E(g[2])) for g in GUIDES) + '<div class="card"><h3><a href="/guides/california-contractor-numbers/">California contractor licenses, by the numbers</a></h3><p>How many are active, how many are suspended and why, by trade and county.</p></div>')
+    made.append(page('guides/index.html', 'Guides to hiring a contractor in California · BuilderPro', 'Plain guides for California homeowners: check a license, know the deposit limit, stop a lien, change or cancel a contract, and what to do if the job goes wrong.', body, kind='more', graph=[crumb([('BuilderPro', '/'), ('Hiring guides', '/guides/')])]))
     return made
 
 

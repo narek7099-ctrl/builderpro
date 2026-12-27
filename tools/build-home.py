@@ -139,7 +139,8 @@ def build():
         for a, b in (('<title>BuilderPro · Find a licensed contractor near you</title>', '<title>Check a California contractor before you sign · BuilderPro</title>'),
                      ('<link rel="canonical" href="https://builderpro-os.com/">', '<link rel="canonical" href="https://builderpro-os.com/check.html">'),
                      ('<meta property="og:url" content="https://builderpro-os.com/">', '<meta property="og:url" content="https://builderpro-os.com/check.html">'),
-                     ('<meta property="og:title" content="BuilderPro · Find a licensed contractor near you">', '<meta property="og:title" content="Check a California contractor before you sign · BuilderPro">')):
+                     ('<meta property="og:title" content="BuilderPro · Find a licensed contractor near you">', '<meta property="og:title" content="Check a California contractor before you sign · BuilderPro">'),
+                     ('<meta property="og:image" content="https://builderpro-os.com/assets/og/default.png">', '<meta property="og:image" content="https://builderpro-os.com/assets/og/h-check.jpg">')):
             assert chk.count(a) == 1, a
             chk = chk.replace(a, b)
         chk, n_d = re.subn(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Got a quote? Check the contractor first. Free report on any California contractor: license status, workers\' comp, bond and permit history from public records.">', chk, count=1)
