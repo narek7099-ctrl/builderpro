@@ -51,7 +51,8 @@ const int = (s) => { const t = String(s || '').replace(/[^\d.]/g, ''); return t 
 function licRows(text, cut) {
   text = text.replace(/^\uFEFF/, '');
   const it = records(text);
-  const head = it.next().value.map((h) => h.trim());
+  const first = it.next().value; if (!first) return [];   // an empty file: the state's site sent nothing
+  const head = first.map((h) => h.trim());
   const need = ['BUS-NAME-2', 'LicenseNo', 'LastUpdate', 'BusinessName', 'FullBusinessName', 'City', 'County', 'ZIPCode', 'BusinessPhone', 'BusinessType', 'IssueDate', 'ReissueDate', 'ExpirationDate', 'InactivationDate', 'ReactivationDate', 'PendingSuspension', 'PendingClassRemoval', 'PrimaryStatus', 'SecondaryStatus', 'Classifications(s)', 'AsbestosReg', 'WorkersCompCoverageType', 'WCInsuranceCompany', 'WCEffectiveDate', 'WCExpirationDate', 'WCCancellationDate', 'WCSuspendDate', 'CBSuretyCompany', 'CBEffectiveDate', 'CBCancellationDate', 'CBAmount', 'WBSuretyCompany', 'WBEffectiveDate', 'WBCancellationDate', 'WBAmount', 'DBSuretyCompany', 'DBEffectiveDate', 'DBCancellationDate', 'DBAmount', 'DateRequired', 'DBBondReason', 'DBCaseNo'];
   const ix = {}; for (const n of need) { ix[n] = head.indexOf(n); if (ix[n] < 0) { throw new Error('column not found: ' + n); } }
   const rows = []; let seen = 0; const st = {};
@@ -115,7 +116,7 @@ async function licenses(st) {
   // the first 3 MB: about 9,000 licenses, of which some change every working day
   const head = spawnSync('bash', ['-c', `curl -s -m 60 --http1.1 "${LIST}" | head -c 3000000`], { maxBuffer: 8e6 }).stdout.toString('utf8');
   const h = licRows(head, true), date = newest(h);
-  if (h.length < 3000 || !date) throw new Error('the state file did not open (' + h.length + ' rows)');
+  if (h.length < 3000 || !date) throw new Error('the state site sent ' + (h.length ? 'only ' + h.length + ' rows' : 'an empty file') + '; trying again next time');
   const same = st.source_date === date;
   console.log(`state license file: newest change ${date}; loaded so far: ${st.source_date || 'none'}${st.complete ? ' (all of it)' : st.through ? ' up to #' + st.through : ''}`);
   if (same && st.complete && !DRY) return call({ op: 'note', src: 'lic' });
