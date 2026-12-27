@@ -478,9 +478,52 @@ def guides():
         made.append(page(path, h1 + ' · BuilderPro', desc, body, kind='more', graph=[crumb([('BuilderPro', '/'), ('Hiring guides', '/guides/'), (h1, '/guides/%s/' % slug)]),
             {'@type': 'Article', 'headline': h1, 'description': desc, 'datePublished': '2026-12-26', 'dateModified': '2026-12-26', 'author': {'@type': 'Organization', 'name': 'BuilderPro', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'BuilderPro', 'url': SITE + '/'}, 'mainEntityOfPage': SITE + '/guides/%s/' % slug}, faq_ld(qa)]))
     body = ('<section class="hero ph"><div class="wrap"><div class="crumbs"><a href="/">BuilderPro</a> › Hiring guides</div><h1>Hiring a contractor in California</h1><p class="lead">Short guides to the rules that protect you, in plain words.</p></div></section>'
-            '<section class="sec s0"><div class="wrap"><div class="grid2">%s</div></div></section>') % ''.join('<div class="card"><h3><a href="/guides/%s/">%s</a></h3><p>%s</p></div>' % (g[0], E(g[1]), E(g[2])) for g in GUIDES)
+            '<section class="sec s0"><div class="wrap"><div class="grid2">%s</div></div></section>') % ''.join('<div class="card"><h3><a href="/guides/%s/">%s</a></h3><p>%s</p></div>' % (g[0], E(g[1]), E(g[2])) for g in GUIDES) + '<div class="card"><h3><a href="/guides/california-contractor-numbers/">California contractor licenses, by the numbers</a></h3><p>How many are active, how many are suspended and why, by trade and county.</p></div>'
     made.append(page('guides/index.html', 'Guides to hiring a contractor in California · BuilderPro', 'Plain guides for California homeowners: check a license, know the down payment limit, cancel a contract, and read the bond and workers\' comp lines.', body, kind='more', graph=[crumb([('BuilderPro', '/'), ('Hiring guides', '/guides/')])]))
     return made
+
+
+def numbers():
+    """guides/california-contractor-numbers/: counts from the state license record that others can quote (data/ca-numbers.json)"""
+    d = json.load(io.open(os.path.join(ROOT, 'data', 'ca-numbers.json'), encoding='utf-8'))
+    n = lambda x: '{:,}'.format(x)
+    pc = lambda a, b: '%.1f%%' % (100.0 * a / b)
+    asof = datetime.date.fromisoformat(d['asof']).strftime('%B %-d, %Y')
+    tot, clear = d['total'], d['clear']; susp = tot - clear; wc = d['wc']
+    def bars(rows, top, fmt):   # one hue, value written beside each bar, so no legend or axis is needed
+        return '<ul class="nb">%s</ul>' % ''.join('<li><span>%s</span><i style="--w:%.1f" title="%s"></i><b>%s</b></li>' % (E(r[0]), 100.0 * r[1] / top, E(fmt(r)), E(fmt(r))) for r in rows)
+    tiles = [(n(clear), 'licenses in good standing'), (n(susp), 'licenses suspended right now (%s)' % pc(susp, tot)),
+             (pc(wc['exempt'], clear), 'of active contractors say they have no employees'), (n(d['age']['new5']), 'active licenses issued in the last 5 years')]
+    cls = sorted(d['cls'], key=lambda r: -1.0 * r[2] / r[1])
+    body = ('<section class="hero ph"><div class="wrap"><div class="crumbs"><a href="/">BuilderPro</a> › <a href="/guides/">Hiring guides</a></div><h1>California contractor licenses, by the numbers</h1>'
+            '<p class="lead">How many California contractors are licensed, how many are suspended and why, counted from the Contractors State License Board\'s public record of %s.</p></div></section>' % asof)
+    body += '<section class="sec s0"><div class="wrap"><div class="fx">%s</div></div></section>' % ''.join('<div class="card"><b class="nt">%s</b><small>%s</small></div>' % (a, E(b)) for a, b in tiles)
+    body += ('<section class="sec"><div class="wrap narrow prose"><h2>Why licenses get suspended</h2><p>%s of the %s licenses in the state\'s current list are suspended. Most suspensions are about paperwork a contractor must keep in force, and they are lifted once it is fixed. '
+             'While a license is suspended the contractor can\'t legally take or work on a job.</p>%s'
+             '<p class="note">A further %s active licenses carry a notice that a workers\' comp suspension is pending.</p></div></section>') % (
+                 n(susp), n(tot), bars(d['susp'], d['susp'][0][1], lambda r: '%s · %s' % (n(r[1]), pc(r[1], susp))), n(wc['pending']))
+    body += ('<section class="sec"><div class="wrap narrow prose"><h2>Workers\' comp: about half say they have no employees</h2><p>A California contractor with employees must carry workers\' compensation insurance. One who works alone can file an exemption instead. '
+             'Of %s active licenses, %s have an exemption on file and %s have a policy. An exemption is legal, but if a crew shows up from a contractor who filed one, ask who those workers are covered by.</p>%s</div></section>') % (
+                 n(clear), n(wc['exempt']), n(wc['insured']), bars([('Exemption on file (no employees)', wc['exempt']), ('Workers\' comp policy', wc['insured']), ('Other (leasing firm, self-insured, out of state)', wc['other'])], wc['insured'], lambda r: '%s · %s' % (n(r[1]), pc(r[1], clear))))
+    top = max(1.0 * r[2] / r[1] for r in cls)
+    body += ('<section class="sec"><div class="wrap narrow prose"><h2>Suspended share by trade</h2><p>The share of each license class that is suspended right now. A contractor can hold more than one class.</p><ul class="nb">%s</ul></div></section>') % ''.join(
+        '<li><span>%s</span><i style="--w:%.1f" title="%s of %s"></i><b>%s</b></li>' % (E(r[0]), 100.0 * (1.0 * r[2] / r[1]) / top, n(r[2]), n(r[1]), pc(r[2], r[1])) for r in cls)
+    body += ('<section class="sec"><div class="wrap narrow prose"><h2>By county</h2><p>The 19 counties with the most licensed contractors.</p><div class="ntw"><table class="ntb"><thead><tr><th>County</th><th>Licenses</th><th>Suspended</th><th>Active, no employees</th></tr></thead><tbody>%s</tbody></table></div></div></section>') % ''.join(
+        '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (E(c), n(t), pc(s_, t), pc(x, t - s_)) for c, t, s_, x in d['county'])
+    body += ('<section class="sec"><div class="wrap narrow prose"><h2>Using these numbers</h2><p>You are welcome to quote them. Please credit <b>BuilderPro</b> and link to this page: <code>%s/guides/california-contractor-numbers/</code></p>'
+             '<p>Source: the Contractors State License Board\'s public license list as of %s, which holds %s active and suspended licenses. Expired, cancelled and revoked licenses are not in that list and are not counted here. '
+             'We also hold %s building permits tied to %s contractors, from city and county permit records.</p></div></section>') % (SITE, asof, n(tot), n(d['permits']), n(d['permit_pros']))
+    body += ('<section class="sec"><div class="wrap"><div class="band"><div><h2>Check one contractor</h2><p>License, insurance, bond, permits and any state board action, free and with no account.</p></div><div><a class="btn mint" href="/check.html">Check a contractor</a></div></div></div></section>'
+             '<style>.nt{font-size:30px!important;letter-spacing:-.03em!important;font-variant-numeric:tabular-nums}.nb{list-style:none;padding:0!important;margin:18px 0;display:grid;gap:9px;font-variant-numeric:tabular-nums}'
+             '.nb li{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) auto;gap:12px;align-items:center;margin:0;font-size:14.5px}.nb i{display:block;height:14px;width:calc(1%*var(--w));min-width:3px;background:#16C79A;border-radius:0 4px 4px 0}'
+             '.nb b{font-weight:600;color:var(--ink);font-size:13.5px;white-space:nowrap}.ntw{overflow-x:auto}.ntb{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}.ntb th,.ntb td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line2)}'
+             '.ntb th:first-child,.ntb td:first-child{text-align:left}.ntb th{font-weight:600;color:var(--mut);font-size:13px}.prose code{font-size:13.5px;background:var(--mint-s);padding:2px 7px;border-radius:7px;overflow-wrap:anywhere}'
+             '@media(max-width:640px){.nb li{grid-template-columns:1fr auto}.nb li span{grid-column:1/-1}}</style>')
+    h1 = 'California contractor licenses, by the numbers'
+    desc = '%s California contractor licenses are active and %s are suspended as of %s. Why licenses get suspended, workers\' comp exemptions, and counts by trade and county.' % (n(clear), n(susp), asof)
+    return page('guides/california-contractor-numbers/index.html', h1 + ' · BuilderPro', desc, body, kind='more', graph=[crumb([('BuilderPro', '/'), ('Hiring guides', '/guides/'), (h1, '/guides/california-contractor-numbers/')]),
+        {'@type': 'Dataset', 'name': 'California contractor license counts', 'description': desc, 'url': SITE + '/guides/california-contractor-numbers/', 'dateModified': d['asof'], 'creator': {'@type': 'Organization', 'name': 'BuilderPro', 'url': SITE + '/'},
+         'isBasedOn': 'https://www.cslb.ca.gov/', 'spatialCoverage': 'California, United States'}])
 
 
 def not_found():
@@ -506,7 +549,7 @@ if __name__ == '__main__':
     ANON = anon()
     how(); pricing(); badge()   # contractors.html is the whole contractor homepage now (tools/build-home.py)
     data = json.load(io.open(os.path.join(ROOT, 'data', 'ca-city-pages.json'), encoding='utf-8'))
-    made = cities_pages(data) + guides()
+    made = cities_pages(data) + guides() + [numbers()]
     not_found()
     sitemap_extra(made)
     print('pages: 3 contractor pages, %d California pages' % len(made))

@@ -1,0 +1,228 @@
+{
+ "asof": "2026-12-08",
+ "total": 241011,
+ "clear": 229513,
+ "susp": [
+  [
+   "Contractor's bond lapsed",
+   6453
+  ],
+  [
+   "No workers' comp on file",
+   2969
+  ],
+  [
+   "Liability insurance lapsed (LLCs)",
+   695
+  ],
+  [
+   "Unpaid judgment",
+   232
+  ],
+  [
+   "No qualifying person",
+   218
+  ],
+  [
+   "Unpaid family support",
+   193
+  ],
+  [
+   "Secretary of State standing",
+   175
+  ],
+  [
+   "Other bond",
+   388
+  ],
+  [
+   "Other",
+   175
+  ]
+ ],
+ "wc": {
+  "exempt": 111910,
+  "insured": 112760,
+  "other": 4843,
+  "pending": 3557
+ },
+ "county": [
+  [
+   "Los Angeles",
+   49309,
+   2394,
+   23319
+  ],
+  [
+   "San Diego",
+   21285,
+   980,
+   10216
+  ],
+  [
+   "Orange",
+   19963,
+   864,
+   9157
+  ],
+  [
+   "Riverside",
+   16357,
+   828,
+   7412
+  ],
+  [
+   "San Bernardino",
+   11065,
+   573,
+   5192
+  ],
+  [
+   "Sacramento",
+   9829,
+   462,
+   5014
+  ],
+  [
+   "Santa Clara",
+   9718,
+   429,
+   4110
+  ],
+  [
+   "Contra Costa",
+   7491,
+   331,
+   3475
+  ],
+  [
+   "Alameda",
+   7484,
+   339,
+   3338
+  ],
+  [
+   "Ventura",
+   6481,
+   275,
+   2982
+  ],
+  [
+   "Sonoma",
+   5519,
+   242,
+   2450
+  ],
+  [
+   "San Mateo",
+   4706,
+   162,
+   2156
+  ],
+  [
+   "Placer",
+   4681,
+   208,
+   2414
+  ],
+  [
+   "Fresno",
+   4291,
+   224,
+   1744
+  ],
+  [
+   "San Francisco",
+   3831,
+   141,
+   1797
+  ],
+  [
+   "Kern",
+   3730,
+   238,
+   1638
+  ],
+  [
+   "San Joaquin",
+   3624,
+   180,
+   1581
+  ],
+  [
+   "San Luis Obispo",
+   3375,
+   164,
+   1849
+  ],
+  [
+   "Santa Barbara",
+   3356,
+   114,
+   1503
+  ]
+ ],
+ "cls": [
+  [
+   "General building (B)",
+   106505,
+   4808
+  ],
+  [
+   "Electrical (C-10)",
+   28765,
+   1108
+  ],
+  [
+   "Plumbing (C-36)",
+   18062,
+   750
+  ],
+  [
+   "Painting (C-33)",
+   15987,
+   804
+  ],
+  [
+   "General engineering (A)",
+   14975,
+   556
+  ],
+  [
+   "Landscaping (C-27)",
+   12459,
+   613
+  ],
+  [
+   "HVAC (C-20)",
+   12076,
+   591
+  ],
+  [
+   "Flooring (C-15)",
+   6995,
+   405
+  ],
+  [
+   "Tile (C-54)",
+   6277,
+   339
+  ],
+  [
+   "Roofing (C-39)",
+   5766,
+   243
+  ],
+  [
+   "Concrete (C-8)",
+   5552,
+   320
+  ]
+ ],
+ "age": {
+  "new5": 64050,
+  "old20": 81553
+ },
+ "permits": 3095219,
+ "permit_pros": 85512
+}
