@@ -99,6 +99,18 @@ async function call(body) {
 }
 const newest = (rows) => { const t = new Date().toISOString().slice(0, 10); return rows.map((x) => x.updated || '').filter((x) => x <= t).sort().pop() || ''; };
 
+// one row per license, in order: when a license is listed twice the one changed last counts (the later one if the same day)
+function tidy(rows) {
+  const by = new Map(); let moved = 0, at = 0, twice = 0, differ = 0, prev = '';
+  rows.forEach((x, i) => {
+    if (x.lic <= prev) { if (!moved++) at = i; } prev = x.lic;
+    const o = by.get(x.lic);
+    if (o) { twice++; if (JSON.stringify(o) !== JSON.stringify(x)) differ++; if ((x.updated || '') < (o.updated || '')) return; }
+    by.set(x.lic, x);
+  });
+  return { rows: moved ? [...by.values()].sort((a, b) => (a.lic < b.lic ? -1 : 1)) : rows, moved, at, twice, differ };
+}
+
 async function licenses(st) {
   // the first 3 MB: about 9,000 licenses, of which some change every working day
   const head = spawnSync('bash', ['-c', `curl -s -m 60 --http1.1 "${LIST}" | head -c 3000000`], { maxBuffer: 8e6 }).stdout.toString('utf8');
@@ -115,19 +127,22 @@ async function licenses(st) {
   let rows = licRows(fs.readFileSync(file, 'utf8'), c.status !== 0);
   const complete = c.status === 0 && rows.length > 230000, end = rows.length ? rows[rows.length - 1].lic : '';
   console.log(`${new Date().toISOString().slice(11, 19)} downloaded ${c.stdout}: ${rows.length} licenses, ${complete ? 'complete' : 'cut off after #' + end}`);
-  if (rows.length < 5000 || !rows.every((x, i) => !i || rows[i - 1].lic < x.lic)) throw new Error('unexpected file: not loaded');
+  if (rows.length < 5000) throw new Error('unexpected file: not loaded');
+  const t = tidy(rows); rows = t.rows;
+  if (t.moved || t.twice) console.log(`${t.moved} rows out of order (first after row ${t.at}), ${t.twice} licenses listed twice, ${t.differ} of them with different details`);
   if (!DRY) await call({ op: 'note', src: 'lic', tried: true });
-  const from = same ? String(st.through || '') : '';
+  // a whole file is always loaded whole; only a cut-off one carries on from the last place
+  const from = same && !complete && !t.moved ? String(st.through || '') : '';
   rows = rows.filter((x) => x.lic > from);
   let n = 0, l = 0;
   for (let i = 0; i < rows.length; i += 1000) {
     const part = rows.slice(i, i + 1000), d = await call({ op: 'lic', rows: part, date, dry: DRY });
     n += d.detail; l += d.licenses;
     // remember the place every so often, so a stopped run loses little
-    if (!DRY && (i / 1000) % 20 === 19) await call({ op: 'note', src: 'lic', source_date: date, through: part[part.length - 1].lic, complete: false });
+    if (!DRY && !t.moved && (i / 1000) % 20 === 19) await call({ op: 'note', src: 'lic', source_date: date, through: part[part.length - 1].lic, complete: false });
   }
   console.log(`${DRY ? 'would change' : 'changed'} ${n} license records, ${l} in the search list`);
-  const through = rows.length ? rows[rows.length - 1].lic : from;
+  const through = t.moved && !complete ? '' : rows.length ? rows[rows.length - 1].lic : from;
   if (!DRY) await call({ op: 'note', src: 'lic', source_date: date, through, complete, changed: (same ? +st.changed || 0 : 0) + n });
 }
 
@@ -151,7 +166,7 @@ async function permits(src, st) {
   return call({ op: 'note', src, stamp, tried: true });
 }
 
-module.exports = { licRows, newest };
+module.exports = { licRows, newest, tidy };
 if (require.main === module) (async () => {
   const r = process.argv.indexOf('--rows');
   if (r > 0) { const x = licRows(fs.readFileSync(process.argv[r + 1], 'utf8'), process.argv.includes('--cut')); fs.writeFileSync(process.argv[r + 2], x.map((y) => JSON.stringify(y)).join('\n') + '\n'); console.log(x.length, newest(x)); return; }
