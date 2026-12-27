@@ -78,7 +78,7 @@ def block(name, s):
     title = text(re.search(r'<title>(.*?)</title>', s, re.S).group(1))
     m = re.search(r'<meta name="description" content="([^"]*)"', s)
     desc = html.unescape(m.group(1)) if m else ''
-    img = SITE + '/assets/og/' + card + '.png'
+    img = SITE + '/assets/og/' + ('h-check.jpg' if name == 'check.html' else card + '.png')
     tags = []
     if 'rel="canonical"' not in s: tags.append('<link rel="canonical" href="%s">' % url)
     if 'property="og:title"' not in s:

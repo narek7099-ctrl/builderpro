@@ -81,16 +81,16 @@ def load():
 
 
 CSSV = None
-def shell(path, title, desc, body, graph, attrs, nav_city=True):
+def shell(path, title, desc, body, graph, attrs, nav_city=True, img='h-pro'):
     url = SITE + path
     t = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
          '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
-         '<meta property="og:type" content="website"><meta property="og:site_name" content="BuilderPro"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s/assets/og/default.png">\n'
+         '<meta property="og:type" content="website"><meta property="og:site_name" content="BuilderPro"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s/assets/og/%s.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
          '<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FFFFFF"><meta name="color-scheme" content="light">\n'
          '<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">\n'
          '<link rel="stylesheet" href="/assets/market/pages.css"><link rel="stylesheet" href="/assets/market/pro.css">\n%s\n</head>\n') % (
-        E(title), E(desc), url, E(title), E(desc), url, SITE, ld({'@context': 'https://schema.org', '@graph': graph}))
+        E(title), E(desc), url, E(title), E(desc), url, SITE, img, ld({'@context': 'https://schema.org', '@graph': graph}))
     t += ('<body%s>\n<header class="top"><div class="wrap top-in"><a class="brand" href="/"><img src="/assets/brand/logo-mark-64.png" alt="" width="28" height="28"><b>Builder<i>Pro</i></b></a>'
           '<nav class="nav" aria-label="Main"><a class="tl" href="/">Find a pro</a><a class="tl" href="/check.html">Check a contractor</a><a class="tl on" href="/ca/">Pros by city</a></nav>'
           '<a class="tl hm" href="/contractors.html" data-t="pro_cta">For contractors</a><a class="btn mint sm" href="/">Search pros</a></div></header>\n<main>\n%s\n</main>\n'
@@ -183,7 +183,7 @@ def pro_page(p, similar, cities, citypages):
     title = '%s · %s in %s · License %s' % (nm, kind, p['cn'], lic)
     if len(title) > 75: title = '%s · %s · License %s' % (nm, p['cn'], lic)
     desc = '%s, %s in %s. License #%s, %s, %s. See insurance, areas and similar pros.' % (nm, kind[0].lower() + kind[1:] if not kind.startswith('HVAC') else kind, where(p), lic, 'active since %s' % p['iss'][:4], plural(p['n'], 'permit') + ' on record' + ('' if p['thin'] else ', latest ' + day(a['last'], False)))
-    return shell(p['url'], title, desc, body, [crumb(crumbs), biz], ' data-k="profile_view" data-pro="ca:%s"' % lic)
+    return shell(p['url'], title, desc, body, [crumb(crumbs), biz], ' data-k="profile_view" data-pro="ca:%s"' % lic, img='h-pro-' + p['kind'][1] if p['kind'][1] else 'h-pro')
 
 
 ORDER = ['general-contractors', 'electricians', 'plumbers', 'hvac', 'roofers', 'solar', 'pools', 'painters', 'landscapers', 'concrete', 'flooring', 'windows-doors', 'fencing']
@@ -207,7 +207,7 @@ def city_hub(slug, ps, citypages, others):
     path = '/ca/contractors/%s/' % slug
     lst = {'@type': 'ItemList', 'name': 'Contractors in %s' % wh, 'numberOfItems': len(ps), 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': p['nm'], 'url': SITE + p['url']} for i, p in enumerate(sorted(ps, key=lambda p: -p['n'])[:20])]}
     return shell(path, 'Contractors in %s · %d with permits on record · BuilderPro' % (wh, len(ps)), '%d licensed contractors in %s with real permits on record. Compare electricians, plumbers, HVAC, roofers and general contractors by recent work, license and insurance.' % (len(ps), wh),
-                 body, [crumb([('BuilderPro', '/'), ('California', '/ca/'), ('Contractors', '/ca/contractors/'), (cn, path)]), lst], ' data-k="city_view" data-near="%s"' % E(cn))
+                 body, [crumb([('BuilderPro', '/'), ('California', '/ca/'), ('Contractors', '/ca/contractors/'), (cn, path)]), lst], ' data-k="city_view" data-near="%s"' % E(cn), img='h-check')
 
 
 def main():
@@ -236,7 +236,7 @@ def main():
             '<section class="sec"><div class="wrap"><h2>Smaller towns and out of the area</h2><nav class="links l2">%s</nav></div></section>') % (
         format(len(pros), ','), ''.join('<a href="/ca/contractors/%s/">%s <small>%d</small></a>' % (s, E(c), n) for s, c, n in az), ''.join('<a href="%s">%s <small>%s</small></a>' % (p['url'], E(p['nm']), E(p['cn'])) for p in small))
     changed += shell('/ca/contractors/', 'California contractors with permits on record, by city · BuilderPro', '%s licensed, bonded California contractors with real city permits in their name. Browse by city and compare recent work, license and insurance.' % format(len(pros), ','),
-                     body, [crumb([('BuilderPro', '/'), ('California', '/ca/'), ('Contractors', '/ca/contractors/')])], ' data-k="city_view"')
+                     body, [crumb([('BuilderPro', '/'), ('California', '/ca/'), ('Contractors', '/ca/contractors/')])], ' data-k="city_view"', img='h-check')
     # pages whose contractor is gone from the data (or asked to be): out
     keep = {p['url'].split('/')[3] for p in pros}; gone = 0
     for base, ok in (('ca/pro', keep), ('ca/contractors', cities)):
