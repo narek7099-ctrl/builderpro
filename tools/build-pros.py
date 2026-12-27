@@ -156,7 +156,7 @@ def pro_page(p, similar, cities, citypages):
           ('What kind of work does %s do?' % nm, 'Their license covers %s.%s' % (join(l.lower() if l != 'HVAC' else l for l in labels[:6]) if labels else 'contracting work', ' Most of their permits are for %s.' % join(main) if main else '')),
           ('Where does %s work?' % nm, 'They\'re based in %s.%s' % (where(p), ' Their permits are mostly in %s.' % join([c for c, _ in zones[:4]]) if zones else ' Their permits are in %s.' % join(p['areas'])))]
     body = ('<section class="hero ph"><div class="wrap"><div class="crumbs">%s</div><div class="ph1">%s<div><h1>%s</h1><p class="ph2">%s in %s · License #%s</p></div></div><p class="lead">%s</p>'
-            '<div class="acts"><a class="btn mint" href="%s">See the full report</a>%s<a class="btn line" href="%s">Reviews and quotes</a></div></div></section>') % (
+            '<div class="acts"><a class="btn mint" href="%s">See the full report</a>%s<a class="btn line" href="%s">Reviews and quotes</a><button class="btn line" type="button" data-share="__SH__" data-t="share" data-pro="ca:__LIC__"><span class="ms">ios_share</span><span>Send to someone</span></button></div></div></section>').replace('__SH__', E('The license, insurance and permit record for %s' % nm)).replace('__LIC__', lic) % (
         ' › '.join('<a href="%s">%s</a>' % (u, E(n)) for n, u in crumbs[:-1]), pic(p['kind'][2]), E(nm), E(kind), E(where(p)), lic, E(lead), report,
         '<a class="btn line" href="tel:%s" data-t="call_click" data-pro="ca:%s">Call %s</a>' % (tel, lic, phone(tel)) if tel else '', prof)
     body += '<section class="sec s0"><div class="wrap"><h2>License and insurance</h2><div class="fx">%s</div><p class="note">%sFrom the California Contractors State License Board, read %s.</p></div></section>' % (
@@ -173,8 +173,8 @@ def pro_page(p, similar, cities, citypages):
             ' in ' + E(p['cn']) if all(q['city'] == p['city'] for q in similar) else ' nearby', ''.join(row(q) for q in similar),
             ' · '.join((['<a href="/ca/contractors/%s/">All contractors in %s</a>' % (cs, E(p['cn']))] if hub else []) + (['<a href="/ca/%s/%s/">%s in %s</a>' % (tslug, cs, E(TR[tslug][1]), E(p['cn']))] if tcity else []) + ['<a href="/check.html">Check any contractor</a>']))
     body += ('<section class="sec"><div class="wrap"><div class="band"><div><h2>Is this your business?</h2><p>Claim it free to add photos, reviews and services, and to get quote requests from homeowners. No fee per lead.</p></div>'
-             '<div class="cl"><a class="btn mint" href="/signup.html?utm_source=propage" data-t="pro_signup_click" data-pro="ca:%s">Claim this page</a><a href="mailto:support@builderpro-os.com?subject=Page%%20for%%20license%%20%s">Something wrong? Ask us to fix or remove it</a></div></div>'
-             '<p class="note">%s hasn\'t joined or paid BuilderPro. This page is made from public records and isn\'t a recommendation.</p></div></section>') % (lic, lic, E(nm))
+             '<div class="cl"><a class="btn mint" href="/signup.html?utm_source=propage" data-t="pro_signup_click" data-pro="ca:%s">Claim this page</a><a href="/contractors-badge.html?lic=%s" data-t="pro_cta">Get a free license badge for your website</a><a href="mailto:support@builderpro-os.com?subject=Page%%20for%%20license%%20%s">Something wrong? Ask us to fix or remove it</a></div></div>'
+             '<p class="note">%s hasn\'t joined or paid BuilderPro. This page is made from public records and isn\'t a recommendation.</p></div></section>') % (lic, lic, lic, E(nm))
     biz = {'@type': p['kind'][3], '@id': SITE + p['url'] + '#biz', 'name': nm, 'url': SITE + p['url'], 'address': {'@type': 'PostalAddress', 'addressLocality': p['cn'], **({'addressRegion': 'CA'} if p['ca'] else {}), 'postalCode': p['zip'], 'addressCountry': 'US'},
            'identifier': {'@type': 'PropertyValue', 'name': 'California contractor license', 'value': lic}}
     if p['legal']: biz['legalName'] = p['legal']
@@ -227,7 +227,7 @@ def main():
             if len(out) >= 6: break
         return out
     changed = sum(pro_page(p, sim(p), cities, citypages) for p in pros)
-    big = sorted(((s, by[s][0]['cn'], len(by[s])) for s in cities), key=lambda t: -t[2])
+    big = sorted(((s, by[s][0]['cn'], len(by[s])) for s in cities), key=lambda t: (-t[2], t[0]))   # ties by name, so a rebuild with no new data changes nothing
     for s in cities: changed += city_hub(s, by[s], citypages, [t for t in big if t[0] != s][:40])
     az = sorted(big, key=lambda t: t[1]); small = sorted((p for s, v in by.items() if s not in cities for p in v), key=lambda p: (p['cn'], p['nm']))
     body = ('<section class="hero ph"><div class="wrap"><div class="crumbs"><a href="/">BuilderPro</a> › <a href="/ca/">California</a> › Contractors</div><h1>California contractors with permits on record</h1>'

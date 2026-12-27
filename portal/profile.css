@@ -244,3 +244,7 @@
   @top .pl-nav .bpx-btn:last-child { flex: 1 !important }
   @top :is(#pl-ph, .pf-e) .st-photos { grid-template-columns: 1fr 1fr !important }
 }
+
+/* badge and share card under the listing steps (2026-12-27) */
+#pl .pl-grow h3 { margin: 0 0 4px !important; font-size: 16px !important }
+#pl .pl-grow p { margin: 0 0 12px !important; color: #5B6472 !important; font-size: 14px !important }
