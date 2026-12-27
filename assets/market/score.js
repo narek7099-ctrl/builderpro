@@ -114,4 +114,4 @@ function signoff(F) {
 }
 var A = { mode: 'up', why: '', then: null, err: '', busy: false };
 function fromReport(r){var p = Object.assign({}, lcPro(r)); p.phone = fmtTel(r.phone); p.zip = r.zip || ''; p.wc = r.wc || ''; p.facts = r.facts || null; p.asOf = r.as_of || ''; p.more = r.more || null; p.dba = r.dba ? title(r.dba) : ''; p.classes = r.classes || []; p.linked = r.linked || null; p.peers = r.peers || null; p.extra = r.extra || null; p.flags = r.flags || null;      p.revoked = r.revoked && r.revoked.on ? r.revoked : null; p.gone = !!r.gone; p.rvOff = !!(p.revoked && !p.revoked.back); if (p.rvOff) p.off = true;  return p;}
-return {parts:BS,score:bscore,rate:brate,flags:recFlags,from:fromReport};})();
+return {parts:BS,score:bscore,rate:brate,flags:recFlags,from:fromReport,badge:4};})();   /* badge: the stars a contractor needs to earn the website badge */

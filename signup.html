@@ -139,6 +139,8 @@ details.more>div{padding:6px 0 18px}
 .rt .d{position:relative}.rt .d span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;color:var(--mut);line-height:1.2}.rt .d b{font-size:36px;font-weight:700;letter-spacing:-.04em;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
 .rt h2{margin:0;font-size:20px}.rt p{color:var(--mut);font-size:15px;margin-top:4px}
 .str{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}.str small{font-weight:400;font-size:14px;color:var(--mut)}
+.bdg{display:flex;gap:14px;align-items:center;margin-top:14px;padding:16px 18px;border-radius:18px;border:1px solid #DCE3EA}.bdg.on{background:var(--soft);border-color:#BFEBDD}.bdg svg{flex:none;width:38px;height:38px}.bdg path:first-child{fill:#C9D2DC}.bdg.on path:first-child{fill:var(--mint)}.bdg path+path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.bdg b{display:block}.bdg span{color:var(--mut);font-size:15px}
+#bdg textarea{width:100%;box-sizing:border-box;height:104px;margin:12px 0;padding:12px 14px;border:1px solid #DCE3EA;border-radius:14px;font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--ink);resize:vertical}#bdg .btn{margin:0}
 .st5{flex:none;position:relative;display:inline-block;width:100px;height:20px;background:#D5DCE5;-webkit-mask:var(--stars) 0 0/20px 20px repeat-x;mask:var(--stars) 0 0/20px 20px repeat-x;--stars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.5.9-4.700 4.600 1.100 6.500L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z'/%3E%3C/svg%3E")}.st5 i{position:absolute;left:0;top:0;bottom:0;background:#F0B429}
 .up{list-style:none;display:grid;gap:10px}.up li{display:flex;gap:14px;align-items:flex-start;padding:15px 16px;border-radius:16px;box-shadow:0 0 0 1px var(--line2) inset}.up div{flex:1}.up b{display:block;font-weight:600;font-size:16px}.up span{display:block;color:var(--mut);font-size:14.5px;line-height:1.42;margin-top:2px}.up em{flex:none;font-style:normal;font-weight:600;font-size:14px;background:var(--soft);color:#0B5F48;border-radius:999px;padding:3px 11px;white-space:nowrap}
 .pts{display:grid;gap:14px;padding-top:4px}.pts div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-size:15px}.pts b{font-weight:600}.pts i{font-style:normal;color:var(--mut);font-variant-numeric:tabular-nums}.pts u{grid-column:1/3;height:6px;border-radius:9px;background:#E8EDF2;overflow:hidden;text-decoration:none}.pts u:after{content:"";display:block;height:100%;border-radius:9px;width:var(--w);background:var(--mint)}.pts span{grid-column:1/3;color:var(--mut);font-size:14px}
@@ -333,7 +335,7 @@ function unfind(){var P=S.profile;S.lic='';P.license=P.city=P.zip=P.state=P.year
 var RT={},RTN=[],RTQ='',SJS=null;
 function licNo(){return String(S.profile.license||'').replace(/\D/g,'').replace(/^0+/,'').slice(0,9);}
 function rpc(n,b){var c=window.AbortController?new AbortController():null,t=c&&setTimeout(function(){c.abort();},12000);return fetch(SB_URL+'/rest/v1/rpc/'+n,{method:'POST',headers:HDR,body:JSON.stringify(b),signal:c?c.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.json();}).finally(function(){clearTimeout(t);});}
-function scoreJs(){return SJS||(SJS=new Promise(function(ok,no){if(window.BPScore)return ok();var s=document.createElement('script');s.src='assets/market/score.js?v=20261225j';s.onload=ok;s.onerror=function(){SJS=null;no();};document.head.appendChild(s);}));}
+function scoreJs(){return SJS||(SJS=new Promise(function(ok,no){if(window.BPScore)return ok();var s=document.createElement('script');s.src='assets/market/score.js?v=22412558';s.onload=ok;s.onerror=function(){SJS=null;no();};document.head.appendChild(s);}));}
 function loadRate(l){if(!l||(RT[l]&&!RT[l].fail))return;RT[l]={busy:true};
   Promise.all([rpc('market_contractor_report',{p_lic:l}),rpc('market_review_stats',{ids:['ca:'+l]}).catch(function(){return null;}),scoreJs()]).then(function(d){var r=d[0];
     if(!r||!r.lic){RT[l]={none:true};return;}
@@ -360,9 +362,14 @@ function scoreHtml(){var l=licNo(),R=RT[l];
   var D={lic:b.pt.lic===25?'Active, nothing flagged':b.label.indexOf('License')===0?b.label:b.held?'The board has something on file':'Expires soon',yrs:(R.p.years||0)+(+R.p.years===1?' year':' years')+'. This grows on its own, up to 25 years',wc:b.pt.wc===15?'On file with the state':b.pt.wc===8?'Exempt, no employees':b.pt.wc===10?'On file, changing soon':'No current policy on file',bond:b.pt.bond?'On file with the state':'Not on file',permits:b.mid.permits?'None in the cities we cover, so it counts as the middle':'Permits found in city, county or state records',rev:R.n?R.n+(R.n===1?' review':' reviews')+' on BuilderPro':'None yet, so it counts as the middle'};
   return head(r.r.toFixed(1)+' stars on BuilderPro','This is what homeowners see when they look up '+esc(R.name)+' on Find a Pro.')
     +'<div class="rt'+(b.s<70?' lo':'')+'" style="--s:'+b.s+'"><div class="d" role="img" aria-label="Score: '+b.s+' out of 100"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="r0" cx="40" cy="40" r="34"/><circle class="r1" cx="40" cy="40" r="34" pathLength="100"/></svg><span><b>'+b.s+'</b>out of 100</span></div><div><h2>'+esc(b.label)+'</h2><p>'+(r.down?'A license problem holds the rating at 2 stars or less until it’s fixed.':'Your score comes from public records. Divided by 20, it becomes your stars, and each review left here is mixed in.')+'</p><span class="str">'+st5(r.r)+r.r.toFixed(1)+'<small>'+(R.n?R.n+(R.n===1?' review':' reviews'):'no reviews yet')+'</small></span></div></div>'
+    +bdgHtml(R)
     +(T.length?'<h2>How to raise it</h2><ul class="up">'+T.map(function(t){return '<li><div><b>'+t[1]+'</b><span>'+t[2]+'</span></div><em>up to +'+t[0]+'</em></li>';}).join('')+'</ul>':'<h2>Nothing to fix</h2><p class="sub" style="margin:0">Every part you control is at full points.</p>')
     +'<details class="more"><summary>Where the '+b.s+' points come from</summary><div><div class="pts">'+BPScore.parts.map(function(x){return '<div><b>'+W[x[0]]+'</b><i>'+b.pt[x[0]]+' of '+x[1]+'</i><u style="--w:'+Math.round(b.pt[x[0]]/x[1]*100)+'%"></u><span>'+D[x[0]]+'</span></div>';}).join('')+'</div>'+(b.cap?'<p class="fine">The parts add up to more, but a license problem holds the score at 40.</p>':'')+'</div></details>'
     +'<p class="fine">It’s worked out the same way for everyone. Paying BuilderPro never changes it. <button type="button" style="text-decoration:underline;font-weight:600" onclick="notMe()">Not your business?</button></p>';}
+/* the website badge (2026-12-27, owner: "when they sign-up they get the badge if their business is rated a certain amount").
+   Shown here, handed over on the last screen (done). badge.js works the rating out again wherever the badge sits */
+function bdgOk(R){return !!(R&&R.r&&!R.r.down&&R.r.r>=BPScore.badge);}
+function bdgHtml(R){var ok=bdgOk(R),need=BPScore.badge.toFixed(1);return '<div class="bdg'+(ok?' on':'')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l8.5 4.9v9.8L12 21.8l-8.5-4.9V7.1z"/><path d="M7.6 12.3l3 3 5.8-6.1"/></svg><div><b>'+(ok?'You’ve earned the BuilderPro badge':'The BuilderPro badge starts at '+need+' stars')+'</b><span>'+(ok?'It shows your rating and license on your own website. You’ll get it when you finish signing up.':R.r.down?'Fix the license problem below first. The badge is yours once you’re back at '+need+'.':'You’re at '+R.r.r.toFixed(1)+'. Raise it with the steps below and the badge is yours.')+'</span></div></div>';}
 function lookup(){keep();var l=licNo();if(!l){say('Type your license number first.');$('iLic').focus();return;}S.lic='';if(RT[l]&&RT[l].fail)delete RT[l];draw();}
 function rtPick(i){var r=RTN[i];if(!r)return;S.lic=String(r.lic);S.profile.license=S.lic;S.profile.city=S.profile.city||tc(r.city);S.profile.zip=S.profile.zip||String(r.zip||'').slice(0,5);S.profile.state=S.profile.state||'CA';RTN=[];persist();draw();}
 function notMe(){S.lic='';S.profile.license='';RTN=[];persist();draw();$('iLic').focus();}
@@ -459,6 +466,7 @@ async function submit(){
     if(!j.ok)throw new Error(j.error||'Something went wrong. Try again.');
     if(SB){await SB.auth.signInWithPassword({email:S.email,password:S.password}).catch(function(){});}
     sessionStorage.removeItem('bp_signup');
+    try{sessionStorage.setItem('bp_badge',licNo());}catch(e){}   /* done() checks the rating again */
     if(j.checkout_url){b.textContent='Opening secure checkout…';location.href=j.checkout_url;return;}
     location.href='signup.html?done=1';
   }catch(e){say(/fetch|network|load failed/i.test(e.message||'')?'We couldn’t reach BuilderPro. Check your connection and try again.':e.message||'Something went wrong. Try again.');again();}
@@ -466,9 +474,10 @@ async function submit(){
 /* after Stripe: show the setup finishing, then send them into the app */
 async function done(){
   $('shell').className='shell slim';
-  $('view').innerHTML='<div class="scr"><h1>You’re in. We’re setting up your account.</h1><p class="sub">This takes a few seconds. You can open BuilderPro now and the rest finishes on its own.</p><ul class="steps" id="stp" aria-live="polite"></ul>'
+  $('view').innerHTML='<div class="scr"><h1>You’re in. We’re setting up your account.</h1><p class="sub">This takes a few seconds. You can open BuilderPro now and the rest finishes on its own.</p><ul class="steps" id="stp" aria-live="polite"></ul><div id="bdg"></div>'
     +'<h2>First things to do inside</h2><div class="opts">'+[['Add a job you’re working on','Photos, dates, crew and money live on the job'],['Send an estimate','Your business name and services are already on it'],['Put BuilderPro on your phone','Open it in your browser, then Add to Home Screen']].map(function(x){return '<div class="opt" style="cursor:default;pointer-events:none"><span><b>'+x[0]+'</b><small>'+x[1]+'</small></span></div>';}).join('')+'</div></div>';
   $('bar').innerHTML='<div class="prog"><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:100%"></i></div><div class="in"><span></span><a class="btn pri" href="app.html?portal=1">Open BuilderPro</a></div>';
+  badgeNow();
   var tries=0, tick=async function(){
     var a=null; try{ if(SB){ var r=await SB.from('accounts').select('status,ghl_location_id,onboard_state,setup_log,checkout_url').maybeSingle(); a=r.data; } }catch(e){}
     var log=(a&&a.setup_log||[]).join(' ');
@@ -479,6 +488,11 @@ async function done(){
     if(!ready&&++tries<60)setTimeout(tick,4000);
   }; tick();
 }
+/* the badge they earned: how it looks and the line to paste */
+function badgeNow(){var l='';try{l=sessionStorage.getItem('bp_badge')||'';}catch(e){}if(!/^\d{3,8}$/.test(l))return;
+  var s=document.createElement('script');s.src='badge.js?v=20261227f';s.onload=function(){bpBadge.info(l).then(function(d){if(!d||!d.earned)return;return bpBadge.code(d,'').then(function(c){
+    $('bdg').innerHTML='<h2>Your BuilderPro badge</h2><p class="sub" style="margin:0 0 14px">You’re rated '+d.r.toFixed(1)+' stars, so this is yours. Paste the code into your website’s footer, or send it to whoever runs your site.</p>'+c.link+'<textarea id="bdgc" readonly aria-label="Badge code" onclick="this.select()"></textarea><button type="button" class="btn pri" onclick="badgeCopy(this)">Copy the code</button><p class="fine">No website yet? Your badge stays under Settings, Find a Pro.</p>';$('bdgc').value=c.code;bpBadge();});}).catch(function(){});};document.head.appendChild(s);}
+function badgeCopy(b){var t=$('bdgc'),ok=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy the code';},1800);},old=function(){t.select();try{if(document.execCommand('copy'))ok();}catch(e){}};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok,old);else old();}
 function payAgain(){
   $('shell').className='shell slim';
   $('view').innerHTML='<div class="scr"><h1>One step left: your card</h1><p class="sub">Your account is saved and being set up. Add a card to start your 14-day free trial. You aren’t charged today.</p><div class="msg" id="msg" role="alert"></div></div>';
