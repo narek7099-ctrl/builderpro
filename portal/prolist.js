@@ -116,8 +116,8 @@
         var k = x[0], ok = k === 'check' ? st && st[0] === 'ok' : done(s, k);
         return '<button type="button" class="pl-row" data-pl="step" data-i="' + i + '" data-one="1"><span class="pl-num' + (ok ? ' ok' : '') + '">' + (ok ? '<span class="ms">check</span>' : i + 1) + '</span><span class="pl-row-t"><b>' + (k === 'check' ? 'Visibility' : x[1]) + '</b><small>' + esc(k === 'check' ? (st ? st[1] + (st[0] === 'bad' ? '. Tap to see why' : st[0] ? ' on Find a Pro' : ' from homeowners') : 'Show or hide your page') : s[k][2]) + '</small></span><span class="ms pl-go">chevron_right</span></button>';
       }).join('') + '</div>'
-      + (lic() ? '<div class="pl-card pl-grow"><h3>Bring homeowners to your page</h3><p>Every visitor you send sees your license, insurance and permits checked.</p><div class="pl-top-a">'
-        + '<a class="bpx-btn" href="/contractors-badge.html?lic=' + encodeURIComponent(lic()) + '" target="_blank" rel="noopener">Get a badge for your website</a>'
+      + (lic() ? '<div class="pl-card pl-grow"><h3>Bring homeowners to your page</h3><p>Rated 4.0 stars or more on BuilderPro? You’ve earned a badge for your website. It shows your rating and links to your page.</p><div class="pl-top-a">'
+        + '<a class="bpx-btn" href="/contractors-badge.html?lic=' + encodeURIComponent(lic()) + '" target="_blank" rel="noopener">Get my badge</a>'
         + (L && L.id && L.listed ? '<button type="button" class="bpx-btn ghost" data-pl="sharepage" data-u="/?id=' + encodeURIComponent(L.id) + '">Share my page</button>' : '') + '</div></div>' : '')
       + (window.bpListPreview ? bpListPreview.stats() : '') + '<button type="button" class="pl-x pl-again" data-pl="again">Go through all the steps again</button>');
   }

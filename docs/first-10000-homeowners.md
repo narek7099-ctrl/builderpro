@@ -28,6 +28,7 @@ search a contractor's name before hiring, and those pages answer that. Bing was 
 **2. Contractors bring their own customers (free, compounding).**
 Every contractor who puts the badge on their site, or shares their BuilderPro page, sends their visitors to us
 and gives Google a reason to trust the site.
+- The badge is earned: 4.0 stars or more on BuilderPro. Contractors see it during sign-up and get the code at the end.
 - Live now: the free badge at `/contractors-badge.html`; "Get a badge" and "Share my page" inside the contractor app
   (Find a Pro listing settings); a badge link on every contractor page.
 - You: send the badge message to contractors you know.

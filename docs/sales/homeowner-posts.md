@@ -93,8 +93,8 @@ four. Link in bio.
 
 ## 5. A short message to contractors you know (the badge)
 
-Hey [name], I built a free badge for contractor websites. It shows visitors your state license is active and
-links to your full record: license, insurance, bond and permits. It takes one minute to add and you don't need
-an account: builderpro-os.com/contractors-badge.html
+Hey [name], BuilderPro gives contractors rated 4.0 stars or more a free badge for their website. It shows your
+rating and your active license and links to your full record. See if you've earned it, takes a minute:
+builderpro-os.com/contractors-badge.html
 
 Only send this to contractors you already know, or who gave you their contact. No cold texts.

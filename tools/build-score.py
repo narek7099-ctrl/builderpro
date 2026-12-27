@@ -25,7 +25,7 @@ while todo:
 order = [n for n in decl if n in want]
 out = "/* Made by tools/build-score.py from site/market.html: do not edit. */\nwindow.BPScore=(function(){'use strict';\n" + '\n'.join('\n'.join(decl[n]) for n in order)
 i = next(i for i, l in enumerate(src) if 'p.facts = r.facts || null; p.asOf' in l)
-out += "\nfunction fromReport(r){" + (src[i] + src[i + 1]).strip()[len('else { '):].replace(' REP[id] = p; }', ' return p;').replace('p.rank = both[2] && both[2].src ? both[2] : null;', '') + "}\nreturn {parts:BS,score:bscore,rate:brate,flags:recFlags,from:fromReport};})();\n"
+out += "\nfunction fromReport(r){" + (src[i] + src[i + 1]).strip()[len('else { '):].replace(' REP[id] = p; }', ' return p;').replace('p.rank = both[2] && both[2].src ? both[2] : null;', '') + "}\nreturn {parts:BS,score:bscore,rate:brate,flags:recFlags,from:fromReport,badge:4};})();   /* badge: the stars a contractor needs to earn the website badge */\n"
 assert 'return p;' in out and 'both[' not in out
 (R / 'assets/market/score.js').write_text(out)
 print('score.js', len(out), 'bytes:', ' '.join(order))
