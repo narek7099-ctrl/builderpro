@@ -775,3 +775,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-27 badge code needs an account (20261227g): restore to 4049783
 - 2026-12-27 five homeowner guides and link preview pictures (20261227h): restore to ea7e3f6
 - 2026-12-27 merged the PC session's /home redirect
+- 2026-12-27 map label fonts from our own site (20261227i): restore to 7807e8f
