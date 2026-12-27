@@ -82,18 +82,18 @@ function licRows(text, cut) {
 async function token() {
   const u = process.env.ACTIONS_ID_TOKEN_REQUEST_URL, t = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
   if (!u || !t) throw new Error('not running on GitHub with id-token: write');
-  const r = await fetch(u + '&audience=builderpro-data-refresh', { headers: { Authorization: 'bearer ' + t } });
+  const r = await fetch(u + '&audience=builderpro-data-refresh', { headers: { Authorization: 'bearer ' + t }, signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error('GitHub token ' + r.status);
   return (await r.json()).value;
 }
 let tok = '', tokAt = 0;
 async function call(body) {
   for (let n = 1; ; n++) {
-    if (Date.now() - tokAt > 180000) { tok = await token(); tokAt = Date.now(); }
     let r, d = {};
-    try { r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-gh-token': tok }, body: JSON.stringify(body) }); d = await r.json().catch(() => ({})); } catch (e) { d = { error: String(e.message || e) }; }
+    // every wait has a limit: after the long download an old connection could hang for minutes
+    try { if (Date.now() - tokAt > 180000) { tok = await token(); tokAt = Date.now(); } r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-gh-token': tok }, body: JSON.stringify(body), signal: AbortSignal.timeout(100000) }); d = await r.json().catch(() => ({})); } catch (e) { d = { error: String(e.message || e) }; }
     if (r && r.ok && d.ok) return d;
-    if ((r && r.status < 500) || n >= 3 || /nearly full/.test(d.error || '')) throw new Error(`${body.op}: ${r ? r.status : ''} ${d.error || ''}`);
+    if ((r && r.status < 500) || n >= 4 || /nearly full/.test(d.error || '')) throw new Error(`${body.op}: ${r ? r.status : ''} ${d.error || ''}`);
     await new Promise((s) => setTimeout(s, 4000 * n));
   }
 }
@@ -114,7 +114,7 @@ async function licenses(st) {
   const c = spawnSync('curl', ['-s', '-m', '280', '--http1.1', '-o', file, '-w', '%{http_code} %{size_download} %{time_total}', LIST]);
   let rows = licRows(fs.readFileSync(file, 'utf8'), c.status !== 0);
   const complete = c.status === 0 && rows.length > 230000, end = rows.length ? rows[rows.length - 1].lic : '';
-  console.log(`downloaded ${c.stdout}: ${rows.length} licenses, ${complete ? 'complete' : 'cut off after #' + end}`);
+  console.log(`${new Date().toISOString().slice(11, 19)} downloaded ${c.stdout}: ${rows.length} licenses, ${complete ? 'complete' : 'cut off after #' + end}`);
   if (rows.length < 5000 || !rows.every((x, i) => !i || rows[i - 1].lic < x.lic)) throw new Error('unexpected file: not loaded');
   if (!DRY) await call({ op: 'note', src: 'lic', tried: true });
   const from = same ? String(st.through || '') : '';
@@ -135,7 +135,7 @@ const CITY = { sf: { host: 'data.sfgov.org', ids: ['i98e-djp9'], days: 1 }, la2:
 async function permits(src, st) {
   const c = CITY[src], marks = [];
   for (const id of c.ids) {
-    const r = await fetch(`https://${c.host}/resource/${id}.json?$select=max(:updated_at) as u`), d = r.ok ? await r.json() : [];
+    const r = await fetch(`https://${c.host}/resource/${id}.json?$select=max(:updated_at) as u`, { signal: AbortSignal.timeout(60000) }), d = r.ok ? await r.json() : [];
     if (!d[0] || !d[0].u) throw new Error(`${src}: no update mark (${r.status})`);
     marks.push(String(d[0].u).replace(/[^\w-]/g, ''));
   }

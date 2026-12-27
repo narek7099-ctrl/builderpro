@@ -30,6 +30,7 @@
     var p = document.createElement('span'); p.className = 'uf-pill'; p.setAttribute('aria-hidden', 'true');
     p.style.left = (to.x - (row.clientLeft || 0)) + 'px'; p.style.top = (to.y - (row.clientTop || 0)) + 'px'; p.style.width = to.w + 'px'; p.style.height = to.h + 'px';
     p.style.borderRadius = getComputedStyle(on).borderRadius;
+    if (getComputedStyle(row).position === 'static') row.classList.add('uf-rel');
     row.classList.add('uf-row', 'uf-go'); row.appendChild(p);
     var a = p.animate([{ transform: 'translateX(' + (from.x + from.w / 2 - to.x - to.w / 2) + 'px) scaleX(' + (from.w / Math.max(1, to.w)).toFixed(3) + ')' }, { transform: 'none' }], { duration: MS, easing: EASE });
     var end = function () { if (!p.isConnected && row._ufp !== p) return; p.remove(); if (row._ufp === p) row.classList.remove('uf-go'); };
