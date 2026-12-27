@@ -3783,6 +3783,11 @@ function loadGoogle(id) {
       else if (S.view === 'compare') cmpPing();
     });
 }
+/* when the state's file was last looked at for changes (every 3 hours); nothing if that has stopped for a week */
+function ckAgo(t) {
+  var h = t ? (Date.now() - Date.parse(t)) / 36e5 : NaN; if (!(h >= 0) || h > 168) return '';
+  return ' · last checked for changes ' + (h < 1 ? 'within the hour' : h < 24 ? Math.round(h) + (Math.round(h) === 1 ? ' hour' : ' hours') + ' ago' : Math.round(h / 24) + (Math.round(h / 24) === 1 ? ' day' : ' days') + ' ago');
+}
 /* one license in full for its report (public.market_contractor_report), so a shared link opens without a search */
 var REP = {};
 function fmtTel(s) { var d = String(s || '').replace(/\D/g, '').slice(-10); return d.length === 10 ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : String(s || ''); }
@@ -3791,11 +3796,12 @@ function soon(pr, ms) { return Promise.race([pr, new Promise(function (ok) { set
 function loadReport(id) {
   if (REP[id]) return; REP[id] = { loading: true };
   loadGL().catch(function () {});
-  Promise.all([rpc('market_contractor_report', { p_lic: id.slice(3) }), loadZips(), soon(rpc('market_peer_rank', { p_lic: id.slice(3) }), 1800), soon(loadJV(), 1500)]).then(function (both) {
+  Promise.all([rpc('market_contractor_report', { p_lic: id.slice(3) }), loadZips(), soon(rpc('market_peer_rank', { p_lic: id.slice(3) }), 1800), soon(loadJV(), 1500), soon(rpc('market_data_checked', { p_lic: id.slice(3) }).catch(function () { return null; }), 1800)]).then(function (both) {
     var r = both[0];
     if (!r || !r.lic) REP[id] = { err: true };
     else { var p = Object.assign({}, lcPro(r)); p.phone = fmtTel(r.phone); p.zip = r.zip || ''; p.wc = r.wc || ''; p.facts = r.facts || null; p.asOf = r.as_of || ''; p.more = r.more || null; p.dba = r.dba ? title(r.dba) : ''; p.classes = r.classes || []; p.linked = r.linked || null; p.peers = r.peers || null; p.extra = r.extra || null; p.flags = r.flags || null;
       p.revoked = r.revoked && r.revoked.on ? r.revoked : null; p.gone = !!r.gone; p.rvOff = !!(p.revoked && !p.revoked.back); if (p.rvOff) p.off = true; p.rank = both[2] && both[2].src ? both[2] : null; REP[id] = p; }
+    var ck = both[4] || {}; if (REP[id].lic || REP[id].id) { if (ck.as_of && String(ck.as_of) > String(REP[id].asOf)) REP[id].asOf = ck.as_of; REP[id].checkedAt = ck.checked_at || ''; }
     if (S.id === id) drawProfile(); else cmpPing();
   });
 }
@@ -4347,7 +4353,7 @@ function drawReport(p, id, rvd, crumb) {
     + '<button type="button" class="act" onclick="BPM.printRep()"><span class="ms">print</span>Print or save PDF</button>'
     + '<button type="button" class="act" onclick="BPM.review(\'' + sid + '\')"><span class="ms">rate_review</span>' + (rvd && rvd.mine ? 'Edit your review' : 'Write a review') + '</button>';
   var rev = S.reveal === id; S.reveal = '';
-  var stamp = '<p class="rstamp">Report run ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + ' · California public records' + (dLong(p.asOf) ? ' · state license file dated ' + dLong(p.asOf) : '') + '<span class="rstamp-u"> · builderpro-os.com/?id=' + esc(id) + '&amp;rep=1</span></p>';
+  var stamp = '<p class="rstamp">Report run ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + ' · California public records' + (dLong(p.asOf) ? ' · state license file dated ' + dLong(p.asOf) : '') + ckAgo(p.checkedAt) + '<span class="rstamp-u"> · builderpro-os.com/?id=' + esc(id) + '&amp;rep=1</span></p>';
   loadGoogle(id);
   var IC = { ok: 'check_circle', ask: 'help', stop: 'error', note: 'info' };
   /* 1. the answers */

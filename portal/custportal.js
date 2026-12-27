@@ -31,6 +31,10 @@
      a message starting with this; shown here as a card that starts a CO */
   var REQ = /^change request:\s*/i;
   function isReq(m) { return !!(m && m.from_customer && REQ.test(m.body || '')); }
+  /* a note the owner sends when the schedule changes (see "schedule notes" below): first line says what
+     moved, the rest is the reason. The homeowner's page shows it on their schedule (app.html bpHpSchedNotes) */
+  var SN = /^schedule update:\s*/i;
+  function isSn(m) { return !!(m && !m.from_customer && SN.test(m.body || '')); }
   var C = { job: null, link: null, msgs: [], cos: [], unread: {} };
 
   function isCrew() { return !!(window.bpTeamIsCrew && bpTeamIsCrew()); }
@@ -173,6 +177,7 @@
     var msgSec = !L ? '' : '<section class="pjs-sec"><div class="pjs-h">Messages' + (unread ? ' <span class="cp-new">' + unread + ' new</span>' : '') + '</div>'
       + '<div class="cp-thread" id="cp-thread">' + (C.msgs.length ? C.msgs.map(function (m) {
           if (isReq(m)) return reqCard(m, first);
+          if (isSn(m)) return snCard(m);
           return '<div class="cp-msg' + (m.from_customer ? '' : ' me') + '"><div>' + esc(m.body).replace(/\n/g, '<br>') + '</div><small>' + (m.from_customer ? esc(first || 'Homeowner') : 'You') + ' · ' + esc(new Date(m.created_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + (!m.from_customer && m.read_at ? ' · Seen' : '') + '</small></div>';
         }).join('') : '<div class="bpx-mut">No messages yet. The homeowner can write to you from their page.</div>') + '</div>'
       + '<div class="cp-send"><textarea id="cp-msg" rows="2" maxlength="4000" placeholder="Write to ' + escA(first || 'the homeowner') + '…"></textarea><button type="button" class="bpx-btn" onclick="bpCustSend()"><span class="ms">send</span>Send</button></div>'
@@ -192,7 +197,11 @@
             + '</div>';
         }).join('') : '<div class="bpx-mut cp-none">None yet. Extra work or a price change? Send it here and they approve it with a signature on their phone.</div>')
       + '<div id="cp-coform"></div></section>';
-    h.innerHTML = logoNudge() + linkSec + shareSec + coSec + msgSec;
+    var sns = C.msgs.filter(isSn).slice(-3).reverse();
+    var snSec = !L ? '' : '<section class="pjs-sec" id="cp-snsec"><div class="cp-coh"><div class="pjs-h">Schedule notes</div>'
+      + '<button type="button" class="bpx-btn ghost" onclick="bpSchedNote(\'' + escA(j.id) + '\')"><span class="ms">edit_calendar</span>Add a note</button></div>'
+      + (sns.length ? sns.map(snCard).join('') : '<div class="bpx-mut cp-none">Moved a day? Leave a short note and ' + esc(first || 'the homeowner') + ' sees it on their schedule.</div>') + '</section>';
+    h.innerHTML = logoNudge() + linkSec + shareSec + snSec + coSec + msgSec;
     badge(unread);
     var tb = $('cp-thread'); if (tb) tb.scrollTop = tb.scrollHeight;
     if (window.bpPF && bpPF.hydrate) try { bpPF.hydrate(h); } catch (e) {}
@@ -241,6 +250,11 @@
     return '<div class="cp-req"><div class="cp-req-h"><span class="ms">edit_note</span><b>Change request from ' + esc(first || 'the homeowner') + '</b><small>' + esc(new Date(m.created_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</small></div>'
       + '<p>' + esc(String(m.body || '').replace(REQ, '')).replace(/\n/g, '<br>') + '</p>'
       + '<button type="button" class="bpx-btn" onclick="bpCustCoFromMsg(\'' + escA(m.id) + '\')"><span class="ms">post_add</span>Create change order from this</button></div>';
+  }
+  function snCard(m) {
+    var t = String(m.body || '').replace(SN, '').trim(), i = t.indexOf('\n'), a = i < 0 ? t : t.slice(0, i), b = i < 0 ? '' : t.slice(i + 1).trim();
+    return '<div class="cp-req cp-sn"><div class="cp-req-h"><span class="ms">edit_calendar</span><b>Schedule note</b><small>' + esc(new Date(m.created_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</small></div>'
+      + '<p><b>' + esc(a) + '</b>' + (b ? '<br>' + esc(b).replace(/\n/g, '<br>') : '') + '</p></div>';
   }
   window.bpCustCoFromMsg = function (id) {
     var m = C.msgs.filter(function (x) { return String(x.id) === String(id); })[0]; if (!m) return;
@@ -352,4 +366,93 @@
     if (h && h.offsetParent && C.job && window._bpProjId === C.job && !(a && h.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) window.bpCustTabOpen(jobById(C.job));
     else window.bpCustApply();
   }, 30000);
+
+  /* ------------------------------------------------------ schedule notes ---
+     When a work day of a job is moved, added, taken off or gets a new time, and the homeowner has a
+     page for that job, ask the owner for a short reason. It is saved as an ordinary message to the
+     homeowner that starts with "Schedule update:". Nothing is texted or emailed. */
+  var WHY = ['Weather', 'Waiting on materials', 'Waiting on an inspection', 'Another job ran long', 'At your request'];
+  var snQ = {}, snT = 0;
+  function dLbl(iso) { return new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
+  function tLbl(t) { var p = String(t || '').split(':'), h = +p[0]; return isNaN(h) || !t ? '' : (h % 12 || 12) + ':' + ('0' + (+p[1] || 0)).slice(-2) + (h < 12 ? ' AM' : ' PM'); }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  /* {day: start time} for a schedule */
+  function days(s) { var o = {}; s = s || {}; arr(s.dates).forEach(function (d) { o[d] = ((s.slots || {})[d] || {}).t || s.time || ''; }); return o; }
+  function list(a) { a = a.map(dLbl); if (a.length > 4) a = a.slice(0, 3).concat((a.length - 3) + ' more days'); return a.length < 2 ? a.join('') : a.slice(0, -1).join('; ') + ' and ' + a[a.length - 1]; }
+  /* what changed, in words, or '' when nothing the homeowner would notice did */
+  function diff(was, now) {
+    var td = today();
+    if (!Object.keys(was).length) return '';                       /* the first dates are a plan, not a change */
+    var off = Object.keys(was).filter(function (d) { return !(d in now) && d >= td; }).sort();
+    var on = Object.keys(now).filter(function (d) { return !(d in was) && d >= td; }).sort();
+    var tm = Object.keys(now).filter(function (d) { return d in was && d >= td && now[d] && was[d] && now[d] !== was[d]; }).sort();
+    var out = [];
+    if (off.length && off.length === on.length) out.push(list(off) + ' moved to ' + list(on));
+    else { if (off.length) out.push('No work on ' + list(off)); if (on.length) out.push('Work added on ' + list(on)); }
+    if (tm.length) out.push(tm.length === 1 ? dLbl(tm[0]) + ' now starts at ' + tLbl(now[tm[0]]) : list(tm) + ' have a new start time');
+    return out.length ? out.join('. ') + '.' : '';
+  }
+  window.bpSchedDiff = function (a, b) { return diff(days(a), days(b)); };
+  function snCheck(jobs) {
+    if (isCrew()) return;
+    var snap = (window._bpSnap && window._bpSnap.jobs) || {}, hit = false;
+    arr(jobs).forEach(function (j) {
+      if (!j || j.id == null || j.sample || j.status !== 'active') return;
+      var p = snap[j.id]; if (!p || !p.s) return;
+      if (p.s.indexOf('"sched":' + JSON.stringify(j.sched || {})) >= 0) return;
+      var was; try { was = JSON.parse(p.s); } catch (e) { return; }
+      var a = days(was.sched);
+      if (!snQ[j.id] && !diff(a, days(j.sched))) return;
+      /* several quick moves of one job make one note, from where it first stood */
+      if (!snQ[j.id]) snQ[j.id] = a;
+      hit = true;
+    });
+    if (hit) { clearTimeout(snT); snT = setTimeout(snShow, 900); }
+  }
+  function snShow() {
+    /* another dialog is open (the slot editor, "move later jobs too?"): wait for it */
+    if ($('bpx-modal')) { snT = setTimeout(snShow, 700); return; }
+    var q = snQ; snQ = {};
+    var hits = Object.keys(q).map(function (id) { var j = jobById(id), t = j ? diff(q[id], days(j.sched)) : ''; return t ? { j: j, t: t } : null; }).filter(Boolean);
+    if (!hits.length) return;
+    Promise.all(hits.map(function (h) { return DB.sel('customer_portal_links', { job_id: h.j.id }).then(function (r) { return r[0] && r[0].enabled ? h : null; }, function () { return null; }); }))
+      .then(function (r) { r = r.filter(Boolean); if (r.length) snOpen(r, true); });
+  }
+  function firstName(j) { return String(j.name || '').trim().split(/\s+/)[0] || 'the homeowner'; }
+  function snOpen(hits, auto) {
+    var one = hits.length === 1, who = one ? firstName(hits[0].j) : hits.length + ' homeowners';
+    window.bpModal('<h3>' + (auto ? 'Tell ' + esc(who) + ' why?' : 'Add a schedule note') + '</h3>'
+      + '<div class="bpx-sub">' + (one ? 'It shows on the schedule on their project page.' : 'The same reason goes on each project page, with that job’s own dates.') + '</div>'
+      + '<div class="sn-what">' + hits.map(function (h) { return '<div><span class="ms">event</span><span>' + (one ? '' : '<b>' + esc(h.j.name || 'Job') + '</b> ') + esc(h.t) + '</span></div>'; }).join('') + '</div>'
+      + '<label for="sn-t">' + (auto ? 'Reason (optional)' : 'Note') + '</label><textarea id="sn-t" rows="3" maxlength="600" placeholder="e.g. Rain is in the forecast, so we moved the roof to Monday."></textarea>'
+      + '<div class="sn-why">' + WHY.map(function (w) { return '<button type="button" class="bpx-rowbtn" onclick="bpSchedNoteWhy(this)">' + esc(w) + '</button>'; }).join('') + '</div>'
+      + '<div class="bpx-mmsg" id="bpx-mmsg"></div>'
+      + '<div class="row" style="margin-top:12px"><button class="bpx-btn ghost" onclick="bpCloseModal()">' + (auto ? 'Not now' : 'Cancel') + '</button><button class="bpx-btn" id="sn-go">Post note</button></div>');
+    var go = $('sn-go'); if (!go) return;
+    go.onclick = function () {
+      var v = ($('sn-t').value || '').trim(), co = ((window.bpSettingsGet && bpSettingsGet().company) || {}).name || '';
+      if (!auto && !v) { var m = $('bpx-mmsg'); m.style.color = '#B54A3C'; m.textContent = 'Write a short note first.'; return; }
+      go.disabled = true; go.textContent = 'Posting…';
+      Promise.all(hits.map(function (h) {
+        return h.done || DB.ins('customer_messages', { job_id: h.j.id, body: 'Schedule update: ' + h.t + (v ? '\n' + v : ''), author: co })
+          .then(function (r) { h.done = Promise.resolve(1); if (C.job === h.j.id && r) { C.msgs.push(r); if ($('bpx-pj-cust')) draw(); } });
+      })).then(function () { window.bpCloseModal(); toast('Note posted. ' + (one ? firstName(hits[0].j) + ' sees it' : 'They see it') + ' on the project page.'); })
+        .catch(function (e) { go.disabled = false; go.textContent = 'Try again'; var m = $('bpx-mmsg'); if (m) { m.style.color = '#B54A3C'; m.textContent = 'Couldn’t post it: ' + ((e && e.message) || 'check your connection'); } });
+    };
+  }
+  window.bpSchedNoteWhy = function (b) {
+    var t = $('sn-t'), w = b.textContent; if (!t) return;
+    if (t.value.indexOf(w) < 0) t.value = (t.value.trim() ? t.value.trim().replace(/[.]?$/, '. ') : '') + w + '.';
+    t.focus();
+  };
+  /* the "Add a note" button on the job's Customer tab: about the next work day */
+  window.bpSchedNote = function (id) {
+    var j = jobById(id); if (!j) return;
+    var d = Object.keys(days(j.sched)).filter(function (x) { return x >= today(); }).sort()[0], t = d && days(j.sched)[d];
+    snOpen([{ j: j, t: d ? 'Next visit is ' + dLbl(d) + (t ? ' at ' + tLbl(t) : '') + '.' : 'About your schedule.' }], false);
+  };
+  if (typeof window.bpJobsSet === 'function') {
+    var snSet = window.bpJobsSet;
+    window.bpJobsSet = function (a) { try { snCheck(a); } catch (e) {} return snSet.apply(this, arguments); };
+  }
 })();

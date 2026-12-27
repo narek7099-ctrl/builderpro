@@ -142,9 +142,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261226-20261226j">
-<link rel="stylesheet" href="site/present.css?v=20261226-20261226j">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261226-20261226j"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261227-20261227a">
+<link rel="stylesheet" href="site/present.css?v=20261227-20261227a">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261227-20261227a"}}</script>
 
 
 <style id="bpi-icons">
@@ -9689,6 +9689,15 @@ function bpHpPlan(d){
 function bpHpCard(title,body,cls,act){return '<section class="hp-card'+(cls?' '+cls:'')+'">'+(title?'<div class="hp-card-h"><h2>'+title+'</h2>'+(act||'')+'</div>':'')+body+'</section>';}
 function bpHpEmpty(ico,t,extra){return '<div class="hp-empty"><span class="hp-empty-ic"><span class=ms>'+ico+'</span></span><p>'+t+'</p>'+(extra||'')+'</div>';}
 function bpHpReqs(){return (_bpHp.d.messages||[]).filter(function(m){return m.mine&&BP_HP_REQ.test(m.body||'');});}
+/* notes the contractor left when the schedule changed (portal/custportal.js "schedule notes"), newest first */
+var BP_HP_SN=/^schedule update:\s*/i;
+function bpHpSchedNotes(){return (_bpHp.d.messages||[]).filter(function(m){return !m.mine&&BP_HP_SN.test(m.body||'');}).map(function(m){
+  var t=String(m.body).replace(BP_HP_SN,'').trim(),i=t.indexOf('\n');return {at:m.at,what:i<0?t:t.slice(0,i),why:i<0?'':t.slice(i+1).trim()};}).reverse();}
+function bpHpSchedNoteCard(){
+  var n=bpHpSchedNotes();if(!n.length)return '';
+  var one=function(x){return '<div class="hp-sn"><span class="ms">edit_calendar</span><div><b>'+bpEsc(x.what)+'</b>'+(x.why?'<p>'+bpEsc(x.why).replace(/\n/g,'<br>')+'</p>':'')+'<small>'+bpEsc(bpHpDayLabel(x.at))+'</small></div></div>';};
+  return bpHpCard('Schedule notes',one(n[0])+(n.length>1?'<details class="hp-sn-more"><summary>Earlier notes ('+(n.length-1)+')</summary>'+n.slice(1,11).map(one).join('')+'</details>':''),'hp-sn-card');
+}
 function bpHpDayLabel(at){
   var d=new Date(at); if(isNaN(d))return '';
   var t=new Date(); t.setHours(0,0,0,0); var x=new Date(d); x.setHours(0,0,0,0);
@@ -9839,6 +9848,9 @@ function bpHpPane(t){
     var visitSec=(!done&&j.next_visit)?sec('Next visit',row('event',bpEsc(bpHpD(j.next_visit).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}))+(tm?', '+bpEsc(tm):''),
         (crew0?bpEsc(crew0.name)+(crew0.trade?', '+bpEsc(crew0.trade):''):bpEsc(b.name||'Your contractor'))+(dd===0?' · today':dd===1?' · tomorrow':''),
         '<button type="button" class="hz-btn" onclick="bpHpIcsOne(\''+j.next_visit+'\')">Add to calendar</button>')):'';
+    /* a schedule note from the last two weeks shows here too */
+    var sn0=done?null:bpHpSchedNotes()[0];
+    if(sn0&&Date.now()-Date.parse(sn0.at)<14*864e5)visitSec=sec('Schedule update','<div class="hz-row"><span class="hz-ic"><span class=ms>edit_calendar</span></span><span class="hz-rt"><b>'+bpEsc(sn0.what)+'</b><small>'+(sn0.why?bpEsc(sn0.why)+' · ':'')+bpEsc(bpHpDayLabel(sn0.at))+'</small></span></div>',lnk('sched','Schedule'))+visitSec;
     /* payments */
     var payBody='<div class="hz-row"><span class="hz-rt"><b>'+mny(m.paid)+' paid</b><small>of '+mny(m.contract)+' · '+paidPct+'%</small></span></div>'
       +'<div class="hz-barrow"><div class="hx-bar"><i style="width:'+paidPct+'%"></i></div></div>'
@@ -9902,7 +9914,8 @@ function bpHpPane(t){
       if(day!==lastDay){out+='<div class="hp-day"><span>'+bpEsc(day)+'</span></div>';lastDay=day;}
       var nx=ms2[i+1],tail=!nx||nx.mine!==x.mine||bpHpDayLabel(nx.at)!==day;
       var req=x.mine&&BP_HP_REQ.test(x.body||'');
-      var body=req?'<span class="hp-req-tag"><span class=ms>edit_note</span>Change request</span>'+bpEsc(String(x.body).replace(BP_HP_REQ,'')).replace(/\n/g,'<br>'):bpEsc(x.body).replace(/\n/g,'<br>');
+      var sn=!x.mine&&BP_HP_SN.test(x.body||'');
+      var body=sn?'<span class="hp-req-tag"><span class=ms>edit_calendar</span>Schedule update</span>'+bpEsc(String(x.body).replace(BP_HP_SN,'')).replace(/\n/g,'<br>'):req?'<span class="hp-req-tag"><span class=ms>edit_note</span>Change request</span>'+bpEsc(String(x.body).replace(BP_HP_REQ,'')).replace(/\n/g,'<br>'):bpEsc(x.body).replace(/\n/g,'<br>');
       out+='<div class="hp-msg'+(x.mine?' me':'')+(tail?' tail':'')+'">'
         +(x.mine?'':'<span class="hp-msg-av">'+(tail?bpHpAvatar(b,'xs'):'')+'</span>')
         +'<div class="hp-msg-c">'+(!x.mine&&x.author&&x.author!==who?'<span class="hp-msg-a">'+bpEsc(x.author)+'</span>':'')
@@ -10364,7 +10377,7 @@ function bpHpSched(){
   var up=S.visits.filter(function(v){return v.date>=today;});
   if(!S.phases.length&&!S.visits.length&&!S.insp.length){
     return bpHpCard('Schedule',bpHpEmpty('calendar_month','<b>Nothing scheduled yet.</b> When '+bpEsc(b.name||'your contractor')+' sets the plan and visit days, you\'ll see every phase, visit and inspection here.',
-      '<button type="button" class="hp-btn ghost sm" onclick="bpHpTab(\'msgs\')"><span class=ms>chat</span>Ask about timing</button>'),'hp-sc-empty');
+      '<button type="button" class="hp-btn ghost sm" onclick="bpHpTab(\'msgs\')"><span class=ms>chat</span>Ask about timing</button>'),'hp-sc-empty')+bpHpSchedNoteCard();
   }
   var left=S.finish?bpHpDiff(today,S.finish):null;
   var pct=j.progress!=null?j.progress:null;
@@ -10387,6 +10400,7 @@ function bpHpSched(){
     +'<button type="button" role="tab" id="hpViewList" aria-selected="'+(view==='list')+'" class="'+(view==='list'?'on':'')+'" onclick="bpHpSchedView(\'list\')"><span class=ms>view_agenda</span>List</button>'
     +'<button type="button" role="tab" id="hpViewCal" aria-selected="'+(view==='cal')+'" class="'+(view==='cal'?'on':'')+'" onclick="bpHpSchedView(\'cal\')"><span class=ms>calendar_view_month</span>Calendar</button></div>';
   var allIcs=up.length?'<button type="button" class="hp-btn ghost sm" id="hpIcsAll" onclick="bpHpIcsAll()"><span class=ms>event_available</span>Add all to my calendar</button>':'';
+  sum+=bpHpSchedNoteCard();
   var bar='<div class="hp-sc-bar">'+seg+allIcs+'</div>';
   if(view==='cal')return sum+bar+bpHpCal(S);
   /* phases stepper */
@@ -12326,6 +12340,12 @@ html.pr-lock,html.pr-lock body{overflow:hidden;}
 #bpSign .hp-msg small{font-size:11px;color:var(--hp-grey2);margin:3px 6px 0;}
 #bpSign .hp-req-tag{display:flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;opacity:.85;margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em;}
 #bpSign .hp-req-tag .ms{font-size:15px;}
+#bpSign .hp-sn{display:flex;gap:11px;align-items:flex-start;padding:4px 0;}
+#bpSign .hp-sn>.ms{font-size:20px;color:#087F61;flex:none;margin-top:1px;}
+#bpSign .hp-sn b{display:block;font-size:14.5px;font-weight:600;line-height:1.4;}
+#bpSign .hp-sn p{margin:3px 0 0;font-size:14px;line-height:1.5;overflow-wrap:anywhere;}
+#bpSign .hp-sn small{display:block;margin-top:4px;font-size:12.5px;opacity:.7;}
+#bpSign .hp-sn-more summary{cursor:pointer;font-size:13.5px;font-weight:600;padding:10px 0 4px;color:#087F61;}
 #bpSign .hp-chat-empty{margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px;color:var(--hp-grey);}
 #bpSign .hp-chat-empty b{color:var(--hp-ink);font-size:15px;margin-top:6px;}
 #bpSign .hp-chat-empty p{margin:0;font-size:13.5px;max-width:300px;line-height:1.5;}
@@ -15744,7 +15764,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=625ad45ffa" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=a46094c922" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261225c"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15773,7 +15793,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/contact.js?v=20261124zc1"></script>
 <script src="portal/gcal.js?v=20261225j"></script>
 <script src="portal/inspect.js?v=20261208c1"></script>
-<script src="portal/custportal.js?v=20261208h1"></script>
+<script src="portal/custportal.js?v=20261227a"></script>
 <script src="portal/moneylog.js?v=20261226b"></script>
 <script src="portal/payplan.js?v=20261226b"></script>
 <script src="portal/bpedit.js?v=20261224k"></script>
@@ -15814,11 +15834,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261225j"></script>
 <script src="portal/website.js?v=20261225e"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261226-20261226j"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261226-20261226j"></script>
-<script src="site/vendor/SplitText.min.js?v=20261226-20261226j"></script>
-<script src="site/site.js?v=20261226-20261226j"></script>
-<script src="site/present.js?v=20261226-20261226j"></script>
+<script src="site/vendor/gsap.min.js?v=20261227-20261227a"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261227-20261227a"></script>
+<script src="site/vendor/SplitText.min.js?v=20261227-20261227a"></script>
+<script src="site/site.js?v=20261227-20261227a"></script>
+<script src="site/present.js?v=20261227-20261227a"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261224k"></script>
