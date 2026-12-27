@@ -1,0 +1,37 @@
+# Contractor records: every 3 hours, check the state license board's file and the city permit
+# data, and load what changed (tools/data-refresh.cjs). Free: public data, a public repository.
+# No secrets: the run proves itself to the server with GitHub's own signed token (id-token).
+# Run it by hand: Actions > "Contractor data" > Run workflow (tick "dry" to only look).
+name: Contractor data
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: Only say what would change
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: contractor-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check and load
+        run: node tools/data-refresh.cjs ${{ inputs.dry && '--dry' || '' }}
