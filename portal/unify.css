@@ -25,7 +25,9 @@
 @uf .pjs-tabs .pjs-tab:is(.on, [aria-selected=true]):not(.pjs-menu .pjs-tab) * { color: inherit !important }
 @uf :is(.eq-chip, .sp-dept, .cm-chips button, .rv-chips button, .pjk-chips button, .pjm-chips button, .brv-filters button):is(.on, .active, [aria-pressed=true]) { background: var(--uf-on) !important; color: var(--uf-ont) !important; border-color: var(--uf-onb) !important; box-shadow: none !important }
 /* the gliding pill (portal/unify.js puts one in the row while it moves, then takes it away) */
-.uf-row { position: relative !important; isolation: isolate !important }
+/* only a row with no position of its own: a sticky row (the page tabs) made relative jumped down by its sticky offset (2026-12-27) */
+.uf-row.uf-rel { position: relative !important }
+.uf-row { isolation: isolate !important }
 .uf-pill { position: absolute !important; z-index: -1 !important; pointer-events: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 999px; background: var(--uf-on, #D5F4E9) !important; box-shadow: none !important; will-change: transform }
 .uf-row.uf-go > :is(.on, .active, [aria-pressed=true], [aria-selected=true]) { background: transparent !important; border-color: transparent !important }
 @uf .uf-row.uf-go > :is(.on, .active, [aria-pressed=true], [aria-selected=true]) { background: transparent !important; border-color: transparent !important }
