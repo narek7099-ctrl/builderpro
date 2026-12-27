@@ -231,6 +231,7 @@ var qs=new URLSearchParams(location.search);
 if(qs.get('website'))S.addons.website=true;
 /* a plan picked on the website's pricing cards is already chosen: no plan step (Change is on the last screen) */
 if(qs.get('plan')&&PLANS.some(function(p){return p.k===qs.get('plan')})){S.plan=qs.get('plan');S.given=true;}
+if(/^\d{3,8}$/.test(qs.get('lic')||''))S.profile.license=qs.get('lic');   /* from the badge page */
 ['name','email','phone','business'].forEach(function(k){if(qs.get(k))S[k]=qs.get(k).slice(0,200);});
 /* the questions, in three parts. Free has no receptionist or add-ons, so those are left out */
 var PART={trade:0,biz:0,score:0,where:0,team:0,plan:1,services:1,hours:1,lisa:1,extras:1,login:2,review:2};

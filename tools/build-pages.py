@@ -235,7 +235,7 @@ def how():
 def badge():
     qa = [
         ('How do I earn it?', 'You need a BuilderPro rating of 4.0 stars or more and a license in good standing. The rating comes from public records (license, years licensed, workers\' comp, bond and permits) and reviews homeowners leave on BuilderPro. Paying BuilderPro never changes it.'),
-        ('Is it free?', 'Yes. If you qualify, the badge is free. You also get it at the end of sign-up.'),
+        ('Is it free?', 'Yes. You need a BuilderPro account, and the Free plan is enough. You get the code at the end of sign-up, and it stays in your settings after that.'),
         ('What does the badge say?', 'Your business name, your rating and "License active" with your California license number. It links to your page on BuilderPro, where a homeowner can see the full record.'),
         ('What if my rating drops?', 'The badge works the rating out again each time it loads. Below 4.0 stars it stops showing the rating and becomes a plain link to your record. It comes back on its own when your rating does.'),
         ('Does it slow down my site or track my visitors?', 'No. It loads after your page. It doesn\'t read your page, set cookies or record your visitors.'),
@@ -244,7 +244,7 @@ def badge():
             '<p class="lead">California contractors with a BuilderPro rating of 4.0 stars or more earn a free badge. It shows your rating and your active license, and links to your full record.</p></div></section>')
     body += ('<section class="sec" style="padding-top:0"><div class="wrap narrow"><h2>1. See if you\'ve earned it</h2><p class="sub">Type your business name or your license number.</p>'
              '<form id="bgf" class="bg-f" onsubmit="return bgFind(this)"><input id="bgq" name="q" type="search" autocomplete="off" placeholder="Business name or license number" aria-label="Business name or license number">'
-             '<button class="btn mint" type="submit">Find</button></form><div id="bgr" class="bg-r" aria-live="polite"></div><p id="bgn" class="bg-msg" style="margin-top:14px" aria-live="polite"></p></div></section>')
+             '<button class="btn mint" type="submit">Find</button></form><div id="bgr" class="bg-r" aria-live="polite"></div><div id="bgn" class="bg-msg" style="margin-top:14px" aria-live="polite"></div></div></section>')
     body += ('<section class="sec" id="bgs2" hidden><div class="wrap narrow"><h2>2. Pick a look</h2><div class="bg-st" role="radiogroup" aria-label="Badge look">'
              '<label><input type="radio" name="bgst" value="" checked onchange="bgDraw()"> White</label><label><input type="radio" name="bgst" value="mint" onchange="bgDraw()"> Mint</label>'
              '<label><input type="radio" name="bgst" value="small" onchange="bgDraw()"> Small</label></div><div id="bgp" class="bg-p"></div>'
@@ -256,7 +256,7 @@ def badge():
              '.bg-f input:focus{outline:2px solid var(--mint);outline-offset:1px}.bg-r{margin-top:14px;display:grid;gap:8px}'
              '.bg-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left;font:inherit;color:var(--ink);cursor:pointer;width:100%}'
              '.bg-row:hover,.bg-row.on{border-color:var(--mint);background:var(--mint-s)}.bg-row b{display:block;font-size:15.5px}.bg-row small{color:var(--mut);font-size:13.5px}.bg-row .ms{color:var(--mint-d)}'
-             '.bg-msg{color:var(--mut);font-size:15px}.bg-st{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 16px;font-size:15px}.bg-st label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.bg-st input{accent-color:#16C79A}'
+             '.bg-go{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.bg-msg{color:var(--mut);font-size:15px}.bg-st{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 16px;font-size:15px}.bg-st label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.bg-st input{accent-color:#16C79A}'
              '.bg-p{padding:28px;border:1px dashed var(--line);border-radius:16px;background:var(--card);display:grid;place-items:center;min-height:64px}'
              '.bg-c{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;padding:14px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card);color:var(--ink);resize:vertical}'
              '.sec .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}</style>')
@@ -272,11 +272,17 @@ def badge():
              'if(!rows.length){msg(d.length?"That license isn’t active in the state’s record, so there’s no badge for it.":"No California license found with that name or number. Try the license number.");return}'
              '$("bgr").innerHTML=rows.map(function(x,i){return \'<button type="button" class="bg-row" onclick="bgPick(\'+i+\')"><span><b>\'+esc(nice(x.dba||x.name))+"</b><small>"+esc(nice(x.city||""))+(x.city?" · ":"")+"License #"+esc(x.lic)+\'</small></span><span class="ms">chevron_right</span></button>\'}).join("");'
              'if(rows.length===1)bgPick(0)}).catch(function(){if(me===n)msg("We couldn’t look that up just now. Please try again.")});return false};'
+             # the code goes to the account that holds the license (owner, 2026-12-27: signing up is required)
+             'function mine(lic){var t="";try{var a=JSON.parse(localStorage.getItem("sb-ttzwzouhiwdwamuimhpo-auth-token")||"null");if(a&&a.access_token&&(!a.expires_at||a.expires_at*1000>Date.now()))t=a.access_token}catch(e){}'
+             'if(!t)return Promise.resolve("no");return fetch(U.replace("market_license_check","bp_my_license"),{method:"POST",headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+t},body:"{}"}).then(function(r){return r.ok?r.json():null}).then(function(d){return !d?"no":d.linked&&String(d.linked.lic)===lic?"yes":"other"}).catch(function(){return "no"})}'
              'window.bgPick=function(i){var x=rows[i];if(!x)return;[].forEach.call(document.querySelectorAll(".bg-row"),function(b,j){b.classList.toggle("on",j===i)});'
              'var me=++n,multi=rows.length>1,lic=String(x.lic);$("bgs2").hidden=true;$("bgn").innerHTML="Checking your rating…";'
              'bpBadge.info(lic).then(function(d){if(me!==n)return;if(!d){$("bgn").textContent="We couldn’t find a rating for that license.";return}'
              'if(!d.earned){$("bgn").innerHTML="<b>"+esc(bpBadge.nice(d.dba||d.name))+" is at "+d.r.toFixed(1)+" stars.</b> The badge needs "+d.need.toFixed(1)+". <a href=\\"/?id=ca%3A"+lic+"&rep=1\\">See what the rating is made of</a>, or <a href=\\"/signup.html?utm_source=badge\\" data-t=\\"pro_signup_click\\">sign up free</a> to see how to raise it.";return}'
-             '$("bgn").innerHTML="<b>You’ve earned it: "+d.r.toFixed(1)+" stars.</b>";pick=d;$("bgs2").hidden=false;bgDraw();if(multi)$("bgs2").scrollIntoView({behavior:"smooth",block:"start"})'
+             '$("bgn").innerHTML="<b>You’ve earned it: "+d.r.toFixed(1)+" stars.</b>";pick=d;return mine(lic).then(function(m){if(me!==n)return;var nm=bpBadge.nice(d.dba||d.name);'
+             'if(m==="yes"){$("bgs2").hidden=false;bgDraw();if(multi)$("bgs2").scrollIntoView({behavior:"smooth",block:"start"});return}'
+             '$("bgn").innerHTML+=(m==="other"?" You’re logged in, but this license isn’t linked to your account. Link it under Settings, Find a Pro, then come back.<span class=\\"bg-go\\"><a class=\\"btn mint\\" href=\\"/app.html?portal=1\\">Open BuilderPro</a></span>":" Create a free account and the code is yours at the end.<span class=\\"bg-go\\"><a class=\\"btn mint\\" data-t=\\"pro_signup_click\\" href=\\"/signup.html?utm_source=badge&lic="+lic+"&business="+encodeURIComponent(nm)+"\\">Sign up and get my badge</a><a class=\\"btn line\\" href=\\"/app.html?portal=1\\">Log in</a></span>");'
+             'bpBadge.code(d,"").then(function(c){if(me!==n)return;var w=document.createElement("div");w.className="bg-p";w.style.marginTop="16px";w.innerHTML=c.link;$("bgn").insertBefore(w,$("bgn").querySelector(".bg-go"));bpBadge()})})'
              '}).catch(function(){if(me===n)$("bgn").textContent="We couldn’t check the rating just now. Please try again."})};'
              'window.bgDraw=function(){if(!pick)return;var d=pick,st=(document.querySelector("input[name=bgst]:checked")||{}).value||"";'
              'bpBadge.code(d,st).then(function(c){if(pick!==d)return;$("bgp").innerHTML=c.link;$("bgc").value=c.code;$("bgv").href=c.url;bpBadge()})};'
@@ -285,7 +291,7 @@ def badge():
              'var l=(/[?&]lic=(\\d{3,8})/.exec(location.search)||[])[1];if(l){$("bgq").value=l;bgFind($("bgf"))}'
              '})();</script>')
     page('contractors-badge.html', 'BuilderPro badge for contractors rated 4.0 or higher',
-         'California contractors rated 4.0 stars or more on BuilderPro earn a free website badge with their rating and active license. See if you qualify and copy the code.',
+         'California contractors rated 4.0 stars or more on BuilderPro earn a free website badge with their rating and active license. See if you qualify, then sign up free to get it.',
          body, kind='pro_cta', graph=[crumb([('BuilderPro', '/'), ('For contractors', '/contractors.html'), ('Free badge', '/contractors-badge.html')]), faq_ld(qa)], nav='pros')
 
 
