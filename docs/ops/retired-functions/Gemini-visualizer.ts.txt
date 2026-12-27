@@ -1,0 +1,100 @@
+// BuilderPro — AI Visualizer (Google Gemini "nano banana")
+// POST { image: "data:image/jpeg;base64,...", prompt: "..." } -> { image: "data:image/png;base64,..." }
+
+const GEMINI_MODEL = "gemini-2.5-flash-image";
+const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
+  "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+};
+
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...CORS, "Content-Type": "application/json" },
+  });
+}
+
+function parseImage(input: string): { mimeType: string; data: string } {
+  const cleaned = input.trim();
+  const m = cleaned.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,([\s\S]*)$/);
+  if (m) return { mimeType: m[1], data: m[2].replace(/\s+/g, "") };
+  return { mimeType: "image/jpeg", data: cleaned.replace(/\s+/g, "") };
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+
+  // Health check — open the function URL in a browser to confirm it's live.
+  if (req.method === "GET") {
+    return json({ status: "ok", model: GEMINI_MODEL, hasKey: GEMINI_API_KEY.length > 0 });
+  }
+
+  if (req.method !== "POST") return json({ error: "Use POST (or GET for health check)." }, 405);
+  if (!GEMINI_API_KEY) return json({ error: "GEMINI_API_KEY secret is not set on the function." }, 500);
+
+  let body: { image?: string; prompt?: string; imageUrl?: string };
+  try {
+    const raw = await req.text();
+    if (!raw) return json({ error: "Empty request body." }, 400);
+    body = JSON.parse(raw);
+  } catch {
+    return json({ error: "Body was not valid JSON." }, 400);
+  }
+
+  const image = body.image || body.imageUrl;
+  const prompt = body.prompt;
+  if (!image || !prompt) return json({ error: "Both 'image' and 'prompt' are required." }, 400);
+
+  const { mimeType, data } = parseImage(image);
+  if (!data) return json({ error: "Could not read image data." }, 400);
+  if (data.length > 12_000_000) return json({ error: "Image too large — use a smaller photo." }, 413);
+
+  const url =
+    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+
+  const payload = {
+    contents: [{
+      role: "user",
+      parts: [
+        {
+          text:
+            `${prompt}\n\nPhotorealistic result. Preserve the original camera angle, ` +
+            `lighting, perspective and every element that is not explicitly being changed. ` +
+            `Return only the edited image.`,
+        },
+        { inlineData: { mimeType, data } },
+      ],
+    }],
+    generationConfig: { responseModalities: ["IMAGE"] },
+  };
+
+  let resp: Response;
+  try {
+    resp = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } catch (e) {
+    return json({ error: "Could not reach Gemini: " + String(e) }, 502);
+  }
+
+  const result = await resp.json().catch(() => null);
+  if (!resp.ok) {
+    const msg = result?.error?.message || `HTTP ${resp.status}`;
+    return json({ error: "Gemini error: " + msg }, 502);
+  }
+
+  const parts = result?.candidates?.[0]?.content?.parts ?? [];
+  const imgPart = parts.find((p: any) => p?.inlineData?.data);
+  if (!imgPart) {
+    const textBack = parts.map((p: any) => p?.text).filter(Boolean).join(" ").slice(0, 300);
+    return json({ error: "Model returned no image." + (textBack ? " It said: " + textBack : "") }, 502);
+  }
+
+  const outMime = imgPart.inlineData.mimeType || "image/png";
+  return json({ image: `data:${outMime};base64,${imgPart.inlineData.data}` });
+});
