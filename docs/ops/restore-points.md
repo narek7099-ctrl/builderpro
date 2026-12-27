@@ -765,3 +765,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-26 AI search panel, numbered matches, compare questions (20261226j): restore to c6d30ae
 - 2026-12-27 schedule notes for homeowners, contractor records recheck every 3 hours (20261227a): restore to 568b900
 - 2026-12-27 page tabs stay put, loader handles repeated rows (20261227b): restore to 0cf8766
+- 2026-12-27 search engine notice key file (20261227b): restore to bac0e54
