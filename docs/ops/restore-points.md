@@ -763,3 +763,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-26 One name everywhere (BuilderPro) and a bigger tab icon for Google (20261226h): restore to 938b2ee
 - 2026-12-26 contractor check upgrades (20261226i): restore to 7ec209b
 - 2026-12-26 AI search panel, numbered matches, compare questions (20261226j): restore to c6d30ae
+- 2026-12-27 schedule notes for homeowners, contractor records recheck every 3 hours (20261227a): restore to 568b900
