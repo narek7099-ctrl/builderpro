@@ -28,9 +28,8 @@ search a contractor's name before hiring, and those pages answer that. Bing was 
 **2. Contractors bring their own customers (free, compounding).**
 Every contractor who puts the badge on their site, or shares their BuilderPro page, sends their visitors to us
 and gives Google a reason to trust the site.
-- Live now: the free badge at `/contractors-badge.html`.
-- Me next: put "Get your badge" and "Share your page" inside the contractor app; add a "Is this your business?"
-  link on every contractor page.
+- Live now: the free badge at `/contractors-badge.html`; "Get a badge" and "Share my page" inside the contractor app
+  (Find a Pro listing settings); a badge link on every contractor page.
 - You: send the badge message to contractors you know.
 - Working if: visits arrive from contractor websites (they show under traffic sources).
 
@@ -43,16 +42,17 @@ people in a day.
 **4. Numbers reporters and bloggers can quote (earns links).**
 We hold facts nobody else publishes in one place: how many California licenses are suspended, which trades and
 cities, how many permits expire unfinished.
-- Me next: a "California contractor numbers" page that updates itself, with plain charts and a line that says
-  how to credit BuilderPro.
+- Live now: `/guides/california-contractor-numbers/`, with plain charts and a line that says how to credit
+  BuilderPro. Me next: make it refresh itself when the license data refreshes.
 - You (later): send it to local news sites and home blogs.
 - Working if: other sites link to it.
 
 **5. Homeowners sharing reports.**
 A report is something people forward to a spouse or a neighbor.
-- Me next: make "Send this report" one tap on phones, with a good preview picture when the link is pasted in a
-  text or on Facebook.
-- Working if: reports opened from a shared link go up.
+- Live now: "Send to someone" on every contractor page; a shared report sends the contractor's own page, so the
+  link preview shows their name. Shared links are marked (`share`) so opens can be counted.
+- Me next: a preview picture made for each contractor.
+- Working if: visits with source `share` go up.
 
 **6. Later, once the above is moving.**
 - Spanish pages for the main checks and guides.
