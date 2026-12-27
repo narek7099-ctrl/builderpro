@@ -1,5 +1,11 @@
 /* the contractor pages' counter (tools/build-pros.py), the same as TRACK in tools/build-pages.py */
 /* counts this visit and clicks (phone taps, contractor sign-ups) for Command Center > Website. No names, numbers or IPs. */
+/* "Send to someone" buttons ([data-share]): the phone's own share sheet, or the link copied. The link is marked so opens from a shared link can be counted. */
+(function(){document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-share]');if(!b)return;e.preventDefault();
+var u=location.origin+location.pathname+'?utm_source=share',t=b.getAttribute('data-share')||document.title;
+function done(m){var l=b.querySelector('span:last-child')||b,o=l.textContent;l.textContent=m;setTimeout(function(){l.textContent=o},1800)}
+if(navigator.share){navigator.share({title:document.title,text:t,url:u}).catch(function(){});return}
+try{navigator.clipboard.writeText(u).then(function(){done('Link copied')},function(){done('Copy the address above')})}catch(x){done('Copy the address above')}});})();
 (function(){try{
 var on=/[?&]track=1\b/.test(location.search)||(!/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)&&!navigator.webdriver&&!/bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent));
 if(!on)return;var K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0end6b3VoaXdkd2FtdWltaHBvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxMTc2NjgsImV4cCI6MjA5ODY5MzY2OH0.oVqdHZlZLWJd_8nkgPRA9VgAqY4ytg51N1mT3Hqekso',U='https://ttzwzouhiwdwamuimhpo.supabase.co/rest/v1/rpc/market_track';

@@ -116,6 +116,9 @@
         var k = x[0], ok = k === 'check' ? st && st[0] === 'ok' : done(s, k);
         return '<button type="button" class="pl-row" data-pl="step" data-i="' + i + '" data-one="1"><span class="pl-num' + (ok ? ' ok' : '') + '">' + (ok ? '<span class="ms">check</span>' : i + 1) + '</span><span class="pl-row-t"><b>' + (k === 'check' ? 'Visibility' : x[1]) + '</b><small>' + esc(k === 'check' ? (st ? st[1] + (st[0] === 'bad' ? '. Tap to see why' : st[0] ? ' on Find a Pro' : ' from homeowners') : 'Show or hide your page') : s[k][2]) + '</small></span><span class="ms pl-go">chevron_right</span></button>';
       }).join('') + '</div>'
+      + (lic() ? '<div class="pl-card pl-grow"><h3>Bring homeowners to your page</h3><p>Every visitor you send sees your license, insurance and permits checked.</p><div class="pl-top-a">'
+        + '<a class="bpx-btn" href="/contractors-badge.html?lic=' + encodeURIComponent(lic()) + '" target="_blank" rel="noopener">Get a badge for your website</a>'
+        + (L && L.id && L.listed ? '<button type="button" class="bpx-btn ghost" data-pl="sharepage" data-u="/?id=' + encodeURIComponent(L.id) + '">Share my page</button>' : '') + '</div></div>' : '')
       + (window.bpListPreview ? bpListPreview.stats() : '') + '<button type="button" class="pl-x pl-again" data-pl="again">Go through all the steps again</button>');
   }
   function chips() {
@@ -194,6 +197,11 @@
     exit: function () { if (okStep() && save()) show('hub'); },
     finish: function () { window.BPPROSET = S.set = true; if (!save()) return; show('hub'); if (window.bpToast) bpToast('Your profile is saved'); },
     again: function () { show('step', 0); },
+    sharepage: function (b) {
+      var u = location.origin + b.getAttribute('data-u') + '&utm_source=proshare', say = function (m) { if (window.bpToast) bpToast(m); };
+      if (navigator.share) { navigator.share({ title: 'My page on BuilderPro', url: u }).catch(function () {}); return; }
+      try { navigator.clipboard.writeText(u).then(function () { say('Link copied'); }, function () { say(u); }); } catch (e) { say(u); }
+    },
     step: function (b) { if (S.view === 'step' && !(okStep() && save())) return; show('step', +b.getAttribute('data-i'), { one: S.view === 'hub' || (S.one && !!b.closest('#pl-bar')) }); },
     eye: function () { eye(); },
     svc: function () { var e = $('pl-svcin'); if (e.value.trim()) { addSvc(e.value); e.value = ''; } e.focus(); },

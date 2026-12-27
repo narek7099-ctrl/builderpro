@@ -4375,6 +4375,7 @@ function drawReport(p, id, rvd, crumb) {
   var rt = rvd && rvd.n ? { rating: +rvd.avg, count: rvd.n } : (p.rating ? { rating: p.rating, count: p.count } : null);
   var meta1 = (rt ? '<span class="st"><span class="ms">star</span>' + (+rt.rating).toFixed(1) + ' <span style="color:var(--mut);font-weight:500">(' + rt.count + ' review' + (rt.count === 1 ? '' : 's') + ')</span></span><span class="d">·</span>' : '')
     + '<span>' + esc(p.trade || '') + '</span>' + (city ? '<span class="d">·</span><span>' + esc(city) + '</span>' : '') + '<span class="d">·</span><span>License #' + esc(p.lic) + '</span>' + (p.dba ? '<span class="d">·</span><span>dba ' + esc(p.dba) + '</span>' : '');
+  purlGet(p.lic);
   var acts = '<button type="button" class="act pri" onclick="BPM.share()"><span class="ms">ios_share</span>Share this report</button>'
     + (tel ? '<a class="act" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(id) + '"><span class="ms">call</span>Call</a>' : '')
     + '<button type="button" class="act' + (on ? ' on' : '') + '" onclick="BPM.save(\'' + sid + '\')" aria-pressed="' + on + '"><span class="ms">favorite</span>' + (on ? 'Saved' : 'Save') + '</button>'
@@ -6590,9 +6591,17 @@ BPM.printRep = function () {
   window.addEventListener('afterprint', back);
   setTimeout(function () { try { window.print(); } catch (e) { back(); } }, 60);
 };
+/* a report is shared as the contractor's own page when they have one: its link preview carries their name (2026-12-27) */
+var PURL = {};
+function purlGet(lic) {
+  lic = String(lic || ''); if (!/^\d{3,8}$/.test(lic) || lic in PURL) return; PURL[lic] = '';
+  fetch('/data/pro-url/' + ('0' + lic).slice(-2) + '.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (m) { if (m[lic]) PURL[lic] = '/ca/pro/' + m[lic] + '/'; }).catch(function () {});
+}
 BPM.share = function () {
-  var u = location.href, t = document.title; T('share', { pro: S.id });
-  if (navigator.share) { navigator.share({ title: t, url: u }).catch(function () {}); return; }
+  var u = location.href, t = document.title, lic = /^ca:(\d+)$/.test(S.id || '') ? RegExp.$1 : '', txt = '';
+  if (lic && S.rep && PURL[lic]) { u = location.origin + PURL[lic]; txt = 'The license, insurance and permit record for ' + t.split(' · ')[0].replace(/^Report:\s*/i, ''); }
+  u += (u.indexOf('?') < 0 ? '?' : '&') + 'utm_source=share'; T('share', { pro: S.id });
+  if (navigator.share) { navigator.share(txt ? { title: t, text: txt, url: u } : { title: t, url: u }).catch(function () {}); return; }
   try { navigator.clipboard.writeText(u).then(function () { toast('Link copied'); }); } catch (e) { toast('Copy the address from the bar above'); }
 };
 
