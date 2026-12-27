@@ -105,3 +105,8 @@ alter table public.pro_permits set (autovacuum_vacuum_scale_factor = 0.05);
 select cron.alter_job(jobid, schedule := '41 */3 * * *',
   command := rtrim(command, E'; \n') || E';\ninsert into public.data_checks (src, checked_at) values (''sdc'', now()), (''marin'', now()) on conflict (src) do update set checked_at = excluded.checked_at;')
 from cron.job where jobname = 'pro-facts-weekly' and command not like '%data_checks%';
+
+-- look the sent rows up by license number; the planner otherwise read both whole tables for every batch
+alter function public.ca_refresh_rows(jsonb, date, boolean) set enable_hashjoin = off;
+alter function public.ca_refresh_rows(jsonb, date, boolean) set enable_mergejoin = off;
+alter function public.ca_refresh_rows(jsonb, date, boolean) set enable_seqscan = off;
