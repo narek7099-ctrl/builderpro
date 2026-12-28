@@ -7174,7 +7174,7 @@ function bpJobFromDeal(o){
   var jobs=bpJobsGet();
   if(o.dealId && jobs.some(function(j){return j.dealId===o.dealId;})) return;
   jobs.unshift({id:'j'+Date.now()+Math.floor(Math.random()*1000),name:o.name||'Job',phone:o.phone||'',title:o.title||'Job',estimate:+o.estimate||0,collected:null,status:'active',expenses:[],dealId:o.dealId||null,contactId:o.contactId||null,wonAt:Date.now(),doneAt:null});
-  bpJobsSet(jobs);
+  bpJobsSet(jobs); if(window.bpCustEnsure) bpCustEnsure(jobs[0].id);
 }
 (function(){
   var mw=window.bpMarkWon, mwl=window.bpMarkWonLive;
@@ -7903,7 +7903,8 @@ window.bpAddJobSave=function(){
   var njc=q('bpx-nj-crew'); if(njc&&njc.value) jobs[0].crew=njc.value;
   var ppl=[].slice.call(document.querySelectorAll('#bpx-nj-people input:checked')).map(function(x){ var e=bpEmpById(x.value); return e?bpJobAssigneeEntry(e):null; }).filter(Boolean);
   if(ppl.length) jobs[0].assignees=ppl;
-  bpJobsSet(jobs); bpCloseModal(); bpActiveJobs();
+  var nid=jobs[0].id; bpJobsSet(jobs); bpCloseModal(); bpActiveJobs();
+  if(window.bpCustEnsure) bpCustEnsure(nid).then(function(L){ if(L&&window.bpToast) bpToast('Job added. The homeowner link is ready inside it.'); });
 };
 /* project details: schedule, notes, photos (synced to the cloud with the project) */
 /* project work days for the Jobs calendar: {dayOfMonth:[{id,label}]} for a given month */
@@ -8001,7 +8002,7 @@ window.bpProjOpen=function(id){
         +'Those hours become the labor line on this job\u2019s budget \u2014 at what they really cost you, not at their wage.</div>'
       +'<div id="bpx-pj-people"></div>')
     +pane('materials',
-      '<label style="margin-top:0">Materials</label><div class="bpx-mut" style="font-size:12px;margin-bottom:8px">The material list for this job: what it needs, how many, and from whom. Anything added after it is sent can become a change order.</div>'
+      '<label style="margin-top:0">Materials</label><div class="bpx-mut" style="font-size:12px;margin-bottom:8px">The material list for this job: what it needs, how many, and from whom. Anything added after it’s ordered can become a change order.</div>'
       +'<div id="bpx-pj-mat"><div class="bpx-empty2">Loading\u2026</div></div>')
     +pane('schedule',
       '<label style="margin-top:0">Phases and progress</label>'
@@ -8282,7 +8283,7 @@ window.bpProjCrewPick=function(crewId){
   bpProjCrewRender();
   var c=crewId&&pjCrew(crewId), old=was&&pjCrew(was);
   if(window.bpToast) bpToast(c?c.name+' is on '+(j0.name||'this job')+'.':(old?old.name:'The crew')+' is off '+(j0.name||'this job')+'.');
-  if(window.bpCeoReco&&window.BP_CEO&&document.getElementById('pjs-reco')&&!document.getElementById('pjs-reco').hidden) bpCeoReco(bpJobsGet().filter(function(x){return x.id===id;})[0]);
+  if(window.bpCeoReco&&window.BP_CEO&&document.getElementById('pjs-reco')) bpCeoReco(bpJobsGet().filter(function(x){return x.id===id;})[0]);
 };
 function bpProjCrewRender(){
   var el=document.getElementById('bpx-pj-people'); if(!el)return;
@@ -8359,6 +8360,7 @@ window.bpProjCrewSet=function(empId,on){
   var sel=q('bpx-pj-crew'); if(sel&&sel.value) j.crew=sel.value;
   bpJobsSet(jobs);
   bpProjCrewRender();
+  if(window.bpCeoReco&&window.BP_CEO&&document.getElementById('pjs-reco')) bpCeoReco(j);
 };
 
 /* ===== Project budgets ====================================================
@@ -15764,11 +15766,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=beb5390c0f" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=e7878cc93a" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261225c"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
-<script src="portal/crew.js?v=20261226b"></script>
+<script src="portal/crew.js?v=20261228b"></script>
 <script src="portal/charts.js?v=20261224k"></script>
 <script src="portal/progress.js?v=20261110a"></script>
 <script src="portal/supply.js?v=20261224k"></script>
@@ -15780,7 +15782,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/autopause.js?v=20261225j"></script>
 <script src="portal/supply-kits.js?v=20260919cq"></script>
 <script src="portal/supply-dir.js?v=20261024q36"></script>
-<script src="portal/matlists.js?v=20261224k"></script>
+<script src="portal/matlists.js?v=20261228b"></script>
 <script src="portal/moneyok.js?v=20261224k"></script>
 <script src="portal/quote.js?v=20261225j"></script>
 <script src="portal/prices.js?v=20261224k"></script>
@@ -15789,22 +15791,22 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/pfiles.js?v=20261116a"></script>
 <script src="portal/permits.js?v=20261225c"></script>
 <script src="portal/permit-kit.js?v=20261208c1"></script>
-<script src="portal/projsheet.js?v=20261225h"></script>
+<script src="portal/projsheet.js?v=20261228b"></script>
 <script src="portal/contact.js?v=20261124zc1"></script>
 <script src="portal/gcal.js?v=20261225j"></script>
 <script src="portal/inspect.js?v=20261208c1"></script>
-<script src="portal/custportal.js?v=20261227a"></script>
+<script src="portal/custportal.js?v=20261228b"></script>
 <script src="portal/moneylog.js?v=20261226b"></script>
 <script src="portal/payplan.js?v=20261226b"></script>
 <script src="portal/bpedit.js?v=20261224k"></script>
-<script src="portal/crewapp.js?v=20261225m"></script>
+<script src="portal/crewapp.js?v=20261228b"></script>
 <script src="portal/live.js?v=20261225i"></script>
 <script src="portal/teamchat.js?v=20261224k"></script>
 <script src="portal/subapp.js?v=20261206p1"></script>
 <script src="portal/subs.js?v=20261226b"></script>
 <script src="portal/aiteam.js?v=20261225n"></script>
 <script src="portal/aiboard.js?v=20261224k"></script>
-<script src="portal/aiceo.js?v=20261224k"></script>
+<script src="portal/aiceo.js?v=20261228b"></script>
 <script src="portal/storm.js?v=20261224k"></script>
 <script src="portal/aiceo-map.js?v=20261224k"></script>
 <script src="portal/mapstyle.js?v=20261224k"></script>

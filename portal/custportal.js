@@ -107,6 +107,25 @@
     }).catch(function () { return 0; }).then(function (n) { applying = false; return n; });
   };
 
+  /* the job's link, made on the spot (owner, 2026-12-28: "created instantly when the job is set-up"). The
+     server makes the same row when the job reaches it, so whichever comes second finds it there. */
+  window.bpCustEnsure = function (jobId) {
+    var get = function () { return DB.sel('customer_portal_links', { job_id: jobId }).then(function (r) { return r[0] || null; }); };
+    if (isCrew() || !jobId) return Promise.resolve(null);
+    return get().then(function (L) { return L || DB.ins('customer_portal_links', { job_id: jobId }).catch(get); }).catch(function () { return null; });
+  };
+  /* finished jobs from before keep the Create button: a new link tells a homeowner with an account about it */
+  function wantsLink(j) { return j.status !== 'done' && !(live() && j.sample); }
+  /* the same link on the job's first tab, under the customer */
+  function ovLink() {
+    var h = document.querySelector('.pjs-cust-link'), j = jobById(C.job); if (!h || !j || window._bpProjId !== C.job) return;
+    if (!C.link || !C.link.enabled) { h.innerHTML = ''; return; }
+    var ph = (j.phone || '').replace(/[^\d+]/g, ''), f = String(j.name || '').trim().split(/\s+/)[0] || '';
+    h.innerHTML = '<div><b>Homeowner link</b><span>' + esc(f || 'The homeowner') + ' can see photos, dates and payments here. No password.</span></div><div class="cp-ov-a"><button type="button" class="bpx-rowbtn" onclick="bpCustCopy(this)">Copy</button>'
+      + (ph ? '<a class="bpx-rowbtn" href="sms:' + escA(ph) + '?&body=' + escA(encodeURIComponent('Hi ' + f + ', here’s your project page with photos, schedule, payments and messages: ' + linkUrl())) + '">Text it</a>' : '')
+      + '<a class="bpx-rowbtn" href="' + escA(linkUrl()) + '" target="_blank" rel="noopener">Open</a></div>';
+  }
+
   /* ------------------------------------------------------------ the tab --- */
   window.bpCustTabOpen = function (j) {
     if (isCrew() || !j) return;
@@ -120,6 +139,7 @@
     ]).then(function (r) {
       if (C.job !== j.id) return;
       C.link = r[0][0] || null;
+      if (!C.link && wantsLink(j)) bpCustEnsure(j.id).then(function (L) { if (L && C.job === j.id && !C.link) { C.link = L; draw(); } });
       C.msgs = r[1].slice().sort(function (a, b) { return Date.parse(a.created_at) - Date.parse(b.created_at); });
       C.cos = r[2].slice().sort(function (a, b) { return Date.parse(b.created_at) - Date.parse(a.created_at); });
       draw();
@@ -143,6 +163,7 @@
   function linkUrl() { return C.link ? BASE + '#home=' + C.link.token : ''; }
 
   function draw() {
+    ovLink();
     var h = $('bpx-pj-cust'), j = jobById(C.job); if (!h || !j) return;
     var L = C.link, url = linkUrl(), ph = (j.phone || '').replace(/[^\d+]/g, ''), first = String(j.name || '').trim().split(/\s+/)[0] || '';
     var msg = 'Hi ' + first + ', here’s your project page with photos, schedule, payments and messages: ' + url;

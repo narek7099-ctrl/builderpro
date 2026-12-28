@@ -894,7 +894,7 @@
   function matMsg(id, t, cls) { var m = $(id); if (m) { m.className = 'ca-msg ' + (cls || ''); m.textContent = t || ''; } }
   function matPane(j) {
     var it = j.materials || [], locked = !!j.materialsLocked, rc = j.crewReceipts || [];
-    var stTxt = { draft: 'Draft', sent: 'Ordered', received: 'Received' }[j.materialsStatus] || j.materialsStatus;
+    var stTxt = { draft: 'Not ordered yet', sent: 'Ordered', received: 'Delivered' }[j.materialsStatus] || j.materialsStatus;
     var chip = function (x) {
       var who = x.byCrew ? (x.mine ? '<span class="cm-by me">You asked</span>' : '<span class="cm-by">Requested by ' + esc(first(x.addedBy)) + '</span>') : '';
       var st = !x.byCrew ? '' : x.status === 'requested' ? '<span class="cm-st wait">Waiting on office</span>' : x.status === 'approved' ? '<span class="cm-st ok">Approved</span>' : x.status === 'ordered' ? '<span class="cm-st ok">Ordered</span>' : '';

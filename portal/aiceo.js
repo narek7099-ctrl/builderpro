@@ -111,6 +111,14 @@
       '.rc-crew .pjc-av i:first-child{margin-left:0}',
       '.rc-crew small{font-size:11.5px;color:var(--mu,#6b7a90);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1 1 0}',
       '.rc-cdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}',
+      '.rp{border:1px solid var(--line,#E2E8F0);border-radius:16px;padding:18px;margin-top:8px;background:var(--card,#fff)}',
+      '.rp-p{display:flex;align-items:center;gap:11px;min-width:0}.rp-p>span:last-child{min-width:0}.rp-p b{display:block;font-size:14.5px;font-weight:600}.rp-p small{display:block;font-size:13px;color:var(--mu,#6b7a90);overflow-wrap:anywhere}',
+      '.rp-p.big .rc-av{width:46px;height:46px;font-size:15px}.rp-p.big .rc-av .ms{font-size:22px}.rp-p.big b{font-size:18px;letter-spacing:-.01em}',
+      '.rp-p .rc-av{flex:none}.rp-on{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:8px}',
+      '.rp-why{margin:14px 0 0;font-size:14.5px;line-height:1.5}.rp-note{margin:4px 0 0;font-size:13px;line-height:1.5;color:var(--mu,#6b7a90)}',
+      '#bpx .rp-go{width:auto;margin:16px 0 0;padding:12px 22px}@media (max-width:560px){#bpx .rp-go{width:100%}}',
+      '.rp-more{display:inline-flex;align-items:center;gap:4px;margin-top:12px;padding:8px 0;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--blue,#0A7454);cursor:pointer}.rp-more .ms{font-size:20px;transition:transform .2s}.rp-more[aria-expanded=true] .ms{transform:rotate(180deg)}',
+      '.rp-more:focus-visible{outline:2px solid var(--blue,#0A7454);outline-offset:3px;border-radius:6px}',
       '.rc-foot{font-size:12px;color:var(--mu,#6b7a90);margin-top:8px;line-height:1.5}',
       '.ceo-file{display:flex;align-items:center;gap:12px;width:100%;max-width:420px;margin-top:10px;text-align:left;background:#fff;border:1px solid var(--line,#E2E8F0);border-radius:14px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer}',
       '.ceo-file:hover{border-color:var(--blue,#0A7454)}.ceo-fic{width:40px;height:40px;border-radius:10px;background:#E2F5F0;color:#0A7454;display:grid;place-items:center;flex:none}',
@@ -337,86 +345,107 @@
     bpJobsSet(all);
   }
   C.difBar = difBar; C.setDifficulty = setDifficulty;
-  function recoRow(c, j) {
-    var fl = c.flags || [], tags = [];
-    if (c.rating != null) tags.push('<span class="rc-tag">' + (+c.rating).toFixed(1) + '★ · ' + c.reviews + '</span>');
-    if (c.years) tags.push('<span class="rc-tag">' + c.years + ' yrs</span>');
-    if (fl.indexOf('busy') >= 0) tags.push('<span class="rc-tag bad">Busy those days</span>'); else if (j && j.dates && j.dates.length) tags.push('<span class="rc-tag ok">Free</span>');
-    if (fl.indexOf('coi_expired') >= 0) tags.push('<span class="rc-tag bad">Insurance expired</span>');
-    if (fl.indexOf('coi_missing') >= 0) tags.push('<span class="rc-tag bad">No insurance on file</span>');
-    if (fl.indexOf('coi_expiring') >= 0) tags.push('<span class="rc-tag warn">Insurance expiring</span>');
-    if (fl.indexOf('trade_mismatch') >= 0) tags.push('<span class="rc-tag warn">Other trade</span>');
-    if (fl.indexOf('under_experienced') >= 0) tags.push('<span class="rc-tag warn">Needs ' + (+c.need_years || 0) + '+ yrs</span>');
-    if (fl.indexOf('overqualified') >= 0) tags.push('<span class="rc-tag">Senior hand</span>');
-    if (c.miles != null) tags.push('<span class="rc-tag' + (+c.miles <= 5 ? ' ok' : '') + '">' + (+c.miles <= 1 ? 'Next door' : c.miles + ' mi away') + '</span>');
-    var bd = c.breakdown || {}, bar = function (l, v) { return '<div>' + l + '<i><u style="width:' + Math.round((+v || 0) * 100) + '%"></u></i></div>'; };
-    var on = onJob(curJob(window._bpProjId), c);
-    var crew = c.kind === 'crew';
-    var btn = on ? '<span class="done"><span class="ms" style="font-size:16px">check</span>On the job</span>'
-      : crew ? '<button type="button" class="bpx-btn" data-rc-crew="' + esc(c.id) + '"><span class="ms" style="font-size:16px;vertical-align:-3px;margin-right:4px">groups</span>Assign crew</button>'
-      : c.kind === 'sub' ? '<button type="button" class="bpx-btn ghost" data-rc-sub="' + esc(c.id) + '">Assign sub</button>'
-        : '<button type="button" class="bpx-btn" data-rc-emp="' + esc(c.id) + '">Assign</button>';
-    return '<div class="rc-row' + (c.kind === 'sub' ? ' sub' : crew ? ' crew' : '') + '" data-rc="' + esc(c.id) + '">' + (crew ? crewAv(c) : '<span class="rc-av" aria-hidden="true">' + esc(initials(c.name)) + '</span>')
-      + '<div class="rc-n"><b>' + (crew ? '<i class="rc-cdot" style="background:' + esc(c.color || '#0A7454') + '"></i>' : '') + esc(c.name) + '</b> <span class="t">' + esc(crew ? crewTrade(c) : (c.trade || '')) + (c.kind === 'sub' ? ' · Sub' : '') + '</span>'
-      + (crew ? crewMembers(c) : '') + '<div class="rc-tags">' + tags.join('') + '</div></div>'
-      + '<div class="rc-btn">' + btn + '</div>'
-      + '<div class="rc-sc" title="Match score"><span class="rc-bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + (+c.score || 0) + '" aria-label="Match score"><i style="width:' + Math.max(3, Math.min(100, +c.score || 0)) + '%"></i></span><b>' + (+c.score || 0) + '</b></div>'
-      + '<div class="rc-bd">' + bar('Trade', bd.trade) + (bd.expertise != null ? bar('Skills', bd.expertise) : '') + bar('Experience', bd.experience) + bar('Rating', bd.rating) + bar('Availability', bd.availability) + (bd.distance != null && j && j.located ? bar('Distance', bd.distance) : '') + '</div>'
-      + '<div class="rc-why">' + esc(c.explain || (c.reasons || []).join('; ')) + '</div></div>';
+  /* the Crew tab (owner, 2026-12-28: "make it look simple and offer what crew we think is best, if they
+     don't want it let them choose"): who is on the job, or one pick with a plain reason. The app's own
+     crew and people lists sit below, closed until "Choose someone else". */
+  function whyPick(c, j) {
+    var fl = c.flags || [], has = function (f) { return fl.indexOf(f) >= 0; }, y = [], n = '';
+    if (!has('trade_mismatch') && j.trade && j.trade !== 'general') y.push('right trade');
+    if (j.dates && j.dates.length && !has('busy')) y.push('free those days');
+    if (c.rating != null && +c.reviews) y.push((+c.rating).toFixed(1) + '★ from ' + c.reviews + (+c.reviews === 1 ? ' review' : ' reviews'));
+    if (+c.years) y.push(c.years + (+c.years === 1 ? ' year' : ' years') + ' of experience');
+    if (c.miles != null && +c.miles <= 15) y.push(+c.miles <= 1 ? 'next door' : c.miles + ' miles away');
+    if (!y.length) y.push('closest match on your team');
+    if (has('coi_expired')) n = 'Their insurance has expired.';
+    else if (has('coi_missing')) n = 'No insurance on file for them.';
+    else if (has('busy')) n = 'They already have work on some of those days.';
+    else if (has('trade_mismatch')) n = 'This isn’t their usual trade.';
+    else if (has('under_experienced')) n = 'This looks like a harder job. ' + (+c.years ? 'Someone with ' + (+c.need_years || 4) + '+ years would be ideal.' : 'We don’t have their years of experience on file.');
+    y = y.slice(0, 3).join(', ');
+    return '<p class="rp-why">' + esc(y.charAt(0).toUpperCase() + y.slice(1)) + '.</p>' + (n ? '<p class="rp-note">' + esc(n) + '</p>' : '');
   }
+  function recoPane() { var h = $('pjs-reco'); return h && h.parentNode; }
+  /* close or open the lists under the pick; the choice holds while this job is open */
+  function recoShut(shut) { 
+    var p = recoPane(); if (!p) return;
+    /* set on the elements themselves: the phone layout's own display rules would win over a class */
+    Array.prototype.forEach.call(p.children, function (x) { if (x.id === 'pjs-reco') return; if (shut) x.style.setProperty('display', 'none', 'important'); else x.style.removeProperty('display'); });
+  }
+  function moreBtn(jid, t) {
+    var o = C.openPick === jid;
+    return '<button type="button" class="rp-more" data-rp-more aria-expanded="' + o + '" data-t="' + esc(t) + '"><span>' + (o ? 'Close the list' : esc(t)) + '</span><span class="ms" aria-hidden="true">expand_more</span></button>';
+  }
+  function wireMore(host, jid) {
+    recoShut(C.openPick !== jid);
+    var b = host.querySelector('[data-rp-more]'); if (!b) return;
+    b.onclick = function () {
+      var o = C.openPick !== jid; C.openPick = o ? jid : null; recoShut(!o);
+      b.setAttribute('aria-expanded', String(o)); b.firstChild.textContent = o ? 'Close the list' : b.getAttribute('data-t');
+    };
+  }
+  /* who is on it now, from the job itself */
+  function onNow(j) {
+    var out = [], cr = typeof j.crew === 'string' && window.pjCrew ? pjCrew(j.crew) : null;
+    if (cr) { var n = (window.bpCrewPeople ? bpCrewPeople(cr) : (cr.members || [])).length; out.push({ crew: 1, color: cr.color, name: cr.name, sub: n + (n === 1 ? ' person' : ' people') }); }
+    (window.bpJobAssignees ? bpJobAssignees(j) : (j.assignees || [])).forEach(function (a) {
+      var e = window.bpEmpById ? bpEmpById(a.employeeId) : null, nm = (e && e.name) || a.name; if (nm) out.push({ name: nm, sub: (e && e.trade) || '' });
+    });
+    return out;
+  }
+  function drawOn(host, j, list) {
+    var t = window.bpProjHours ? bpProjHours(j.id) : null, h = t ? (+t.hours || 0) + (+t.ot || 0) : 0;
+    host.innerHTML = '<div class="pjs-h">On this job</div><div class="rp-on">' + list.map(function (x) {
+        return '<div class="rp-p">' + (x.crew ? crewAv(x) : '<span class="rc-av" aria-hidden="true">' + esc(initials(x.name)) + '</span>') + '<span><b>' + esc(x.name) + '</b>' + (x.sub ? '<small>' + esc(x.sub) + '</small>' : '') + '</span></div>';
+      }).join('') + '</div>' + (h ? '<p class="rp-note">' + h + (h === 1 ? ' hour' : ' hours') + ' logged so far.</p>' : '') + moreBtn(j.id, 'Add or change people');
+    wireMore(host, j.id);
+  }
+  /* no pick to show: the lists stay open, also while people are being ticked */
+  function plain(host, jid) { host.hidden = true; C.openPick = jid; recoShut(false); }
   function recoDraw(host, d) {
-    var j = d.job || {};
-    host.innerHTML = '<div class="pjs-h" style="display:flex;align-items:center;gap:8px">Recommended ' + srcBadge(d.source) + '<button type="button" class="bpx-linkbtn" data-rc-refresh style="margin-left:auto">Refresh</button></div>'
-      + difBar(j)
-      + '<div class="bpx-mut" style="font-size:12.5px;line-height:1.5">Ranked by trade, skills, experience, ratings, who is free and who is close by. ' + (j.difficulty && j.difficulty.level >= 4 ? 'Harder jobs weigh experience the most.' : j.difficulty && j.difficulty.level <= 2 ? 'On easy jobs, who is free and nearby counts most.' : '') + ' Nobody is put on the job until you tap Assign.</div>'
-      + (d.candidates && d.candidates.length ? '<div class="rc-list">' + d.candidates.map(function (c) { return recoRow(c, j); }).join('') + '</div>'
-        : '<div class="bpx-mut" style="font-size:13px;margin-top:8px">Add people under Employees or Subcontractors and they will be ranked here.</div>')
-      + ((d.flagged || []).length ? '<div class="rc-foot"><span class="ms" style="font-size:15px;vertical-align:-3px;color:#07503A">shield</span> Ranked lower: ' + d.flagged.map(function (f) { return esc(f.name) + ' (' + ((f.flags || []).indexOf('coi_missing') >= 0 ? 'no insurance on file' : 'insurance expired') + ')'; }).join(', ') + '.</div>' : '')
-      + ((d.on_job || []).length ? '<div class="rc-foot">Already on it: ' + d.on_job.map(function (x) { return esc(x.name); }).join(', ') + '.</div>' : '');
-    var ds = host.querySelector('[data-rc-dif]');
-    if (ds) ds.onchange = function () { setDifficulty(j.id || window._bpProjId, ds.value); delete C.route[j.id || window._bpProjId]; window.bpCeoReco(curJob(window._bpProjId)); };
-    host.querySelector('[data-rc-refresh]').onclick = function () { delete C.route[j.id || window._bpProjId]; window.bpCeoReco(curJob(window._bpProjId)); };
-    host.querySelectorAll('[data-rc-emp]').forEach(function (b) {
-      b.onclick = function () {
-        var id = b.getAttribute('data-rc-emp'); if (!window.bpProjCrewSet) return;
-        bpProjCrewSet(id, true);   /* the Crew tab's own checkbox path: j.assignees, saved with bpJobsSet */
-        var c = (d.candidates || []).filter(function (x) { return x.id === id; })[0];
-        if (window.bpToast) bpToast((c ? c.name : 'They') + ' is on this job.');
-        recoDraw(host, d);
-      };
-    });
-    host.querySelectorAll('[data-rc-crew]').forEach(function (b) {
-      b.onclick = function () {
-        var id = b.getAttribute('data-rc-crew'), jid = window._bpProjId;
-        var c = (d.candidates || []).filter(function (x) { return x.kind === 'crew' && x.id === id; })[0];
-        if (!assignCrew(jid, id)) { if (window.bpToast) bpToast('Could not assign the crew. Try from the Crew tab.'); return; }
-        if (window.bpToast) bpToast((c ? c.name : 'The crew') + ' is on this job.');
-        recoDraw(host, d);   /* the cached ranking is dropped; this list stays until Refresh */
-      };
-    });
-    host.querySelectorAll('[data-rc-sub]').forEach(function (b) {
-      b.onclick = function () {
-        var id = b.getAttribute('data-rc-sub');
+    var j = d.job || {}, jid = window._bpProjId, c = (d.candidates || [])[0];
+    if (!c) return plain(host, jid);
+    var crew = c.kind === 'crew', isSub = c.kind === 'sub', m = c.members || [];
+    host.innerHTML = '<div class="pjs-h">' + (crew ? 'Best crew for this job' : 'Best person for this job') + '</div>'
+      + '<div class="rp"><div class="rp-p big">' + (crew ? crewAv(c) : '<span class="rc-av" aria-hidden="true">' + esc(initials(c.name)) + '</span>')
+      + '<span><b>' + esc(c.name) + '</b><small>' + esc(crew ? m.map(function (x) { return x.name; }).join(', ') : (c.trade || 'Employee') + (isSub ? ' · Subcontractor' : '')) + '</small></span></div>'
+      + whyPick(c, j)
+      + '<button type="button" class="bpx-btn rp-go" data-rp-go>Assign ' + esc(crew ? c.name : String(c.name).split(' ')[0]) + '</button></div>'
+      + moreBtn(jid, 'Choose someone else');
+    wireMore(host, jid);
+    host.querySelector('[data-rp-go]').onclick = function () {
+      if (isSub) {
         if (window.bpProjTab) bpProjTab('subs');
         /* the Subs tab's own form, with this sub picked: price, scope and dates, then Assign */
         var S = window.BP_SUBS;
         Promise.all([S && S.load ? S.load() : null, window.bpSubsRefresh ? bpSubsRefresh() : null]).then(function () {
           if (window.bpSubsTab) bpSubsTab(curJob(window._bpProjId));
-          if (window.bpSubAssign) bpSubAssign(id);
+          if (window.bpSubAssign) bpSubAssign(c.id);
         });
-      };
-    });
+        return;
+      }
+      if (crew) { if (!assignCrew(jid, c.id)) { if (window.bpToast) bpToast('Could not assign the crew. Choose it from the list.'); C.openPick = jid; recoDraw(host, d); return; } }
+      else { if (!window.bpProjCrewSet) return; bpProjCrewSet(c.id, true); }   /* the Crew tab's own path: j.assignees, saved with bpJobsSet */
+      if (window.bpToast) bpToast(c.name + ' is on this job.');
+      window.bpCeoReco(curJob(jid));
+    };
   }
   window.bpCeoReco = async function (j) {
     css();
-    var host = $('pjs-reco'); if (!host || !j || !allowed() || !window.BP_LIVE) { if (host) host.hidden = true; return; }
-    host.hidden = false;
-    if (C.route[j.id]) return recoDraw(host, C.route[j.id]);
-    host.innerHTML = '<div class="pjs-h">Recommended</div><div class="bpx-mut ceo-wait" style="font-size:13px">Ranking your crew and subs for this job…</div>';
+    var host = $('pjs-reco'); if (!host || !j) return;
+    if (!allowed()) return plain(host, j.id);
+    j = curJob(j.id) || j;
+    var on = onNow(j); host.hidden = false;
+    if (on.length) return drawOn(host, j, on);
+    if (!window.BP_LIVE) return plain(host, j.id);
+    var hit = C.route[j.id];
+    if (hit && Date.now() - (hit._at || 0) < 120000) return recoDraw(host, hit);
+    host.innerHTML = '<div class="pjs-h">Best crew for this job</div><div class="bpx-mut ceo-wait" style="font-size:13px">Finding the best fit…</div>' + moreBtn(j.id, 'Choose someone else');
+    wireMore(host, j.id);
     var d = await api({ op: 'route', job: j.id });
     if (!document.contains(host) || window._bpProjId !== j.id) return;
-    if (!d.ok) { host.innerHTML = '<div class="pjs-h">Recommended</div><div class="bpx-mut" style="font-size:13px">' + esc(d.error || 'No recommendation right now.') + '</div>'; return; }
-    C.route[j.id] = d; recoDraw(host, d);
+    if (onNow(curJob(j.id) || j).length) return drawOn(host, curJob(j.id), onNow(curJob(j.id)));
+    if (!d.ok) return plain(host, j.id);
+    d._at = Date.now(); C.route[j.id] = d; recoDraw(host, d);
   };
 
   /* One-tap Assign for a job that is not open in the project sheet (the map's

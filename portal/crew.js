@@ -590,6 +590,8 @@
         /* the project budget's labor line has just moved */
         if (document.getElementById('bpx-pj-budget') && window.bpProjBudgetRender) bpProjBudgetRender();
         if (document.getElementById('bpx-pj-people') && window.bpProjCrewRender) bpProjCrewRender();
+        /* names have just loaded: say who is on the open job */
+        var rcp = document.getElementById('pjs-reco'); if (rcp && rcp.parentNode && !rcp.parentNode.hidden && window.bpCeoReco && window.bpJobsGet) bpCeoReco(bpJobsGet().filter(function (x) { return x.id === window._bpProjId; })[0]);
       });
     }, function (er) {
       if (btn) { btn.disabled = false; btn.textContent = 'Log it'; }

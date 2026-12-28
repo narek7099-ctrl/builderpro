@@ -212,6 +212,7 @@
       + field('bpx-pj-name', 'Name')
       + '<div class="pjs-f2">' + field('bpx-pj-phone', 'Phone') + field('bpx-pj-email', 'Email') + '</div>'
       + field('bpx-pj-addr', 'Job site address')
+      + (isCrew() ? '' : '<div class="pjs-cust-link"></div>')
       + '<div class="pjs-cust-ap"></div>';
     var jobs = document.createElement('section'); jobs.className = 'pjs-sec pjs-form';
     jobs.innerHTML = '<div class="pjs-fh"><b>Job</b></div>'
@@ -432,7 +433,7 @@
        owner and office only, fetched when the tab is first opened */
     var crewPane = body.querySelector('[data-pj-pane="crew"]');
     if (!isCrew() && window.bpCeoReco && crewPane) {
-      var rc = document.createElement('section'); rc.className = 'pjs-sec'; rc.id = 'pjs-reco'; rc.hidden = true;
+      var rc = document.createElement('section'); rc.className = 'pjs-sec'; rc.id = 'pjs-reco'; rc.hidden = true; if (window.BP_CEO) BP_CEO.openPick = null;
       crewPane.insertBefore(rc, crewPane.firstChild);
       if (!crewPane.hidden) bpCeoReco(j);
     }
