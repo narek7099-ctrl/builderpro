@@ -255,6 +255,7 @@ body.rs .page{max-width:none}
 .rb .m .mi{color:var(--ink2);font-weight:550}
 .hc-m.mi{color:var(--mint-d);font-weight:600}
 .count .qt{color:var(--mut)}
+.ckg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.ckg a{display:block;height:100%;box-sizing:border-box;padding:17px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font-weight:600;font-size:15.5px;line-height:1.35;transition:border-color .2s}.ckg a:hover{border-color:var(--mint)}
 .cmpk{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 9px 0 6px;border-radius:999px;color:var(--mut);font-size:12.5px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line);transition:background .15s,color .15s}
 .cmpk .ms{font-size:16px}
 .cmpk:hover{background:var(--soft);color:var(--ink)}
@@ -3593,6 +3594,7 @@ function checkFoot() {
     + '<section class="hsec how"><h2>How it works</h2><ol class="steps">' + steps.map(function (x, i) { return '<li><span class="sn">0' + (i + 1) + '</span><span class="ms" aria-hidden="true">' + x[0] + '</span><h3>' + x[1] + '</h3><p>' + x[2] + '</p></li>'; }).join('') + '</ol></section>'
     + '<section class="hsec"><h2>Not another lead site</h2><div class="vs" role="table" aria-label="BuilderPro compared with lead-selling sites"><div class="vs-r vs-h" role="row"><span role="columnheader"></span><span role="columnheader" class="us">BuilderPro</span><span role="columnheader">Lead-selling sites</span></div>'
     + vs.map(function (r) { return '<div class="vs-r" role="row"><span role="rowheader">' + r[0] + '</span><span role="cell" class="us"><span class="ms">check</span>' + r[1] + '</span><span role="cell" class="them">' + r[2] + '</span></div>'; }).join('') + '</div></section>'
+    + '<section class="hsec"><h2>Before you hire</h2><ul class="ckg"><li><a href="/guides/contractor-background-check-california/">How to run a background check on a contractor</a></li><li><a href="/guides/is-my-contractor-legit-california/">Is this contractor legit? 7 things to check</a></li><li><a href="/guides/contractor-complaints-california/">How to look up complaints</a></li><li><a href="/guides/verify-contractor-insurance-california/">How to verify a contractor\'s insurance</a></li></ul></section>'
     + '<section class="hsec"><div class="duo">'
     + '<div class="feat"><div><small>For homeowners</small><h3>Your project, all in one place</h3><p>Hire a pro on BuilderPro and you get a private page for the job: the schedule, photos as the work goes, the agreement and payments.</p><div class="acts">' + (S.session ? '<a class="btn line sm" href="/?view=projects">My projects</a>' : '<button type="button" class="btn line sm" onclick="BPM.quoteReq()">Get quotes</button>') + '</div></div></div>'
     + '<div class="feat c"><div><small>For contractors</small><h3>Homeowners are checking you</h3><p>Claim your free listing so they see your side: your details, your reviews and a way to ask you for a quote. No fee per lead.</p><div class="acts"><a class="btn mint sm" href="/contractors.html" data-t="pro_cta">See how it works</a><a class="btn line sm" href="/app.html">Contractor log in</a></div></div></div>'
@@ -3605,11 +3607,14 @@ function quoteCta(lic) {
 }
 /* the contractor check's own page (check.html): the check box, what a report shows, quotes */
 function drawCheck() {
-  document.title = 'Check a California contractor before you sign · BuilderPro';
+  document.title = 'Check a contractor: free California license check · BuilderPro';
   if (MAP.el && MAP.el.parentNode) MAP.el.parentNode.removeChild(MAP.el);
   nbLoad();
   $('main').innerHTML = '<div class="page hpg hxp">' + checkHead() + nbBox() + checkFoot() + '</div>';
   drawTray();
+  /* a name or number typed on one of the hiring guides arrives as ?q= : run it once */
+  var q0 = LC.q || LC.asked ? '' : (new URLSearchParams(location.search).get('q') || '').trim().slice(0, 80), f0 = document.querySelector('.hx .lc-f');
+  if (q0 && f0) { LC.asked = true; f0.elements.q.value = q0; BPM.lic(f0); }
 }
 BPM.ckHome = function (f) {
   var q = String(f.elements.q.value || '').trim(); if (q.length < 3) { f.elements.q.focus(); return false; }
