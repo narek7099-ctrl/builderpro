@@ -778,3 +778,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-27 map label fonts from our own site (20261227i): restore to 7807e8f
 - 2026-12-28 robots no longer counted as visitors (20261228a): restore to 1c4bb66
 - 2026-12-28 contractor check guides for search, simple crew pick, supply steps, instant homeowner link (20261228b): restore to c7095f7
+- 2026-12-28 Compare asks one question at a time; Get quotes off, Call instead (20261228c): restore to 7e39a4e
