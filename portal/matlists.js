@@ -367,9 +367,9 @@
     m.status = s;
     if (s === 'sent') {
       m.sentAt = Date.now();
-      /* what the crew asked for went out with the order; no more changes from them */
+      /* what the crew asked for went out with the order. The list stays open to them (owner, 2026-12-28):
+         anything they add now is marked "Added after ordering" */
       m.items.forEach(function (it) { if (it.status === 'requested' || it.status === 'approved') it.status = 'ordered'; });
-      m.locked = true;
     }
     if (s === 'received') m.receivedAt = Date.now();
     if (s === 'draft') { m.sentAt = null; m.locked = false; }
@@ -534,7 +534,7 @@
       qty: 'changed ' + it + ' from ' + esc(qtyTxt(e.before, '') || 'no qty') + ' to ' + esc(qtyTxt(e.after, e.unit) || 'no qty'),
       edit: 'edited the ' + esc(e.field === 'supplierName' ? 'supplier' : e.field || 'line') + ' on ' + it,
       approve: 'approved ' + it + (q ? ' (' + esc(q) + ')' : ''),
-      status: 'marked the list <b>' + esc(e.after === 'sent' ? 'sent to supplier' : e.after === 'received' ? 'received' : 'draft') + '</b>',
+      status: 'marked the list <b>' + esc(e.after === 'sent' ? 'ordered' : e.after === 'received' ? 'delivered' : 'not ordered yet') + '</b>',
       lock: 'locked the list for crew', unlock: 'unlocked the list for crew',
       receipt: 'added a receipt <b>' + amt + '</b>' + (e.item && e.item !== 'Receipt' ? ' · ' + esc(e.item) : ''),
       'receipt-remove': 'deleted a receipt <b>' + amt + '</b>' + (e.item && e.item !== 'Receipt' ? ' · ' + esc(e.item) : ''),
@@ -561,7 +561,7 @@
 
   /* ---------- the editor ---------- */
   function statusPill(s) {
-    var map = { draft: ['Draft', 'ml-st-draft'], sent: ['Sent to supplier', 'ml-st-sent'], received: ['Received', 'ml-st-recv'] };
+    var map = { draft: ['Making the list', 'ml-st-draft'], sent: ['Ordered', 'ml-st-sent'], received: ['Delivered', 'ml-st-recv'] };
     var x = map[s] || map.draft; return '<span class="ml-pill ' + x[1] + '">' + x[0] + '</span>';
   }
   function editor(t) {
@@ -579,13 +579,15 @@
     /* top bar: status + actions */
     if (m && !lite) {
       var jid = t.id;
-      var ST = [['draft', 'Draft'], ['sent', 'Sent to supplier'], ['received', 'Received']], si = Math.max(0, ['draft', 'sent', 'received'].indexOf(m.status));
+      var ST = [['draft', 'List'], ['sent', 'Ordered'], ['received', 'Delivered']], si = Math.max(0, ['draft', 'sent', 'received'].indexOf(m.status));
       h += '<div class="ml-bar2"><div class="ml-steps">' + ST.map(function (x, i) {
           return '<button class="' + (i < si ? 'done' : i === si ? 'on' : '') + '" onclick="ML.status(\'' + jid + '\',\'' + x[0] + '\')" title="' + (i === si ? 'Where this list is' : 'Mark it ' + x[1].toLowerCase()) + '"><i>' + (i < si ? '&#10003;' : i + 1) + '</i>' + x[1] + '</button>';
-        }).join('<span class="ml-stl"></span>') + (m.sentAt && si > 0 ? '<span class="ml-sent">sent ' + new Date(m.sentAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</span>' : '') + '</div>'
+        }).join('<span class="ml-stl"></span>') + (m.sentAt && si > 0 ? '<span class="ml-sent">ordered ' + new Date(m.sentAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</span>' : '') + '</div>'
         + '<div class="ml-tools"><button class="bpx-rowbtn" onclick="ML.shareToggle(\'' + jid + '\')">Send / share</button>'
-        + '<label class="ml-lock" title="Locked: the crew can see the list but can\'t add to it or take things off. Sending the order locks it."><input type="checkbox" data-ml-lock="' + esc(jid) + '"' + (m.locked ? ' checked' : '') + ' onchange="ML.lock(\'' + jid + '\',this.checked)">' + (m.locked ? 'Locked for crew' : 'Crew can add') + '</label>'
-        + '</div></div>';
+        + '</div></div>'
+        + '<div class="ml-next"><span>' + (si === 0 ? 'Add what this job needs. When you’ve placed the order with your supplier, mark it ordered.' : si === 1 ? 'Waiting on the delivery. Your crew can still ask for more.' : 'Everything arrived. Your crew can still ask for more.') + '</span>'
+        + (si < 2 ? '<button type="button" class="bpx-rowbtn" onclick="ML.status(\'' + jid + '\',\'' + ST[si + 1][0] + '\')">' + (si ? 'Mark delivered' : 'Mark ordered') + '</button>' : '') + '</div>'
+        + (m.locked ? '<div class="ml-next"><span>Your crew can’t add to this list right now.</span><button type="button" class="bpx-rowbtn" onclick="ML.lock(\'' + jid + '\',false)">Let them add</button></div>' : '');
       if (ML.tplPick === jid) {
         var tl = tpls();
         h += '<div class="ml-sub">' + (tl.length ? '<div class="ml-sub-h">Add a template&rsquo;s items to this list</div>' + tl.map(function (tp) {
@@ -619,7 +621,7 @@
           var byChip = crew && ab.name ? '<span class="ml-by crew" title="' + esc('Requested by ' + ab.name + (it.addedAt ? ' · ' + whenTxt(it.addedAt) : '')) + '"><i>' + esc(initials(ab.name)) + '</i>Requested by ' + esc(String(ab.name).split(' ')[0]) + '</span>' : '';
           var stChip = it.status === 'requested' ? (m ? '<button class="ml-ok" onclick="ML.approve(\'' + t.id + '\',\'' + it.id + '\')" title="Accept onto the order. The crew can no longer take it back.">Approve</button>' : '<span class="ml-tag ml-tag-req">Requested</span>')
             : it.status === 'approved' ? '<span class="ml-tag ml-tag-ok">Approved</span>' : '';
-          var tags = (it.addedAfterSend ? '<span class="ml-tag">Added after sending</span>' : '') + (it.coId ? '<span class="ml-tag ml-tag-ok">On change order</span>' : '') + byChip + stChip;
+          var tags = (it.addedAfterSend ? '<span class="ml-tag">Added after ordering</span>' : '') + (it.coId ? '<span class="ml-tag ml-tag-ok">On change order</span>' : '') + byChip + stChip;
           return '<tr class="' + (it.addedAfterSend ? 'ml-late' : '') + (crew ? ' ml-crewrow' : '') + '" data-ml-item="' + esc(it.id) + '"><td data-l="Item">'
             + (it.custom ? ed('name', it.name, 'ml-in-name', 0, 'Write anything: item, size, color') : '<div class="ml-name">' + esc(it.name) + (it.sku ? ' <small>' + esc(it.sku) + '</small>' : '') + '</div>')
             + (tags ? '<div class="ml-meta">' + tags + '</div>' : '')
@@ -697,7 +699,7 @@
   function sheet(j) {
     var m = listOf(j) || { items: [] }, items = m.items || [], gs = bySupplier(items);
     var p = ML.total(j), b = (j.expenses || []).filter(function (e) { return e && e.cat === 'Materials'; }).reduce(function (t, e) { return t + amtOf(e); }, 0), d = b - p;
-    var st = j.status === 'quote' ? 'Estimate' : { draft: 'Not ordered yet', sent: 'Sent to supplier' + (m.sentAt ? ' ' + new Date(m.sentAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''), received: 'Received' }[m.status || 'draft'];
+    var st = j.status === 'quote' ? 'Estimate' : { draft: 'Not ordered yet', sent: 'Ordered' + (m.sentAt ? ' ' + new Date(m.sentAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''), received: 'Delivered' }[m.status || 'draft'];
     var asks = items.filter(function (it) { return it.status === 'requested'; }).length;
     if (!items.length) return '<div class="pjk-empty">This list is empty. <a onclick="ML.editing=\'' + j.id + '\';bpMatLists()">Add items</a></div>';
     return '<div class="ml-sheet">'
@@ -1008,6 +1010,7 @@
     + '#bpx .ml-by.crew{background:#E8F7F3;color:#09654A;font-weight:600}#bpx .ml-by.crew i{background:#0B8460}'
     + '#bpx .ml-tag-req{background:#E8F7F3;color:#09654A}#bpx .ml-crewrow td{background:#F5FCFA}'
     + '#bpx .ml-ok{border:1px solid #B1E5D5;background:#fff;color:#09654A;font:inherit;font-size:11px;font-weight:600;border-radius:6px;padding:1px 8px;cursor:pointer}#bpx .ml-ok:hover{background:#E8F7F3}'
+    + '#bpx .ml-next{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:0 0 12px;font-size:13.5px;line-height:1.45;color:var(--mu,#5f6b7a)}#bpx .ml-next span{flex:1 1 260px}'
     + '#bpx .ml-lock{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;margin:0;cursor:pointer;color:var(--grey);border:1px solid var(--line);border-radius:7px;padding:3px 9px 3px 6px;white-space:nowrap}'
     + '#bpx .ml-lock input{position:absolute;opacity:0;width:1px;height:1px}#bpx .ml-lock .ms{font-size:16px}#bpx .ml-lock:has(input:checked){color:#074E38;background:#CDEEE4;border-color:#90D6C1}#bpx .ml-lock:has(input:focus-visible){outline:2px solid var(--blue,#096D4F)}'
     + '#bpx .ml-newb{display:inline-block;margin-left:6px;background:#096D4F;color:#fff;font-size:10.5px;font-weight:700;border-radius:10px;padding:1px 7px;line-height:1.5;vertical-align:1px;white-space:nowrap}#bpx .ml-newb.rc{background:#0B8460}'

@@ -78,3 +78,4 @@
 #bpx .sn-what .ms{font-size:18px;flex:none;margin-top:1px}
 #bpx .sn-why{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
 #bpx.bpx-dark .sn-what{background:#1d332c;color:#bfe8db}
+#bpx .pjs-cust-link:empty{display:none}#bpx .pjs-cust-link{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}#bpx .pjs-cust-link>div:first-child{flex:1 1 220px;min-width:0}#bpx .pjs-cust-link b{display:block;font-size:14px;font-weight:600}#bpx .pjs-cust-link>div>span{display:block;font-size:12.5px;line-height:1.45;color:var(--mu,#5f6b7a)}#bpx .cp-ov-a{display:flex;gap:8px}#bpx .cp-ov-a .bpx-rowbtn{margin:0;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
