@@ -159,7 +159,7 @@ def contractors():
         ('Is the listing really free?', 'Yes. The Free plan lists your business on BuilderPro with 30 contacts, 3 active jobs at a time, a calendar, estimates and invoices. No card and no time limit.'),
         ('Do you charge per lead?', 'No. Quote requests and calls from your listing cost nothing. We don\'t sell leads, and a homeowner\'s request goes only to the pro they pick (or to 3 pros at most, when they ask us to).'),
         ('Am I already listed?', 'Probably. Every California contractor with an active license is on BuilderPro from the state license board\'s public list. Claim your listing to add photos, reviews and services, and to take quote requests online.'),
-        ('Why don\'t homeowners need an account?', 'Because sign-up walls lose people. Homeowners search, call and ask for quotes with just their name and number, so more of them actually reach you.'),
+        ('Why don\'t homeowners need an account?', 'Because sign-up walls lose people. Homeowners search and call without signing up, so more of them actually reach you.'),
         ('What happens when someone asks me for a quote?', 'Their name, phone, the job and the details land in your BuilderPro Contacts as a new lead, and you get a notification. Call or text them back from the app.'),
         ('Can I cancel?', 'Yes. No contracts and no setup fee. Paid plans start with 14 days free, and you can go back to the Free plan any time.'),
     ]
@@ -339,7 +339,7 @@ def search_form(q, near, label):
             '<button type="submit">%s</button></form>') % (E(q), E(near), E(label))
 
 
-OKROW = '<div class="okrow"><span><span class="ms">check</span>No account needed</span><span><span class="ms">check</span>Call pros directly</span><span><span class="ms">check</span>Free quotes</span></div>'
+OKROW = '<div class="okrow"><span><span class="ms">check</span>No account needed</span><span><span class="ms">check</span>Call pros directly</span><span><span class="ms">check</span>Free to use</span></div>'
 
 
 def pro_links():
@@ -377,10 +377,10 @@ def cities_pages(data):
             ('How many licensed %s are in %s, CA?' % (plural.lower(), cn), 'There are %d %s in %s with an active California contractor license, according to the Contractors State License Board\'s public list.' % (n, plural.lower(), cn)),
             ('How do I check a %s\'s license in California?' % one, 'Look up their license number on the Contractors State License Board\'s website (cslb.ca.gov). Check that it\'s active, that it covers your kind of work, and whether they carry workers\' comp and a bond. Every listing on BuilderPro shows these facts.'),
             ('How much can a contractor ask for up front in California?', 'For most home improvement jobs, California law limits the down payment to 10% of the contract price or $1,000, whichever is less. Be wary of anyone asking for more before work starts.'),
-            ('Do I need an account to contact a %s on BuilderPro?' % one, 'No. You can search, call and ask for quotes without making an account. Your name and number only go to the pros you ask.'),
+            ('Do I need an account to contact a %s on BuilderPro?' % one, 'No. You can search, check a license and call without making an account.'),
         ]
         body = ('<section class="hero" style="padding-bottom:26px"><div class="wrap"><div class="crumbs"><a href="/">BuilderPro</a> › <a href="/ca/">California</a> › <a href="/ca/%s/">%s</a> › %s</div>'
-                '<h1>%s in %s, CA</h1><p class="lead">%d %s in %s have an active California license. Compare license, insurance and years in business, then call them or ask for free quotes. No account needed.</p>'
+                '<h1>%s in %s, CA</h1><p class="lead">%d %s in %s have an active California license. Compare license, insurance and years in business, then call them yourself. No account needed.</p>'
                 '%s%s</div></section>') % (slug, E(plural), E(cn), E(plural), E(cn), n, E(plural.lower()), E(cn), search_form(q, cn, 'Search'), OKROW)
         body += ('<section class="sec" style="padding-top:0"><div class="wrap"><h2>Longest-licensed %s in %s</h2><p class="sub">From the state license board, sorted by how long they\'ve held their license.</p>'
                  '<div class="res">%s</div><div class="more"><a class="btn mint" href="/?s=%s&near=%s">See all %d %s in %s</a></div>'
@@ -394,7 +394,7 @@ def cities_pages(data):
         body += ('<section class="sec"><div class="wrap narrow prose"><h2>How to hire a %s in %s</h2><ul>'
                  '<li><b>Check the license.</b> Make sure it\'s active and covers %s. Each listing above links to the state\'s record.</li>'
                  '<li><b>Ask about insurance.</b> A contractor with workers\' comp covers their crew if someone gets hurt at your home.</li>'
-                 '<li><b>Get three quotes.</b> On BuilderPro you can ask up to three pros at once, without making an account.</li>'
+                 '<li><b>Get three quotes.</b> Call at least three, and compare them side by side on BuilderPro without making an account.</li>'
                  '<li><b>Get it in writing.</b> The scope, the price, the start date and the payment schedule.</li>'
                  '<li><b>Keep the down payment small.</b> In California it\'s usually capped at 10%% of the price or $1,000, whichever is less.</li>'
                  '</ul></div></section>') % (E(one), E(cn), E(work))
@@ -404,7 +404,7 @@ def cities_pages(data):
         if other_cities:
             body += '<section class="sec"><div class="wrap"><h2>%s in other cities</h2><nav class="links">%s</nav></div></section>' % (E(plural), ''.join('<a href="/ca/%s/%s/">%s</a>' % (slug, city_slug(x), E(title_case(x))) for x in other_cities))
         made.append(page(path, '%s in %s, CA · %d licensed · BuilderPro' % (plural, cn, n),
-                         '%d licensed %s in %s, CA. Compare license, workers\' comp, bond and years in business, then call or get free quotes. No account needed.' % (n, plural.lower(), cn),
+                         '%d licensed %s in %s, CA. Compare license, workers\' comp, bond and years in business, then call them yourself. No account needed.' % (n, plural.lower(), cn),
                          body, kind='city_view', q=q, near=cn, nav='city',
                          graph=[crumb([('BuilderPro', '/'), ('California', '/ca/'), (plural, '/ca/%s/' % slug), (cn, '/ca/%s/%s/' % (slug, cs))]), faq_ld(qa)]))
     # one trade, every city
@@ -417,11 +417,11 @@ def cities_pages(data):
             E(plural), E(plural), E(plural.lower()), E(work), search_form(q, '', 'Search'), OKROW,
             ''.join('<a href="/ca/%s/%s/">%s <small>%d</small></a>' % (slug, city_slug(c), E(title_case(c)), n) for c, n in cs))
         made.append(page('ca/%s/index.html' % slug, '%s in California by city · BuilderPro' % plural,
-                         'Find licensed %s in California by city. Compare license, insurance and years in business, then call or get free quotes. No account needed.' % plural.lower(),
+                         'Find licensed %s in California by city. Compare license, insurance and years in business, then call them yourself. No account needed.' % plural.lower(),
                          body, kind='city_view', q=q, nav='city', graph=[crumb([('BuilderPro', '/'), ('California', '/ca/'), (plural, '/ca/%s/' % slug)])]))
     # California: every trade
     body = ('<section class="hero"><div class="wrap"><div class="crumbs"><a href="/">BuilderPro</a> › California</div><h1>Licensed contractors in California</h1>'
-            '<p class="lead">Every contractor with an active California license, by trade and city. No account needed to call or get quotes.</p>%s%s</div></section>') % (search_form('', '', 'Search'), OKROW)
+            '<p class="lead">Every contractor with an active California license, by trade and city. No account needed.</p>%s%s</div></section>') % (search_form('', '', 'Search'), OKROW)
     for slug, plural, one, q, cls, work in TRADES:
         cs = [c for c in cities if (slug, c) in pages]
         if cs:

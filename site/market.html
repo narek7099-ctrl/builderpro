@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BuilderPro · Find a licensed contractor near you</title>
-<meta name="description" content="Search licensed contractors near you: roofers, plumbers, electricians, HVAC, remodelers and more. Compare license, insurance and permit history, check any contractor before you sign, and get free quotes. Free for homeowners.">
+<meta name="description" content="Search licensed contractors near you: roofers, plumbers, electricians, HVAC, remodelers and more. Compare license, insurance and permit history, check any contractor before you sign and call them yourself. Free for homeowners.">
 <link rel="canonical" href="https://builderpro-os.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BuilderPro">
 <meta property="og:title" content="BuilderPro · Find a licensed contractor near you">
-<meta property="og:description" content="Search licensed pros near you on the map, check any contractor before you sign, and get free quotes. Free for homeowners.">
+<meta property="og:description" content="Search licensed pros near you on the map, check any contractor before you sign and call them yourself. Free for homeowners.">
 <meta property="og:url" content="https://builderpro-os.com/">
 <meta property="og:image" content="https://builderpro-os.com/assets/og/default.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -840,7 +840,7 @@ a.linkb:hover{text-decoration:underline}
   .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;gap:10px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -1px 0 var(--line2)}
   .mbar div{flex:1;min-width:0}
   .mbar b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .mbar span{font-size:13px;color:var(--mut)}
+  .mbar div span{font-size:13px;color:var(--mut)}
   .tl.su{width:40px;padding:0;justify-content:center}
   .saved-n i{position:absolute;top:3px;right:2px;min-width:16px}
   .tl.su .su-t{display:none}
@@ -3537,15 +3537,14 @@ function checkPromo() {
 function homeFoot() {
   var steps = [['search', 'Tell us the job', 'Pick what needs doing, or search any trade near your ZIP.'],
     ['fact_check', 'Compare the facts', 'License, workers\' comp, bond, years in business and permit history, side by side.'],
-    ['call', 'Call or get quotes', 'Call a pro yourself, or ask us for quotes from up to 3 licensed pros. Your number is never sold.']];
+    ['call', 'Call them yourself', 'Every pro\'s number is from their state license record. No middleman, and your number is never sold.']];
   var vs = [['Make an account first', 'Never', 'Usually'], ['Your number sold to several contractors', 'Never', 'Often'], ['License, workers\' comp and bond shown', 'For every pro', 'Rarely'], ['Call the contractor directly', 'Yes', 'Through the site']];
   return checkPromo()
     + '<section class="hsec how"><h2>How it works</h2><ol class="steps">' + steps.map(function (x, i) { return '<li><span class="sn">0' + (i + 1) + '</span><span class="ms" aria-hidden="true">' + x[0] + '</span><h3>' + x[1] + '</h3><p>' + x[2] + '</p></li>'; }).join('') + '</ol></section>'
     + '<section class="hsec"><h2>Not another lead site</h2><div class="vs" role="table" aria-label="BuilderPro compared with lead-selling sites"><div class="vs-r vs-h" role="row"><span role="columnheader"></span><span role="columnheader" class="us">BuilderPro</span><span role="columnheader">Lead-selling sites</span></div>'
     + vs.map(function (r) { return '<div class="vs-r" role="row"><span role="rowheader">' + r[0] + '</span><span role="cell" class="us"><span class="ms">check</span>' + r[1] + '</span><span role="cell" class="them">' + r[2] + '</span></div>'; }).join('') + '</div></section>'
-    + '<section class="hsec">' + quoteCta('') + '</section>'
     + '<section class="hsec"><div class="duo">'
-    + '<div class="feat"><div><small>For homeowners</small><h3>Your project, all in one place</h3><p>Hire a pro on BuilderPro and you get a private page for the job: the schedule, photos as the work goes, the agreement and payments.</p><div class="acts">' + (S.session ? '<a class="btn line sm" href="/?view=projects">My projects</a>' : '<button type="button" class="btn line sm" onclick="BPM.quoteReq()">Get quotes</button>') + '</div></div></div>'
+    + '<div class="feat"><div><small>For homeowners</small><h3>Your project, all in one place</h3><p>Hire a pro on BuilderPro and you get a private page for the job: the schedule, photos as the work goes, the agreement and payments.</p><div class="acts">' + (S.session ? '<a class="btn line sm" href="/?view=projects">My projects</a>' : '<button type="button" class="btn line sm" onclick="BPM.auth(\'in\')">Log in</button>') + '</div></div></div>'
     + '<div class="feat c"><div><small>For contractors</small><h3>Homeowners near you are searching</h3><p>Get your free listing so they can find you and send you jobs, with no fee per lead. Or run your whole business on BuilderPro.</p><div class="acts"><a class="btn mint sm" href="/contractors.html" data-t="pro_cta">See how it works</a><a class="btn line sm" href="/app.html">Contractor log in</a></div></div></div>'
     + '</div></section>'
     + (POP.length ? '<section class="hsec"><h2>Popular in California</h2><nav class="pop" aria-label="Popular searches">' + POP.map(function (x) { return '<a href="' + x[0] + '">' + esc(x[1]) + '</a>'; }).join('') + '</nav></section>' : '');
@@ -3558,25 +3557,24 @@ function checkFoot() {
     ['ask', 'Things to ask', 'Anything worth a question before you sign, in plain words.']];
   var steps = [['search', 'Type their name', 'Or the license number from their quote, truck or business card.'],
     ['fact_check', 'Read the report', 'License, insurance, bond and permit history from public records, with anything worth asking about.'],
-    ['handshake', 'Hire, or compare', 'Sign with confidence, or ask us for quotes from licensed pros near you.']];
+    ['handshake', 'Hire, or compare', 'Sign with confidence, or put up to 3 contractors side by side first.']];
   var vs = [['Make an account first', 'Never', 'Usually'], ['Your number sold to several contractors', 'Never', 'Often'], ['License, workers\' comp and bond shown', 'For every pro', 'Rarely'], ['Call the contractor directly', 'Yes', 'Through the site']];
   return ''
     + '<section class="hsec"><h2>What the check shows</h2><div class="shw">' + shows.map(function (x) { return '<div>' + hxIcon(x[0]) + '<h3>' + x[1] + '</h3><p>' + x[2] + '</p></div>'; }).join('') + '</div>'
     + '<p class="src">From the California Contractors State License Board, city and county permit and inspection records (City of Los Angeles, San Francisco, San Diego County and Marin County), and the state Labor Commissioner. Marin County permit data is used under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>.</p></section>'
-    + '<section class="hsec">' + quoteCta('') + '</section>'
     + '<section class="hsec how"><h2>How it works</h2><ol class="steps">' + steps.map(function (x, i) { return '<li><span class="sn">0' + (i + 1) + '</span><span class="ms" aria-hidden="true">' + x[0] + '</span><h3>' + x[1] + '</h3><p>' + x[2] + '</p></li>'; }).join('') + '</ol></section>'
     + '<section class="hsec"><h2>Not another lead site</h2><div class="vs" role="table" aria-label="BuilderPro compared with lead-selling sites"><div class="vs-r vs-h" role="row"><span role="columnheader"></span><span role="columnheader" class="us">BuilderPro</span><span role="columnheader">Lead-selling sites</span></div>'
     + vs.map(function (r) { return '<div class="vs-r" role="row"><span role="rowheader">' + r[0] + '</span><span role="cell" class="us"><span class="ms">check</span>' + r[1] + '</span><span role="cell" class="them">' + r[2] + '</span></div>'; }).join('') + '</div></section>'
     + '<section class="hsec"><h2>Before you hire</h2><ul class="ckg"><li><a href="/guides/contractor-background-check-california/">How to run a background check on a contractor</a></li><li><a href="/guides/is-my-contractor-legit-california/">Is this contractor legit? 7 things to check</a></li><li><a href="/guides/contractor-complaints-california/">How to look up complaints</a></li><li><a href="/guides/verify-contractor-insurance-california/">How to verify a contractor\'s insurance</a></li></ul></section>'
     + '<section class="hsec"><div class="duo">'
-    + '<div class="feat"><div><small>For homeowners</small><h3>Your project, all in one place</h3><p>Hire a pro on BuilderPro and you get a private page for the job: the schedule, photos as the work goes, the agreement and payments.</p><div class="acts">' + (S.session ? '<a class="btn line sm" href="/?view=projects">My projects</a>' : '<button type="button" class="btn line sm" onclick="BPM.quoteReq()">Get quotes</button>') + '</div></div></div>'
+    + '<div class="feat"><div><small>For homeowners</small><h3>Your project, all in one place</h3><p>Hire a pro on BuilderPro and you get a private page for the job: the schedule, photos as the work goes, the agreement and payments.</p><div class="acts">' + (S.session ? '<a class="btn line sm" href="/?view=projects">My projects</a>' : '<button type="button" class="btn line sm" onclick="BPM.auth(\'in\')">Log in</button>') + '</div></div></div>'
     + '<div class="feat c"><div><small>For contractors</small><h3>Homeowners are checking you</h3><p>Claim your free listing so they see your side: your details, your reviews and a way to ask you for a quote. No fee per lead.</p><div class="acts"><a class="btn mint sm" href="/contractors.html" data-t="pro_cta">See how it works</a><a class="btn line sm" href="/app.html">Contractor log in</a></div></div></div>'
     + '</div></section>';
 }
-/* "Need quotes to compare?": on the homepage and at the bottom of every report */
-function quoteCta(lic) {
-  return '<div class="qcta"><div><p class="eyebrow">Free</p><h2>Need quotes to compare?</h2><p>Tell us the job. We\'ll reach out to up to 3 licensed, insured pros near you. Your number is never sold.</p></div>'
-    + '<button type="button" class="btn mint" onclick="BPM.quoteReq(\'' + esc(String(lic || '').replace(/\D/g, '')) + '\')">Get quotes</button></div>';
+/* the main button beside a contractor: call them (owner, 2026-12-28: "take get a quote out ... they can call and reach out themselves") */
+function callBtn(p, cls) {
+  var tel = String(p.phone || '').replace(/[^\d+]/g, '');
+  return tel ? '<a class="btn ' + cls + '" href="tel:' + esc(tel) + '" data-t="call_click" data-pro="' + esc(p.id) + '"><span class="ms">call</span>Call' + (/wide/.test(cls) ? ' ' + esc(p.phone) : '') + '</a>' : '';
 }
 /* the contractor check's own page (check.html): the check box, what a report shows, quotes */
 function drawCheck() {
@@ -4405,7 +4403,6 @@ function drawReport(p, id, rvd, crumb) {
     + '<div class="sx r2-full"><h2>The full record</h2><div class="r2-acc">' + acc.join('') + '</div></div>'
     + ratingHtml(p, id, rvd)
     + reviewsHtml(id, rvd)
-    + '<div class="sx">' + quoteCta(p.rvOff ? '' : p.lic) + '</div>'
     + (p.rvOff ? '' : '<div class="sx"><div class="claim">' + hxIcon('shop') + '<div><b>Is this your business?</b><span>Claim this listing free to add your details and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>')
     + '</div>' + repPanel(p) + '</div></div>' + mobileBar(p, false);
   $('main').innerHTML = h;
@@ -4456,48 +4453,8 @@ function repPanel(p) {
   if (p.city) f('location_on', esc(title(p.city)) + ', CA' + (p.zip ? ' ' + esc(p.zip) : ''), '');
   if (p.check) f('open_in_new', '<a href="' + esc(p.check) + '" target="_blank" rel="noopener" data-t="license_click" data-pro="' + esc(p.id) + '">License #' + esc(p.lic) + ' on the state board\'s site</a>', '');
   return '<aside class="panel"><h3>Contact</h3><ul class="facts">' + li.join('') + '</ul>'
-    + '<div class="cta"><button type="button" class="btn mint wide" onclick="BPM.quoteReq(\'' + (p.rvOff ? '' : esc(String(p.lic || '').replace(/\D/g, ''))) + '\')">Get quotes to compare</button><div class="fine"><span class="ms">lock</span>Free. We reach out to up to 3 licensed pros near you. Your number is never sold.</div></div></aside>';
+    + (tel ? '<div class="cta">' + callBtn(p, 'mint wide') + '</div>' : '') + '</aside>';
 }
-/* "Get quotes": the homeowner leaves the job and how to reach them (public.market_quote_request). BuilderPro's
-   owner sees it in the Command Center and phones contractors by hand. This page texts and emails nobody. */
-BPM.quoteReq = function (lic) {
-  var md = meta(), my = me(), near = !S.nearGuess && /^\d{5}$/.test(S.near) ? S.near : /^\d{5}$/.test(ls.get('bpm_near') || '') ? ls.get('bpm_near') : '';
-  var nm = md.full_name || my.name || '', ph = md.phone || my.phone || '', em = (S.session && S.session.user.email) || my.email || '';
-  T('quote_open', { pro: lic ? 'ca:' + lic : '' });
-  openDlg('Get quotes', '<h2>Get quotes to compare</h2><p>Tell us the job. We\'ll reach out to up to 3 licensed, insured pros near you and let you know who\'s available. Free, and no account needed.</p>'
-    + '<form class="fm" onsubmit="event.preventDefault();BPM.quoteReqGo(this,\'' + esc(String(lic || '').replace(/\D/g, '')) + '\')" novalidate>'
-    + '<label>What do you need done?<input name="job" value="' + esc(S.q && !S.id ? title(S.q) : '') + '" placeholder="Roof repair, new water heater…" maxlength="80" required></label>'
-    + '<label><span>Details <small>optional</small></span><textarea name="details" maxlength="1000" placeholder="What\'s going on, how big the job is, when you\'d like it done"></textarea></label>'
-    + '<label>Your ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" value="' + esc(near) + '" placeholder="91502" maxlength="5" required></label>'
-    + '<label>Your name<input name="name" autocomplete="name" value="' + esc(nm) + '" maxlength="80" required></label>'
-    + '<label>Your phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" value="' + esc(ph) + '" required></label>'
-    + '<label><span>Email <small>optional</small></span><input name="email" type="email" autocomplete="email" inputmode="email" value="' + esc(em) + '" maxlength="120"></label>'
-    + '<label class="ck"><input type="checkbox" name="agree"><span>BuilderPro and up to 3 contractors may call or text me about this request<small>Only about this job. Your details are never sold.</small></span></label>'
-    + '<div class="err" id="qrErr" role="alert" hidden></div>'
-    + '<button type="submit" class="btn mint wide">Send request</button>'
-    + '<p class="fine2"><span class="ms">lock</span><span>Texts are about this request: message and data rates may apply, reply STOP to stop. By sending this you agree to the <a href="/terms.html" target="_blank">Terms</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</span></p></form>');
-};
-BPM.quoteReqGo = function (f, lic) {
-  var b = f.querySelector('button[type=submit]'), err = $('qrErr');
-  var v = function (n) { return String(f.elements[n].value || '').trim(); };
-  var bad = function (t) { err.textContent = t; err.hidden = false; b.disabled = false; b.textContent = 'Send request'; };
-  var name = v('name'), phone = v('phone'), email = v('email'), zip = v('zip'), job = v('job');
-  if (job.length < 3) return bad('Tell us what you need done.');
-  if (!/^9[0-6]\d{3}$/.test(zip)) return bad(/^\d{5}$/.test(zip) ? 'We\'re only in California for now. Add a California ZIP code.' : 'Add your 5-digit ZIP code.');
-  if (!name) return bad('Add your name so we know who to ask for.');
-  if (phone.replace(/\D/g, '').length < 10) return bad('Add a phone number with the area code.');
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad('That email doesn\'t look right. You can leave it blank.');
-  if (!f.elements.agree.checked) return bad('Tick the box so we can contact you about your request.');
-  b.disabled = true; b.textContent = 'Sending…';
-  ls.set('bpm_me', JSON.stringify({ name: name, phone: phone, email: email }));
-  rpc('market_quote_request', { r: { v: vid(), name: name, phone: phone, email: email, zip: zip, job: job, details: v('details'), lic: lic || '', agree: true } }).then(function (d) {
-    if (!d) return bad('Couldn\'t reach BuilderPro. Try again.');
-    if (!d.ok) return bad(d.error || 'We couldn\'t send that. Try again.');
-    if (!d.dup) T('quote_sent', { pro: lic ? 'ca:' + lic : '', n: 0 });
-    openDlg('Request received', '<div class="done"><span class="ok"><span class="ms">check</span></span><h2>Request received</h2><p>' + (d.dup ? 'We already have this request from you today.' : 'We\'ll reach out to licensed pros near ' + esc(zip) + ' and call or text you with who\'s available.')
-      + (d.la ? '' : ' We\'re starting in Los Angeles County, so it may take longer in your area.') + '</p><button type="button" class="btn mint wide" onclick="BPM.close()">Done</button></div>');
-  });
-};
 /* the phone's quote bar shows once the hero has scrolled away */
 window.addEventListener('scroll', function () { var h = document.querySelector('.hero'); document.body.classList.toggle('past', !!h && h.getBoundingClientRect().bottom < 0); }, { passive: true });
 BPM.toCheck = function () {
@@ -4512,8 +4469,6 @@ BPM.where = function () {
   i.value = ''; i.placeholder = 'Your ZIP'; try { i.focus({ preventScroll: true }); } catch (e) { i.focus(); }
   if (i.id === 'hsl') i.scrollIntoView({ block: 'center', behavior: 'smooth' });
 };
-/* "Get 3 free quotes": a quote to the first pro who takes them online, with "ask 2 more" ticked */
-BPM.quoteAny = function () { BPM.quoteReq(); };
 
 /* ---------- results ---------- */
 function norm(d) {
@@ -5576,13 +5531,13 @@ function drawCompare() {
     if (!flagged && lic.length > 1) add('ok', 'verified_user', 'Nothing to flag on ' + (lic.length === n ? (n === 2 ? 'either of them' : 'any of them') : 'the licensed contractors'), 'Each has an active license, with workers\' comp and a bond on file with the state.');
     if (li.length) extra = '<div class="sx"><h2>What stands out</h2><ul class="rck">' + li.join('') + '</ul></div>';
     var tall = L.filter(function (p) { return !p.wait; }).map(function (p) { return '<li><b>' + esc(p.name) + '</b><span>' + (wins[p.id].length ? wins[p.id].join(', ') : 'Doesn\'t lead on any part') + '</span></li>'; }).join('');
-    var pr = PICK ? BRT[PICK.id] : null, pl = PICK ? String(PICK.lic || '').replace(/\D/g, '') : '';
+    var pr = PICK ? BRT[PICK.id] : null;
     pickBox = !L.some(function (p) { return p.wait; }) ? '<div class="sbs-pick' + (PICK ? ' on' : '') + '"><span class="ms">' + (PICK ? 'workspace_premium' : 'balance') + '</span><div><p class="eyebrow">' + (PICK ? 'BuilderPro pick' : 'No BuilderPro pick') + '</p>'
       + '<h2>' + (PICK ? esc(PICK.name) : 'They come out even') + '</h2>'
       + (PICK ? '<div class="sbs-pr">' + bstars(pr.r) + '<b>' + pr.r.toFixed(1) + '</b><span>BuilderPro rating</span><span class="d">·</span><b>' + B[PICK.id].s + '</b><span>BuilderPro Score</span></div>' : '')
       + '<p>' + (PICK ? esc(PWHY) + '. ' : 'They tie on the parts we can compare, the rating and the score. ') + 'The pick rates what\'s on file with the state, cities and counties, and what homeowners say here, not the quality of anyone\'s work. Get a quote from more than one before you decide.</p>'
       + (nLead >= 2 ? '<ul class="sbs-tal">' + tall + '</ul>' : '')
-      + (PICK ? '<div class="sbs-pa"><button type="button" class="btn mint sm" onclick="BPM.cmpRep(\'' + qid(PICK.id) + '\',1)">See their report</button>' + (pl ? '<button type="button" class="btn line sm" onclick="BPM.quoteReq(\'' + esc(pl) + '\')">Get a quote</button>' : '') + '</div>' : '')
+      + (PICK ? '<div class="sbs-pa"><button type="button" class="btn mint sm" onclick="BPM.cmpRep(\'' + qid(PICK.id) + '\',1)">See their report</button>' + callBtn(cmpPro(PICK.id), 'line sm') + '</div>' : '')
       + '</div></div>' : '';
   } else if (pg === 'rating') {
     sub = 'Each BuilderPro rating, the parts it\'s made of, and the ratings other sites show next to it.';
@@ -5680,7 +5635,6 @@ function drawCompare() {
       var nmq = p.name || '', wq = nmq + (p.city ? ' ' + title(p.city) : '') + ' CA';
       return '<span class="sbs-lk"><a class="sbs-a" target="_blank" rel="noopener nofollow" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(wq) + '">Google</a><a class="sbs-a" target="_blank" rel="noopener nofollow" href="https://www.yelp.com/search?find_desc=' + encodeURIComponent(nmq) + '&find_loc=' + encodeURIComponent((p.city ? title(p.city) + ', ' : '') + 'CA') + '">Yelp</a></span>';
     }));
-    extra = '<div class="sx">' + quoteCta('') + '</div>';
   }
   var pi = 0; CPAGES.forEach(function (x, i) { if (x[0] === pg) pi = i; });
   var link = function (x) { return href({ view: 'compare', ids: ids, p: x[0] }); };
@@ -6475,8 +6429,8 @@ function drawCompany(p, id, rvd, crumb) {
     + '<div class="sx"><div class="claim">' + hxIcon('shop') + '<div><b>Is this your business?</b><span>Claim this listing free to add your details, photos and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>'
     + '</div><aside class="panel"><h3>Before you hire</h3><ul class="facts">'
     + '<li>' + hxIcon('lic') + '<div><b>Run the free check</b><span>A score out of 100 from public records</span></div></li>'
-    + '<li>' + hxIcon('ask') + '<div><b>Compare a few quotes</b><span>From up to 3 licensed pros near you</span></div></li></ul>'
-    + '<div class="cta"><button type="button" class="btn mint wide" onclick="BPM.seeReport()">See report</button><button type="button" class="btn line wide" style="margin-top:8px" onclick="BPM.quoteReq(\'' + esc(String(p.lic || '').replace(/\D/g, '')) + '\')">Get quotes to compare</button>'
+    + '<li>' + hxIcon('ask') + '<div><b>Compare before you pick</b><span>Up to 3 contractors side by side</span></div></li></ul>'
+    + '<div class="cta"><button type="button" class="btn mint wide" onclick="BPM.seeReport()">See report</button>' + callBtn(p, 'line wide')
     + '<div class="fine"><span class="ms">lock</span>Free, and no account needed.</div></div></aside></div></div>'
     + '<div class="mbar"><div><b>Check before you hire</b><span>Score, license, insurance, permits</span></div><button type="button" class="btn mint sm" onclick="BPM.seeReport()">See report</button></div>';
   $('main').innerHTML = h;
@@ -6580,7 +6534,7 @@ function panel(p, member) {
 function mobileBar(p, member) {
   var tel = String(p.phone || '').replace(/[^\d+]/g, '');
   if (member) return '<div class="mbar"><div><b>Free quote, no sign-up</b><span>' + esc(p.name) + '</span></div><button type="button" class="btn mint sm" onclick="BPM.quote(\'' + qid(p.id) + '\')">Request a quote</button></div>';
-  return '<div class="mbar"><div><b>Compare before you sign</b><span>Free quotes from licensed pros</span></div><button type="button" class="btn mint sm" onclick="BPM.quoteReq(\'' + esc(String(p.lic || '').replace(/\D/g, '')) + '\')">Get quotes</button></div>';
+  return tel ? '<div class="mbar"><div><b>' + esc(p.name) + '</b><span>' + esc(p.phone) + '</span></div>' + callBtn(p, 'mint sm') + '</div>' : '';
 }
 /* the report on paper (2026-12-19): every section opens for the print, then closes again */
 BPM.printRep = function () {
@@ -6734,7 +6688,7 @@ BPM.account = function (e) { if (e && e.preventDefault) { if (e.metaKey || e.ctr
 function drawAccount() {
   document.title = 'Account · BuilderPro';
   var m = meta(), em = S.session && S.session.user.email || '', wrap = function (h) { $('main').innerHTML = '<div class="page hxp pjp acp"><section class="hx one"><div class="hx-t"><h1>Account</h1></div></section>' + h + '</div>'; };
-  if (!S.session) return wrap('<div class="sve"><span class="pji"><span class="ms">person</span></span><div><h2>Log in to your account</h2><p>You don\'t need one to search, call or ask for quotes. It keeps your projects and saved pros on every device.</p></div><div class="sve-b"><button type="button" class="btn mint" onclick="BPM.auth(\'in\')">Log in</button><button type="button" class="btn line" onclick="BPM.auth(\'up\')">Sign up free</button></div></div>');
+  if (!S.session) return wrap('<div class="sve"><span class="pji"><span class="ms">person</span></span><div><h2>Log in to your account</h2><p>You don\'t need one to search, check or call. It keeps your projects and saved pros on every device.</p></div><div class="sve-b"><button type="button" class="btn mint" onclick="BPM.auth(\'in\')">Log in</button><button type="button" class="btn line" onclick="BPM.auth(\'up\')">Sign up free</button></div></div>');
   var row = function (ic, t, sub, js, h) { var i = '<span class="ms">' + ic + '</span><span><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><span class="ms pjr-g">chevron_right</span>'; return h ? '<a class="pjr" href="' + h + '"' + (js ? ' onclick="return ' + js + '"' : '') + '>' + i + '</a>' : '<button type="button" class="pjr" onclick="' + js + '">' + i + '</button>'; };
   var sec = function (t, L) { return '<section class="pjs"><h2>' + t + '</h2>' + pjRows(L) + '</section>'; };
   wrap('<div class="sve acm"><span class="pji aci">' + esc(initials(m.full_name || em || '?')) + '</span><div><h2>' + esc(m.full_name || 'Your account') + '</h2><p>' + esc([em, m.phone].filter(Boolean).join(' · ')) + '</p></div></div>'
@@ -6809,7 +6763,7 @@ BPM.auth = function (mode, why, then) { S.menu = false; A.mode = mode || 'up'; A
 function drawAuth(keep) {
   var up = A.mode === 'up';
   var body = '<div class="au-h"><img src="/assets/brand/logo-mark-128.png" alt="" width="50" height="50"><h2>' + (up ? 'Create your account' : 'Log in or sign up') + '</h2></div><div class="seg" role="tablist"><button type="button" role="tab" aria-selected="' + up + '" class="' + (up ? 'on' : '') + '" onclick="BPM.authMode(\'up\')">Sign up</button><button type="button" role="tab" aria-selected="' + !up + '" class="' + (up ? '' : 'on') + '" onclick="BPM.authMode(\'in\')">Log in</button></div>'
-    + '<p>' + esc(A.why || (up ? 'Optional. You can search, call and get quotes without one. An account keeps your saved pros on every device and lets you follow your project once you hire.' : 'Log in to your homeowner account.')) + '</p>'
+    + '<p>' + esc(A.why || (up ? 'Optional. You can search, check and call without one. An account keeps your saved pros on every device and lets you follow your project once you hire.' : 'Log in to your homeowner account.')) + '</p>'
     + '<form class="fm" onsubmit="event.preventDefault();BPM.authGo(this)" novalidate>'
     + (up ? '<label>Your name<input name="name" autocomplete="name" required></label>' : '')
     + '<label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>'
