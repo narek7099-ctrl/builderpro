@@ -2894,7 +2894,7 @@ var ls = { get: function (k) { try { return localStorage.getItem(k) || ''; } cat
 var T = (function () {
   var forced = /[?&]track=1\b/.test(location.search);
   try { if (forced) sessionStorage.setItem('bpm_track', '1'); else forced = sessionStorage.getItem('bpm_track') === '1'; } catch (e) {}
-  var on = forced || (!/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname) && !navigator.webdriver);
+  var on = forced || (!/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname) && !navigator.webdriver && !/bot|crawl|spider|slurp|lighthouse|preview|headless|externalagent|facebookexternalhit|GoogleOther|Google-|adbeat/i.test(navigator.userAgent));   /* search and AI robots run the page too; only people count */
   var rid = function () { var a = ''; for (var i = 0; i < 20; i++) a += 'abcdefghijklmnopqrstuvwxyz0123456789'.charAt(Math.floor(Math.random() * 36)); return a; };
   var vid = ls.get('bpm_vid'); if (!vid) { vid = rid(); ls.set('bpm_vid', vid); }
   var sid = ''; try { sid = sessionStorage.getItem('bpm_sid') || ''; if (!sid) { sid = rid(); sessionStorage.setItem('bpm_sid', sid); } } catch (e) { sid = rid(); }

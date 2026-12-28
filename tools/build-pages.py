@@ -83,7 +83,7 @@ def crumb(items): return {'@type': 'BreadcrumbList', 'itemListElement': [{'@type
 TRACK = r"""<script>
 /* counts this visit and clicks (phone taps, contractor sign-ups) for Command Center > Website. No names, numbers or IPs. */
 (function(){try{
-var on=/[?&]track=1\b/.test(location.search)||(!/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)&&!navigator.webdriver&&!/bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent));
+var on=/[?&]track=1\b/.test(location.search)||(!/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)&&!navigator.webdriver&&!/bot|crawl|spider|slurp|lighthouse|preview|headless|externalagent|facebookexternalhit|GoogleOther|Google-|adbeat/i.test(navigator.userAgent));
 if(!on)return;var K='__ANON__',U='https://ttzwzouhiwdwamuimhpo.supabase.co/rest/v1/rpc/market_track';
 function rid(){var a='';for(var i=0;i<20;i++)a+='abcdefghijklmnopqrstuvwxyz0123456789'.charAt(Math.floor(Math.random()*36));return a;}
 function g(s,k){try{return s.getItem(k)||''}catch(e){return ''}}function p(s,k,v){try{s.setItem(k,v)}catch(e){}}
