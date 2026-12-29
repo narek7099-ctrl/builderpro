@@ -18,7 +18,7 @@ Then: python3 tools/build-pages.py (site/assemble.py runs it too).
 
 Every page counts visits and clicks (phone taps, contractor sign-up clicks) through market_track, like the search.
 """
-import datetime, gzip, hashlib, html, io, json, os, re, sys
+import collections, datetime, gzip, hashlib, html, io, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://builderpro-os.com'
@@ -374,10 +374,10 @@ def area_of(city, F):
     return 'la' if city == 'LOS ANGELES' else 'sf' if city == 'SAN FRANCISCO' else {'San Diego': 'sdc', 'Marin': 'marin'}.get(F['county'].get(city), '')
 
 
-def city_numbers(t, c, name, F, JV):
+def city_numbers(t, c, name, F, JV, co=0):
     """what the state's list says about this trade in this city, next to all of California"""
     slug, plural, one, q, cls, work = TR[t]
-    n, yrs, ins, ex, new, zips = F['city']['%s|%s' % (t, c)]; N, Y, INS, EX, NEW = F['trade'][t]
+    n, yrs, ins, ex, new, zips = F['co' if co else 'city']['%s|%s' % (t, c)]; N, Y, INS, EX, NEW = F['trade'][t]
     must = EX * 50 < N   # the state requires a policy from everyone in this trade
     cards = [('Active licenses', cn(n), 'Out of %s in California.' % cn(N)),
              ('Half licensed longer than', '%d years' % yrs, 'Across California it\'s %d years.' % Y),
@@ -387,7 +387,7 @@ def city_numbers(t, c, name, F, JV):
     px = []
     if zips: px.append('The most %s are based in ZIP %s <b>%s</b>.' % (E(plural.lower() if plural != 'HVAC contractors' else plural), 'code' if len(zips) == 1 else 'codes', ', '.join(zips)))
     if not must and ex: px.append('%s of the %s filed a form saying they have no employees. That\'s allowed, but if a crew shows up, ask who covers them if someone gets hurt.' % (cn(ex), cn(n)))
-    k = KIND.get(t); a = area_of(c, F)
+    k = KIND.get(t); a = {'SAN DIEGO': 'sdc', 'MARIN': 'marin'}.get(c, '') if co else area_of(c, F)
     if k and a and a in JV['kinds'][k[0]]:
         v = JV['kinds'][k[0]][a]
         px.append('The middle %s permit in %s says <b>%s</b>, and half fall between %s and %s. Real quotes often run higher. <a href="%s">What home projects cost</a>.' % (k[1], {'la': 'the City of Los Angeles', 'sf': 'San Francisco', 'sdc': 'San Diego County', 'marin': 'Marin County'}[a], usd(v[2]), usd(v[1]), usd(v[3]), COSTS))
@@ -401,20 +401,42 @@ def pro_links():
     return json.load(gzip.open(f, 'rt', encoding='utf-8')) if os.path.exists(f) else {'url': {}, 'busy': {}, 'hubs': []}
 
 
+BIG = 150      # the cities that had pages first keep the lower bar
+MIN_MORE = 8   # every other city, and every county
+
+
+def live_pages(data, co=0):
+    """the trade and city (or county) pages that get made"""
+    big = set(data['cities'][:BIG])
+    return {(p['t'], p['c']): p for p in data['pages'] if bool(p.get('co')) == bool(co) and p['t'] in TR and p['c'] not in OUT_OF_STATE
+            and p['n'] >= (MIN_N if not co and p['c'] in big else MIN_MORE) and not (co and p['c'] == 'SAN FRANCISCO')}   # San Francisco the county is San Francisco the city
+
+
+def co_slug(k): return city_slug(k) + '-county'
+
+
 def cities_pages(data):
     cities = [c for c in data['cities'] if c not in OUT_OF_STATE]; links = pro_links(); F = facts_(); JV = job_values()
-    pages = {(p['t'], p['c']): p for p in data['pages'] if p['n'] >= MIN_N and p['t'] in TR and p['c'] not in OUT_OF_STATE}
+    pages = live_pages(data); cpages = live_pages(data, 1)
+    county_of = {c: k.upper() for c, k in F['county'].items()}
+    in_county = collections.defaultdict(list)
+    for (t_, c_), p_ in pages.items():
+        if county_of.get(c_): in_county[(t_, county_of[c_])].append((c_, p_['n']))
+    for v in in_county.values(): v.sort(key=lambda x: (-x[1], x[0]))
+    counties = sorted({k for _, k in cpages})
     made = []
-    for (t, c), p in pages.items():
+    for (t, c, co), p in [((t, c, 0), p) for (t, c), p in pages.items()] + [((t, c, 1), p) for (t, c), p in cpages.items()]:
         slug, plural, one, q, cls, work = TR[t]
-        cn = title_case(c); cs = city_slug(c); n = p['n']
+        cn = title_case(c) + (' County' if co else ''); cs = co_slug(c) if co else city_slug(c); n = p['n']
+        kc = c if co else county_of.get(c, ''); khas = bool(kc) and (t, kc) in cpages
+        near = title_case(in_county[(t, c)][0][0]) if co and in_county.get((t, c)) else cn   # the search takes a city or ZIP
         path = 'ca/%s/%s/index.html' % (slug, cs)
         rows = []
         for lic, name, zip_, ph, issued, wc, bonded, exp, classes in p['rows']:
             yrs = YEAR - issued if issued else 0
             nm = title_case(name); tel = re.sub(r'\D', '', ph or '')
             labels = [CA_LABEL[x] for x in classes if x in CA_LABEL][:3]
-            prof = '/?s=%s&near=%s&id=ca:%s' % (q.replace(' ', '+'), cn.replace(' ', '+'), lic)
+            prof = '/?s=%s&near=%s&id=ca:%s' % (q.replace(' ', '+'), near.replace(' ', '+'), lic)
             prof = links['url'].get(lic, prof)
             facts = ['Licensed %d %s' % (yrs, 'year' if yrs == 1 else 'years') if yrs else 'Newly licensed']
             if wc: facts.append('<span class="ok">Workers\' comp</span>')
@@ -424,23 +446,24 @@ def cities_pages(data):
                         '<div class="m">%s · %s%s</div><div class="x">%s</div></div><div class="a">%s<a class="btn line sm" href="%s">Details</a></div></div>' % (
                             E(lic), prof, E(nm), E(' · '.join(labels) or plural), E(cn), (' ' + E(zip_)) if zip_ else '', ' · '.join(facts),
                             ('<a class="btn mint sm" href="tel:%s" data-t="call_click" data-pro="ca:%s"><span class="ms">call</span>Call</a>' % (tel, E(lic))) if phone(tel) else '', prof))
-        other_trades = [TR[x] for x in TR if x != t and (x, c) in pages]
-        other_cities = [x for x in cities if x != c and (t, x) in pages]
+        other_trades = [TR[x] for x in TR if x != t and (x, c) in (cpages if co else pages)]
+        nearby = [x for x, _ in in_county.get((t, kc), []) if x != c][:None if co else 36]
+        other_cities = [x for x in cities[:60] if x != c and (t, x) in pages and x not in nearby][:24]
         qa = [
-            ('How many licensed %s are in %s, CA?' % (plural.lower(), cn), 'There are %d %s in %s with an active California contractor license, according to the Contractors State License Board\'s public list.' % (n, plural.lower(), cn)),
+            ('How many licensed %s are in %s, CA?' % (plural.lower(), cn), 'There are %s %s in %s with an active California contractor license, according to the Contractors State License Board\'s public list.' % (format(n, ','), plural.lower(), cn)),
             ('How do I check a %s\'s license in California?' % one, 'Look up their license number on the Contractors State License Board\'s website (cslb.ca.gov). Check that it\'s active, that it covers your kind of work, and whether they carry workers\' comp and a bond. Every listing on BuilderPro shows these facts.'),
             ('How much can a contractor ask for up front in California?', 'For most home improvement jobs, California law limits the down payment to 10% of the contract price or $1,000, whichever is less. Be wary of anyone asking for more before work starts.'),
             ('Do I need an account to contact a %s on BuilderPro?' % one, 'No. You can search, check a license and call without making an account.'),
         ]
         body = ('<section class="hero" style="padding-bottom:26px"><div class="wrap"><div class="crumbs"><a href="/">BuilderPro</a> › <a href="/ca/">California</a> › <a href="/ca/%s/">%s</a> › %s</div>'
-                '<h1>%s in %s, CA</h1><p class="lead">%d %s in %s have an active California license. Compare license, insurance and years in business, then call them yourself. No account needed.</p>'
-                '%s%s</div></section>') % (slug, E(plural), E(cn), E(plural), E(cn), n, E(plural.lower()), E(cn), search_form(q, cn, 'Search'), OKROW)
+                '<h1>%s in %s, CA</h1><p class="lead">%s %s in %s have an active California license. Compare license, insurance and years in business, then call them yourself. No account needed.</p>'
+                '%s%s</div></section>') % (slug, E(plural), E(cn), E(plural), E(cn), format(n, ','), E(plural.lower()), E(cn), search_form(q, near, 'Search'), OKROW)
         body += ('<section class="sec" style="padding-top:0"><div class="wrap"><h2>Longest-licensed %s in %s</h2><p class="sub">From the state license board, sorted by how long they\'ve held their license.</p>'
-                 '<div class="res">%s</div><div class="more"><a class="btn mint" href="/?s=%s&near=%s">See all %d %s in %s</a></div>'
+                 '<div class="res">%s</div><div class="more"><a class="btn mint" href="/?s=%s&near=%s">%s</a></div>'
                  '<p class="note">License facts come from the California Contractors State License Board\'s public list. Check a license before you hire.</p></div></section>') % (
-            E(plural.lower()), E(cn), ''.join(rows), q.replace(' ', '+'), cn.replace(' ', '+'), n, E(plural.lower()), E(cn))
-        if '%s|%s' % (t, c) in F['city']: body += city_numbers(t, c, cn, F, JV)
-        busy = links['busy'].get(slug + '|' + c, [])
+            E(plural.lower()), E(cn), ''.join(rows), q.replace(' ', '+'), near.replace(' ', '+'), 'Search %s near %s' % (E(plural.lower()), E(near)) if co else 'See all %s %s in %s' % (format(n, ','), E(plural.lower()), E(cn)))
+        if '%s|%s' % (t, c) in F['co' if co else 'city']: body += city_numbers(t, c, cn, F, JV, co)
+        busy = [] if co else links['busy'].get(slug + '|' + c, [])
         if len(busy) >= 3:
             body += ('<section class="sec"><div class="wrap"><h2>%s in %s with the most permits</h2><p class="sub">Based here, counted from Los Angeles, San Francisco, San Diego County and Marin County permit records.</p><div class="prs">%s</div>%s</div></section>') % (
                 E(plural), E(cn), ''.join('<a class="pr" href="%s"><b>%s</b><span>%s permits on record</span></a>' % (u, E(nm), format(k, ',')) for nm, u, k, _ in busy),
@@ -455,21 +478,31 @@ def cities_pages(data):
         body += '<section class="sec"><div class="wrap narrow"><h2>Questions</h2>%s</div></section>' % faq_html(qa)
         if other_trades:
             body += '<section class="sec"><div class="wrap"><h2>Other pros in %s</h2><nav class="tchips">%s</nav></div></section>' % (E(cn), ''.join('<a href="/ca/%s/%s/">%s%s in %s</a>' % (x[0], cs, pic(x[3]), E(x[1]), E(cn)) for x in other_trades))
-        if other_cities:
-            body += '<section class="sec"><div class="wrap"><h2>%s in other cities</h2><nav class="links">%s</nav></div></section>' % (E(plural), ''.join('<a href="/ca/%s/%s/">%s</a>' % (slug, city_slug(x), E(title_case(x))) for x in other_cities))
-        made.append(page(path, '%s in %s, CA · %d licensed · BuilderPro' % (plural, cn, n),
-                         '%d licensed %s in %s, CA. Compare license, workers\' comp, bond and years in business, then call them yourself. No account needed.' % (n, plural.lower(), cn),
-                         body, kind='city_view', q=q, near=cn, nav='city',
+        lk = lambda L: ''.join('<a href="/ca/%s/%s/">%s</a>' % (slug, city_slug(x), E(title_case(x))) for x in L)
+        if nearby or (khas and not co):
+            kn = title_case(kc) + ' County'
+            body += '<section class="sec"><div class="wrap"><h2>%s</h2><nav class="links">%s%s</nav></div></section>' % (
+                '%s by city in %s' % (E(plural), E(kn)) if co else '%s near %s' % (E(plural), E(cn)), '<a href="/ca/%s/%s/"><b>All of %s</b></a>' % (slug, co_slug(kc), E(kn)) if khas and not co else '', lk(nearby))
+        if co:
+            oc = [k for k in counties if k != c and (t, k) in cpages]
+            if oc: body += '<section class="sec"><div class="wrap"><h2>%s in other counties</h2><nav class="links">%s</nav></div></section>' % (E(plural), ''.join('<a href="/ca/%s/%s/">%s County</a>' % (slug, co_slug(k), E(title_case(k))) for k in oc))
+        elif other_cities:
+            body += '<section class="sec"><div class="wrap"><h2>%s in California\'s biggest cities</h2><nav class="links">%s</nav><p class="lk"><a href="/ca/%s/">Every city</a></p></div></section>' % (E(plural), lk(other_cities), slug)
+        made.append(page(path, '%s in %s, CA · %s licensed · BuilderPro' % (plural, cn, format(n, ',')),
+                         '%s licensed %s in %s, CA. Compare license, workers\' comp, bond and years in business, then call them yourself. No account needed.' % (format(n, ','), plural.lower(), cn),
+                         body, kind='city_view', q=q, near=near, nav='city',
                          graph=[crumb([('BuilderPro', '/'), ('California', '/ca/'), (plural, '/ca/%s/' % slug), (cn, '/ca/%s/%s/' % (slug, cs))]), faq_ld(qa)]))
     # one trade, every city
     for slug, plural, one, q, cls, work in TRADES:
         cs = [(c, pages[(slug, c)]['n']) for c in cities if (slug, c) in pages]
         if not cs: continue
         body = ('<section class="hero"><div class="wrap"><div class="crumbs"><a href="/">BuilderPro</a> › <a href="/ca/">California</a> › %s</div><h1>%s in California</h1>'
-                '<p class="lead">Licensed %s for %s, by city. Pick yours, or search any ZIP code.</p>%s%s</div></section>'
+                '<p class="lead">Licensed %s for %s, by city and county. Pick yours, or search any ZIP code.</p>%s%s</div></section>'
                 '<section class="sec" style="padding-top:0"><div class="wrap"><nav class="links">%s</nav></div></section>') % (
             E(plural), E(plural), E(plural.lower()), E(work), search_form(q, '', 'Search'), OKROW,
             ''.join('<a href="/ca/%s/%s/">%s <small>%d</small></a>' % (slug, city_slug(c), E(title_case(c)), n) for c, n in cs))
+        ks = [(k, cpages[(slug, k)]['n']) for k in counties if (slug, k) in cpages]
+        if ks: body += '<section class="sec"><div class="wrap"><h2>%s by county</h2><nav class="links">%s</nav></div></section>' % (E(plural), ''.join('<a href="/ca/%s/%s/">%s County <small>%s</small></a>' % (slug, co_slug(k), E(title_case(k)), format(n, ',')) for k, n in ks))
         body += state_numbers(slug, F, JV)
         made.append(page('ca/%s/index.html' % slug, '%s in California by city · BuilderPro' % plural,
                          'Find licensed %s in California by city. Compare license, insurance and years in business, then call them yourself. No account needed.' % plural.lower(),

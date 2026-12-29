@@ -226,7 +226,7 @@ def main():
     for p in pros: by[city_slug(p['city'])].append(p)
     cities = {s for s, v in by.items() if len(v) >= 3}
     data = json.load(io.open(os.path.join(ROOT, 'data', 'ca-city-pages.json'), encoding='utf-8'))
-    citypages = {(x['t'], x['c']) for x in data['pages'] if x['n'] >= B['MIN_N'] and x['t'] in TR}
+    citypages = set(B['live_pages'](data))
     # similar: the same trade in the same city, each one linking to the next six, so every page is linked from others
     ring = collections.defaultdict(list); wide = collections.defaultdict(list)
     for p in sorted(pros, key=lambda p: (-p['n'], p['lic'])): ring[(p['kind'][0], p['city'])].append(p); wide[(p['kind'][0], (p['zip'] or '')[:3])].append(p)
