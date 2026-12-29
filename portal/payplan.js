@@ -107,6 +107,9 @@
     } else if (pay.method === 'insurance') {
       var ded = r2(+(pay.ins || {}).deductible || 0);
       if (ded > 0) out.push({ id: 'ded', kind: 'deductible', name: 'Deductible', amount: ded, when: 'now', trig: agreed(j) });
+      /* an insurer's check the homeowner deposited and pays on by card: billed like any other step, and never
+         marked Received as well, so the money is counted once */
+      ((pay.ins || {}).checks || []).forEach(function (c) { if (c.card && c.status !== 'received' && c.status !== 'denied' && +c.amount > 0) out.push({ id: 'chk:' + c.id, kind: 'inscheck', name: c.name || 'Insurance payment', amount: r2(+c.amount), when: 'now', trig: true }); });
     }
     /* paid in order out of what the customer has paid (for a claim, what the homeowner paid) */
     var rem = r2(+j.collected || 0);
@@ -359,6 +362,7 @@
     if (pay.method === 'financing') body = finHtml(j);
     if (pay.method === 'insurance') body = insHtml(j);
     h.innerHTML = head + body;
+    if (pay.method === 'financing' || pay.method === 'insurance') toldDraw(j);
   };
   function money3(C, paid, owed) {
     return '<div class="pp-m3"><div><small>Price</small><b>' + m2(C) + '</b></div><div><small>Paid</small><b>' + m2(paid) + '</b></div><div class="due"><small>Still owed</small><b>' + m2(Math.max(0, owed)) + '</b></div></div>';
@@ -416,7 +420,7 @@
     var text = 'Hi ' + first + ', you can apply for monthly payments for your project with ' + (f.lender || 'our lender') + ' here: ' + (f.link || '');
     var h = money3(C, paid, C - paid)
       + '<ol class="pp-fin">' + FIN.map(function (x, i) { return '<li class="' + (i < ix ? 'done' : i === ix ? 'now' : '') + '"><i>' + (i < ix || (i === ix && x[0] === 'funded') ? '<span class="ms">check</span>' : i + 1) + '</i><span>' + x[1] + '</span></li>'; }).join('') + '</ol>'
-      + wayHtml(f, first)
+      + '<div id="pp-told"></div>' + wayHtml(f, first)
       + '<div class="pp-finbox"><div><small>Lender</small><b>' + esc(f.lender || 'Not set') + '</b></div>'
       + (f.approved ? '<div><small>Approved</small><b>' + m2(f.approved) + '</b></div>' : '')
       + (f.funded ? '<div><small>Paid to you</small><b>' + m2(f.funded) + '</b></div><div><small>Lender fee</small><b>' + m2(f.fee || 0) + '</b></div>' : '') + (f.ref ? '<div><small>Tracking number</small><b>' + esc(f.ref) + '</b></div>' : '') + '</div>';
@@ -481,7 +485,9 @@
     var ins = j.pay.ins || {}, ded = r2(+ins.deductible || 0), recv = insReceived(ins);
     var homeowner = Math.max(0, r2((+j.collected || 0) - recv)), dedPaid = Math.min(ded, homeowner);
     var claim = r2(ded + (ins.checks || []).reduce(function (t, c) { return t + (c.status === 'denied' || c.status === 'submitted' ? 0 : (+c.amount || 0)); }, 0));
-    return { ded: ded, dedPaid: dedPaid, recv: recv, claim: claim, owed: Math.max(0, r2(claim - recv - dedPaid)) };
+    var cardAmt = r2((ins.checks || []).reduce(function (t, c) { return t + (c.card && c.status !== 'received' && c.status !== 'denied' ? (+c.amount || 0) : 0); }, 0));
+    var cardPaid = Math.min(cardAmt, Math.max(0, r2(homeowner - dedPaid)));
+    return { ded: ded, dedPaid: dedPaid, recv: recv, cardPaid: cardPaid, claim: claim, owed: Math.max(0, r2(claim - recv - dedPaid - cardPaid)) };
   }
   P.insTotals = function (j) { return j && j.pay && j.pay.method === 'insurance' ? insTotals(j) : null; };
   function insHtml(j) {
@@ -489,20 +495,25 @@
     var tel = String(ins.adjPhone || '').replace(/[^\d+]/g, '');
     var h = '<div class="pp-claim"><div><small>Insurance</small><b>' + esc(ins.carrier || 'Not set') + '</b></div><div><small>Claim</small><b>' + esc(ins.claim || '—') + '</b></div>'
       + '<div><small>Adjuster</small><b>' + esc(ins.adjuster || '—') + (tel ? ' <a href="tel:' + escA(tel) + '">' + esc(ins.adjPhone) + '</a>' : '') + '</b></div></div>'
-      + '<div class="pp-m3"><div><small>Claim total</small><b>' + m2(t.claim) + '</b></div><div><small>Received</small><b>' + m2(t.recv + t.dedPaid) + '</b></div><div class="due"><small>Still owed</small><b>' + m2(t.owed) + '</b></div></div>';
+      + '<div class="pp-m3"><div><small>Claim total</small><b>' + m2(t.claim) + '</b></div><div><small>Received</small><b>' + m2(t.recv + t.dedPaid + t.cardPaid) + '</b></div><div class="due"><small>Still owed</small><b>' + m2(t.owed) + '</b></div></div>';
     if (t.claim > 0 && Math.abs(t.claim - C) > 0.5 && j.status !== 'quote') h += '<div class="pp-warn"><span>Your price is ' + m2(C) + ', the claim adds up to ' + m2(t.claim) + '.</span><button type="button" class="bpx-rowbtn" onclick="BPP.insUseClaim(\'' + j.id + '\')">Use the claim total as the price</button></div>';
-    h += '<table class="pp-it"><tbody>';
+    h += '<div id="pp-told"></div><table class="pp-it"><tbody>';
     h += '<tr><td><b>Deductible</b><small>from the homeowner</small></td><td>' + m2(t.ded) + '</td><td><span class="pjk-tag ' + (t.ded > 0 && t.dedPaid >= t.ded - 0.009 ? 'ok">Paid' : ded && ded.state === 'sent' ? 'on">Invoice sent' : '">Due') + '</span></td><td>'
       + (ded && ded.state === 'due' ? '<button type="button" class="bpx-rowbtn" onclick="BPP.bill(\'' + j.id + '\',\'ded\')">Send invoice</button>' : '')
       + (ded && (ded.state === 'due' || ded.state === 'sent') ? '<button type="button" class="bpx-rowbtn" onclick="BPP.paidBy(\'' + j.id + '\',\'ded\')">Mark paid</button>' : '') + '</td></tr>';
     (ins.checks || []).forEach(function (c) {
-      var s = INS_ST[c.status] || [c.status, ''], a = '';
+      var s = INS_ST[c.status] || [c.status, ''], a = '', cs = c.card && c.status !== 'received' && c.status !== 'denied' ? P.step(j, 'chk:' + c.id) : null;
       if (c.status === 'expected' || c.status === 'held' || c.status === 'requested' || c.status === 'approved') a = '<button type="button" class="bpx-rowbtn" onclick="BPP.insGot(\'' + j.id + '\',\'' + c.id + '\')">Received</button>';
       if (c.status === 'submitted') a = '<button type="button" class="bpx-rowbtn" onclick="BPP.insSt(\'' + j.id + '\',\'' + c.id + '\',\'approved\')">Approved</button><button type="button" class="bpx-rowbtn" onclick="BPP.insSt(\'' + j.id + '\',\'' + c.id + '\',\'denied\')">Denied</button>';
       if (c.status === 'endorse') a = '<button type="button" class="bpx-rowbtn" onclick="BPP.insEndorsed(\'' + j.id + '\',\'' + c.id + '\')">Endorsed and deposited</button>';
+      if (c.card && c.status !== 'received' && c.status !== 'denied') {
+        s = !cs || cs.state === 'paid' ? ['Paid by card', 'ok'] : cs.state === 'sent' ? ['Invoice sent', 'on'] : ['To invoice', ''];
+        a = cs && cs.state !== 'paid' ? (cs.state === 'due' ? '<button type="button" class="bpx-rowbtn" onclick="BPP.bill(\'' + j.id + '\',\'chk:' + c.id + '\')">Send invoice</button>' : '')
+          + '<button type="button" class="bpx-rowbtn" onclick="BPP.insCard(\'' + j.id + '\',\'' + c.id + '\',0)">They’ll bring the check instead</button>' : '';
+      }
       if (c.status === 'received') a = '<button type="button" class="bpx-rowbtn" onclick="BPP.insUndo(\'' + j.id + '\',\'' + c.id + '\')">Undo</button>';
       if (c.kind === 'supp' && c.status !== 'received') a += '<button type="button" class="qb-x" aria-label="Remove" onclick="BPP.insDel(\'' + j.id + '\',\'' + c.id + '\')">&times;</button>';
-      h += '<tr><td><b>' + esc(c.name) + '</b><small>' + (c.kind === 'dep' ? 'released after the work is done' : c.kind === 'supp' ? 'supplement' + (c.note ? ': ' + esc(c.note) : '') : 'from ' + esc(ins.carrier || 'the insurer')) + (c.mortgage ? ' · mortgage co. on the check' : '') + (c.at ? ' · ' + day(c.at) : '') + '</small></td>'
+      h += '<tr><td><b>' + esc(c.name) + '</b><small>' + (c.kind === 'dep' ? 'released after the work is done' : c.kind === 'supp' ? 'supplement' + (c.note ? ': ' + esc(c.note) : '') : 'from ' + esc(ins.carrier || 'the insurer')) + (c.mortgage ? ' · mortgage co. on the check' : '') + (c.card ? ' · homeowner deposited it and pays you by card' : c.told && c.status !== 'received' ? ' · the homeowner has it' + (c.told === 'mail' ? ' and is mailing it' : c.told === 'hand' ? ' and will hand it over' : '') : '') + (c.at ? ' · ' + day(c.at) : '') + '</small></td>'
         + '<td>' + m2(c.amount) + '</td><td><span class="pjk-tag ' + s[1] + '">' + s[0] + '</span></td><td>' + a + '</td></tr>';
     });
     h += '</tbody></table>';
@@ -512,6 +523,79 @@
       + (ins.completionAt ? '<span class="bpx-mut">Sent ' + day(ins.completionAt) + (dep && dep.status !== 'received' ? '. Depreciation not in yet: you get a reminder after 30 days.' : '') + '</span>' : '<span class="bpx-mut">When the work is done. It asks the insurer to release the depreciation.</span>') + '</div>';
     return h;
   }
+  P.insCard = function (jid, id, on) { var j = job(jid), c = j && insCheck(j, id); if (!c) return; if (on) c.card = true; else delete c.card; save(); P.render(jid); if (window.bpQbInvs) bpQbInvs(); };
+
+  /* ---------- what the homeowner told us from their project page ----------
+     customer-portal (ins_check, fin_status) writes fixed sentences into the message thread. Here they turn
+     into one tap on the Money tab. Nothing is recorded as paid from this: money still goes through Received,
+     an invoice or Mark funded. Handled notes are remembered on the plan (pay.told). */
+  var TOLD_INS = /^Insurance check: \$([\d,]+(?:\.\d+)?) arrived\.\s*(.*)$/i, TOLD_FIN = /^Financing update:\s*(.*)$/i;
+  function toldParse(m) {
+    var b = String(m.body || ''), x = TOLD_INS.exec(b);
+    if (x) { var r = x[2] || ''; return { id: m.id, at: m.created_at, kind: 'ins', amount: num(x[1]), how: /by card/i.test(r) ? 'card' : /mortgage/i.test(r) ? 'mortgage' : /mail/i.test(r) ? 'mail' : 'hand', text: r }; }
+    x = TOLD_FIN.exec(b); if (!x) return null;
+    var a = /approved for \$([\d,]+(?:\.\d+)?)/i.exec(x[1]);
+    return { id: m.id, at: m.created_at, kind: 'fin', status: a ? 'approved' : 'applied', amount: a ? num(a[1]) : 0, text: x[1] };
+  }
+  /* the open check this one is: the same amount, else the first check if it hasn't come yet, else a new line */
+  function toldCheck(j, amt, used) {
+    var open = ((j.pay.ins || {}).checks || []).filter(function (c) { return c.status !== 'received' && c.status !== 'denied' && c.status !== 'endorse' && !c.card && !c.told && !(used && used[c.id]); });
+    /* a different amount only ever replaces the first check's estimate; the held-back and extra amounts are left alone */
+    return open.filter(function (c) { return Math.abs((+c.amount || 0) - amt) < 1; })[0] || open.filter(function (c) { return c.kind === 'acv' && c.status === 'expected'; })[0] || null;
+  }
+  /* each waiting note gets its own check, oldest note first */
+  function toldPick(j, list, id) {
+    var used = {}, hit = null;
+    (list || []).some(function (t) { if (t.kind !== 'ins') return false; var c = toldCheck(j, t.amount, used); if (c) used[c.id] = 1; if (String(t.id) === String(id)) { hit = c; return true; } return false; });
+    return hit;
+  }
+  function toldDraw(j) {
+    var h = $('pp-told'); if (!h || !window.bpCustMsgs || j.sample) return;
+    var jid = j.id, method = j.pay.method;
+    bpCustMsgs(jid).then(function (ms) {
+      var host = $('pp-told'), jj = job(jid); if (!host || !jj || !jj.pay || (hostOf() || {}).getAttribute('data-jid') !== jid) return;
+      var done = jj.pay.told || {}, f = jj.pay.fin || {}, first = esc(String(jj.name || 'The homeowner').split(' ')[0]);
+      var list = (ms || []).filter(function (m) { return m && m.from_customer; }).map(toldParse).filter(function (t) {
+        if (!t || done[t.id] || t.kind !== (method === 'insurance' ? 'ins' : 'fin')) return false;
+        if (t.kind === 'fin') { var ix = ['offered', 'applied', 'approved', 'funded'].indexOf(f.status || 'offered'); return ix < (t.status === 'approved' ? 2 : 1); }
+        return true;
+      });
+      host.innerHTML = list.map(function (t) {
+        var say, act;
+        if (t.kind === 'ins') {
+          var c = toldPick(jj, list, t.id), diff = c && Math.abs((+c.amount || 0) - t.amount) >= 1;
+          say = '<b>' + first + ' got a ' + m2(t.amount) + ' check from the insurer.</b><span>' + (t.how === 'card' ? 'They deposited it and want to pay you by card.' : t.how === 'mortgage' ? 'It is made out to them and their mortgage company, so it needs the mortgage company’s signature first.' : t.how === 'mail' ? 'They are mailing it to you.' : 'They will hand it to you.')
+            + (c ? ' This looks like “' + esc(c.name) + '”' + (diff ? ', which you had at ' + m2(c.amount) + '. It changes to ' + m2(t.amount) + '.' : '.') : ' It goes on the claim as a new check.') + '</span>';
+          act = t.how === 'card' ? 'Bill it by card' : 'Add it to the claim';
+        } else {
+          say = '<b>' + first + (t.status === 'approved' ? ' says they were approved for ' + m2(t.amount) + '.' : ' says they applied.') + '</b><span>Check it with ' + esc(f.lender || 'the lender') + ' if you want to be sure. Nothing counts as paid until the money lands in your bank.</span>';
+          act = t.status === 'approved' ? 'Mark approved' : 'Mark applied';
+        }
+        return '<div class="pp-told"><span class="ms" aria-hidden="true">' + (t.kind === 'ins' ? 'mail' : 'account_balance') + '</span><div>' + say + '<small>From their project page, ' + day(Date.parse(t.at)) + '</small></div>'
+          + '<div class="pp-told-a"><button type="button" class="bpx-addbtn sm" onclick="BPP.toldDo(\'' + jid + '\',\'' + escA(t.id) + '\')">' + act + '</button><button type="button" class="bpx-rowbtn" onclick="BPP.toldDo(\'' + jid + '\',\'' + escA(t.id) + '\',1)">Dismiss</button></div></div>';
+      }).join('');
+      P._told = list;
+    }).catch(function () {});
+  }
+  P.toldDo = function (jid, id, skip) {
+    var j = job(jid), t = (P._told || []).filter(function (x) { return String(x.id) === String(id); })[0]; if (!j || !j.pay || !t) return;
+    if (skip) (j.pay.told = j.pay.told || {})[t.id] = Date.now();
+    if (skip) { save(); P.render(jid); return; }
+    if (t.kind === 'fin') {
+      var f = j.pay.fin = j.pay.fin || {};
+      if (t.status === 'approved') { f.status = 'approved'; f.approved = r2(t.amount); f.approvedAt = Date.now(); if (!f.appliedAt) f.appliedAt = Date.now(); }
+      else { f.status = 'applied'; f.appliedAt = Date.now(); }
+      (j.pay.told = j.pay.told || {})[t.id] = Date.now();
+      save(); P.render(jid); toast(t.status === 'approved' ? 'Marked approved for ' + m2(t.amount) + '.' : 'Marked applied.', 'success'); return;
+    }
+    var ins = j.pay.ins = j.pay.ins || {}, c = toldPick(j, P._told, t.id);
+    if (!c) { c = { id: uid('ic'), kind: 'supp', name: 'Insurance check', status: 'approved' }; (ins.checks = ins.checks || []).push(c); }
+    c.amount = r2(t.amount); c.told = t.how; c.toldAt = Date.now(); (j.pay.told = j.pay.told || {})[t.id] = Date.now();
+    if (t.how === 'mortgage') c.mortgage = true;
+    if (t.how === 'card') c.card = true;
+    save(); P.render(jid); if (window.bpQbInvs) bpQbInvs();
+    toast(t.how === 'card' ? 'Added. Send the invoice and they can pay by card.' : t.how === 'mortgage' ? 'Added. Mark it when the mortgage company has signed and it is deposited.' : 'Added. Tap Received when the check is in your hand.', 'success');
+  };
   function insCheck(j, id) { return ((j.pay.ins || {}).checks || []).filter(function (c) { return c.id === id; })[0]; }
   P.insGot = function (jid, id) {
     var j = job(jid), c = j && insCheck(j, id); if (!c) return;

@@ -127,6 +127,8 @@
   }
 
   /* ------------------------------------------------------------ the tab --- */
+  /* the thread for one job, for the Money tab (portal/payplan.js reads what the homeowner told us) */
+  window.bpCustMsgs = function (jobId) { return isCrew() || !jobId ? Promise.resolve([]) : DB.sel('customer_messages', { job_id: jobId }); };
   window.bpCustTabOpen = function (j) {
     if (isCrew() || !j) return;
     C.job = j.id;
