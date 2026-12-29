@@ -67,6 +67,13 @@ window.bpOpenPortal=bpOpenPortal;
 """
 
 
+def strip_notes(s):
+    """the notes to ourselves stay in site/market.html: the page people download goes without them"""
+    s = re.sub(r'<!--(?!\[if).*?-->\n?', '', s, flags=re.S)
+    keep = lambda m: '' if '`' not in m.group(0) else m.group(0)
+    return re.sub(r'^[ \t]*/\*(?:(?!\*/).)*\*/[ \t]*\n', keep, s, flags=re.S | re.M)
+
+
 def build():
     s = io.open(SRC, encoding='utf-8').read()
     anon = re.search(r'var BP_ANON="([^"]+)"', s).group(1)
@@ -111,7 +118,7 @@ def build():
             ctr = ctr.replace(a, b)
         io.open(os.path.join(ROOT, 'contractors.html'), 'w', encoding='utf-8').write(ctr)
         s = s_site
-        page = io.open(market, encoding='utf-8').read()
+        page = strip_notes(io.open(market, encoding='utf-8').read())
         assert '<head>\n' in page and "BP_ANON = '__ANON__'" in page
         s = page.replace('<head>\n', '<head>\n' + FORWARD, 1).replace("BP_ANON = '__ANON__'", "BP_ANON = '%s'" % anon, 1)
         # photo and video slots (2026-12-11): every file in assets/market/media/ fills the slot named
@@ -149,6 +156,18 @@ def build():
         chk, n_d = re.subn(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Check any California contractor before you hire: license status, workers\' comp, bond, permits and state board action in one free report. Search by name or license number.">', chk, count=1)
         chk, n_o = re.subn(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Free report on any California contractor: license, insurance, bond and permit history from public records.">', chk, count=1)
         assert n_d == 1 and n_o == 1
+        # what people ask about checking a contractor: in the page itself, so search engines that don't run scripts read it too
+        more = io.open(os.path.join(ROOT, 'site', 'check-more.html'), encoding='utf-8').read()
+        qa = re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', more, re.S); assert len(qa) >= 5
+        plain = lambda t: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', t)).replace('&amp;', '&').strip()
+        url = 'https://builderpro-os.com/check.html'
+        graph = [{'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'BuilderPro', 'item': 'https://builderpro-os.com/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Check a contractor', 'item': url}]},
+                 {'@type': 'WebApplication', 'name': 'Contractor check', 'url': url, 'applicationCategory': 'UtilitiesApplication', 'operatingSystem': 'Web', 'isAccessibleForFree': True, 'areaServed': 'California, United States',
+                  'description': 'Free report on any California contractor: license, workers\' comp, bond, permits and state board action.', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
+                  'publisher': {'@type': 'Organization', 'name': 'BuilderPro', 'url': 'https://builderpro-os.com/'}},
+                 {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': plain(q), 'acceptedAnswer': {'@type': 'Answer', 'text': plain(a)}} for q, a in qa]}]
+        assert chk.count('<footer class="ft">') == 1
+        chk = chk.replace('<footer class="ft">', more + '<footer class="ft">').replace('</head>', '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':')) + '</script>\n</head>', 1)
         io.open(os.path.join(ROOT, 'check.html'), 'w', encoding='utf-8').write(chk)
     elif os.path.exists(os.path.join(ROOT, 'site', 'COMING_SOON')):
         full = s.replace('<head>\n', '<head>\n<meta name="robots" content="noindex">\n', 1)

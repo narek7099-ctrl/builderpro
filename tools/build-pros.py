@@ -16,6 +16,8 @@ Refresh the data: grant execute on pro_page_rows and zip_city_list to anon, pull
 tools/data/. This is not run by site/assemble.py: the pages only change when the data or this file does.
 """
 import collections, datetime, gzip, html, io, json, os, re, runpy, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import license_pages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = runpy.run_path(os.path.join(ROOT, 'tools', 'build-pages.py'), run_name='lib')
@@ -48,6 +50,15 @@ KINDTXT = {'Heating and air': 'heating and air', 'New building': 'new buildings'
            'Pool or spa': 'pools and spas', 'Fire sprinklers': 'fire sprinklers', 'Electrical': 'electrical work', 'Plumbing': 'plumbing', 'Roofing': 'roofing', 'Solar': 'solar', 'Demolition': 'demolition'}
 MON = 'January February March April May June July August September October November December'.split()
 plural = lambda n, one, many=None: '%s %s' % (format(n, ','), one if n == 1 else many or one + 's')
+def with_note(t, note): return E(t) + note if note else t
+
+
+def lic_note(cls):
+    """links to what each of their licenses covers (/licenses/)"""
+    got = [c for c in cls if license_pages.url(c)][:4]
+    return ' See what ' + ('a ' if got[0] != 'A' else 'an ') + ', '.join('<a href="%s">%s</a>' % (license_pages.url(c), license_pages.BY[c]['c']) for c in got) + ' license covers.' if got else ''
+
+
 def day(s, d=True): y, m, x = s.split('-'); return '%s %s%s' % (MON[int(m) - 1], '%d, ' % int(x) if d else '', y)
 def usd(n):
     n = int(n)
@@ -153,7 +164,7 @@ def pro_page(p, similar, cities, citypages):
     tslug = p['kind'][1]; tcity = (tslug, p['city'].upper()) in citypages
     crumbs = [('BuilderPro', '/'), ('California', '/ca/')] + ([(p['cn'], '/ca/contractors/%s/' % cs)] if hub else [('Contractors', '/ca/contractors/')]) + [(nm, p['url'])]
     qa = [('Is %s licensed?' % nm, 'Yes. License #%s was active on the state license board\'s list when we last read it on %s, and it runs through %s. <a href="https://www.cslb.ca.gov/%s" rel="nofollow noopener" target="_blank">Check it with the state</a> before you sign.' % (lic, day(p['asof']), day(p['exp']), lic)),
-          ('What kind of work does %s do?' % nm, 'Their license covers %s.%s' % (join(l.lower() if l != 'HVAC' else l for l in labels[:6]) if labels else 'contracting work', ' Most of their permits are for %s.' % join(main) if main else '')),
+          ('What kind of work does %s do?' % nm, with_note('Their license covers %s.%s' % (join(l.lower() if l != 'HVAC' else l for l in labels[:6]) if labels else 'contracting work', ' Most of their permits are for %s.' % join(main) if main else ''), lic_note(p['cls']))),
           ('Where does %s work?' % nm, 'They\'re based in %s.%s' % (where(p), ' Their permits are mostly in %s.' % join([c for c, _ in zones[:4]]) if zones else ' Their permits are in %s.' % join(p['areas'])))]
     body = ('<section class="hero ph"><div class="wrap"><div class="crumbs">%s</div><div class="ph1">%s<div><h1>%s</h1><p class="ph2">%s in %s · License #%s</p></div></div><p class="lead">%s</p>'
             '<div class="acts"><a class="btn mint" rel="nofollow" href="%s">See the full report</a>%s<a class="btn line" rel="nofollow" href="%s">Reviews and contact</a><button class="btn line" type="button" data-share="__SH__" data-t="share" data-pro="ca:__LIC__"><span class="ms">ios_share</span><span>Send to someone</span></button></div></div></section>').replace('__SH__', E('The license, insurance and permit record for %s' % nm)).replace('__LIC__', lic) % (
@@ -172,7 +183,7 @@ def pro_page(p, similar, cities, citypages):
         body += '<section class="sec"><div class="wrap"><h2>Similar contractors%s</h2><p class="sub">Compare at least three before you hire.</p><div class="prs">%s</div><p class="lk">%s</p></div></section>' % (
             ' in ' + E(p['cn']) if all(q['city'] == p['city'] for q in similar) else ' nearby', ''.join(row(q) for q in similar),
             ' · '.join((['<a href="/ca/contractors/%s/">All contractors in %s</a>' % (cs, E(p['cn']))] if hub else []) + (['<a href="/ca/%s/%s/">%s in %s</a>' % (tslug, cs, E(TR[tslug][1]), E(p['cn']))] if tcity else []) + ['<a href="/check.html">Check any contractor</a>']))
-    body += ('<section class="sec"><div class="wrap"><div class="band"><div><h2>Is this your business?</h2><p>Claim it free to add photos, reviews and services, and to get quote requests from homeowners. No fee per lead.</p></div>'
+    body += ('<section class="sec"><div class="wrap"><div class="band"><div><h2>Is this your business?</h2><p>Claim it free to add photos, reviews and services, so homeowners see your side before they call. No fee per lead.</p></div>'
              '<div class="cl"><a class="btn mint" href="/signup.html?utm_source=propage" data-t="pro_signup_click" data-pro="ca:%s">Claim this page</a><a href="/contractors-badge.html?lic=%s" data-t="pro_cta">Rated 4.0 or higher? Get your website badge</a><a href="mailto:support@builderpro-os.com?subject=Page%%20for%%20license%%20%s">Something wrong? Ask us to fix or remove it</a></div></div>'
              '<p class="note">%s hasn\'t joined or paid BuilderPro. This page is made from public records and isn\'t a recommendation.</p></div></section>') % (lic, lic, lic, E(nm))
     biz = {'@type': p['kind'][3], '@id': SITE + p['url'] + '#biz', 'name': nm, 'url': SITE + p['url'], 'address': {'@type': 'PostalAddress', 'addressLocality': p['cn'], **({'addressRegion': 'CA'} if p['ca'] else {}), 'postalCode': p['zip'], 'addressCountry': 'US'},
@@ -242,7 +253,7 @@ def main():
     for base, ok in (('ca/pro', keep), ('ca/contractors', cities)):
         for d in os.listdir(os.path.join(ROOT, base)):
             if d != 'index.html' and d not in ok: shutil.rmtree(os.path.join(ROOT, base, d)); gone += 1
-    asof = max(p['asof'] for p in pros)
+    asof = max([PAGES_DAY] + [p['asof'] for p in pros])   # when the page last changed: its facts or its wording
     io.open(os.path.join(ROOT, 'data', 'pros-sitemap.json'), 'w', encoding='utf-8').write(json.dumps([['/ca/contractors/', asof]] + [['/ca/contractors/%s/' % s, asof] for s in sorted(cities)] + [[p['url'], asof] for p in pros], separators=(',', ':')))
     # for tools/build-pages.py: who has a page, and the busiest per trade and city
     busy = collections.defaultdict(list)
@@ -259,5 +270,6 @@ def main():
     print('contractor pages: %d, city lists: %d, changed %d, removed %d' % (len(pros), len(cities), changed, gone))
 
 
+PAGES_DAY = '2026-12-29'   # bump when the wording of these pages changes
 TODAY = datetime.date(2026, 12, 26)   # the day the data was read: ages and years on the pages count from here
 if __name__ == '__main__': main()

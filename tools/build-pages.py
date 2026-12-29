@@ -18,13 +18,17 @@ Then: python3 tools/build-pages.py (site/assemble.py runs it too).
 
 Every page counts visits and clicks (phone taps, contractor sign-up clicks) through market_track, like the search.
 """
-import datetime, gzip, hashlib, html, io, json, os, re
+import datetime, gzip, hashlib, html, io, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://builderpro-os.com'
 E = html.escape
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import license_pages
+lic_link = license_pages.lic_link
 YEAR = datetime.date.today().year
 DATA_DAY = '2026-12-26'   # when data/ca-city-pages.json was last read
+PAGES_DAY = '2026-12-29'  # when what these pages say last changed (the sitemap's date): bump it with the data or the wording
 
 # slug, plural, singular, what the search box searches for, license classes, a line about the work
 TRADES = [
@@ -120,12 +124,12 @@ def page(path, title, desc, body, kind='visit', q='', near='', graph=None, nav='
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
             '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">',
             '<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block" rel="stylesheet">',
-            '<link rel="stylesheet" href="/assets/market/pages.css?v=%s">' % VER] + (['<link rel="stylesheet" href="/assets/market/pro.css">'] if path.startswith(('ca/', 'guides/')) else [])
+            '<link rel="stylesheet" href="/assets/market/pages.css?v=%s">' % VER] + (['<link rel="stylesheet" href="/assets/market/pro.css">'] if path.startswith(('ca/', 'guides/', 'licenses/')) else [])
     if depth:  # pages at the root get the share image from tools/seo.py, like every other page there
         head.append('<meta property="og:site_name" content="BuilderPro"><meta property="og:image" content="%s/%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="%s/%s">' % (SITE, og(path), SITE, og(path)))
     if graph: head.append(ld({'@context': 'https://schema.org', '@graph': graph}))
     head.append('</head>')
-    pro_side = nav in ('pros', 'how', 'price')
+    pro_side = nav in ('pros', 'how', 'price', 'trade')
     links = ([('/', 'Find a pro', 'find'), ('/contractors.html', 'For contractors', 'pros'), ('/contractors-how-it-works.html', 'How it works', 'how'), ('/contractors-pricing.html', 'Pricing', 'price')]
              if pro_side else [('/', 'Find a pro', 'find'), ('/?match=1', 'AI match', 'ai'), ('/ca/', 'Pros by city', 'city'), ('/?view=saved', 'Saved pros', 'saved')])
     navh = ''.join('<a class="tl%s%s" href="%s"%s>%s%s</a>' % (' on' if k == nav else '', ' ai' if k == 'ai' else '', h, ' data-t="pro_cta"' if k in ('pros', 'how', 'price') else '', '<span class="ms">auto_awesome</span>' if k == 'ai' else '', t) for h, t, k in links)
@@ -135,8 +139,8 @@ def page(path, title, desc, body, kind='visit', q='', near='', graph=None, nav='
            '<nav class="nav" aria-label="Main">%s</nav>%s</div></header>' % (navh, right))
     foot = ('<footer class="ft"><div class="wrap"><div class="ft-g">'
             '<div><span class="ft-brand"><img src="/assets/brand/logo-mark-64.png" alt="" width="24" height="24">BuilderPro</span><p>Find a licensed contractor in California. Free for homeowners, and no account needed.</p></div>'
-            '<nav aria-label="Homeowners"><b>Homeowners</b><a href="/">Search pros</a><a href="/?view=saved">Saved pros</a><a href="/ca/">Pros by city</a><a href="/guides/">Hiring guides</a><a href="/?view=projects">My projects</a></nav>'
-            '<nav aria-label="Contractors"><b>Contractors</b><a href="/contractors.html" data-t="pro_cta">For contractors</a><a href="/contractors-how-it-works.html" data-t="pro_cta">How it works</a><a href="/contractors-pricing.html" data-t="pro_cta">Pricing</a><a href="/app.html">Contractor log in</a></nav>'
+            '<nav aria-label="Homeowners"><b>Homeowners</b><a href="/">Search pros</a><a href="/check.html">Check a contractor</a><a href="/ca/">Pros by city</a><a href="/licenses/">License types</a><a href="/guides/home-project-costs-california/">What jobs cost</a><a href="/guides/">Hiring guides</a><a href="/?view=projects">My projects</a></nav>'
+            '<nav aria-label="Contractors"><b>Contractors</b><a href="/contractors.html" data-t="pro_cta">For contractors</a><a href="/contractors-how-it-works.html" data-t="pro_cta">How it works</a><a href="/contractors-pricing.html" data-t="pro_cta">Pricing</a><a href="/contractors-by-trade.html" data-t="pro_cta">By trade</a><a href="/app.html">Contractor log in</a></nav>'
             '<nav aria-label="Company"><b>BuilderPro</b><a href="mailto:support@builderpro-os.com">Contact us</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="tel:+18184531111">818-453-1111</a></nav>'
             '</div><div class="ft-b"><span>© BuilderPro · California</span><span>License facts come from the California Contractors State License Board\'s public list.</span></div></div></footer>')
     attrs = ' data-k="%s"' % kind + (' data-q="%s"' % E(q) if q else '') + (' data-near="%s"' % E(near) if near else '')
@@ -158,9 +162,9 @@ def contractors():
     qa = [
         ('Is the listing really free?', 'Yes. The Free plan lists your business on BuilderPro with 30 contacts, 3 active jobs at a time, a calendar, estimates and invoices. No card and no time limit.'),
         ('Do you charge per lead?', 'No. Quote requests and calls from your listing cost nothing. We don\'t sell leads, and a homeowner\'s request goes only to the pro they pick (or to 3 pros at most, when they ask us to).'),
-        ('Am I already listed?', 'Probably. Every California contractor with an active license is on BuilderPro from the state license board\'s public list. Claim your listing to add photos, reviews and services, and to take quote requests online.'),
+        ('Am I already listed?', 'Probably. Every California contractor with an active license is on BuilderPro from the state license board\'s public list. Claim your listing to add photos, reviews and services.'),
         ('Why don\'t homeowners need an account?', 'Because sign-up walls lose people. Homeowners search and call without signing up, so more of them actually reach you.'),
-        ('What happens when someone asks me for a quote?', 'Their name, phone, the job and the details land in your BuilderPro Contacts as a new lead, and you get a notification. Call or text them back from the app.'),
+        ('How do homeowners reach me?', 'They tap your number and call you directly. If you use a BuilderPro number, Lisa can answer when you can\'t, and the caller lands in your Contacts as a new lead.'),
         ('Can I cancel?', 'Yes. No contracts and no setup fee. Paid plans start with 14 days free, and you can go back to the Free plan any time.'),
     ]
     body = ('<section class="hero hero2"><div class="wrap h2g"><div class="h2t"><span class="kick"><span class="ms">construction</span>For contractors</span>'
@@ -180,15 +184,15 @@ def contractors():
             'a.addEventListener("error",function(){on(b);p(b)});p(a)})();</script>'
             '</div></section>' % signup)
     body += ('<section class="sec"><div class="wrap"><h2>Why contractors list on BuilderPro</h2><p class="sub">Built for the owner who still answers the phone.</p><div class="grid3">'
-             '<div class="card"><span class="ic"><span class="ms">money_off</span></span><h3>No pay-per-lead</h3><p>Calls and quote requests from your listing are free. We don\'t sell the same lead to five contractors.</p></div>'
-             '<div class="card"><span class="ic"><span class="ms">person_off</span></span><h3>No sign-up wall for homeowners</h3><p>Homeowners call you or ask for a quote with just a name and number. Fewer hoops means more of them reach you.</p></div>'
+             '<div class="card"><span class="ic"><span class="ms">money_off</span></span><h3>No pay-per-lead</h3><p>Calls from your listing are free. We don\'t sell the same lead to five contractors.</p></div>'
+             '<div class="card"><span class="ic"><span class="ms">person_off</span></span><h3>No sign-up wall for homeowners</h3><p>Homeowners see your number and call you, with no account to make first. Fewer hoops means more of them reach you.</p></div>'
              '<div class="card"><span class="ic"><span class="ms">verified</span></span><h3>Your license, front and center</h3><p>Connect your California license and your listing shows it as verified, with your years in business, insurance and bond.</p></div>'
              '<div class="card"><span class="ic b"><span class="ms">notifications_active</span></span><h3>Leads land in your app</h3><p>Every request goes straight into your BuilderPro Contacts with the job details, and your phone buzzes.</p></div>'
              '<div class="card"><span class="ic b"><span class="ms">photo_library</span></span><h3>Photos and reviews</h3><p>Show your work and your reviews from BuilderPro and Yelp, so homeowners pick you before they call.</p></div>'
-             '<div class="card"><span class="ic b"><span class="ms">insights</span></span><h3>See what your listing does</h3><p>How often you showed up in searches, how many people opened your page, tapped your number and asked for a quote.</p></div>'
+             '<div class="card"><span class="ic b"><span class="ms">insights</span></span><h3>See what your listing does</h3><p>How often you showed up in searches, how many people opened your page and tapped your number.</p></div>'
              '</div></div></section>')
     body += ('<section class="sec"><div class="wrap"><div class="band"><div><h2>You\'re probably already listed</h2><p>Every California contractor with an active license is on BuilderPro, from the state license board\'s public list. '
-             'Homeowners can already find you and call the number on your license. Claim your listing to add photos, reviews and services, and to get quote requests online.</p>'
+             'Homeowners can already find you and call the number on your license. Claim your listing to add photos, reviews and services.</p>'
              '<div class="acts" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn mint" href="/signup.html?utm_source=contractors-claim" data-t="pro_signup_click">Claim my listing</a><a class="btn line" href="/">Search for my business</a></div></div>'
              '<div class="vs"><div><span class="ms">check_circle</span><span>Listed free, with your license facts</span></div><div><span class="ms">check_circle</span><span>Quote requests sent only to you</span></div>'
              '<div><span class="ms">check_circle</span><span>No contracts, no fee per lead</span></div><div class="no"><span class="ms">block</span><span>No bidding against five others for the same lead</span></div></div></div></div></section>')
@@ -213,8 +217,8 @@ def how():
             '<div class="acts"><a class="btn mint" href="/signup.html?utm_source=contractors-how" data-t="pro_signup_click">Get your free listing</a><a class="btn line" href="/contractors-pricing.html" data-t="pro_cta">See pricing</a></div></div></section>')
     body += ('<section class="sec"><div class="wrap narrow"><h2>The steps</h2><p class="sub">Most contractors are set up in an afternoon.</p><div class="steps">'
              '<div class="step"><div><h3>Claim or create your listing</h3><p>Sign up with your business name and license number. If you\'re licensed in California, we match you to your state license, so your listing shows as verified with your years in business, insurance and bond.</p><small>Free. No card needed.</small></div></div>'
-             '<div class="step"><div><h3>Homeowners find you</h3><p>They search by trade and ZIP code, like "roofing near 93720". You show up with your license facts, photos, services and reviews, on the map and in the list. BuilderPro pros are shown first, above contractors who haven\'t joined yet.</p><small>They don\'t need an account to search, call you or ask for a quote.</small></div></div>'
-             '<div class="step"><div><h3>They call you or ask for a quote</h3><p>A tap on your number calls you directly. A quote request asks for their name, phone, the job and the details, and lands in your BuilderPro Contacts as a new lead, with a notification on your phone.</p><small>Their request goes to you, and we never sell it. No fee per lead.</small></div></div>'
+             '<div class="step"><div><h3>Homeowners find you</h3><p>They search by trade and ZIP code, like "roofing near 93720". You show up with your license facts, photos, services and reviews, on the map and in the list. BuilderPro pros are shown first, above contractors who haven\'t joined yet.</p><small>They don\'t need an account to search or call you.</small></div></div>'
+             '<div class="step"><div><h3>They call you</h3><p>A tap on your number calls you directly. If you use a BuilderPro number, the caller is saved to your Contacts as a new lead.</p><small>The call goes to you, and we never sell it. No fee per lead.</small></div></div>'
              '<div class="step"><div><h3>You win the job</h3><p>Call or text them back from the app. Send a good, better and best estimate, then a contract they sign on their phone. On paid plans, Lisa answers when you can\'t and texts back missed calls.</p></div></div>'
              '<div class="step"><div><h3>Run it and get paid</h3><p>The job gets a project page the homeowner can follow: the schedule, photos as the work goes, the agreement and the payments. Send invoices, take card payments and see the profit on every job.</p></div></div>'
              '<div class="step"><div><h3>Get reviewed, get found again</h3><p>A review request goes out the day the job wraps. Reviews show on your listing, so the next homeowner picks you.</p></div></div>'
@@ -224,8 +228,8 @@ def how():
              '<div class="card"><span class="ic"><span class="ms">home</span></span><h3>What the homeowner sees</h3><ul>%s</ul></div>'
              '<div class="card"><span class="ic b"><span class="ms">smartphone</span></span><h3>What you see in BuilderPro</h3><ul>%s</ul></div>'
              '</div></div></section>') % (
-        ''.join(ok(x) for x in ['A search with your listing, your license and your reviews', 'Your number, one tap to call', 'A short quote form: no account, no password', 'A project page once they hire you']),
-        ''.join(ok(x) for x in ['New quote requests in Contacts, with the job details', 'Calls answered by Lisa on paid plans', 'Estimates, contracts, jobs, invoices and payments', 'How often your listing was seen, opened and called']))
+        ''.join(ok(x) for x in ['A search with your listing, your license and your reviews', 'Your number, one tap to call', 'No account and no password to reach you', 'A project page once they hire you']),
+        ''.join(ok(x) for x in ['New callers in Contacts, with what they said', 'Calls answered by Lisa on paid plans', 'Estimates, contracts, jobs, invoices and payments', 'How often your listing was seen, opened and called']))
     body += ('<section class="sec"><div class="wrap narrow"><h2>Going live with the full system</h2><p class="sub">On a paid plan we set it up with you. Think days, not months.</p><div class="steps">'
              '<div class="step"><div><h3>Day 1: kickoff call</h3><p>We learn your services, prices, hours and service area.</p></div></div>'
              '<div class="step"><div><h3>Day 2: Lisa learns your business</h3><p>Your AI receptionist is trained on your trade and the way you work.</p></div></div>'
@@ -235,7 +239,7 @@ def how():
     body += ('<section class="sec"><div class="wrap"><div class="band"><div><h2>Start with the free listing</h2><p>Upgrade when you want Lisa, texting and the AI tools. Your contacts and jobs stay where they are.</p></div>'
              '<div><a class="btn mint" href="/signup.html?utm_source=contractors-how" data-t="pro_signup_click">Get your free listing</a> <a class="btn line" href="/contractors-pricing.html" data-t="pro_cta">See pricing</a></div></div></div></section>')
     page('contractors-how-it-works.html', 'How BuilderPro works for contractors · BuilderPro',
-         'How homeowners find you on BuilderPro, how quote requests reach you with no fee per lead, and how BuilderPro runs the job from estimate to paid invoice.',
+         'How homeowners find you on BuilderPro, how they call you with no fee per lead, and how BuilderPro runs the job from estimate to paid invoice.',
          body, kind='pro_cta', graph=[crumb([('BuilderPro', '/'), ('For contractors', '/contractors.html'), ('How it works', '/contractors-how-it-works.html')])], nav='how')
 
 
@@ -308,7 +312,7 @@ def pricing():
                 '<a class="btn %s" href="/signup.html?utm_source=contractors-pricing&plan=%s" data-t="pro_signup_click">%s</a></div>') % (
             ' pop' if pop else '', tag, name, who, price, ' / month' if price != '$0' else ' forever', ''.join(ok(i) for i in items), 'mint' if pop else 'line', name.lower(), cta)
     qa = [
-        ('Do I pay for leads from the website?', 'No. Calls and quote requests from your listing are free on every plan, including Free.'),
+        ('Do I pay for leads from the website?', 'No. Calls from your listing are free on every plan, including Free.'),
         ('How does the 14-day trial work?', 'Sign up and add a card with Stripe. You\'re not charged today. Cancel before the trial ends and you pay nothing; otherwise your plan starts on day 15.'),
         ('Is there a setup fee or a contract?', 'No setup fee and no contract. Your business number, texting registration, training Lisa and importing your customers are part of the plan.'),
         ('Can I change plans later?', 'Yes, in one click. Your customers, jobs, photos and numbers stay right where they are.'),
@@ -342,6 +346,55 @@ def search_form(q, near, label):
 OKROW = '<div class="okrow"><span><span class="ms">check</span>No account needed</span><span><span class="ms">check</span>Call pros directly</span><span><span class="ms">check</span>Free to use</span></div>'
 
 
+def facts_():
+    """totals per city, trade and license class (tools/license-facts.py)"""
+    return json.load(io.open(os.path.join(ROOT, 'data', 'ca-license-facts.json'), encoding='utf-8'))
+
+
+def job_values(): return json.load(io.open(os.path.join(ROOT, 'data', 'job-values.json'), encoding='utf-8'))
+
+
+def usd(v):
+    """a round figure, so it doesn't look more exact than it is"""
+    k = 5000 if v >= 100000 else 500 if v >= 10000 else 100
+    return '$' + format(int(v / k + .5) * k, ',')
+
+
+def pct(a, b): return '%d%%' % round(100.0 * a / b)
+def cn(x): return format(x, ',')
+
+
+KIND = {'roofers': ('Roofing', 'roofing'), 'plumbers': ('Plumbing', 'plumbing'), 'electricians': ('Electrical', 'electrical'), 'hvac': ('Heating and air', 'heating and air'),
+        'solar': ('Solar', 'solar'), 'pools': ('Pool or spa', 'pool and spa'), 'general-contractors': ('Remodel or repair', 'remodel and repair')}
+COSTS = '/guides/home-project-costs-california/'
+
+
+def area_of(city, F):
+    """which permit area a city is in, if we hold one"""
+    return 'la' if city == 'LOS ANGELES' else 'sf' if city == 'SAN FRANCISCO' else {'San Diego': 'sdc', 'Marin': 'marin'}.get(F['county'].get(city), '')
+
+
+def city_numbers(t, c, name, F, JV):
+    """what the state's list says about this trade in this city, next to all of California"""
+    slug, plural, one, q, cls, work = TR[t]
+    n, yrs, ins, ex, new, zips = F['city']['%s|%s' % (t, c)]; N, Y, INS, EX, NEW = F['trade'][t]
+    must = EX * 50 < N   # the state requires a policy from everyone in this trade
+    cards = [('Active licenses', cn(n), 'Out of %s in California.' % cn(N)),
+             ('Half licensed longer than', '%d years' % yrs, 'Across California it\'s %d years.' % Y),
+             ('Workers\' comp policy', 'Nearly all' if must else pct(ins, n), 'The state requires it for this trade, even with no crew.' if must else '%s in California. The rest say they have no employees.' % pct(INS, N)),
+             ('New in the last year', cn(new), 'Licensed since December 2025.' if new else 'No new licenses here since December 2025.')]
+    out = '<section class="sec"><div class="wrap"><h2>%s in %s by the numbers</h2><div class="fx">%s</div>' % (E(plural), E(name), ''.join('<div class="card"><small>%s</small><b>%s</b><p>%s</p></div>' % x for x in cards))
+    px = []
+    if zips: px.append('The most %s are based in ZIP %s <b>%s</b>.' % (E(plural.lower() if plural != 'HVAC contractors' else plural), 'code' if len(zips) == 1 else 'codes', ', '.join(zips)))
+    if not must and ex: px.append('%s of the %s filed a form saying they have no employees. That\'s allowed, but if a crew shows up, ask who covers them if someone gets hurt.' % (cn(ex), cn(n)))
+    k = KIND.get(t); a = area_of(c, F)
+    if k and a and a in JV['kinds'][k[0]]:
+        v = JV['kinds'][k[0]][a]
+        px.append('The middle %s permit in %s says <b>%s</b>, and half fall between %s and %s. Real quotes often run higher. <a href="%s">What home projects cost</a>.' % (k[1], {'la': 'the City of Los Angeles', 'sf': 'San Francisco', 'sdc': 'San Diego County', 'marin': 'Marin County'}[a], usd(v[2]), usd(v[1]), usd(v[3]), COSTS))
+    elif k: px.append('Wondering about price? See <a href="%s">what permits say home projects cost</a>.' % COSTS)
+    return out + '<div class="px">%s</div><p class="note">Counted from the state license board\'s list of %s.</p></div></section>' % (''.join('<p>%s</p>' % x for x in px), datetime.date.fromisoformat(F['asof']).strftime('%B %-d, %Y'))
+
+
 def pro_links():
     """who has a page of their own (tools/build-pros.py), and the ones with the most permits per trade and city"""
     f = os.path.join(ROOT, 'tools', 'data', 'pro-links.json.gz')
@@ -349,7 +402,7 @@ def pro_links():
 
 
 def cities_pages(data):
-    cities = [c for c in data['cities'] if c not in OUT_OF_STATE]; links = pro_links()
+    cities = [c for c in data['cities'] if c not in OUT_OF_STATE]; links = pro_links(); F = facts_(); JV = job_values()
     pages = {(p['t'], p['c']): p for p in data['pages'] if p['n'] >= MIN_N and p['t'] in TR and p['c'] not in OUT_OF_STATE}
     made = []
     for (t, c), p in pages.items():
@@ -386,18 +439,19 @@ def cities_pages(data):
                  '<div class="res">%s</div><div class="more"><a class="btn mint" href="/?s=%s&near=%s">See all %d %s in %s</a></div>'
                  '<p class="note">License facts come from the California Contractors State License Board\'s public list. Check a license before you hire.</p></div></section>') % (
             E(plural.lower()), E(cn), ''.join(rows), q.replace(' ', '+'), cn.replace(' ', '+'), n, E(plural.lower()), E(cn))
+        if '%s|%s' % (t, c) in F['city']: body += city_numbers(t, c, cn, F, JV)
         busy = links['busy'].get(slug + '|' + c, [])
         if len(busy) >= 3:
             body += ('<section class="sec"><div class="wrap"><h2>%s in %s with the most permits</h2><p class="sub">Based here, counted from Los Angeles, San Francisco, San Diego County and Marin County permit records.</p><div class="prs">%s</div>%s</div></section>') % (
                 E(plural), E(cn), ''.join('<a class="pr" href="%s"><b>%s</b><span>%s permits on record</span></a>' % (u, E(nm), format(k, ',')) for nm, u, k, _ in busy),
                 '<p class="lk"><a href="/ca/contractors/%s/">All contractors in %s with permits on record</a></p>' % (cs, E(cn)) if cs in links['hubs'] else '')
         body += ('<section class="sec"><div class="wrap narrow prose"><h2>How to hire a %s in %s</h2><ul>'
-                 '<li><b>Check the license.</b> Make sure it\'s active and covers %s. Each listing above links to the state\'s record.</li>'
+                 '<li><b>Check the license.</b> Make sure it\'s active and covers %s. <a href="/check.html">Check any contractor free</a>%s.</li>'
                  '<li><b>Ask about insurance.</b> A contractor with workers\' comp covers their crew if someone gets hurt at your home.</li>'
-                 '<li><b>Get three quotes.</b> Call at least three, and compare them side by side on BuilderPro without making an account.</li>'
+                 '<li><b>Get three quotes.</b> Call at least three, and compare them <a href="/?view=compare">side by side</a> without making an account.</li>'
                  '<li><b>Get it in writing.</b> The scope, the price, the start date and the payment schedule.</li>'
                  '<li><b>Keep the down payment small.</b> In California it\'s usually capped at 10%% of the price or $1,000, whichever is less.</li>'
-                 '</ul></div></section>') % (E(one), E(cn), E(work))
+                 '</ul></div></section>') % (E(one), E(cn), E(work), lic_link(t))
         body += '<section class="sec"><div class="wrap narrow"><h2>Questions</h2>%s</div></section>' % faq_html(qa)
         if other_trades:
             body += '<section class="sec"><div class="wrap"><h2>Other pros in %s</h2><nav class="tchips">%s</nav></div></section>' % (E(cn), ''.join('<a href="/ca/%s/%s/">%s%s in %s</a>' % (x[0], cs, pic(x[3]), E(x[1]), E(cn)) for x in other_trades))
@@ -416,6 +470,7 @@ def cities_pages(data):
                 '<section class="sec" style="padding-top:0"><div class="wrap"><nav class="links">%s</nav></div></section>') % (
             E(plural), E(plural), E(plural.lower()), E(work), search_form(q, '', 'Search'), OKROW,
             ''.join('<a href="/ca/%s/%s/">%s <small>%d</small></a>' % (slug, city_slug(c), E(title_case(c)), n) for c, n in cs))
+        body += state_numbers(slug, F, JV)
         made.append(page('ca/%s/index.html' % slug, '%s in California by city · BuilderPro' % plural,
                          'Find licensed %s in California by city. Compare license, insurance and years in business, then call them yourself. No account needed.' % plural.lower(),
                          body, kind='city_view', q=q, nav='city', graph=[crumb([('BuilderPro', '/'), ('California', '/ca/'), (plural, '/ca/%s/' % slug)])]))
@@ -438,6 +493,75 @@ def cities_pages(data):
             if (t, c) in pages: pop.append(['/ca/%s/%s/' % (t, city_slug(c)), '%s in %s' % (TR[t][1], title_case(c))])
     io.open(os.path.join(ROOT, 'assets', 'market', 'pop.json'), 'w', encoding='utf-8').write(json.dumps(pop[:28], indent=0))
     return made
+
+
+def state_numbers(t, F, JV):
+    slug, plural, one, q, cls, work = TR[t]; N, Y, INS, EX, NEW = F['trade'][t]; must = EX * 50 < N
+    cards = [('Active licenses', format(N, ','), 'In all of California.'), ('Half licensed longer than', '%d years' % Y, 'The other half got theirs more recently.'),
+             ('Workers\' comp policy', 'Nearly all' if must else pct(INS, N), 'The state requires it for this trade, even with no crew.' if must else 'The rest say they have no employees.'), ('New in the last year', format(NEW, ','), 'Licensed since December 2025.')]
+    px = ''
+    k = KIND.get(t)
+    if k:
+        a, v = next(((a, JV['kinds'][k[0]][a]) for a in ('sf', 'la', 'sdc', 'marin') if a in JV['kinds'][k[0]]), None)
+        px = '<p>The middle %s permit in %s says <b>%s</b>, and half fall between %s and %s. <a href="%s">What home projects cost</a>.</p>' % (k[1], {'la': 'the City of Los Angeles', 'sf': 'San Francisco', 'sdc': 'San Diego County', 'marin': 'Marin County'}[a], usd(v[2]), usd(v[1]), usd(v[3]), COSTS)
+    return ('<section class="sec"><div class="wrap"><h2>%s in California by the numbers</h2><div class="fx">%s</div><div class="px">%s<p>Before you hire, <a href="/check.html">check the contractor free</a>%s.</p></div>'
+            '<p class="note">Counted from the state license board\'s list of %s.</p></div></section>') % (E(plural), ''.join('<div class="card"><small>%s</small><b>%s</b><p>%s</p></div>' % x for x in cards), px, lic_link(t), datetime.date.fromisoformat(F['asof']).strftime('%B %-d, %Y'))
+
+
+# ------------------------------------------------------------------ what home projects cost, from permits
+COST_ROWS = [('Roofing', 'Roofing', 'roofers'), ('Remodel or repair', 'Remodel or repair', 'general-contractors'), ('Addition', 'Addition', 'general-contractors'), ('Heating and air', 'Heating and air', 'hvac'),
+             ('Electrical', 'Electrical work', 'electricians'), ('Plumbing', 'Plumbing work', 'plumbers'), ('Solar', 'Solar', 'solar'), ('Pool or spa', 'Pool or spa', 'pools')]
+
+
+def costs():
+    """guides/home-project-costs-california/: the values written on permits (data/job-values.json)"""
+    JV = job_values(); K = JV['kinds']; ar = [('la', 'City of Los Angeles'), ('sf', 'San Francisco'), ('sdc', 'San Diego County'), ('marin', 'Marin County')]
+    asof = datetime.date.fromisoformat(JV['as_of']).strftime('%B %Y'); total = sum(K[k][a][0] for k, _, _ in COST_ROWS for a, _ in ar if a in K[k])
+    h1 = 'What home projects cost in California, from real permits'
+    body = ('<section class="hero ph"><div class="wrap"><div class="crumbs"><a href="/">BuilderPro</a> › <a href="/guides/">Hiring guides</a></div><h1>%s</h1><p class="lead">We counted the job value written on %s California building permits from 2021 to 2026. Use these to spot a quote that is far off.</p></div></section>') % (h1, format(total, ','))
+    body += '<section class="sec s0"><div class="wrap narrow prose gd">'
+    for k, label, t in COST_ROWS:
+        rows = [(n, K[k][a]) for a, n in ar if a in K[k]]
+        body += '<h2 id="%s">%s</h2><div class="ntw"><table class="ntb"><thead><tr><th>Where</th><th>Middle permit</th><th>Half fall between</th><th>Permits</th></tr></thead><tbody>%s</tbody></table></div><p><a href="/ca/%s/">Find %s near you</a></p>' % (
+            t if k != 'Addition' else 'additions', label, ''.join('<tr><td>%s</td><td><b>%s</b></td><td>%s to %s</td><td>%s</td></tr>' % (n, usd(v[2]), usd(v[1]), usd(v[3]), format(v[0], ',')) for n, v in rows), t, E(TR[t][1].lower() if t != 'hvac' else TR[t][1]))
+    body += ('<h2>Why your quote may be higher</h2><ul><li>A permit value is what the contractor wrote on the application. It often leaves out design, finishes, permit fees and profit.</li>'
+             '<li>Small permits pull the middle down. A “remodel or repair” can be one window or a whole kitchen.</li><li>Where a city doesn\'t say what a building is used for, some permits here are for shops and offices.</li>'
+             '<li>We only hold permits for the four places shown, so other parts of California can be higher or lower.</li></ul>'
+             '<h2>How to use this</h2><ul><li>Get three written quotes for the same work, then compare them to each other first and to these numbers second.</li><li>A quote far below the range is as much a warning as one far above it. Ask what is left out.</li>'
+             '<li>Whatever the price, the most a contractor can ask for up front on a home improvement job is usually $1,000 or 10%, whichever is less. <a href="/guides/contractor-down-payment-california/">How the deposit rule works</a>.</li></ul>'
+             '<p class="note">From city and county permit records through ' + asof + ', by the kind of work on the permit. Marin County permit data is used under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>. These are not quotes. You may use these numbers with credit and a link to BuilderPro.</p></div></section>')
+    body += '<section class="sec"><div class="wrap"><div class="band"><div><h2>Got a quote? Check who sent it</h2><p>License, insurance, bond, permits and any state board action, free and with no account.</p></div><div><a class="btn mint" href="/check.html">Check a contractor</a></div></div></div></section>'
+    v = K['Roofing']['sf']; r = K['Remodel or repair']['la']; h = K['Heating and air']['sf']; p = K['Pool or spa']['la']
+    qa = [('How much does a roof cost in San Francisco?', 'The middle roofing permit there from 2021 to 2026 says %s, and half fall between %s and %s. The final price is often higher than the permit value.' % (usd(v[2]), usd(v[1]), usd(v[3]))),
+          ('How much does a heating or AC job cost?', 'In San Francisco the middle heating and air permit says %s, and half fall between %s and %s.' % (usd(h[2]), usd(h[1]), usd(h[3]))),
+          ('How much does a pool cost in Los Angeles?', 'The middle pool or spa permit in the City of Los Angeles says %s, and half fall between %s and %s. That usually covers the pool itself, not the yard around it.' % (usd(p[2]), usd(p[1]), usd(p[3]))),
+          ('Is the permit value the same as the price?', 'No. It is the value stated on the permit application, and it is often lower than the contract price.')]
+    body += '<section class="sec"><div class="wrap narrow"><h2>Questions</h2>%s</div></section>' % faq_html(qa) + NTB
+    desc = 'What a roof, remodel, addition, AC, electrical, plumbing, solar or pool job costs in California, from the values on %s real building permits.' % format(total, ',')
+    return page('guides/home-project-costs-california/index.html', h1 + ' · BuilderPro', desc, body, kind='more', graph=[crumb([('BuilderPro', '/'), ('Hiring guides', '/guides/'), (h1, COSTS)]),
+        {'@type': 'Article', 'headline': h1, 'description': desc, 'datePublished': '2026-12-29', 'dateModified': '2026-12-29', 'author': {'@type': 'Organization', 'name': 'BuilderPro', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'BuilderPro', 'url': SITE + '/'}, 'mainEntityOfPage': SITE + COSTS}, faq_ld(qa)])
+
+
+NTB = ('<style>.ntw{overflow-x:auto}.ntb{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}.ntb th,.ntb td{padding:10px;text-align:right;border-bottom:1px solid var(--line2);white-space:nowrap}'
+       '.ntb th:first-child,.ntb td:first-child{text-align:left;white-space:normal}.ntb th{font-weight:600;color:var(--mut);font-size:13px}@media(max-width:560px){.ntb{font-size:14px}.ntb th,.ntb td{padding:9px 6px}.ntb th:last-child,.ntb td:last-child{display:none}}</style>')
+
+
+# ------------------------------------------------------------------ every trade's contractor pages in one list
+def trades_hub():
+    """contractors-by-trade.html: the way to the 44 trade, calculator and compare pages, which nothing linked to"""
+    T = [('Roofing', 'roofing', 'roofers', '', 'roof-estimator-tool'), ('HVAC', 'hvac', 'hvac', 'hvac', 'hvac-cost-calculator'), ('Plumbing', 'plumbing', 'plumbing', 'plumbing', ''), ('Electrical', 'electrical', 'electrical', 'electrical', ''),
+         ('Painting', 'painting', 'painting', 'painting', 'painting-cost-calculator'), ('Landscaping', 'landscaping', 'landscaping', 'landscaping', 'landscaping-cost-calculator'), ('Concrete', 'concrete', 'concrete', 'concrete', ''), ('Remodeling', 'remodeling', 'remodeling', 'remodeling', '')]
+    cards = ''
+    for name, a, b, m, calc in T:
+        li = [('%s-crm-software' % a, '%s software' % name), ('%s-lead-generation' % a, 'Getting %s leads' % (name if name == 'HVAC' else name.lower())), ('ai-receptionist-for-%s' % b, 'AI receptionist'), ('missed-call-text-back' + ('-for-' + m if m else ''), 'Missed call text back')] + ([(calc, 'Cost calculator')] if calc else [])
+        for f, _ in li: assert os.path.exists(os.path.join(ROOT, f + '.html')), f
+        cards += '<div class="card"><h3>%s</h3><ul>%s</ul></div>' % (name, ''.join('<li><a href="/%s.html">%s</a></li>' % x for x in li))
+    more = [('compare', 'Compare BuilderPro with the others'), ('jobber-alternative', 'Jobber alternative'), ('housecall-pro-alternative', 'Housecall Pro alternative'), ('servicetitan-alternative', 'ServiceTitan alternative'),
+            ('pool-cost-calculator', 'Pool cost calculator'), ('countertop-cost-calculator', 'Countertop cost calculator'), ('trim-carpentry-cost-calculator', 'Trim carpentry cost calculator')]
+    for f, _ in more: assert os.path.exists(os.path.join(ROOT, f + '.html')), f
+    body = ('<section class="hero"><div class="wrap"><h1>BuilderPro for your trade</h1><p class="lead">What BuilderPro does for each trade, plus free cost calculators you can use with customers.</p></div></section>'
+            '<section class="sec" style="padding-top:0"><div class="wrap"><div class="grid2">%s</div></div></section><section class="sec"><div class="wrap"><h2>Compare and calculate</h2><nav class="links">%s</nav></div></section>') % (cards, ''.join('<a href="/%s.html">%s</a>' % x for x in more))
+    page('contractors-by-trade.html', 'Contractor software by trade · BuilderPro', 'BuilderPro for roofing, HVAC, plumbing, electrical, painting, landscaping, concrete and remodeling contractors, with free cost calculators for each trade.', body, nav='trade')
 
 
 # ------------------------------------------------------------------ homeowner guides (facts checked 2026-12-26 against the statutes linked on each page)
@@ -573,7 +697,7 @@ def guides():
         made.append(page(path, h1 + ' · BuilderPro', desc, body, kind='more', graph=[crumb([('BuilderPro', '/'), ('Hiring guides', '/guides/'), (h1, '/guides/%s/' % slug)]),
             {'@type': 'Article', 'headline': h1, 'description': desc, 'datePublished': GDATE.get(slug, '2026-12-26'), 'dateModified': GDATE.get(slug, '2026-12-26'), 'author': {'@type': 'Organization', 'name': 'BuilderPro', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'BuilderPro', 'url': SITE + '/'}, 'mainEntityOfPage': SITE + '/guides/%s/' % slug}, faq_ld(qa)]))
     body = ('<section class="hero ph"><div class="wrap"><div class="crumbs"><a href="/">BuilderPro</a> › Hiring guides</div><h1>Hiring a contractor in California</h1><p class="lead">Short guides to the rules that protect you, in plain words.</p></div></section>'
-            '<section class="sec s0"><div class="wrap"><div class="grid2">%s</div></div></section>') % (''.join('<div class="card"><h3><a href="/guides/%s/">%s</a></h3><p>%s</p></div>' % (g[0], E(g[1]), E(g[2])) for g in GUIDES) + '<div class="card"><h3><a href="/guides/california-contractor-numbers/">California contractor licenses, by the numbers</a></h3><p>How many are active, how many are suspended and why, by trade and county.</p></div>')
+            '<section class="sec s0"><div class="wrap"><div class="grid2">%s</div></div></section>') % (''.join('<div class="card"><h3><a href="/guides/%s/">%s</a></h3><p>%s</p></div>' % (g[0], E(g[1]), E(g[2])) for g in GUIDES) + '<div class="card"><h3><a href="/guides/california-contractor-numbers/">California contractor licenses, by the numbers</a></h3><p>How many are active, how many are suspended and why, by trade and county.</p></div><div class="card"><h3><a href="/guides/home-project-costs-california/">What home projects cost in California</a></h3><p>Roofs, remodels, AC, pools and more, from the values on real permits.</p></div><div class="card"><h3><a href="/licenses/">Which license does your job need?</a></h3><p>Every California contractor license type and what it covers.</p></div>')
     made.append(page('guides/index.html', 'Guides to hiring a contractor in California · BuilderPro', 'Plain guides for California homeowners: check a license, know the deposit limit, stop a lien, change or cancel a contract, and what to do if the job goes wrong.', body, kind='more', graph=[crumb([('BuilderPro', '/'), ('Hiring guides', '/guides/')])]))
     return made
 
@@ -633,7 +757,7 @@ def not_found():
 
 def sitemap_extra(paths):
     """the city and contractor pages for tools/seo.py's sitemap"""
-    today = DATA_DAY
+    today = PAGES_DAY
     io.open(os.path.join(ROOT, 'data', 'pages-sitemap.json'), 'w', encoding='utf-8').write(json.dumps(
         [[SITE + '/' + p.replace('index.html', ''), today, '0.7'] for p in sorted(paths)]))
 
@@ -644,7 +768,8 @@ if __name__ == '__main__':
     ANON = anon()
     how(); pricing(); badge()   # contractors.html is the whole contractor homepage now (tools/build-home.py)
     data = json.load(io.open(os.path.join(ROOT, 'data', 'ca-city-pages.json'), encoding='utf-8'))
-    made = cities_pages(data) + guides() + [numbers()]
+    trades_hub()
+    made = cities_pages(data) + guides() + [numbers(), costs()] + license_pages.build(globals())
     not_found()
     sitemap_extra(made)
     print('pages: 3 contractor pages, %d California pages' % len(made))
