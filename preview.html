@@ -937,8 +937,8 @@ html body.dl .sol_shot{object-fit:contain;object-position:center;aspect-ratio:1.
 </section>
 
 <!-- ===================== 1c. FIND A PRO ===================================
-  How homeowners search (site/market.html), what the listing shows, and where a quote
-  request goes. Real screens of the search with sample businesses (2026-12-24).        -->
+  How homeowners search (site/market.html), what the listing shows, and how the homeowner
+  reaches the contractor (a call). Real screens of the search with sample businesses (2026-12-24).        -->
 <section class="section" id="findpro" data-pill-parent>
   <div class="stack">
     <div class="card sec-head-card">
@@ -954,10 +954,10 @@ html body.dl .sol_shot{object-fit:contain;object-position:center;aspect-ratio:1.
         <li><button type="button" class="fd-step is-on" data-fd="0" aria-pressed="true"><b>They search</b><span>A trade, a job or a company name, and their ZIP code. Or they describe the job and AI finds the match.</span><i aria-hidden="true"></i></button></li>
         <li><button type="button" class="fd-step" data-fd="1" aria-pressed="false"><b>Members go on top</b><span>BuilderPro members are listed above every other contractor, with your rating on the map.</span><i aria-hidden="true"></i></button></li>
         <li><button type="button" class="fd-step" data-fd="2" aria-pressed="false"><b>They check you out</b><span>Your photos, reviews, state license and price calculator, all on one page.</span><i aria-hidden="true"></i></button></li>
-        <li><button type="button" class="fd-step" data-fd="3" aria-pressed="false"><b>The lead is yours</b><span>Their request lands in your Contacts with an alert on your phone. No fee per lead.</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="fd-step" data-fd="3" aria-pressed="false"><b>They call you</b><span>One tap on your listing and your phone rings. No middleman and no fee per lead.</span><i aria-hidden="true"></i></button></li>
         </ol>
       </div>
-      <div class="card fd-stage" role="img" aria-label="A sample search: a homeowner types roof leak and a ZIP code, a BuilderPro roofer is listed on top, the homeowner opens the listing and asks for a quote, and the lead arrives on the roofer's phone">
+      <div class="card fd-stage" role="img" aria-label="A sample search: a homeowner types roof leak and a ZIP code, a BuilderPro roofer is listed on top, the homeowner opens the listing and taps Call, and the roofer's phone rings">
         <div class="fd-s is-on" data-fds="0" aria-hidden="true">
           <div class="fd-ask">What do you need done?</div>
           <div class="fd-bar"><span class="fd-type" data-text="roof leak">roof leak</span><span class="fd-zip">91506</span><span class="fd-go"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></span></div>
@@ -984,10 +984,10 @@ html body.dl .sol_shot{object-fit:contain;object-position:center;aspect-ratio:1.
           </div>
         </div>
         <div class="fd-s" data-fds="3" aria-hidden="true">
-          <div class="fd-note"><img src="assets/brand/logo-mark-128.png" width="40" height="40" alt="" loading="lazy"><div><b>New lead: Dana Ruiz</b><span>(818) 555-0142 &middot; Find a Pro, Roof leak</span></div><small>now</small></div>
-          <div class="fd-lead-c"><div class="fd-who"><i>DR</i><div><b>Dana Ruiz</b><small>Burbank, 91506</small></div><em>Find a Pro</em></div>
-            <dl><div><dt>Job</dt><dd>Roof leak</dd></div><div><dt>Details</dt><dd>Water is dripping by my chimney when it rains. Two-story house.</dd></div><div><dt>Phone</dt><dd>(818) 555-0142</dd></div></dl>
-            <div class="fd-acts"><span class="fd-q">Call</span><span>Text</span><span>Send estimate</span></div></div>
+          <div class="fd-note"><img src="assets/brand/logo-mark-128.png" width="40" height="40" alt="" loading="lazy"><div><b>Incoming call</b><span>(818) 555-0142 &middot; Burbank, CA</span></div><small>now</small></div>
+          <div class="fd-lead-c"><div class="fd-who"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><div><b>(818) 555-0142</b><small>Burbank, CA</small></div><em>Calling</em></div>
+            <dl><div><dt>Searched</dt><dd>Roof leak near 91506</dd></div><div><dt>Saw</dt><dd>Your photos, state license and 12 reviews</dd></div><div><dt>Then</dt><dd>Tapped Call on your listing</dd></div></dl>
+            <div class="fd-acts"><span class="fd-q">Answer</span><span>Call back later</span></div></div>
         </div>
       </div>
     </div>
@@ -1010,7 +1010,6 @@ html body.dl .sol_shot{object-fit:contain;object-position:center;aspect-ratio:1.
           <li style="--w:100%"><span>Came up in searches</span><b>214</b></li>
           <li style="--w:46%"><span>Opened your listing</span><b>61</b></li>
           <li style="--w:24%"><span>Tapped your number</span><b>14</b></li>
-          <li style="--w:15%"><span>Asked for a quote</span><b>7</b></li>
         </ul>
         <small>Sample numbers</small>
       </div>
@@ -1728,7 +1727,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;margin-top:20px;}
       <div class="qa"><button class="qa-q" type="button">How does the 14-day trial work?<span class="pm"></span></button><div class="qa-a"><p>Sign up, then add a card with Stripe. You are not charged today. You get the full system for 14 days, with real calls and real jobs. Cancel any time before the trial ends and you pay nothing; otherwise your plan starts on day 15.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">Is there a free plan?<span class="pm"></span></button><div class="qa-a"><p>Yes. The Free plan lists your business on Find a Pro, BuilderPro's contractor directory, and gives you 30 contacts, 3 active jobs at a time, a calendar, estimates and invoices, with no card and no time limit. Lisa, texting and the AI tools come with the paid plans, which start at $49 a month.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">How do homeowners find me on Find a Pro?<span class="pm"></span></button><div class="qa-a"><p>They search by trade, job or company name with a ZIP code, then narrow it by rating, years licensed, workers' comp, bond or distance. Your listing shows in the list and on the map. Photos, at least three services and your service area help you come up in more searches.</p></div></div>
-      <div class="qa"><button class="qa-q" type="button">Do I pay for leads from Find a Pro?<span class="pm"></span></button><div class="qa-a"><p>No. There is no fee per lead and nothing is taken from the job. A quote request goes straight to your Contacts. The homeowner can choose to send it to up to two more pros nearby.</p></div></div>
+      <div class="qa"><button class="qa-q" type="button">Do I pay for leads from Find a Pro?<span class="pm"></span></button><div class="qa-a"><p>No. There is no fee per lead and nothing is taken from the job. Homeowners call you straight from your listing, so you talk to them first.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">Is there a setup fee?<span class="pm"></span></button><div class="qa-a"><p>No. There is no setup fee and no contract. Your business phone number, the carrier registration for texting, training Lisa on your business and importing your customers are all part of your plan.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">Do I need to be tech-savvy to use this?<span class="pm"></span></button><div class="qa-a"><p>No. We set everything up and keep it running. You get one dashboard where you see your calls, jobs, invoices and profit, and the Lisa tab where you can change what she says. Nothing technical to touch.</p></div></div>
       <div class="qa"><button class="qa-q" type="button">What are the calculators?<span class="pm"></span></button><div class="qa-a"><p>A calculator you embed on your website that lets a customer price a job in under a minute, whether that is a roof measured from satellite imagery, an HVAC tune-up or a pool build. Before showing the number it captures their name, phone and email, and the lead lands in your portal with Lisa following up.</p></div></div>
