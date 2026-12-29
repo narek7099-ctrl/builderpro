@@ -787,3 +787,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-29 three new hiring guides: contract contents, comparing bids, small claims (20261229f): restore to 9489265
 - 2026-12-29 profile (one cover, logo, 5 projects), set-up item, invite with Google/Apple, contractor site reordered (20261229g): restore to 7e6374c
 - 2026-12-29 insurance and financing updates from the homeowner page, Money tab one-tap notes (20261229h): restore to 34fd661
+- 2026-12-29 simpler financing and insurance screens: one next step, four-step path (20261230a): restore to eae94d5
