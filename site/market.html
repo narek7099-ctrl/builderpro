@@ -2848,8 +2848,8 @@ html body .dlg.wkdlg{max-width:680px}.wkd-p{display:flex;gap:8px;overflow-x:auto
   <div class="wrap">
     <div class="ft-g">
       <div><span class="ft-brand"><img src="/assets/brand/logo-mark-64.png" alt="" width="24" height="24">BuilderPro</span><p>Find a licensed contractor in California, and check any contractor before you sign. Free for homeowners, and no account needed.</p></div>
-      <nav aria-label="Homeowners"><b>Homeowners</b><a href="/">Search pros</a><a href="/check.html">Check a contractor</a><a href="/?view=compare">Compare contractors</a><a href="/?view=saved">Saved pros</a><a href="/ca/">Pros by city</a><a href="/ca/contractors/">Contractors with permits</a><a href="/guides/">Hiring guides</a><a href="/?view=projects">My projects</a></nav>
-      <nav aria-label="Contractors"><b>Contractors</b><a href="/contractors.html" data-t="pro_cta">For contractors</a><a href="/contractors-how-it-works.html" data-t="pro_cta">How it works</a><a href="/contractors-pricing.html" data-t="pro_cta">Pricing</a><a href="/app.html">Contractor log in</a></nav>
+      <nav aria-label="Homeowners"><b>Homeowners</b><a href="/">Search pros</a><a href="/check.html">Check a contractor</a><a href="/?view=compare">Compare contractors</a><a href="/?view=saved">Saved pros</a><a href="/ca/">Pros by city</a><a href="/ca/contractors/">Contractors with permits</a><a href="/licenses/">License types</a><a href="/guides/home-project-costs-california/">What jobs cost</a><a href="/guides/">Hiring guides</a><a href="/?view=projects">My projects</a></nav>
+      <nav aria-label="Contractors"><b>Contractors</b><a href="/contractors.html" data-t="pro_cta">For contractors</a><a href="/contractors-how-it-works.html" data-t="pro_cta">How it works</a><a href="/contractors-pricing.html" data-t="pro_cta">Pricing</a><a href="/contractors-by-trade.html" data-t="pro_cta">By trade</a><a href="/app.html">Contractor log in</a></nav>
       <nav aria-label="Company"><b>BuilderPro</b><a href="mailto:support@builderpro-os.com">Contact us</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="tel:+18184531111">818-453-1111</a></nav>
     </div>
     <div class="ft-b"><span>© BuilderPro · California</span><span>License facts come from the California Contractors State License Board's public list.</span></div>
@@ -3573,7 +3573,7 @@ function checkFoot() {
     + '<section class="hsec"><h2>Before you hire</h2><ul class="ckg"><li><a href="/guides/contractor-background-check-california/">How to run a background check on a contractor</a></li><li><a href="/guides/is-my-contractor-legit-california/">Is this contractor legit? 7 things to check</a></li><li><a href="/guides/contractor-complaints-california/">How to look up complaints</a></li><li><a href="/guides/verify-contractor-insurance-california/">How to verify a contractor\'s insurance</a></li></ul></section>'
     + '<section class="hsec"><div class="duo">'
     + '<div class="feat"><div><small>For homeowners</small><h3>Your project, all in one place</h3><p>Hire a pro on BuilderPro and you get a private page for the job: the schedule, photos as the work goes, the agreement and payments.</p><div class="acts">' + (S.session ? '<a class="btn line sm" href="/?view=projects">My projects</a>' : '<button type="button" class="btn line sm" onclick="BPM.auth(\'in\')">Log in</button>') + '</div></div></div>'
-    + '<div class="feat c"><div><small>For contractors</small><h3>Homeowners are checking you</h3><p>Claim your free listing so they see your side: your details, your reviews and a way to ask you for a quote. No fee per lead.</p><div class="acts"><a class="btn mint sm" href="/contractors.html" data-t="pro_cta">See how it works</a><a class="btn line sm" href="/app.html">Contractor log in</a></div></div></div>'
+    + '<div class="feat c"><div><small>For contractors</small><h3>Homeowners are checking you</h3><p>Claim your free listing so they see your side: your details, your photos and your reviews. No fee per lead.</p><div class="acts"><a class="btn mint sm" href="/contractors.html" data-t="pro_cta">See how it works</a><a class="btn line sm" href="/app.html">Contractor log in</a></div></div></div>'
     + '</div></section>';
 }
 /* the main button beside a contractor: call them (owner, 2026-12-28: "take get a quote out ... they can call and reach out themselves") */
@@ -4408,7 +4408,7 @@ function drawReport(p, id, rvd, crumb) {
     + '<div class="sx r2-full"><h2>The full record</h2><div class="r2-acc">' + acc.join('') + '</div></div>'
     + ratingHtml(p, id, rvd)
     + reviewsHtml(id, rvd)
-    + (p.rvOff ? '' : '<div class="sx"><div class="claim">' + hxIcon('shop') + '<div><b>Is this your business?</b><span>Claim this listing free to add your details and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>')
+    + (p.rvOff ? '' : '<div class="sx"><div class="claim">' + hxIcon('shop') + '<div><b>Is this your business?</b><span>Claim this listing free to add your details and photos. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>')
     + '</div>' + repPanel(p) + '</div></div>' + mobileBar(p, false);
   $('main').innerHTML = h;
   if (rev && B) scoreCount(B.s);
@@ -6431,7 +6431,7 @@ function drawCompany(p, id, rvd, crumb) {
     + '<div class="sx"><h2>About</h2><div class="cfx">' + fx.join('') + '</div><p class="muted">From the California Contractors State License Board\'s public list.</p></div>'
     + ratingHtml(p, id, rvd)
     + reviewsHtml(id, rvd)
-    + '<div class="sx"><div class="claim">' + hxIcon('shop') + '<div><b>Is this your business?</b><span>Claim this listing free to add your details, photos and take quote requests online. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>'
+    + '<div class="sx"><div class="claim">' + hxIcon('shop') + '<div><b>Is this your business?</b><span>Claim this listing free to add your details, photos and reviews. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>'
     + '</div><aside class="panel"><h3>Before you hire</h3><ul class="facts">'
     + '<li>' + hxIcon('lic') + '<div><b>Run the free check</b><span>A score out of 100 from public records</span></div></li>'
     + '<li>' + hxIcon('ask') + '<div><b>Compare before you pick</b><span>Up to 3 contractors side by side</span></div></li></ul>'
@@ -7006,6 +7006,7 @@ function route(fresh) {
   document.body.classList.toggle('rs', onRes); document.body.classList.toggle('hm', onRes && S.home); document.body.classList.toggle('pfv', !!S.id);
   if (!onRes && S.mapOn) { S.mapOn = false; document.body.classList.remove('mapon'); }
   drawTop();
+  var cm0 = $('ckMore'); if (cm0) cm0.hidden = !(S.view === 'check' && !S.id);   /* questions and answers under the check, on check.html only */
   closeDlg(true);
   if (S.view === 'saved' && !S.id) drawSaved();
   else if (S.view === 'projects') drawProjects();

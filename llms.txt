@@ -1,0 +1,32 @@
+# BuilderPro
+
+> BuilderPro is a free site for homeowners in California. Look up any licensed contractor's public record (license, workers' comp, bond, building permits, state board action), compare contractors, and call them directly. No account needed. BuilderPro also makes software for contractors.
+
+BuilderPro is a private company, not a government agency. License facts come from the Contractors State License Board's public list. Permit records come from the City of Los Angeles, San Francisco, San Diego County and Marin County.
+
+## For homeowners
+
+- [Check a contractor](https://builderpro-os.com/check.html): search by business name or license number
+- [Find a licensed contractor](https://builderpro-os.com/): search by trade and ZIP code
+- [Contractors by trade and city](https://builderpro-os.com/ca/): 14 trades in 149 California cities
+- [Contractors with permits on record](https://builderpro-os.com/ca/contractors/): a page for each contractor, by city
+- [California contractor license types](https://builderpro-os.com/licenses/): what each license covers
+- [What home projects cost](https://builderpro-os.com/guides/home-project-costs-california/): from the values on real permits
+
+## Guides
+
+- [Check a contractor's license](https://builderpro-os.com/guides/check-a-contractor-license-california/)
+- [Background check on a contractor](https://builderpro-os.com/guides/contractor-background-check-california/)
+- [How much deposit a contractor can ask for](https://builderpro-os.com/guides/contractor-down-payment-california/)
+- [Cancel a home improvement contract](https://builderpro-os.com/guides/cancel-home-improvement-contract-california/)
+- [All guides](https://builderpro-os.com/guides/)
+
+## Numbers you can quote
+
+- [California contractor licenses, by the numbers](https://builderpro-os.com/guides/california-contractor-numbers/): please credit BuilderPro with a link
+
+## For contractors
+
+- [BuilderPro for contractors](https://builderpro-os.com/contractors.html)
+- [By trade](https://builderpro-os.com/contractors-by-trade.html)
+- [Pricing](https://builderpro-os.com/contractors-pricing.html)
