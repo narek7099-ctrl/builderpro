@@ -193,7 +193,8 @@ function planOf(j: Row, C: number, fin: Row) {
     const left = r2(s.amount - paid);
     return { name: s.name, amount: r2(s.amount), paid: r2(paid), state: left <= 0.009 ? "paid" : (sent[s.id] || s.trig) ? "due" : "upcoming" };
   });
-  const out: Row = { method, steps, offer: method === "financing" || method === "insurance" ? null : offer };
+  // tell: this server takes ins_check and fin_status, so the page may show those buttons
+  const out: Row = { method, steps, offer: method === "financing" || method === "insurance" ? null : offer, tell: true };
   if (method === "financing") {
     const f = pay.fin ?? {};
     const link = isLink(f.link) ? String(f.link) : offer?.link ?? "";

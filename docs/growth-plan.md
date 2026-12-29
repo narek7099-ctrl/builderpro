@@ -52,6 +52,8 @@ site more useful to homeowners.
 
 - 2026-12-29: three more hiring guides (what a contract must have, comparing bids, small claims), 17 guides in all.
 
+- 2026-12-29: profile now has one cover, a logo and five projects; contractor site leads with Find a Pro and lists every tool; homeowners can report insurer checks and loan steps from their project page (20261229g, 20261229h).
+
 ## Next steps, in order
 
 ### 1. Get Google to read the site (this week, needs you, free)
