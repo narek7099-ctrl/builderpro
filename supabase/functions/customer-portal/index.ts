@@ -201,11 +201,14 @@ function planOf(j: Row, C: number, fin: Row) {
   }
   if (method === "insurance") {
     const homeowner = Math.max(0, r2(num(j.collected) - insRecv));
+    // an insurer check the homeowner deposited and paid on by card (the check row has card: true)
+    const cardAmt = r2(checks.reduce((t, c) => t + (c?.card && !["denied", "received"].includes(String(c?.status)) ? num(c?.amount) : 0), 0));
+    const passedOn = Math.min(cardAmt, Math.max(0, r2(homeowner - ded)));
     const expected = r2(checks.reduce((t, c) => t + (["denied", "submitted", "received"].includes(String(c?.status)) ? 0 : num(c?.amount)), 0));
     out.insurance = {
       carrier: clean(pay.ins?.carrier, 80), claim: clean(pay.ins?.claim, 60),
       deductible: ded, deductiblePaid: r2(Math.min(ded, homeowner)),
-      fromInsurer: insRecv, stillExpected: expected, completionSent: !!pay.ins?.completionAt,
+      fromInsurer: r2(insRecv + passedOn), stillExpected: Math.max(0, r2(expected - passedOn)), completionSent: !!pay.ins?.completionAt,
     };
   }
   return out;
@@ -366,6 +369,42 @@ Deno.serve(async (req) => {
       if (limited("msg:" + ip, 20)) return json({ ok: false, error: "That's a lot of messages at once. Try again in a few minutes." }, 429);
       const body = clean(b.body, 2000);
       if (!body) return json({ ok: false, error: "Type a message first." });
+      const r = await rest("customer_messages", {
+        method: "POST", headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({ owner, job_id: l.job_id, from_customer: true, author: first(c.job.name), body }),
+      });
+      if (!r.ok) return json({ ok: false, error: "Couldn't send. Try again." }, 500);
+      return json(await view(c));
+    }
+
+    /* The homeowner tells the contractor about money that does not move through BuilderPro (2026-12-29):
+       an insurer's check that arrived, or where a loan application stands. It lands in the same thread as a
+       message, in fixed words the contractor's Money tab can read. Nothing on the job is changed here: the
+       contractor records the money themselves, with the usual double confirmation. */
+    if (b.op === "ins_check" || b.op === "fin_status") {
+      if (limited("payrep:" + ip, 8)) return json({ ok: false, error: "Too many updates at once. Try again in a few minutes." }, 429);
+      const pay = (c.job.pay ?? {}) as Row, method = String(pay.method ?? "");
+      const usd = (n: number) => "$" + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      const amt = r2(num(b.amount));
+      let body = "";
+      if (b.op === "ins_check") {
+        if (method !== "insurance") return json({ ok: false, error: "This project isn't set up as an insurance claim." });
+        if (!(amt > 0) || amt > 5000000) return json({ ok: false, error: "Type the amount on the check." });
+        const HOW: Record<string, string> = {
+          hand: "I'll hand it to you.", mail: "I'll mail it to you.",
+          card: "I deposited it and want to pay you by card. Please send me the invoice.",
+          mortgage: "It is made out to me and my mortgage company, so it needs their signature first.",
+        };
+        body = `Insurance check: ${usd(amt)} arrived. ${HOW[String(b.how)] ?? HOW.hand}`;
+      } else {
+        if (method !== "financing") return json({ ok: false, error: "This project isn't set up with financing." });
+        const lender = clean(pay.fin?.lender, 60) || "the lender";
+        if (b.status === "applied") body = `Financing update: I applied with ${lender}.`;
+        else if (b.status === "approved") {
+          if (!(amt > 0) || amt > 5000000) return json({ ok: false, error: "Type the amount you were approved for." });
+          body = `Financing update: I was approved for ${usd(amt)} with ${lender}.`;
+        } else return json({ ok: false, error: "unknown status" }, 400);
+      }
       const r = await rest("customer_messages", {
         method: "POST", headers: { Prefer: "return=minimal" },
         body: JSON.stringify({ owner, job_id: l.job_id, from_customer: true, author: first(c.job.name), body }),

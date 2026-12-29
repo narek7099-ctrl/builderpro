@@ -1068,6 +1068,7 @@
       else if (st.kind === 'progress') { s.type = 'progress'; s.fixed = st.left; s.label = st.name; s.note = (st.pct ? st.pct + '% of ' + m2(s.base) : ''); }
       else if (st.kind === 'final') { s.type = 'final'; s.fixed = st.left; s.label = 'Final balance'; s.note = paidBefore > 0 ? 'Total ' + m2(s.base) + ' less ' + m2(paidBefore) + ' paid' : ''; }
       else if (st.kind === 'deductible') { s.type = 'progress'; s.fixed = st.left; s.label = 'Insurance deductible'; s.note = j.pay.ins && j.pay.ins.claim ? 'Claim ' + j.pay.ins.claim + (j.pay.ins.carrier ? ', ' + j.pay.ins.carrier : '') : ''; }
+      else if (st.kind === 'inscheck') { s.type = 'progress'; s.fixed = st.left; s.label = 'Insurance payment'; s.note = (st.name || '') + (j.pay.ins && j.pay.ins.claim ? ' · claim ' + j.pay.ins.claim : ''); }
       s.fixType = s.type;
     } else s.stepId = null;
   }
