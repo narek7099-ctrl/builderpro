@@ -142,9 +142,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261229-20261230a">
-<link rel="stylesheet" href="site/present.css?v=20261229-20261230a">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261229-20261230a"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261229-20261230b">
+<link rel="stylesheet" href="site/present.css?v=20261229-20261230b">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261229-20261230b"}}</script>
 
 
 <style id="bpi-icons">
@@ -2771,6 +2771,10 @@ window.bpInvOAuth=function(p){
   if(!P[p]){ msg.className='bpx-msg err'; msg.textContent=nm+' login isn’t ready yet. Set a password for now.'; return; }
   msg.className='bpx-msg';msg.textContent='Opening '+nm+'…';
   var plain=function(){ try{sessionStorage.setItem('bpOAuth',p);}catch(e){} return BP_SB.auth.signInWithOAuth(to); };
+  if(window.bpNativeOAuth){ try{sessionStorage.setItem('bpOAuth',p);}catch(e){}
+    bpNativeOAuth(BP_SB,p,{link:true}).catch(function(e){ if(e&&e.message==='closed') throw e; return bpNativeOAuth(BP_SB,p); }).then(function(){location.reload();})
+      .catch(function(e){ try{sessionStorage.removeItem('bpOAuth');}catch(x){} msg.className='bpx-msg'+(e&&e.message==='closed'?'':' err'); msg.textContent=e&&e.message==='closed'?'':nm+' isn’t available right now. Set a password instead.'; });
+    return; }
   Promise.resolve(typeof BP_SB.auth.linkIdentity==='function'?BP_SB.auth.linkIdentity(to):{error:{message:'no link'}})
     .then(function(r){ if(r&&r.error) return plain(); return r; })
     .then(function(r){ if(r&&r.error) throw r.error; })
@@ -3119,9 +3123,10 @@ window.bpLgOAuth=function(p){
 function bpLgOAuth2(p){
   try{ sessionStorage.setItem('bpOAuth',p); }catch(e){}
   var msg=document.getElementById('bpxAuthMsg'); if(msg){ msg.className='bpx-msg'; msg.textContent='Opening '+(p==='apple'?'Apple':'Google')+'…'; }
-  Promise.resolve(BP_SB.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+'/app'}})).then(function(r){
+  /* inside the phone app the sign-in opens in the phone's browser sheet and comes back to the app (portal/native-oauth.js) */
+  Promise.resolve(window.bpNativeOAuth?bpNativeOAuth(BP_SB,p).then(function(){location.reload();return {};}):BP_SB.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+'/app'}})).then(function(r){
     if(r&&r.error) throw r.error;
-  }).catch(function(e){ try{ sessionStorage.removeItem('bpOAuth'); }catch(x){} if(msg){ msg.className='bpx-msg err'; msg.textContent=(p==='apple'?'Apple':'Google')+' sign-in isn’t available right now. Use your email instead.'; } });
+  }).catch(function(e){ try{ sessionStorage.removeItem('bpOAuth'); }catch(x){} if(msg){ var shut=e&&e.message==='closed'; msg.className='bpx-msg'+(shut?'':' err'); msg.textContent=shut?'':(p==='apple'?'Apple':'Google')+' sign-in isn’t available right now. Use your email instead.'; } });
 }
 /* back from Apple or Google: a login with no BuilderPro business and no team spot goes on to sign-up, already signed in
    (2026-12-29; it used to be removed). bpSuPending: they left sign-up before finishing. Anyone with an account, or
@@ -15956,11 +15961,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261225j"></script>
 <script src="portal/website.js?v=20261225e"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261229-20261230a"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261229-20261230a"></script>
-<script src="site/vendor/SplitText.min.js?v=20261229-20261230a"></script>
-<script src="site/site.js?v=20261229-20261230a"></script>
-<script src="site/present.js?v=20261229-20261230a"></script>
+<script src="site/vendor/gsap.min.js?v=20261229-20261230b"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261229-20261230b"></script>
+<script src="site/vendor/SplitText.min.js?v=20261229-20261230b"></script>
+<script src="site/site.js?v=20261229-20261230b"></script>
+<script src="site/present.js?v=20261229-20261230b"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261224k"></script>
@@ -15992,6 +15997,8 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/pipeline.js?v=20261028a"></script>
 <script src="portal/tour.js?v=20261109b"></script>
 <script src="portal/native.js?v=20261224k"></script>
+<script src="portal/native-oauth.js?v=20261230b"></script>
+<script>/* a Google or Apple sign-in that was under way when the phone closed the app */if(window.bpNativeOAuthResume&&window.BP_SB)bpNativeOAuthResume(BP_SB).then(function(ok){if(ok){try{sessionStorage.setItem('bpOAuth','google');}catch(e){}location.reload();}});</script>
 <script src="portal/jobrecord.js?v=20261206r1"></script>
 <!-- site/silk.js: moving background lines, off since 2026-11-24 (portal/appbg.js) -->
 <script src="portal/appbg.js?v=20261124fc"></script>

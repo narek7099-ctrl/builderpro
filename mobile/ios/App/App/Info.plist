@@ -84,6 +84,18 @@
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<!-- Google and Apple sign-in come back to the app on this address (portal/native-oauth.js) -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.builderpro.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.builderpro.app</string>
+			</array>
+		</dict>
+	</array>
 	<key>WKAppBoundDomains</key>
 	<array>
 		<string>builderpro-os.com</string>

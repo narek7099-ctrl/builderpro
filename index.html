@@ -2728,6 +2728,8 @@ html body .dlg.wkdlg{max-width:680px}.wkd-p{display:flex;gap:8px;overflow-x:auto
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js"></script>
+<script>/* only inside the phone app: Google and Apple sign-in through the phone's browser sheet */
+try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){var _no=document.createElement('script');_no.src='/portal/native-oauth.js?v=20261230b';document.head.appendChild(_no);}}catch(e){}</script>
 <script>
 (function () {
 'use strict';
@@ -6333,6 +6335,7 @@ BPM.oauth = function (p) {
   auProviders().then(function (P) {
     if (!P[p]) return fail(nm + ' sign-in isn\'t ready yet. Use your email for now.');
     try { sessionStorage.setItem('bpHoOAuth', JSON.stringify({ p: p, to: location.pathname + location.search })); } catch (e) {}
+    if (window.bpNativeOAuth) return bpNativeOAuth(sb, p).then(function () { location.reload(); }, function (e) { if (e && e.message === 'closed') { try { sessionStorage.removeItem('bpHoOAuth'); } catch (x) {} A.err = ''; drawAuth(keep); return; } throw e; });
     return sb.auth.signInWithOAuth({ provider: p, options: { redirectTo: location.origin + '/' } }).then(function (r) { if (r && r.error) throw r.error; });
   }).catch(function () { fail(nm + ' sign-in isn\'t available right now. Use your email instead.'); });
 };
