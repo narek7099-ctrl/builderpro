@@ -9737,7 +9737,7 @@ function bpHpPlan(d){
     var f=p.financing,st={offered:'Not started',applied:'Application in',approved:'Approved',funded:'Paid by your lender'}[f.status]||'';
     out+=bpHpCard('Financing'+(f.lender?' with '+bpEsc(f.lender):''),'<div class="hp-row"><span class="ms hp-ic">account_balance</span><div><b>'+bpEsc(st)+'</b><span>'+(f.status==='funded'?'Your lender paid '+who+'. You make your monthly payments to '+bpEsc(f.lender||'the lender')+'.':f.status==='approved'?'Approved'+(f.approved?' for '+bpHpMoney(f.approved):'')+'. When the work is finished, your lender pays '+who+' directly.':'Apply with '+bpEsc(f.lender||'the lender')+'. It takes a few minutes and you get an answer right away.')+'</span></div></div>'
       +(f.link&&f.status!=='funded'?'<a class="hp-btn lg" href="'+bpHpEscA(f.link)+'" target="_blank" rel="noopener"><span class=ms>open_in_new</span>'+(f.status==='offered'?'Apply for financing':'Check my financing')+'</a><div class="hp-fine"><span class=ms>lock</span>Opens '+bpEsc(f.lender||'the lender')+'\'s own secure site. Your financial details go only to them, never to '+who+'.</div>':'')
-      +bpHpFinTell(f,who));
+      +(p.tell?bpHpFinTell(f,who):''));
   }
   if(p.insurance){
     var i=p.insurance;
@@ -9746,7 +9746,7 @@ function bpHpPlan(d){
       +'<div class="hp-row"><span class="ms hp-ic">shield</span><div><b>Paid by your insurance so far</b><span>'+bpHpMoney(i.fromInsurer)+'</span></div></div>'
       +(i.stillExpected>0?'<div class="hp-row"><span class="ms hp-ic">hourglass_top</span><div><b>Still to come from your insurance</b><span>'+bpHpMoney(i.stillExpected)+(i.completionSent?' · completion paperwork sent to your insurer':' · released when the work is finished')+'</span></div></div>':'')
       +'<div class="hp-fine">Your insurer pays in parts: a first check now, and the rest (the held-back depreciation) after the work is done and '+who+' sends them the completion paperwork. If a check comes to you, or is made out to you and your mortgage company, please pass it on to '+who+'.</div>'
-      +bpHpInsTell(who));
+      +(p.tell?bpHpInsTell(who):''));
   }
   if(p.offer&&m.due>0) out+=bpHpCard('Prefer monthly payments?','<div class="hp-row"><span class="ms hp-ic">account_balance</span><div><b>Pay over time with '+bpEsc(p.offer.lender)+'</b><span>Apply in a few minutes. If you are approved, your lender pays '+who+' and you pay them monthly.</span></div></div><a class="hp-btn ghost" href="'+bpHpEscA(p.offer.link)+'" target="_blank" rel="noopener"><span class=ms>open_in_new</span>See my options</a>');
   return out;
