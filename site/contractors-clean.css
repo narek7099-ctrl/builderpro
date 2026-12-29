@@ -154,3 +154,7 @@ html body.dl .pl .pl_desc{margin-bottom:16px}
   html body.dl .sol_sticky{width:60%}
   html body.dl .sol_visual .sol_shot{inset:24px!important;margin:auto!important;width:auto!important;height:auto!important;max-width:calc(100% - 48px)!important;max-height:calc(100% - 48px)!important}}
 html body.dl .sol_shot{object-fit:contain;object-position:center;aspect-ratio:1.4;border-radius:14px;box-shadow:0 0 0 1px rgba(31,33,37,.07),var(--app-sh2)}
+/* every-feature section (2026-12-29): a slim label card above each row of three */
+html body.dl:not(#x) .ft-g{padding:.9rem 1.6rem;margin-top:.4rem}
+html body.dl:not(#x) .ft-g .sg-k{margin:0;display:block}
+html body.dl:not(#x) .ft-3 .sg-p p{margin-bottom:0}

@@ -248,3 +248,8 @@
 /* badge and share card under the listing steps (2026-12-27) */
 #pl .pl-grow h3 { margin: 0 0 4px !important; font-size: 16px !important }
 #pl .pl-grow p { margin: 0 0 12px !important; color: #5B6472 !important; font-size: 14px !important }
+/* Cover and logo step: the logo picker (2026-12-29) */
+@top .pl-logo { display: flex !important; gap: 10px !important; align-items: center !important; flex-wrap: wrap !important }
+@top .pl-logo-pv { flex: none !important; display: grid !important; place-items: center !important; width: 72px !important; height: 72px !important; border-radius: 18px !important; background: #F1F3F6 !important; border: 1px solid #E2E8F0 !important; overflow: hidden !important; color: #6B7480 !important; font-size: 13px !important }
+@top .pl-logo-pv img { width: 100% !important; height: 100% !important; object-fit: contain !important; background: #FFFFFF !important }
+@top .pl-logo label.bpx-btn { cursor: pointer !important; position: relative !important }

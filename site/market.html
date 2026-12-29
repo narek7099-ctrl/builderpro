@@ -359,7 +359,7 @@ body.cmpon main{padding-bottom:96px}
 .strip::-webkit-scrollbar{display:none}
 .strip .md{flex:none;height:220px;width:300px;border-radius:12px}
 .strip .md:first-child{width:400px}
-.strip.one .md{width:100%}
+.strip.one .md,.strip.one .md:first-child{width:100% !important;height:clamp(200px,30vw,340px)}
 .pf-b{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;margin-top:26px;align-items:start}
 .sx{padding:22px 0;border-top:1px solid var(--line)}
 .sx:first-child{border-top:0;padding-top:0}
@@ -872,7 +872,7 @@ a.linkb:hover{text-decoration:underline}
   .tab .n{display:none}
   .strip .md{height:200px;width:78vw}
   .strip .md:first-child{width:86vw}
-  .strip.one .md{width:100%}
+  .strip.one .md,.strip.one .md:first-child{width:100% !important;height:clamp(200px,30vw,340px)}
 }
 /* a small phone with the Saved button: the logo alone, so the bar fits */
 @media (max-width:440px){.hide-xs{display:none !important}}
@@ -2800,7 +2800,9 @@ button.pjr{width:100%;border-width:1px 0 0;border-style:solid;border-color:#EDF0
 .wkc{display:block;padding:0;border:0;background:none;color:var(--ink0);font:inherit;text-align:left;cursor:pointer}
 .wkp{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:16px;background:#E8ECF1}.wkp img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s cubic-bezier(.22,1,.36,1)}.wkc:hover .wkp img{transform:scale(1.03)}
 .wkp i{position:absolute;right:9px;bottom:9px;display:flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.94);font-style:normal;font-size:12.5px;font-weight:600}.wkp i .ms{font-size:15px}
-.wkc b{display:block;margin-top:10px;font-size:15.5px;font-weight:600;line-height:1.3}.wkc small{display:block;margin-top:2px;font-size:13.5px;color:var(--mut)}.wkc em{display:block;margin-top:2px;font-style:normal;font-size:13.5px;font-weight:600;color:#087355}
+.wkc b{display:block;margin-top:10px;font-size:15.5px;font-weight:600;line-height:1.3}.wkc small{display:block;margin-top:2px;font-size:13.5px;color:var(--mut)}.wkc em{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:6px;font-style:normal;font-size:13.5px;font-weight:600;color:#087355}.wkc em .ms{font-size:16px}.wkc em .ms:not(:first-child){margin-left:8px}
+.wkc p{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--ink2,#4A5361);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cv-l{overflow:hidden;padding:0}.cv-l img{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
 html body .dlg.wkdlg{max-width:680px}.wkd-p{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px}.wkd-p img{flex:0 0 100%;width:100%;height:min(400px,52vh);object-fit:cover;scroll-snap-align:start;border-radius:16px}.wkd-p img:not(:only-child){flex-basis:92%;width:92%}
 .wkd-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0 0;padding:0;list-style:none}.wkd-f li{display:flex;gap:10px;align-items:center}.wkd-f .ms{color:#0B8E69}.wkd-f small{display:block;font-size:12.5px;color:var(--mut)}.wkd-f b{font-size:14.5px;font-weight:600}.wkd p{margin:16px 0 0;font-size:15.5px;line-height:1.6;white-space:pre-line}.wkd .btn{margin-top:20px}
 @media (max-width:760px){.pjg{grid-template-columns:1fr}.pjr{padding:14px 16px;flex-wrap:wrap}.pjr em{flex-basis:100%;margin-left:54px}.wkg{grid-template-columns:1fr 1fr}}
@@ -6369,10 +6371,11 @@ function drawProfile() {
     + (!member && p.check ? '<a class="act" href="' + esc(p.check) + '" target="_blank" rel="noopener" data-t="license_click" data-pro="' + esc(id) + '"><span class="ms">open_in_new</span>Check license</a>' : '')
     + '<button type="button" class="act' + (on ? ' on' : '') + '" onclick="BPM.save(\'' + sid + '\')" aria-pressed="' + on + '"><span class="ms">favorite</span>' + (on ? 'Saved' : 'Save') + '</button>'
     + '<button type="button" class="act" onclick="BPM.share()"><span class="ms">ios_share</span>Share</button>';
-  var photos = member ? (p.photos || (p.cover ? [p.cover] : [])).slice(0, 8) : [];
-  var strip = photos.length ? '<div class="strip">' + photos.map(function (u, i) { return '<div class="md"><img src="' + esc(u) + '" alt="' + esc(name) + ' work photo ' + (i + 1) + '"' + (i > 1 ? ' loading="lazy"' : '') + '></div>'; }).join('') + '</div>'
+  var photos = member ? (p.photos || (p.cover ? [p.cover] : [])).slice(0, 1) : [];   /* one cover image (owner, 2026-12-29) */
+  var logo = member && /^https:\/\//.test(String(p.logo || '')) ? '<span class="cv-t cv-l"><img src="' + esc(p.logo) + '" alt="' + esc(name) + ' logo"></span>' : '<span class="cv-t">' + tPic(trade) + '</span>';
+  var strip = photos.length ? '<div class="strip one">' + photos.map(function (u, i) { return '<div class="md"><img src="' + esc(u) + '" alt="' + esc(name) + ' work photo ' + (i + 1) + '"' + (i > 1 ? ' loading="lazy"' : '') + '></div>'; }).join('') + '</div>'
     : '';
-  var h = '<div class="wrap pf">' + crumb + '<div class="pf-h pf-m"><span class="cv-t">' + tPic(trade) + '</span><div><h1>' + esc(name) + '</h1>' + (p.tagline ? '<p class="tagl">' + esc(p.tagline) + '</p>' : '') + '<div class="m">' + meta1 + '</div></div></div><div class="acts">' + acts + '</div>' + strip + '<div class="pf-b"><div>';
+  var h = '<div class="wrap pf">' + crumb + '<div class="pf-h pf-m">' + logo + '<div><h1>' + esc(name) + '</h1>' + (p.tagline ? '<p class="tagl">' + esc(p.tagline) + '</p>' : '') + '<div class="m">' + meta1 + '</div></div></div><div class="acts">' + acts + '</div>' + strip + '<div class="pf-b"><div>';
   if (member) {
     if (full && full.loading) h += '<div class="sx"><div class="skel" style="height:80px"></div></div>';
     h += workHtml(p);
@@ -6719,13 +6722,13 @@ BPM.acDelGo = function (f) {
 
 /* ---------- a member's finished projects on their page: photos they uploaded, nothing else ---------- */
 function workHtml(p) {
-  var L = (p.projects || []).filter(function (x) { return x && x.title && (x.photos || []).length; }); if (!L.length) return '';
-  return '<div class="sx wk"><h2>Projects <span>' + L.length + '</span></h2><div class="wkg">' + L.map(function (x, i) {
+  var L = (p.projects || []).filter(function (x) { return x && x.title && (x.photos || []).length; }).slice(0, 5); if (!L.length) return '';
+  return '<div class="sx wk"><h2>Latest projects <span>' + L.length + '</span></h2><div class="wkg">' + L.map(function (x, i) {
     var m = [x.city, x.year].filter(Boolean).join(' · ');
-    return '<button type="button" class="wkc" onclick="BPM.work(' + i + ')"><span class="wkp"><img src="' + esc(x.photos[0]) + '" alt="' + esc(x.title) + '"' + (i > 1 ? ' loading="lazy"' : '') + '>' + (x.photos.length > 1 ? '<i><span class="ms">photo_library</span>' + x.photos.length + '</i>' : '') + '</span><b>' + esc(x.title) + '</b>' + (m ? '<small>' + esc(m) + '</small>' : '') + (x.cost ? '<em>' + esc(x.cost) + '</em>' : '') + '</button>'; }).join('') + '</div></div>';
+    return '<button type="button" class="wkc" onclick="BPM.work(' + i + ')"><span class="wkp"><img src="' + esc(x.photos[0]) + '" alt="' + esc(x.title) + '"' + (i > 1 ? ' loading="lazy"' : '') + '>' + (x.photos.length > 1 ? '<i><span class="ms">photo_library</span>' + x.photos.length + '</i>' : '') + '</span><b>' + esc(x.title) + '</b>' + (x.about ? '<p>' + esc(x.about) + '</p>' : '') + (m ? '<small>' + esc(m) + '</small>' : '') + (x.cost || x.time ? '<em>' + (x.cost ? '<span class="ms">payments</span>' + esc(x.cost) : '') + (x.time ? '<span class="ms">schedule</span>' + esc(x.time) : '') + '</em>' : '') + '</button>'; }).join('') + '</div></div>';
 }
 BPM.work = function (i) {
-  var p = PRO[S.id] || {}, L = (p.projects || []).filter(function (x) { return x && x.title && (x.photos || []).length; }), x = L[i]; if (!x) return;
+  var p = PRO[S.id] || {}, L = (p.projects || []).filter(function (x) { return x && x.title && (x.photos || []).length; }).slice(0, 5), x = L[i]; if (!x) return;
   T('filter', { q: 'project:open' });
   var f = [['construction', 'Work', x.service], ['location_on', 'Where', x.city], ['payments', 'Project cost', x.cost], ['schedule', 'Took', x.time], ['calendar_month', 'Year', x.year]].filter(function (q) { return q[2]; });
   openDlg(x.title, '<div class="wkd"><div class="wkd-p">' + x.photos.map(function (u, k) { return '<img src="' + esc(u) + '" alt="' + esc(x.title) + ' photo ' + (k + 1) + '">'; }).join('') + '</div>'

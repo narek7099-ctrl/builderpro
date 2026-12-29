@@ -149,9 +149,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.mint.css?v=20261229-20261229f">
-<link rel="stylesheet" href="site/present.mint.css?v=20261229-20261229f">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261229-20261229f"}}</script>
+<link rel="stylesheet" href="site/site.mint.css?v=20261229-20261229g">
+<link rel="stylesheet" href="site/present.mint.css?v=20261229-20261229g">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261229-20261229g"}}</script>
 
 
 <style id="bpi-icons">
@@ -354,6 +354,10 @@ html body.dl .pl .pl_desc{margin-bottom:16px}
   html body.dl .sol_sticky{width:60%}
   html body.dl .sol_visual .sol_shot{inset:24px!important;margin:auto!important;width:auto!important;height:auto!important;max-width:calc(100% - 48px)!important;max-height:calc(100% - 48px)!important}}
 html body.dl .sol_shot{object-fit:contain;object-position:center;aspect-ratio:1.4;border-radius:14px;box-shadow:0 0 0 1px rgba(31,33,37,.07),var(--app-sh2)}
+/* every-feature section (2026-12-29): a slim label card above each row of three */
+html body.dl:not(#x) .ft-g{padding:.9rem 1.6rem;margin-top:.4rem}
+html body.dl:not(#x) .ft-g .sg-k{margin:0;display:block}
+html body.dl:not(#x) .ft-3 .sg-p p{margin-bottom:0}
 </style>
 </head>
 <body class="dl">
@@ -885,11 +889,11 @@ html body.dl .sol_shot{object-fit:contain;object-position:center;aspect-ratio:1.
     <div class="hero_left">
       <div class="hero_left-mid">
         <h1 class="h-l" data-split="heading" data-split-load>
-          Simple software<br>for growing<br><span class="accent">contractors.</span>
+          Get found.<br>Win the job.<br><span class="accent">Run it.</span>
         </h1>
         <div class="hero_cta">
           <a class="btn is-blue hero_cta-main" href="signup.html">Start free trial <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn is-outline" href="#pricing">See plans</a>
+          <a class="btn is-outline" href="#findpro">How homeowners find you</a>
           <p class="hero_note">14 days free &middot; No setup fee &middot; Cancel any time</p>
         </div>
       </div>
@@ -897,7 +901,7 @@ html body.dl .sol_shot{object-fit:contain;object-position:center;aspect-ratio:1.
       <div class="hero_left-bot" data-pill-parent>
         <div class="pill"><span class="pill_icon"><span class="pill_dash"></span></span><span class="b-s">Roofing &middot; HVAC &middot; Plumbing &middot; and more</span></div>
         <p class="b-l" data-split="heading" data-split-load data-split-delay=".35">
-          The big platforms are built for big offices. BuilderPro answers your phone, sends the estimate, schedules the crew and collects the money, so your time goes into growing.
+          Homeowners find you on Find a Pro, our free contractor search. Then BuilderPro answers your phone, sends the estimate, schedules the crew and collects the money.
         </p>
       </div>
     </div>
@@ -919,23 +923,6 @@ html body.dl .sol_shot{object-fit:contain;object-position:center;aspect-ratio:1.
 </section>
 
 
-<!-- ===================== 1b. THE APP ===================================
-  Real screens from the app with sample data (assets/site/app, from tools/store-shots). -->
-<section class="section" id="app" data-pill-parent>
-  <div class="stack">
-    <div class="card sec-head-card">
-      <div class="pill"><span class="pill_icon"><span class="pill_dash"></span></span><span class="b-s">Inside the app</span></div>
-      <h2 class="h-m" data-split="heading">Your whole business,<br><span class="accent">on one screen.</span></h2>
-    </div>
-    <div class="card ha-card"><figure class="ha" aria-label="The BuilderPro dashboard on a computer and on a phone, with sample data">
-        <div class="ha-in"><div class="ha-win"><div class="ha-bar" aria-hidden="true"><i></i><i></i><i></i><span>BuilderPro</span></div>
-          <img src="assets/site/portal-dashboard.webp?v=20261224" width="2240" height="1600" alt="The dashboard: today's schedule, a map of jobs, projects won and new leads" loading="lazy" decoding="async"></div>
-        <div class="ha-ph"><img src="assets/site/app/today.webp?v=2" width="780" height="1696" alt="The phone app: the week, today's two jobs and a map" loading="lazy" decoding="async"></div></div>
-      </figure></div>
-    <p class="ap-note">Screens from the app, shown with sample data.</p>
-  </div>
-</section>
-
 <!-- ===================== 1c. FIND A PRO ===================================
   How homeowners search (site/market.html), what the listing shows, and how the homeowner
   reaches the contractor (a call). Real screens of the search with sample businesses (2026-12-24).        -->
@@ -953,7 +940,7 @@ html body.dl .sol_shot{object-fit:contain;object-position:center;aspect-ratio:1.
         <ol class="fd-steps">
         <li><button type="button" class="fd-step is-on" data-fd="0" aria-pressed="true"><b>They search</b><span>A trade, a job or a company name, and their ZIP code. Or they describe the job and AI finds the match.</span><i aria-hidden="true"></i></button></li>
         <li><button type="button" class="fd-step" data-fd="1" aria-pressed="false"><b>Members go on top</b><span>BuilderPro members are listed above every other contractor, with your rating on the map.</span><i aria-hidden="true"></i></button></li>
-        <li><button type="button" class="fd-step" data-fd="2" aria-pressed="false"><b>They check you out</b><span>Your photos, reviews, state license and price calculator, all on one page.</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="fd-step" data-fd="2" aria-pressed="false"><b>They check you out</b><span>Your cover photo and logo, your latest projects with photos, cost and time, your reviews and state license, all on one page.</span><i aria-hidden="true"></i></button></li>
         <li><button type="button" class="fd-step" data-fd="3" aria-pressed="false"><b>They call you</b><span>One tap on your listing and your phone rings. No middleman and no fee per lead.</span><i aria-hidden="true"></i></button></li>
         </ol>
       </div>
@@ -1016,7 +1003,64 @@ html body.dl .sol_shot{object-fit:contain;object-position:center;aspect-ratio:1.
     </div>
 
     <div class="card is-blue on-blue fd-cta"><div><h3>Get listed free</h3><p>Add your business, your services and a few photos. No card needed.</p></div><div class="fd-btns"><a class="btn is-on-blue" href="signup.html">Get your free listing</a><a class="fd-try" href="/">Try the search yourself</a></div></div>
-    <p class="ap-note">Shown with sample businesses and people. A homeowner can choose to send the same request to up to two more pros.</p>
+    <p class="ap-note">Shown with sample businesses and people.</p>
+  </div>
+</section>
+
+<!-- ===================== 1b. THE APP ===================================
+  Real screens from the app with sample data (assets/site/app, from tools/store-shots). -->
+<section class="section" id="app" data-pill-parent>
+  <div class="stack">
+    <div class="card sec-head-card">
+      <div class="pill"><span class="pill_icon"><span class="pill_dash"></span></span><span class="b-s">Inside the app</span></div>
+      <h2 class="h-m" data-split="heading">Your whole business,<br><span class="accent">on one screen.</span></h2>
+    </div>
+    <div class="card ha-card"><figure class="ha" aria-label="The BuilderPro dashboard on a computer and on a phone, with sample data">
+        <div class="ha-in"><div class="ha-win"><div class="ha-bar" aria-hidden="true"><i></i><i></i><i></i><span>BuilderPro</span></div>
+          <img src="assets/site/portal-dashboard.webp?v=20261224" width="2240" height="1600" alt="The dashboard: today's schedule, a map of jobs, projects won and new leads" loading="lazy" decoding="async"></div>
+        <div class="ha-ph"><img src="assets/site/app/today.webp?v=2" width="780" height="1696" alt="The phone app: the week, today's two jobs and a map" loading="lazy" decoding="async"></div></div>
+      </figure></div>
+    <p class="ap-note">Screens from the app, shown with sample data.</p>
+  </div>
+</section>
+
+<!-- ===================== 1d. EVERY FEATURE ================================
+  The dashboard, tool by tool, in the order a job moves (owner, 2026-12-29:
+  "calculators, permits etc. a lot of features are being missed out").     -->
+<section class="section" id="features" data-pill-parent>
+  <div class="stack">
+    <div class="card sec-head-card">
+      <div class="pill"><span class="pill_icon"><span class="pill_dash"></span></span><span class="b-s">Everything inside</span></div>
+      <h2 class="h-m" data-split="heading">Every tool you need,<br>in the order a <span class="accent">job moves.</span></h2>
+    </div>
+    <div class="card is-outline ft-g"><span class="sg-k">Win the job</span></div>
+    <div class="sg-3 ft-3">
+      <div class="card sg-p"><span class="sg-n">01</span><b>Lisa answers the phone</b><p>Lisa picks up every call and text, answers questions, and books the visit on your calendar. A missed call gets a text back in seconds.</p></div>
+      <div class="card sg-p"><span class="sg-n">02</span><b>Instant-quote calculators</b><p>Put a cost calculator on your website for roofing, HVAC, painting, pools and more. A visitor gets a price range and you get the lead with the job details.</p></div>
+      <div class="card sg-p"><span class="sg-n">03</span><b>Estimates and contracts</b><p>Send good, better and best options. The customer picks one and signs on their phone, and the job is created for you.</p></div>
+    </div>
+    <div class="card is-outline ft-g"><span class="sg-k">Run the job</span></div>
+    <div class="sg-3 ft-3">
+      <div class="card sg-p"><span class="sg-n">04</span><b>Jobs and projects</b><p>Every job has its photos, notes, budget, crew and money in one place, from the first visit to the final payment.</p></div>
+      <div class="card sg-p"><span class="sg-n">05</span><b>Permit help</b><p>Pick the city and the kind of work and get the list of papers the building department usually asks for. BuilderPro fills the city form from the job and prints a permit packet.</p></div>
+      <div class="card sg-p"><span class="sg-n">06</span><b>Supply lists</b><p>Build the material list for a job from ready-made kits, send it to your supplier, and let the crew see changes right away.</p></div>
+      <div class="card sg-p"><span class="sg-n">07</span><b>Calendar, crew and routes</b><p>One calendar for visits, jobs and days off. The crew app shows each person their day, a time clock and the drive between stops.</p></div>
+      <div class="card sg-p"><span class="sg-n">08</span><b>Subcontractors</b><p>Give a sub a login that shows only the jobs they are on, and keep their bills and lien releases with the job.</p></div>
+      <div class="card sg-p"><span class="sg-n">09</span><b>A page for your customer</b><p>Each homeowner gets a private link with their schedule, photos, documents and what is due, so they stop calling to ask.</p></div>
+    </div>
+    <div class="card is-outline ft-g"><span class="sg-k">Get paid</span></div>
+    <div class="sg-3 ft-3">
+      <div class="card sg-p"><span class="sg-n">10</span><b>Invoices and card payments</b><p>Send an invoice by text or email and take cards online. In person, take a payment by tap or QR code. Every payment has a tracking number.</p></div>
+      <div class="card sg-p"><span class="sg-n">11</span><b>Payment plans and insurance jobs</b><p>Split a job into deposit, progress and final payments, or track an insurance claim from the first check to the last.</p></div>
+      <div class="card sg-p"><span class="sg-n">12</span><b>Money, receipts and payroll</b><p>See what came in, what went out and what each job made. Scan receipts, run payroll checks and sync with QuickBooks.</p></div>
+    </div>
+    <div class="card is-outline ft-g"><span class="sg-k">Keep growing</span></div>
+    <div class="sg-3 ft-3">
+      <div class="card sg-p"><span class="sg-n">13</span><b>Reviews</b><p>A review request goes out when the job is done, and your rating shows on your Find a Pro page.</p></div>
+      <div class="card sg-p"><span class="sg-n">14</span><b>AI Team</b><p>Three assistants draft quote follow-ups, customer updates and your morning plan. Nothing goes out until you approve it.</p></div>
+      <div class="card sg-p"><span class="sg-n">15</span><b>Automations</b><p>Reminders, follow-ups and thank-you messages run on their own, written in your words.</p></div>
+    </div>
+    <div class="card is-outline" style="text-align:center"><p class="b-m">Which tools come with each plan? <a href="#pricing">See the plans &rarr;</a></p></div>
   </div>
 </section>
 
@@ -2810,9 +2854,9 @@ function ccSubmit(e){
 }
 </style>
 </body>
-<script src="site/vendor/gsap.min.js?v=20261229-20261229f"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261229-20261229f"></script>
-<script src="site/vendor/SplitText.min.js?v=20261229-20261229f"></script>
-<script src="site/site.js?v=20261229-20261229f"></script>
-<script src="site/present.js?v=20261229-20261229f"></script>
+<script src="site/vendor/gsap.min.js?v=20261229-20261229g"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261229-20261229g"></script>
+<script src="site/vendor/SplitText.min.js?v=20261229-20261229g"></script>
+<script src="site/site.js?v=20261229-20261229g"></script>
+<script src="site/present.js?v=20261229-20261229g"></script>
 </html>

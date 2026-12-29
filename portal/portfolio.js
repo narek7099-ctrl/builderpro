@@ -9,8 +9,8 @@
   var $ = function (id) { return document.getElementById(id); }, L = function () { return window.BPPROJ || (window.BPPROJ = []); };
   var COST = ['', 'Under $1,000', '$1,000 to $5,000', '$5,000 to $15,000', '$15,000 to $50,000', '$50,000 to $100,000', 'Over $100,000'];
   var TIME = ['', '1 day', '2 to 3 days', '1 week', '2 to 4 weeks', '1 to 3 months', 'Over 3 months'];
-  var E = null, DR = null, MAXP = 12, MAXI = 8;
-  var ST = [['Photos', 'Add photos of the finished job', 'Before and after shots work best. Leave out faces, house numbers and plates.'],
+  var E = null, DR = null, MAXP = 5, MAXI = 5;   /* five latest projects, up to five photos each (owner, 2026-12-29) */
+  var ST = [['Photos', 'Add 4 or 5 photos of the finished job', 'Before and after shots work best. Leave out faces, house numbers and plates.'],
     ['Name', 'What was the job?', 'Name it the way a homeowner would.'],
     ['Story', 'What did you do?', 'Two or three sentences is plenty.'],
     ['Details', 'A few details', 'All optional. They help homeowners picture their own job.']];

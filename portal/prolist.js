@@ -15,7 +15,7 @@
     ['services', 'What you do', 'construction', 'What do you do, and where?', 'Homeowners find you by the job they need and the town they live in.'],
     ['story', 'Your story', 'edit_note', 'Tell homeowners who you are', 'A headline and a few honest sentences. Write it the way you’d say it.'],
     ['projects', 'Your projects', 'photo_library', 'Show your best work', 'Add finished jobs one at a time. Three different kinds is a strong start.'],
-    ['photos', 'Cover photos', 'image', 'Pick your cover photos', 'They sit at the top of your page. The first one is the cover.'],
+    ['photos', 'Cover and logo', 'image', 'Add your cover image and logo', 'The cover sits at the top of your page. Your logo sits next to your name.'],
     ['trust', 'Contact and trust', 'verified_user', 'Help homeowners trust you', 'How to reach you, your license and your reviews.'],
     ['check', 'Check and go live', 'rocket_launch', 'Look it over', 'This is what homeowners will see.']
   ];
@@ -56,7 +56,7 @@
       services: [15, Math.min(d.services.length, 3) / 3 * .7 + (d.area ? .3 : 0), d.services.length ? d.services.length + (d.services.length === 1 ? ' service' : ' services') + (d.area ? ' · ' + d.area : ' · add the area you cover') : 'Services and the area you cover'],
       story: [15, (d.tagline ? .4 : 0) + (d.about.length > 60 ? .6 : d.about ? .3 : 0), d.tagline || (d.about ? 'Add a headline' : 'A headline and a few sentences')],
       projects: [25, Math.min(np, 3) / 3, np ? np + (np === 1 ? ' project' : ' projects') + ' showing' + (np < 3 ? ' · 3 is a strong start' : '') : 'Finished jobs, with photos'],
-      photos: [10, d.photos.length ? 1 : 0, d.photos.length ? d.photos.length + (d.photos.length === 1 ? ' photo' : ' photos') : np ? 'Using your project photos for now' : 'The first thing on your page'],
+      photos: [10, (d.photos.length ? .6 : 0) + (d.logo ? .4 : 0), d.photos.length && d.logo ? 'Cover and logo added' : d.photos.length ? 'Add your logo' : d.logo ? 'Add a cover image' : np ? 'Using a project photo for now' : 'The first thing on your page'],
       trust: [20, trust, need.length ? (d.lic && !v && window.bpListPreview && bpListPreview.licKnown() ? 'Your license number has to match the state’s record' : 'Still to add: ' + need.join(', ')) : 'License verified, reviews linked']
     };
   }
@@ -82,7 +82,9 @@
         + fld('set-cabout', 'About your business', '', '<textarea id="set-cabout" rows="6" maxlength="600" placeholder="Family-owned since 2009. We show up when we say, keep the site clean and leave you photos of the finished job.">' + esc(c.about || '') + '</textarea><small class="pl-n" data-n="set-cabout" data-max="600"></small>')
         + '<ul class="pl-tips"><li>How long have you been doing this?</li><li>What happens from the first call to the last day?</li><li>What do customers thank you for?</li></ul>',
       projects: '<div id="pf-host"></div>',
-      photos: '<div id="pl-ph">' + H.photos() + '</div><div id="pl-from"></div>',
+      photos: '<div class="pl-f"><label>Cover image</label><p>One wide photo of your best finished job.</p><div id="pl-ph">' + H.photos() + '</div></div><div id="pl-from"></div>'
+        + '<div class="pl-f"><label for="set-logofile">Logo</label><p>A square image works best. Under 1 MB.</p><div class="pl-logo"><span class="pl-logo-pv" id="set-logopv">' + (window.BPLOGO ? '<img id="set-logoimg" src="' + esc(window.BPLOGO) + '" alt="">' : '<span id="set-logoimg">Logo</span>') + '</span>'
+        + '<label class="bpx-btn ghost"><input type="file" id="set-logofile" accept="image/png,image/jpeg,image/webp" class="sr">Choose a logo</label><button type="button" class="bpx-btn ghost" id="set-logorm" data-pl="logorm"' + (window.BPLOGO ? '' : ' hidden') + '>Remove</button></div><div id="pl-logo-m" class="st-hint" aria-live="polite"></div></div>',
       trust: fld('pl-phone', 'Business phone', 'You need this to show up in search.', mir('pl-phone', 'set-cphone', c.phone, '(555) 555-5555', 'tel', ' autocomplete="tel"'))
         + fld('pl-web', 'Website', 'Optional.', mir('pl-web', 'set-cweb', c.website, 'yourcompany.com', 'text', ' inputmode="url"'))
         + fld('pl-lic', 'License number', 'When it matches the state’s record, your page says “License verified”.', mir('pl-lic', 'set-clic', c.license, '1234567'))
@@ -137,7 +139,7 @@
   function from(d) {
     var h = $('pl-from'); if (!h) return; var have = window.BPPHOTOS || [], a = [];
     d.projects.forEach(function (x) { x.photos.forEach(function (u) { if (have.indexOf(u) < 0 && a.indexOf(u) < 0) a.push(u); }); });
-    S.from = a; put(h, a.length && have.length < 10 ? '<div class="pl-f"><label>From your projects</label><p>Tap one to use it here.' + (have.length ? '' : ' Until you pick, we use the first photo of each project.') + '</p><div class="pl-strip">' + a.slice(0, 12).map(function (u, i) { return '<button type="button" data-pl="use" data-i="' + i + '" aria-label="Use this photo"><img src="' + esc(window.bpPic ? bpPic(u) : u) + '" alt="" decoding="async"></button>'; }).join('') + '</div></div>' : '');
+    S.from = a; put(h, a.length && have.length < 1 ? '<div class="pl-f"><label>From your projects</label><p>Tap one to use it here.' + (have.length ? '' : ' Until you pick, we use the first photo of each project.') + '</p><div class="pl-strip">' + a.slice(0, 12).map(function (u, i) { return '<button type="button" data-pl="use" data-i="' + i + '" aria-label="Use this photo"><img src="' + esc(window.bpPic ? bpPic(u) : u) + '" alt="" decoding="async"></button>'; }).join('') + '</div></div>' : '');
   }
   function todo(d) {
     var h = $('pl-todo'); if (!h) return; var s = score(d), o = STEPS.filter(function (x) { return s[x[0]] && !done(s, x[0]); });
@@ -208,9 +210,16 @@
     addsvc: function (b) { addSvc(b.getAttribute('data-v')); },
     unsvc: function (b) { var a = svcs(); a.splice(+b.getAttribute('data-i'), 1); setSvcs(a); },
     tag: function (b) { var e = $('set-ctag'); e.value = b.getAttribute('data-v'); sync(true); e.focus(); },
-    use: function (b) { if ((window.BPPHOTOS || []).length >= 10) return; BPPHOTOS.push(S.from[+b.getAttribute('data-i')]); if (window.bpListPhotosDraw) bpListPhotosDraw(); photos(); }
+    use: function (b) { if ((window.BPPHOTOS || []).length >= 1) return; BPPHOTOS.push(S.from[+b.getAttribute('data-i')]); if (window.bpListPhotosDraw) bpListPhotosDraw(); photos(); },
+    logorm: function () { if (window.bpLogoRemove) bpLogoRemove(); photos(); }
   };
   function photos() { sync(true); save(); }
+  /* the logo: picked here, shown next to the name on the public page (owner, 2026-12-29) */
+  document.addEventListener('change', function (e) {
+    var t = e.target; if (!t || t.id !== 'set-logofile' || !t.closest('#pl')) return; var f = t.files && t.files[0], m = $('pl-logo-m'); if (!f) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 1200000) { if (m) m.textContent = 'Pick a PNG or JPG under 1 MB.'; t.value = ''; return; }
+    var r = new FileReader(); r.onload = function () { if (window.bpLogoSet) bpLogoSet(String(r.result)); if (m) m.textContent = 'Logo added.'; photos(); }; r.readAsDataURL(f);
+  });
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('#pl [data-pl]'); if (b && ACT[b.getAttribute('data-pl')]) { e.preventDefault(); S.moved = true; ACT[b.getAttribute('data-pl')](b); } });
   document.addEventListener('input', function (e) {
     var t = e.target; if (!t || !t.closest || !t.closest('#pl')) return; S.typed = true;
