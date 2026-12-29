@@ -784,3 +784,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-29 trade pages for about 800 cities and every county; contractor site demo shows a call, not a quote request (20261229c): restore to 065dfa0
 - 2026-12-29 Command Center people and robots split; guides in Spanish under /es/ (20261229d): restore to fe4a789
 - 2026-12-29 contractor pages from 5 permits up (18,099); add-ons moved off the pricing pages into the last sign-up step (20261229e): restore to 2927f70
+- 2026-12-29 three new hiring guides: contract contents, comparing bids, small claims (20261229f): restore to 9489265

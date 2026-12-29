@@ -50,6 +50,8 @@ site more useful to homeowners.
 
 - 2026-12-29: contractor pages now cover everyone with 5 or more permits (18,099 pages, was 14,366). Add-on prices moved from the pricing pages to the last sign-up step.
 
+- 2026-12-29: three more hiring guides (what a contract must have, comparing bids, small claims), 17 guides in all.
+
 ## Next steps, in order
 
 ### 1. Get Google to read the site (this week, needs you, free)
