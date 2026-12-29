@@ -780,3 +780,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-28 contractor check guides for search, simple crew pick, supply steps, instant homeowner link (20261228b): restore to c7095f7
 - 2026-12-28 Compare asks one question at a time; Get quotes off, Call instead (20261228c): restore to 7e39a4e
 - 2026-12-29 Google and Apple sign-up, website day by day (20261229a): restore to 6274fb1
+- 2026-12-29 license type pages, job costs guide, city numbers, check page questions (20261229b): restore to 65643c2

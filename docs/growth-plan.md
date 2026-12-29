@@ -33,6 +33,12 @@ site more useful to homeowners.
 - **Hiring guides** at `/guides/`: license check, down payment limit, cancelling, bond and workers' comp.
 - **Sitemaps** split in three (`sitemap-main`, `-cities`, `-pros`), all listed in `sitemap.xml`. A real 404 page.
 
+- **2026-12-29:** 45 pages on what each California license covers (`/licenses/`, `tools/license_pages.py`, wording in
+  `tools/data/license-types.json`), linked from every contractor page. What home projects cost, from permit values
+  (`/guides/home-project-costs-california/`). Local numbers on every trade and city page (`tools/license-facts.py` makes
+  `data/ca-license-facts.json`). Questions on `/check.html` that search engines can read without scripts. A by-trade page
+  that links to the 44 trade and calculator pages nothing linked to. `llms.txt`.
+
 ## Next steps, in order
 
 ### 1. Get Google to read the site (this week, needs you, free)
