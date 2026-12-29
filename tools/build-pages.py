@@ -325,11 +325,6 @@ def pricing():
     body += plan('Most popular', 'Crew', 'For a crew of a few.', '$129', ['Everything in Solo', '5 logins: crew app and time clock', '300 call minutes', 'Subcontractors and driving routes', 'Payroll checks and QuickBooks', 'Receipt scanning'], 'Start 14 days free', pop=True)
     body += plan('Growing team', 'Unlimited', 'For more crews and locations.', '$249', ['Everything in Crew', 'AI Team included', 'Instant-quote calculators included', '500 call minutes', 'Unlimited logins', 'Priority support'], 'Start 14 days free')
     body += '</div><div class="pills"><span><span class="ms">check</span>14 days free</span><span><span class="ms">check</span>No setup fee</span><span><span class="ms">check</span>No contracts, cancel any time</span><span><span class="ms">check</span>No extra charge if call minutes run out</span></div></div></section>'
-    body += ('<section class="sec"><div class="wrap"><h2>Add-ons</h2><p class="sub">Add to any paid plan.</p><div class="addons">'
-             '<div class="addon"><div><b>AI Team</b><span>Sales, client care and office assistants. Included on Unlimited.</span></div><span class="p">$49/mo</span></div>'
-             '<div class="addon"><div><b>Calculators</b><span>Instant-quote calculators for your website. Included on Unlimited.</span></div><span class="p">$29/mo</span></div>'
-             '<div class="addon"><div><b>Website</b><span>We build and host your site, with your calculators and Lisa built in.</span></div><span class="p">$49/mo</span></div>'
-             '</div></div></section>')
     body += '<section class="sec"><div class="wrap narrow"><h2>Questions</h2>%s</div></section>' % faq_html(qa)
     page('contractors-pricing.html', 'BuilderPro pricing · Free listing, plans from $49 a month',
          'BuilderPro pricing for contractors: a free listing with no fee per lead, and plans from $49 a month with an AI receptionist, estimates, jobs and payments. 14 days free, no contracts.',

@@ -48,6 +48,8 @@ site more useful to homeowners.
   translation of one English guide and the build stops if the English one changes shape, so they stay in step.
   The search and the report are still English only.
 
+- 2026-12-29: contractor pages now cover everyone with 5 or more permits (18,099 pages, was 14,366). Add-on prices moved from the pricing pages to the last sign-up step.
+
 ## Next steps, in order
 
 ### 1. Get Google to read the site (this week, needs you, free)
