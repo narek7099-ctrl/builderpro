@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://builderpro-os.com'
 E = html.escape
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-import license_pages
+import license_pages, es_pages
 lic_link = license_pages.lic_link
 YEAR = datetime.date.today().year
 DATA_DAY = '2026-12-26'   # when data/ca-city-pages.json was last read
@@ -124,7 +124,7 @@ def page(path, title, desc, body, kind='visit', q='', near='', graph=None, nav='
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
             '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">',
             '<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block" rel="stylesheet">',
-            '<link rel="stylesheet" href="/assets/market/pages.css?v=%s">' % VER] + (['<link rel="stylesheet" href="/assets/market/pro.css">'] if path.startswith(('ca/', 'guides/', 'licenses/')) else [])
+            '<link rel="stylesheet" href="/assets/market/pages.css?v=%s">' % VER] + (['<link rel="stylesheet" href="/assets/market/pro.css">'] if path.startswith(('ca/', 'guides/', 'licenses/', 'es/')) else [])
     if depth:  # pages at the root get the share image from tools/seo.py, like every other page there
         head.append('<meta property="og:site_name" content="BuilderPro"><meta property="og:image" content="%s/%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="%s/%s">' % (SITE, og(path), SITE, og(path)))
     if graph: head.append(ld({'@context': 'https://schema.org', '@graph': graph}))
@@ -139,7 +139,7 @@ def page(path, title, desc, body, kind='visit', q='', near='', graph=None, nav='
            '<nav class="nav" aria-label="Main">%s</nav>%s</div></header>' % (navh, right))
     foot = ('<footer class="ft"><div class="wrap"><div class="ft-g">'
             '<div><span class="ft-brand"><img src="/assets/brand/logo-mark-64.png" alt="" width="24" height="24">BuilderPro</span><p>Find a licensed contractor in California. Free for homeowners, and no account needed.</p></div>'
-            '<nav aria-label="Homeowners"><b>Homeowners</b><a href="/">Search pros</a><a href="/check.html">Check a contractor</a><a href="/ca/">Pros by city</a><a href="/licenses/">License types</a><a href="/guides/home-project-costs-california/">What jobs cost</a><a href="/guides/">Hiring guides</a><a href="/?view=projects">My projects</a></nav>'
+            '<nav aria-label="Homeowners"><b>Homeowners</b><a href="/">Search pros</a><a href="/check.html">Check a contractor</a><a href="/ca/">Pros by city</a><a href="/licenses/">License types</a><a href="/guides/home-project-costs-california/">What jobs cost</a><a href="/guides/">Hiring guides</a><a href="/es/" hreflang="es" lang="es">En español</a><a href="/?view=projects">My projects</a></nav>'
             '<nav aria-label="Contractors"><b>Contractors</b><a href="/contractors.html" data-t="pro_cta">For contractors</a><a href="/contractors-how-it-works.html" data-t="pro_cta">How it works</a><a href="/contractors-pricing.html" data-t="pro_cta">Pricing</a><a href="/contractors-by-trade.html" data-t="pro_cta">By trade</a><a href="/app.html">Contractor log in</a></nav>'
             '<nav aria-label="Company"><b>BuilderPro</b><a href="mailto:support@builderpro-os.com">Contact us</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="tel:+18184531111">818-453-1111</a></nav>'
             '</div><div class="ft-b"><span>© BuilderPro · California</span><span>License facts come from the California Contractors State License Board\'s public list.</span></div></div></footer>')
@@ -802,7 +802,7 @@ if __name__ == '__main__':
     how(); pricing(); badge()   # contractors.html is the whole contractor homepage now (tools/build-home.py)
     data = json.load(io.open(os.path.join(ROOT, 'data', 'ca-city-pages.json'), encoding='utf-8'))
     trades_hub()
-    made = cities_pages(data) + guides() + [numbers(), costs()] + license_pages.build(globals())
+    made = cities_pages(data) + guides() + [numbers(), costs()] + license_pages.build(globals()) + es_pages.build(globals())
     not_found()
     sitemap_extra(made)
     print('pages: 3 contractor pages, %d California pages' % len(made))

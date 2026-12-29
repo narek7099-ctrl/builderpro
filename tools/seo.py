@@ -136,7 +136,7 @@ def main():
         open(os.path.join(ROOT, name), 'w').write(xml)
         return name, max(r[1] for r in rows), len(rows)
     data = lambda f: json.load(open(os.path.join(ROOT, 'data', f))) if os.path.exists(os.path.join(ROOT, 'data', f)) else []
-    own = lambda u: '/guides/' in u or '/licenses/' in u
+    own = lambda u: '/guides/' in u or '/licenses/' in u or '/es/' in u
     # sitemap.xml points at three lists, so Search Console shows how each kind of page is doing:
     # the site's own pages, the trade and city pages (tools/build-pages.py), a page per contractor (tools/build-pros.py)
     maps = [urlset('sitemap-main.xml', [(SITE + ('/' if n == 'index.html' else '/' + n), lastmod(n)) for n in order] + [(x[0], x[1]) for x in data('pages-sitemap.json') if own(x[0])])]
