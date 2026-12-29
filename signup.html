@@ -131,6 +131,9 @@ details.more>div{padding:6px 0 18px}
 .mpv{display:none;margin-top:26px;background:var(--ground);border-radius:18px;padding:16px}
 .steps{list-style:none;display:grid;gap:16px;margin:26px 0}.steps li{display:flex;gap:14px;align-items:center;font-size:17px;color:var(--mut)}.steps i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line2);position:relative}
 .steps .done{color:var(--ink)}.steps .done i{background:var(--deep);border-color:var(--deep)}.steps .done i:after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}.steps .run i{border-color:var(--deep);border-top-color:transparent;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.soc{display:flex;gap:14px}.soc button{display:grid;place-items:center;width:56px;height:56px;border:1px solid #D9DFDC;border-radius:14px;background:#fff;transition:border-color .2s,transform .15s}.soc button:hover{border-color:#6C7873}.soc button:active{transform:scale(.96)}.soc svg{width:25px;height:25px;fill:currentColor;margin-top:-2px}
+.or{display:flex;align-items:center;gap:14px;margin:18px 0;font-size:14.5px;color:var(--mut)}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line,#E3E8E6)}
+.who{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.who button{font-weight:600;text-decoration:underline}
 .note{background:var(--soft);color:#0B5F48;border-radius:14px;padding:14px 16px;margin:0 0 20px}
 /* their BuilderPro rating (2026-12-25, owner: "a step where it finds their builderpro rating and explanation and how to improve it") */
 .rt{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:center;padding:22px;border-radius:18px;background:var(--side)}
@@ -290,9 +293,10 @@ lisa:function(){var P=S.profile,G=[['Book a free inspection or estimate','Book t
   +fld('iFaq','Questions customers always ask',P.faqs,{type:'textarea',opt:1,ph:'Do you offer financing? Yes.\nHow soon can you come out? Usually within 48 hours.'})+fld('iNotes','Anything else she should know',P.notes,{type:'textarea',opt:1})+'</div></details>';},
 extras:function(){return head('Want any extras?','All optional. You can turn these on or off later.')
   +ADDONS.map(function(a){var i=incl(a.k),on=i||!!S.addons[a.k];return '<button type="button" class="addon" role="switch" aria-checked="'+on+'"'+(i?' disabled':'')+' onclick="extra(this,\''+a.k+'\')"><span><b>'+a.n+'</b><small>'+a.d+'</small></span><em>'+(i?'Included':'$'+a.p+' / month')+'</em><i class="sw"></i></button>';}).join('');},
-login:function(){return head('Create your login','You’ll use this on your phone and your computer.')
-  +'<div class="grid">'+fld('iName','Your full name',S.name,{ac:'name',e:'Add your name.'})+fld('iEmail','Email',S.email,{type:'email',ac:'email',ph:'you@yourcompany.com',e:'Add an email like you@yourcompany.com.'})+fld('iPhone','Mobile phone',S.phone,{type:'tel',ac:'tel',ph:'(818) 555-0142',e:'Add a 10-digit phone number.'})
-  +'<div class="f"><label for="iPass">Password</label><div class="pw"><input id="iPass" type="password" value="'+esc(S.password||'')+'" autocomplete="new-password" aria-describedby="pwH"><button type="button" onclick="pwToggle(this)" aria-pressed="false">Show</button></div><div class="e" id="iPassE">Use at least 8 characters.</div><div class="hint" id="pwH">At least 8 characters.</div></div></div>'
+login:function(){var o=S.oauth;return head('Create your login','You’ll use this on your phone and your computer.')
+  +(o?'<div class="note who"><span>Using your '+PN[o.p]+' login, '+esc(o.email)+'</span><button type="button" onclick="oaOff()">Use something else</button></div>':'<div class="soc"><button type="button" onclick="oa(\'google\')" aria-label="Continue with Google" title="Continue with Google"><img src="assets/brand/google-g.png" alt="" width="22" height="22"></button><button type="button" onclick="oa(\'apple\')" aria-label="Continue with Apple" title="Continue with Apple">'+APPLE+'</button></div><div class="or"><span>or use your email</span></div>')
+  +'<div class="grid">'+fld('iName','Your full name',S.name,{ac:'name',e:'Add your name.'})+(o?'':fld('iEmail','Email',S.email,{type:'email',ac:'email',ph:'you@yourcompany.com',e:'Add an email like you@yourcompany.com.'}))+fld('iPhone','Mobile phone',S.phone,{type:'tel',ac:'tel',ph:'(818) 555-0142',e:'Add a 10-digit phone number.'})
+  +(o?'':'<div class="f"><label for="iPass">Password</label><div class="pw"><input id="iPass" type="password" value="'+esc(S.password||'')+'" autocomplete="new-password" aria-describedby="pwH"><button type="button" onclick="pwToggle(this)" aria-pressed="false">Show</button></div><div class="e" id="iPassE">Use at least 8 characters.</div><div class="hint" id="pwH">At least 8 characters.</div></div>')+'</div>'
   +'<p class="fine">By continuing, you agree that BuilderPro may text and email you about your trial and account. Message and data rates may apply. Reply STOP to opt out.</p><input class="hp" id="iWeb" tabindex="-1" autocomplete="off" aria-hidden="true">';},
 review:function(){var P=S.profile,fr=S.plan==='free',pl=plan();
   var r=function(t,val,at){return '<div><dt>'+t+'</dt><dd>'+esc(val||'Not added')+'</dd><button type="button" onclick="edit(\''+at+'\')" aria-label="Edit '+t.toLowerCase()+'">Edit</button></div>';};
@@ -391,7 +395,7 @@ function edit(s){EDIT=true;if(s==='plan')S.given=false;show(s,'push');}
 function need(ids){var bad=null;ids.forEach(function(i){var e=$(i),f=e.closest('.f'),x=e.value.trim(),ok=i==='iZip'?/^\d{5}(-\d{4})?$/.test(x):i==='iEmail'?/^\S+@\S+\.\S+$/.test(x):i==='iPhone'?x.replace(/\D/g,'').length>=10:i==='iPass'?e.value.length>=8:!!x;f.classList.toggle('err',!ok);e.setAttribute('aria-invalid',!ok);if(ok)e.removeAttribute('aria-errormessage');else e.setAttribute('aria-errormessage',i+'E');if(!ok&&!bad)bad=e;});if(bad)bad.focus();return !bad;}
 /* what is on the screen right now, kept whether or not it's complete (so Back never loses typing) */
 function keep(){var P=S.profile;[['iLic','license'],['iSite','website'],['iZip','zip'],['iCity','city'],['iState','state'],['iArea','serviceArea'],['iAddr','address'],['iPrice','pricing'],['iAi','assistantName'],['iLang','languages'],['iFaq','faqs'],['iNotes','notes']].forEach(function(x){if($(x[0]))P[x[1]]=v(x[0]);});
-  if($('iBiz'))S.business=v('iBiz');if($('iName')){S.name=v('iName');S.email=v('iEmail').toLowerCase();S.phone=v('iPhone');S.password=$('iPass').value;S.hp=v('iWeb');}persist();}
+  if($('iBiz'))S.business=v('iBiz');if($('iName')){S.name=v('iName');S.phone=v('iPhone');if($('iEmail')){S.email=v('iEmail').toLowerCase();S.password=$('iPass').value;}S.hp=v('iWeb');}persist();}
 function check(){var P=S.profile;
   if(AT==='trade'&&!S.trade)return say('Pick your trade to continue.'),false;
   if(AT==='biz')return need(['iBiz']);
@@ -402,7 +406,7 @@ function check(){var P=S.profile;
   if(AT==='services'){if($('iAdd').value.trim())svcAdd();if(!svc().length)return say('Pick at least one service, or add your own.'),false;}
   if(AT==='hours'&&!DAYS.some(function(d){return P.hours[d[0]].open}))return say('Open at least one day.'),false;
   if(AT==='lisa'){P.assistantName=P.assistantName||'Lisa';P.tone=P.tone||'Friendly';P.leadGoal=P.leadGoal||'Book a free inspection or estimate';P.languages=P.languages||'English';}
-  if(AT==='login'){if(!need(['iName','iEmail','iPhone','iPass']))return false;
+  if(AT==='login'){if(!need(S.oauth?['iName','iPhone']:['iName','iEmail','iPhone','iPass']))return false;
     /* if they stop partway, BuilderPro can follow up (no password is sent) */
     try{fetch(SB_URL+'/functions/v1/account-signup',{method:'POST',keepalive:true,headers:HDR,body:JSON.stringify({op:'interest',name:S.name,email:S.email,phone:S.phone,plan:S.plan,website:S.hp||''})}).catch(function(){});}catch(e){}}
   return true;}
@@ -453,19 +457,42 @@ review:function(){return win('Dashboard','Ready when you are','<div class="pc"><
 function listing(){return '<div class="pc"><div class="lst"><span class="pic">'+pic(S.trade)+'</span><div><h3>'+esc(biz())+'</h3><small>'+esc(S.trade&&S.trade!=='Other'?S.trade:'Contractor')+' · '+city()+'</small><br>'+(RT[licNo()]&&RT[licNo()].r?'<span class="str" style="font-size:14.500px;margin:5px 12px 0 0">'+st5(RT[licNo()].r.r)+RT[licNo()].r.r.toFixed(1)+'</span>':'')+(S.profile.license?'<span class="tick">License #'+esc(S.profile.license)+'</span>':'')+(S.profile.serviceArea?'<span class="tick">'+esc(S.profile.serviceArea)+'</span>':'')+'</div></div></div>';}
 function pv(){var f=PV[AT];$('pv').innerHTML=f?'<div class="pvb">'+f()+'</div>':'';if($('mpv'))$('mpv').innerHTML=talk();}
 
+/* ---------- Google and Apple (2026-12-29), like the log-in in app.html: they work once switched on in Supabase and say so
+   until then. The answers so far wait in sessionStorage; the account itself is still made on the last screen ---------- */
+var PN={google:'Google',apple:'Apple'},OA_ERR=/[#&?]error=/.test(location.hash+location.search);
+var APPLE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.07 1.7-3.07 1.77-3.12-.97-1.41-2.47-1.6-3-1.62-1.27-.13-2.49.75-3.13.75-.65 0-1.64-.73-2.7-.71-1.38.02-2.66.81-3.37 2.05-1.44 2.5-.37 6.2 1.03 8.23.69.99 1.5 2.1 2.57 2.06 1.04-.04 1.43-.67 2.68-.67 1.25 0 1.6.67 2.7.65 1.11-.02 1.81-1.01 2.49-2.01.79-1.15 1.11-2.27 1.13-2.33-.03-.01-2.16-.83-2.17-3.28zM14.32 6.53c.57-.69.95-1.65.85-2.6-.82.03-1.81.55-2.4 1.24-.53.61-.99 1.59-.87 2.53.91.07 1.85-.46 2.42-1.17z"/></svg>';
+async function oa(p){keep();say('');
+  try{var P=null;try{var c=JSON.parse(sessionStorage.getItem('bpLgProv')||'null');if(c&&Date.now()-c.at<6e5)P=c.p;}catch(e){}
+    if(!P){var d=await(await fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_ANON}})).json(),x=d&&d.external||{};P={apple:!!x.apple,google:!!x.google};try{sessionStorage.setItem('bpLgProv',JSON.stringify({at:Date.now(),p:P}));}catch(e){}}
+    if(!P[p]||!SB)return say(PN[p]+' sign-up isn’t ready yet. Use your email for now.');
+    sessionStorage.setItem('bpSuOAuth',p);var r=await SB.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+'/signup.html'}});if(r&&r.error)throw r.error;
+  }catch(e){try{sessionStorage.removeItem('bpSuOAuth');}catch(x){}say(PN[p]+' sign-up isn’t available right now. Use your email instead.');}}
+async function oaOff(){S.oauth=null;S.email='';persist();try{localStorage.removeItem('bpSuPending');if(SB)await SB.auth.signOut();}catch(e){}draw();}
+/* back from Google or Apple, or sent here by the log-in page with a login that has no account yet. Says what to show */
+async function oaBack(){var p='';try{p=sessionStorage.getItem('bpSuOAuth')||'';sessionStorage.removeItem('bpSuOAuth');}catch(e){}
+  if(!p)return null;var u=null;try{u=(await SB.auth.getSession()).data.session.user;}catch(e){}
+  if((!u||!u.email)&&!OA_ERR)return null;   /* they only pressed Back */
+  if(!u||!u.email)return {m:PN[p]+' sign-up didn’t finish. Try again or use your email.'};
+  if(u.user_metadata&&u.user_metadata.bp_role==='homeowner'){try{await SB.auth.signOut();}catch(e){}S.oauth=null;return {m:u.email+' is a homeowner account. Use a different email for your business.'};}
+  try{var a=await SB.from('accounts').select('user_id').maybeSingle();if(a&&a.data){location.replace('app.html?portal=1');return {away:1};}}catch(e){}
+  S.oauth={p:p,email:u.email.toLowerCase()};S.email=S.oauth.email;S.name=S.name||(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||'';S.password='';persist();try{localStorage.setItem('bpSuPending',p);}catch(e){}
+  return {};}
+
 /* ---------- making the account ---------- */
 async function submit(){
-  if(!S.password){EDIT=true;show('login','push');say('Enter your password again to finish.');return;}
+  if(!S.password&&!S.oauth){EDIT=true;show('login','push');say('Enter your password again to finish.');return;}
   if(!S.business||!S.trade||!S.plan){EDIT=false;return show('trade','push');}
   var b=$('nx');b.disabled=true;b.textContent='Creating your account…';say('');
   var again=function(){b.disabled=false;b.textContent=label();};
   try{
-    var r=await fetch(SB_URL+'/functions/v1/account-signup',{method:'POST',headers:HDR,
-      body:JSON.stringify({plan:S.plan,addons:S.plan==='free'?{}:{ai:!!S.addons.ai&&!incl('ai'),calcs:!!S.addons.calcs&&!incl('calcs'),website:!!S.addons.website},name:S.name,email:S.email,phone:S.phone,password:S.password,business:S.business,trade:S.trade,profile:S.profile,website:S.hp||''})});
+    var hd=HDR;if(S.oauth){var se=SB&&(await SB.auth.getSession()).data.session;if(!se||se.user.email.toLowerCase()!==S.oauth.email){S.oauth=null;EDIT=true;show('login','push');say('Your login timed out. Pick how you want to log in again.');return;}hd={'Content-Type':'application/json',apikey:SB_ANON,Authorization:'Bearer '+se.access_token};}
+    var r=await fetch(SB_URL+'/functions/v1/account-signup',{method:'POST',headers:hd,
+      body:JSON.stringify({oauth:!!S.oauth,plan:S.plan,addons:S.plan==='free'?{}:{ai:!!S.addons.ai&&!incl('ai'),calcs:!!S.addons.calcs&&!incl('calcs'),website:!!S.addons.website},name:S.name,email:S.email,phone:S.phone,password:S.oauth?'':S.password,business:S.business,trade:S.trade,profile:S.profile,website:S.hp||''})});
     var j=await r.json();
     if(j.exists){$('msg').innerHTML='You already have an account with that email. <a href="app.html?portal=1">Log in</a>.';again();return;}
     if(!j.ok)throw new Error(j.error||'Something went wrong. Try again.');
-    if(SB){await SB.auth.signInWithPassword({email:S.email,password:S.password}).catch(function(){});}
+    try{localStorage.removeItem('bpSuPending');if(S.oauth)localStorage.setItem('bpLastMethod',S.oauth.p);}catch(e){}
+    if(SB&&!S.oauth){await SB.auth.signInWithPassword({email:S.email,password:S.password}).catch(function(){});}
     sessionStorage.removeItem('bp_signup');
     try{sessionStorage.setItem('bp_badge',licNo());}catch(e){}   /* done() checks the rating again */
     if(j.checkout_url){b.textContent='Opening secure checkout…';location.href=j.checkout_url;return;}
@@ -507,8 +534,9 @@ async function resume(){
   }catch(e){say(e.message);b.disabled=false;b.textContent='Add card and start trial';}
 }
 if(qs.get('done'))done(); else if(qs.get('step')==='pay')payAgain();
-else{/* a reload stays on the same question, but never past the furthest one they reached */
-  var a0=steps(),h0=location.hash.slice(1),i0=a0.indexOf(h0);show(i0>0&&S.trade&&i0<=S.max?h0:a0[0]);}
+else oaBack().then(function(o){if(o&&o.away)return;
+  /* a reload stays on the same question, but never past the furthest one they reached */
+  var a0=steps(),h0=o?'login':location.hash.slice(1),i0=a0.indexOf(h0);show(i0>0&&S.trade&&i0<=S.max?h0:a0[0]);if(o&&o.m)say(o.m);});
 </script>
 <script>window.BPT_SCREEN=function(){return /[?&]done=1/.test(location.search)?'signup-done':'signup-'+AT;};
 if(/[?&]done=1/.test(location.search))addEventListener('load',function(){if(window.bpTrack)bpTrack('done','signup');});</script>

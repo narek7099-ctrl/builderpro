@@ -487,6 +487,9 @@ html.dark .sk i:after{background:linear-gradient(90deg,transparent,rgba(255,255,
 details>summary{cursor:pointer}
 .sc-c summary,.newacct summary{list-style:none;display:flex;align-items:center;gap:6px}.sc-c summary::-webkit-details-marker{display:none}.sc-c summary:after{content:"\ea5f";font-family:tabler-icons;font-size:15px;transition:transform .25s var(--ease)}.sc-c details[open]>summary:after{transform:rotate(180deg)}
 .home-grid{align-items:start}
+.wday{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}.wday b{font-size:16.5px;letter-spacing:-.01em}.wday b .muted{font-weight:500}.wday .btn[disabled]{opacity:.35;pointer-events:none}.wdp{margin-left:auto;width:auto;min-height:36px;padding:4px 10px}
+.wdr{cursor:pointer}.wdr:hover{background:var(--soft)}.wdr button{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--mint-t);white-space:nowrap;cursor:pointer}.wdt{overflow-x:auto}
+@media (max-width:640px){.wdt th,.wdt td{padding-left:4px;padding-right:4px;font-size:12.5px}.wdp{margin-left:0;width:100%}}
 /* questions and notes from the page itself, not the browser's grey boxes */
 .dlg{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(31,33,37,.32);opacity:0;transition:opacity .2s}
 .dlg.open{opacity:1}
@@ -802,33 +805,49 @@ function tab(t){
 }
 
 /* ---------- Website: traffic and conversions on builderpro-os.com (cc-traffic -> market_stats) ---------- */
-var WEBD=30;
+var WEBD=30, WEBDAY='', WEBN=0, WEBALL=0;   /* WEBDAY: one California day (2026-12-29), or '' for the last WEBD days */
+function ppl(x){return +(x[6]!=null?x[6]:x[1])||0;}   /* a day's visitors without the likely robots */
+function webToday(){return new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'});}
+function webDay(x){var t=webToday();WEBDAY=!x||x>t?t:x;viewWeb();window.scrollTo(0,0);}
+function webRange(n){WEBD=n;WEBDAY='';viewWeb();}
+function webStep(n){webDay(new Date(Date.parse(WEBDAY+'T12:00:00Z')+n*864e5).toISOString().slice(0,10));}
+function webDays(b){WEBALL=1;var t=b.closest('.card').querySelector('table');t.querySelectorAll('tr[hidden]').forEach(function(r){r.hidden=false;});b.remove();}
 async function viewWeb(){
   var v=el('view')||NOEL;
-  v.innerHTML='<div class="bhead"><div><h2>Website</h2><p>Who comes to builderpro-os.com, what they search, and how many call a pro or ask for a quote.</p></div>'
-    +'<span class="dseg" role="group" aria-label="How far back" style="margin-left:auto">'+[7,30,90].map(function(d){return '<button class="'+(d===WEBD?'on':'')+'" aria-pressed="'+(d===WEBD)+'" onclick="WEBD='+d+';viewWeb()">'+d+' days</button>';}).join('')+'</span></div><div id="webv">'+sk(3)+'</div>';
-  var r=await call('cc-traffic',{op:'stats',days:WEBD}), box=el('webv')||NOEL;
+  v.innerHTML='<div class="bhead"><div><h2>Website</h2><p>Who comes to builderpro-os.com, what they search, and how many call a pro.</p></div>'
+    +'<span class="dseg" role="group" aria-label="How far back" style="margin-left:auto">'+'<button class="'+(WEBDAY?'on':'')+'" aria-pressed="'+!!WEBDAY+'" onclick="webDay()">Day</button>'+[7,30,90].map(function(d){var on=!WEBDAY&&d===WEBD;return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="webRange('+d+')">'+d+' days</button>';}).join('')+'</span></div>'
+    +(WEBDAY?'<div class="wday"><button class="btn sm" onclick="webStep(-1)" aria-label="The day before"><i class="ti ti-chevron-left"></i></button><b>'+new Date(WEBDAY+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'})+(WEBDAY===webToday()?' <span class="muted">so far</span>':'')+'</b><button class="btn sm" onclick="webStep(1)" aria-label="The day after"'+(WEBDAY>=webToday()?' disabled':'')+'><i class="ti ti-chevron-right"></i></button><input type="date" class="wdp" aria-label="Pick a day" value="'+WEBDAY+'" max="'+webToday()+'" onchange="if(this.value)webDay(this.value)"></div>':'')+'<div id="webv">'+sk(3)+'</div>';
+  var me=++WEBN, r=await call('cc-traffic',WEBDAY?{op:'day',day:WEBDAY}:{op:'stats',days:WEBD}), box=el('webv')||NOEL;
+  if(me!==WEBN) return;   /* another day was picked while this one loaded */
   if(!r||r.ok===false){box.innerHTML='<div class="card muted">'+esc((r&&r.error)||'Could not load the website numbers.')+'</div>';return;}
   var d=r.data||{}, k=d.kinds||{}, n=function(x){return Number(x||0).toLocaleString();};
   var pct=function(a,b){return b?Math.round(a/b*100)+'%':'–';};
-  var leads=(k.call_click||0)+(k.website_click||0)+(k.quote_sent||0);
-  var kp=[['Visitors',n(d.visitors)],['Searches',n(k.search)],['Pros opened',n(k.profile_view)],['Phone taps',n(k.call_click)],['Quote requests sent',n(k.quote_sent)],['Contractor clicks',n((k.pro_cta||0)+(k.pro_signup_click||0))]];
-  var h='<div class="kpis">'+kp.map(function(x){return '<div class="kpi"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>';}).join('')+'</div>';
+  var leads=(k.call_click||0)+(k.website_click||0);
+  var kp=[['Visitors',n(d.people!=null?d.people:d.visitors)],['Searches',n(k.search)],['Pros opened',n(k.profile_view)],['Phone taps',n(k.call_click)],['Contractor clicks',n((k.pro_cta||0)+(k.pro_signup_click||0))]];
+  var bf=WEBDAY&&WEBDAY!==webToday()&&d.before, was=bf?[null,bf.search,bf.profile_view,bf.call_click]:[];   /* today isn't over, so it isn't compared */
+  var h='<div class="kpis">'+kp.map(function(x,i){return '<div class="kpi"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div>'+(was[i]!=null?'<div class="muted" style="font-size:12.5px;margin-top:2px">'+n(was[i])+' the day before</div>':'')+'</div>';}).join('')+'</div>';
+  if(d.people!=null&&d.people<d.visitors) h+='<p class="muted" style="font-size:13px;margin:-6px 0 14px">'+pl(d.visitors-d.people,'more visitor','more visitors')+' opened one page on a computer and left without doing anything. Those are most likely robots, so they aren\u2019t in the first number.</p>';
+  if(WEBDAY&&!d.visitors){box.innerHTML='<div class="card muted">'+(d.since&&WEBDAY<d.since?'Counting started on '+dayN(d.since)+'.':WEBDAY===webToday()?'Nobody yet today.':'No visitors on this day.')+'</div>';return;}
   /* the funnel: visits that went one step further each time */
-  var f=d.funnel||[0,0,0,0], fl=[['Visits',f[0]],['Searched or looked at a city page',f[1]],['Opened a pro',f[2]],['Called, tapped their website or asked for a quote',f[3]]];
+  var f=d.funnel||[0,0,0,0], fl=[['Visits',f[0]],['Searched or looked at a city page',f[1]],['Opened a pro',f[2]],['Called or tapped their website',f[3]]];
   h+='<div class="home-grid"><div class="card"><b>From visit to lead</b><div style="margin-top:12px;display:grid;gap:10px">'+fl.map(function(x,i){var w=f[0]?Math.max(2,Math.round(x[1]/f[0]*100)):0;
     return '<div><div style="display:flex;justify-content:space-between;font-size:13px"><span>'+x[0]+'</span><span class="num"><b>'+n(x[1])+'</b> <span class="muted">'+(i?pct(x[1],f[0]):'')+'</span></span></div><div style="height:8px;border-radius:4px;background:var(--card2);margin-top:4px;overflow:hidden"><div style="height:100%;width:'+w+'%;background:var(--mint);border-radius:4px"></div></div></div>';}).join('')
-    +'</div><p class="muted" style="font-size:12.5px;margin-top:12px">'+n(leads)+' leads for pros in '+d.days+' days: '+n(k.call_click)+' phone taps, '+n(k.website_click)+' website taps, '+n(k.quote_sent)+' quote requests ('+n(k.quote_open)+' opened the form). '+n(k.save)+' saves, '+n(k.share)+' shares.</p></div>';
+    +'</div><p class="muted" style="font-size:12.5px;margin-top:12px">'+n(leads)+' leads for pros '+(WEBDAY?'this day':'in '+d.days+' days')+': '+n(k.call_click)+' phone taps, '+n(k.website_click)+' website taps. '+n(k.save)+' saves, '+n(k.share)+' shares.</p></div>';
   /* visitors by day */
   var dl=d.daily||[], mx=Math.max(1,Math.max.apply(null,dl.map(function(x){return x[1];}).concat([1])));
-  h+='<div class="card"><b>Visitors by day</b>'+(dl.length?(dl.length>1?wave({id:'w',int:1,name:'Visitors by day',labels:dl.map(function(x){return dayN(x[0]);}),series:[{v:dl.map(function(x){return +x[1]||0;})}],tips:dl.map(function(x){return dayN(x[0])+'|'+pl(+x[1]||0,'person','people')+'|'+pl(+x[2]||0,'search','searches')+'|'+pl(+x[3]||0,'contractor opened','contractors opened');})}):'<p class="muted" style="margin-top:10px">'+dayN(dl[0][0])+': '+pl(+dl[0][1]||0,'person','people')+'</p>'):'<p class="muted" style="margin-top:10px">No visits yet in these days.</p>')
-    +'<p class="muted" style="font-size:12.5px;margin-top:10px">Devices: '+Object.keys(d.devices||{}).map(function(x){return esc(x)+' '+n(d.devices[x]);}).join(', ')+'</p></div></div>';
+  if(WEBDAY){var hr={},H=function(i){return (i%12||12)+(i<12?' am':' pm');},last=WEBDAY===webToday()?Math.max(1,+new Date().toLocaleString('en-US',{hour:'numeric',hourCycle:'h23',timeZone:'America/Los_Angeles'})):23,hs=[];(d.hours||[]).forEach(function(x){hr[x[0]]=+x[1];});for(var i=0;i<=last;i++)hs.push(i);
+    h+='<div class="card"><b>Visitors by hour</b><p class="muted" style="font-size:12.5px;margin:4px 0 0">Everyone, likely robots included.</p>'+wave({id:'w',int:1,name:'Visitors by hour',labels:hs.map(H),series:[{v:hs.map(function(i){return hr[i]||0;})}],tips:hs.map(function(i){return H(i)+'|'+pl(hr[i]||0,'person','people');})});}
+  else h+='<div class="card"><b>Visitors by day</b>'+(dl.length?(dl.length>1?wave({id:'w',int:1,name:'Visitors by day',labels:dl.map(function(x){return dayN(x[0]);}),series:[{v:dl.map(ppl)}],tips:dl.map(function(x){return dayN(x[0])+'|'+pl(ppl(x),'person','people')+'|'+pl(+x[2]||0,'search','searches')+'|'+pl(+x[3]||0,'contractor opened','contractors opened');})}):'<p class="muted" style="margin-top:10px">'+dayN(dl[0][0])+': '+pl(ppl(dl[0]),'person','people')+'</p>'):'<p class="muted" style="margin-top:10px">No visits yet in these days.</p>');
+  h+='<p class="muted" style="font-size:12.5px;margin-top:10px">Devices: '+Object.keys(d.devices||{}).map(function(x){return esc(x)+' '+n(d.devices[x]);}).join(', ')+'</p></div></div>';
   var tbl=function(title,head,rows,empty){return '<div class="card"><b>'+title+'</b>'+(rows.length?'<table style="margin-top:6px"><thead><tr>'+head.map(function(x,i){return '<th'+(i?' style="text-align:right"':'')+'>'+x+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i?' class="num" style="text-align:right"':'')+'>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>':'<p class="muted" style="margin-top:8px">'+empty+'</p>')+'</div>';};
+  if(!WEBDAY&&dl.length) h+='<div class="card" style="margin-top:14px"><b>Day by day</b><p class="muted" style="font-size:12.5px;margin:4px 0 0">Tap a day to see everything from it.</p><div class="wdt"><table style="margin-top:6px"><thead><tr><th>Day</th>'+['Visitors','Searches','Pros opened','Calls and website taps','Likely robots'].map(function(x){return '<th style="text-align:right">'+x+'</th>';}).join('')+'</tr></thead><tbody>'
+    +dl.slice().reverse().map(function(x,i){return '<tr class="wdr"'+(i>13&&!WEBALL?' hidden':'')+' onclick="webDay(\''+x[0]+'\')"><td><button>'+new Date(x[0]+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})+'</button></td>'+[ppl(x),x[2],x[3],x[4],x[1]-ppl(x)].map(function(v,k){return '<td class="num'+(k===4?' muted':'')+'" style="text-align:right">'+n(v)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>'
+    +(dl.length>14&&!WEBALL?'<button class="btn sm" style="margin-top:10px" onclick="webDays(this)">Show all '+dl.length+' days</button>':'')+'</div>';
   var link=function(id,name){var u=/^ca:\d+$/.test(id)?'https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum='+id.slice(3):/^[0-9a-f-]{36}$/i.test(id)?'https://builderpro-os.com/?id='+encodeURIComponent(id):'';return u?'<a href="'+u+'" target="_blank" rel="noopener">'+esc(name)+'</a>':esc(name);};
   h+='<div class="home-grid" style="margin-top:14px">'
     +tbl('What people search for',['Search','Times','Results'],(d.searches||[]).map(function(x){return [esc(x[0]),n(x[1]),n(x[2])];}),'No searches yet.')
     +tbl('Where',['ZIP or city','Searches'],(d.places||[]).map(function(x){return [esc(x[0]),n(x[1])];}),'No searches yet.')+'</div>'
-    +'<div style="margin-top:14px">'+tbl('Pros people chose',['Pro','Opened','Phone','Website','Quotes','Saved'],(d.pros||[]).map(function(x){return [link(x[0],x[1])+(/^ca:/.test(x[0])?' <span class="muted" style="font-size:12px">not on BuilderPro yet</span>':''),n(x[2]),n(x[3]),n(x[4]),n(x[5]),n(x[6])];}),'Nobody has opened a pro yet.')+'</div>'
+    +'<div style="margin-top:14px">'+tbl('Pros people chose',['Pro','Opened','Phone','Website','Saved'],(d.pros||[]).map(function(x){return [link(x[0],x[1])+(/^ca:/.test(x[0])?' <span class="muted" style="font-size:12px">not on BuilderPro yet</span>':''),n(x[2]),n(x[3]),n(x[4]),n(x[6])];}),'Nobody has opened a pro yet.')+'</div>'
     +'<div class="home-grid" style="margin-top:14px">'
     +tbl('Where visitors come from',['Source','Visits','Became leads'],(d.sources||[]).map(function(x){return [esc(x[0]),n(x[1]),n(x[2])];}),'No visits yet.')
     +tbl('Searches with no results',['Search','Where','Times'],(d.empty||[]).map(function(x){return [esc(x[0]||'(anything)'),esc(x[1]||''),n(x[2])];}),'None. Every search found pros.')+'</div>'
