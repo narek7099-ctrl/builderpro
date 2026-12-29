@@ -1,0 +1,756 @@
+{
+ "types": [
+  {
+   "c": "A",
+   "t": "General Engineering",
+   "w": "heavy engineering",
+   "s": "Covers fixed works that need specialized engineering knowledge, such as roads, bridges, sewers, pipelines, grading and paving.",
+   "jobs": [
+    "Private roads, large driveways and paving",
+    "Grading, trenching and excavation",
+    "Sewer and storm drain lines",
+    "Bridges, retaining and drainage works"
+   ],
+   "note": [
+    "Most home remodels don't call for this license. For work on a house, look for a class B or the specialty license for the job."
+   ],
+   "src": "https://www.cslb.ca.gov/Resources/GuidesAndPublications/2026/2026_CSLB_Law_Book.pdf",
+   "law": "7056"
+  },
+  {
+   "c": "B",
+   "t": "General Building",
+   "w": "general building",
+   "s": "Covers building and remodeling structures when the job takes in at least two unrelated trades.",
+   "jobs": [
+    "Kitchen and bath remodels that involve several trades",
+    "Room additions and ADUs",
+    "Whole-home remodels",
+    "New homes"
+   ],
+   "note": [
+    "For a job that is only one trade, such as a new roof, a class B contractor needs that specialty license too, or has to use a subcontractor who has it. Framing and carpentry are the exception: a class B can take those on their own.",
+    "Fire sprinkler systems and well drilling always need the matching specialty license or a licensed subcontractor.",
+    "You can <a href=\"/check.html\">check the subcontractors</a> as well as the general contractor."
+   ],
+   "src": "https://www.cslb.ca.gov/Resources/GuidesAndPublications/2026/2026_CSLB_Law_Book.pdf",
+   "law": "7057"
+  },
+  {
+   "c": "B-2",
+   "t": "Residential Remodeling",
+   "w": "home remodeling",
+   "s": "Covers improvements inside an existing wood-frame home when one contract takes in at least three unrelated trades.",
+   "jobs": [
+    "Bathroom refresh with tile, paint and fixtures",
+    "Kitchen update with cabinets, flooring and paint",
+    "Drywall, trim and flooring together"
+   ],
+   "note": [
+    "A B-2 contractor can't make structural changes to load-bearing parts of the house. That includes foundations, load-bearing walls and roof structures.",
+    "They can replace fixtures. Putting in or extending electrical, plumbing or mechanical systems takes the matching license or a licensed subcontractor.",
+    "If your remodel moves a load-bearing wall, look for a class B instead."
+   ],
+   "src": "https://www.cslb.ca.gov/Resources/GuidesAndPublications/2026/2026_CSLB_Law_Book.pdf",
+   "law": "7057.5"
+  },
+  {
+   "c": "C-2",
+   "t": "Insulation",
+   "w": "insulation and soundproofing",
+   "s": "Installs insulation and preformed acoustical materials to control temperature or sound.",
+   "jobs": [
+    "Attic and wall insulation",
+    "Soundproofing a room",
+    "Acoustical ceilings"
+   ],
+   "note": [
+    "The state's full name for this license is “Insulation and Acoustical”."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.02"
+  },
+  {
+   "c": "C-4",
+   "t": "Boiler",
+   "w": "boiler and steam heating",
+   "s": "Installs, services and repairs power boilers, hot-water heating systems and steam piping, including solar heating equipment tied to them.",
+   "jobs": [
+    "Boiler replacement or repair",
+    "Hot-water (hydronic) heating systems",
+    "Steam piping"
+   ],
+   "note": [
+    "The state's full name for this license is “Boiler, Hot-Water Heating and Steam Fitting”."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.04"
+  },
+  {
+   "c": "C-5",
+   "t": "Framing",
+   "w": "framing and rough carpentry",
+   "s": "Does form work, framing and rough carpentry, including subfloors, siding, exterior stairs, roof decking, trusses and sheathing.",
+   "jobs": [
+    "Framing an addition",
+    "Subfloors and roof decking",
+    "Siding",
+    "Outside stairs"
+   ],
+   "note": [
+    "The state's full name for this license is “Framing and Rough Carpentry”."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.05"
+  },
+  {
+   "c": "C-6",
+   "t": "Cabinet and Finish Carpentry",
+   "w": "cabinet and finish carpentry",
+   "s": "Makes and installs cabinets, millwork, doors, trim, nonbearing partitions and other finish carpentry.",
+   "jobs": [
+    "Kitchen and bathroom cabinets",
+    "Built-in shelves",
+    "Trim, molding and interior doors"
+   ],
+   "note": [
+    "The state's full name for this license is “Cabinet, Millwork and Finish Carpentry”."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.06"
+  },
+  {
+   "c": "C-7",
+   "t": "Low Voltage",
+   "w": "low voltage wiring",
+   "s": "Installs and maintains low-voltage systems up to 91 volts, such as phone, sound, cable and video. Fire alarms are not included.",
+   "jobs": [
+    "Security cameras and video",
+    "Home audio and network wiring",
+    "Phone and cable lines"
+   ],
+   "note": [
+    "The state's full name for this license is “Low Voltage Systems”.",
+    "Anything on regular household power needs a <a href=\"/licenses/c-10-electrical/\">C-10 electrical license</a>."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.07"
+  },
+  {
+   "c": "C-8",
+   "t": "Concrete",
+   "w": "concrete",
+   "s": "Forms, pours, places and finishes concrete, including pavement and flatwork.",
+   "jobs": [
+    "Driveways and walkways",
+    "Patios and slabs",
+    "Foundations and footings"
+   ],
+   "note": [
+    "Every C-8 contractor has to have workers' comp on file, even with no employees. If theirs isn't, ask why."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.08",
+   "wc": 1
+  },
+  {
+   "c": "C-9",
+   "t": "Drywall",
+   "w": "drywall",
+   "s": "Installs gypsum wallboard and nonstructural metal framing, including taping and texturing.",
+   "jobs": [
+    "Hanging and finishing drywall",
+    "Ceiling and wall texture",
+    "Metal stud walls that don't hold weight"
+   ],
+   "note": [],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.09"
+  },
+  {
+   "c": "C-10",
+   "t": "Electrical",
+   "w": "electrical",
+   "s": "Installs and connects electrical wiring, fixtures, appliances and conduit, plus solar panels and battery storage.",
+   "jobs": [
+    "Panel upgrades",
+    "New wiring, outlets and lights",
+    "EV chargers",
+    "Solar panels and home batteries"
+   ],
+   "note": [],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.10"
+  },
+  {
+   "c": "C-11",
+   "t": "Elevator",
+   "w": "elevator",
+   "s": "Fabricates, installs and repairs elevators and their motors, cables, cabs, doors, controls and related equipment.",
+   "jobs": [
+    "Home elevators",
+    "Elevator repair and controls"
+   ],
+   "note": [],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.11"
+  },
+  {
+   "c": "C-12",
+   "t": "Earthwork and Paving",
+   "w": "earthwork and paving",
+   "s": "Digs, moves and places earth for cuts, fills, grading and trenches, and mixes and places paving.",
+   "jobs": [
+    "Grading a lot",
+    "Trenches and excavation",
+    "Asphalt driveways"
+   ],
+   "note": [],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.12"
+  },
+  {
+   "c": "C-13",
+   "t": "Fencing",
+   "w": "fencing",
+   "s": "Builds and repairs fences, gates, railings, guard rails, game court enclosures and flagpoles, but not masonry walls.",
+   "jobs": [
+    "Wood, vinyl, chain-link and iron fences",
+    "Gates",
+    "Railings"
+   ],
+   "note": [
+    "A block or brick wall takes a <a href=\"/licenses/c-29-masonry/\">C-29 masonry license</a>."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.13"
+  },
+  {
+   "c": "C-15",
+   "t": "Flooring",
+   "w": "flooring",
+   "s": "Prepares surfaces and installs carpet, resilient flooring, wood floors and other floor coverings, except ceramic tile.",
+   "jobs": [
+    "Hardwood floors and refinishing",
+    "Vinyl plank and laminate",
+    "Carpet"
+   ],
+   "note": [
+    "The state's full name for this license is “Flooring and Floor Covering”.",
+    "Ceramic tile floors take a <a href=\"/licenses/c-54-tile/\">C-54 tile license</a>."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.15"
+  },
+  {
+   "c": "C-16",
+   "t": "Fire Protection",
+   "w": "fire protection",
+   "s": "Lays out, fabricates and installs fire protection systems and their equipment. Electrical alarm systems are not included.",
+   "jobs": [
+    "Home fire sprinklers",
+    "Sprinkler changes during a remodel or ADU"
+   ],
+   "note": [
+    "A general contractor can't do this part without a C-16 of their own or a C-16 subcontractor."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.16"
+  },
+  {
+   "c": "C-17",
+   "t": "Glass and Glazing",
+   "w": "glass and window",
+   "s": "Cuts, assembles and installs glass, mirrors and glass substitutes, and makes and glazes frames, panels, sashes and doors.",
+   "jobs": [
+    "Window replacement",
+    "Shower doors and mirrors",
+    "Sliding glass doors"
+   ],
+   "note": [
+    "The state's full name for this license is “Glazing”."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.17"
+  },
+  {
+   "c": "C-20",
+   "t": "HVAC",
+   "w": "heating and air",
+   "s": "Installs, maintains and repairs warm-air heating, ventilation and air conditioning, ducts and controls, plus heat pump water heaters.",
+   "jobs": [
+    "New AC or furnace",
+    "Heat pumps and mini-splits",
+    "Ductwork",
+    "Thermostats and ventilation"
+   ],
+   "note": [
+    "The state's full name for this license is “Warm-Air Heating, Ventilating and Air-Conditioning”.",
+    "Every C-20 contractor has to have workers' comp on file, even with no employees. If theirs isn't, ask why."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.20",
+   "wc": 1
+  },
+  {
+   "c": "C-21",
+   "t": "Building Moving and Demolition",
+   "w": "demolition and building moving",
+   "s": "Raises, lowers, underpins, moves or demolishes structures and foundations. It doesn't cover remodeling the parts that stay.",
+   "jobs": [
+    "Tearing down a garage or house",
+    "Raising a house for foundation work",
+    "Moving a structure"
+   ],
+   "note": [
+    "The state's full name for this license is “Building Moving/Demolition”."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.21"
+  },
+  {
+   "c": "C-22",
+   "t": "Asbestos Abatement",
+   "w": "asbestos removal",
+   "s": "Contains, encapsulates, removes and disposes of building materials with asbestos in them. The contractor must also be registered with Cal/OSHA.",
+   "jobs": [
+    "Popcorn ceiling removal when it tests positive for asbestos",
+    "Old asbestos flooring, duct wrap or siding"
+   ],
+   "note": [
+    "Older homes are worth testing before a remodel starts.",
+    "Every C-22 contractor has to have workers' comp on file, even with no employees. If theirs isn't, ask why."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.22",
+   "wc": 1
+  },
+  {
+   "c": "C-23",
+   "t": "Ornamental Metal",
+   "w": "ornamental metal",
+   "s": "Fabricates and installs decorative and architectural metalwork in brass, bronze, copper, iron, steel and other metals.",
+   "jobs": [
+    "Iron railings and gates",
+    "Decorative metal stairs",
+    "Window grilles"
+   ],
+   "note": [],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.23"
+  },
+  {
+   "c": "C-27",
+   "t": "Landscaping",
+   "w": "landscaping",
+   "s": "Builds, installs, maintains and repairs landscape systems and features, including grading and preparing the land for them.",
+   "jobs": [
+    "New lawns and planting",
+    "Irrigation systems",
+    "Drought-friendly yards",
+    "Patios and paths that are part of a landscape job"
+   ],
+   "note": [],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.27"
+  },
+  {
+   "c": "C-28",
+   "t": "Lock and Security",
+   "w": "lock and security equipment",
+   "s": "Installs, maintains and repairs doors, gates, locks, safes, security doors and electronic access control. Fire alarms are not included.",
+   "jobs": [
+    "Security doors",
+    "Electronic entry systems",
+    "Safes"
+   ],
+   "note": [
+    "The state's full name for this license is “Lock and Security Equipment”."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.28"
+  },
+  {
+   "c": "C-29",
+   "t": "Masonry",
+   "w": "masonry",
+   "s": "Installs concrete block, brick, stone, glass block and similar units for walls, fences, facing and paving.",
+   "jobs": [
+    "Block and brick walls",
+    "Chimneys and fireplaces",
+    "Stone facing and pavers"
+   ],
+   "note": [],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.29"
+  },
+  {
+   "c": "C-31",
+   "t": "Traffic Control",
+   "w": "construction zone traffic control",
+   "s": "Sets up and removes lane closures, flagging and traffic diversions using cones, barricades, signs and other portable devices.",
+   "jobs": [
+    "Lane closures for street work",
+    "Flagging at a job site"
+   ],
+   "note": [
+    "The state's full name for this license is “Construction Zone Traffic Control”.",
+    "Homeowners rarely hire one directly. It comes up when work blocks a public street."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.31"
+  },
+  {
+   "c": "C-32",
+   "t": "Parking and Highway Improvement",
+   "w": "parking lot and highway improvement",
+   "s": "Applies protective coatings, striping and markers, and installs vehicle stops and guard rails on paved surfaces. Repaving is not included.",
+   "jobs": [
+    "Seal coating",
+    "Parking lot striping",
+    "Wheel stops"
+   ],
+   "note": [],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.32"
+  },
+  {
+   "c": "C-33",
+   "t": "Painting",
+   "w": "painting",
+   "s": "Prepares surfaces and applies paint, stain, varnish, wallpaper, textures and other coatings that decorate or protect structures.",
+   "jobs": [
+    "Interior and exterior painting",
+    "Staining decks and trim",
+    "Wallpaper"
+   ],
+   "note": [
+    "The state's full name for this license is “Painting and Decorating”."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.33"
+  },
+  {
+   "c": "C-34",
+   "t": "Pipeline",
+   "w": "pipeline",
+   "s": "Fabricates and installs pipelines for water, gas, petroleum and other materials, including the trenching, backfilling and paving that go with them.",
+   "jobs": [
+    "Long water or gas lines",
+    "Underground utility lines"
+   ],
+   "note": [],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.34"
+  },
+  {
+   "c": "C-35",
+   "t": "Lathing and Plastering",
+   "w": "stucco and plaster",
+   "s": "Applies plaster, stucco-type cement and similar coatings, and installs the lath and metal studs that hold them.",
+   "jobs": [
+    "Stucco repair and new stucco",
+    "Interior plaster",
+    "Lath"
+   ],
+   "note": [],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.35"
+  },
+  {
+   "c": "C-36",
+   "t": "Plumbing",
+   "w": "plumbing",
+   "s": "Installs and maintains water supply, waste and gas piping, water heaters, gas appliances and related equipment.",
+   "jobs": [
+    "Leaks and repipes",
+    "Water heaters",
+    "Drains and sewer lines",
+    "Gas lines"
+   ],
+   "note": [],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.36"
+  },
+  {
+   "c": "C-38",
+   "t": "Refrigeration",
+   "w": "refrigeration",
+   "s": "Builds, installs and services refrigerators, refrigerated rooms and equipment that keep temperatures below 50 degrees.",
+   "jobs": [
+    "Walk-in coolers",
+    "Wine rooms that need refrigeration",
+    "Commercial refrigeration"
+   ],
+   "note": [
+    "Home air conditioning takes a <a href=\"/licenses/c-20-hvac/\">C-20 HVAC license</a>."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.38"
+  },
+  {
+   "c": "C-39",
+   "t": "Roofing",
+   "w": "roofing",
+   "s": "Installs and repairs roofing and other materials that seal, waterproof and weatherproof structures.",
+   "jobs": [
+    "New roofs",
+    "Roof leaks and repairs",
+    "Flat roof coatings",
+    "Waterproofing"
+   ],
+   "note": [
+    "Every C-39 contractor has to have workers' comp on file, even with no employees. If theirs isn't, ask why."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.39",
+   "wc": 1
+  },
+  {
+   "c": "C-42",
+   "t": "Sanitation System",
+   "w": "septic and sanitation",
+   "s": "Fabricates and installs septic tanks, cesspools, storm drains and other sewage disposal and drain structures and pipe.",
+   "jobs": [
+    "Septic tanks and leach fields",
+    "Storm drains",
+    "Sewer hookups"
+   ],
+   "note": [],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.42"
+  },
+  {
+   "c": "C-43",
+   "t": "Sheet Metal",
+   "w": "sheet metal",
+   "s": "Fabricates and installs sheet metal such as gutters, flashings, ductwork, kitchen equipment, flues and metal roofing.",
+   "jobs": [
+    "Rain gutters",
+    "Flashing",
+    "Metal roofs",
+    "Range hoods and flues"
+   ],
+   "note": [],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.43"
+  },
+  {
+   "c": "C-45",
+   "t": "Sign",
+   "w": "sign",
+   "s": "Fabricates and installs electrical signs, including their wiring, and non-electrical signs.",
+   "jobs": [
+    "Storefront signs",
+    "Lighted signs"
+   ],
+   "note": [
+    "This one is mostly for businesses."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.45"
+  },
+  {
+   "c": "C-46",
+   "t": "Solar",
+   "w": "solar",
+   "s": "Installs, maintains and repairs solar heating and solar panel systems. Batteries are covered only up to 80 kWh, as part of installing solar panels.",
+   "jobs": [
+    "Rooftop solar panels",
+    "Solar water and pool heating",
+    "A home battery put in with the panels"
+   ],
+   "note": [
+    "A <a href=\"/licenses/c-10-electrical/\">C-10 electrical contractor</a> can put in solar and batteries too. For a battery without new solar panels, look for the C-10."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.46"
+  },
+  {
+   "c": "C-47",
+   "t": "Manufactured Housing",
+   "w": "manufactured and mobile home",
+   "s": "Installs, alters, repairs or prepares manufactured homes and mobile homes for moving, including foundations and attached structures.",
+   "jobs": [
+    "Setting up a manufactured home",
+    "Mobile home repairs and foundations",
+    "Awnings and porches on a mobile home"
+   ],
+   "note": [
+    "The state's full name for this license is “General Manufactured Housing”."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.47"
+  },
+  {
+   "c": "C-49",
+   "t": "Tree Service",
+   "w": "tree and palm",
+   "s": "Plants, maintains and removes trees and palms, including pruning, stump grinding and supporting them with cables.",
+   "jobs": [
+    "Tree removal",
+    "Pruning and trimming",
+    "Stump grinding",
+    "Palm trimming"
+   ],
+   "note": [
+    "The state's full name for this license is “Tree and Palm”.",
+    "This license replaced the older D-49 tree service license. Contractors who got a D-49 before 2024 can keep working under it, so either one is fine to see on a license.",
+    "Tree work is risky. Ask for proof of workers' comp before anyone climbs."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.49"
+  },
+  {
+   "c": "C-50",
+   "t": "Reinforcing Steel",
+   "w": "reinforcing steel",
+   "s": "Fabricates, places and ties the steel mesh and rebar that reinforce concrete.",
+   "jobs": [
+    "Rebar for foundations",
+    "Rebar for retaining walls and pools"
+   ],
+   "note": [],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.50"
+  },
+  {
+   "c": "C-51",
+   "t": "Structural Steel",
+   "w": "structural steel",
+   "s": "Fabricates and puts up structural steel for buildings and other structures, including the welding, riveting and rigging it needs.",
+   "jobs": [
+    "Steel beams for an open floor plan",
+    "Steel frames for earthquake work"
+   ],
+   "note": [],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.51"
+  },
+  {
+   "c": "C-53",
+   "t": "Swimming Pool",
+   "w": "pool and spa",
+   "s": "Builds swimming pools, spas and hot tubs, including putting in solar heating for them.",
+   "jobs": [
+    "New pools and spas",
+    "Pool remodels and resurfacing",
+    "Hot tubs"
+   ],
+   "note": [
+    "Repair and upkeep can also be done under a D-35 pool and spa maintenance license."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.53"
+  },
+  {
+   "c": "C-54",
+   "t": "Tile",
+   "w": "tile",
+   "s": "Prepares surfaces and installs ceramic, mosaic, quarry, glass and stone tile, plus stone slabs indoors for showers and countertops.",
+   "jobs": [
+    "Shower and bathroom tile",
+    "Backsplashes",
+    "Tile floors",
+    "Stone countertops"
+   ],
+   "note": [
+    "The state's full name for this license is “Tile (Ceramic and Mosaic)”."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.54"
+  },
+  {
+   "c": "C-55",
+   "t": "Water Conditioning",
+   "w": "water softener",
+   "s": "Installs water conditioning equipment, and only the piping needed to connect it to the water supply.",
+   "jobs": [
+    "Water softeners",
+    "Whole-house filters"
+   ],
+   "note": [],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.55"
+  },
+  {
+   "c": "C-57",
+   "t": "Well Drilling",
+   "w": "water well",
+   "s": "Installs and repairs water wells and pumps by boring, drilling, casing, cementing and cleaning.",
+   "jobs": [
+    "New water wells",
+    "Well pumps and repairs"
+   ],
+   "note": [
+    "The state's full name for this license is “Well Drilling (Water)”.",
+    "A general contractor can't do this part without a C-57 of their own or a C-57 subcontractor."
+   ],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.57"
+  },
+  {
+   "c": "C-60",
+   "t": "Welding",
+   "w": "welding",
+   "s": "Permanently joins and fabricates metal using gases and electricity.",
+   "jobs": [
+    "Welded gates and railings",
+    "On-site metal repair"
+   ],
+   "note": [],
+   "src": "https://www.law.cornell.edu/regulations/california/16-CCR-832.60"
+  }
+ ],
+ "other": [
+  {
+   "c": "D-03",
+   "t": "Awnings",
+   "s": "Installs and repairs metal, vinyl or canvas awnings and patio covers."
+  },
+  {
+   "c": "D-06",
+   "t": "Concrete Related Services",
+   "s": "Concrete sawing, coring, coloring, pumping and gunite, and interlocking pavers."
+  },
+  {
+   "c": "D-12",
+   "t": "Synthetic Products",
+   "s": "Artificial turf, epoxy, synthetic countertops, sealants and bathtub refinishing."
+  },
+  {
+   "c": "D-21",
+   "t": "Machinery and Pumps",
+   "s": "Pumps, conveyors, hoists, dumbwaiters and accessibility lifts."
+  },
+  {
+   "c": "D-24",
+   "t": "Metal Products",
+   "s": "Metal cabinets, gutters, railings, and aluminum or vinyl storm doors and windows."
+  },
+  {
+   "c": "D-28",
+   "t": "Doors, Gates and Activating Devices",
+   "s": "Doors, garage doors, gates, automatic openers and access control."
+  },
+  {
+   "c": "D-34",
+   "t": "Prefabricated Equipment",
+   "s": "Closet systems, playground equipment, store fixtures and other ready-made items."
+  },
+  {
+   "c": "D-35",
+   "t": "Pool and Spa Maintenance",
+   "s": "Pool pumps, filters, heaters and lights, acid baths and vinyl liners."
+  },
+  {
+   "c": "D-38",
+   "t": "Sand and Water Blasting",
+   "s": "Cleans or prepares surfaces with abrasives or water."
+  },
+  {
+   "c": "D-39",
+   "t": "Scaffolding",
+   "s": "Puts up scaffolding and temporary sidewalk shelters."
+  },
+  {
+   "c": "D-41",
+   "t": "Siding and Decking",
+   "s": "Outside siding, and wood decks with their handrails."
+  },
+  {
+   "c": "D-42",
+   "t": "Non-Electrical Sign Installation",
+   "s": "Signs without wiring, including painted wall signs."
+  },
+  {
+   "c": "D-49",
+   "t": "Tree Service",
+   "s": "Tree pruning and removal. Closed to new contractors since 2024 and replaced by C-49."
+  },
+  {
+   "c": "D-52",
+   "t": "Window Coverings",
+   "s": "Blinds, shutters, drapes, screens and window film."
+  },
+  {
+   "c": "D-63",
+   "t": "Construction Clean-up",
+   "s": "Cleans up and hauls off debris from construction jobs."
+  },
+  {
+   "c": "D-64",
+   "t": "Non-specialized",
+   "s": "New kinds of products that no other license covers."
+  },
+  {
+   "c": "ASB",
+   "t": "Asbestos Certification",
+   "s": "Added to a license so the contractor can do asbestos work within the trades they already hold."
+  },
+  {
+   "c": "HAZ",
+   "t": "Hazardous Substance Removal Certification",
+   "s": "Added to a license for cleanup at listed hazardous sites and for underground storage tanks."
+  }
+ ]
+}
