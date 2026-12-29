@@ -782,3 +782,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-29 Google and Apple sign-up, website day by day (20261229a): restore to 6274fb1
 - 2026-12-29 license type pages, job costs guide, city numbers, check page questions (20261229b): restore to 65643c2
 - 2026-12-29 trade pages for about 800 cities and every county; contractor site demo shows a call, not a quote request (20261229c): restore to 065dfa0
+- 2026-12-29 Command Center people and robots split; guides in Spanish under /es/ (20261229d): restore to fe4a789

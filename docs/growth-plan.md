@@ -44,6 +44,10 @@ site more useful to homeowners.
   copy of the state list: `tools/city-pages-data.py` (no database pull, `--check` compares with the file in the repo).
   City pages link to nearby cities and their county instead of to all 150 cities.
 
+- **2026-12-29 (Spanish):** `/es/` with the contractor check box and six guides in Spanish (`tools/es_pages.py`). Each is a
+  translation of one English guide and the build stops if the English one changes shape, so they stay in step.
+  The search and the report are still English only.
+
 ## Next steps, in order
 
 ### 1. Get Google to read the site (this week, needs you, free)
