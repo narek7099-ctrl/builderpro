@@ -28,7 +28,10 @@
     /* only what this plan can do, and only what the account's real records can confirm */
     return [
       { k: 'biz', t: 'Add your business details', s: 'Your name, phone and address go on every estimate and invoice.', done: !!(c.name && c.phone && c.address), go: 'settings', sec: 'business', b: 'Add details' },
-      { k: 'list', t: 'Go live on Find a Pro', s: (L && LS[L.block]) || 'Homeowners nearby can find you and ask for a quote.', done: L === undefined ? null : !!(L && L.listed), go: 'settings', sec: 'listing', b: 'Check listing' },
+      { k: 'list', t: 'Go live on Find a Pro', s: (L && LS[L.block]) || 'Homeowners nearby can find you and call you.', done: L === undefined ? null : !!(L && L.listed), go: 'settings', sec: 'listing', b: 'Check listing' },
+      (function () { var pr = (Array.isArray(c.projects) ? c.projects : []).filter(function (x) { return x && x.title && (x.photos || []).length; }).length, cv = (Array.isArray(c.photos) ? c.photos : []).length > 0, lg = !!(c.logoUrl || c.logo);
+        var need = [!cv && 'a cover image', !lg && 'your logo', pr < 3 && (pr ? (3 - pr) + ' more ' + (3 - pr === 1 ? 'project' : 'projects') : 'your latest projects')].filter(Boolean);
+        return { k: 'prof', t: 'Set up your profile with projects and photos', s: need.length ? 'Still to add: ' + need.join(', ') + '. Each project gets 4 or 5 photos, what it cost and how long it took.' : 'Cover, logo and projects are on your page.', done: cv && lg && pr >= 3, go: 'settings', sec: 'listing', b: pr ? 'Add more' : 'Add projects' }; })(),
       { k: 'job', t: 'Add a job you\u2019re working on', s: 'Photos, dates, crew and money live on the job.', done: jobs.length > 0, go: 'activejobs', b: 'Add a job' },
       { k: 'est', t: 'Send your first estimate', s: 'Customers can approve it from their phone.', done: D.estN === undefined ? null : D.estN > 0, go: 'estimates', b: 'Start one' }
     ].concat(lk('lisa') ? [] : [{ k: 'ai', t: 'Teach ' + ai + ' your business', s: 'Check your services, prices and rules, then publish.', done: D.brain === undefined ? null : !!(D.brain && D.brain.published_at), go: 'ai', b: 'Teach ' + ai }],

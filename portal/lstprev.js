@@ -22,7 +22,7 @@
     var m = /([^,]+),\s*([A-Za-z]{2})\.?\s*(\d{5})?(?:-\d{4})?\s*$/.exec(addr);
     var name = val('set-cname') || c.name || '', trade = val('set-ctrade') || c.trade || '';
     var svcs = (val('set-csvc') || c.services || '').split(/[,;\n]+/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 8);
-    var photos = (window.BPPHOTOS || []).slice(0, 10);
+    var photos = (window.BPPHOTOS || []).slice(0, 1);
     var logo = window.BPLOGO || c.logo || c.logoUrl || '';
     var lst = $('set-clisted');
     return {
@@ -51,7 +51,7 @@
   function logoHtml(d) {
     var inner = d.logo ? '<span class="lp-logo has"><img src="' + esc(d.logo) + '" alt=""></span>'
       : '<span class="lp-logo"' + (d.color ? ' style="background:' + d.color + '"' : '') + '>' + esc(initials(d.name || 'Your business')) + '</span>';
-    return inner;   /* the logo isn't set in Settings any more (owner, 2026-11-27) */
+    return inner;   /* the logo is picked in the Cover and logo step (owner, 2026-12-29) */
   }
   function chips(d, n) {
     if (!d.services.length) return missing('set-csvc', 'Add the services you offer', 'services');
