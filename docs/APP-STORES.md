@@ -33,6 +33,42 @@ the website.
 
 ---
 
+## 0. Google and Apple sign-in (2026-12-30)
+
+The buttons are already on every sign-in screen (contractor login, sign-up, employee invite,
+homeowner account). They say "isn't ready yet" until the provider is switched on in Supabase.
+On the website the page goes to Google or Apple and comes back. Inside the apps it opens the
+phone's browser sheet and comes back to the app on `com.builderpro.app://auth`
+(`portal/native-oauth.js`; the address is registered in `ios/App/App/Info.plist` and
+`android/app/src/main/AndroidManifest.xml`, so it needs an app build that includes them).
+
+**Supabase > Authentication > URL configuration** (once, for both)
+- Site URL: `https://builderpro-os.com`
+- Redirect URLs: `https://builderpro-os.com/**` and `com.builderpro.app://auth`
+
+**Google** (free, no company needed)
+1. console.cloud.google.com > the BuilderPro project > Google Auth Platform > Branding: app name
+   BuilderPro, support email, home page, privacy and terms links. Audience: External, then Publish.
+2. Clients > Create client > **Web application**. Authorized JavaScript origin
+   `https://builderpro-os.com`. Authorized redirect URI
+   `https://ttzwzouhiwdwamuimhpo.supabase.co/auth/v1/callback`.
+3. Supabase > Authentication > Sign In / Providers > Google: switch on, paste the Client ID and
+   Client secret there (never in chat or in the repo), save.
+
+**Apple** (needs the paid Apple Developer Program first, step 1 below)
+1. developer.apple.com > Identifiers > App IDs > `com.builderpro.app`: tick *Sign in with Apple*.
+2. Identifiers > + > **Services IDs**: identifier `com.builderpro.web`, tick *Sign in with Apple*,
+   Configure: primary App ID `com.builderpro.app`, domain `ttzwzouhiwdwamuimhpo.supabase.co`,
+   return URL `https://ttzwzouhiwdwamuimhpo.supabase.co/auth/v1/callback`.
+3. Keys > + > tick *Sign in with Apple* > download the `.p8` (once).
+4. Supabase > Authentication > Sign In / Providers > Apple: switch on, Client IDs
+   `com.builderpro.web,com.builderpro.app`, and the secret Supabase asks for (made from the
+   `.p8`, Key ID and Team ID). **That secret runs out every 6 months and has to be made again**,
+   or Apple sign-in stops.
+
+Apple's rule: an app that offers Google sign-in must offer Sign in with Apple too. Both are
+offered, so switch both on before sending the app for review, or switch neither on.
+
 ## 1. Accounts (you)
 
 1. **Apple Developer Program**: developer.apple.com/programs, $99/year. Enroll as an

@@ -26,6 +26,13 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="builderpro-os.com" android:path="/" />
             </intent-filter>
+            <!-- Google and Apple sign-in come back to the app on this address (portal/native-oauth.js) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.builderpro.app" android:host="auth" />
+            </intent-filter>
         </activity>
 
         <provider
