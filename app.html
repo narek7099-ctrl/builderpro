@@ -142,9 +142,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261229-20261229h">
-<link rel="stylesheet" href="site/present.css?v=20261229-20261229h">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261229-20261229h"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261229-20261230a">
+<link rel="stylesheet" href="site/present.css?v=20261229-20261230a">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261229-20261230a"}}</script>
 
 
 <style id="bpi-icons">
@@ -9733,20 +9733,31 @@ function bpHpPlan(d){
       return '<div class="hp-row"><span class="ms hp-ic">'+(s.state==='paid'?'task_alt':'event')+'</span><div><b>'+bpEsc(s.name)+'</b><span>'+bpHpMoney(s.amount)+(s.paid>0&&s.state!=='paid'?' · '+bpHpMoney(s.paid)+' paid':'')+'</span></div><span class="hp-tag '+t[0]+'">'+t[1]+'</span></div>';}).join('')
       +'<div class="hp-fine">Each payment is invoiced when it comes due. Paid by check or cash? It shows here once '+who+' records it.</div>');
   }
+  var jobDone=(d.job||{}).status==='done';
   if(p.financing){
-    var f=p.financing,st={offered:'Not started',applied:'Application in',approved:'Approved',funded:'Paid by your lender'}[f.status]||'';
-    out+=bpHpCard('Financing'+(f.lender?' with '+bpEsc(f.lender):''),'<div class="hp-row"><span class="ms hp-ic">account_balance</span><div><b>'+bpEsc(st)+'</b><span>'+(f.status==='funded'?'Your lender paid '+who+'. You make your monthly payments to '+bpEsc(f.lender||'the lender')+'.':f.status==='approved'?'Approved'+(f.approved?' for '+bpHpMoney(f.approved):'')+'. When the work is finished, your lender pays '+who+' directly.':'Apply with '+bpEsc(f.lender||'the lender')+'. It takes a few minutes and you get an answer right away.')+'</span></div></div>'
-      +(f.link&&f.status!=='funded'?'<a class="hp-btn lg" href="'+bpHpEscA(f.link)+'" target="_blank" rel="noopener"><span class=ms>open_in_new</span>'+(f.status==='offered'?'Apply for financing':'Check my financing')+'</a><div class="hp-fine"><span class=ms>lock</span>Opens '+bpEsc(f.lender||'the lender')+'\'s own secure site. Your financial details go only to them, never to '+who+'.</div>':'')
-      +(p.tell?bpHpFinTell(f,who):''));
+    var f=p.financing,L=bpEsc(f.lender||'the lender'),fs=f.status||'offered';
+    var link=f.link&&fs!=='funded'?'<a class="hp-btn lg" href="'+bpHpEscA(f.link)+'" target="_blank" rel="noopener"><span class=ms>open_in_new</span>'+(fs==='offered'?'Apply for financing':'Check my financing')+'</a><div class="hp-fine"><span class=ms>lock</span>Opens '+L+'\'s own secure site. Your financial details go only to them, never to '+who+'.</div>':'';
+    var tell=p.tell?bpHpFinTell(f,who):'';
+    out+=bpHpCard('Financing'+(f.lender?' with '+bpEsc(f.lender):''),'<p class="hp-lead">You pay '+L+' monthly. '+L+' pays '+who+' for the job.</p>'
+      +bpHpPath([
+        {t:'Apply with '+L,s:'It takes a few minutes and you get an answer right away.',done:fs!=='offered',act:link+tell},
+        {t:'Get approved',s:f.approved?'Approved for '+bpHpMoney(f.approved)+'.':'Tell '+who+' when '+L+' says yes.',done:fs==='approved'||fs==='funded',act:link+tell},
+        {t:who+' does the work',s:L+' may ask you to confirm the work is finished before they pay.',done:fs==='funded'||(jobDone&&(fs==='approved'))},
+        {t:L+' pays '+who,s:fs==='funded'?'Done. You make your monthly payments to '+L+'.':'You never pay '+who+' for this yourself. You make monthly payments to '+L+'.',done:fs==='funded'}
+      ]));
   }
   if(p.insurance){
-    var i=p.insurance;
-    out+=bpHpCard('Your insurance claim','<div class="hp-money"><div><small>Insurance company</small><b>'+bpEsc(i.carrier||'—')+'</b></div><div><small>Claim number</small><b>'+bpEsc(i.claim||'—')+'</b></div></div>'
-      +'<div class="hp-row"><span class="ms hp-ic">person</span><div><b>Your deductible</b><span>'+bpHpMoney(i.deductible)+(i.deductiblePaid>0&&i.deductiblePaid<i.deductible?' · '+bpHpMoney(i.deductiblePaid)+' paid':'')+'</span></div><span class="hp-tag '+(i.deductible>0&&i.deductiblePaid>=i.deductible-0.009?'ok">Paid':'warn">Due')+'</span></div>'
-      +'<div class="hp-row"><span class="ms hp-ic">shield</span><div><b>Paid by your insurance so far</b><span>'+bpHpMoney(i.fromInsurer)+'</span></div></div>'
-      +(i.stillExpected>0?'<div class="hp-row"><span class="ms hp-ic">hourglass_top</span><div><b>Still to come from your insurance</b><span>'+bpHpMoney(i.stillExpected)+(i.completionSent?' · completion paperwork sent to your insurer':' · released when the work is finished')+'</span></div></div>':'')
-      +'<div class="hp-fine">Your insurer pays in parts: a first check now, and the rest (the held-back depreciation) after the work is done and '+who+' sends them the completion paperwork. If a check comes to you, or is made out to you and your mortgage company, please pass it on to '+who+'.</div>'
-      +(p.tell?bpHpInsTell(who):''));
+    var i=p.insurance,dedPaid=!(i.deductible>0)||i.deductiblePaid>=i.deductible-0.009,got=i.fromInsurer>0,allIn=got&&!(i.stillExpected>0);
+    out+=bpHpCard('Your insurance claim','<p class="hp-lead">Your insurance pays for most of this job and you pay the deductible. Insurance checks usually come to you, and you pass them on to '+who+'.</p>'
+      +'<div class="hp-money"><div><small>Insurance company</small><b>'+bpEsc(i.carrier||'—')+'</b></div><div><small>Claim number</small><b>'+bpEsc(i.claim||'—')+'</b></div></div>'
+      +bpHpPath([
+        {t:'Pay your deductible, '+bpHpMoney(i.deductible),s:dedPaid?'Paid.':'This is your part.'+(i.deductiblePaid>0?' '+bpHpMoney(i.deductiblePaid)+' paid so far.':'')+' '+who+' sends you an invoice you can pay by card.',done:dedPaid},
+        {t:'Pass on the first insurance check',s:got?bpHpMoney(i.fromInsurer)+' from your insurance has reached '+who+'.':'When it arrives, tell '+who+' with the button below and get it to them.',done:got},
+        {t:who+' does the work',s:i.completionSent?'Finished. The completion paperwork is with your insurer.':'When it is finished, '+who+' sends your insurer the completion paperwork.',done:jobDone||i.completionSent||allIn},
+        {t:'Pass on the final insurance check',s:allIn?'Everything from your insurance is in.':(got&&i.stillExpected>0?bpHpMoney(i.stillExpected)+' is still to come. ':'')+'Your insurer holds part of the money back until the work is done, then sends it to you.',done:allIn}
+      ])
+      +(p.tell&&!allIn?bpHpInsTell(who):p.tell?bpHpTold(BP_HP_INS):'')
+      +'<div class="hp-fine">A check made out to you and your mortgage company needs their signature before anyone can deposit it.</div>');
   }
   if(p.offer&&m.due>0) out+=bpHpCard('Prefer monthly payments?','<div class="hp-row"><span class="ms hp-ic">account_balance</span><div><b>Pay over time with '+bpEsc(p.offer.lender)+'</b><span>Apply in a few minutes. If you are approved, your lender pays '+who+' and you pay them monthly.</span></div></div><a class="hp-btn ghost" href="'+bpHpEscA(p.offer.link)+'" target="_blank" rel="noopener"><span class=ms>open_in_new</span>See my options</a>');
   return out;
@@ -9762,7 +9773,7 @@ function bpHpInsTell(who){
     +'<fieldset><legend>How will it get to '+who+'?</legend>'+[['hand','I’ll hand them the check'],['mail','I’ll mail the check'],['card','I deposited it and want to pay by card'],['mortgage','It’s made out to me and my mortgage company']].map(function(o,i){return '<label><input type="radio" name="hpInsHow" value="'+o[0]+'"'+(i?'':' checked')+'><span>'+o[1]+'</span></label>';}).join('')+'</fieldset>'
     +'<div class="hp-fine">A check with your mortgage company’s name on it needs their signature before anyone can deposit it. Call the number on your mortgage statement and ask for the “loss draft” department.</div>'
     +'<div class="hp-tell-a"><button type="button" class="hp-btn" id="hpTellGo" onclick="bpHpTellSend(\'ins\')">Tell '+who+'</button><button type="button" class="hp-btn ghost" onclick="bpHpTell(\'\')">Cancel</button></div><div class="hp-err" id="hpTellErr" aria-live="polite"></div></div>'
-    :'<button type="button" class="hp-btn ghost" onclick="bpHpTell(\'ins\')"><span class=ms>mail</span>A check came from my insurance</button>');
+    :'<button type="button" class="hp-btn lg" onclick="bpHpTell(\'ins\')"><span class=ms>mail</span>A check came from my insurance</button>');
 }
 function bpHpFinTell(f,who){
   if(f.status==='funded'||f.status==='approved')return bpHpTold(BP_HP_FIN);
@@ -9783,6 +9794,12 @@ window.bpHpTellSend=function(k){
     _bpHp.d=d;_bpHp.tell='';_bpHp.anim=false;bpHpRender();
   }).catch(function(){if(b)b.disabled=false;if(e)e.textContent='Couldn\'t reach the server. Try again.';});
 };
+/* a short numbered path: finished steps ticked, the current one marked for screen readers, its action under it */
+function bpHpPath(steps){
+  var now=-1;steps.forEach(function(x,k){if(now<0&&!x.done)now=k;});
+  return '<ol class="hp-path">'+steps.map(function(x,k){var st=x.done?'done':k===now?'now':'later';
+    return '<li class="'+st+'"'+(st==='now'?' aria-current="step"':'')+'><i aria-hidden="true">'+(x.done?'<span class=ms>check</span>':k+1)+'</i><div><b>'+x.t+'<span class="hp-vh">'+(x.done?' (done)':st==='now'?' (next)':'')+'</span></b><span>'+x.s+'</span>'+(st==='now'&&x.act?'<div class="hp-path-a">'+x.act+'</div>':'')+'</div></li>';}).join('')+'</ol>';
+}
 function bpHpCard(title,body,cls,act){return '<section class="hp-card'+(cls?' '+cls:'')+'">'+(title?'<div class="hp-card-h"><h2>'+title+'</h2>'+(act||'')+'</div>':'')+body+'</section>';}
 function bpHpEmpty(ico,t,extra){return '<div class="hp-empty"><span class="hp-empty-ic"><span class=ms>'+ico+'</span></span><p>'+t+'</p>'+(extra||'')+'</div>';}
 function bpHpReqs(){return (_bpHp.d.messages||[]).filter(function(m){return m.mine&&BP_HP_REQ.test(m.body||'');});}
@@ -12348,6 +12365,10 @@ html.pr-lock,html.pr-lock body{overflow:hidden;}
 #bpSign .hp-btn:disabled{opacity:.55;cursor:not-allowed;}
 #bpSign .hp-btn .ms{font-size:18px;}
 #bpSign .hp-btn.ghost{background:#fff;color:var(--hp-ink2);border-color:var(--hp-line);}
+#bpSign .hp-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}#bpSign .hp-lead{font-size:14.5px;line-height:1.5;color:var(--hp-ink2);margin:0 0 12px}
+#bpSign .hp-path{list-style:none;margin:14px 0 4px;padding:0}#bpSign .hp-path li{display:flex;gap:12px;padding:0 0 18px;position:relative}#bpSign .hp-path li:last-child{padding-bottom:4px}#bpSign .hp-path li::before{content:'';position:absolute;left:13px;top:30px;bottom:2px;width:2px;background:var(--hp-line)}#bpSign .hp-path li:last-child::before{display:none}#bpSign .hp-path li.done::before{background:#90D6C1}
+#bpSign .hp-path li>i{flex:0 0 28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:700;background:var(--hp-soft);color:var(--hp-grey);border:1px solid var(--hp-line)}#bpSign .hp-path li.done>i{background:#E8F9F4;color:#087F61;border-color:#90D6C1}#bpSign .hp-path li.now>i{background:#0C8762;color:#fff;border-color:#0C8762}#bpSign .hp-path li>i .ms{font-size:17px}
+#bpSign .hp-path li>div{flex:1;min-width:0;padding-top:3px}#bpSign .hp-path li b{display:block;font-size:15px;font-weight:600;line-height:1.35;color:var(--hp-ink)}#bpSign .hp-path li.later b{color:var(--hp-ink2);font-weight:500}#bpSign .hp-path li>div>span{display:block;font-size:13.5px;line-height:1.5;color:var(--hp-grey);margin-top:2px}#bpSign .hp-path-a{margin-top:10px}#bpSign .hp-path-a .hp-btn,#bpSign .hp-tell-a .hp-btn,#bpSign .hp-card>.hp-btn{min-height:44px}
 #bpSign .hp-tell{margin-top:12px;padding:14px;border:1px solid var(--hp-line);border-radius:16px;background:var(--hp-soft)}#bpSign .hp-tell label,#bpSign .hp-tell legend{display:block;font-size:14px;font-weight:600;color:var(--hp-ink);margin-bottom:6px}#bpSign .hp-tell fieldset{border:0;padding:0;margin:14px 0 4px}#bpSign .hp-tell fieldset label{display:flex;gap:10px;align-items:center;font-weight:500;padding:9px 0;margin:0;cursor:pointer}#bpSign .hp-tell fieldset input{width:18px;height:18px;accent-color:#0C8762}
 #bpSign .hp-amt{display:flex;align-items:center;gap:6px;border:1px solid var(--hp-line);border-radius:12px;background:#fff;padding:0 12px;max-width:220px}#bpSign .hp-amt i{font-style:normal;color:var(--hp-ink2)}#bpSign .hp-amt input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;padding:11px 0;color:var(--hp-ink)}#bpSign .hp-amt input:focus{outline:none}#bpSign .hp-amt:focus-within{border-color:var(--hp-blue);box-shadow:0 0 0 3px rgba(12,135,98,.12)}
 #bpSign .hp-tell-a{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#bpSign .hp-told{display:flex;gap:6px;align-items:flex-start;margin-top:10px}#bpSign .hp-told .ms{font-size:17px;color:#0C8762}#bpSign .hp-err{font-size:13.5px;color:#9A3B2E;margin-top:6px;min-height:0}
@@ -15865,7 +15886,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=d87751971f" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=cf77d8aa1a" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261225c"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15896,7 +15917,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/inspect.js?v=20261208c1"></script>
 <script src="portal/custportal.js?v=20261229h"></script>
 <script src="portal/moneylog.js?v=20261226b"></script>
-<script src="portal/payplan.js?v=20261229h"></script>
+<script src="portal/payplan.js?v=20261230a"></script>
 <script src="portal/bpedit.js?v=20261224k"></script>
 <script src="portal/crewapp.js?v=20261228b"></script>
 <script src="portal/live.js?v=20261225i"></script>
@@ -15935,11 +15956,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261225j"></script>
 <script src="portal/website.js?v=20261225e"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261229-20261229h"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261229-20261229h"></script>
-<script src="site/vendor/SplitText.min.js?v=20261229-20261229h"></script>
-<script src="site/site.js?v=20261229-20261229h"></script>
-<script src="site/present.js?v=20261229-20261229h"></script>
+<script src="site/vendor/gsap.min.js?v=20261229-20261230a"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261229-20261230a"></script>
+<script src="site/vendor/SplitText.min.js?v=20261229-20261230a"></script>
+<script src="site/site.js?v=20261229-20261230a"></script>
+<script src="site/present.js?v=20261229-20261230a"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261224k"></script>
