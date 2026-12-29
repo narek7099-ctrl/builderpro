@@ -91,6 +91,7 @@ details.more>div{padding:6px 0 18px}
 .addon[aria-checked=true]{box-shadow:0 0 0 2px var(--deep) inset;background:#F6FCFA}
 .sw{flex:none;width:46px;height:28px;border-radius:999px;background:#CBD3DD;position:relative;transition:background .2s}.sw:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(31,33,37,.3);transition:transform .2s var(--ease)}
 [aria-checked=true]>.sw{background:var(--mint)}[aria-checked=true]>.sw:after{transform:translateX(18px)}
+.incl{list-style:none;margin:0 0 26px;padding:0}.incl li{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;background:#F6FCFA}.incl li+li{margin-top:10px}.incl span{flex:1}.incl b{font-weight:600;font-size:17px}.incl small{display:block;color:var(--mut);font-size:15px;margin-top:2px;line-height:1.4}.incl em{font-style:normal;font-weight:600;color:var(--deep);white-space:nowrap}
 .addon:disabled{cursor:default;background:var(--side);box-shadow:0 0 0 1px var(--line) inset}
 .due{margin-bottom:14px;border-radius:16px;background:var(--side);padding:16px 18px;display:grid;gap:8px;font-size:16px}.due div{display:flex;justify-content:space-between;gap:16px}.due b{font-weight:700;font-variant-numeric:tabular-nums}
 .rv{display:grid;margin-top:4px}.rv>div{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:14px;align-items:start;padding:15px 0;border-bottom:1px solid var(--line)}
@@ -237,9 +238,9 @@ if(qs.get('plan')&&PLANS.some(function(p){return p.k===qs.get('plan')})){S.plan=
 if(/^\d{3,8}$/.test(qs.get('lic')||''))S.profile.license=qs.get('lic');   /* from the badge page */
 ['name','email','phone','business'].forEach(function(k){if(qs.get(k))S[k]=qs.get(k).slice(0,200);});
 /* the questions, in three parts. Free has no receptionist or add-ons, so those are left out */
-var PART={trade:0,biz:0,score:0,where:0,team:0,plan:1,services:1,hours:1,lisa:1,extras:1,login:2,review:2};
+var PART={trade:0,biz:0,score:0,where:0,team:0,plan:1,services:1,hours:1,lisa:1,login:2,extras:2,review:2};
 var PARTN=['Your business','How you work','Your account'];
-function steps(){var a=['trade','biz','score','where','team'];if(!S.given)a.push('plan');a.push('services','hours');if(S.plan!=='free')a.push('lisa','extras');return a.concat('login','review');}
+function steps(){var a=['trade','biz','score','where','team'];if(!S.given)a.push('plan');a.push('services','hours');if(S.plan!=='free')a.push('lisa');a.push('login');if(S.plan!=='free')a.push('extras');return a.concat('review');}   /* extras come last, right before the review and the card (owner, 2026-12-29) */
 var AT='trade', EDIT=false, DEEP=(history.state&&history.state.n)||0;
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -291,8 +292,10 @@ lisa:function(){var P=S.profile,G=[['Book a free inspection or estimate','Book t
   +'<div class="mpv" id="mpv"></div>'
   +'<details class="more"><summary>Name, languages and common questions</summary><div class="grid">'+fld('iAi','Her name',P.assistantName||'Lisa',{c:'h'})+fld('iLang','Languages',P.languages||'English',{c:'h'})
   +fld('iFaq','Questions customers always ask',P.faqs,{type:'textarea',opt:1,ph:'Do you offer financing? Yes.\nHow soon can you come out? Usually within 48 hours.'})+fld('iNotes','Anything else she should know',P.notes,{type:'textarea',opt:1})+'</div></details>';},
-extras:function(){return head('Want any extras?','All optional. You can turn these on or off later.')
-  +ADDONS.map(function(a){var i=incl(a.k),on=i||!!S.addons[a.k];return '<button type="button" class="addon" role="switch" aria-checked="'+on+'"'+(i?' disabled':'')+' onclick="extra(this,\''+a.k+'\')"><span><b>'+a.n+'</b><small>'+a.d+'</small></span><em>'+(i?'Included':'$'+a.p+' / month')+'</em><i class="sw"></i></button>';}).join('');},
+extras:function(){var inc=ADDONS.filter(function(a){return incl(a.k);});
+  return head(inc.length?'One last thing':'Want any extras?',inc.length?'Your '+plan().n+' plan already comes with these.':'All optional. You can turn these on or off later.')
+  +(inc.length?'<ul class="incl">'+inc.map(function(a){return '<li><span><b>'+a.n+'</b><small>'+a.d+'</small></span><em>Included</em></li>';}).join('')+'</ul><h2>Want a website too?</h2>':'')
+  +ADDONS.filter(function(a){return !incl(a.k);}).map(function(a){var i=false,on=!!S.addons[a.k];return '<button type="button" class="addon" role="switch" aria-checked="'+on+'"'+(i?' disabled':'')+' onclick="extra(this,\''+a.k+'\')"><span><b>'+a.n+'</b><small>'+a.d+'</small></span><em>'+(i?'Included':'$'+a.p+' / month')+'</em><i class="sw"></i></button>';}).join('');},
 login:function(){var o=S.oauth;return head('Create your login','You’ll use this on your phone and your computer.')
   +(o?'<div class="note who"><span>Using your '+PN[o.p]+' login, '+esc(o.email)+'</span><button type="button" onclick="oaOff()">Use something else</button></div>':'<div class="soc"><button type="button" onclick="oa(\'google\')" aria-label="Continue with Google" title="Continue with Google"><img src="assets/brand/google-g.png" alt="" width="22" height="22"></button><button type="button" onclick="oa(\'apple\')" aria-label="Continue with Apple" title="Continue with Apple">'+APPLE+'</button></div><div class="or"><span>or use your email</span></div>')
   +'<div class="grid">'+fld('iName','Your full name',S.name,{ac:'name',e:'Add your name.'})+(o?'':fld('iEmail','Email',S.email,{type:'email',ac:'email',ph:'you@yourcompany.com',e:'Add an email like you@yourcompany.com.'}))+fld('iPhone','Mobile phone',S.phone,{type:'tel',ac:'tel',ph:'(818) 555-0142',e:'Add a 10-digit phone number.'})
