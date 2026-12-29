@@ -175,6 +175,7 @@
       progress: (p.progress || []).map(function (s) { return { id: s.id, name: s.name, pct: s.pct, phase: s.phase || '', ready: !!s.ready }; }),
       lender: (p.fin && p.fin.lender) || fs.lender || 'Wisetack', link: (p.fin && p.fin.link) || fs.link || '', saveLender: true,
       carrier: ins.carrier || '', claim: ins.claim || '', deductible: ins.deductible != null ? ins.deductible : '', acv: acv.amount || '', acvMortgage: !!acv.mortgage,
+      rcv: acv.amount ? r2((+acv.amount || 0) + (+dp.amount || 0) + (+ins.deductible || 0)) : '',
       dep: dp.amount || '', adjuster: ins.adjuster || '', adjPhone: ins.adjPhone || ''
     };
   }
@@ -244,16 +245,20 @@
           { s: 'Do the job', t: 'You do the job', b: 'When it is done, the lender sends the money to the bank account you gave them, usually in 1 to 3 business days, less their fee. It doesn’t go through BuilderPro.' },
           { s: 'Funded', t: 'Mark it Funded', b: 'Enter what landed in your bank. The fee is booked as a cost on the job.' }], { plain: 1, name: 'How it works' });
     }
-    return '<div class="pp-grid2">' + fld('Insurance company', inp('carrier', d.carrier, 'e.g. State Farm')) + fld('Claim number', inp('claim', d.claim, ''))
-      + fld('Deductible', inp('deductible', d.deductible, '1000', 'money'), 'What the homeowner pays you.') + fld('First check (ACV)', inp('acv', d.acv, 'from the adjuster’s estimate', 'money'), 'Optional now. Add it when the estimate comes in.')
-      + fld('Depreciation held back', inp('dep', d.dep, '', 'money'), 'Released when the work is finished.') + '<div></div>'
-      + fld('Adjuster', inp('adjuster', d.adjuster, 'Name')) + fld('Adjuster phone', inp('adjPhone', d.adjPhone, '')) + '</div>'
+    return '<p class="pp-lead">Copy three numbers from the insurer’s estimate. We work out the rest.</p>'
+      + '<div class="pp-grid2">' + fld('Insurance company', inp('carrier', d.carrier, 'e.g. State Farm')) + fld('Claim number', inp('claim', d.claim, ''))
+      + fld('Total the insurer approved', inp('rcv', d.rcv, '', 'money'), 'On the estimate as “replacement cost” or RCV.') + fld('Deductible', inp('deductible', d.deductible, '1000', 'money'), 'The homeowner pays you this part.')
+      + fld('Held back until the work is done', inp('dep', d.dep, '', 'money'), 'On the estimate as “recoverable depreciation”. Leave empty if there is none.')
+      + '<div class="pp-f"><span>First check from the insurer</span><b class="pp-calc" id="pp-acvamt" aria-live="polite">—</b><small>The total, less the deductible and the amount held back.</small></div></div>'
       + '<label class="pp-chk"><input type="checkbox"' + (d.acvMortgage ? ' checked' : '') + ' onchange="BPP.dSet(\'acvMortgage\',this.checked)">The checks are made out to a mortgage company too</label>'
+      + '<details class="pp-more"' + (d.adjuster || d.adjPhone ? ' open' : '') + '><summary>Adjuster (optional)</summary><div class="pp-grid2">' + fld('Adjuster', inp('adjuster', d.adjuster, 'Name')) + fld('Adjuster phone', inp('adjPhone', d.adjPhone, '')) + '</div></details>'
       + '<h4 class="pp-howt">How it works</h4>' + bpSteps('pp-ins', [{ s: 'Deductible', t: 'The homeowner pays you the deductible', b: 'It shows up in Ready to invoice.' },
-          { s: 'First check', t: 'The insurer sends the first check', b: 'That is the price less depreciation and the deductible. Mark it received when you have it.' },
-          { s: 'Supplements', t: 'Found damage the adjuster missed?', b: 'Add a supplement and track it until it is paid.' },
-          { s: 'Finish', t: 'Finish and get the rest', b: 'When the work is done, send the insurer the completion invoice from here. They release the held-back depreciation, and you get a reminder if it is late.' }], { plain: 1, name: 'How it works' });
+          { s: 'First check', t: 'The insurer sends the first check', b: 'It usually goes to the homeowner, who passes it to you. Mark it when you have it.' },
+          { s: 'Do the work', t: 'You do the work', b: 'Found damage the adjuster missed? Add a supplement and track it until it is paid.' },
+          { s: 'Final check', t: 'Send the completion invoice', b: 'The insurer then releases the amount they held back. You get a reminder if it is late.' }], { plain: 1, name: 'How it works' });
   }
+  /* the first check is worked out from the insurer's three numbers (an older plan may only have the check itself) */
+  function acvOf(d) { var rcv = num(d.rcv); return rcv > 0 ? Math.max(0, r2(rcv - num(d.deductible) - num(d.dep))) : num(d.acv); }
   function drawSum() {
     var d = P.draft, el = $('pp-sum'); if (!el || !d) return;
     var j = job(d.jid); if (!j) return;
@@ -266,10 +271,11 @@
       rows.push(['Final balance', Math.max(0, r2(C - used)), 'when the job is done']);
       var da = $('pp-depamt'); if (da) da.innerHTML = '= <b>' + m2(dep) + '</b>' + (r2(C * (+d.depPct || 0) / 100) > dep + 0.004 ? '<small>capped</small>' : '');
     } else if (d.method === 'insurance') {
-      var ded = num(d.deductible), acv = num(d.acv), dp = num(d.dep);
+      var ded = num(d.deductible), acv = acvOf(d), dp = num(d.dep);
+      var aa = $('pp-acvamt'); if (aa) aa.textContent = acv > 0 ? m2(acv) : '—';
       rows.push(['Deductible (homeowner)', ded, 'now']);
       if (acv) rows.push(['First check (insurance)', acv, 'when it arrives']);
-      if (dp) rows.push(['Depreciation (insurance)', dp, 'after the work is done']);
+      if (dp) rows.push(['Final check (insurance)', dp, 'after the work is done']);
       if (ded + acv + dp > 0 && Math.abs(r2(ded + acv + dp) - C) > 0.5) rows.push(['Claim total vs your price', r2(ded + acv + dp - C), 'difference']);
     } else {
       rows.push(['Paid by ' + (d.lender || 'the lender'), C, 'after the job is done']);
@@ -323,8 +329,8 @@
         if (c.status !== 'received') c.amount = r2(amount);
         Object.assign(c, extra || {});
       };
-      upsert('acv', 'First check (ACV)', num(d.acv), { mortgage: !!d.acvMortgage });
-      upsert('dep', 'Depreciation', num(d.dep), { mortgage: !!d.acvMortgage });
+      upsert('acv', 'First check', acvOf(d), { mortgage: !!d.acvMortgage });
+      upsert('dep', 'Final check', num(d.dep), { mortgage: !!d.acvMortgage });
       pay.ins = { carrier: String(d.carrier || '').trim(), claim: String(d.claim || '').trim(), deductible: r2(num(d.deductible)), adjuster: String(d.adjuster || '').trim(), adjPhone: String(d.adjPhone || '').trim(), checks: checks, completionAt: oi.completionAt || 0 };
     }
     j.pay = pay; save();
@@ -364,6 +370,19 @@
     h.innerHTML = head + body;
     if (pay.method === 'financing' || pay.method === 'insurance') toldDraw(j);
   };
+  /* a short path with the step we are on, and one next step with its button */
+  function pathHtml(names, ix) {
+    return '<ol class="pp-fin" aria-label="Steps">' + names.map(function (n, i) {
+      var st = i < ix ? 'done' : i === ix ? 'now' : '';
+      return '<li class="' + st + '"' + (st === 'now' ? ' aria-current="step"' : '') + '><i aria-hidden="true">' + (st === 'done' ? '<span class="ms">check</span>' : i + 1) + '</i><span>' + esc(n) + (st === 'done' ? '<span class="pp-vh">, done</span>' : '') + '</span></li>';
+    }).join('') + '</ol>';
+  }
+  function nextHtml(title, text, acts, done) {
+    return '<div class="pp-next' + (done ? ' done' : '') + '" role="group" aria-label="' + (done ? 'Status' : 'Next step') + '"><small>' + (done ? 'All done' : 'Next step') + '</small><b>' + title + '</b>' + (text ? '<p>' + text + '</p>' : '') + (acts ? '<div class="pp-next-a">' + acts + '</div>' : '') + '</div>';
+  }
+  P._more = {};
+  function moreHtml(jid, label, inner) { return '<details class="pp-more"' + (P._more[jid] ? ' open' : '') + ' ontoggle="BPP._more[\'' + jid + '\']=this.open"><summary>' + label + '</summary>' + inner + '</details>'; }
+  function ckName(c) { return c.kind === 'acv' ? 'First check' : c.kind === 'dep' ? 'Final check' : (c.name || 'Insurance check'); }
   function money3(C, paid, owed) {
     return '<div class="pp-m3"><div><small>Price</small><b>' + m2(C) + '</b></div><div><small>Paid</small><b>' + m2(paid) + '</b></div><div class="due"><small>Still owed</small><b>' + m2(Math.max(0, owed)) + '</b></div></div>';
   }
@@ -415,29 +434,27 @@
       + (f.status === 'funded' ? '' : '<p class="pp-note">' + L + ' sends the money to the bank account you gave them when you signed up as a contractor. It doesn’t go through BuilderPro or Stripe. Not signed up with them yet? Do that first, or they can’t pay you. Most lenders ask your customer to confirm the work is done before they pay.</p>');
   }
   function finHtml(j) {
-    var f = j.pay.fin || {}, C = P.contract(j), paid = r2(+j.collected || 0), ix = Math.max(0, FIN.map(function (x) { return x[0]; }).indexOf(f.status || 'offered'));
-    var first = String(j.name || '').split(' ')[0], ph = String(j.phone || '').replace(/[^\d+]/g, '');
+    var f = j.pay.fin || {}, C = P.contract(j), paid = r2(+j.collected || 0), st = f.status || 'offered';
+    var first = String(j.name || '').split(' ')[0], F = esc(first || 'your customer'), ph = String(j.phone || '').replace(/[^\d+]/g, ''), L = esc(f.lender || 'the lender'), jid = j.id;
     var text = 'Hi ' + first + ', you can apply for monthly payments for your project with ' + (f.lender || 'our lender') + ' here: ' + (f.link || '');
-    var h = money3(C, paid, C - paid)
-      + '<ol class="pp-fin">' + FIN.map(function (x, i) { return '<li class="' + (i < ix ? 'done' : i === ix ? 'now' : '') + '"><i>' + (i < ix || (i === ix && x[0] === 'funded') ? '<span class="ms">check</span>' : i + 1) + '</i><span>' + x[1] + '</span></li>'; }).join('') + '</ol>'
-      + '<div id="pp-told"></div>' + wayHtml(f, first)
+    var b = function (cls, fn, label) { return '<button type="button" class="' + cls + '" onclick="' + fn + '">' + label + '</button>'; };
+    var appr = '<div class="pp-row pp-inl"><span class="qx-in"><i>$</i><input type="number" min="0" step="any" id="pp-fin-appr" placeholder="Approved amount" aria-label="Approved amount" value="' + (f.approved || C || '') + '"></span>' + b('bpx-rowbtn', 'BPP.fin(\'' + jid + '\',\'approved\')', 'Mark approved') + '</div>';
+    var ix = st === 'funded' ? 4 : st === 'approved' ? (f.askedAt || finished(j) ? 3 : 2) : st === 'applied' ? 1 : 0, next;
+    if (st === 'funded') next = nextHtml(L + ' paid you ' + m2(f.funded || 0), F + ' now pays ' + L + ' monthly. The ' + m2(f.fee || 0) + ' fee is on this job as a cost.' + (f.ref ? ' Tracking number ' + esc(f.ref) + '.' : ''), '<span class="pjk-tag ok">Funded ' + day(f.fundedAt) + '</span>' + b('bpx-rowbtn', 'BPP.fin(\'' + jid + '\',\'undo\')', 'Undo'), 1);
+    else if (st === 'approved') next = nextHtml(f.askedAt ? 'Record the money when it lands' : finished(j) ? 'Ask ' + L + ' to pay you' : 'Do the work',
+      (f.askedAt ? 'You asked ' + L + ' to pay you ' + day(f.askedAt) + '. It usually takes 1 to 3 business days.' : (finished(j) ? 'The job is done. ' : 'When it is done, ') + 'ask ' + L + ' to pay you, on their website or app. Most lenders ask ' + F + ' to confirm the work is finished first.'),
+      (f.askedAt ? '' : b('bpx-addbtn sm', 'BPP.fin(\'' + jid + '\',\'asked\')', 'I asked them to pay me'))
+      + '<div class="pp-row pp-inl"><span class="qx-in"><i>$</i><input type="number" min="0" step="any" id="pp-fin-paid" placeholder="What landed in your bank" aria-label="What landed in your bank"></span><span class="qx-in"><i>$</i><input type="number" min="0" step="any" id="pp-fin-fee" placeholder="Lender fee" aria-label="Lender fee"></span>' + b(f.askedAt ? 'bpx-addbtn sm' : 'bpx-rowbtn', 'BPP.fin(\'' + jid + '\',\'funded\')', 'Mark funded') + '</div>');
+    else if (!f.link) next = nextHtml('Add your apply link', 'Every lender gives you a link for your customers. Add it and ' + F + ' can apply from their project page.', b('bpx-addbtn sm', 'BPP.choose(\'' + jid + '\',\'' + (hostOf() || {}).id + '\')', 'Add the link') + appr);
+    else if (st === 'applied') next = nextHtml('Waiting on ' + L, F + ' applied. Most lenders answer in minutes. When they are approved, put the amount here.', appr);
+    else next = nextHtml('Send ' + F + ' the link to apply', 'They apply on ' + L + '’s own site in a few minutes. You never see their credit.',
+      (ph ? '<a class="bpx-addbtn sm" href="sms:' + escA(ph) + '?&body=' + escA(encodeURIComponent(text)) + '">Text it to ' + F + '</a>' : '') + b(ph ? 'bpx-rowbtn' : 'bpx-addbtn sm', 'BPP.copy(\'' + escA(f.link) + '\',this)', 'Copy the link') + b('bpx-rowbtn', 'BPP.fin(\'' + jid + '\',\'applied\')', 'They applied') + appr);
+    var more = wayHtml(f, first)
       + '<div class="pp-finbox"><div><small>Lender</small><b>' + esc(f.lender || 'Not set') + '</b></div>'
       + (f.approved ? '<div><small>Approved</small><b>' + m2(f.approved) + '</b></div>' : '')
-      + (f.funded ? '<div><small>Paid to you</small><b>' + m2(f.funded) + '</b></div><div><small>Lender fee</small><b>' + m2(f.fee || 0) + '</b></div>' : '') + (f.ref ? '<div><small>Tracking number</small><b>' + esc(f.ref) + '</b></div>' : '') + '</div>';
-    if (f.link) h += '<div class="pp-link"><code>' + esc(f.link) + '</code><button type="button" class="bpx-rowbtn" onclick="BPP.copy(\'' + escA(f.link) + '\',this)">Copy</button>'
-      + (ph ? '<a class="bpx-rowbtn" href="sms:' + escA(ph) + '?&body=' + escA(encodeURIComponent(text)) + '">Text it to ' + esc(first || 'them') + '</a>' : '') + '</div>';
-    else h += '<p class="pp-note">Add your lender’s apply link (Change) so the customer can apply from their project page.</p>';
-    if (f.status === 'offered' || !f.status) h += '<div class="pp-row"><button type="button" class="bpx-rowbtn" onclick="BPP.fin(\'' + j.id + '\',\'applied\')">They applied</button></div>';
-    if (f.status === 'applied' || f.status === 'offered' || !f.status) h += '<div class="pp-row pp-inl"><span class="qx-in"><i>$</i><input type="number" min="0" step="any" id="pp-fin-appr" placeholder="Approved amount" value="' + (f.approved || C || '') + '"></span><button type="button" class="bpx-addbtn sm" onclick="BPP.fin(\'' + j.id + '\',\'approved\')">Mark approved</button></div>';
-    if (f.status === 'approved') {
-      var L0 = esc(f.lender || 'the lender');
-      h += '<p class="pp-note">' + (f.askedAt ? 'You asked ' + L0 + ' to pay you ' + day(f.askedAt) + '. When it lands in your bank, record it here.'
-          : finished(j) ? 'The job is done. Ask ' + L0 + ' to pay you, on their website or app.' : 'Do the job. When it is done, ask ' + L0 + ' to pay you, on their website or app.') + '</p>'
-        + (f.askedAt ? '' : '<div class="pp-row"><button type="button" class="bpx-rowbtn" onclick="BPP.fin(\'' + j.id + '\',\'asked\')">I asked them to pay me</button></div>')
-        + '<div class="pp-row pp-inl"><span class="qx-in"><i>$</i><input type="number" min="0" step="any" id="pp-fin-paid" placeholder="What landed in your bank" aria-label="What landed in your bank"></span><span class="qx-in"><i>$</i><input type="number" min="0" step="any" id="pp-fin-fee" placeholder="Lender fee" aria-label="Lender fee"></span><button type="button" class="bpx-addbtn sm" onclick="BPP.fin(\'' + j.id + '\',\'funded\')">Mark funded</button></div>';
-    }
-    if (f.status === 'funded') h += '<div class="pp-row"><span class="pjk-tag ok">Funded ' + day(f.fundedAt) + '</span><button type="button" class="bpx-rowbtn" onclick="BPP.fin(\'' + j.id + '\',\'undo\')">Undo</button></div>';
-    return h;
+      + (f.funded ? '<div><small>Paid to you</small><b>' + m2(f.funded) + '</b></div><div><small>Lender fee</small><b>' + m2(f.fee || 0) + '</b></div>' : '') + (f.ref ? '<div><small>Tracking number</small><b>' + esc(f.ref) + '</b></div>' : '') + '</div>'
+      + (f.link ? '<div class="pp-link"><code>' + esc(f.link) + '</code>' + b('bpx-rowbtn', 'BPP.copy(\'' + escA(f.link) + '\',this)', 'Copy') + '</div>' : '');
+    return money3(C, paid, C - paid) + '<div id="pp-told"></div>' + pathHtml(['Apply', 'Approved', 'Do the work', (f.lender || 'Lender') + ' pays you'], ix) + next + moreHtml(jid, 'Where the money goes', more);
   }
   P.fin = function (jid, to) {
     var j = job(jid); if (!j || !j.pay) return;
@@ -491,37 +508,56 @@
   }
   P.insTotals = function (j) { return j && j.pay && j.pay.method === 'insurance' ? insTotals(j) : null; };
   function insHtml(j) {
-    var ins = j.pay.ins || {}, t = insTotals(j), C = P.contract(j), ded = P.step(j, 'ded');
-    var tel = String(ins.adjPhone || '').replace(/[^\d+]/g, '');
-    var h = '<div class="pp-claim"><div><small>Insurance</small><b>' + esc(ins.carrier || 'Not set') + '</b></div><div><small>Claim</small><b>' + esc(ins.claim || '—') + '</b></div>'
-      + '<div><small>Adjuster</small><b>' + esc(ins.adjuster || '—') + (tel ? ' <a href="tel:' + escA(tel) + '">' + esc(ins.adjPhone) + '</a>' : '') + '</b></div></div>'
-      + '<div class="pp-m3"><div><small>Claim total</small><b>' + m2(t.claim) + '</b></div><div><small>Received</small><b>' + m2(t.recv + t.dedPaid + t.cardPaid) + '</b></div><div class="due"><small>Still owed</small><b>' + m2(t.owed) + '</b></div></div>';
-    if (t.claim > 0 && Math.abs(t.claim - C) > 0.5 && j.status !== 'quote') h += '<div class="pp-warn"><span>Your price is ' + m2(C) + ', the claim adds up to ' + m2(t.claim) + '.</span><button type="button" class="bpx-rowbtn" onclick="BPP.insUseClaim(\'' + j.id + '\')">Use the claim total as the price</button></div>';
-    h += '<div id="pp-told"></div><table class="pp-it"><tbody>';
-    h += '<tr><td><b>Deductible</b><small>from the homeowner</small></td><td>' + m2(t.ded) + '</td><td><span class="pjk-tag ' + (t.ded > 0 && t.dedPaid >= t.ded - 0.009 ? 'ok">Paid' : ded && ded.state === 'sent' ? 'on">Invoice sent' : '">Due') + '</span></td><td>'
-      + (ded && ded.state === 'due' ? '<button type="button" class="bpx-rowbtn" onclick="BPP.bill(\'' + j.id + '\',\'ded\')">Send invoice</button>' : '')
-      + (ded && (ded.state === 'due' || ded.state === 'sent') ? '<button type="button" class="bpx-rowbtn" onclick="BPP.paidBy(\'' + j.id + '\',\'ded\')">Mark paid</button>' : '') + '</td></tr>';
-    (ins.checks || []).forEach(function (c) {
+    var ins = j.pay.ins || {}, t = insTotals(j), C = P.contract(j), ded = P.step(j, 'ded'), jid = j.id;
+    var tel = String(ins.adjPhone || '').replace(/[^\d+]/g, ''), F = esc(String(j.name || '').split(' ')[0] || 'the homeowner'), I = esc(ins.carrier || 'the insurer');
+    var b = function (cls, fn, label) { return '<button type="button" class="' + cls + '" onclick="' + fn + '">' + label + '</button>'; };
+    var live = function (c) { return c.status !== 'received' && c.status !== 'denied' && +c.amount > 0; };
+    var checks = ins.checks || [], dep = checks.filter(function (c) { return c.kind === 'dep'; })[0];
+    var cardDue = checks.filter(function (c) { var s = c.card && live(c) ? P.step(j, 'chk:' + c.id) : null; return s && s.state !== 'paid'; })[0];
+    var open1 = checks.filter(function (c) { return c.kind !== 'dep' && !c.card && live(c) && c.status !== 'submitted'; })[0];
+    var depOpen = dep && !dep.card && live(dep), dedOpen = ded && (ded.state === 'due' || ded.state === 'sent');
+    var got = function (c) { return c.status === 'endorse' ? b('bpx-addbtn sm', 'BPP.insEndorsed(\'' + jid + '\',\'' + c.id + '\')', 'Signed and deposited') : b('bpx-addbtn sm', 'BPP.insGot(\'' + jid + '\',\'' + c.id + '\')', 'I have the check'); };
+    var comp = function (cls) { return b(cls, 'BPP.insCompletion(\'' + jid + '\')', 'Completion invoice'); };
+    var ix, next;
+    if (!checks.some(function (c) { return +c.amount > 0; }) && !(t.ded > 0)) { ix = 0; next = nextHtml('Add the insurer’s numbers', 'Copy the total, the deductible and the amount held back from the insurer’s estimate.', b('bpx-addbtn sm', 'BPP.choose(\'' + jid + '\',\'' + (hostOf() || {}).id + '\')', 'Add the numbers')); }
+    else if (dedOpen) { ix = 0; next = nextHtml('Collect the ' + m2(ded.left) + ' deductible', F + ' pays this part themselves. The insurance pays the rest.' + (ded.state === 'sent' ? ' The invoice is sent.' : ''), (ded.state === 'due' ? b('bpx-addbtn sm', 'BPP.bill(\'' + jid + '\',\'ded\')', 'Send invoice') : '') + b('bpx-rowbtn', 'BPP.paidBy(\'' + jid + '\',\'ded\')', 'Mark paid')); }
+    else if (cardDue) { var cs = P.step(j, 'chk:' + cardDue.id); ix = cardDue.kind === 'dep' ? 3 : 1; next = nextHtml('Bill ' + F + ' ' + m2(cs.left) + ' by card', F + ' deposited the insurer’s check and pays you by card.' + (cs.state === 'sent' ? ' The invoice is sent.' : ''), (cs.state === 'due' ? b('bpx-addbtn sm', 'BPP.bill(\'' + jid + '\',\'chk:' + cardDue.id + '\')', 'Send invoice') : '') + b('bpx-rowbtn', 'BPP.insCard(\'' + jid + '\',\'' + cardDue.id + '\',0)', 'They’ll bring the check instead')); }
+    else if (open1) { ix = 1; next = open1.status === 'endorse' ? nextHtml('Waiting on the mortgage company', 'The ' + m2(open1.amount) + ' check has the mortgage company’s name on it, so they sign it first. Tap when it is signed and in your bank.', got(open1))
+      : nextHtml('Get the ' + ckName(open1).toLowerCase() + ', ' + m2(open1.amount), open1.told ? F + ' has it' + (open1.told === 'mail' ? ' and is mailing it to you.' : open1.told === 'mortgage' ? '. The mortgage company has to sign it first.' : ' and will hand it to you.') + ' Tap when it is in your hand.' : I + ' usually sends it to ' + F + ', who passes it to you. Tap when it is in your hand.', got(open1)); }
+    else if (depOpen && !finished(j) && !ins.completionAt) { ix = 2; next = nextHtml('Do the work', 'When it is done, send ' + I + ' the completion invoice. That releases the final ' + m2(dep.amount) + '.', comp('bpx-rowbtn')); }
+    else if (depOpen && !ins.completionAt) { ix = 3; next = nextHtml('Send the completion invoice', 'The work is done. This asks ' + I + ' to release the final ' + m2(dep.amount) + '.', comp('bpx-addbtn sm')); }
+    else if (depOpen) { ix = 3; next = dep.status === 'endorse' ? nextHtml('Waiting on the mortgage company', 'They sign the final check first. Tap when it is signed and in your bank.', got(dep)) : nextHtml('Get the final check, ' + m2(dep.amount), 'You sent the completion invoice ' + day(ins.completionAt) + '. You get a reminder if nothing comes in 30 days.', got(dep) + comp('bpx-rowbtn')); }
+    else if (t.owed <= 0.009) { ix = 4; next = nextHtml('Paid in full', 'Everything on this claim is in.', '', 1); }
+    else { ix = finished(j) ? 3 : 2; next = nextHtml(finished(j) ? 'Waiting on the insurer' : 'Do the work', m2(t.owed) + ' is still to come. See the checks below.', ''); }
+    var h = '<div class="pp-m3"><div><small>Claim total</small><b>' + m2(t.claim) + '</b></div><div><small>Received</small><b>' + m2(t.recv + t.dedPaid + t.cardPaid) + '</b></div><div class="due"><small>Still owed</small><b>' + m2(t.owed) + '</b></div></div>'
+      + '<div id="pp-told"></div>' + pathHtml(['Deductible', 'First check', 'Do the work', 'Final check'], ix) + next;
+    if (t.claim > 0 && Math.abs(t.claim - C) > 0.5 && j.status !== 'quote') h += '<div class="pp-warn"><span>Your price is ' + m2(C) + ', the claim adds up to ' + m2(t.claim) + '.</span>' + b('bpx-rowbtn', 'BPP.insUseClaim(\'' + jid + '\')', 'Use the claim total as the price') + '</div>';
+    var m = '<div class="pp-claim"><div><small>Insurance</small><b>' + esc(ins.carrier || 'Not set') + '</b></div><div><small>Claim</small><b>' + esc(ins.claim || '—') + '</b></div>'
+      + '<div><small>Adjuster</small><b>' + esc(ins.adjuster || '—') + (tel ? ' <a href="tel:' + escA(tel) + '">' + esc(ins.adjPhone) + '</a>' : '') + '</b></div></div>';
+    m += '<table class="pp-it"><tbody>';
+    m += '<tr><td><b>Deductible</b><small>from the homeowner</small></td><td>' + m2(t.ded) + '</td><td><span class="pjk-tag ' + (t.ded > 0 && t.dedPaid >= t.ded - 0.009 ? 'ok">Paid' : ded && ded.state === 'sent' ? 'on">Invoice sent' : '">Due') + '</span></td><td>'
+      + (ded && ded.state === 'due' ? b('bpx-rowbtn', 'BPP.bill(\'' + jid + '\',\'ded\')', 'Send invoice') : '')
+      + (dedOpen ? b('bpx-rowbtn', 'BPP.paidBy(\'' + jid + '\',\'ded\')', 'Mark paid') : '') + '</td></tr>';
+    checks.forEach(function (c) {
       var s = INS_ST[c.status] || [c.status, ''], a = '', cs = c.card && c.status !== 'received' && c.status !== 'denied' ? P.step(j, 'chk:' + c.id) : null;
-      if (c.status === 'expected' || c.status === 'held' || c.status === 'requested' || c.status === 'approved') a = '<button type="button" class="bpx-rowbtn" onclick="BPP.insGot(\'' + j.id + '\',\'' + c.id + '\')">Received</button>';
-      if (c.status === 'submitted') a = '<button type="button" class="bpx-rowbtn" onclick="BPP.insSt(\'' + j.id + '\',\'' + c.id + '\',\'approved\')">Approved</button><button type="button" class="bpx-rowbtn" onclick="BPP.insSt(\'' + j.id + '\',\'' + c.id + '\',\'denied\')">Denied</button>';
-      if (c.status === 'endorse') a = '<button type="button" class="bpx-rowbtn" onclick="BPP.insEndorsed(\'' + j.id + '\',\'' + c.id + '\')">Endorsed and deposited</button>';
+      if (c.status === 'expected' || c.status === 'held' || c.status === 'requested' || c.status === 'approved') a = b('bpx-rowbtn', 'BPP.insGot(\'' + jid + '\',\'' + c.id + '\')', 'Received');
+      if (c.status === 'submitted') a = b('bpx-rowbtn', 'BPP.insSt(\'' + jid + '\',\'' + c.id + '\',\'approved\')', 'Approved') + b('bpx-rowbtn', 'BPP.insSt(\'' + jid + '\',\'' + c.id + '\',\'denied\')', 'Denied');
+      if (c.status === 'endorse') a = b('bpx-rowbtn', 'BPP.insEndorsed(\'' + jid + '\',\'' + c.id + '\')', 'Signed and deposited');
       if (c.card && c.status !== 'received' && c.status !== 'denied') {
         s = !cs || cs.state === 'paid' ? ['Paid by card', 'ok'] : cs.state === 'sent' ? ['Invoice sent', 'on'] : ['To invoice', ''];
-        a = cs && cs.state !== 'paid' ? (cs.state === 'due' ? '<button type="button" class="bpx-rowbtn" onclick="BPP.bill(\'' + j.id + '\',\'chk:' + c.id + '\')">Send invoice</button>' : '')
-          + '<button type="button" class="bpx-rowbtn" onclick="BPP.insCard(\'' + j.id + '\',\'' + c.id + '\',0)">They’ll bring the check instead</button>' : '';
+        a = cs && cs.state !== 'paid' ? (cs.state === 'due' ? b('bpx-rowbtn', 'BPP.bill(\'' + jid + '\',\'chk:' + c.id + '\')', 'Send invoice') : '') + b('bpx-rowbtn', 'BPP.insCard(\'' + jid + '\',\'' + c.id + '\',0)', 'They’ll bring the check instead') : '';
       }
-      if (c.status === 'received') a = '<button type="button" class="bpx-rowbtn" onclick="BPP.insUndo(\'' + j.id + '\',\'' + c.id + '\')">Undo</button>';
-      if (c.kind === 'supp' && c.status !== 'received') a += '<button type="button" class="qb-x" aria-label="Remove" onclick="BPP.insDel(\'' + j.id + '\',\'' + c.id + '\')">&times;</button>';
-      h += '<tr><td><b>' + esc(c.name) + '</b><small>' + (c.kind === 'dep' ? 'released after the work is done' : c.kind === 'supp' ? 'supplement' + (c.note ? ': ' + esc(c.note) : '') : 'from ' + esc(ins.carrier || 'the insurer')) + (c.mortgage ? ' · mortgage co. on the check' : '') + (c.card ? ' · homeowner deposited it and pays you by card' : c.told && c.status !== 'received' ? ' · the homeowner has it' + (c.told === 'mail' ? ' and is mailing it' : c.told === 'hand' ? ' and will hand it over' : '') : '') + (c.at ? ' · ' + day(c.at) : '') + '</small></td>'
-        + '<td>' + m2(c.amount) + '</td><td><span class="pjk-tag ' + s[1] + '">' + s[0] + '</span></td><td>' + a + '</td></tr>';
+      if (c.status === 'received') a = b('bpx-rowbtn', 'BPP.insUndo(\'' + jid + '\',\'' + c.id + '\')', 'Undo');
+      if (c.kind === 'supp' && c.status !== 'received') a += '<button type="button" class="qb-x" aria-label="Remove ' + escA(ckName(c)) + '" onclick="BPP.insDel(\'' + jid + '\',\'' + c.id + '\')">&times;</button>';
+      m += '<tr><td><b>' + esc(ckName(c)) + '</b><small>' + (c.kind === 'dep' ? 'held back until the work is done' : c.kind === 'supp' ? 'supplement' + (c.note ? ': ' + esc(c.note) : '') : 'from ' + I) + (c.mortgage ? ' · mortgage co. on the check' : '') + (c.card ? ' · homeowner deposited it and pays you by card' : c.told && c.status !== 'received' ? ' · the homeowner has it' + (c.told === 'mail' ? ' and is mailing it' : c.told === 'hand' ? ' and will hand it over' : '') : '') + (c.at ? ' · ' + day(c.at) : '') + '</small></td>'
+        + '<td>' + m2(c.amount) + '</td><td><span class="pjk-tag ' + s[1] + '">' + (c.status === 'endorse' ? 'Needs signature' : s[0]) + '</span></td><td>' + a + '</td></tr>';
     });
-    h += '</tbody></table>';
-    h += '<div class="pp-row pp-inl" id="pp-supp"><input id="pp-supp-n" placeholder="Supplement: what was missed"><span class="qx-in"><i>$</i><input type="number" min="0" step="any" id="pp-supp-a" placeholder="Amount"></span><button type="button" class="bpx-rowbtn" onclick="BPP.insSupp(\'' + j.id + '\')">+ Add supplement</button></div>';
-    var dep = (ins.checks || []).filter(function (c) { return c.kind === 'dep'; })[0];
-    h += '<div class="pp-row"><button type="button" class="bpx-addbtn sm" onclick="BPP.insCompletion(\'' + j.id + '\')">Completion invoice for the insurer</button>'
-      + (ins.completionAt ? '<span class="bpx-mut">Sent ' + day(ins.completionAt) + (dep && dep.status !== 'received' ? '. Depreciation not in yet: you get a reminder after 30 days.' : '') + '</span>' : '<span class="bpx-mut">When the work is done. It asks the insurer to release the depreciation.</span>') + '</div>';
-    return h;
+    m += '</tbody></table>';
+    m += '<p class="pp-note">Found damage the adjuster missed? Add it here as a supplement and track it until it is paid.</p>'
+      + '<div class="pp-row pp-inl" id="pp-supp"><input id="pp-supp-n" placeholder="What was missed" aria-label="Supplement: what was missed"><span class="qx-in"><i>$</i><input type="number" min="0" step="any" id="pp-supp-a" placeholder="Amount" aria-label="Supplement amount"></span>' + b('bpx-rowbtn', 'BPP.insSupp(\'' + jid + '\')', '+ Add supplement') + '</div>';
+    m += '<div class="pp-row">' + comp('bpx-rowbtn')
+      + (ins.completionAt ? '<span class="bpx-mut">Sent ' + day(ins.completionAt) + (dep && dep.status !== 'received' ? '. Final check not in yet: you get a reminder after 30 days.' : '') + '</span>' : '<span class="bpx-mut">For when the work is done. It asks the insurer to release the final check.</span>') + '</div>';
+    return h + moreHtml(jid, 'All checks and claim details', m);
   }
   P.insCard = function (jid, id, on) { var j = job(jid), c = j && insCheck(j, id); if (!c) return; if (on) c.card = true; else delete c.card; save(); P.render(jid); if (window.bpQbInvs) bpQbInvs(); };
 
@@ -565,7 +601,7 @@
         if (t.kind === 'ins') {
           var c = toldPick(jj, list, t.id), diff = c && Math.abs((+c.amount || 0) - t.amount) >= 1;
           say = '<b>' + first + ' got a ' + m2(t.amount) + ' check from the insurer.</b><span>' + (t.how === 'card' ? 'They deposited it and want to pay you by card.' : t.how === 'mortgage' ? 'It is made out to them and their mortgage company, so it needs the mortgage company’s signature first.' : t.how === 'mail' ? 'They are mailing it to you.' : 'They will hand it to you.')
-            + (c ? ' This looks like “' + esc(c.name) + '”' + (diff ? ', which you had at ' + m2(c.amount) + '. It changes to ' + m2(t.amount) + '.' : '.') : ' It goes on the claim as a new check.') + '</span>';
+            + (c ? ' This looks like the ' + esc(ckName(c).toLowerCase()) + (diff ? ', which you had at ' + m2(c.amount) + '. It changes to ' + m2(t.amount) + '.' : '.') : ' It goes on the claim as a new check.') + '</span>';
           act = t.how === 'card' ? 'Bill it by card' : 'Add it to the claim';
         } else {
           say = '<b>' + first + (t.status === 'approved' ? ' says they were approved for ' + m2(t.amount) + '.' : ' says they applied.') + '</b><span>Check it with ' + esc(f.lender || 'the lender') + ' if you want to be sure. Nothing counts as paid until the money lands in your bank.</span>';
