@@ -39,6 +39,11 @@ site more useful to homeowners.
   `data/ca-license-facts.json`). Questions on `/check.html` that search engines can read without scripts. A by-trade page
   that links to the 44 trade and calculator pages nothing linked to. `llms.txt`.
 
+- **2026-12-29 (later):** trade pages for every California city with 8 or more licensed in the trade (the first 150
+  cities keep the old bar), and for every county (`/ca/<trade>/<county>-county/`). The data now comes from the local
+  copy of the state list: `tools/city-pages-data.py` (no database pull, `--check` compares with the file in the repo).
+  City pages link to nearby cities and their county instead of to all 150 cities.
+
 ## Next steps, in order
 
 ### 1. Get Google to read the site (this week, needs you, free)
