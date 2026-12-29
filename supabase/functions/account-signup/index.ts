@@ -295,7 +295,20 @@ Deno.serve(async (req) => {
   if (!PLANS[plan]) return json({ ok: false, error: "Pick a plan." }, 400);
   if (!name || !business) return json({ ok: false, error: "Add your name and business name." }, 400);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ ok: false, error: "That email doesn't look right." }, 400);
-  if (password.length < 8) return json({ ok: false, error: "Use a password of at least 8 characters." }, 400);
+  /* Google or Apple (2026-12-29): they are already signed in, so the login is theirs and its email is proven. It must be a
+     real Google/Apple login with no business, team spot or homeowner account on it. No password is made. */
+  let own = "";
+  if (b.oauth === true) {
+    const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
+    const u = await (await fetch(`${SB_URL}/auth/v1/user`, { headers: { Authorization: `Bearer ${token}`, apikey: Deno.env.get("SUPABASE_ANON_KEY") ?? "" } })).json().catch(() => ({}));
+    if (!u?.id || String(u.email ?? "").toLowerCase() !== email) return json({ ok: false, error: "Your login timed out. Sign in with Google or Apple again." }, 401);
+    if (!(u.identities ?? []).some((i: { provider?: string }) => i.provider === "google" || i.provider === "apple")) return json({ ok: false, error: "Sign in with Google or Apple again." }, 400);
+    if (u.user_metadata?.bp_role === "homeowner") return json({ ok: false, error: "That's a homeowner account. Use a different email for your business." }, 409);
+    const has = await Promise.all([sb(`accounts?user_id=eq.${u.id}&select=user_id&limit=1`), sb(`team_members?member=eq.${u.id}&select=id&limit=1`)]);
+    if (has.some((r) => !r.ok)) return json({ ok: false, error: "Couldn't create your account. Try again." }, 500);
+    if ((await has[0].json()).length || (await has[1].json()).length) return json({ ok: false, exists: true, error: "There's already an account with that email. Sign in instead." }, 409);
+    own = u.id;
+  } else if (password.length < 8) return json({ ok: false, error: "Use a password of at least 8 characters." }, 400);
 
   const since = new Date(Date.now() - 3600_000).toISOString();
   const cnt = await sb(`signup_attempts?ip=eq.${encodeURIComponent(ip)}&created_at=gt.${since}&select=id`, { headers: { Prefer: "count=exact" } });
@@ -307,9 +320,9 @@ Deno.serve(async (req) => {
   if ((Deno.env.get("ADMIN_EMAILS") ?? "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean).includes(email))
     return json({ ok: false, exists: true, error: "There's already an account with that email. Sign in instead." }, 409);
 
-  const ur = await fetch(`${SB_URL}/auth/v1/admin/users`, {
-    method: "POST", headers: { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password, email_confirm: true, user_metadata: { full_name: name, business, phone, trade, plan } }),
+  const ur = await fetch(`${SB_URL}/auth/v1/admin/users${own ? "/" + own : ""}`, {
+    method: own ? "PUT" : "POST", headers: { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ ...(own ? {} : { email, password, email_confirm: true }), user_metadata: { full_name: name, business, phone, trade, plan } }),
   });
   const ud = await ur.json().catch(() => ({}));
   if (!ur.ok || !ud?.id) {

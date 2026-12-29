@@ -33,7 +33,10 @@ FORWARD = r"""<script>
    the app. Addresses that belong to the app go on to it, keeping the rest of
    the address (customer links, sign-in links, the store app). */
 (function(){try{
-  var q=location.search,h=location.hash;
+  var q=location.search,h=location.hash,o=/[#&](access_token|error)=/.test(h);
+  /* back from Google or Apple: a homeowner's sign-up finishes here, a contractor's on the sign-up page */
+  if(o&&sessionStorage.getItem('bpHoOAuth'))return;
+  if(o&&sessionStorage.getItem('bpSuOAuth'))return location.replace('/signup.html'+h);
   if(/[?&](portal|app|aiteam|connected|mail|mailstart|google|add|found|pro|bpframe)=|[?&]source=(app|pwa)\b/i.test(q)
     ||/^#(home|est|sign|pay|inv|payouts|qb)\b/i.test(h)
     ||/[#&](sign|est|home|pay|inv|access_token|error|error_code)=|[#&]type=(recovery|invite|signup|magiclink)/i.test(h))

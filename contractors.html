@@ -6,7 +6,10 @@
    the app. Addresses that belong to the app go on to it, keeping the rest of
    the address (customer links, sign-in links, the store app). */
 (function(){try{
-  var q=location.search,h=location.hash;
+  var q=location.search,h=location.hash,o=/[#&](access_token|error)=/.test(h);
+  /* back from Google or Apple: a homeowner's sign-up finishes here, a contractor's on the sign-up page */
+  if(o&&sessionStorage.getItem('bpHoOAuth'))return;
+  if(o&&sessionStorage.getItem('bpSuOAuth'))return location.replace('/signup.html'+h);
   if(/[?&](portal|app|aiteam|connected|mail|mailstart|google|add|found|pro|bpframe)=|[?&]source=(app|pwa)\b/i.test(q)
     ||/^#(home|est|sign|pay|inv|payouts|qb)\b/i.test(h)
     ||/[#&](sign|est|home|pay|inv|access_token|error|error_code)=|[#&]type=(recovery|invite|signup|magiclink)/i.test(h))
@@ -145,9 +148,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.mint.css?v=20261228-20261228c">
-<link rel="stylesheet" href="site/present.mint.css?v=20261228-20261228c">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261228-20261228c"}}</script>
+<link rel="stylesheet" href="site/site.mint.css?v=20261229-20261229a">
+<link rel="stylesheet" href="site/present.mint.css?v=20261229-20261229a">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261229-20261229a"}}</script>
 
 
 <style id="bpi-icons">
@@ -2820,9 +2823,9 @@ function ccSubmit(e){
 }
 </style>
 </body>
-<script src="site/vendor/gsap.min.js?v=20261228-20261228c"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261228-20261228c"></script>
-<script src="site/vendor/SplitText.min.js?v=20261228-20261228c"></script>
-<script src="site/site.js?v=20261228-20261228c"></script>
-<script src="site/present.js?v=20261228-20261228c"></script>
+<script src="site/vendor/gsap.min.js?v=20261229-20261229a"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261229-20261229a"></script>
+<script src="site/vendor/SplitText.min.js?v=20261229-20261229a"></script>
+<script src="site/site.js?v=20261229-20261229a"></script>
+<script src="site/present.js?v=20261229-20261229a"></script>
 </html>

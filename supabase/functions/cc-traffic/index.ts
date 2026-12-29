@@ -3,6 +3,7 @@
 //      visitors, visits, every kind of event (searches, profile views, phone taps, quote requests...),
 //      the funnel (visit -> searched or looked -> opened a pro -> called or asked for a quote), by day,
 //      top searches, places, searches with no results, sources, devices, city pages and the pros people chose.
+//   { op: "day", day: "YYYY-MM-DD" } -> { ok, data: public.market_day(day) }  one California day: the same numbers, by hour, and the day before
 //   { op: "activity", days?, ours? } -> { ok, data: public.app_stats(days, ours) }  the portals: contractors, office, crew,
 //      subcontractors, homeowners, sign-in and website buttons (our own and demo accounts only when ours is true)
 //   { op: "reviews" }                -> { ok, data: public.market_reviews_admin(60) }  homeowners' reviews of licensed pros
@@ -27,6 +28,12 @@ Deno.serve(async (req) => {
     method: "POST", body: JSON.stringify(args),
     headers: { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}`, "Content-Type": "application/json" },
   });
+  if (b.op === "day") {
+    const d = String(b.day ?? "");
+    if (!/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d)) return json({ ok: false, error: "Which day?" }, 400);
+    const r = await rpc("market_day", { d });
+    return r.ok ? json({ ok: true, data: await r.json() }) : json({ ok: false, error: "Couldn't read that day." }, 502);
+  }
   if (b.op === "activity") {
     const r = await rpc("app_stats", { days: Math.min(365, Math.max(1, Math.round(Number(b.days) || 30))), ours: b.ours === true });
     return r.ok ? json({ ok: true, data: await r.json() }) : json({ ok: false, error: "Couldn't read the activity." }, 502);

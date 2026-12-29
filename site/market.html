@@ -2511,6 +2511,11 @@ html body .dlg.au,html body .dlg.au .dlg-h{background:#fff;-webkit-backdrop-filt
 .au-h{display:grid;justify-items:center;gap:10px;margin:2px 0 18px}
 html body .dlg.au .au-h h2{margin:0;font-size:25px;letter-spacing:-.025em;text-align:center}
 .dlg.au .fm input:not([type=checkbox]){height:54px;border-color:#8B9691;border-radius:14px;font-size:16.5px}
+.au-or{display:flex;align-items:center;gap:14px;margin:18px 0 14px;font-size:14px;color:var(--mut)}.au-or:before,.au-or:after{content:"";flex:1;height:1px;background:var(--line)}
+.au-so{display:flex;justify-content:center;gap:14px}
+.au-so button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:56px;height:56px;border:1px solid #D9DFDC;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;transition:border-color .2s,transform .15s}
+.au-so button:hover{border-color:#6C7873}.au-so button:active{transform:scale(.96)}.au-so button:focus-visible{outline:2px solid #0B8E69;outline-offset:2px}
+.au-so svg{width:25px;height:25px;fill:currentColor;margin-top:-2px}
 .dlg.au .fm input:focus{border-color:#0B8E69;box-shadow:0 0 0 1px #0B8E69}
 .dlg.au .fm .btn.wide{height:52px;border-radius:13px;background:linear-gradient(90deg,#16C79A,#35D9A6);color:#06281F;font-size:16.5px}
 @media (max-width:640px){.dlg.au{width:100%;border-radius:28px 28px 0 0}}
@@ -6758,23 +6763,66 @@ function toast(t, warn) {
 }
 
 /* ---------- accounts ---------- */
+/* Google and Apple (2026-12-29), like the contractor log-in in app.html: they work once switched on in Supabase, and say so
+   until then. Coming back, a new login is marked as a homeowner; a contractor's or team member's login never is. */
+var AU_APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.07 1.7-3.07 1.77-3.12-.97-1.41-2.47-1.6-3-1.62-1.27-.13-2.49.75-3.13.75-.65 0-1.64-.73-2.7-.71-1.38.02-2.66.81-3.37 2.05-1.44 2.5-.37 6.2 1.03 8.23.69.99 1.5 2.1 2.57 2.06 1.04-.04 1.43-.67 2.68-.67 1.25 0 1.6.67 2.7.65 1.11-.02 1.81-1.01 2.49-2.01.79-1.15 1.11-2.27 1.13-2.33-.03-.01-2.16-.83-2.17-3.28zM14.32 6.53c.57-.69.95-1.65.85-2.6-.82.03-1.81.55-2.4 1.24-.53.61-.99 1.59-.87 2.53.91.07 1.85-.46 2.42-1.17z"/></svg>';
+function auProviders() {
+  try { var c = JSON.parse(sessionStorage.getItem('bpLgProv') || 'null'); if (c && Date.now() - c.at < 6e5) return Promise.resolve(c.p); } catch (e) {}
+  return fetch(BP_URL + '/auth/v1/settings', { headers: { apikey: BP_ANON } }).then(function (r) { return r.json(); }).then(function (d) {
+    var x = d && d.external || {}, p = { apple: !!x.apple, google: !!x.google };
+    try { sessionStorage.setItem('bpLgProv', JSON.stringify({ at: Date.now(), p: p })); } catch (e) {}
+    return p;
+  }).catch(function () { return {}; });
+}
+BPM.oauth = function (p) {
+  if (A.busy) return;
+  var nm = p === 'apple' ? 'Apple' : 'Google', f = document.querySelector('#dlg form'), keep = {};
+  if (f) ['name', 'email', 'phone'].forEach(function (k) { if (f.elements[k]) keep[k] = f.elements[k].value; });
+  var fail = function (t) { try { sessionStorage.removeItem('bpHoOAuth'); } catch (e) {} A.err = t; drawAuth(keep); };
+  if (!sb) return fail('Accounts aren\'t available right now. Try again later.');
+  auProviders().then(function (P) {
+    if (!P[p]) return fail(nm + ' sign-in isn\'t ready yet. Use your email for now.');
+    try { sessionStorage.setItem('bpHoOAuth', JSON.stringify({ p: p, to: location.pathname + location.search })); } catch (e) {}
+    return sb.auth.signInWithOAuth({ provider: p, options: { redirectTo: location.origin + '/' } }).then(function (r) { if (r && r.error) throw r.error; });
+  }).catch(function () { fail(nm + ' sign-in isn\'t available right now. Use your email instead.'); });
+};
+/* back from Google or Apple. true = moving on to the page they started from */
+var OA_ERR = /[#&?]error=/.test(location.hash + location.search);
+function oauthBack() {
+  var o = null; try { o = JSON.parse(sessionStorage.getItem('bpHoOAuth') || 'null'); sessionStorage.removeItem('bpHoOAuth'); } catch (e) {}
+  if (!o) return Promise.resolve(false);
+  var u = S.session && S.session.user, nm = o.p === 'apple' ? 'Apple' : 'Google';
+  if (!u && !OA_ERR) return Promise.resolve(false);   /* they only pressed Back */
+  if (!u) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} setTimeout(function () { A.err = nm + ' sign-in didn\'t finish. Try again or use your email.'; A.mode = 'up'; A.why = ''; A.then = null; A.busy = false; drawAuth(); }, 0); return Promise.resolve(false); }
+  var role = u.user_metadata && u.user_metadata.bp_role ? Promise.resolve() : Promise.all([sb.from('accounts').select('user_id').maybeSingle(), sb.rpc('bp_team_claim')]).then(function (d) {
+    if (d[0].error || d[1].error || d[0].data || (d[1].data || []).length) return;
+    return sb.auth.updateUser({ data: { bp_role: 'homeowner' } }).then(function (r) { if (r && r.data && r.data.user) S.session.user = r.data.user; });
+  }).catch(function () {});
+  return role.then(function () {
+    if (/^\/(?!\/)/.test(o.to || '') && o.to !== location.pathname + location.search) { try { sessionStorage.setItem('bpHoHi', '1'); } catch (e) {} location.replace(o.to); return true; }
+    hiBack(); return false;
+  });
+}
+function hiBack() { setTimeout(function () { toast(first() ? 'Welcome, ' + first() : 'You\'re logged in'); }, 300); }
 var A = { mode: 'up', why: '', then: null, err: '', busy: false };
 BPM.auth = function (mode, why, then) { S.menu = false; A.mode = mode || 'up'; A.why = why || ''; A.then = then || null; A.err = ''; A.busy = false; drawAuth(); };
 function drawAuth(keep) {
   var up = A.mode === 'up';
   var body = '<div class="au-h"><img src="/assets/brand/logo-mark-128.png" alt="" width="50" height="50"><h2>' + (up ? 'Create your account' : 'Log in or sign up') + '</h2></div><div class="seg" role="tablist"><button type="button" role="tab" aria-selected="' + up + '" class="' + (up ? 'on' : '') + '" onclick="BPM.authMode(\'up\')">Sign up</button><button type="button" role="tab" aria-selected="' + !up + '" class="' + (up ? '' : 'on') + '" onclick="BPM.authMode(\'in\')">Log in</button></div>'
     + '<p>' + esc(A.why || (up ? 'Optional. You can search, check and call without one. An account keeps your saved pros on every device and lets you follow your project once you hire.' : 'Log in to your homeowner account.')) + '</p>'
+    + '<div class="au-so"><button type="button" onclick="BPM.oauth(\'google\')" aria-label="Continue with Google" title="Continue with Google"><img src="/assets/brand/google-g.png" alt="" width="22" height="22"></button><button type="button" onclick="BPM.oauth(\'apple\')" aria-label="Continue with Apple" title="Continue with Apple">' + AU_APPLE + '</button></div><div class="au-or"><span>or use your email</span></div>'
     + '<form class="fm" onsubmit="event.preventDefault();BPM.authGo(this)" novalidate>'
     + (up ? '<label>Your name<input name="name" autocomplete="name" required></label>' : '')
     + '<label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>'
-    + (up ? '<label>Phone <small>so pros can call you back about a quote</small><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>' : '')
+    + (up ? '<label>Phone <small>optional</small><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>' : '')
     + '<label>Password' + (up ? ' <small>at least 8 characters</small>' : '') + '<input name="password" type="password" autocomplete="' + (up ? 'new-password' : 'current-password') + '" minlength="8" required></label>'
     + (up ? '<input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' : '')
     + (A.err ? '<div class="err" role="alert">' + esc(A.err) + '</div>' : '')
     + '<button type="submit" class="btn mint wide"' + (A.busy ? ' disabled' : '') + '>' + (A.busy ? 'One moment…' : up ? 'Create free account' : 'Log in') + '</button>'
-    + (up ? '<p class="fine2"><span class="ms">lock</span><span>Free for homeowners. Your details only go to the pros you ask for a quote. By signing up you agree to the <a href="/terms.html" target="_blank">Terms</a> and <a href="/privacy.html" target="_blank">Privacy policy</a>.</span></p>'
+    + (up ? '<p class="fine2"><span class="ms">lock</span><span>Free for homeowners. Your details only go to the pros you contact here. By signing up you agree to the <a href="/terms.html" target="_blank">Terms</a> and <a href="/privacy.html" target="_blank">Privacy policy</a>.</span></p>'
       : '<button type="button" class="linkb" onclick="BPM.forgot()">Forgot your password?</button>')
-    + '</form><p class="fine2" style="margin-top:18px"><span class="ms">construction</span><span>Are you a contractor? <a href="/app.html">Log in to BuilderPro</a></span></p>';
+    + '</form>'
+    + '<p class="fine2" style="margin-top:18px"><span class="ms">construction</span><span>Are you a contractor? <a href="/app.html">Log in to BuilderPro</a></span></p>';
   openDlg(up ? 'Sign up' : 'Log in', body, { cls: 'au' });
   if (!keep && up) { var my = me(); keep = { name: my.name || '', email: my.email || '', phone: my.phone || '' }; }
   if (keep) { var f = document.querySelector('#dlg form'); Object.keys(keep).forEach(function (k) { if (f.elements[k]) f.elements[k].value = keep[k]; }); }
@@ -7018,12 +7066,12 @@ $('main').addEventListener('animationend', function (e) { if (e.target === this)
 /* start: the session first (so hearts and the menu are right), then the page */
 parse(); document.body.classList.toggle('rs', S.view === 'results' && !S.id); document.body.classList.toggle('hm', S.home && !S.id); drawTop();
 try { if (!sessionStorage.getItem('bpm_seen')) { sessionStorage.setItem('bpm_seen', '1'); T('visit', {}); } } catch (e) { T('visit', {}); }
-var boot = sb ? Promise.resolve(sb.auth.getSession()).then(function (r) { S.session = r && r.data && r.data.session || null; return loadSaved(); }).catch(function () {}) : Promise.resolve();
+var boot = sb ? Promise.resolve(sb.auth.getSession()).then(function (r) { S.session = r && r.data && r.data.session || null; return loadSaved(); }).catch(function () {}).then(oauthBack) : Promise.resolve();
 var wantMatch = /[?&]match=1\b/.test(location.search);
 if (wantMatch) try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]match=1\b/, '').replace(/^&/, '?') + location.hash); } catch (e) {}
 var unw = (/[?&]unwatch=([0-9a-f-]{36})\b/i.exec(location.search) || [])[1] || '';
 if (unw) try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]unwatch=[0-9a-f-]{36}/i, '').replace(/^&/, '?') + location.hash); } catch (e) {}
-boot.then(function () { route(false); if (wantMatch) BPM.match(); if (unw) BPM.unwatch(unw); });
+boot.then(function (away) { if (away) return; try { if (sessionStorage.getItem('bpHoHi')) { sessionStorage.removeItem('bpHoHi'); if (S.session) hiBack(); } } catch (e) {} drawTop(); route(false); if (wantMatch) BPM.match(); if (unw) BPM.unwatch(unw); });
 if (sb) sb.auth.onAuthStateChange(function (ev, s) { if (ev === 'SIGNED_OUT') { S.session = null; S.saved = localSaved(); drawTop(); } else if (ev === 'TOKEN_REFRESHED' && s) S.session = s; });
 })();
 </script>
