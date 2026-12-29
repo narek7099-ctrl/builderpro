@@ -24,7 +24,7 @@ create or replace function public.ca_refresh_rows(p jsonb, p_date date, p_dry bo
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare v_d int := 0; v_l int := 0; v_at timestamptz := p_date + time '12:00' at time zone 'UTC';
 begin
-  if pg_database_size(current_database()) > 490 * 1024 * 1024 then
+  if pg_database_size(current_database()) > 6000::bigint * 1024 * 1024 then   -- Pro plan since 2026-12-29 (8 GB included); was 490 MB on the free plan
     raise exception 'database nearly full: not loading';
   end if;
   create temp table if not exists _r (like public.ca_license_detail) on commit drop;
