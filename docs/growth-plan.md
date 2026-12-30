@@ -54,6 +54,8 @@ site more useful to homeowners.
 
 - 2026-12-29: profile now has one cover, a logo and five projects; contractor site leads with Find a Pro and lists every tool; homeowners can report insurer checks and loan steps from their project page (20261229g, 20261229h).
 
+- 2026-12-30: scan a truck, sign or card (camera in every search box; /scan/, /scan/yard-sign/, /scan/business-card/).
+
 ## Next steps, in order
 
 ### 1. Get Google to read the site (this week, needs you, free)
