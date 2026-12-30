@@ -2587,6 +2587,36 @@ html body:not(#x) .hx .lc-f:focus-within{border-color:#0B8E69}
 html body:not(#x) .hx .lc-f .btn{height:44px;padding:0 20px 0 15px;gap:7px;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
 .hx .lc-f .btn .ms{font-size:21px}
 .hxp .hsec h2{font-size:22px;letter-spacing:-.025em}
+.sq-cam{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--mut);transition:background .15s,color .15s}
+.sq-cam:hover{background:var(--mint-s);color:var(--ink)}
+.sq-cam:focus-visible{outline:2px solid var(--mint-d);outline-offset:2px}
+.sq-cam .ms{font-size:22px}
+.sq .sq-cam{margin-right:2px}
+.ckc-f .sq-cam{width:44px;height:44px}
+.scn{text-align:center;padding:6px 0 2px}
+.scn-i{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--mint-s);color:var(--mint-d);margin-bottom:14px}
+.scn-i .ms{font-size:32px}
+.scn h2{margin:0 0 8px;font-size:21px;letter-spacing:-.02em}
+.scn>p{margin:0 auto 18px;max-width:38ch;color:var(--mut);font-size:15px}
+.scn .btn{position:relative;margin-top:10px;height:50px}
+.scn label.btn:focus-within{outline:2px solid var(--mint-d);outline-offset:2px}
+.scn label.btn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.scn .scn-n{margin:16px auto 0;font-size:13px;color:var(--mut2)}
+.scn-w{display:grid;justify-items:center;gap:10px;padding:34px 0 28px;text-align:center}
+.scn-w .spin{width:30px;height:30px;border-width:3px}
+.scn-w b{font-size:17px}
+.scn-w p{margin:0;color:var(--mut);font-size:14.5px}
+.scn-r{display:grid;gap:12px}
+.scn-r h2{margin:0;font-size:20px;letter-spacing:-.02em}
+.scn-read{margin:0;padding:12px 14px;border-radius:12px;background:#F1F3F6;font-size:14px;color:var(--ink2)}
+.scn-read b{color:var(--ink)}
+.scn-r .lc-r{padding:12px 14px}
+.scn-r .lc-go{display:none}
+.scn-r .scn-h{margin:0;font-size:13.5px;color:var(--mut)}
+.scn-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.scn-a .btn{flex:1 1 150px}
+.sc-l{display:inline-flex;align-items:center;gap:6px;margin-top:14px;min-height:44px}
+.sc-l .ms{font-size:19px}
 html body:not(#x) .hxp .shw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;overflow:visible;background:none;border:0;border-radius:0;box-shadow:none}
 html body:not(#x) .hxp .shw>div{padding:20px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(21,24,28,.09),0 5px 14px -7px rgba(21,24,28,.2)}
 .ti.hxi{display:block;width:46px;height:46px}
@@ -2720,7 +2750,7 @@ html body .dlg.wkdlg{max-width:680px}.wkd-p{display:flex;gap:8px;overflow-x:auto
   <div class="wrap">
     <div class="ft-g">
       <div><span class="ft-brand"><img src="/assets/brand/logo-mark-64.png" alt="" width="24" height="24">BuilderPro</span><p>Find a licensed contractor in California, and check any contractor before you sign. Free for homeowners, and no account needed.</p></div>
-      <nav aria-label="Homeowners"><b>Homeowners</b><a href="/">Search pros</a><a href="/check.html">Check a contractor</a><a href="/?view=compare">Compare contractors</a><a href="/?view=saved">Saved pros</a><a href="/ca/">Pros by city</a><a href="/ca/contractors/">Contractors with permits</a><a href="/licenses/">License types</a><a href="/guides/home-project-costs-california/">What jobs cost</a><a href="/guides/">Hiring guides</a><a href="/es/" hreflang="es" lang="es">En español</a><a href="/?view=projects">My projects</a></nav>
+      <nav aria-label="Homeowners"><b>Homeowners</b><a href="/">Search pros</a><a href="/check.html">Check a contractor</a><a href="/scan/">Scan a truck or sign</a><a href="/?view=compare">Compare contractors</a><a href="/?view=saved">Saved pros</a><a href="/ca/">Pros by city</a><a href="/ca/contractors/">Contractors with permits</a><a href="/licenses/">License types</a><a href="/guides/home-project-costs-california/">What jobs cost</a><a href="/guides/">Hiring guides</a><a href="/es/" hreflang="es" lang="es">En español</a><a href="/?view=projects">My projects</a></nav>
       <nav aria-label="Contractors"><b>Contractors</b><a href="/contractors.html" data-t="pro_cta">For contractors</a><a href="/contractors-how-it-works.html" data-t="pro_cta">How it works</a><a href="/contractors-pricing.html" data-t="pro_cta">Pricing</a><a href="/contractors-by-trade.html" data-t="pro_cta">By trade</a><a href="/app.html">Contractor log in</a></nav>
       <nav aria-label="Company"><b>BuilderPro</b><a href="mailto:support@builderpro-os.com">Contact us</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="tel:+18184531111">818-453-1111</a></nav>
     </div>
@@ -3153,10 +3183,12 @@ var lastNarrow = narrow(), lastPhone = phone();
 window.addEventListener('resize', function () { var n = phone(); if (n === lastPhone) return; lastPhone = n; drawTop(); if (S.view === 'results' && !S.id) drawResults(); });
 window.addEventListener('resize', function () { var n = narrow(); if (n !== lastNarrow) { lastNarrow = n; drawTop(); if (S.home && !S.id && S.view === 'results') drawResults(); if (!n && S.mapOn) BPM.mapToggle(false); } });
 
+function camBtn() { return '<button type="button" class="sq-cam" onclick="BPM.scan()" aria-label="Scan a truck, sign or card with your camera" title="Scan a truck, sign or card" aria-haspopup="dialog"><span class="ms" aria-hidden="true">photo_camera</span></button>'; }
 function searchBox(id, kind) {
   return '<form class="sq ' + kind + '" id="' + id + '" role="search" onsubmit="event.preventDefault();BPM.submit(this)" autocomplete="off">'
     + '<span class="ms" aria-hidden="true">search</span>'
     + '<input class="qi" id="' + id + 'q" name="q" value="' + esc(S.q) + '" placeholder="Trade, job or business name" aria-label="What do you need?" onclick="BPM.sug(this)" oninput="BPM.sug(this)" onkeydown="BPM.sugKey(event,this)" aria-autocomplete="list" aria-controls="' + id + 's"' + (kind === 'big' ? ' autofocus' : '') + '>'
+    + camBtn()
     + '<label class="sq-loc"><span class="ms" aria-hidden="true">location_on</span><span class="sr">ZIP code or city</span><input id="' + id + 'l" name="near" value="' + esc(S.near || ls.get('bpm_near')) + '" placeholder="ZIP or city" autocomplete="postal-code"></label>'
     + '<button type="submit" class="sq-go" aria-label="Search"><span class="ms">' + (kind === 'hd' ? 'search' : 'arrow_forward') + '</span></button>'
     + '<div class="sug" id="' + id + 's" role="listbox" hidden></div></form>';
@@ -3310,7 +3342,8 @@ function checkHead() {
   return '<section class="hx" id="check" aria-labelledby="heroH"><div class="hx-t">'
     + '<h1 id="heroH">Check a contractor before you sign</h1>'
     + '<p class="lede">Type the name or license number from their quote, truck or card. See their license, insurance, bond and permits, with a score out of 100.</p>'
-    + '<form class="lc-f" onsubmit="return BPM.lic(this)" role="search"><label class="sr" for="lcq">Business name or license number</label><input id="lcq" name="q" autocomplete="off" enterkeyhint="search" maxlength="80" placeholder="Business name or license #" value="' + esc(LC.q) + '"><button class="btn mint" type="submit" aria-label="Check"><span class="ms">search</span><span>Check</span></button></form>'
+    + '<form class="lc-f" onsubmit="return BPM.lic(this)" role="search"><label class="sr" for="lcq">Business name or license number</label><input id="lcq" name="q" autocomplete="off" enterkeyhint="search" maxlength="80" placeholder="Business name or license #" value="' + esc(LC.q) + '">' + camBtn() + '<button class="btn mint" type="submit" aria-label="Check"><span class="ms">search</span><span>Check</span></button></form>'
+    + '<button type="button" class="linkb sc-l" onclick="BPM.scan()" aria-haspopup="dialog"><span class="ms" aria-hidden="true">photo_camera</span>Or scan their truck, sign or card</button>'
     + '<ul class="hero-pts"><li><span class="ms">check</span>' + HOME_N.lic + ' California licenses</li><li><span class="ms">check</span>' + HOME_N.permits + ' permit records</li><li><span class="ms">check</span>Free, no account</li></ul>'
     + '</div>' + HX_ART + '</section>'
     + '<div id="lcOut" class="lc-out" aria-live="polite">' + lcOut() + '</div>';
@@ -3343,7 +3376,7 @@ function tradeRow() {
 }
 function checkCard() {
   return '<section class="ckc" aria-labelledby="ckcH"><div class="ckc-t">' + hxIcon('lic') + '<div><h2 id="ckcH">Check a contractor</h2><p>Got a quote? See their license, insurance and score before you sign.</p></div></div>'
-    + '<form class="ckc-f" onsubmit="return BPM.ckHome(this)" role="search"><label class="sr" for="ckcq">Business name or license number</label><input id="ckcq" name="q" autocomplete="off" enterkeyhint="search" maxlength="80" placeholder="Name or license #"><button type="submit">Check</button></form></section>';
+    + '<form class="ckc-f" onsubmit="return BPM.ckHome(this)" role="search"><label class="sr" for="ckcq">Business name or license number</label><input id="ckcq" name="q" autocomplete="off" enterkeyhint="search" maxlength="80" placeholder="Name or license #">' + camBtn() + '<button type="submit">Check</button></form></section>';
 }
 function checkPromo() {
   if (phone()) return '';
@@ -3398,7 +3431,82 @@ function drawCheck() {
   drawTray();
   var q0 = LC.q || LC.asked ? '' : (new URLSearchParams(location.search).get('q') || '').trim().slice(0, 80), f0 = document.querySelector('.hx .lc-f');
   if (q0 && f0) { LC.asked = true; f0.elements.q.value = q0; BPM.lic(f0); }
+  if (!SCN.asked && new URLSearchParams(location.search).get('scan') === '1') { SCN.asked = true; setTimeout(BPM.scan, CALM ? 0 : 250); }
 }
+var SCN = { busy: false, out: null, asked: false, n: 0 };
+function scanBody() {
+  if (SCN.busy) return '<div class="scn-w" role="status"><span class="spin" aria-hidden="true"></span><b>Reading the photo…</b><p>Looking for the business name and license number.</p></div>';
+  var o = SCN.out, again = '<label class="btn ghost"><span class="ms" aria-hidden="true">photo_camera</span>Scan another<input type="file" accept="image/*"' + (TOUCH ? ' capture="environment"' : '') + ' onchange="BPM.scanFile(this)" aria-label="Scan another photo"></label>';
+  if (o && o.err) return '<div class="scn-r"><h2>' + esc(o.err) + '</h2><p class="scn-h">' + esc(o.more || '') + '</p><div class="scn scn-a">' + again + '<button type="button" class="btn mint" onclick="BPM.scanType(\'\')">Type the name</button></div></div>';
+  if (o) {
+    var f = o.found, read = [f.name ? '<b>' + esc(f.name) + '</b>' : '', f.license ? 'License #' + esc(f.license) : '', f.city ? esc(title(f.city)) : ''].filter(Boolean).join(' · ');
+    var h = '<div class="scn-r"><h2>' + (!o.rows.length ? 'No California license found' : o.by === 'lic' ? 'License #' + esc(f.license) + ' belongs to' : o.rows.length === 1 ? 'We found a match' : 'Closest matches') + '</h2>'
+      + '<p class="scn-read">Read from your photo: ' + read + '</p>';
+    if (!o.rows.length) h += '<p class="scn-h">They may be licensed under a different business name, or the lettering was hard to read. Ask them for their license number. In California, a job over $1,000 in labor and materials needs a licensed contractor.</p>';
+    else {
+      if (o.by !== 'lic') h += '<p class="scn-h">Check that the city matches what you saw before you rely on a report.</p>';
+      h += o.rows.map(function (r) {
+        var p = lcPro(r);
+        return '<button type="button" class="lc-r" onclick="BPM.scanOpen(\'' + qid(p.id) + '\')"><span class="lc-r-t"><b>' + esc(p.name) + '</b><span>' + [r.dba ? 'dba ' + esc(title(r.dba)) : '', esc(title(r.city || '')), 'License #' + esc(r.lic)].filter(Boolean).join(' · ') + '</span></span>'
+          + (p.rvOff ? '<span class="lic-ok off"><span class="ms">error</span>Revoked</span>' : p.off ? '<span class="lic-ok off"><span class="ms">error</span>Suspended</span>' : '<span class="lic-ok"><span class="ms">verified</span>Active</span>') + '<span class="ms" aria-hidden="true">arrow_forward</span><span class="sr">See report</span></button>';
+      }).join('');
+    }
+    return h + '<div class="scn scn-a">' + again + '<button type="button" class="btn ' + (o.rows.length ? 'ghost' : 'mint') + '" onclick="BPM.scanType(\'' + esc(String(f.name || '').replace(/[\\\'"]/g, '')) + '\')">' + (o.rows.length ? 'Not them? Type the name' : 'Search by name') + '</button></div></div>';
+  }
+  var pick = function (cls, ic, lab, cap) { return '<label class="btn ' + cls + ' wide"><span class="ms" aria-hidden="true">' + ic + '</span>' + lab + '<input type="file" accept="image/*"' + (cap ? ' capture="environment"' : '') + ' onchange="BPM.scanFile(this)" aria-label="' + lab + '"></label>'; };
+  return '<div class="scn"><span class="scn-i"><span class="ms" aria-hidden="true">photo_camera</span></span><h2>Scan a truck, sign or card</h2>'
+    + '<p>Take a photo of a contractor\'s truck, yard sign or business card. We read the name and license number and pull up their report.</p>'
+    + (TOUCH ? pick('mint', 'photo_camera', 'Take a photo', true) + pick('ghost', 'image', 'Choose a photo', false) : pick('mint', 'image', 'Choose a photo', false))
+    + '<p class="scn-n">The photo goes to our AI reader to copy the lettering. We don\'t keep it.</p></div>';
+}
+var TOUCH = (function () { try { return matchMedia('(pointer:coarse)').matches; } catch (e) { return false; } })();
+function scanDraw() { var d = document.querySelector('#dlg .dlg-b') || null; if (d && $('scnB')) $('scnB').innerHTML = scanBody(); else openDlg('Scan', '<div id="scnB" aria-live="polite">' + scanBody() + '</div>', { focus: 'label.btn input,button:not(.dlg-x)' }); }
+BPM.scan = function () { SCN.busy = false; SCN.out = null; T('filter', { q: 'scan:open' }); openDlg('Scan', '<div id="scnB" aria-live="polite">' + scanBody() + '</div>', { focus: 'label.btn input' }); };
+function scanShrink(file) {
+  var draw = function (img, w, h) { var k = Math.min(1, 1568 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k)); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .82).split(',')[1] || ''; };
+  var viaImg = function () { return new Promise(function (ok, no) { var u = URL.createObjectURL(file), i = new Image(); i.onload = function () { try { ok(draw(i, i.naturalWidth, i.naturalHeight)); } catch (e) { no(e); } URL.revokeObjectURL(u); }; i.onerror = function () { URL.revokeObjectURL(u); no(new Error('open')); }; i.src = u; }); };
+  if (window.createImageBitmap) return createImageBitmap(file, { imageOrientation: 'from-image' }).then(function (b) { return draw(b, b.width, b.height); }).catch(viaImg);
+  return viaImg();
+}
+BPM.scanFile = function (inp) {
+  var file = inp && inp.files && inp.files[0]; if (!file || SCN.busy) return;
+  var n = ++SCN.n, fail = function (err, more, tag) { if (n !== SCN.n) return; SCN.busy = false; SCN.out = { err: err, more: more }; T('filter', { q: 'scan:' + tag }); if ($('scnB')) $('scnB').innerHTML = scanBody(); };
+  SCN.busy = true; SCN.out = null; if ($('scnB')) $('scnB').innerHTML = scanBody(); else scanDraw();
+  if (!/^image\//.test(file.type || 'image/')) return fail('That isn\'t a photo', 'Choose a picture of the truck, sign or card.', 'bad-file');
+  scanShrink(file).then(function (data) {
+    if (!data) throw new Error('open');
+    return fetch(FN + 'sign-read', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: BP_ANON, Authorization: 'Bearer ' + BP_ANON }, body: JSON.stringify({ mime: 'image/jpeg', data: data }), signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(45000) : undefined })
+      .then(function (r) { return r.json(); }, function () { return { ok: false, net: true }; });
+  }, function () { return { ok: false, open: true }; }).then(function (d) {
+    if (n !== SCN.n) return;
+    if (!d || !d.ok) {
+      if (d && d.open) return fail('We couldn\'t open that photo', 'Try another one, or a screenshot of it.', 'bad-file');
+      if (d && d.busy) return fail('The scanner is resting', 'It has read a lot of photos today. Type the name or license number instead.', 'busy');
+      return fail('We couldn\'t read that photo', 'Check your connection and try again, or type the name or license number.', 'error');
+    }
+    var f = d.found || {}; f.name = String(f.name || ''); f.license = /^\d{5,8}$/.test(f.license || '') ? f.license : '';
+    if (!f.name && !f.license) return fail('No business name found', 'Get closer so the lettering fills the photo, and avoid glare. Or type the name.', 'unread');
+    var check = function (q) { return q && q.replace(/[^a-z0-9]/gi, '').length >= 3 ? rpc('market_license_check', { q: q }).then(function (r) { return Array.isArray(r) ? r : []; }) : Promise.resolve([]); };
+    var cityFirst = function (rows) { var c = String(f.city || '').toLowerCase(); return c ? rows.slice().sort(function (a, b) { return (String(b.city || '').toLowerCase() === c) - (String(a.city || '').toLowerCase() === c); }) : rows; };
+    var names = [f.name].concat(Array.isArray(f.names) ? f.names : []).filter(Boolean).slice(0, 3);
+    var byName = function (i) { return i >= names.length ? Promise.resolve([]) : check(names[i]).then(function (r) { return r.length ? r : byName(i + 1); }); };
+    return check(f.license).then(function (rows) {
+      if (rows.length) return { by: 'lic', rows: rows.slice(0, 3) };
+      return byName(0).then(function (r) { return { by: 'name', rows: cityFirst(r).slice(0, 5) }; });
+    }).then(function (o) {
+      if (n !== SCN.n) return;
+      SCN.busy = false; SCN.out = { found: f, by: o.by, rows: o.rows };
+      T('filter', { q: 'scan:' + (o.rows.length ? 'found-' + o.by : 'none') });
+      if ($('scnB')) { $('scnB').innerHTML = scanBody(); var b = $('scnB').querySelector('.lc-r,button.btn'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }
+    });
+  }).catch(function () { fail('We couldn\'t read that photo', 'Try again, or type the name or license number.', 'error'); });
+};
+BPM.scanOpen = function (id) { closeDlg(true); BPM.open(id, 1); };
+BPM.scanType = function (name) {
+  closeDlg(true); LC.q = String(name || '').slice(0, 80); LC.rows = null;
+  if (S.view !== 'check' || S.id) go({ check: true });
+  setTimeout(function () { var i = $('lcq'); if (!i) return; i.value = LC.q; try { i.focus({ preventScroll: true }); } catch (e) {} if (LC.q.length >= 3) BPM.lic(i.form); }, 80);
+};
 BPM.ckHome = function (f) {
   var q = String(f.elements.q.value || '').trim(); if (q.length < 3) { f.elements.q.focus(); return false; }
   LC.q = q; BPM.goCheck(); setTimeout(function () { var g = document.querySelector('.hx .lc-f'); if (g) BPM.lic(g); }, 0); return false;

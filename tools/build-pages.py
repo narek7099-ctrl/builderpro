@@ -124,7 +124,7 @@ def page(path, title, desc, body, kind='visit', q='', near='', graph=None, nav='
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
             '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">',
             '<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block" rel="stylesheet">',
-            '<link rel="stylesheet" href="/assets/market/pages.css?v=%s">' % VER] + (['<link rel="stylesheet" href="/assets/market/pro.css">'] if path.startswith(('ca/', 'guides/', 'licenses/', 'es/')) else [])
+            '<link rel="stylesheet" href="/assets/market/pages.css?v=%s">' % VER] + (['<link rel="stylesheet" href="/assets/market/pro.css">'] if path.startswith(('ca/', 'guides/', 'licenses/', 'es/', 'scan/')) else [])
     if depth:  # pages at the root get the share image from tools/seo.py, like every other page there
         head.append('<meta property="og:site_name" content="BuilderPro"><meta property="og:image" content="%s/%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="%s/%s">' % (SITE, og(path), SITE, og(path)))
     if graph: head.append(ld({'@context': 'https://schema.org', '@graph': graph}))
@@ -760,6 +760,77 @@ def guides():
     return made
 
 
+SCANS = [
+    ('', 'Scan a contractor\'s truck to check their license',
+     'Point your phone at a contractor\'s truck and see their California license, insurance, bond and permit history. Free, no account, no typing.',
+     'See a contractor\'s truck on your street? Take one photo. We read the business name and license number off it and open their report.',
+     'truck',
+     [('Stand where the lettering is flat to you', 'The side door or the tailgate usually has the name, the phone number and the license number together. Shoot it straight on, not at an angle.'),
+      ('Fill the photo with the lettering', 'Two or three steps back is enough. If the license number is small, take a second photo of just that line.'),
+      ('Watch the glare', 'Glossy paint and wraps reflect the sun. Move a step to the side until the lettering is easy to read on your screen.')],
+     [('Do I need the license number in the photo?', 'No, but it helps. A license number has exactly one answer in the state\'s list. With only a name, we show the closest matches and you pick the one in the right city.'),
+      ('The truck has no license number on it. What now?', 'Scan it anyway: the business name is often enough. If nothing comes up, ask the contractor for their license number and type it into the check. A contractor who won\'t give you one is worth a second thought.'),
+      ('Is it okay to photograph a contractor\'s truck?', 'The lettering on a work truck is advertising: it is there to be read. We read only the business name, license number, phone and city. We don\'t read license plates and we don\'t keep the photo.'),
+      ('Does it work outside California?', 'Not yet. The report comes from California\'s contractor license list and California permit records.')]),
+    ('yard-sign', 'Scan a contractor\'s yard sign',
+     'Saw a contractor\'s sign on a neighbor\'s lawn? Take a photo and see that contractor\'s California license, insurance, bond and permits before you call.',
+     'A yard sign says a contractor is working nearby. A photo of it tells you whether they\'re licensed, insured and pulling permits.',
+     'yard sign',
+     [('Get the whole sign in', 'Yard signs are small, so get close: the sign should fill most of the photo.'),
+      ('Look for the small print', 'The license number is often along the bottom edge. If it\'s there, make sure it isn\'t cut off or hidden by grass.'),
+      ('Banners and fence signs work too', 'A banner on a job-site fence or scaffolding reads the same way. Take the photo from the sidewalk; there\'s no need to go onto the property.')],
+     [('The sign only has a name and a phone number. Is that enough?', 'Usually. We look the name up in the state\'s license list and show the closest matches. Pick the one whose city fits, and check the license number with the contractor when you call.'),
+      ('Why check a contractor a neighbor already hired?', 'A neighbor hiring them tells you they showed up. The report tells you what you can\'t see from the street: whether the license is active, whether workers\' comp and the bond are on file, and whether they pull permits.'),
+      ('Can I compare two signs on my street?', 'Yes. Open each contractor\'s report, then use Compare to see them side by side.'),
+      ('Do you keep my photo?', 'No. The photo is sent to our AI reader to copy the lettering and is not kept.')]),
+    ('business-card', 'Scan a contractor\'s business card, flyer or quote',
+     'Got a card, door hanger, flyer or written quote from a contractor? Take a photo and see their California license, insurance, bond and permits in one free report.',
+     'Someone knocked, left a flyer or handed you a quote. Before you call back, take a photo of it and see who they are in the state\'s records.',
+     'card',
+     [('Lay it flat in good light', 'Put the card or page on a table near a window. Hold the phone straight above it so the whole thing is in the photo.'),
+      ('Quotes: photograph the top of the first page', 'The letterhead has the business name and license number. You don\'t need to photograph the prices or your own address.'),
+      ('Check the number against the name', 'When we find the license number, we show the business the state has it under. If that isn\'t the business on the card, ask why before you go further.')],
+     [('The number on the card belongs to a different business. What does that mean?', 'Sometimes a business trades under another name, and the state lists both. Sometimes someone is using a license that isn\'t theirs. Ask the contractor, and check the name on the state board\'s own site, which the report links to.'),
+      ('There\'s no license number on the flyer.', 'Scan it anyway, or type the business name into the check. If no license comes up, ask for the number. In California, a job over $1,000 in labor and materials needs a licensed contractor.'),
+      ('Do you read my address or the prices on a quote?', 'No. We copy only the contractor\'s business name, license number, phone and city, and the photo is not kept. You can also photograph just the letterhead.'),
+      ('Is this a background check?', 'It is a check of public business records: the license, insurance and bond filings, permits and state board actions. It is not a criminal or credit check.')]),
+]
+
+
+def scan_pages():
+    """scan/: the "scan a truck, sign or card" pages. Each opens the scanner (check.html?scan=1, site/market.html BPM.scan)."""
+    made = []
+    go = '<a class="btn mint" href="/check.html?scan=1" ><span class="ms">photo_camera</span>Open the scanner</a>'
+    for slug, h1, desc, lead, thing, tips, qa in SCANS:
+        path = 'scan/%sindex.html' % (slug + '/' if slug else '')
+        url = '/scan/%s' % (slug + '/' if slug else '')
+        steps = [('photo_camera', 'Take a photo', 'Open the scanner and photograph the %s. On a computer, choose a photo you already took.' % thing),
+                 ('document_scanner', 'We read the lettering', 'An AI reader copies the business name, license number, phone and city from your photo. It reads nothing about people or license plates, and the photo is not kept.'),
+                 ('verified_user', 'See their report', 'We look them up in California\'s license list and open the report: license, workers\' comp, bond, permits and a score out of 100.')]
+        body = ('<section class="hero ph"><div class="wrap"><div class="crumbs"><a href="/">BuilderPro</a> › <a href="/check.html">Check a contractor</a>%s</div><h1>%s</h1><p class="lead">%s</p>'
+                '<p style="margin-top:22px">%s</p><div class="okrow"><span><span class="ms">check</span>Free</span><span><span class="ms">check</span>No account needed</span><span><span class="ms">check</span>The photo is not kept</span></div></div></section>'
+                % (' › <a href="/scan/">Scan</a>' if slug else '', E(h1), E(lead), go))
+        body += '<section class="sec s0"><div class="wrap"><h2>How it works</h2><div class="grid3">%s</div></div></section>' % ''.join(
+            '<div class="card"><span class="ic"><span class="ms">%s</span></span><h3>%d. %s</h3><p>%s</p></div>' % (ic, i + 1, E(t), E(p)) for i, (ic, t, p) in enumerate(steps))
+        body += '<section class="sec"><div class="wrap narrow prose gd"><h2>Getting a photo we can read</h2><ul>%s</ul>' % ''.join('<li><b>%s.</b> %s</li>' % (E(t), E(p)) for t, p in tips)
+        body += ('<h2>What the report shows</h2><ul><li><b>License.</b> Whether it is active, suspended or revoked, how long they have held it, and which kinds of work it covers.</li>'
+                 '<li><b>Insurance and bond.</b> Whether workers\' comp and the contractor bond are on file with the state.</li>'
+                 '<li><b>Permits.</b> Building permits that public records list under their license, where we have them.</li>'
+                 '<li><b>State board action.</b> Suspensions and other flags the state has put on the license.</li></ul>'
+                 '<h2>What it can\'t do</h2><ul><li>It reads lettering. A logo with no words, or a name too far away to read, won\'t work: type the name instead.</li>'
+                 '<li>A business name alone can match more than one company. Check the city, and confirm the license number with the contractor.</li>'
+                 '<li>The report is public business records. It is not a criminal or credit check, and it can\'t tell you how good their work is.</li></ul>'
+                 '<p class="note">License facts come from the California Contractors State License Board\'s public list. For today\'s status, the report links to the state board\'s own page.</p></div></section>')
+        body += ('<section class="sec"><div class="wrap"><div class="band"><div><h2>Rather type it?</h2><p>Enter the business name or license number and get the same report.</p></div><div>%s</div></div></div></section>' % CHECKFORM
+                 + '<section class="sec"><div class="wrap narrow"><h2>Questions</h2>%s</div></section>' % faq_html(qa)
+                 + '<section class="sec"><div class="wrap"><h2>More ways to scan</h2><div class="prs">%s<a class="pr" href="/guides/check-a-contractor-license-california/"><b>How to check a contractor\'s license in California</b></a></div></div></section>'
+                 % ''.join('<a class="pr" href="/scan/%s"><b>%s</b></a>' % (g[0] + '/' if g[0] else '', E(g[1])) for g in SCANS if g[0] != slug))
+        cr = [('BuilderPro', '/'), ('Check a contractor', '/check.html')] + ([('Scan', '/scan/')] if slug else []) + [(h1, url)]
+        made.append(page(path, h1 + ' · BuilderPro', desc, body, kind='more', graph=[crumb(cr),
+            {'@type': 'HowTo', 'name': h1, 'description': desc, 'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': t, 'text': p} for i, (ic, t, p) in enumerate(steps)]}, faq_ld(qa)]))
+    return made
+
+
 def numbers():
     """guides/california-contractor-numbers/: counts from the state license record that others can quote (data/ca-numbers.json)"""
     d = json.load(io.open(os.path.join(ROOT, 'data', 'ca-numbers.json'), encoding='utf-8'))
@@ -827,7 +898,7 @@ if __name__ == '__main__':
     how(); pricing(); badge()   # contractors.html is the whole contractor homepage now (tools/build-home.py)
     data = json.load(io.open(os.path.join(ROOT, 'data', 'ca-city-pages.json'), encoding='utf-8'))
     trades_hub()
-    made = cities_pages(data) + guides() + [numbers(), costs()] + license_pages.build(globals()) + es_pages.build(globals())
+    made = cities_pages(data) + guides() + scan_pages() + [numbers(), costs()] + license_pages.build(globals()) + es_pages.build(globals())
     not_found()
     sitemap_extra(made)
     print('pages: 3 contractor pages, %d California pages' % len(made))
