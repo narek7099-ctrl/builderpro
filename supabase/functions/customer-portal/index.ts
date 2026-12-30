@@ -183,10 +183,16 @@ function planOf(j: Row, C: number, fin: Row) {
     });
     st.push({ id: "final", name: "Final balance", amount: Math.max(0, r2(C - used)), trig: !!pay.finalReady || finished });
   }
+  // the customer's own lender pays the contractor directly: only the part the customer pays themselves is a step
+  const own = method === "financing" && !!pay.fin?.own;
+  const ownPaid = own ? r2(arr(pay.fin?.draws).reduce((t, d) => t + num(d?.amount), 0)) : 0;
+  const ownPart = own ? Math.min(C, r2(num(pay.fin?.part))) : 0;
+  if (ownPart > 0) st.push({ id: "own", name: "Your part", amount: ownPart, trig: !!pay.fin?.partReady || finished });
   const ded = r2(num(pay.ins?.deductible));
   if (method === "insurance" && ded > 0) st.push({ id: "ded", name: "Your deductible", amount: ded, trig: agreed });
   let rem = r2(num(j.collected));
   if (method === "insurance") rem = Math.max(0, r2(rem - insRecv));
+  if (own) rem = Math.max(0, r2(rem - ownPaid));
   const sent = (pay.sent && typeof pay.sent === "object") ? pay.sent as Row : {};
   const steps = st.filter((s) => s.amount > 0.004).map((s) => {
     const paid = Math.min(s.amount, rem); rem = r2(rem - paid);
@@ -198,7 +204,8 @@ function planOf(j: Row, C: number, fin: Row) {
   if (method === "financing") {
     const f = pay.fin ?? {};
     const link = isLink(f.link) ? String(f.link) : offer?.link ?? "";
-    out.financing = { lender: clean(f.lender, 60) || offer?.lender || "", link, status: ["offered", "applied", "approved", "funded"].includes(String(f.status)) ? String(f.status) : "offered", approved: r2(num(f.approved)) };
+    if (own) out.financing = { own: true, lender: clean(f.lender, 60), link: "", status: f.status === "funded" ? "funded" : "approved", approved: 0, paid: ownPaid };
+    else out.financing = { lender: clean(f.lender, 60) || offer?.lender || "", link, status: ["offered", "applied", "approved", "funded"].includes(String(f.status)) ? String(f.status) : "offered", approved: r2(num(f.approved)) };
   }
   if (method === "insurance") {
     const homeowner = Math.max(0, r2(num(j.collected) - insRecv));
@@ -398,7 +405,7 @@ Deno.serve(async (req) => {
         };
         body = `Insurance check: ${usd(amt)} arrived. ${HOW[String(b.how)] ?? HOW.hand}`;
       } else {
-        if (method !== "financing") return json({ ok: false, error: "This project isn't set up with financing." });
+        if (method !== "financing" || pay.fin?.own) return json({ ok: false, error: "This project isn't set up with financing." });
         const lender = clean(pay.fin?.lender, 60) || "the lender";
         if (b.status === "applied") body = `Financing update: I applied with ${lender}.`;
         else if (b.status === "approved") {

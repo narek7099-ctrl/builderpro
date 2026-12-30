@@ -790,3 +790,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-29 simpler financing and insurance screens: one next step, four-step path (20261230a): restore to eae94d5
 - 2026-12-29 Google and Apple sign-in inside the phone apps (20261230b): restore to 794bf71
 - 2026-12-30 scan a truck, sign or card: camera in the search boxes, photo reader, three scan pages (20261230c): restore to 0e570f0
+- 2026-12-30 financed jobs: the customer's own lender, with payments recorded as they arrive (20261230d): restore to 32b0f70

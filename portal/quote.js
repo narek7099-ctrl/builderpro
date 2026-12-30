@@ -1068,6 +1068,7 @@
       else if (st.kind === 'progress') { s.type = 'progress'; s.fixed = st.left; s.label = st.name; s.note = (st.pct ? st.pct + '% of ' + m2(s.base) : ''); }
       else if (st.kind === 'final') { s.type = 'final'; s.fixed = st.left; s.label = 'Final balance'; s.note = paidBefore > 0 ? 'Total ' + m2(s.base) + ' less ' + m2(paidBefore) + ' paid' : ''; }
       else if (st.kind === 'deductible') { s.type = 'progress'; s.fixed = st.left; s.label = 'Insurance deductible'; s.note = j.pay.ins && j.pay.ins.claim ? 'Claim ' + j.pay.ins.claim + (j.pay.ins.carrier ? ', ' + j.pay.ins.carrier : '') : ''; }
+      else if (st.kind === 'ownpart') { s.type = 'progress'; s.fixed = st.left; s.label = 'Your part of the job'; s.note = 'The rest is paid by ' + ((j.pay.fin || {}).lender || 'your lender'); }
       else if (st.kind === 'inscheck') { s.type = 'progress'; s.fixed = st.left; s.label = 'Insurance payment'; s.note = (st.name || '') + (j.pay.ins && j.pay.ins.claim ? ' · claim ' + j.pay.ins.claim : ''); }
       s.fixType = s.type;
     } else s.stepId = null;
@@ -1368,9 +1369,12 @@
       var ttl = j.title === 'New estimate' ? 'Estimate' : j.title, tag = '', sub = '', amt = 0;
       if (j.pay.method === 'financing') {
         var f = j.pay.fin || {}, stx = { offered: 'Offered', applied: 'Applied', approved: 'Approved', funded: 'Funded' }[f.status || 'offered'];
+        var og = f.own ? r2((f.draws || []).reduce(function (t, d) { return t + (+d.amount || 0); }, 0)) : 0;
+        if (f.own) stx = f.status === 'funded' ? 'Paid' : 'Own lender';
         tag = '<span class="pjk-tag ' + (f.status === 'funded' ? 'ok' : f.status === 'approved' ? 'on' : '') + '">' + stx + '</span>';
         amt = f.funded ? r2((+f.funded || 0) + (+f.fee || 0)) : (+f.approved || P.contract(j));
-        sub = (f.lender || 'Lender') + (f.status === 'approved' && (j.status === 'done') ? ' · ask them to pay you' : f.status === 'funded' ? ' · paid to you' : f.status === 'approved' ? ' · approved' : ' · waiting on the customer');
+        if (f.own) { amt = f.status === 'funded' ? og : Math.max(0, r2(P.contract(j) - Math.min(P.contract(j), +f.part || 0) - og)); sub = (f.lender || 'Customer’s lender') + (f.status === 'funded' ? ' · paid to you' : og > 0 ? ' · ' + m2(og) + ' received' : j.status === 'done' ? ' · waiting on their payment' : ' · pays you directly'); }
+        else sub = (f.lender || 'Lender') + (f.status === 'approved' && (j.status === 'done') ? ' · ask them to pay you' : f.status === 'funded' ? ' · paid to you' : f.status === 'approved' ? ' · approved' : ' · waiting on the customer');
       } else {
         var t = P.insTotals(j), ins = j.pay.ins || {};
         tag = '<span class="pjk-tag ' + (t.owed > 0.009 ? 'on">Claim open' : 'ok">Paid') + '</span>';

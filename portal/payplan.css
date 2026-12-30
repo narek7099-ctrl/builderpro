@@ -31,6 +31,7 @@
 #bpx .pp-seg{display:inline-flex;border:1px solid #CDD5E0;border-radius:9px;overflow:hidden;flex-wrap:wrap}
 #bpx#bpx .pp-seg button{border:0;background:#fff;padding:9px 14px;font:inherit;font-size:13px;cursor:pointer;color:#41474E;width:auto;margin:0;border-radius:0;min-height:0}
 #bpx#bpx .pp-seg button+button{border-left:1px solid #CDD5E0}
+#bpx .pp-cfg>.pp-seg+.pp-grid2{margin-top:14px}
 #bpx#bpx .pp-seg button.on{background:#17191c;color:#fff}
 #bpx .pp-sum{margin-top:14px;background:#F8FAFB;border:1px solid #EDF0F5;border-radius:10px;padding:6px 12px}
 #bpx .pp-sum .qx-st td small{color:#6b7280;margin-left:4px}

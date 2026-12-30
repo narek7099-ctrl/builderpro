@@ -142,9 +142,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261230-20261230c">
-<link rel="stylesheet" href="site/present.css?v=20261230-20261230c">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261230-20261230c"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261230-20261230d">
+<link rel="stylesheet" href="site/present.css?v=20261230-20261230d">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261230-20261230d"}}</script>
 
 
 <style id="bpi-icons">
@@ -9739,7 +9739,16 @@ function bpHpPlan(d){
       +'<div class="hp-fine">Each payment is invoiced when it comes due. Paid by check or cash? It shows here once '+who+' records it.</div>');
   }
   var jobDone=(d.job||{}).status==='done';
-  if(p.financing){
+  if(p.financing&&p.financing.own){
+    /* their own lender (bank, credit union, renovation loan): nothing to apply for or pay here */
+    var fo=p.financing,Lo=bpEsc(fo.lender||'your lender'),LoU=bpEsc(fo.lender||'Your lender'),fund=fo.status==='funded',part=(p.steps||[]).length>0;
+    out+=bpHpCard('Paid by your lender','<p class="hp-lead">'+LoU+' pays '+who+' for '+(part?'the rest of the job':'the job')+'. There is nothing to apply for here.</p>'
+      +bpHpPath([
+        {t:who+' does the work',s:'Some lenders pay in stages and may send someone to look at the work first.',done:fund||jobDone},
+        {t:LoU+' pays '+who,s:fund?'Done. '+who+' has been paid by '+Lo+'.':(fo.paid>0?bpHpMoney(fo.paid)+' received so far.':who+' records each payment here when it arrives.'),done:fund}
+      ])
+      +'<div class="hp-fine"><span class=ms>info</span>If '+Lo+' sends a check made out to you and '+who+', sign the back and hand it to '+who+'.</div>');
+  }else if(p.financing){
     var f=p.financing,L=bpEsc(f.lender||'the lender'),fs=f.status||'offered';
     var link=f.link&&fs!=='funded'?'<a class="hp-btn lg" href="'+bpHpEscA(f.link)+'" target="_blank" rel="noopener"><span class=ms>open_in_new</span>'+(fs==='offered'?'Apply for financing':'Check my financing')+'</a><div class="hp-fine"><span class=ms>lock</span>Opens '+L+'\'s own secure site. Your financial details go only to them, never to '+who+'.</div>':'';
     var tell=p.tell?bpHpFinTell(f,who):'';
@@ -15891,7 +15900,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=cf77d8aa1a" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=045e8c61f7" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261225c"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15909,7 +15918,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/supply-dir.js?v=20261024q36"></script>
 <script src="portal/matlists.js?v=20261228b"></script>
 <script src="portal/moneyok.js?v=20261224k"></script>
-<script src="portal/quote.js?v=20261229h"></script>
+<script src="portal/quote.js?v=20261230d"></script>
 <script src="portal/prices.js?v=20261224k"></script>
 <script src="portal/dash.js?v=20261229g"></script>
 <script src="portal/archive.js?v=20261001b"></script>
@@ -15922,7 +15931,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/inspect.js?v=20261208c1"></script>
 <script src="portal/custportal.js?v=20261229h"></script>
 <script src="portal/moneylog.js?v=20261226b"></script>
-<script src="portal/payplan.js?v=20261230a"></script>
+<script src="portal/payplan.js?v=20261230d"></script>
 <script src="portal/bpedit.js?v=20261224k"></script>
 <script src="portal/crewapp.js?v=20261228b"></script>
 <script src="portal/live.js?v=20261225i"></script>
@@ -15961,11 +15970,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261225j"></script>
 <script src="portal/website.js?v=20261225e"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261230-20261230c"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261230-20261230c"></script>
-<script src="site/vendor/SplitText.min.js?v=20261230-20261230c"></script>
-<script src="site/site.js?v=20261230-20261230c"></script>
-<script src="site/present.js?v=20261230-20261230c"></script>
+<script src="site/vendor/gsap.min.js?v=20261230-20261230d"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261230-20261230d"></script>
+<script src="site/vendor/SplitText.min.js?v=20261230-20261230d"></script>
+<script src="site/site.js?v=20261230-20261230d"></script>
+<script src="site/present.js?v=20261230-20261230d"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261224k"></script>
