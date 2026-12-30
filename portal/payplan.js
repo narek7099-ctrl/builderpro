@@ -88,6 +88,8 @@
     return Math.max(0, a);
   }
   /* insurance: what the insurer has paid so far (checks marked received) */
+  /* what the customer's own lender has paid so far */
+  function drawsSum(f) { return r2((f && f.draws || []).reduce(function (t, d) { return t + (+d.amount || 0); }, 0)); }
   function insReceived(ins) { return r2((ins && ins.checks || []).reduce(function (t, c) { return t + (c.status === 'received' ? (+c.amount || 0) : 0); }, 0)); }
 
   /* every step with its amount, what is paid of it and where it stands */
@@ -110,10 +112,15 @@
       /* an insurer's check the homeowner deposited and pays on by card: billed like any other step, and never
          marked Received as well, so the money is counted once */
       ((pay.ins || {}).checks || []).forEach(function (c) { if (c.card && c.status !== 'received' && c.status !== 'denied' && +c.amount > 0) out.push({ id: 'chk:' + c.id, kind: 'inscheck', name: c.name || 'Insurance payment', amount: r2(+c.amount), when: 'now', trig: true }); });
+    } else if (pay.method === 'financing' && (pay.fin || {}).own) {
+      /* the customer's own lender pays the rest: only the part the customer pays themselves is ever invoiced */
+      var part = Math.min(C, r2(+pay.fin.part || 0));
+      if (part > 0) out.push({ id: 'own', kind: 'ownpart', name: 'Customer’s part', amount: part, when: 'done', trig: !!pay.fin.partReady || finished(j) });
     }
     /* paid in order out of what the customer has paid (for a claim, what the homeowner paid) */
     var rem = r2(+j.collected || 0);
     if (pay.method === 'insurance') rem = Math.max(0, r2(rem - insReceived(pay.ins)));
+    if (pay.method === 'financing' && (pay.fin || {}).own) rem = Math.max(0, r2(rem - drawsSum(pay.fin)));
     var sent = pay.sent || {};
     out.forEach(function (s, i) {
       s.n = i + 1; s.of = out.length;
@@ -173,7 +180,8 @@
       fullWhen: p.fullWhen || 'now',
       depPct: p.dep ? +p.dep.pct : defDepPct(),
       progress: (p.progress || []).map(function (s) { return { id: s.id, name: s.name, pct: s.pct, phase: s.phase || '', ready: !!s.ready }; }),
-      lender: (p.fin && p.fin.lender) || fs.lender || 'Wisetack', link: (p.fin && p.fin.link) || fs.link || '', saveLender: true,
+      lender: (p.fin && !p.fin.own && p.fin.lender) || fs.lender || 'Wisetack', link: (p.fin && p.fin.link) || fs.link || '', saveLender: true,
+      own: !!(p.fin && p.fin.own), ownName: (p.fin && p.fin.own && p.fin.lender) || '', ownPart: (p.fin && p.fin.own && p.fin.part) || '',
       carrier: ins.carrier || '', claim: ins.claim || '', deductible: ins.deductible != null ? ins.deductible : '', acv: acv.amount || '', acvMortgage: !!acv.mortgage,
       rcv: acv.amount ? r2((+acv.amount || 0) + (+dp.amount || 0) + (+ins.deductible || 0)) : '',
       dep: dp.amount || '', adjuster: ins.adjuster || '', adjPhone: ins.adjPhone || ''
@@ -236,8 +244,17 @@
         + '<p class="pp-note">The final balance is whatever is left. It shows up in Ready to invoice when you mark the job done' + (ph.length ? ' or every phase is ticked off' : '') + '.</p>';
     }
     if (d.method === 'financing') {
+      var whose = '<div class="pp-seg" role="group" aria-label="Whose lender is it?">' + [[0, 'My lender'], [1, 'Their own lender']].map(function (o) {
+        return '<button type="button" aria-pressed="' + (!!d.own === !!o[0]) + '" class="' + (!!d.own === !!o[0] ? 'on' : '') + '" onclick="BPP.dSet(\'own\',' + (o[0] ? 'true' : 'false') + ',1)">' + o[1] + '</button>';
+      }).join('') + '</div>';
+      if (d.own) return whose + '<div class="pp-grid2">' + fld('Lender’s name', inp('ownName', d.ownName, 'Their bank, credit union or loan company'), 'Optional. Leave it empty if you don’t know yet.')
+        + fld('Is the customer paying part themselves?', inp('ownPart', d.ownPart, '0', 'money'), 'Optional. Anything the loan doesn’t cover. You bill it as a normal invoice.') + '</div>'
+        + '<p class="pp-note">Pick this when their lender pays you directly. If the loan money goes to your customer and they pay you themselves, use Pay in full or Deposit instead: to you that is the same as cash.</p>'
+        + '<h4 class="pp-howt">How it works</h4>' + bpSteps('pp-fin', [{ s: 'Their loan', t: 'Your customer arranges the loan', b: 'There is nothing to apply for here, and no link to send. You never see their credit.' },
+          { s: 'Do the job', t: 'You do the job', b: 'Some lenders pay in stages as the work moves along and may send someone to look at it first. Others pay once at the end.' },
+          { s: 'Get paid', t: 'Record each payment', b: 'When money from the lender lands, enter it here. A check made out to you and your customer needs their signature before you deposit it.' }], { plain: 1, name: 'How it works' });
       var opts = LENDERS.indexOf(d.lender) < 0 && d.lender ? LENDERS.concat([d.lender]) : LENDERS;
-      return '<div class="pp-grid2">' + fld('Lender', '<select onchange="BPP.dSet(\'lender\',this.value)">' + opts.map(function (n) { return '<option' + (d.lender === n ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select>')
+      return whose + '<div class="pp-grid2">' + fld('Lender', '<select onchange="BPP.dSet(\'lender\',this.value)">' + opts.map(function (n) { return '<option' + (d.lender === n ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select>')
         + fld('Your apply link from the lender', inp('link', d.link, 'https://…'), 'Every lender gives you a link for your customers. It shows on their project page.') + '</div>'
         + '<label class="pp-chk"><input type="checkbox"' + (d.saveLender ? ' checked' : '') + ' onchange="BPP.dSet(\'saveLender\',this.checked)">Offer this lender to all my customers</label>'
         + '<h4 class="pp-howt">How it works</h4>' + bpSteps('pp-fin', [{ s: 'Apply', t: 'Your customer applies', b: 'They apply with the lender from their project page, or a link you text them. It is their loan; you never see their credit.' },
@@ -278,7 +295,9 @@
       if (dp) rows.push(['Final check (insurance)', dp, 'after the work is done']);
       if (ded + acv + dp > 0 && Math.abs(r2(ded + acv + dp) - C) > 0.5) rows.push(['Claim total vs your price', r2(ded + acv + dp - C), 'difference']);
     } else {
-      rows.push(['Paid by ' + (d.lender || 'the lender'), C, 'after the job is done']);
+      var op = d.own ? Math.min(C, r2(num(d.ownPart))) : 0;
+      if (op > 0) rows.push(['Customer’s part', op, 'when the job is done']);
+      rows.push(['Paid by ' + (d.own ? (String(d.ownName || '').trim() || 'their lender') : (d.lender || 'the lender')), r2(C - op), d.own ? 'as their lender pays' : 'after the job is done']);
     }
     el.innerHTML = '<table class="qx-st"><tbody>' + rows.map(function (r) { return '<tr><td>' + esc(r[0]) + ' <small>' + esc(r[2]) + '</small></td><td></td><td>' + m2(r[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
   }
@@ -313,10 +332,18 @@
       pay.finalReady = !!was.finalReady;
     }
     if (d.method === 'financing') {
-      var link = String(d.link || '').trim();
+      var wf = was.method === 'financing' && was.fin ? was.fin : {}, link = String(d.link || '').trim();
+      if (!d.own && wf.own && (wf.draws || []).length) return bad('You recorded payments from their lender. Undo those first, then change the lender.');
+      if (d.own && !wf.own && wf.status === 'funded') return bad('This job is marked funded. Undo that first, then change the lender.');
+      if (d.own) {
+        var pt = r2(num(d.ownPart)); if (pt < 0 || pt > P.contract(j)) return bad('The customer’s part can’t be more than the price.');
+        pay.fin = Object.assign({ draws: [] }, wf.own ? wf : {}, { own: true, lender: String(d.ownName || '').trim().slice(0, 60), link: '', part: pt });
+        ownStatus(pay.fin, P.contract(j));
+      } else {
       if (link && !/^https:\/\/[^\s]+\.[^\s]+/i.test(link)) return bad('The apply link has to start with https://');
-      pay.fin = Object.assign({ status: 'offered' }, was.fin || {}, { lender: d.lender, link: link });
-      if (d.saveLender && window.bpSettingsGet && window.bpSettingsSet) {
+      pay.fin = Object.assign({ status: 'offered' }, wf.own ? {} : wf, { lender: d.lender, link: link });
+      }
+      if (!d.own && d.saveLender && window.bpSettingsGet && window.bpSettingsSet) {
         try { var st = bpSettingsGet() || {}; st.financing = { lender: d.lender, link: link }; bpSettingsSet(st); if (window.bpSettingsPush) bpSettingsPush(st); } catch (e) {}
       }
     }
@@ -420,6 +447,7 @@
   P.ready = function (jid, stepId) {
     var j = job(jid); if (!j || !j.pay) return;
     if (stepId === 'final') j.pay.finalReady = true;
+    else if (stepId === 'own' && j.pay.fin) j.pay.fin.partReady = true;
     else (j.pay.progress || []).forEach(function (s) { if (s.id === stepId) s.ready = true; });
     save(); P.render(jid); if (window.bpQbInvs) bpQbInvs();
     toast('Ready to bill. It is in Finances > Invoices > Ready to invoice.', 'success');
@@ -433,7 +461,44 @@
     return '<div class="pp-way">' + box('person', esc(first || 'Customer'), 'pays monthly') + go + box('account_balance', L, 'pays you') + go + box('savings', 'Your bank', 'less their fee') + '</div>'
       + (f.status === 'funded' ? '' : '<p class="pp-note">' + L + ' sends the money to the bank account you gave them when you signed up as a contractor. It doesn’t go through BuilderPro or Stripe. Not signed up with them yet? Do that first, or they can’t pay you. Most lenders ask your customer to confirm the work is done before they pay.</p>');
   }
+  /* the customer's own lender (their bank, a credit union, a renovation loan): nothing to apply for through
+     the contractor. The lender pays the contractor directly, often in stages, and each payment is recorded
+     as it arrives. Whatever the loan doesn't cover is one normal invoice ("Customer's part"). */
+  function ownShare(f, C) { return Math.max(0, r2(C - Math.min(C, +f.part || 0))); }
+  function ownStatus(f, C) {
+    var full = (f.draws || []).length && drawsSum(f) >= ownShare(f, C) - 0.009;
+    if (full) { f.status = 'funded'; if (!f.fundedAt) f.fundedAt = Date.now(); } else { f.status = 'approved'; delete f.fundedAt; }
+  }
+  function finOwnHtml(j) {
+    var f = j.pay.fin, C = P.contract(j), paid = r2(+j.collected || 0), jid = j.id, draws = f.draws || [], got = drawsSum(f), share = ownShare(f, C), left = Math.max(0, r2(share - got));
+    var first = String(j.name || '').split(' ')[0], F = esc(first || 'your customer'), L = esc(f.lender || 'their lender'), LU = esc(f.lender || 'Their lender');
+    var b = function (cls, fn, label) { return '<button type="button" class="' + cls + '" onclick="' + fn + '">' + label + '</button>'; };
+    var rec = '<div class="pp-row pp-inl"><span class="qx-in"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" id="pp-own-amt" placeholder="Amount" aria-label="Amount that arrived from the lender"></span>' + b('bpx-addbtn sm', 'BPP.fin(\'' + jid + '\',\'draw\')', 'Record payment') + '</div>';
+    var funded = f.status === 'funded', ix = funded ? 3 : (draws.length || finished(j)) ? 2 : 1, next;
+    if (funded) next = nextHtml(LU + ' paid you ' + m2(got), 'Their part of this job is paid in full.', '<span class="pjk-tag ok">Paid ' + day(f.fundedAt) + '</span>', 1);
+    else if (draws.length) next = nextHtml('Record the next payment', m2(got) + ' has come in from ' + L + '. ' + m2(left) + ' of their part is still to come.', rec);
+    else if (finished(j)) next = nextHtml('Record the money when it lands', 'The job is done. ' + LU + ' pays you by check or transfer. A check made out to you and ' + F + ' needs ' + F + '’s signature before you deposit it.', rec);
+    else next = nextHtml('Do the work', F + ' arranged their own loan' + (f.lender ? ' with ' + L : '') + '. When ' + L + ' pays you, in one payment or in stages, record it here.', rec);
+    var rows = draws.map(function (d, i) {
+      return '<li class="pp-st paid"><i><span class="ms">check</span></i><div class="pp-st-t"><b>Payment ' + (i + 1) + ' from ' + L + '</b><small>' + day(d.at) + (d.ref ? ' · tracking number ' + esc(d.ref) : '') + '</small></div>'
+        + '<div class="pp-st-a"><b>' + m2(d.amount) + '</b><span class="pjk-tag ok">Received</span></div><div class="pp-st-b">' + b('bpx-rowbtn', 'BPP.fin(\'' + jid + '\',\'undraw:' + d.id + '\')', 'Undo') + '</div></li>';
+    }).join('');
+    var s = P.step(j, 'own');
+    if (s && s.state !== 'none') {
+      var bd = BADGE[s.state], acts = '', bill = 'BPP.bill(\'' + jid + '\',\'own\')', mark = 'BPP.paidBy(\'' + jid + '\',\'own\')';
+      if (s.state === 'due') acts = b('bpx-addbtn sm', bill, 'Send invoice') + b('bpx-rowbtn', mark, 'Mark paid');
+      if (s.state === 'sent') acts = b('bpx-rowbtn', mark, 'Mark paid') + b('bpx-rowbtn', bill, 'Send again');
+      if (s.state === 'later') acts = b('bpx-rowbtn', 'BPP.ready(\'' + jid + '\',\'own\')', 'Mark ready to bill');
+      rows += '<li class="pp-st ' + s.state + '"><i>' + (s.state === 'paid' ? '<span class="ms">check</span>' : '<span class="ms">person</span>') + '</i><div class="pp-st-t"><b>' + F + '’s part</b><small>' + (s.state === 'paid' ? 'Paid' : s.state === 'sent' ? 'Invoice sent ' + day(s.sentAt) : 'What the loan doesn’t cover. ' + esc(whenText(s))) + '</small></div>'
+        + '<div class="pp-st-a"><b>' + m2(s.amount) + '</b><span class="pjk-tag ' + bd[1] + '">' + bd[0] + '</span></div>' + (acts ? '<div class="pp-st-b">' + acts + '</div>' : '') + '</li>';
+    }
+    var box = function (ic, t, d) { return '<div><span class="ms" aria-hidden="true">' + ic + '</span><b>' + t + '</b><small>' + d + '</small></div>'; }, go = '<span class="ms" aria-hidden="true">arrow_forward</span>';
+    var more = '<div class="pp-way">' + box('person', esc(first || 'Customer'), 'repays their lender') + go + box('account_balance', LU, 'pays you') + go + box('savings', 'Your bank', 'check or transfer') + '</div>'
+      + '<p class="pp-note">' + LU + ' pays you directly. It doesn’t go through BuilderPro or Stripe, so record each payment here when it arrives. If they pay in stages, ask ' + F + ' what the lender needs from you before each one, such as photos or an inspection.</p>';
+    return money3(C, paid, C - paid) + pathHtml(['Their own loan', 'Do the work', (f.lender || 'Lender') + ' pays you'], ix) + next + (rows ? '<ol class="pp-steps">' + rows + '</ol>' : '') + moreHtml(jid, 'Where the money goes', more);
+  }
   function finHtml(j) {
+    if ((j.pay.fin || {}).own) return finOwnHtml(j);
     var f = j.pay.fin || {}, C = P.contract(j), paid = r2(+j.collected || 0), st = f.status || 'offered';
     var first = String(j.name || '').split(' ')[0], F = esc(first || 'your customer'), ph = String(j.phone || '').replace(/[^\d+]/g, ''), L = esc(f.lender || 'the lender'), jid = j.id;
     var text = 'Hi ' + first + ', you can apply for monthly payments for your project with ' + (f.lender || 'our lender') + ' here: ' + (f.link || '');
@@ -459,6 +524,34 @@
   P.fin = function (jid, to) {
     var j = job(jid); if (!j || !j.pay) return;
     var f = j.pay.fin = j.pay.fin || {};
+    if (f.own) {
+      var C = P.contract(j), lname = f.lender || 'their lender';
+      if (to === 'draw') {
+        var amt = r2(num(($('pp-own-amt') || {}).value)); if (!(amt > 0)) { toast('Type the amount that arrived.', 'error'); return; }
+        if (j.sample) { toast('This is the sample, so nothing is recorded.'); return; }
+        var left = Math.max(0, r2(ownShare(f, C) - drawsSum(f))), n0 = (f.draws || []).length;
+        var putD = function () {
+          if ((f.draws || []).length !== n0) return;
+          var d = { id: uid('ld'), amount: amt, at: Date.now() };
+          collect(j, amt); d.ref = track(j, amt, 'lender', 'Customer’s own lender', f.lender || 'Lender');
+          (f.draws = f.draws || []).push(d); ownStatus(f, C);
+          save(); P.render(jid); if (window.bpQbInvs) bpQbInvs();
+          toast(m2(amt) + ' from ' + lname + ' recorded.' + tn(d.ref), 'success');
+        };
+        /* double confirmation for money, like every other payment */
+        if (window.bpMoneyOk) { bpMoneyOk({ kind: 'pay', title: 'Did this land in your bank?', amount: amt, who: 'From ' + lname + ' \u00b7 ' + (j.name || 'Customer'),
+          lines: [m2(amt) + ' comes off what is owed on this job.', amt > left + 0.009 ? 'That is more than the ' + m2(left) + ' still to come from the lender. Check the amount.' : left - amt > 0.009 ? m2(left - amt) + ' will still be to come from the lender.' : 'That is everything the lender owes on this job.'], cta: 'Yes, record ' + m2(amt) }).then(function (ok) { if (ok) putD(); }); return; }
+        putD(); return;
+      }
+      if (String(to).indexOf('undraw:') === 0) {
+        var dr = (f.draws || []).filter(function (x) { return 'undraw:' + x.id === to; })[0]; if (!dr) return;
+        if (!confirm('Undo this payment? ' + m2(dr.amount) + ' comes off Paid so far.')) return;
+        track(j, -(+dr.amount || 0), 'lender', 'Customer’s own lender', f.lender || 'Lender'); collect(j, -(+dr.amount || 0));
+        f.draws = f.draws.filter(function (x) { return x !== dr; }); ownStatus(f, C);
+        save(); P.render(jid); if (window.bpQbInvs) bpQbInvs();
+      }
+      return;
+    }
     if (to === 'applied') { f.status = 'applied'; f.appliedAt = Date.now(); }
     if (to === 'asked') { f.askedAt = Date.now(); toast('Saved. We’ll remind you if it hasn’t come in after 5 days.', 'success'); }
     if (to === 'approved') {
@@ -739,7 +832,7 @@
       if (j.pay.method === 'financing') {
         var f = j.pay.fin || {};
         if (f.status === 'approved' && f.askedAt) { if (Date.now() - f.askedAt > 5 * 864e5) ring('reminder', (f.lender || 'The lender') + ' hasn’t paid yet: ' + nm, 'You asked ' + day(f.askedAt) + '. Check your bank, then call them if it isn’t there.', 'activejobs:' + j.id, 'high', 'fin-late:' + j.id); }
-        else if (f.status === 'approved' && finished(j)) ring('reminder', 'Collect from ' + (f.lender || 'the lender') + ': ' + nm, 'The job is done. Ask the lender to fund it, then mark it funded.', 'activejobs:' + j.id, 'high', 'fin:' + j.id);
+        else if (f.status === 'approved' && finished(j)) ring('reminder', 'Collect from ' + (f.lender || (f.own ? 'their lender' : 'the lender')) + ': ' + nm, f.own ? 'The job is done. Record the lender’s payment when it arrives.' : 'The job is done. Ask the lender to fund it, then mark it funded.', 'activejobs:' + j.id, 'high', 'fin:' + j.id);
       }
     });
   }
