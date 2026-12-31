@@ -795,3 +795,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-30 white-background logo on every icon: browser tab, home screen, installed app, phone app icons and opening screens (20261230e): restore to 44c09f0
 - 2026-12-31 camera button centred in the phone Check a contractor box (20261231a): restore to cf255fc
 - 2026-12-31 claiming a listing opens on My listing, license photo check (20261231b): restore to 009a19d
+- 2026-12-31 switch between My listing and the dashboard (20261231c): restore to 3f3d5d9
