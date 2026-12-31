@@ -14,7 +14,7 @@
   var P = {
     home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', star: '<path d="M12 3l2.7 5.6 6.1.900-4.4 4.3 1 6.100L12 17l-5.4 2.9 1-6.100L3.2 9.500l6.1-.900z"/>',
     share: '<path d="M12 15V4M8 7l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/>', set: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
-    ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', next: '<path d="M9 5l7 7-7 7"/>', back: '<path d="M15 5l-7 7 7 7"/>'
+    ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', next: '<path d="M9 5l7 7-7 7"/>', back: '<path d="M15 5l-7 7 7 7"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'
   };
   function ic(n) { return '<svg class="ml-i" viewBox="0 0 24 24" aria-hidden="true">' + P[n] + '</svg>'; }
   function set() { try { return bpSettingsGet() || {}; } catch (e) { return {}; } }
@@ -34,7 +34,11 @@
   }
   function unmark() { try { localStorage.removeItem('bpClaim'); } catch (e) {} }
   M.on = function () { return D.on; };
-  M.has = function () { return owner() && !!(D.claim || home()); };
+  /* a signed-in owner has both sides: the listing and the dashboard (owner, 2026-12-31) */
+  M.has = function () { return owner() && !!sb() && !!(window.bpOwnerId && bpOwnerId()); };
+  /* someone who came for their listing opens the dashboard once, on purpose; everyone else already has it */
+  function unlocked() { return home() !== 'listing' || !!set().dash; }
+  function licNo() { return (D.claim && D.claim.lic) || D.own || ''; }
   M.first = function () { return owner() && (!!mark() || home() === 'listing'); };
 
   /* save one thing without touching the rest of the settings */
@@ -68,13 +72,14 @@
   function load(force) {
     if (!sb() || (!force && Date.now() - lastLoad < 20000)) return; lastLoad = Date.now();
     var q = function (n, a) { return rpc(n, a).catch(function () { return undefined; }); };
-    Promise.all([q('bp_my_claim'), q('bp_my_listing'), q('my_listing_stats', { days: 30 })]).then(function (r) {
+    Promise.all([q('bp_my_claim'), q('bp_my_listing'), q('my_listing_stats', { days: 30 }), D.claim || D.own ? null : q('bp_my_license')]).then(function (r) {
       if (r[0] !== undefined) D.claim = r[0] || null; if (r[1] !== undefined) D.li = r[1] || null; if (r[2] !== undefined) D.st = r[2] || null;
+      if (r[3] && r[3].linked) D.own = String(r[3].linked.lic || '').replace(/\D/g, '');
       D.ready = true; menu(); draw();
       if (D.claim && !D.claim.email_ok && !D.mail) { D.mail = 1; rpc('bp_mark_email_verified').then(function (ok) { if (ok) load(true); }, function () {}); }
-      var lic = D.claim && D.claim.lic; if (!lic) return;
-      if (D.lic !== lic) { D.lic = lic; D.rep = D.rate = null; }
-      Promise.all([q('market_contractor_report', { p_lic: lic }), q('market_reviews_for', { p: 'ca:' + lic, v: '' }), score()]).then(function (x) {
+      var no = licNo(); if (!no) return;
+      if (D.lic !== no) { D.lic = no; D.rep = D.rate = null; }
+      Promise.all([q('market_contractor_report', { p_lic: no }), q('market_reviews_for', { p: 'ca:' + no, v: '' }), score()]).then(function (x) {
         D.rep = x[0] || D.rep; D.rv = x[1] || D.rv;
         try { if (D.rep && window.BPScore) { var p = BPScore.from(D.rep), n = D.rv && +D.rv.n; D.rate = BPScore.rate(p, n ? { avg: +D.rv.avg, n: n } : null); } } catch (e) {}
         draw();
@@ -86,7 +91,7 @@
 
   /* ---------- the frame ---------- */
   var NAV = [['mylisting', 'home', 'My listing'], ['mlreviews', 'star', 'Reviews'], ['mlshare', 'share', 'Share'], ['mlsettings', 'set', 'Settings']];
-  function grow(c) { return '<div class="ml-grow ' + c + '"><b>Run your jobs here too</b><p>Estimates, invoices, a calendar and up to 3 active jobs. Free with your listing.</p><button type="button" class="ml-btn" onclick="bpNav(\'dashboard\')">Open the full dashboard</button></div>'; }
+  function grow(c) { return unlocked() ? '' : '<div class="ml-grow ' + c + '"><b>Run your jobs here too</b><p>Estimates, invoices, a calendar and up to 3 active jobs. Free with your listing.</p><button type="button" class="ml-btn" onclick="bpMyListing.full()">Unlock the full dashboard</button></div>'; }
   function free() { return typeof bpIsFree !== 'function' || bpIsFree(); }
   function frame() {
     var app = $('bpxApp'); if (!app) return;
@@ -111,14 +116,26 @@
     } else if (bar) bar.hidden = true;
     setTimeout(banner, 0);
   };
-  /* the way back, on the full dashboard */
-  function banner() {
-    var show = owner() && !D.on && window._bpCurView === 'dashboard' && home() === 'listing', b = $('mlBan'), area = $('bpxViewArea');
-    if (!show) { if (b) b.hidden = true; return; }
-    if (!b && area) { b = document.createElement('div'); b.id = 'mlBan'; b.innerHTML = '<div><b>You’re in the full dashboard</b><span>Your listing is still one tap away in the menu.</span></div><button type="button" class="ml-btn" onclick="bpNav(\'mylisting\')">Back to My listing</button>'; area.parentNode.insertBefore(b, area); }
-    if (b) b.hidden = false;
+  /* the switch between the two sides: in the top bar on a computer, above the dashboard on a phone */
+  function sides(listing) {
+    var b = function (on, i, t, act) { return '<button type="button" aria-pressed="' + on + '"' + (on ? '' : ' onclick="' + act + '"') + '>' + ic(i) + '<span>' + t + '</span></button>'; };
+    return b(listing, 'home', 'My listing', 'bpNav(\'mylisting\')') + b(!listing, unlocked() ? 'grid' : 'lock', 'Dashboard', 'bpMyListing.full()');
   }
-  /* "My listing" in the full menu, only for someone who has one */
+  function swt(listing) { return '<div class="ml-swt" role="group" aria-label="Switch between your listing and your dashboard">' + sides(listing) + '</div>'; }
+  function banner() {
+    var show = M.has() && !D.on, acts = $('hlTacts'), area = $('bpxViewArea'), t = $('mlTop'), b = $('mlBan');
+    if (show && !t && acts) { t = document.createElement('div'); t.id = 'mlTop'; t.innerHTML = swt(false); acts.parentNode.insertBefore(t, acts); }
+    if (show && !b && area) { b = document.createElement('div'); b.id = 'mlBan'; b.innerHTML = swt(false); area.parentNode.insertBefore(b, area); }
+    if (t) t.hidden = !show; if (b) b.hidden = !show || window._bpCurView !== 'dashboard';
+  }
+  /* to the dashboard. The first time, say what is in there and let them choose it */
+  M.full = function (v) {
+    v = v || 'dashboard'; if (unlocked()) return bpNav(v);
+    var L = [['Estimates and invoices', 'Send them from your phone. Customers approve and pay online.'], ['Your jobs in one place', free() ? 'Up to 3 active jobs, with photos, costs and notes.' : 'With photos, costs and notes.'], ['Calendar and leads', 'See who called and what’s booked this week.']];
+    sheet('Unlock your full dashboard', '<p class="ml-mut">Run the rest of your business here too. ' + (free() ? 'It’s free with your listing.' : 'It’s included in your plan.') + '</p><ul class="ml-todo">' + L.map(function (x) { return '<li><div class="ml-t"><span class="ml-o ml-yes">' + ic('ok') + '</span><span><b>' + x[0] + '</b><small>' + x[1] + '</small></span></div></li>'; }).join('') + '</ul><p class="ml-mut">You still start on My listing, and you can switch any time at the top.</p><div class="ml-foot"><button type="button" class="ml-btn" onclick="bpCloseModal()">Not now</button><button type="button" class="ml-btn p" id="mlGo" onclick="bpMyListing.unlock(\'' + v + '\')">' + (free() ? 'Unlock it free' : 'Unlock it') + '</button></div>');
+  };
+  M.unlock = function (v) { bpCloseModal(); save(null, { dash: 1 }); bpNav(v); };
+  /* "My listing" in the phone's More menu; a computer has the switch in the top bar */
   function menu() {
     if (typeof BP_NAV === 'undefined' || !M.has()) return;
     if (BP_NAV.some(function (g) { return g.id === 'mylisting'; })) return;
@@ -134,7 +151,7 @@
     if (!D.ready) return ['', 'Loading your listing'];
     if (liveNow()) return ['live', 'Live. Homeowners can see it now'];
     if (D.li && D.li.block === 'review') return ['wait', 'Hidden while BuilderPro reviews reports about this listing'];
-    if (!c) return ['wait', 'Not live yet'];
+    if (!c) return ['wait', { email: 'One step left: confirm your email', phone: 'One step left: add your business phone in Settings', name: 'One step left: add your business name in Settings', plan: 'Hidden, because your plan isn’t active', card: 'Hidden until you add a card to your trial' }[(D.li || {}).block] || (co().listed === false ? 'Hidden. Turn it back on in Settings' : 'Not live yet')];
     if (st === 'pending') return ['wait', 'We’re checking your license photo. Homeowners see the plain page until then'];
     if (st === 'rejected') return ['wait', 'We couldn’t match your photo' + (c.note ? ': ' + c.note : '')];
     if (st === 'approved') {
@@ -145,8 +162,8 @@
     }
     return ['wait', 'Not live yet. Send a photo of your license card'];
   }
-  function publicUrl() { return liveNow() && D.li.id ? '/?id=' + encodeURIComponent(D.li.id) : D.claim && D.claim.lic ? '/?id=ca:' + D.claim.lic : ''; }
-  function reviewUrl() { return D.claim && D.claim.lic ? SITE + '/?id=ca:' + D.claim.lic + '&review=1' : ''; }
+  function publicUrl() { return liveNow() && D.li.id ? '/?id=' + encodeURIComponent(D.li.id) : licNo() ? '/?id=ca:' + licNo() : ''; }
+  function reviewUrl() { return licNo() ? SITE + '/?id=ca:' + licNo() + '&review=1' : ''; }
 
   function pics() { var c = co(), o = []; (Array.isArray(c.projects) ? c.projects : []).forEach(function (p) { (p.photos || []).forEach(function (u) { if (/^https:\/\//.test(u)) o.push(u); }); }); return o; }
   function cover() { var c = co(); return (Array.isArray(c.photos) ? c.photos : []).filter(function (u) { return /^https:\/\//.test(u); })[0] || ''; }
@@ -157,12 +174,12 @@
     if (D.rate) t.push('<span>' + ic('star') + '<b>' + D.rate.r.toFixed(1) + '</b> BuilderPro rating</span>');
     if (D.rep && D.rep.status === 'CLEAR' && !(D.rate && D.rate.down)) t.push('<span>' + ic('ok') + 'License active</span>');
     if (D.rep && D.rep.bonded) t.push('<span>' + ic('ok') + 'Bonded</span>');
-    var ini = nm.split(/\s+/).map(function (w) { return w[0]; }).join('').replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase();
+    var u = publicUrl(), ini = nm.split(/\s+/).map(function (w) { return w[0]; }).join('').replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase();
     return '<section class="ml-card ml-lst"><label class="ml-cov"' + (cv ? ' style="background-image:url(&quot;' + esc(cv) + '&quot;)"' : '') + '><input type="file" accept="image/*" class="ml-sr" onchange="bpMyListing.coverPick(this)"><span>' + ic('cam') + (cv ? 'Change cover' : 'Add a cover photo') + '</span></label><div class="ml-lb">'
       + '<div class="ml-who"><button type="button" class="ml-logo" onclick="bpMyListing.logo()" aria-label="' + (logo ? 'Change your logo' : 'Add your logo') + '">' + (logo ? '<img src="' + esc(logo) + '" alt="">' : esc(ini)) + '</button><div><h2>' + esc(nm) + '</h2><p>' + esc([tr, city ? city + ', CA' : ''].filter(Boolean).join(' in ')) + '</p></div></div>'
       + (t.length ? '<div class="ml-ticks">' + t.join('') + '</div>' : '')
       + (c.about ? '<p class="ml-about">' + esc(c.about) + ' <button type="button" class="ml-lnk" onclick="bpMyListing.intro()">Edit</button></p>' : '<button type="button" class="ml-gap" onclick="bpMyListing.intro()">Say what you do and why people pick you</button>')
-      + (ph.length ? '<div class="ml-ph">' + ph.map(function (u) { return '<img src="' + esc(small(u)) + '" alt="Project photo" decoding="async">'; }).join('') + '</div><button type="button" class="ml-lnk" onclick="bpMyListing.projects()">Edit your projects</button>' : '<button type="button" class="ml-gap" onclick="bpMyListing.projects()">Your project photos go here</button>') + '</div></section>';
+      + (ph.length ? '<div class="ml-ph">' + ph.map(function (u) { return '<img src="' + esc(small(u)) + '" alt="Project photo" decoding="async">'; }).join('') + '</div><button type="button" class="ml-lnk" onclick="bpMyListing.projects()">Edit your projects</button>' : '<button type="button" class="ml-gap" onclick="bpMyListing.projects()">Your project photos go here</button>') + (u ? '<a class="ml-btn ml-see" href="' + esc(u) + '" target="_blank" rel="noopener">See it as a homeowner</a>' : '') + '</div></section>';
   }
   function row(done, h, s, act) {
     if (done || !act) return '<li class="ml-t' + (done ? ' done' : '') + '"><span class="ml-o">' + ic('ok') + '</span><span><b>' + h + '</b>' + (done ? '<i class="ml-sr">Done</i>' : '<small>' + s + '</small>') + '</span></li>';
@@ -170,7 +187,7 @@
   }
   function todo() {
     var c = co(), k = D.claim, st = k && k.status, L = [];
-    L.push([!!k || liveNow(), 'Claim your page', 'Find your business and tell us it’s yours.', 'bpMyListing.find()']);
+    L.push([!!k || !!licNo() || liveNow(), 'Claim your page', 'Find your business and tell us it’s yours.', 'bpMyListing.find()']);
     if (k) {
       L.push([st === 'approved', st === 'pending' ? 'We’re checking your license photo' : 'Send a photo of your license card', st === 'pending' ? 'Nothing to do. This page shows the answer.' : st === 'rejected' ? 'Try again with a clear photo.' : 'So nobody else can take your page.', st === 'pending' ? '' : 'bpMyListing.photo()']);
       L.push([!!k.email_ok, 'Confirm your email', 'We send you a link to tap.', 'bpMyListing.email()']);
@@ -185,32 +202,32 @@
   function stats() {
     var s = D.st || {}, f = function (n) { return (+n || 0).toLocaleString('en-US'); };
     return '<section class="ml-card"><h2>Last 30 days</h2>' + (liveNow() || +s.shown || +s.views ? '<dl class="ml-st"><div><dd>' + f(s.shown) + '</dd><dt>Times shown in search</dt></div><div><dd>' + f(s.views) + '</dd><dt>Page visits</dt></div><div><dd>' + f(s.calls) + '</dd><dt>Taps to call</dt></div></dl>' : '<p class="ml-mut">Counting starts when your listing goes live.</p>')
-      + '<div class="ml-tip"><p>Got a new customer? Send them an estimate they can approve on their phone.</p><button type="button" class="ml-btn" onclick="bpNav(\'estimates\')">Write an estimate</button></div></section>';
+      + '<div class="ml-tip"><p>Got a new customer? Send them an estimate they can approve on their phone.</p><button type="button" class="ml-btn" onclick="bpMyListing.full(\'estimates\')">Write an estimate</button></div></section>';
   }
 
   /* ---------- pages ---------- */
   var PAGE = {
     mylisting: function () {
-      var s = status(), u = publicUrl();
-      return '<header class="ml-hd"><div><h1>My listing</h1><p class="ml-stt ' + s[0] + '" role="status">' + esc(s[1]) + '</p></div>' + (u ? '<a class="ml-btn" href="' + esc(u) + '" target="_blank" rel="noopener">See it as a homeowner</a>' : '') + '</header>'
+      var s = status();
+      return '<header class="ml-hd"><div><h1>My listing</h1><p class="ml-stt ' + s[0] + '" role="status">' + esc(s[1]) + '</p></div>' + swt(true) + '</header>'
         + '<div class="ml-cols"><div>' + card() + '</div><div>' + todo() + stats() + grow('ph') + '</div></div>';
     },
     mlreviews: function () {
       var r = D.rv || {}, L = r.list || [], u = reviewUrl(), jobs = D.li && +D.li.bp_count;
       var ask = u ? '<div><button type="button" class="ml-btn p" onclick="bpMyListing.copy(\'review\')">Copy my review link</button></div>' : '';
-      return '<header class="ml-hd"><h1>Reviews</h1></header><section class="ml-card ml-stack"><h2>' + (+r.n ? (+r.avg).toFixed(1) + ' stars from ' + r.n + (+r.n === 1 ? ' review' : ' reviews') : 'No reviews yet') + '</h2><p class="ml-mut">Send this link to customers you’ve finished work for. Their review shows on your listing.</p>' + ask + '</section>'
+      return '<header class="ml-hd"><div><h1>Reviews</h1></div>' + swt(true) + '</header><section class="ml-card ml-stack"><h2>' + (+r.n ? (+r.avg).toFixed(1) + ' stars from ' + r.n + (+r.n === 1 ? ' review' : ' reviews') : 'No reviews yet') + '</h2><p class="ml-mut">Send this link to customers you’ve finished work for. Their review shows on your listing.</p>' + ask + '</section>'
         + (jobs ? '<section class="ml-card ml-set"><button type="button" onclick="bpNav(\'reviews\')"><span>Reviews from jobs you ran here</span><b>' + jobs + ic('next') + '</b></button></section>' : '')
         + L.map(function (x) { var d = new Date(x.at); return '<article class="ml-card ml-rv"><div class="ml-rvh"><b>' + esc(x.name || 'Homeowner') + '</b><span>' + (isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })) + '</span></div><p class="ml-stars" aria-label="' + (+x.stars || 0) + ' out of 5 stars">' + [1, 2, 3, 4, 5].map(function (n) { return '<i class="' + (n <= x.stars ? 'f' : '') + '">' + ic('star') + '</i>'; }).join('') + '</p><p>' + esc(x.body) + '</p></article>'; }).join('');
     },
     mlshare: function () {
       var u = publicUrl();
-      return '<header class="ml-hd"><h1>Share</h1></header><section class="ml-card ml-stack"><h2>Send people to your listing</h2>' + (u ? '<p class="ml-mut">Put the link in your texts and on your cards, print the QR code, or add your rating badge to your website.</p><div class="ml-row"><button type="button" class="ml-btn p" onclick="bpMyListing.copy(\'page\')">Copy my link</button><button type="button" class="ml-btn" onclick="bpMyListing.qr()">Get my QR code</button><button type="button" class="ml-btn" onclick="bpMyListing.badge()">Get my badge</button></div>' : '<p class="ml-mut">Claim your page first, then your link, QR code and badge show up here.</p><div><button type="button" class="ml-btn p" onclick="bpMyListing.find()">Claim my page</button></div>') + '</section>';
+      return '<header class="ml-hd"><div><h1>Share</h1></div>' + swt(true) + '</header><section class="ml-card ml-stack"><h2>Send people to your listing</h2>' + (u ? '<p class="ml-mut">Put the link in your texts and on your cards, print the QR code, or add your rating badge to your website.</p><div class="ml-row"><button type="button" class="ml-btn p" onclick="bpMyListing.copy(\'page\')">Copy my link</button><button type="button" class="ml-btn" onclick="bpMyListing.qr()">Get my QR code</button><button type="button" class="ml-btn" onclick="bpMyListing.badge()">Get my badge</button></div>' : '<p class="ml-mut">Claim your page first, then your link, QR code and badge show up here.</p><div><button type="button" class="ml-btn p" onclick="bpMyListing.find()">Claim my page</button></div>') + '</section>';
     },
     mlsettings: function () {
       var on = co().listed !== false, st = home() === 'listing', plan = free() ? 'Free' : { foundation: 'Solo', os: 'Crew', enterprise: 'Unlimited' }[(window._bpAcct || {}).plan] || 'See plan';
       var r = function (l, v, act) { return '<button type="button" onclick="' + act + '"><span>' + l + '</span><b>' + v + ic('next') + '</b></button>'; };
       var sw = function (id, l, s, v, act) { return '<button type="button" role="switch" aria-checked="' + v + '" id="' + id + '" onclick="' + act + '"><span>' + l + '<small>' + s + '</small></span><i class="ml-sw"></i></button>'; };
-      return '<header class="ml-hd"><h1>Settings</h1></header><section class="ml-card ml-set">' + r('Business details', 'Edit', 'bpSetOpen(\'business\')') + r('Listing details', 'Edit', 'bpSetOpen(\'listing\')') + r('Login and password', 'Edit', 'bpSetOpen(\'account\')') + r('Plan', plan, 'bpSetOpen(\'plan\')') + '</section>'
+      return '<header class="ml-hd"><div><h1>Settings</h1></div>' + swt(true) + '</header><section class="ml-card ml-set">' + r('Business details', 'Edit', 'bpSetOpen(\'business\')') + r('Listing details', 'Edit', 'bpSetOpen(\'listing\')') + r('Login and password', 'Edit', 'bpSetOpen(\'account\')') + r('Plan', plan, 'bpSetOpen(\'plan\')') + '</section>'
         + '<section class="ml-card ml-set">' + sw('mlLst', 'Show my listing to homeowners', on ? 'Your photos and intro show once your license is checked.' : 'Homeowners see only your state license record.', on, 'bpMyListing.listed()') + sw('mlHome', 'Open My listing when I log in', st ? 'Turn this off to start on the full dashboard.' : 'You start on the full dashboard now.', st, 'bpMyListing.start()') + '</section>'
         + '<section class="ml-card ml-set"><button type="button" onclick="bpLogout()"><span>Log out</span><b>' + ic('next') + '</b></button></section>';
     }
@@ -224,7 +241,7 @@
   }
   M.draw = function () { draw(); if (window.bpSpin) bpSpin(false); load(); };
   M.listed = function () { var on = co().listed === false; save({ listed: on }).then(function () { load(true); }); draw(); };
-  M.start = function () { save(null, { home: home() === 'listing' ? 'full' : 'listing' }); draw(); };
+  M.start = function () { save(null, { home: home() === 'listing' ? 'full' : 'listing', dash: 1 }); draw(); };
 
   /* ---------- small windows ---------- */
   function sheet(h, body) { bpModal('<div class="ml ml-m"><h3>' + h + '</h3>' + body + '</div>'); }
@@ -304,7 +321,7 @@
   M.qrSave = function () { $('mlQr').toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'my-listing-qr.png'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }); };
   M.badge = function () {
     sheet('Your badge', '<div id="mlBdg"><p class="ml-mut">Checking your rating…</p></div><div class="ml-foot"><button type="button" class="ml-btn" onclick="bpCloseModal()">Close</button></div>');
-    var put = function (h) { var e = $('mlBdg'); if (e) e.innerHTML = h; }, lic = D.claim && D.claim.lic;
+    var put = function (h) { var e = $('mlBdg'); if (e) e.innerHTML = h; }, lic = licNo();
     (window.bpBadge ? Promise.resolve() : script('badge.js?v=20261227f')).then(function () { return bpBadge.info(lic); }).then(function (d) {
       if (!d) throw 0;
       if (!d.earned) return put('<p>The badge is for a BuilderPro rating of ' + d.need.toFixed(1) + ' or more. Yours is <b>' + d.r.toFixed(1) + '</b> right now. Reviews from past customers are the quickest way to raise it.</p>');
