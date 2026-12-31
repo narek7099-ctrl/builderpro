@@ -9,7 +9,7 @@
   var esc = window.bpEsc || function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var $ = function (id) { return document.getElementById(id); };
   var SITE = 'https://builderpro-os.com';
-  var M = window.bpMyListing = {}, D = { on: false, claim: undefined, li: null, st: null, rep: null, rv: null, rate: null, err: '', busy: false, asked: false };
+  var M = window.bpMyListing = {}, D = { on: false, claim: undefined, li: null, st: null, rep: null, rv: null, rate: null, err: '', busy: false, asked: false, dy: {}, rg: 30, mt: 'views' };
   var VIEWS = { mylisting: 1, mlreviews: 1, mlshare: 1, mlsettings: 1, mldash: 1 };
   var P = {
     home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', star: '<path d="M12 3l2.7 5.6 6.1.900-4.4 4.3 1 6.100L12 17l-5.4 2.9 1-6.100L3.2 9.500l6.1-.900z"/>',
@@ -73,8 +73,8 @@
   function load(force) {
     if (!sb() || (!force && Date.now() - lastLoad < 20000)) return; lastLoad = Date.now();
     var q = function (n, a) { return rpc(n, a).catch(function () { return undefined; }); };
-    Promise.all([q('bp_my_claim'), q('bp_my_listing'), q('my_listing_stats', { days: 30 }), D.claim || D.own ? null : q('bp_my_license')]).then(function (r) {
-      if (r[0] !== undefined) D.claim = r[0] || null; if (r[1] !== undefined) D.li = r[1] || null; if (r[2] !== undefined) D.st = r[2] || null;
+    Promise.all([q('bp_my_claim'), q('bp_my_listing'), q('my_listing_daily', { days: D.rg }), D.claim || D.own ? null : q('bp_my_license')]).then(function (r) {
+      if (r[0] !== undefined) D.claim = r[0] || null; if (r[1] !== undefined) D.li = r[1] || null; if (r[2] && Array.isArray(r[2].views)) D.dy[r[2].days] = r[2];
       if (r[3] && r[3].linked) D.own = String(r[3].linked.lic || '').replace(/\D/g, '');
       D.ready = true; menu(); draw();
       if (D.claim && !D.claim.email_ok && !D.mail) { D.mail = 1; rpc('bp_mark_email_verified').then(function (ok) { if (ok) load(true); }, function () {}); }
@@ -123,12 +123,20 @@
     var b = function (on, i, t, act) { return '<button type="button" aria-pressed="' + on + '"' + (on ? '' : ' onclick="' + act + '"') + '>' + ic(i) + '<span>' + t + '</span></button>'; };
     return b(listing, 'home', 'My listing', 'bpNav(\'mylisting\')') + b(!listing, unlocked() ? 'grid' : 'lock', 'Dashboard', 'bpMyListing.full()');
   }
-  function swt(listing) { return '<div class="ml-swt" role="group" aria-label="Switch between your listing and your dashboard">' + sides(listing) + '</div>'; }
+  /* the mint pill slides from where it was to where it is now. Opening the other side draws a new switch, and the page is
+     drawn again when its numbers land, so a switch drawn halfway through picks the slide up where the last one left off */
+  var SL = {}, SLIDE = 400;
+  function pill(k, i, n) {
+    var p = SL[k] = SL[k] || { i: i, f: i, at: 0 }; if (p.i !== i) { p.f = p.i; p.i = i; p.at = Date.now(); }
+    var e = Date.now() - p.at, go = e < SLIDE;
+    return ['ml-swt' + (go ? ' go' : ''), '--n:' + n + ';--i:' + i + (go ? ';--f:' + p.f + ';--d:-' + e + 'ms' : ''), '<i class="ml-pill" aria-hidden="true"></i>'];
+  }
+  function swt(listing) { var p = pill('side', listing ? 0 : 1, 2); return '<div class="' + p[0] + '" style="' + p[1] + '" role="group" aria-label="Switch between your listing and your dashboard">' + p[2] + sides(listing) + '</div>'; }
   function banner() {
     var show = M.has() && !D.on, acts = $('hlTacts'), area = $('bpxViewArea'), t = $('mlTop'), b = $('mlBan');
-    if (show && !t && acts) { t = document.createElement('div'); t.id = 'mlTop'; t.innerHTML = swt(false); acts.parentNode.insertBefore(t, acts); }
-    if (show && !b && area) { b = document.createElement('div'); b.id = 'mlBan'; b.innerHTML = swt(false); area.parentNode.insertBefore(b, area); }
-    if (t) t.hidden = !show; if (b) b.hidden = !show || window._bpCurView !== 'dashboard';
+    if (show && !t && acts) { t = document.createElement('div'); t.id = 'mlTop'; t.hidden = true; acts.parentNode.insertBefore(t, acts); }
+    if (show && !b && area) { b = document.createElement('div'); b.id = 'mlBan'; b.hidden = true; area.parentNode.insertBefore(b, area); }
+    [[t, show], [b, show && window._bpCurView === 'dashboard']].forEach(function (x) { if (!x[0]) return; if (x[1] && x[0].hidden) x[0].innerHTML = swt(false); x[0].hidden = !x[1]; });
   }
   /* to the dashboard. Until they unlock it, that side is a locked page that says what is in there (PAGE.mldash) */
   M.full = function (v) { v = v || 'dashboard'; if (unlocked()) return bpNav(v); D.go = v; bpNav('mldash'); };
@@ -197,9 +205,47 @@
     var n = L.filter(function (x) { return x[0]; }).length;
     return '<section class="ml-card"><h2>' + (n < L.length ? 'Make your listing stronger' : 'Your listing is complete') + '</h2><div class="ml-bar" role="progressbar" aria-label="Listing steps done" aria-valuemin="0" aria-valuemax="' + L.length + '" aria-valuenow="' + n + '"><i style="width:' + Math.round(n / L.length * 100) + '%"></i></div><p class="ml-mut">' + n + ' of ' + L.length + ' done</p><ul class="ml-todo">' + L.map(function (x) { return row(x[0], x[1], x[2], x[3]); }).join('') + '</ul></section>';
   }
+  /* ---------- your stats: four numbers, and the one they tap drawn day by day ---------- */
+  var MT = [['shown', 'Shown in search', 'time shown in search', 'times shown in search'], ['views', 'Page visits', 'page visit', 'page visits'], ['calls', 'Taps to call', 'tap to call', 'taps to call'], ['website', 'Website visits', 'website visit', 'website visits']];
+  var fmt = function (n) { return (+n || 0).toLocaleString('en-US'); }, sum = function (a) { return (a || []).reduce(function (x, y) { return x + (+y || 0); }, 0); };
+  function dayOf(from, i) { var d = new Date(from + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + i); return d; }
+  function dstr(d, wk) { return d.toLocaleDateString('en-US', wk ? { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' } : { month: 'short', day: 'numeric', timeZone: 'UTC' }); }
+  function unit(m, n) { return fmt(n) + ' ' + (n === 1 ? m[2] : m[3]); }
+  function shot() { return D.dy[D.rg] || D.dy[30] || D.dy[7] || D.dy[90]; }
+  function hasStats() { var s = shot(); return !!s && (liveNow() || MT.some(function (m) { return sum(s[m[0]]); })); }
+  function bars(s, m) {
+    /* days before BuilderPro started counting are left off; three months are drawn week by week */
+    var a = (s[m[0]] || []).map(Number), i0 = s.since ? Math.max(0, Math.round((new Date(s.since) - new Date(s.from)) / 864e5)) : 0; if (i0 >= a.length) i0 = 0;
+    var pts = [], step = s.days > 31 && a.length - i0 > 31 ? 7 : 1, i, j;
+    for (i = a.length; i > i0; i -= step) { j = Math.max(i0, i - step); pts.unshift({ n: sum(a.slice(j, i)), l: step > 1 ? dstr(dayOf(s.from, j)) + ' to ' + dstr(dayOf(s.from, i - 1)) : dstr(dayOf(s.from, j), 1), d: dstr(dayOf(s.from, j)) }); }
+    var top = Math.max.apply(0, pts.map(function (p) { return p.n; })), tot = sum(a);
+    if (!tot) return '<p class="ml-none">No ' + m[3] + ' in the last ' + s.days + ' days. ' + (publicUrl() ? 'Sending people your link is the quickest way to start. <button type="button" class="ml-lnk" onclick="bpNav(\'mlshare\')">Get my link</button>' : '') + '</p>';
+    var best = pts.filter(function (p) { return p.n === top; })[0];
+    return '<div class="ml-chh"><span id="mlDay" data-t="' + m[1] + (step > 1 ? ' each week' : ' each day') + '">' + m[1] + (step > 1 ? ' each week' : ' each day') + '</span><span>Most: ' + fmt(top) + '</span></div>'
+      + '<div class="ml-ch" role="img" aria-label="' + esc(unit(m, tot) + ' in the last ' + s.days + ' days. The most was ' + fmt(top) + ', ' + best.l) + '" onpointerleave="bpMyListing.day()">' + pts.map(function (p) { return '<span data-l="' + esc(p.l + ': ' + unit(m, p.n)) + '" onpointerenter="bpMyListing.day(this)" onpointerdown="bpMyListing.day(this)"><i style="height:' + (p.n ? Math.max(4, Math.round(p.n / top * 100)) : 0) + '%"></i></span>'; }).join('') + '</div>'
+      + '<div class="ml-chx" aria-hidden="true"><span>' + pts[0].d + '</span><span>' + (step > 1 ? 'This week' : 'Today') + '</span></div>'
+      + (i0 ? '<p class="ml-mut">Counting started ' + dstr(dayOf(s.since, 0)) + '.</p>' : '');
+  }
+  M.day = function (el) {
+    var t = $('mlDay'); if (!t) return; [].forEach.call(document.querySelectorAll('.ml-ch .on'), function (x) { x.classList.remove('on'); });
+    if (el) el.classList.add('on'); t.textContent = el ? el.getAttribute('data-l') : t.getAttribute('data-t');
+  };
   function stats() {
-    var s = D.st || {}, f = function (n) { return (+n || 0).toLocaleString('en-US'); };
-    return '<section class="ml-card"><h2>Last 30 days</h2>' + (liveNow() || +s.shown || +s.views ? '<dl class="ml-st"><div><dd>' + f(s.shown) + '</dd><dt>Times shown in search</dt></div><div><dd>' + f(s.views) + '</dd><dt>Page visits</dt></div><div><dd>' + f(s.calls) + '</dd><dt>Taps to call</dt></div></dl>' : '<p class="ml-mut">Counting starts when your listing goes live.</p>')
+    var s = shot(), m = MT.filter(function (x) { return x[0] === D.mt; })[0], R = [7, 30, 90], p = pill('range', Math.max(0, R.indexOf(D.rg)), 3), wait = s.days !== D.rg;
+    return '<section class="ml-card ml-stats"' + (wait ? ' aria-busy="true"' : '') + '><div class="ml-sth"><h2>Your stats</h2><div class="' + p[0] + ' sm" style="' + p[1] + '" role="group" aria-label="How far back">' + p[2]
+      + R.map(function (n) { return '<button type="button" aria-pressed="' + (n === D.rg) + '" onclick="bpMyListing.range(' + n + ')"><span>' + n + ' days</span></button>'; }).join('') + '</div></div><div class="ml-tiles">'
+      + MT.map(function (x) { var n = sum(s[x[0]]), pv = s.prev ? +s.prev[x[0]] || 0 : null, df = pv === null ? 0 : n - pv;
+        return '<button type="button" aria-pressed="' + (x[0] === D.mt) + '" onclick="bpMyListing.metric(\'' + x[0] + '\')"><span>' + x[1] + '</span><b>' + fmt(n) + '</b>' + (pv === null ? '' : '<small' + (df > 0 ? ' class="up"' : '') + '>' + (df ? fmt(Math.abs(df)) + (df > 0 ? ' more' : ' fewer') + ' than the ' + s.days + ' days before' : 'Same as the ' + s.days + ' days before') + '</small>') + '</button>'; }).join('')
+      + '</div><div class="ml-chw">' + bars(s, m) + '</div></section>';
+  }
+  M.metric = function (k) { D.mt = k; draw(); };
+  M.range = function (n) {
+    D.rg = n; draw(); if (D.dy[n]) return;
+    rpc('my_listing_daily', { days: n }).then(function (r) { if (!r || !Array.isArray(r.views)) throw 0; D.dy[n] = r; if (D.rg === n) draw(); }, function () { fail(); }).catch(fail);
+    function fail() { if (D.rg !== n) return; var s = shot(); if (s) D.rg = s.days; draw(); toast('Couldn’t load those stats. Check your connection and try again.', 'warning'); }
+  };
+  function tip() {
+    return '<section class="ml-card ml-stack">' + (hasStats() || !D.ready ? '' : '<h2>Your stats</h2><p class="ml-mut">Counting starts when your listing goes live. You’ll see how often you show up in search, who opens your page and who taps to call.</p>')
       + '<div class="ml-tip"><p>Got a new customer? Send them an estimate they can approve on their phone.</p><button type="button" class="ml-btn" onclick="bpMyListing.full(\'estimates\')">Write an estimate</button></div></section>';
   }
 
@@ -214,7 +260,7 @@
     mylisting: function () {
       var s = status();
       return '<header class="ml-hd"><div><h1>My listing</h1><p class="ml-stt ' + s[0] + '" role="status">' + esc(s[1]) + '</p></div>' + swt(true) + '</header>'
-        + '<div class="ml-cols"><div>' + card() + '</div><div>' + todo() + stats() + grow('ph') + '</div></div>';
+        + (hasStats() ? stats() : '') + '<div class="ml-cols"><div>' + card() + tip() + '</div><div>' + todo() + grow('ph') + '</div></div>';
     },
     mlreviews: function () {
       var r = D.rv || {}, L = r.list || [], u = reviewUrl(), jobs = D.li && +D.li.bp_count;

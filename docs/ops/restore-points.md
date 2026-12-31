@@ -797,3 +797,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-31 claiming a listing opens on My listing, license photo check (20261231b): restore to 009a19d
 - 2026-12-31 switch between My listing and the dashboard (20261231c): restore to 3f3d5d9
 - 2026-12-31 Dashboard side of the switch is a locked page until it is unlocked (20261231d): restore to 7857d16 (123 of 123 tests)
+- 2026-12-31 Stats card on My listing, sliding switch (20261231e): restore to d59435e
