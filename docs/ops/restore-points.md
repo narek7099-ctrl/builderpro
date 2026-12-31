@@ -793,3 +793,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2026-12-30 financed jobs: the customer's own lender, with payments recorded as they arrive (20261230d): restore to 32b0f70
 - 2026-12-30 server: customer-portal version 28 deployed (homeowner page for a customer's own lender); the version before it is 27, the file at 9c751b5
 - 2026-12-30 white-background logo on every icon: browser tab, home screen, installed app, phone app icons and opening screens (20261230e): restore to 44c09f0
+- 2026-12-31 camera button centred in the phone Check a contractor box (20261231a): restore to cf255fc
