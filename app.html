@@ -142,9 +142,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20261231-20261231a">
-<link rel="stylesheet" href="site/present.css?v=20261231-20261231a">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261231-20261231a"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20261231-20261231b">
+<link rel="stylesheet" href="site/present.css?v=20261231-20261231b">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20261231-20261231b"}}</script>
 
 
 <style id="bpi-icons">
@@ -3201,7 +3201,7 @@ function bpLogout(force){
   document.getElementById('bpxLogin').style.display='flex';if(window.bpLgStep)bpLgStep(1);
   document.getElementById('bpxPassword').value='';
 }
-var BPVIEWS={reviews:{t:'Reviews',s:'What your customers said about your work, and your replies.'},assets:{t:'Equipment',s:''},connections:{t:'Connections',s:''},aiteam:{t:'AI Team',s:''},crewdash:{t:'Home',s:''},crewclock:{t:'Time clock',s:''},crewhome:{t:'My crew',s:''},crewprojects:{t:'Jobs',s:''},crewid:{t:'My ID',s:''},crewmsgs:{t:'Messages',s:''},subjobs:{t:'Jobs',s:''},subinvoices:{t:'Invoices',s:''},subchanges:{t:'Change orders',s:''},subcomply:{t:'Compliance',s:''},subcompany:{t:'My company',s:''},subs:{t:'Subcontractors',s:''},routing:{t:'Driving routes',s:''},quote:{t:'Estimate',s:''},invoicebuilder:{t:'Invoice',s:''},teamchat:{t:'Team chat',s:''},dashboard:{t:'Dashboard',s:''},messaging:{t:'Texts',s:''},email:{t:'Email',s:''},contacts:{t:'Contacts',s:''},calendar:{t:'Calendar',s:''},closedeals:{t:'Close Deals',s:''},activejobs:{t:'Active jobs',s:''},installations:{t:'Installations',s:''},employees:{t:'Employees',s:''},finances:{t:'Finances',s:''},invoices:{t:'Invoices',s:''},estimates:{t:'Estimates',s:''},ledger:{t:'Income & expenses',s:''},finincome:{t:'Income',s:''},finexpenses:{t:'Expenses',s:''},finarchive:{t:'Tax years',s:''},payouts:{t:'Payouts',s:''},quickbooks:{t:'QuickBooks',s:''},checks:{t:'Lead stats',s:''},website:{t:'Website',s:''},automations:{t:'Automations',s:''},leadsources:{t:'Lead Sources',s:''},marketing:{t:'Ads & Listings',s:''},social:{t:'Social Media',s:''},competitors:{t:'Competitors',s:''},reputation:{t:'Reputation',s:''},supply:{t:'Order materials',s:''},supplyorders:{t:'Orders',s:''},matlists:{t:'Order lists',s:''},receipts:{t:'Receipts',s:''},prices:{t:'Prices',s:''},mattemplates:{t:'Templates',s:''},suppliers:{t:'Suppliers',s:''},calculator:{t:'Calculators',s:''},customize:{t:'Customize',s:''},ai:{t:''+BP_AI_NAME+' AI',s:''},settings:{t:'Settings',s:''}};
+var BPVIEWS={mylisting:{t:'My listing',s:''},mlreviews:{t:'Reviews',s:''},mlshare:{t:'Share',s:''},mlsettings:{t:'Settings',s:''},reviews:{t:'Reviews',s:'What your customers said about your work, and your replies.'},assets:{t:'Equipment',s:''},connections:{t:'Connections',s:''},aiteam:{t:'AI Team',s:''},crewdash:{t:'Home',s:''},crewclock:{t:'Time clock',s:''},crewhome:{t:'My crew',s:''},crewprojects:{t:'Jobs',s:''},crewid:{t:'My ID',s:''},crewmsgs:{t:'Messages',s:''},subjobs:{t:'Jobs',s:''},subinvoices:{t:'Invoices',s:''},subchanges:{t:'Change orders',s:''},subcomply:{t:'Compliance',s:''},subcompany:{t:'My company',s:''},subs:{t:'Subcontractors',s:''},routing:{t:'Driving routes',s:''},quote:{t:'Estimate',s:''},invoicebuilder:{t:'Invoice',s:''},teamchat:{t:'Team chat',s:''},dashboard:{t:'Dashboard',s:''},messaging:{t:'Texts',s:''},email:{t:'Email',s:''},contacts:{t:'Contacts',s:''},calendar:{t:'Calendar',s:''},closedeals:{t:'Close Deals',s:''},activejobs:{t:'Active jobs',s:''},installations:{t:'Installations',s:''},employees:{t:'Employees',s:''},finances:{t:'Finances',s:''},invoices:{t:'Invoices',s:''},estimates:{t:'Estimates',s:''},ledger:{t:'Income & expenses',s:''},finincome:{t:'Income',s:''},finexpenses:{t:'Expenses',s:''},finarchive:{t:'Tax years',s:''},payouts:{t:'Payouts',s:''},quickbooks:{t:'QuickBooks',s:''},checks:{t:'Lead stats',s:''},website:{t:'Website',s:''},automations:{t:'Automations',s:''},leadsources:{t:'Lead Sources',s:''},marketing:{t:'Ads & Listings',s:''},social:{t:'Social Media',s:''},competitors:{t:'Competitors',s:''},reputation:{t:'Reputation',s:''},supply:{t:'Order materials',s:''},supplyorders:{t:'Orders',s:''},matlists:{t:'Order lists',s:''},receipts:{t:'Receipts',s:''},prices:{t:'Prices',s:''},mattemplates:{t:'Templates',s:''},suppliers:{t:'Suppliers',s:''},calculator:{t:'Calculators',s:''},customize:{t:'Customize',s:''},ai:{t:''+BP_AI_NAME+' AI',s:''},settings:{t:'Settings',s:''}};
 /* ---- sidebar: five branches, each a page or a group of pages ---- */
 var BP_ICO={
   dashboard:'<rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>',
@@ -3275,11 +3275,12 @@ function bpNav(v){
   var area=document.getElementById('bpxViewArea');
   var again=window._bpCurView===v&&!!area.firstChild;
   window._bpCurView=v;
+  if(window.bpMyListing)bpMyListing.mode(v);   /* portal/mylisting.js: the simple home, or the full dashboard */
   if(window.bpShell)bpShell.sync(v);
   else document.getElementById('bpxVtitle').textContent=BPVIEWS[v].t;
   if(!again){ bpSpin(true); area.classList.remove('bpx-in');void area.offsetWidth; }
   if(bpLocked(v)){ area.innerHTML=bpUpgradeCard(v); bpSpin(false); area.classList.add('bpx-in'); if(!again)bpScrollTop(); return; }
-  ({assets:function(){window.bpAssetsPage?bpAssetsPage():bpSpin(false);},crewdash:function(){window.bpCrewDash?bpCrewDash():bpSpin(false);},crewclock:window.bpCrewClock,crewhome:window.bpCrewHome,crewprojects:window.bpCrewProjects,crewid:window.bpCrewId,crewmsgs:function(){window.bpCrewMsgs?bpCrewMsgs():bpSpin(false);},subjobs:function(){window.bpSubJobs?bpSubJobs():bpSpin(false);},subinvoices:function(){window.bpSubInvoices?bpSubInvoices():bpSpin(false);},subchanges:function(){window.bpSubChanges?bpSubChanges():bpSpin(false);},subcomply:function(){window.bpSubComply?bpSubComply():bpSpin(false);},subcompany:function(){window.bpSubCompany?bpSubCompany():bpSpin(false);},subs:function(){window.bpSubsPage?bpSubsPage():bpSpin(false);},quote:function(){window.bpQuotePage?bpQuotePage():bpSpin(false);},invoicebuilder:function(){window.bpInvoicePage?bpInvoicePage():bpSpin(false);},routing:function(){/* 2026-12-07: Driving routes is a pop-up on Active jobs now */setTimeout(function(){bpNav('activejobs');setTimeout(function(){if(window.bpRoutesOpen)bpRoutesOpen();},400);},0);},teamchat:function(){window.bpTeamChat?bpTeamChat():bpSpin(false);},dashboard:bpDashboard,messaging:bpMessaging,email:bpEmailPage,contacts:bpContacts,calendar:bpCalendar,closedeals:bpCloseDeals,activejobs:bpActiveJobs,employees:bpEmployees,installations:function(){window.bpInstalls?bpInstalls():bpSpin(false);},finances:bpFinOverview,invoices:bpFinInvoices,estimates:bpFinEstimates,ledger:bpFinLedger,finincome:bpFinIncome,finexpenses:bpFinExpenses,finarchive:function(){window.bpFinArchive?bpFinArchive():bpSpin(false);},payouts:bpPayouts,quickbooks:function(){window.bpQuickBooks?bpQuickBooks():bpSpin(false);},checks:function(){window.bpChecks?bpChecks():bpSpin(false);},reviews:function(){window.bpReviewsPage?bpReviewsPage():bpSpin(false);},website:function(){window.bpWebsite?bpWebsite():bpSpin(false);},connections:function(){window.bpWebConnections?bpWebConnections():bpSpin(false);},leadsources:bpLeadSources,automations:function(){window.bpAutomations?bpAutomations():bpSpin(false);},marketing:bpMarketing,social:bpSocial,competitors:bpCompetitors,supply:bpSupply,supplyorders:bpSupplyOrders,suppliers:bpSuppliers,matlists:function(){window.bpMatLists?bpMatLists():bpSpin(false);},receipts:function(){/* 2026-12-08: receipts & bills are part of Finances → Expenses */setTimeout(function(){bpNav('finexpenses');setTimeout(function(){var h=document.getElementById('finRcpHost');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});},500);},0);},prices:function(){window.bpPrices?bpPrices():bpSpin(false);},mattemplates:function(){window.bpMatTemplates?bpMatTemplates():bpSpin(false);},reputation:bpReputation,calculator:bpCalculator,customize:bpCustomizeView,ai:bpAiView,settings:bpSettings,aiteam:function(){window.bpAiTeam?bpAiTeam():bpSpin(false);}}[v])();
+  ({assets:function(){window.bpAssetsPage?bpAssetsPage():bpSpin(false);},crewdash:function(){window.bpCrewDash?bpCrewDash():bpSpin(false);},crewclock:window.bpCrewClock,crewhome:window.bpCrewHome,crewprojects:window.bpCrewProjects,crewid:window.bpCrewId,crewmsgs:function(){window.bpCrewMsgs?bpCrewMsgs():bpSpin(false);},subjobs:function(){window.bpSubJobs?bpSubJobs():bpSpin(false);},subinvoices:function(){window.bpSubInvoices?bpSubInvoices():bpSpin(false);},subchanges:function(){window.bpSubChanges?bpSubChanges():bpSpin(false);},subcomply:function(){window.bpSubComply?bpSubComply():bpSpin(false);},subcompany:function(){window.bpSubCompany?bpSubCompany():bpSpin(false);},subs:function(){window.bpSubsPage?bpSubsPage():bpSpin(false);},quote:function(){window.bpQuotePage?bpQuotePage():bpSpin(false);},invoicebuilder:function(){window.bpInvoicePage?bpInvoicePage():bpSpin(false);},routing:function(){/* 2026-12-07: Driving routes is a pop-up on Active jobs now */setTimeout(function(){bpNav('activejobs');setTimeout(function(){if(window.bpRoutesOpen)bpRoutesOpen();},400);},0);},teamchat:function(){window.bpTeamChat?bpTeamChat():bpSpin(false);},dashboard:bpDashboard,messaging:bpMessaging,email:bpEmailPage,contacts:bpContacts,calendar:bpCalendar,closedeals:bpCloseDeals,activejobs:bpActiveJobs,employees:bpEmployees,installations:function(){window.bpInstalls?bpInstalls():bpSpin(false);},finances:bpFinOverview,invoices:bpFinInvoices,estimates:bpFinEstimates,ledger:bpFinLedger,finincome:bpFinIncome,finexpenses:bpFinExpenses,finarchive:function(){window.bpFinArchive?bpFinArchive():bpSpin(false);},payouts:bpPayouts,quickbooks:function(){window.bpQuickBooks?bpQuickBooks():bpSpin(false);},checks:function(){window.bpChecks?bpChecks():bpSpin(false);},reviews:function(){window.bpReviewsPage?bpReviewsPage():bpSpin(false);},website:function(){window.bpWebsite?bpWebsite():bpSpin(false);},connections:function(){window.bpWebConnections?bpWebConnections():bpSpin(false);},leadsources:bpLeadSources,automations:function(){window.bpAutomations?bpAutomations():bpSpin(false);},marketing:bpMarketing,social:bpSocial,competitors:bpCompetitors,supply:bpSupply,mylisting:function(){bpMyListing.draw();},mlreviews:function(){bpMyListing.draw();},mlshare:function(){bpMyListing.draw();},mlsettings:function(){bpMyListing.draw();},supplyorders:bpSupplyOrders,suppliers:bpSuppliers,matlists:function(){window.bpMatLists?bpMatLists():bpSpin(false);},receipts:function(){/* 2026-12-08: receipts & bills are part of Finances → Expenses */setTimeout(function(){bpNav('finexpenses');setTimeout(function(){var h=document.getElementById('finRcpHost');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});},500);},0);},prices:function(){window.bpPrices?bpPrices():bpSpin(false);},mattemplates:function(){window.bpMatTemplates?bpMatTemplates():bpSpin(false);},reputation:bpReputation,calculator:bpCalculator,customize:bpCustomizeView,ai:bpAiView,settings:bpSettings,aiteam:function(){window.bpAiTeam?bpAiTeam():bpSpin(false);}}[v])();
   area.classList.add('bpx-in');
   if(!again)bpScrollTop();
 }
@@ -13555,6 +13556,7 @@ async function bpSettingsPull(){
     }
     /* settings saved on this device before the server table existed: send them up once */
     else if(r&&!r.error&&sameOwner&&!(window.bpTeamIsCrew&&bpTeamIsCrew())){ var loc=bpSettingsGet(); if(loc&&Object.keys(loc).length) bpSettingsPush(loc); }
+    if(r&&!r.error&&window.bpMyListing) bpMyListing.pulled();
   }catch(e){}
 }
 function bpDataUrlToBlob(d){var parts=d.split(',');var mime=(parts[0].match(/:(.*?);/)||[])[1]||'image/png';var bin=atob(parts[1]);var n=bin.length;var arr=new Uint8Array(n);while(n--)arr[n]=bin.charCodeAt(n);return new Blob([arr],{type:mime});}
@@ -13926,11 +13928,11 @@ window.bpListingStatus=async function(){
   if(d.block==='email'){ var v=await BP_SB.rpc('bp_mark_email_verified').then(function(x){return x&&x.data;},function(){return false;}); if(v){ d.block=''; d.listed=true; } }
   var M={review:['visibility_off','Hidden while BuilderPro reviews reports about this listing.'],card:['credit_card','Add a card to your trial to show up in Find a Pro.'],
     email:['mark_email_unread','Confirm your email to show up in Find a Pro.'],plan:['block','Your plan isn\'t active, so your listing is hidden.'],name:['badge','Add your business name to show up.'],
-    phone:['call','Add your business phone (10 digits) to show up.']};
+    phone:['call','Add your business phone (10 digits) to show up.'],claim:['badge','Send a photo of your license card and your listing goes live once we\u2019ve checked it.']};
   if(d.listed){ el.innerHTML='<span class=ms>check_circle</span><span>Live in Find a Pro. <a href="'+(d.id?'/?id='+encodeURIComponent(d.id):'/')+'" target="_blank" rel="noopener">See it</a></span>'; el.className='st-lststat ok'; return; }
   var m=M[d.block]; if(!m){ el.innerHTML=''; el.className='st-lststat'; return; }
   el.className='st-lststat';
-  el.innerHTML='<span class=ms>'+m[0]+'</span><span>'+m[1]+(d.block==='email'?' <button type="button" class="bpx-btn ghost" style="width:auto;padding:6px 12px;margin-left:6px" onclick="bpListingEmail(this)">Send me the link</button>':d.block==='card'?' <a href="signup.html?step=pay">Add card</a>':'')+'</span>';
+  el.innerHTML='<span class=ms>'+m[0]+'</span><span>'+m[1]+(d.block==='email'?' <button type="button" class="bpx-btn ghost" style="width:auto;padding:6px 12px;margin-left:6px" onclick="bpListingEmail(this)">Send me the link</button>':d.block==='claim'?' <button type="button" class="bpx-btn ghost" style="width:auto;padding:6px 12px;margin-left:6px" onclick="bpMyListing.openPhoto()">Send a photo</button>':d.block==='card'?' <a href="signup.html?step=pay">Add card</a>':'')+'</span>';
 };
 /* 2026-12-09: the California license this account is connected to (bp_my_license), or "is one of these
    yours?" when the business name matches licenses the board lists. Connected listings show "CA license
@@ -13947,18 +13949,17 @@ window.bpCaLicStatus=async function(){
     el.className='st-calic ok';
     el.innerHTML='<span class=ms>verified</span><span><b>Connected to California license #'+bpEsc(L.lic)+'</b> ('+bpEsc(bpCaTitle(L.name))+(bpCaTrades(L.classes)?' · '+bpEsc(bpCaTrades(L.classes)):'')+(yr?' · licensed since '+bpEsc(yr):'')+'). Homeowners see “CA license verified” on your listing. <button type="button" class="st-calic-x" onclick="bpCaUnlink(this)">Not my business</button></span>';
     return;}
+  /* a claim that is waiting on the license photo, or on us (2026-12-31) */
+  var k=window.bpMyListing?await bpMyListing.state():null; el=document.getElementById('set-calic'); if(!el)return;
+  if(k&&/^(started|pending|rejected)$/.test(k.status)){ el.className='st-calic ask';
+    el.innerHTML='<span class=ms>badge</span><span><b>'+(k.status==='pending'?'We\u2019re checking your photo for license #'+bpEsc(k.lic):'Is license #'+bpEsc(k.lic)+' yours?')+'</b> '+(k.status==='pending'?'Your license shows here once it\u2019s approved.':(k.status==='rejected'&&k.note?bpEsc(k.note)+' ':'')+'Send a photo of your license card to connect it. <button type="button" class="st-calic-x" onclick="bpMyListing.openPhoto()">Send a photo</button>')+'</span>'; return; }
   var m=(d.maybe||[]).filter(function(x){return !x.taken;});
   if(!m.length){el.innerHTML='';el.className='st-calic';return;}
   el.className='st-calic ask';
   el.innerHTML='<span class=ms>badge</span><span><b>Is one of these your business?</b> The California license board lists '+(m.length===1?'a license':m.length+' licenses')+' under your business name. Connect yours and homeowners see “CA license verified”.'
     +'<span class="st-calic-l">'+m.map(function(x){return '<button type="button" onclick="bpCaClaim(\''+bpEsc(String(x.lic).replace(/\D/g,''))+'\',this)"><b>'+bpEsc(bpCaTitle(x.name))+'</b><small>#'+bpEsc(x.lic)+(x.city?' · '+bpEsc(bpCaTitle(x.city)):'')+(bpCaTrades(x.classes)?' · '+bpEsc(bpCaTrades(x.classes)):'')+'</small><em>This is me</em></button>';}).join('')+'</span></span>';
 };
-window.bpCaClaim=async function(lic,b){
-  if(b)b.disabled=true;
-  var r=await BP_SB.rpc('bp_claim_license',{p_lic:lic}).then(function(x){return x&&x.data;},function(){return null;});
-  if(r&&r.ok){ if(window.bpCelebrate)try{bpCelebrate('License connected','Homeowners now see “CA license verified” on your listing.');}catch(e){} bpCaLicStatus(); return; }
-  if(b)b.disabled=false; if(window.bpToast)bpToast((r&&r.error)||'Couldn\'t connect that license. Try again.','error');
-};
+window.bpCaClaim=function(lic,b){ return bpMyListing.claim(lic,b); };   /* asks for a photo of the license card (portal/mylisting.js) */
 window.bpCaUnlink=async function(b){
   if(b)b.disabled=true;
   await BP_SB.rpc('bp_unlink_license').then(function(){},function(){});
@@ -15900,7 +15901,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
   else{if(v==='geist')d.removeAttribute('data-bpfont');else d.setAttribute('data-bpfont',v);}
   if(btn){var p=btn.parentNode.children;for(var i=0;i<p.length;i++)p[i].classList.toggle('on',p[i]===btn);}};
 </script>
-<link rel="stylesheet" href="portal/app.css?v=045e8c61f7" data-bundle>
+<link rel="stylesheet" href="portal/app.css?v=1daf5514c2" data-bundle>
 <script src="portal/nohover.js?v=20261201n1"></script>
 <script src="portal/team.js?v=20261225c"></script>
 <script src="portal/lead-senders.js?v=20260925a"></script>
@@ -15970,11 +15971,11 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261225j"></script>
 <script src="portal/website.js?v=20261225e"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20261231-20261231a"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20261231-20261231a"></script>
-<script src="site/vendor/SplitText.min.js?v=20261231-20261231a"></script>
-<script src="site/site.js?v=20261231-20261231a"></script>
-<script src="site/present.js?v=20261231-20261231a"></script>
+<script src="site/vendor/gsap.min.js?v=20261231-20261231b"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20261231-20261231b"></script>
+<script src="site/vendor/SplitText.min.js?v=20261231-20261231b"></script>
+<script src="site/site.js?v=20261231-20261231b"></script>
+<script src="site/present.js?v=20261231-20261231b"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261224k"></script>
@@ -15984,14 +15985,15 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/portfolio.js?v=20261229g"></script>
 <script src="portal/prolist.js?v=20261229g"></script>
 <script src="portal/motion.js?v=20261224k"></script>
-<script src="portal/shell.js?v=20261225h"></script>
-<script src="portal/mobile.js?v=20261225m"></script>
-<script src="portal/stpage.js?v=20261225g"></script>
+<script src="portal/shell.js?v=20261231b"></script>
+<script src="portal/mobile.js?v=20261231b"></script>
+<script src="portal/stpage.js?v=20261231b"></script>
 <script src="portal/onestep.js?v=20261225e"></script>
-<script src="portal/setmore.js?v=20261226c"></script>
+<script src="portal/setmore.js?v=20261231b"></script>
 <script src="portal/lockinfo.js?v=20261226c"></script>
 <script src="portal/share.js?v=20261208c1"></script>
 <script src="portal/lstprev.js?v=20261229g"></script>
+<script src="portal/mylisting.js?v=20261231b"></script>
 <script src="portal/guide.js?v=20261210d1"></script>
 <script src="portal/appfeel.js?v=20261226b"></script>
 <script src="portal/appnav.js?v=20261209s1"></script>
@@ -16004,7 +16006,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/notify.js?v=20261225c"></script>
 <script src="portal/contacts-import.js?v=20261208c1"></script>
 <script src="portal/pipeline.js?v=20261028a"></script>
-<script src="portal/tour.js?v=20261109b"></script>
+<script src="portal/tour.js?v=20261231b"></script>
 <script src="portal/native.js?v=20261224k"></script>
 <script src="portal/native-oauth.js?v=20261230b"></script>
 <script>/* a Google or Apple sign-in that was under way when the phone closed the app */if(window.bpNativeOAuthResume&&window.BP_SB)bpNativeOAuthResume(BP_SB).then(function(ok){if(ok){try{sessionStorage.setItem('bpOAuth','google');}catch(e){}location.reload();}});</script>
