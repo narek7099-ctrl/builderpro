@@ -577,6 +577,10 @@ tr.ac-row{cursor:pointer}tr.ac-row:hover td b{color:var(--pri)}
 .ss-err{display:flex;gap:10px;padding:10px 2px;border-top:1px solid var(--line);font-size:13px}.ss-err:first-of-type{border-top:0}
 .ss-err b{font-weight:600;flex:1;min-width:0;overflow-wrap:anywhere}.ss-err small{color:var(--mut);white-space:nowrap}
 @media (max-width:720px){.ss-hero{flex-wrap:wrap}.ss-hero>div:nth-child(2){flex:1;min-width:0}.ss-hero b{font-size:17px}.ss-hero .btn{margin-left:0;width:100%;justify-content:center;display:flex;gap:6px}.ss-row{grid-template-columns:minmax(0,1fr) 60px;gap:8px}.ss-bars{grid-column:1/-1;order:3;height:20px}.ss-ms{display:none}}
+
+.clm{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line);font-size:13.5px}.clm img{width:100%;max-height:260px;object-fit:contain;background:var(--soft);border-radius:var(--r1);display:block}.clm p{margin:4px 0 0}
+.clm-h{font-size:15.5px}.clm-t{margin-top:12px}.clm-t>div{display:grid;grid-template-columns:74px 1fr 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.clm-t>div:first-child{border:0}.clm-t span,.clm-t em{color:var(--mut);font-style:normal}.clm-t b{font-weight:600;overflow-wrap:anywhere}
+.clm-f{margin:10px 0 0;padding-left:18px;color:var(--mut)}.clm-f b{color:var(--ink)}.clm a{color:var(--pri-d)}.clm-a{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}@media (max-width:760px){.clm{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -1334,12 +1338,13 @@ async function viewHealth(){var r=await call('health-check',{op:'status'});hcDra
 async function hcRun(b){b.disabled=true;b.innerHTML='<i class="ti ti-loader-2"></i> Checking…';var r=await call('health-check',{op:'run'});if(!r||r.ok===false){b.disabled=false;b.textContent='Check now';say((r&&r.error)||'Failed');return}var s=await call('health-check',{op:'status'});hcDraw(r.data,s&&s.week,'');}
 /* Client requests that need a person: cancellations (already done in Stripe), website
    add-ons to build, phone numbers, failed setups. Enterprise first (priority support). */
-var REQKIND={walkthrough:['Wants a walkthrough','ti-calendar-event'],cancel:['Cancelled','ti-door-exit'],cancel_undone:['Kept their plan','ti-arrow-back-up'],website_addon:['Build a website','ti-world'],phone:['Phone number','ti-phone'],setup_failed:['Setup failed','ti-alert-triangle'],billing:['Billing','ti-receipt'],'account-delete':['Delete account','ti-trash'],listing_report:['Find a Pro report','ti-flag'],quote_request:['Homeowner wants quotes','ti-home-search']};
+var REQKIND={walkthrough:['Wants a walkthrough','ti-calendar-event'],cancel:['Cancelled','ti-door-exit'],cancel_undone:['Kept their plan','ti-arrow-back-up'],website_addon:['Build a website','ti-world'],phone:['Phone number','ti-phone'],setup_failed:['Setup failed','ti-alert-triangle'],billing:['Billing','ti-receipt'],'account-delete':['Delete account','ti-trash'],listing_report:['Find a Pro report','ti-flag'],quote_request:['Homeowner wants quotes','ti-home-search'],license_claim:['Claiming a listing','ti-id-badge-2']};
 async function viewReqs(){
   var r=await call('cc-requests',{op:'list'}); var d=(r&&r.data)||[];
+  var claims=d.filter(function(x){return x.kind==='license_claim'}); if(claims.length)d=claims.concat(d.filter(function(x){return x.kind!=='license_claim'}));
   (el('reqC')||NOEL).innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b>Requests</b><span class="muted" style="font-size:12px">'+(r&&r.ok===false?'':d.length?d.length+' open':'all handled')+'</span></div>'
     +(r&&r.ok===false?'<div class="muted" style="font-size:13px;margin-top:6px">'+esc(r.error||'Could not load requests.')+'</div>':'')
-    +(d.length?'<div style="margin-top:8px">'+d.map(function(x){var k=REQKIND[x.kind]||[x.kind,'ti-message'];
+    +(d.length?'<div style="margin-top:8px">'+d.map(function(x){if(x.claim)return claimCard(x);var k=REQKIND[x.kind]||[x.kind,'ti-message'];
       return '<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)"><i class="ti '+k[1]+'" style="font-size:18px;margin-top:2px"></i>'
         +'<div style="flex:1;min-width:0"><div style="font-size:13px"><b>'+esc(k[0])+'</b>'+(x.priority?' <span class="st warn" style="font-size:11px">Priority</span>':'')+' · '+esc(x.business||x.email||'')+'</div>'
         +'<div class="muted" style="font-size:12px;white-space:pre-wrap;margin-top:2px">'+esc(String(x.body||x.subject||'').slice(0,300))+'</div>'
@@ -1348,6 +1353,19 @@ async function viewReqs(){
           :'<button class="btn" style="padding:4px 10px;font-size:12px;flex:0 0 auto" onclick="reqDone(\''+esc(x.id)+'\',this)">Done</button>')+'</div>'}).join('')+'</div>'
       :'<div class="muted" style="font-size:13px;margin-top:6px">Nothing waiting on you.</div>');
 }
+/* someone claiming their listing (2026-12-31): the license card photo next to the state's record. Approve connects the
+   license to their account and their page goes live; "Ask for a new photo" sends them your note. The photo is deleted either way. */
+function claimCard(x){var c=x.claim,s=c.state,t=c.typed,cls=(s.classes||[]).join(', '),row=function(a,b,d){return '<div><span>'+a+'</span><b>'+esc(b||'Not given')+'</b><b>'+esc(d||'Not on file')+'</b></div>'};
+  var dig=function(v){return String(v||'').replace(/\D/g,'').slice(-10)};
+  return '<section class="clm" aria-label="License check for '+esc(x.business||'')+'"><div class="clm-p">'+(c.photo?'<a href="'+esc(c.photo)+'" target="_blank" rel="noopener"><img src="'+esc(c.photo)+'" alt="License card photo from '+esc(x.business||'')+'"></a>':'<p class="muted">The photo couldn’t be opened. Reload this page.</p>')+'</div>'
+    +'<div class="clm-b"><b class="clm-h">'+esc(x.business||'')+' wants to claim license #'+esc(c.lic)+'</b><p class="muted">Does the card show this name and number, and does it look like a real card in their hand?</p>'
+    +'<div class="clm-t"><div><span></span><em>They typed</em><em>State record</em></div>'+row('Business',x.business,s.dba||s.name)+row('Person',t.name,s.dba&&s.name!==s.dba?s.name:'')+row('Phone',t.phone,s.phone)+'</div>'
+    +'<ul class="clm-f">'+(dig(t.phone)&&dig(t.phone)===dig(s.phone)?'<li>The phone matches the state record.</li>':'')+'<li>License status: '+esc(s.status||'unknown')+(s.expires?', runs to '+esc(s.expires):'')+(cls?' · '+esc(cls):'')+'</li><li>'+esc(t.email)+(t.email_ok?', email confirmed':', email not confirmed yet')+'</li>'+(c.sends>1?'<li>Photo number '+c.sends+' from them.</li>':'')+(c.others?'<li><b>'+c.others+' other account'+(c.others>1?'s are':' is')+' claiming this license too.</b></li>':'')+'</ul>'
+    +'<p><a href="/?id='+encodeURIComponent('ca:'+c.lic)+'" target="_blank" rel="noopener">See the public page</a></p>'
+    +'<div class="clm-a"><button class="btn pri" onclick="claimOk(\''+esc(x.id)+'\',this)">Approve</button><button class="btn" onclick="claimNo(\''+esc(x.id)+'\',this)">Ask for a new photo</button></div></div></section>'}
+async function claimSend(b,o){b.disabled=true;var r=await call('cc-requests',Object.assign({op:'claim'},o));if(!r||r.ok===false){b.disabled=false;say((r&&r.error)||'That didn’t save. Try again.');return}say(o.action==='approve'?'Approved. Their page is theirs now.':'Sent. They’ll see your note in BuilderPro.',true);viewReqs();}
+async function claimOk(id,b){if(!await ask('Give this account control of the listing?'))return;claimSend(b,{id:id,action:'approve'});}
+async function claimNo(id,b){var n=await askText('What should they fix? They’ll see this.','The photo is hard to read. Lay the card flat in good light and send it again.');if(!n)return;claimSend(b,{id:id,action:'reject',note:n});}
 async function reqListing(id,act,b){if(!await ask(act==='restore'?'Keep this listing in Find a Pro and close its reports?':'Hide this listing from Find a Pro?'))return;b.disabled=true;var r=await call('cc-requests',{op:'listing',id:id,action:act});if(!r||r.ok===false){b.disabled=false;say((r&&r.error)||'Failed');return}viewReqs();}
 async function reqDone(id,b){b.disabled=true;var r=await call('cc-requests',{op:'done',id:id});if(!r||r.ok===false){b.disabled=false;say((r&&r.error)||'Failed');return}viewReqs();}
 /* Lisa's call minutes per account this month (usage-sync counts them every hour) */

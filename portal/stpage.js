@@ -30,9 +30,10 @@
     full();
   }
   var OWN = /^(payouts|quickbooks|finarchive|automations|calculator)$/;
+  function simple() { return !!(window.bpMyListing && bpMyListing.on()); }   /* My listing keeps its own menu and its own way back */
   function full() {
     var a = $('bpxApp'), s = st(), v = window._bpCurView; if (!a) return;
-    var page = v === 'settings' && !!s && !s.classList.contains('st-menu'), on = !phone() && (page || OWN.test(v));
+    var page = v === 'settings' && !!s && !s.classList.contains('st-menu'), on = !phone() && !simple() && (page || OWN.test(v));
     if (on !== a.classList.contains('bp-setfull')) {   /* only the menu slides: the page takes its new width at once, so nothing reflows while it moves */
       a.style.setProperty('transition', 'none', 'important'); clearTimeout(S.tr); S.tr = setTimeout(function () { a.style.removeProperty('transition'); }, 460);
     }
@@ -58,7 +59,7 @@
     if (S.fresh) S.open = S.go || (!S.list && sec !== S.last);
     S.fresh = false; S.go = false; S.list = false; S.last = sec;
     var body = s.querySelector('.st-body');
-    if (body && !body.querySelector('.st-back')) {
+    if (body && !simple() && !body.querySelector('.st-back')) {
       var bk = document.createElement('button'); bk.type = 'button'; bk.className = 'st-back';
       bk.innerHTML = '<span class="ms">chevron_left</span>Settings'; bk.onclick = back;
       body.insertBefore(bk, body.firstChild);

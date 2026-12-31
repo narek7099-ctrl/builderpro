@@ -188,6 +188,7 @@
         var lk = ks ? ks.every(function (k) { return locked(k[0]); }) : locked(g.id);
         grid += tile(ic || g.ico || g.id, label || g.l, "bpMobile.go('" + g.id + "')", { lock: lk });
       };
+      group('mylisting');
       group('calendar');
       if (allows('estimates')) grid += tile('inv', 'Estimates & invoices', "bpMobile.nav('estimates')", { lock: locked('estimates') });
       group('people', 'Employees'); group('finances'); group('aiteam');

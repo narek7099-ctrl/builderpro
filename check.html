@@ -4245,7 +4245,7 @@ function drawReport(p, id, rvd, crumb) {
     + '<div class="sx r2-full"><h2>The full record</h2><div class="r2-acc">' + acc.join('') + '</div></div>'
     + ratingHtml(p, id, rvd)
     + reviewsHtml(id, rvd)
-    + (p.rvOff ? '' : '<div class="sx"><div class="claim">' + hxIcon('shop') + '<div><b>Is this your business?</b><span>Claim this listing free to add your details and photos. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>')
+    + (p.rvOff ? '' : '<div class="sx"><div class="claim">' + hxIcon('shop') + '<div><b>Is this your business?</b><span>Claim this listing free to add your details and photos. <a href="/signup.html?claim=1&lic=' + String(id).replace(/\D/g, '') + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>')
     + '</div>' + repPanel(p) + '</div></div>' + mobileBar(p, false);
   $('main').innerHTML = h;
   if (rev && B) scoreCount(B.s);
@@ -6051,7 +6051,10 @@ function drawProfile() {
   var name = p.name || 'Contractor', trade = p.trade || '', city = p.city ? title(p.city) + (p.state ? ', ' + p.state : '') : '';
   if (S.viewed !== id) { S.viewed = id; T('profile_view', { pro: id }); }
   var tel = String(p.phone || '').replace(/[^\d+]/g, ''), sid = qid(id);
-  if (!member) return S.rep || p.rvOff ? drawReport(p, id, rvd, S.rep ? crumbR : crumb) : drawCompany(p, id, rvd, crumb);
+  if (!member) { if (S.rep || p.rvOff) drawReport(p, id, rvd, S.rep ? crumbR : crumb); else drawCompany(p, id, rvd, crumb); askReview(id); return; }
+  var cid = p.caLicense ? 'ca:' + p.caLicense : '';
+  if (cid && !RV[cid]) loadReviews(cid);
+  rvd = cid && RV[cid] && !RV[cid].loading ? RV[cid] : null;
   document.title = name + ' · BuilderPro';
   var bp = member && p.builderpro, yl = member && p.yelp;
   var rt = bp && bp.count ? bp : yl && yl.count ? yl : rvd && rvd.n ? { rating: +rvd.avg, count: rvd.n } : (p.rating ? { rating: p.rating, count: p.count } : null);
@@ -6081,9 +6084,10 @@ function drawProfile() {
     if (bp && bp.reviews) bp.reviews.forEach(function (r) { rv.push({ n: r.name || r.by || 'Homeowner', at: r.at || r.date || '', s: +r.rating || +r.stars || 0, t: r.text || r.body || '' }); });
     if (yl && yl.reviews) yl.reviews.forEach(function (r) { rv.push({ n: r.name || 'Yelp reviewer', at: r.at || '', s: +r.rating || 0, t: r.text || '', y: 1 }); });
     if (rv.length) {
-      h += '<div class="sx"><h2>Reviews</h2><div class="rv">' + rv.slice(0, 6).map(function (r) { var d = r.at ? new Date(r.at) : null; return '<div class="rv-i"><div class="who"><i>' + esc(initials(r.n)) + '</i><div><b>' + esc(r.n) + '</b><span>' + (d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '') + (r.y ? ' · on Yelp' : '') + '</span></div></div><div class="stars">' + stars(r.s) + '</div><p>' + esc(String(r.t).slice(0, 420)) + '</p></div>'; }).join('') + '</div>'
+      h += '<div class="sx"><h2>' + (cid ? 'From past jobs' : 'Reviews') + '</h2><div class="rv">' + rv.slice(0, 6).map(function (r) { var d = r.at ? new Date(r.at) : null; return '<div class="rv-i"><div class="who"><i>' + esc(initials(r.n)) + '</i><div><b>' + esc(r.n) + '</b><span>' + (d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '') + (r.y ? ' · on Yelp' : '') + '</span></div></div><div class="stars">' + stars(r.s) + '</div><p>' + esc(String(r.t).slice(0, 420)) + '</p></div>'; }).join('') + '</div>'
         + (yl && yl.url ? '<a class="yelp" href="' + esc(yl.url) + '" target="_blank" rel="noopener"><img src="/assets/brand/yelp.png" alt="">See all ' + yl.count + ' reviews on Yelp</a>' : '') + '</div>';
     }
+    if (cid) h += reviewsHtml(cid, rvd);
     h += permitsHtml(p);
     h += hireTips(p, true);
     h += '<div class="sx"><button type="button" class="rep" onclick="BPM.report(\'' + sid + '\')"><span class="ms" style="font-size:17px">flag</span>Report this listing</button></div>';
@@ -6125,7 +6129,7 @@ function drawCompany(p, id, rvd, crumb) {
     + '<div class="sx"><h2>About</h2><div class="cfx">' + fx.join('') + '</div><p class="muted">From the California Contractors State License Board\'s public list.</p></div>'
     + ratingHtml(p, id, rvd)
     + reviewsHtml(id, rvd)
-    + '<div class="sx"><div class="claim">' + hxIcon('shop') + '<div><b>Is this your business?</b><span>Claim this listing free to add your details, photos and reviews. <a href="/signup.html?business=' + encodeURIComponent(name) + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>'
+    + '<div class="sx"><div class="claim">' + hxIcon('shop') + '<div><b>Is this your business?</b><span>Claim this listing free to add your details, photos and reviews. <a href="/signup.html?claim=1&lic=' + String(id).replace(/\D/g, '') + '&utm_source=marketplace-claim" data-t="pro_signup_click" data-pro="' + esc(id) + '">Claim it</a></span></div></div></div>'
     + '</div><aside class="panel"><h3>Before you hire</h3><ul class="facts">'
     + '<li>' + hxIcon('lic') + '<div><b>Run the free check</b><span>A score out of 100 from public records</span></div></li>'
     + '<li>' + hxIcon('ask') + '<div><b>Compare before you pick</b><span>Up to 3 contractors side by side</span></div></li></ul>'
@@ -6142,9 +6146,11 @@ function loadReviews(id) {
   return rpc('market_reviews_for', { p: id, v: vid() }).then(function (d) {
     RV[id] = d || { n: 0, list: [], dist: [0, 0, 0, 0, 0] };
     var p = findPro(id); if (p && d) { p.rating = d.n ? +d.avg : 0; p.count = d.n || 0; }
-    if (S.id === id) drawProfile(); else cmpPing();
+    if (S.id === id || (PRO[S.id] && 'ca:' + PRO[S.id].caLicense === id)) drawProfile(); else cmpPing();
   });
 }
+var RVASK = /[?&]review=1\b/.test(location.search);
+function askReview(id) { if (!RVASK || !RV[id] || RV[id].loading) return; RVASK = false; setTimeout(function () { if (S.id === id && !$('dlg')) BPM.review(id); }, 60); }
 function reviewsHtml(id, d) {
   var sid = qid(id);
   if (!d) return '<div class="sx"><h2>Reviews</h2><div class="skel" style="height:90px"></div></div>';
@@ -6158,7 +6164,7 @@ function reviewsHtml(id, d) {
   return '<div class="sx"><div class="rv-h"><h2>Reviews</h2>' + btn + '</div>' + sum + list + '<p class="rv-note">Reviews are from homeowners on BuilderPro. We remove fake reviews.</p></div>';
 }
 BPM.review = function (id) {
-  var p = findPro(id) || {}, d = RV[id] && !RV[id].loading ? RV[id] : {}, mine = d.mine || {}, my = me();
+  var p = findPro(id) || (PRO[S.id] && PRO[S.id].name ? PRO[S.id] : REP[id]) || {}, d = RV[id] && !RV[id].loading ? RV[id] : {}, mine = d.mine || {}, my = me();
   var st = mine.stars || 0;
   openDlg(mine.stars ? 'Edit your review' : 'Write a review', '<h2>' + esc(p.name || 'This contractor') + '</h2><p>No account needed. Be honest and specific: it helps your neighbors pick the right pro.</p>'
     + '<form class="fm" onsubmit="event.preventDefault();BPM.reviewGo(this,\'' + qid(id) + '\')" novalidate>'

@@ -72,3 +72,4 @@ portal/moneylog.css
 portal/lisaset.css
 portal/round.css
 portal/lockinfo.css
+portal/mylisting.css

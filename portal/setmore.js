@@ -37,6 +37,7 @@
   function home() { return window.bpTeamHome ? bpTeamHome() : 'dashboard'; }
   /* app.html asks this at sign-in */
   window.bpStartView = function () {
+    if (window.bpMyListing && bpMyListing.first()) return 'mylisting';   /* came for their listing: open on it */
     var h = home(), v = get('bpStart.' + role(), '');
     if (v === 'last') v = get('bpLast.' + role(), '');
     if (!v || NOT[v] || typeof BPVIEWS === 'undefined' || !BPVIEWS[v]) return h;

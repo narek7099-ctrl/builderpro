@@ -311,7 +311,7 @@
         clearInterval(t);
         seen().then(function (was) {
           if (was) return;
-          setTimeout(function () { if (!T.el && !busy()) window.bpTourWelcome(); }, 1500);
+          setTimeout(function () { if (!T.el && !busy() && !(window.bpMyListing && bpMyListing.on())) window.bpTourWelcome(); }, 1500);
         });
       } else if (tries > 90) clearInterval(t);
     }, 1000);
