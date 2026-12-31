@@ -10,10 +10,11 @@
   var $ = function (id) { return document.getElementById(id); };
   var SITE = 'https://builderpro-os.com';
   var M = window.bpMyListing = {}, D = { on: false, claim: undefined, li: null, st: null, rep: null, rv: null, rate: null, err: '', busy: false, asked: false };
-  var VIEWS = { mylisting: 1, mlreviews: 1, mlshare: 1, mlsettings: 1 };
+  var VIEWS = { mylisting: 1, mlreviews: 1, mlshare: 1, mlsettings: 1, mldash: 1 };
   var P = {
     home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', star: '<path d="M12 3l2.7 5.6 6.1.900-4.4 4.3 1 6.100L12 17l-5.4 2.9 1-6.100L3.2 9.500l6.1-.900z"/>',
     share: '<path d="M12 15V4M8 7l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/>', set: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+    bill: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', job: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/>', cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
     ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', next: '<path d="M9 5l7 7-7 7"/>', back: '<path d="M15 5l-7 7 7 7"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'
   };
   function ic(n) { return '<svg class="ml-i" viewBox="0 0 24 24" aria-hidden="true">' + P[n] + '</svg>'; }
@@ -91,7 +92,7 @@
 
   /* ---------- the frame ---------- */
   var NAV = [['mylisting', 'home', 'My listing'], ['mlreviews', 'star', 'Reviews'], ['mlshare', 'share', 'Share'], ['mlsettings', 'set', 'Settings']];
-  function grow(c) { return unlocked() ? '' : '<div class="ml-grow ' + c + '"><b>Run your jobs here too</b><p>Estimates, invoices, a calendar and up to 3 active jobs. Free with your listing.</p><button type="button" class="ml-btn" onclick="bpMyListing.full()">Unlock the full dashboard</button></div>'; }
+  function grow(c) { return unlocked() || window._bpCurView === 'mldash' ? '' : '<div class="ml-grow ' + c + '"><b>Run your jobs here too</b><p>Estimates, invoices, a calendar and up to 3 active jobs. Free with your listing.</p><button type="button" class="ml-btn" onclick="bpMyListing.full()">See what’s inside</button></div>'; }
   function free() { return typeof bpIsFree !== 'function' || bpIsFree(); }
   function frame() {
     var app = $('bpxApp'); if (!app) return;
@@ -109,6 +110,7 @@
     var on = !!VIEWS[v] || (D.on && (v === 'settings' || v === 'reviews'));
     D.on = on; document.documentElement.classList.toggle('bp-simple', on); document.documentElement.classList.toggle('bp-simple-own', !!VIEWS[v]);
     if (on) frame();
+    if (v === 'dashboard' && M.has() && !unlocked()) setTimeout(function () { if (window._bpCurView === 'dashboard' && !unlocked()) M.full(); }, 0);
     var bar = $('mlBack'), area = $('bpxViewArea');
     if (on && !VIEWS[v] && area) {
       if (!bar) { bar = document.createElement('button'); bar.id = 'mlBack'; bar.type = 'button'; area.parentNode.insertBefore(bar, area); }
@@ -128,13 +130,9 @@
     if (show && !b && area) { b = document.createElement('div'); b.id = 'mlBan'; b.innerHTML = swt(false); area.parentNode.insertBefore(b, area); }
     if (t) t.hidden = !show; if (b) b.hidden = !show || window._bpCurView !== 'dashboard';
   }
-  /* to the dashboard. The first time, say what is in there and let them choose it */
-  M.full = function (v) {
-    v = v || 'dashboard'; if (unlocked()) return bpNav(v);
-    var L = [['Estimates and invoices', 'Send them from your phone. Customers approve and pay online.'], ['Your jobs in one place', free() ? 'Up to 3 active jobs, with photos, costs and notes.' : 'With photos, costs and notes.'], ['Calendar and leads', 'See who called and what’s booked this week.']];
-    sheet('Unlock your full dashboard', '<p class="ml-mut">Run the rest of your business here too. ' + (free() ? 'It’s free with your listing.' : 'It’s included in your plan.') + '</p><ul class="ml-todo">' + L.map(function (x) { return '<li><div class="ml-t"><span class="ml-o ml-yes">' + ic('ok') + '</span><span><b>' + x[0] + '</b><small>' + x[1] + '</small></span></div></li>'; }).join('') + '</ul><p class="ml-mut">You still start on My listing, and you can switch any time at the top.</p><div class="ml-foot"><button type="button" class="ml-btn" onclick="bpCloseModal()">Not now</button><button type="button" class="ml-btn p" id="mlGo" onclick="bpMyListing.unlock(\'' + v + '\')">' + (free() ? 'Unlock it free' : 'Unlock it') + '</button></div>');
-  };
-  M.unlock = function (v) { bpCloseModal(); save(null, { dash: 1 }); bpNav(v); };
+  /* to the dashboard. Until they unlock it, that side is a locked page that says what is in there (PAGE.mldash) */
+  M.full = function (v) { v = v || 'dashboard'; if (unlocked()) return bpNav(v); D.go = v; bpNav('mldash'); };
+  M.unlock = function () { var v = D.go || 'dashboard'; D.go = ''; save(null, { dash: 1 }); bpNav(v); };
   /* "My listing" in the phone's More menu; a computer has the switch in the top bar */
   function menu() {
     if (typeof BP_NAV === 'undefined' || !M.has()) return;
@@ -207,6 +205,12 @@
 
   /* ---------- pages ---------- */
   var PAGE = {
+    mldash: function () {
+      var f = free(), L = [['bill', 'Estimates and invoices', 'Send them from your phone. Customers approve and pay online.'], ['job', 'All your jobs in one place', f ? 'Up to 3 active jobs, with photos, costs and notes.' : 'With photos, costs and notes.'], ['cal', 'Calendar and leads', 'See who called and what’s booked this week.']];
+      return '<header class="ml-hd"><div><h1>Dashboard</h1></div>' + swt(false) + '</header><section class="ml-lk"><div class="ml-card"><span class="ml-lki">' + ic('lock') + '</span><h2>' + (f ? 'Unlock your dashboard for free' : 'Unlock your dashboard') + '</h2><p class="ml-mut">Your listing brings in the calls. The dashboard is where you run the work after that.</p><ul>'
+        + L.map(function (x) { return '<li>' + ic(x[0]) + '<span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></li>'; }).join('')
+        + '</ul><button type="button" class="ml-btn p" id="mlGo" onclick="bpMyListing.unlock()">' + (f ? 'Unlock for free' : 'Unlock it') + '</button><p class="ml-mut">' + (f ? 'No card needed. ' : 'It’s included in your plan. ') + 'You can switch back to My listing any time.</p></div></section>';
+    },
     mylisting: function () {
       var s = status();
       return '<header class="ml-hd"><div><h1>My listing</h1><p class="ml-stt ' + s[0] + '" role="status">' + esc(s[1]) + '</p></div>' + swt(true) + '</header>'
