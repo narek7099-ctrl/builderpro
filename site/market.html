@@ -2078,7 +2078,6 @@ body.cmpon .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
   --gl-edge2:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.45),0 28px 60px -34px rgba(5,67,49,.55);
 }
 html body{background:#e9f9f4 radial-gradient(70% 55% at 85% 10%,rgba(11,142,105,.10),transparent 60%) fixed}
-#dlRibbons{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block;will-change:transform;transform:translateZ(0)}
 main,.page{position:relative}
 html body{font-feature-settings:'ss01' 0}
 /* the top bar: no band behind it, the pill is glass like the website's nav */
@@ -2118,8 +2117,6 @@ html body .r2-a .r2-g>.r2-q:first-child{border-top:0}
 @media (min-width:641px){html body .r2-a .r2-g>.r2-q:nth-child(2){border-top:0}}
 @media (max-width:640px){html body .r2-a .r2-g{padding:2px 16px 4px;border-radius:20px}}
 @media (prefers-reduced-transparency:reduce){html body :is(.row.lr,.rh,.run-c,.steps li,.shw,.cfx,.panel,.hero){background:#fff}}
-@media print{#dlRibbons{display:none !important}}
-body:not(.mtv) #dlRibbons{visibility:hidden}
 
 /* ===== p23: the BuilderPro rating on rows and reports (2026-12-20) ===== */
 .bst{position:relative;display:inline-block;flex:none;line-height:1;white-space:nowrap;vertical-align:middle}
@@ -2247,7 +2244,6 @@ html body .sbs-t .sbs-v.hd.pk{box-shadow:inset 0 3px 0 var(--em)}
 .sbs-pr .d{margin:0 4px}
 .sbs-pa{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .tl.cmpn.on{color:var(--em)}
-@media (max-width:1100px){.top-r .tl.prjn .tx{display:none}}
 .cs .pf-h h1{max-width:760px}
 .cs-box{margin-top:22px;padding:22px;border-radius:26px;background:var(--gl-shine),var(--gl-fill);border:1px solid rgba(255,255,255,.78);box-shadow:var(--gl-edge)}
 .cs-sl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -2461,7 +2457,7 @@ body.tc .rbar .tab.mkb{display:none}
 /* ===== p30: AI search in place, and the login card ===== */
 .ais-s i .ms{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:700;color:#0B8E69;opacity:0;transition:opacity .2s}
 .ais.on .ais-s i .ms{opacity:1}
-body.aq .top-sh{background:linear-gradient(#fff 20%,#EFF4F2)}
+body.aq .top-sh{background:#fff}
 .aiq{position:relative;width:100%;margin:0}
 .aiq-b{position:relative;display:flex;align-items:center;height:62px;padding:0 7px 0 0;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(11,142,105,.13),0 10px 28px -8px rgba(5,67,49,.26);transition:box-shadow .25s}
 .aiq-b:focus-within{box-shadow:0 0 0 2px #16C79A,0 12px 32px -8px rgba(5,67,49,.32)}
@@ -2683,8 +2679,6 @@ html body .dlg.au .au-h h2{margin:0;font-size:25px;letter-spacing:-.025em;text-a
 .tcb:focus-visible,.tcs-n:focus-visible{border-radius:999px}
 /* ===== p33: every page in the search page's look: white page, white cards with a hairline and a soft shadow ===== */
 html body,html body.pfv{background:#fff}
-#dlRibbons{opacity:.4}
-@media (max-width:640px){#dlRibbons{opacity:.28}}
 html body:not(.rs) :is(.row.lr,.run-c,.steps li,.shw,.cfx,.lc-r,.rck,.r2-acc,.sbs-t,.pso,.locb-c,.mp-c,.feat,.vs,.panel,.job,.lc-card,.qcta,.claim,.gmr,.cs-box,.xsrc,.rv-empty,.r2-a .r2-g),html body .dlg{
   background:#fff;border:1px solid rgba(21,24,28,.09);box-shadow:0 5px 14px -7px rgba(21,24,28,.18)}
 /* pop-up forms are solid white: the see-through look let the page behind show through the text (2026-12-23) */
@@ -2704,7 +2698,7 @@ footer.ft{border-top:1px solid rgba(21,24,28,.09)}
 /* ===== p34: check, compare and saved built from the search page's pieces: same top, same cards, same rows ===== */
 body.tcn{--top:72px}
 html:has(body.tcn){scroll-padding-top:90px}
-html body.tc :is(.tl.prjn,.tl.ck,.tl.cmpn,.tl.saved-n).on{color:#075E48;background:var(--mint-s);border-radius:999px}
+html body.tc :is(.tl.ck,.tl.cmpn,.tl.saved-n).on{color:#075E48;background:var(--mint-s);border-radius:999px}
 html body .page.hxp{box-sizing:border-box;max-width:1296px;margin:0 auto;padding:34px 28px 70px}
 .hx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px 52px;align-items:center;margin:0 0 34px}
 .hx.one{display:block;margin-bottom:24px}
@@ -3212,7 +3206,6 @@ var phone = function () { return window.matchMedia('(max-width:640px)').matches;
    search in the middle and your account on the right, and under it a row with Compare, Filters and one-tap filters.
    The switch and the chips are for the search pages; every other page gets the sheet alone. */
 function drawTop() {
-  document.body.classList.toggle('mtv', S.view === 'match');
   var mid = '', chips = '', strip = '', res = S.view === 'results' && !S.id, fr = S.view !== 'match', old = document.querySelector('.qcs'), sl = old ? old.scrollLeft : 0;
   var af = document.activeElement, fk = af && af.closest && af.closest('.top') ? af.getAttribute('data-fk') : '';
   /* a pro's page on a phone keeps its own bar (it has a back button right under it) */
@@ -3229,8 +3222,8 @@ function drawTop() {
   }
   /* no Sign up button: nobody needs an account here (log in is only for people who made one) */
   var cmpOn = S.view === 'cmpstart' || S.view === 'compare';
-  var right = '<a class="tl prjn' + (S.view === 'projects' ? ' on' : '') + '" href="/?view=projects" onclick="return BPM.projects(event)" aria-label="My projects"' + (S.view === 'projects' ? ' aria-current="page"' : '') + '><span class="ms">home_work</span><span class="tx">My projects</span></a>'
-    + (fr ? '' : '<button type="button" class="tl ai" onclick="BPM.match()" aria-label="AI match: find the best pro for your job"><span class="ms">auto_awesome</span><span class="hide-m">AI match</span></button>')
+  /* My projects is in the menu and on the account page, not up here (owner, 2026-12-31) */
+  var right = (fr ? '' : '<button type="button" class="tl ai" onclick="BPM.match()" aria-label="AI match: find the best pro for your job"><span class="ms">auto_awesome</span><span class="hide-m">AI match</span></button>')
     + '<a class="tl hide-m ck' + (S.view === 'check' ? ' on' : '') + '" href="/check.html" onclick="return BPM.goCheck(event)" aria-label="Check a contractor"' + (S.view === 'check' ? ' aria-current="page"' : '') + '><span class="ms">verified_user</span><span class="tx">Check a contractor</span></a>'
     + (res && !S.home ? '' : '<a class="tl cmpn' + (cmpOn ? ' on' : '') + '" href="/?view=compare" onclick="return BPM.goCmp(event)" aria-label="Compare contractors"' + (cmpOn ? ' aria-current="page"' : '') + '><span class="ms">compare_arrows</span><span class="tx">Compare</span></a>')
     + (S.saved.length ? '<button type="button" class="tl saved-n' + (S.view === 'saved' ? ' on' : '') + '" onclick="BPM.saved()" aria-label="Saved pros (' + S.saved.length + ')"><span class="ms">favorite</span><i>' + S.saved.length + '</i></button>' : '');
@@ -7206,29 +7199,6 @@ var unw = (/[?&]unwatch=([0-9a-f-]{36})\b/i.exec(location.search) || [])[1] || '
 if (unw) try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]unwatch=[0-9a-f-]{36}/i, '').replace(/^&/, '?') + location.hash); } catch (e) {}
 boot.then(function (away) { if (away) return; try { if (sessionStorage.getItem('bpHoHi')) { sessionStorage.removeItem('bpHoHi'); if (S.session) hiBack(); } } catch (e) {} drawTop(); route(false); if (wantMatch) BPM.match(); if (unw) BPM.unwatch(unw); });
 if (sb) sb.auth.onAuthStateChange(function (ev, s) { if (ev === 'SIGNED_OUT') { S.session = null; S.saved = localSaved(); drawTop(); } else if (ev === 'TOKEN_REFRESHED' && s) S.session = s; });
-})();
-</script>
-<script>
-/* p22: the website's moving background (site/silk.js, the same silk ribbons as the contractors site). It draws in
-   a background thread, starts once the page has loaded, and shows one still frame for people who ask for less motion. */
-(function () {
-  /* not behind the search pages (owner, 2026-12-21): there it doesn't start, and it rests and hides when they come back */
-  var S0 = null, asked = false;
-  var srch = function () { return !document.body.classList.contains('mtv'); };
-  function go() {
-    if (document.getElementById('dlRibbons')) return;
-    var s = window.bpSilk && window.bpSilk(document.body, { waist: 0.36 });
-    if (!s) return;
-    s.canvas.id = 'dlRibbons'; S0 = s; s.active(!srch());
-    window.addEventListener('scroll', function () { s.scroll(window.scrollY || 0); }, { passive: true });
-  }
-  function load() {
-    if (srch() || asked) return; asked = true;
-    if (window.bpSilk) return go();
-    var sc = document.createElement('script'); sc.src = '/site/silk.js?v=20261224i'; sc.async = true; sc.onload = go; document.head.appendChild(sc);
-  }
-  new MutationObserver(function () { if (S0) S0.active(!srch()); else if (document.readyState === 'complete') load(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  if (document.readyState === 'complete') setTimeout(load, 200); else window.addEventListener('load', function () { setTimeout(load, 200); });
 })();
 </script>
 <script>
