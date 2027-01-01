@@ -84,3 +84,4 @@ html.bp-simple #mlSide{display:flex;flex-direction:column;gap:4px;height:100dvh;
 }
 @media(prefers-reduced-motion:reduce){.ml-swt.go .ml-pill,#bpx .ml-swt.go button[aria-pressed=true]{animation:none}.ml *,.ml-nav,#bpx .ml-btn{transition:none !important}}
 @media(max-width:1060px){#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx:not(.bp-m) #mlTop .ml-i{display:none}#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx:not(.bp-m) #mlTop{margin:0}#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx:not(.bp-m) #mlTop button{padding:0 10px;font-size:13.5px}#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx:not(.bp-m) #hlTop .hl-ttl p{display:none !important}#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx#bpx:not(.bp-m) #hlTop .hl-ttl h1{max-width:100%}}
+.ml-rk{margin:18px 4px 0;max-width:68ch}

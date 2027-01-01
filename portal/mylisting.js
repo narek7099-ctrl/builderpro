@@ -260,7 +260,7 @@
     mylisting: function () {
       var s = status();
       return '<header class="ml-hd"><div><h1>My listing</h1><p class="ml-stt ' + s[0] + '" role="status">' + esc(s[1]) + '</p></div>' + swt(true) + '</header>'
-        + (hasStats() ? stats() : '') + '<div class="ml-cols"><div>' + card() + tip() + '</div><div>' + todo() + grow('ph') + '</div></div>';
+        + (hasStats() ? stats() : '') + '<div class="ml-cols"><div>' + card() + tip() + '</div><div>' + todo() + grow('ph') + '</div></div><p class="ml-mut ml-rk">Being on BuilderPro gets you seen, it doesn’t rank you higher. Your place in search depends on things like distance, license, insurance, experience, permits and reviews.</p>';
     },
     mlreviews: function () {
       var r = D.rv || {}, L = r.list || [], u = reviewUrl(), jobs = D.li && +D.li.bp_count;

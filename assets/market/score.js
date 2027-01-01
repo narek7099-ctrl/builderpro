@@ -64,8 +64,8 @@ var BS = [['lic', 25, 'verified', 'License in good standing', 'Full points for a
   ['permits', 15, 'description', 'Permits and inspections', 'More permits on record, and recent ones, earn more. Where a city or county publishes how the work turned out, work that inspectors signed off earns a little more, and many expired permits or far more corrections than most earns less. No permits in the areas we cover counts as the middle, not zero.'],
   ['rev', 10, 'star', 'Homeowner reviews', 'Reviews left here by homeowners. No reviews yet counts as the middle, not zero.']];
 function bscore(p, rvd) {
-  if (!p || p.kind === 'm' || !p.lic) return null;
-  var rn = rvd && rvd.n ? +rvd.n : +p.count || 0, ra = rvd && rvd.n ? +rvd.avg : +p.rating || 0, key = rn + ':' + ra + ':' + (p.facts ? 1 : 0) + ':' + (p.more ? 1 : 0) + ':' + (p.extra ? 1 : 0) + ':' + (p.flags ? 1 : 0) + ':' + (p.revoked ? 1 : 0) + ':' + (p.status || '');
+  if (!p || (p.kind === 'm' && !p.rec) || !p.lic) return null;
+  var rn = rvd && rvd.n ? +rvd.n : p.ext ? 0 : +p.count || 0, ra = rvd && rvd.n ? +rvd.avg : p.ext ? 0 : +p.rating || 0, key = rn + ':' + ra + ':' + (p.facts ? 1 : 0) + ':' + (p.more ? 1 : 0) + ':' + (p.extra ? 1 : 0) + ':' + (p.flags ? 1 : 0) + ':' + (p.revoked ? 1 : 0) + ':' + (p.status || '');
   if (p._bk === key && p._bs) return p._bs;
   var exp = p.expires ? new Date(p.expires + 'T12:00:00') : null, now = Date.now(), ok = exp && !isNaN(exp);
   var fl = recFlags(p), off = fl.off, expired = !!(ok && exp < now), soon = !!(ok && !expired && exp - now < 60 * 864e5 && !fl.renew);
@@ -100,7 +100,7 @@ function brate(p, rvd) {
   var down = /^License (revoked|suspended|not current)/.test(b.label);
   var rec = b.s - b.pt.rev + 5; if (down) rec = Math.min(rec, 40);
   var rs = Math.max(1, Math.min(5, rec / 20));
-  var rn = rvd && rvd.n ? +rvd.n : +p.count || 0, ra = rvd && rvd.n ? +rvd.avg : +p.rating || 0, w = rn * BR_W.bp;
+  var rn = rvd && rvd.n ? +rvd.n : p.ext ? 0 : +p.count || 0, ra = rvd && rvd.n ? +rvd.avg : p.ext ? 0 : +p.rating || 0, w = rn * BR_W.bp;
   var r = rn && ra ? (rs * BR_REC + ra * w) / (BR_REC + w) : rs;
   if (down) r = Math.min(r, 2);
   r = Math.max(1, Math.min(5, Math.round(r * 10) / 10));

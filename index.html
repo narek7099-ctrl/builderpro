@@ -3825,8 +3825,8 @@ var BS = [['lic', 25, 'verified', 'License in good standing', 'Full points for a
   ['rev', 10, 'star', 'Homeowner reviews', 'Reviews left here by homeowners. No reviews yet counts as the middle, not zero.']];
 var BSMAX = {}; BS.forEach(function (b) { BSMAX[b[0]] = b[1]; });
 function bscore(p, rvd) {
-  if (!p || p.kind === 'm' || !p.lic) return null;
-  var rn = rvd && rvd.n ? +rvd.n : +p.count || 0, ra = rvd && rvd.n ? +rvd.avg : +p.rating || 0, key = rn + ':' + ra + ':' + (p.facts ? 1 : 0) + ':' + (p.more ? 1 : 0) + ':' + (p.extra ? 1 : 0) + ':' + (p.flags ? 1 : 0) + ':' + (p.revoked ? 1 : 0) + ':' + (p.status || '');
+  if (!p || (p.kind === 'm' && !p.rec) || !p.lic) return null;
+  var rn = rvd && rvd.n ? +rvd.n : p.ext ? 0 : +p.count || 0, ra = rvd && rvd.n ? +rvd.avg : p.ext ? 0 : +p.rating || 0, key = rn + ':' + ra + ':' + (p.facts ? 1 : 0) + ':' + (p.more ? 1 : 0) + ':' + (p.extra ? 1 : 0) + ':' + (p.flags ? 1 : 0) + ':' + (p.revoked ? 1 : 0) + ':' + (p.status || '');
   if (p._bk === key && p._bs) return p._bs;
   var exp = p.expires ? new Date(p.expires + 'T12:00:00') : null, now = Date.now(), ok = exp && !isNaN(exp);
   var fl = recFlags(p), off = fl.off, expired = !!(ok && exp < now), soon = !!(ok && !expired && exp - now < 60 * 864e5 && !fl.renew);
@@ -3858,7 +3858,7 @@ function brate(p, rvd) {
   var down = /^License (revoked|suspended|not current)/.test(b.label);
   var rec = b.s - b.pt.rev + 5; if (down) rec = Math.min(rec, 40);
   var rs = Math.max(1, Math.min(5, rec / 20));
-  var rn = rvd && rvd.n ? +rvd.n : +p.count || 0, ra = rvd && rvd.n ? +rvd.avg : +p.rating || 0, w = rn * BR_W.bp;
+  var rn = rvd && rvd.n ? +rvd.n : p.ext ? 0 : +p.count || 0, ra = rvd && rvd.n ? +rvd.avg : p.ext ? 0 : +p.rating || 0, w = rn * BR_W.bp;
   var r = rn && ra ? (rs * BR_REC + ra * w) / (BR_REC + w) : rs;
   if (down) r = Math.min(r, 2);
   r = Math.max(1, Math.min(5, Math.round(r * 10) / 10));
@@ -4284,20 +4284,34 @@ BPM.where = function () {
   if (i.id === 'hsl') i.scrollIntoView({ block: 'center', behavior: 'smooth' });
 };
 
+function spot(id, n) { var h = 7; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 100003; return h % (n + 1) - .5; }
 function norm(d) {
-  var out = [];
+  var out = [], nl = (d.licensed || []).length, li = 0;
   (d.pros || []).forEach(function (p) {
     var r = p.builderpro && p.builderpro.count ? p.builderpro : p.yelp && p.yelp.count ? p.yelp : null;
     out.push({ kind: 'm', id: p.id, name: p.name || 'Contractor', trade: p.trade || '', city: p.city || '', state: p.state || '', zip: p.zip || '', cover: p.cover || '', logo: p.logo || '', rating: r ? r.rating : 0, count: r ? r.count : 0,
-      verified: !!p.caLicense, lic: p.caLicense || p.license || '', match: p.match, sample: !!p.sample, phone: p.phone || '', services: p.services || [], facts: p.facts || null,
+      verified: !!p.caLicense, lic: p.caLicense || p.license || '', match: p.match, at: spot(String(p.id), nl), ext: !!(r && r === p.yelp), sample: !!p.sample, phone: p.phone || '', services: p.services || [], facts: p.facts || null,
       website: /^https?:\/\/[^\s"'<>]+$/i.test(p.website || '') ? p.website : '', calc: /^https:\/\/builderpro-os\.com\/embed\//.test(p.calc || '') ? p.calc : '' });
   });
   (d.licensed || []).forEach(function (p) {
     var y = p.since ? new Date().getFullYear() - (+String(p.since).slice(0, 4)) : 0;
     out.push({ kind: 'l', id: p.id, name: nmFix(p.name), trade: p.trade || 'Licensed contractor', city: p.city || '', state: 'CA', zip: p.zip || '', years: y > 0 ? y : 0, since: p.since || '', expires: p.expires || '',
-      workers: !!p.workers, bonded: !!p.bonded, lic: p.license || '', phone: p.phone || '', check: p.check || '', match: p.match, at: out.length, facts: p.facts || null });
+      workers: !!p.workers, bonded: !!p.bonded, lic: p.license || '', phone: p.phone || '', check: p.check || '', match: p.match, at: li++, facts: p.facts || null });
   });
-  return out;
+  out.forEach(recOn);
+  return out.sort(function (a, b) { return a.at - b.at; });
+}
+var LREC = {};
+function recOn(p) {
+  var r = p.kind === 'm' && p.verified ? LREC[p.lic] : null; if (!r || p.rec) return;
+  p.rec = true; p.years = lcYears(r.issued); p.expires = r.expires || ''; p.status = r.status || ''; p.wc = r.wc || ''; p.workers = r.wc === 'insured'; p.bonded = !!r.bonded; p.fit = null; p._mk = null;
+}
+function loadRec(list, done) {
+  var want = []; list.forEach(function (p) { if (p.kind === 'm' && p.verified && !p.rec && /^\d{3,8}$/.test(p.lic) && want.indexOf(p.lic) < 0) want.push(p.lic); });
+  if (!want.length) return;
+  Promise.all(want.slice(0, 40).map(function (l) { return rpc('market_license_check', { q: l }).then(function (d) { if (Array.isArray(d) && d[0]) LREC[l] = d[0]; }); })).then(function () {
+    var n = 0; list.forEach(function (p) { if (!p.rec) { recOn(p); if (p.rec) n++; } }); if (n) done();
+  });
 }
 function sameIds(a, b) {
   var ids = function (d) { return (d.pros || []).map(function (p) { return p.id; }).concat((d.licensed || []).map(function (p) { return p.id; })).join(','); };
@@ -4346,6 +4360,7 @@ function rpc(fn, body) {
     .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
 }
 function loadStats(list) {
+  loadRec(list, function () { if (list === S.res && S.view === 'results' && !S.id) { var y = window.scrollY; drawResults(); jump(y); } });
   var ids = list.filter(function (p) { return p.kind === 'l'; }).map(function (p) { return p.id; }).slice(0, 120);
   if (!ids.length) return;
   rpc('market_review_stats', { ids: ids }).then(function (d) {
@@ -4387,18 +4402,17 @@ function filtered(D) {
   if (f.rt) L = L.filter(function (p) { return rtOf(p) >= f.rt; });
   if (f.area) L = L.filter(function (p) { return p.match === 'area'; });
   if (so === 'match' && matchOn()) L.sort(function (a, b) { return mscore(b).s - mscore(a).s || a.at - b.at; });
-  else if (so === 'best') L.sort(function (a, b) { return (b.biz ? 1 : 0) - (a.biz ? 1 : 0) || (a.biz ? bizMi(a) - bizMi(b) : a.kind !== b.kind ? (a.kind === 'm' ? -1 : 1) : a.kind === 'm' ? 0 : fit(b) - fit(a) || a.at - b.at); });
+  else if (so === 'best') L.sort(function (a, b) { return (b.biz ? 1 : 0) - (a.biz ? 1 : 0) || (a.biz ? bizMi(a) - bizMi(b) : fit(b) - fit(a) || a.at - b.at); });
   else if (so === 'years') L.sort(function (a, b) { return (b.years || 0) - (a.years || 0); });
   else if (so === 'near') L.sort(function (a, b) { var x = miles(a), y = miles(b); return (x == null ? 1e9 : x) - (y == null ? 1e9 : y); });
-  else if (so === 'rating') L.sort(function (a, b) { var x = brate(a), y = brate(b); return (y ? y.r : b.rating || 0) - (x ? x.r : a.rating || 0) || (b.count || 0) - (a.count || 0); });
+  else if (so === 'rating') L.sort(function (a, b) { return rtSort(b) - rtSort(a) || (b.ext ? 0 : b.count || 0) - (a.ext ? 0 : a.count || 0); });
   return L;
 }
 function fit(p) {
-  if (p.kind !== 'l') return 0;
   if (p.fit != null) return p.fit;
   var t = String(p.trade || ''), n = String(p.name || '');
   var f = (p.match === 'area' ? 3 : 0) + (/^General engineering/.test(t) ? -2 : 0) + (/\b(homes?|development|developers?|communities|land co|builders? group)\b/i.test(n) ? -1.5 : 0)
-    + (p.count ? 2 + (p.rating || 0) / 5 : 0) + (p.workers ? .6 : 0) + (p.bonded ? .3 : 0) + Math.min(p.years || 0, 25) / 25
+    + (p.count && !p.ext ? 2 + (p.rating || 0) / 5 : 0) + (p.workers ? .6 : 0) + (p.bonded ? .3 : 0) + Math.min(p.years || 0, 25) / 25
     + (p.facts && +p.facts.homes ? Math.min(Math.log10(+p.facts.homes + 1), 3) * .7 : 0);
   return (p.fit = f);
 }
@@ -4406,7 +4420,7 @@ var MQ = {
   size: [['small', 'Small repair', 'Under about $5,000'], ['mid', 'Medium project', '$5,000 to $50,000'], ['big', 'Big remodel or build', 'Over $50,000'], ['', 'Not sure', '']],
   when: [['now', 'Right away', 'It can\'t wait'], ['month', 'In the next month', ''], ['plan', 'Just planning', 'Getting ideas and prices']],
   want: [['local', 'Lots of permitted local work', 'description'], ['yrs', 'Years of experience', 'workspace_premium'], ['ins', 'Insured and bonded', 'health_and_safety'],
-    ['near', 'Close to me', 'location_on'], ['rev', 'Homeowner reviews', 'star'], ['fast', 'Quotes online', 'bolt']]
+    ['near', 'Close to me', 'location_on'], ['rev', 'Homeowner reviews', 'star']]
 };
 var KIND_OF = [[/plumb|water heater|drain|leak|clog|sewer/i, /plumb/i], [/electric|panel|outlet|ev charger|solar/i, /electric/i], [/hvac|heat|air|ac\b|furnace|cool/i, /hvac|mechanical/i],
   [/pool|spa/i, /pool|spa/i], [/roof/i, /roof|alter|repair/i], [/remodel|kitchen|bath|addition|general|build/i, /alter|addition|new|repair/i]];
@@ -4416,13 +4430,13 @@ function mscore(p) {
   var A = S.ans || {}, key = JSON.stringify(A) + '|' + (S.near || '');
   if (p._mk === key) return p._ms;
   var F = p.facts && p.facts.permits ? p.facts : null, want = A.want || [], f = {}, why = [], gap = [];
-  var W = { yrs: 2, ins: 2, local: 2.5, homes: 1, size: 1, near: 1.5, rev: 1, fast: .6 };
+  var W = { yrs: 2, ins: 2, local: 2.5, homes: 1, size: 1, near: 1.5, rev: 1 };
   want.forEach(function (k) { if (W[k] != null) W[k] *= 2; });
   if (want.indexOf('local') >= 0) W.homes *= 1.5;
-  if (A.when === 'now') { W.near *= 1.6; W.fast *= 2.5; } else if (A.when === 'week') { W.near *= 1.3; W.fast *= 1.6; }
+  if (A.when === 'now') W.near *= 1.6; else if (A.when === 'week') W.near *= 1.3;
   var yrs = p.years || 0, m = p.kind === 'm';
-  f.yrs = m && !yrs ? .5 : Math.min(yrs, 20) / 20;
-  f.ins = m ? (p.verified ? .6 : .4) : (p.workers ? .6 : 0) + (p.bonded ? .4 : 0);
+  f.yrs = Math.min(yrs, 20) / 20;
+  f.ins = (p.workers ? .6 : 0) + (p.bonded ? .4 : 0);
   if (F) {
     var tradeRx = null; KIND_OF.forEach(function (k) { if (!tradeRx && k[0].test(S.q + ' ' + (S.qt || ''))) tradeRx = k[1]; });
     var kinds = F.kinds || {}, inTrade = 0; Object.keys(kinds).forEach(function (k) { if (!tradeRx || tradeRx.test(k)) inTrade += +kinds[k] || 0; });
@@ -4434,8 +4448,7 @@ function mscore(p) {
   } else { f.local = .3; f.homes = .5; f.size = .5; }
   var d = miles(p);
   f.near = d == null ? .4 : Math.max(0, 1 - d / 25);
-  f.rev = p.count ? (p.rating / 5) * Math.min(1, .55 + p.count / 12) : .35;
-  f.fast = m ? 1 : .25;
+  f.rev = p.count && !p.ext ? (p.rating / 5) * Math.min(1, .55 + p.count / 12) : .35;
   var tw = 0, sum = 0; Object.keys(W).forEach(function (k) { tw += W[k]; sum += W[k] * f[k]; });
   var sc = 1 + 9 * sum / tw;
   if (expSoon(p)) sc -= .6;
@@ -4445,11 +4458,10 @@ function mscore(p) {
     if (F.permits >= 5 && F.homes / F.permits >= .6) why.push([f.homes * W.homes, 'Mostly work on homes']);
   } else gap.push('No permit records in the areas we have yet');
   if (yrs >= 3) why.push([f.yrs * W.yrs, 'Licensed ' + yrs + ' years']);
-  if (p.workers) why.push([.6 * W.ins, 'Workers\' comp on file']); else if (!m) gap.push('No workers\' comp on file');
+  if (p.workers) why.push([.6 * W.ins, 'Workers\' comp on file']); else if (!m || p.rec) gap.push('No workers\' comp on file');
   if (p.bonded) why.push([.4 * W.ins, 'Bonded']);
   if (d != null && d < 15) why.push([f.near * W.near, d < 1 ? 'In your area' : Math.round(d) + ' mi away']);
   if (p.count) why.push([f.rev * W.rev, (+p.rating).toFixed(1) + ' stars from ' + p.count + (p.count === 1 ? ' homeowner' : ' homeowners')]);
-  if (m) why.push([W.fast, 'Free quotes online']);
   if (expSoon(p)) gap.push('License expires soon');
   why.sort(function (a, b) { return b[0] - a[0]; });
   p._mk = key; p._ms = { s: sc, why: why.map(function (x) { return x[1]; }), gap: gap };
@@ -4670,11 +4682,10 @@ BPM.matchHow = function () {
     ['health_and_safety', 'Insurance and bond', 'Workers\' comp and the contractor bond on file with the license board.'],
     ['location_on', 'Distance', 'From your ZIP to theirs. Counts more when you need someone right away.'],
     ['star', 'Homeowner reviews', 'Star ratings from homeowners on BuilderPro.'],
-    ['straighten', 'Job size', 'Whether their typical permitted job is about the size of yours.'],
-    ['bolt', 'Quotes online', 'Whether you can get a quote here without calling around.']];
+    ['straighten', 'Job size', 'Whether their typical permitted job is about the size of yours.']];
   openDlg('How match scores work', '<div class="mhow"><p>Every pro gets a score from 1 to 10 for your job. It\'s worked out the same way for everyone, from public facts you can check yourself. Your answers only change how much each fact counts: what you said matters most counts double.</p><ul>'
     + rows.map(function (r) { return '<li><span class="ms">' + r[0] + '</span><div><b>' + r[1] + '</b><span>' + r[2] + '</span></div></li>'; }).join('')
-    + '</ul><p class="fine">Nobody pays to rank higher. A license that expires soon lowers the score. A score is a starting point: always check the license and get the scope and price in writing.</p></div>', { focus: '.dlg-x' });
+    + '</ul><p class="fine">Nobody pays to rank higher, and joining BuilderPro doesn\'t move a contractor up. A license that expires soon lowers the score. A score is a starting point: always check the license and get the scope and price in writing.</p></div>', { focus: '.dlg-x' });
 };
 var ODBL = 'Contains information from the County of Marin\'s building permit data, which is made available here under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License (ODbL)</a>.';
 function hasMarin(p) { var F = p && p.facts; return !!((F && (F.src || []).indexOf('marin') >= 0) || (p && p.extra && p.extra.insp_marin)); }
@@ -5450,6 +5461,7 @@ function nbLoad() {
   var hit = SC.get(key) || (S.near === HOME_NEAR && HOME_SNAP) || null;
   var got = function (d) {
     n.rows = norm(d); loadZips().then(function () { if (NB === n) nbDraw(); });
+    loadRec(n.rows, function () { if (NB === n) nbDraw(); });
     var ids = n.rows.filter(function (p) { return p.kind === 'l'; }).map(function (p) { return p.id; }).slice(0, 120);
     if (ids.length) rpc('market_review_stats', { ids: ids }).then(function (x) { var any = false; if (!x || NB !== n) return; n.rows.forEach(function (p) { var y = x[p.id]; if (y && p.kind === 'l') { p.rating = +y[0]; p.count = +y[1]; p.fit = null; any = true; } }); if (any) nbDraw(); });
   };
@@ -5465,7 +5477,7 @@ function nbHtml() {
   if (v === 'check') all = all.filter(function (p) { return p.kind === 'l'; });
   if (!all.length) return sv;
   var sub = v === 'check' ? 'Tap one to see its full check' : v === 'cmpstart' ? 'Tap Compare to add one' : 'Tap the heart to save one';
-  h = sv + hsec2('rt', 'Top rated near ' + nr, sub + ' · ' + where, 'rating', topBy(all, rtOf));
+  h = sv + hsec2('rt', 'Top rated near ' + nr, sub + ' · ' + where, 'rating', topBy(all, rtSort));
   if (v === 'saved' && all.some(function (p) { return p.years; })) h += hsec2('yr', 'Most experienced', 'Longest licensed near ' + nr, 'years', topBy(all, function (p) { return p.years || 0; }, 1));
   return h;
 }
@@ -5477,7 +5489,7 @@ BPM.nbSet = function (f) { var v = String(f.elements.near.value || '').trim().sl
 function nbBox() { return '<div id="nbRows" class="hsw nb">' + nbHtml() + '</div>'; }
 function homeWide(all) {
   if (fCount() || S.sort !== 'best' || matchOn()) return '';
-  return '<div class="hsw">' + projRow() + hsec2('rt', 'Top rated near ' + esc(title(S.near)), '', 'rating', topBy(all, rtOf)) + (all.some(function (p) { return p.years; }) ? hsec2('yr', 'Most experienced', '', 'years', topBy(all, function (p) { return p.years || 0; }, 1)) : '') + '</div>';
+  return '<div class="hsw">' + projRow() + hsec2('rt', 'Top rated near ' + esc(title(S.near)), '', 'rating', topBy(all, rtSort)) + (all.some(function (p) { return p.years; }) ? hsec2('yr', 'Most experienced', '', 'years', topBy(all, function (p) { return p.years || 0; }, 1)) : '') + '</div>';
 }
 function hsPos() { var o = {}; [].forEach.call(document.querySelectorAll('.hs2-r'), function (e) { o[e.getAttribute('data-k')] = e.scrollLeft; }); return o; }
 function hsSet(o) { [].forEach.call(document.querySelectorAll('.hs2-r'), function (e) { var x = o[e.getAttribute('data-k')]; if (x) { e.style.scrollSnapType = 'none'; e.scrollLeft = x; e.style.scrollSnapType = ''; } }); }
@@ -5492,8 +5504,8 @@ function homePhone() {
   else {
     var by = function (f, yr) { return topBy(all, f, yr); };
     var mem = all.filter(function (p) { return p.kind === 'm'; });
-    if (mem.length) h += sec('bp', 'Free quotes online', 'Pros on BuilderPro near ' + esc(nr), 'bp', mem.slice(0, 10).map(function (p) { return pcard(p); }).join(''));
-    h += sec('rt', 'Top rated near ' + esc(nr), 'Licenses checked · ' + where, 'rating', by(rtOf));
+    h += sec('rt', 'Top rated near ' + esc(nr), 'Licenses checked · ' + where, 'rating', by(rtSort));
+    if (mem.length) h += sec('bp', 'On BuilderPro', 'Pros who set up their own page', 'bp', topBy(mem, fit));
     h += '<button type="button" class="ai2" onclick="BPM.aiSheet()"><span class="ms">auto_awesome</span><span><b>Not sure who you need?</b>Describe the job and AI finds a match</span><span class="ms">chevron_right</span></button>';
     if (!S.nearGuess && all.some(function (p) { return miles(p) != null; })) h += sec('mi', 'Closest to you', '', 'near', by(function (p) { var d = miles(p); return d == null ? -9999 : -d; }));
     if (all.some(function (p) { return p.years; })) h += sec('yr', 'Most experienced', 'Longest licensed near ' + esc(nr), 'years', by(function (p) { return p.years || 0; }, 1));
@@ -5531,20 +5543,16 @@ function drawResults() {
     }
     list = L;
     var show = L.slice(0, S.shown), bz = S.sort === 'best' && !matchOn() ? show.filter(function (p) { return p.biz; }) : [], rest = bz.length ? show.filter(function (p) { return !p.biz; }) : show;
-    var mem = rest.filter(function (p) { return p.kind === 'm'; }), lic = rest.filter(function (p) { return p.kind === 'l'; });
     var tl = S.qt || tradeIn(canon(S.q).qs);
     var RC = S.lay === 'grid' ? gcard : card, LCL = S.lay === 'grid' ? 'list grid' : 'list';
-    var grouped = S.sort === 'best' && !matchOn() && (S.tab || 'all') === 'all' && mem.length && lic.length;
-    bz.concat(grouped ? mem.concat(lic) : rest).concat(L.slice(S.shown)).forEach(function (p, i) { S.num[p.id] = i + 1; });
+    bz.concat(rest).concat(L.slice(S.shown)).forEach(function (p, i) { S.num[p.id] = i + 1; });
     var hw = S.home ? homeWide(all) : '';
-    left = resHead(all, what, L.length) + tools + matchBar() + hw + (hw && !grouped ? '<div class="grp"><h2>All pros near ' + esc(title(S.near)) + '</h2></div>' : '')
+    left = resHead(all, what, L.length) + tools + matchBar() + hw + (hw ? '<div class="grp"><h2>All pros near ' + esc(title(S.near)) + '</h2></div>' : '')
       + (!L.length ? '<div class="empty"><h2>No pros match those filters</h2><p>Turn one off to see more.</p><button type="button" class="btn line" onclick="BPM.clearF()">Clear filters</button></div>'
         : (bz.length && rest.length ? '<div class="grp"><h2>Businesses matching “' + esc(S.q) + '”</h2><span>By name, closest first</span></div>' : '') + (bz.length ? '<div class="' + LCL + ' bzl">' + bz.map(RC).join('') + '</div>' : '')
-        + (!rest.length ? '' : grouped ? '<div class="grp"><h2>On BuilderPro</h2><span>Free quotes online</span></div><div class="' + LCL + '">' + mem.map(RC).join('') + '</div>'
-          + '<div class="grp"><h2>Licensed in California</h2><span>From the state license board</span></div><div class="' + LCL + '">' + lic.map(RC).join('') + '</div>'
-        : (bz.length ? '<div class="grp"><h2>' + esc(tl ? title(tl) + ' pros' : 'More pros') + ' near ' + esc(title(S.near)) + '</h2></div>' : '') + '<div class="' + LCL + '">' + rest.map(RC).join('') + '</div>'))
+        + (!rest.length ? '' : (bz.length ? '<div class="grp"><h2>' + esc(tl ? title(tl) + ' pros' : 'More pros') + ' near ' + esc(title(S.near)) + '</h2></div>' : '') + '<div class="' + LCL + '">' + rest.map(RC).join('') + '</div>'))
       + (L.length > S.shown ? '<div class="morebar"><button type="button" class="btn line" onclick="BPM.more()">More results</button></div>' : '')
-      + (all.some(function (p) { return p.kind === 'l'; }) ? '<p class="note"><span class="ms">info</span><span>Licensed contractors come from the California Contractors State License Board\'s public list; reviews are from homeowners on BuilderPro. Map pins show each pro\'s ZIP area, not their address. Check a license before you hire.</span></p>' : '');
+      + (all.some(function (p) { return p.kind === 'l'; }) ? '<p class="note"><span class="ms">info</span><span>Licensed contractors come from the California Contractors State License Board\'s public list; reviews are from homeowners on BuilderPro. The order depends on things like distance, license, insurance, experience, permits and reviews. Being on BuilderPro doesn\'t move a pro up. Map pins show each pro\'s ZIP area, not their address. Check a license before you hire.</span></p>' : '');
   }
   if (S.home) left = (left.indexOf('<div class="rh">') < 0 ? homeHead() : '') + left + homeFoot();
   var anim = S.anim && !CALM; S.anim = false;
@@ -5561,7 +5569,8 @@ function drawResults() {
 }
 BPM.tab = function (k) { S.tab = k; S.f.bp = k === 'bp'; S.f.lic = k === 'lic'; S.shown = 12; S.pick = ''; if (S.mapOn) BPM.mapToggle(false); drawTop(); drawResults(); };
 BPM.tools = function () { BPM.fsheet(); };
-function rtOf(p) { var r = p.kind === 'l' ? brate(p) : null; return r ? r.r : p.count ? p.rating || 0 : 0; }
+function rtSort(p) { var b = brate(p); return b ? b.r : p.count && !p.ext ? (BR_REC * 3 + p.rating * p.count) / (BR_REC + p.count) : 0; }
+function rtOf(p) { var r = brate(p); return r ? r.r : p.count && !p.ext ? p.rating || 0 : 0; }
 function fCount() { var f = S.f || {}; return Object.keys(f).filter(function (k) { return f[k]; }).length; }
 var FD = null;
 function fBody() {
@@ -5630,8 +5639,7 @@ BPM.more = function (auto) {
   if (!lists.length) { var y = window.scrollY; drawResults(); jump(y); return; }
   var RC = S.lay === 'grid' ? gcard : card;
   var put = function (el, arr) { if (arr.length) el.insertAdjacentHTML('beforeend', arr.map(function (p, i) { return RC(p, i); }).join('')); };
-  if (lists.length > 1) { put(lists[0], add.filter(function (p) { return p.kind === 'm'; })); put(lists[1], add.filter(function (p) { return p.kind !== 'm'; })); }
-  else put(lists[0], add);
+  put(lists[0], add);
   add.forEach(function (p, i) { if (!S.num[p.id]) S.num[p.id] = from + i + 1; });
   if (L.length <= S.shown) { var mb = document.querySelector('#main .morebar'); if (mb) mb.parentNode.removeChild(mb); if (MORE_IO) MORE_IO.disconnect(); }
   else if (MORE_IO) { var b = document.querySelector('#main .morebar'); if (b) { MORE_IO.unobserve(b); MORE_IO.observe(b); } }

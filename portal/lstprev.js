@@ -123,7 +123,7 @@
     var cells = [['search', 'In searches', x.shown], ['visibility', 'Opened', x.views], ['call', 'Phone taps', x.calls], ['request_quote', 'Quote requests', x.quotes]];
     return '<div class="lp-stats"><div class="lp-st-h"><b>Your listing, last ' + (x.days || 30) + ' days</b><span>On builderpro-os.com</span></div><div class="lp-st-g">'
       + cells.map(function (c) { return '<div><span class="ms">' + c[0] + '</span><b>' + n(c[2]) + '</b><small>' + c[1] + '</small></div>'; }).join('') + '</div>'
-      + (!x.shown && !x.views ? '<p>No visits yet. Add photos and at least 3 services so you show up in more searches.</p>' : '') + '</div>';
+      + (!x.shown && !x.views ? '<p>No visits yet. List your services and service area so you come up in more searches. Your place in the list depends on distance, license, insurance, experience, permits and reviews, not on your plan.</p>' : '') + '</div>';
   }
   function html() {
     var d = data();
