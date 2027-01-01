@@ -2410,6 +2410,7 @@ html body .dlg.au .au-h h2{margin:0;font-size:25px;letter-spacing:-.025em;text-a
 .pj{all:unset;box-sizing:border-box;cursor:pointer;flex:none;scroll-snap-align:start;width:126px;display:flex;flex-direction:column}
 .pj img{display:block;width:126px;height:120px;object-fit:cover;object-position:50% 100%;border-radius:20px;margin-bottom:9px;transition:transform .2s}
 .pj img.kitchens{object-position:50% 34%}
+.pj img.paint{object-position:50% 78%}
 .pj:active img{transform:scale(.97)}
 .pj b{padding:0 3px;font-size:14.5px;font-weight:600;line-height:1.25;color:var(--ink0)}.pj span{padding:0 3px;font-size:13px;color:var(--mut)}
 .pc{box-sizing:border-box;width:min(236px,66vw);display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(21,24,28,.09),0 5px 14px -7px rgba(21,24,28,.2);cursor:pointer}
@@ -5440,7 +5441,7 @@ function hsec2(k, h, sub, go, body) {
     + (wide ? '<div class="hs2-n">' + (go ? '<button type="button" class="linkb" onclick="BPM.seeAll(\'' + go + '\')" aria-label="See all: ' + esc(h) + '">See all</button>' : '') + '<button type="button" class="hs2-a" onclick="BPM.hsGo(this,-1)" aria-label="Back" disabled><span class="ms">chevron_left</span></button><button type="button" class="hs2-a" onclick="BPM.hsGo(this,1)" aria-label="More"><span class="ms">chevron_right</span></button></div>'
       : go ? '<button type="button" class="hs2-a" onclick="BPM.seeAll(\'' + go + '\')" aria-label="See all: ' + esc(h) + '"><span class="ms">arrow_forward</span></button>' : '') + '</div><div class="hs2-r" data-k="' + k + '" onscroll="BPM.hsEnd(this)">' + body + '</div></section>';
 }
-function projRow() { return hsec2('proj', 'Projects for your home', '', '', PROJ.map(function (x) { return '<button type="button" class="pj" onclick="BPM.cat(\'' + x[3] + '\')"><img class="' + x[0] + '" src="/assets/app/posters/' + x[0] + '.svg" alt="" width="126" height="120" decoding="async"><b>' + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span></button>'; }).join('')); }
+function projRow() { return hsec2('proj', 'Projects for your home', '', '', PROJ.map(function (x) { return '<button type="button" class="pj" onclick="BPM.cat(\'' + x[3] + '\')"><img class="' + x[0] + '" src="/assets/app/posters/' + x[0] + '.svg?v=20270101a" alt="" width="126" height="120" decoding="async"><b>' + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span></button>'; }).join('')); }
 function topBy(all, f, yr) { return all.slice().sort(function (a, b) { return f(b) - f(a); }).slice(0, 10).map(function (p) { return pcard(p, 0, 0, yr); }).join(''); }
 var NB = { key: '', rows: null, err: false };
 function nbLoad() {
