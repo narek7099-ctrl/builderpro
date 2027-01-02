@@ -2867,6 +2867,23 @@ html body .dlg.wkdlg{max-width:680px}.wkd-p{display:flex;gap:8px;overflow-x:auto
   .sve{flex-wrap:wrap;padding:22px 20px;gap:14px}.sve>div{flex:1 1 100%}.sve .btn{width:100%}
   #svTop{margin-bottom:30px}
 }
+/* ---------- colour pass, 2027-01-02: mint is for things you can press (buttons, links, switches) and for a
+   check mark that means "good". Labels, step numbers, chart bars and icon tiles are grey or ink. ---------- */
+body .eyebrow,body .hero .eyebrow,body .qcta .eyebrow,body .steps .sn,body .feat small,body .feat.c small{color:var(--mut)}
+body .vs-h .us{color:var(--ink)}
+body .steps li>.ms,body .fit-h>.ms{color:var(--ink2)}
+body .lc-badge,body .locb-c>.ms{background:#F1F3F6;color:var(--ink)}
+body .ayr-c i,body .pso-b i,body .pso-k.k1,body .cw-b i{background:#8A93A1}
+body .cw-b u{background:rgba(21,24,28,.08);border-color:rgba(21,24,28,.22)}
+body .pso-b em,body .pso-k.k2{background:#C9CFD8}
+body .rc-r{background:#F1F3F6;color:var(--ink)}
+body .jsz>div.jsz-m{border-color:rgba(21,24,28,.22);background:#F1F3F6}
+body .jsz-m b{color:var(--ink)}
+body .brs-s i em,body .r2-d li>i>em{background:#8A93A1}
+body .vs .us{color:var(--ink);background:#F4F6F8;border-top-color:var(--line2)}
+body .vs .us .ms{color:var(--em)}
+body .crep .pf-h .eyebrow,body .cpg .pf-h .eyebrow,body .sbs .pf-h .eyebrow{color:var(--mut)}
+body .cw-b em{border-color:rgba(21,24,28,.35)}
 </style>
 </head>
 <body>
@@ -2883,6 +2900,7 @@ html body .dlg.wkdlg{max-width:680px}.wkd-p{display:flex;gap:8px;overflow-x:auto
     <div class="ft-b"><span>© BuilderPro · California</span><span>License facts come from the California Contractors State License Board's public list.</span></div>
   </div>
 </footer>
+<script src="/portal/errors.js?v=20261118c"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js"></script>
 <script>/* only inside the phone app: Google and Apple sign-in through the phone's browser sheet */
 try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){var _no=document.createElement('script');_no.src='/portal/native-oauth.js?v=20261230b';document.head.appendChild(_no);}}catch(e){}</script>

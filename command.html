@@ -299,7 +299,7 @@ input,textarea,select{border-color:var(--line2)}
 .side .glide{position:absolute;left:0;right:0;top:0;height:38px;border-radius:12px;background:var(--card);box-shadow:0 1px 2px rgba(31,33,37,.06),0 4px 12px rgba(31,33,37,.07);transition:transform .34s var(--ease),height .34s var(--ease);pointer-events:none}
 html.dark .side .glide{background:var(--card2)}
 .side .n,.tabs .n{background:var(--mint-s);color:var(--mint-t)}
-.top{position:sticky;top:0;height:60px;padding:0 24px;border-bottom:0;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:5}
+.top{position:sticky;top:0;height:60px;padding:0 24px;border-bottom:0;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;z-index:5}
 .top h1{font-size:22px;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
 .top .lg{display:none}
 .top .rt{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0}
@@ -469,6 +469,10 @@ button.mi{cursor:pointer;transition:transform .2s var(--ease)}button.mi:hover{tr
 .cc-in{animation:ccIn .32s var(--ease) both}
 @keyframes ccLoad{from{opacity:0}to{opacity:1}}
 .cc-load{animation:ccLoad .28s ease-out both}
+.oj{display:flex;align-items:flex-start;gap:10px;min-width:220px}.oj small{display:block;color:var(--mut);font-size:12.5px;font-weight:400;margin-top:1px;white-space:normal}
+.od{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-top:7px}.od.bad{background:var(--danger)}.od.off{background:var(--line2)}
+/* a page redrawn with fresher numbers changes in place: nothing slides, fades or grows a second time */
+.still *:not(.ln){animation-duration:.001s!important;animation-delay:0s!important}
 .sk{display:grid;gap:10px;padding:4px 0}
 .sk i{display:block;height:12px;border-radius:6px;background:var(--card2);position:relative;overflow:hidden}
 .sk i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-100%);animation:skm 1.3s ease-in-out infinite}
@@ -640,7 +644,7 @@ var NOEL=document.createElement('div');
 /* grey lines while something loads */
 function sk(n){ var w=[92,74,84,60,78,68], h=''; for(var i=0;i<n;i++) h+='<i style="width:'+w[i%6]+'%"></i>'; return '<div class="sk" role="status" aria-label="Loading">'+h+'</div>'; }
 /* when what was loading arrives, it fades in where the grey lines were */
-new MutationObserver(function(ms){ ms.forEach(function(m){ var had=[].some.call(m.removedNodes,function(n){return n.nodeType===1&&(n.classList.contains('sk')||n.querySelector('.sk'));});
+new MutationObserver(function(ms){ if(Date.now()-NAVAT<150) return; ms.forEach(function(m){ var had=[].some.call(m.removedNodes,function(n){return n.nodeType===1&&(n.classList.contains('sk')||n.querySelector('.sk'));});
   if(!had||m.target.id==='view'||!m.target.classList||m.target.querySelector('.sk'))return; var t=m.target; t.classList.remove('cc-load'); void t.offsetWidth; t.classList.add('cc-load'); setTimeout(function(){t.classList.remove('cc-load');},320); }); })
   .observe(document.getElementById('app'),{childList:true,subtree:true});
 /* light or dark, remembered in this browser */
@@ -699,13 +703,41 @@ async function refresh1(){
 function expired(){ try{ return JSON.parse(atob(TOKEN.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).exp*1000<Date.now()+20000; }catch(e){ return false; } }
 var CC_READS=/^(get|home|list|status|report|stats|me|search|threads|thread|usage|summary|overview|accounts|approvals|tasks|memory|mcp_list|activity|reviews|pipeline|count)$/;
 /* what the last two minutes already answered is shown at once when you open a page again; anything you change clears it */
-var MEMO={}, NAVAT=0;
+var MEMO={}, NAVAT=0, INFL={}, RLOG={}, REDO=0;
+try{ RLOG=JSON.parse(localStorage.getItem('cc_reads')||'{}')||{}; }catch(e){}
+function rkey(fn,body){ return fn+JSON.stringify(body||{}); }
+/* one request per question at a time: a page and the fetch-ahead never ask the same thing twice */
+function fetch1(fn,body){ var k=rkey(fn,body); if(INFL[k]) return INFL[k];
+  return INFL[k]=call1(fn,body).then(function(d){ delete INFL[k]; if(d&&d.ok) MEMO[k]={at:Date.now(),d:JSON.stringify(d)}; return d; },function(e){ delete INFL[k]; throw e; }); }
+/* which questions each page asks when it opens (the questions only, never the answers), so they can be asked ahead of time */
+function rlog(fn,body){ if(Date.now()-NAVAT>400) return; var b=JSON.stringify(body||{}); if(/"(user_id|id|thread_id|agent|day)"/.test(b)) return;
+  var L=RLOG[TAB]=RLOG[TAB]||[]; if(L.some(function(x){return x[0]===fn&&JSON.stringify(x[1])===b;})) return; L.push([fn,body]); if(L.length>4) L.shift(); try{localStorage.setItem('cc_reads',JSON.stringify(RLOG))}catch(e){} }
+/* opening a page shows what it last answered at once; the server is asked again in the background and the page
+   redraws, without its entrance, only when something changed. Anything you change clears the memory. */
 async function call(fn,body){
-  var read=!!(body&&CC_READS.test(String(body.op||''))), k=fn+JSON.stringify(body||{}), m=MEMO[k];
+  var read=!!(body&&CC_READS.test(String(body.op||''))), k=rkey(fn,body), m=MEMO[k];
   if(!read){ MEMO={}; var w=await call1(fn,body); MEMO={}; return w; }
-  if(m&&Date.now()-NAVAT<500&&Date.now()-m.at<12e4) return JSON.parse(m.d);
-  var d=await call1(fn,body); if(d&&d.ok) MEMO[k]={at:Date.now(),d:JSON.stringify(d)}; return d;
+  rlog(fn,body);
+  if(m&&Date.now()-NAVAT<500){ if(Date.now()-m.at>20000) fresh(fn,body,m); return JSON.parse(m.d); }
+  return fetch1(fn,body);
 }
+function fresh(fn,body,m){ var t=TAB; fetch1(fn,body).then(function(d){
+  if(TAB!==t) return;
+  if(!d||!d.ok){ var a=Math.round((Date.now()-m.at)/6e4); if(a>=2) say('Couldn\u2019t refresh. These numbers are from '+a+' minutes ago.'); return; }
+  if(JSON.stringify(d)===m.d) return;
+  clearTimeout(REDO); REDO=setTimeout(function(){ redraw(t); },60); },function(){}); }
+function busyHere(){ var a=document.activeElement, v=el('view')||NOEL;
+  return !!(document.querySelector('.dlg.open,.drawer.open,#pop.open')||(v.classList&&v.classList.contains('wfb-on'))||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest&&a.closest('#view'))||document.querySelector('#view details[open]')); }
+function still(){ var v=el('view'); if(!v) return; v.classList.add('still'); clearTimeout(v._st); v._st=setTimeout(function(){ v.classList.remove('still'); },450); }
+function redraw(t){ if(TAB!==t||busyHere()) return; var y=window.scrollY; NAVAT=Date.now(); still();
+  if(t==='autos'||t==='pipeline') viewAutos(); else window[VIEWS[t]]();
+  requestAnimationFrame(function(){ if(TAB===t) window.scrollTo(0,y); }); }
+/* the other pages' answers are fetched quietly once the first page has drawn, and again when the pointer reaches a page's name */
+var SEED={web:[['cc-traffic',{op:'stats',days:30}],['cc-traffic',{op:'reviews'}]],accounts:[['command',{op:'accounts'}]],money:[['cc-money',{op:'get'}]],reqs:[['cc-requests',{op:'list'}]]};
+function warm(t){ if(!TOKEN) return Promise.resolve(); return Promise.all((RLOG[t]||SEED[t]||[]).map(function(x){ var m=MEMO[rkey(x[0],x[1])];
+  if(!CC_READS.test(String((x[1]||{}).op||''))||(m&&Date.now()-m.at<60000)) return null; return fetch1(x[0],x[1]).catch(function(){}); })); }
+async function warmAll(){ var T=[]; NAV.forEach(function(g){ g[1].forEach(function(x){ if(x[0]!==TAB) T.push(x[0]); }); });
+  for(var i=0;i<T.length;i++){ if(document.hidden||navigator.onLine===false||!TOKEN) return; await warm(T[i]); await new Promise(function(f){setTimeout(f,120);}); } }
 async function call1(fn,body,retried){
   try{localStorage.setItem('cc_seen',Date.now())}catch(e){}
   var r;
@@ -731,13 +763,14 @@ async function start(){
   var w=[]; if(!me.ai)w.push('Add <b>ANTHROPIC_API_KEY</b> in Supabase to Edge Functions to Secrets so the team can think.');
   if(me.stripe===false)w.push('Add <b>STRIPE_SECRET_KEY</b> so sign-ups add a card for their trial.');
   (el('warn')||NOEL).innerHTML=w.length?'<div class="warnbar">'+w.join(' ')+'</div>':'';
+  setTimeout(warmAll,900);
 }
 async function countPending(){ var r=await api({op:'approvals',status:'pending'}); PENDING=(r.data||[]).length; drawTabs(); }
 var NAV=[['Overview',[['home','Dashboard','ti-layout-dashboard'],['money','Money','ti-report-money'],['web','Website','ti-world'],['activity','Activity','ti-chart-bar']],'ti-layout-dashboard'],
   ['Customers',[['accounts','Accounts','ti-users'],['pipeline','Pipeline','ti-layout-kanban'],['reqs','Requests','ti-inbox'],['phones','Phone numbers','ti-phone']],'ti-users'],
   ['Automations',[['autos','Automations','ti-bolt']],'ti-bolt','Automate'],
   ['AI team',[['team','Team','ti-sitemap'],['tasks','Tasks','ti-list-check'],['approvals','Approvals','ti-checks'],['memory','Memory','ti-brain'],['conn','Connections','ti-plug-connected']],'ti-robot'],
-  ['System',[['security','Security','ti-shield-lock'],['status','Status','ti-activity'],['system','Health','ti-heartbeat'],['errors','App errors','ti-bug']],'ti-settings']];
+  ['System',[['security','Security','ti-shield-lock'],['status','Status','ti-activity'],['system','Health','ti-heartbeat'],['errors','Errors','ti-bug'],['jobs','Jobs','ti-clock-play'],['msgs','Messages','ti-send'],['limits','Limits','ti-gauge']],'ti-settings']];
 /* the sidebar is drawn once; after that only the white card moves and the counts change */
 function groupOf(t){ for(var i=0;i<NAV.length;i++) if(NAV[i][1].some(function(x){return x[0]===t;})) return i; return 0; }
 function drawTabs(){
@@ -745,7 +778,7 @@ function drawTabs(){
   var badge={approvals:PENDING,errors:ERRS}, g=groupOf(TAB), sum=function(i){return NAV[i][1].reduce(function(t,x){return t+(badge[x[0]]||0);},0);};
   if(!box.querySelector('.nv')){
     box.innerHTML='<div class="lg"><img src="assets/brand/logo-mark-128.png" alt="BuilderPro Command Center"></div><div class="srow"><button class="sbx" onclick="finder()"><i class="ti ti-search"></i><span class="nl">Search</span><kbd>'+(/Mac|iPhone|iPad/.test(navigator.platform)?'\u2318K':'Ctrl K')+'</kbd></button><button class="plus" onclick="pop(\'add\',this)" aria-label="Add something" aria-haspopup="true"><i class="ti ti-plus"></i></button></div><div class="nv"><span class="glide"></span>'+NAV.map(function(x){ return '<h6>'+x[0]+'</h6>'+x[1].map(function(t){
-      return '<button data-t="'+t[0]+'" title="'+t[1]+'" onclick="tab(\''+t[0]+'\')"><i class="ti '+t[2]+'"></i><span class="nl">'+t[1]+'</span><span class="n hidden"></span></button>'; }).join(''); }).join('')+'</div>'
+      return '<button data-t="'+t[0]+'" title="'+t[1]+'" onpointerenter="warm(\''+t[0]+'\')" onclick="tab(\''+t[0]+'\')"><i class="ti '+t[2]+'"></i><span class="nl">'+t[1]+'</span><span class="n hidden"></span></button>'; }).join(''); }).join('')+'</div>'
       +'<div class="sft"><button class="thm" onclick="theme(1)"></button><button class="out" onclick="doLogout()"><i class="ti ti-logout"></i><span class="nl">Sign out</span></button><button class="clp" onclick="sideMin()"><i class="ti ti-layout-sidebar-left-collapse"></i><span class="nl">Collapse</span></button></div>'; theme();
     if(bar) bar.innerHTML=NAV.map(function(x,i){return '<button data-g="'+i+'" onclick="tab(NAV['+i+'][1][0][0])"><i class="ti '+x[2]+'"></i>'+(x[3]||x[0])+'</button>';}).join('');
   }
@@ -760,7 +793,7 @@ function drawTabs(){
 }
 window.addEventListener('resize',function(){ drawTabs(); });
 /* the page's name and one line about it, like the contractor app's top bar */
-var SUBS={home:'BuilderPro at a glance: money, clients and what needs you today',money:'What comes in, what goes out and what\u2019s left',web:'Who visits the site and what they do there',activity:'How people use the app',accounts:'Every contractor on BuilderPro',pipeline:'Where each customer and lead stands',reqs:'People waiting to hear from you',phones:'Contractors\u2019 numbers and texting',autos:'Messages and jobs that run by themselves',team:'Your AI staff and what they\u2019re doing',tasks:'What the AI team is working on',approvals:'Things the AI team needs your OK on',memory:'What the AI team remembers',conn:'Tools the AI team can use',security:'Who can get in, and what\u2019s locked',status:'What\u2019s up and what\u2019s down',system:'The daily check',errors:'Things that broke on someone\u2019s screen'};
+var SUBS={home:'BuilderPro at a glance: money, clients and what needs you today',money:'What comes in, what goes out and what\u2019s left',web:'Who visits the site and what they do there',activity:'How people use the app',accounts:'Every contractor on BuilderPro',pipeline:'Where each customer and lead stands',reqs:'People waiting to hear from you',phones:'Contractors\u2019 numbers and texting',autos:'Messages and jobs that run by themselves',team:'Your AI staff and what they\u2019re doing',tasks:'What the AI team is working on',approvals:'Things the AI team needs your OK on',memory:'What the AI team remembers',conn:'Tools the AI team can use',security:'Who can get in, and what\u2019s locked',status:'What\u2019s up and what\u2019s down',system:'The daily check',errors:'Things that broke on someone\u2019s screen',jobs:'Work BuilderPro does by itself on a timer',msgs:'Emails, texts and alerts that went out',limits:'What stops one visitor or robot from overloading BuilderPro'};
 function hello(){ var h=new Date().getHours(); return h<12?'Good morning':h<18?'Good afternoon':'Good evening'; }
 function title(t){ (el('ttl')||NOEL).textContent=t; (el('ttlP')||NOEL).textContent=TAB==='home'?hello():t; (el('ttlS')||NOEL).textContent=SUBS[TAB]||''; (el('fab')||NOEL).classList.toggle('hidden',TAB!=='home'); }
 /* the sidebar: narrow on a computer, slides in on a phone */
@@ -799,7 +832,7 @@ function finder(){ if(document.querySelector('.fnd')) return; popShut(); sideOpe
   document.addEventListener('keydown',key,true); q.oninput=draw; d.onpointerdown=function(e){ if(e.target===d) end(); }; L.onclick=function(e){ pick(e.target.closest('.d4')); }; d.firstChild.onsubmit=function(e){ e.preventDefault(); pick(L.querySelectorAll('.d4')[at]); };
   draw(); void d.offsetWidth; d.classList.add('open'); q.focus(); if(!(ACR||[]).length) api({op:'accounts'}).then(function(r){ if(r&&r.ok!==false&&r.data){ ACR=r.data; if(d.isConnected&&q.value) draw(); } }); }
 function enter(){ var v=el('view'); if(!v)return; v.classList.remove('cc-in'); void v.offsetWidth; v.classList.add('cc-in'); }
-var VIEWS={home:'viewHome',team:'viewTeam',tasks:'viewTasks',approvals:'viewApprovals',accounts:'viewAccounts',reqs:'viewReqsPage',system:'viewSystem',phones:'viewPhones',errors:'viewErrors',status:'viewStatus',memory:'viewMemory',conn:'viewConn',money:'viewMoney',web:'viewWeb',security:'viewSecurity',activity:'viewActivity'};
+var VIEWS={home:'viewHome',team:'viewTeam',tasks:'viewTasks',approvals:'viewApprovals',accounts:'viewAccounts',reqs:'viewReqsPage',system:'viewSystem',phones:'viewPhones',errors:'viewErrors',status:'viewStatus',memory:'viewMemory',conn:'viewConn',money:'viewMoney',web:'viewWeb',security:'viewSecurity',activity:'viewActivity',jobs:'viewJobs',msgs:'viewMsgs',limits:'viewLimits'};
 function tab(t){
   TAB=t; NAVAT=Date.now(); popShut(); sideOpen(0); drawTabs(); window.scrollTo(0,0); (el('view')||NOEL).classList.remove('wfb-on');
   NAV[groupOf(t)][1].forEach(function(x){ if(x[0]===t) title(x[1]); });
@@ -854,12 +887,14 @@ async function viewWeb(){
     +'<div class="home-grid" style="margin-top:14px">'
     +tbl('Where visitors come from',['Source','Visits','Became leads'],(d.sources||[]).map(function(x){return [esc(x[0]),n(x[1]),n(x[2])];}),'No visits yet.')
     +tbl('Searches with no results',['Search','Where','Times'],(d.empty||[]).map(function(x){return [esc(x[0]||'(anything)'),esc(x[1]||''),n(x[2])];}),'None. Every search found pros.')+'</div>'
+    +'<div style="margin-top:14px">'+tbl('Where visits start',['First page of the visit','Visits','Searched or called'],(d.landing||[]).map(function(x){return [esc(x[0]),n(x[1]),n(x[2])];}),'No visits yet.')+'</div>'
     +'<div style="margin-top:14px">'+tbl('City pages (from Google)',['Page','Views'],(d.pages||[]).map(function(x){return ['<a href="https://builderpro-os.com'+esc(x[0])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>',n(x[1])];}),'No city page views yet. They take a few weeks to show up on Google.')+'</div>'
     +(d.people!=null&&d.visitors?(function(){var hu=Math.min(+d.people||0,+d.visitors),ro=d.visitors-hu,w=Math.round(hu/d.visitors*100);
       return '<div class="card" style="margin-top:14px" id="webhr"><b>People and robots</b><p class="muted" style="font-size:12.5px;margin:4px 0 12px">Of the '+pl(+d.visitors,'visitor','visitors')+' above.</p>'
         +'<div style="display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--card2)"><div style="width:'+w+'%;background:var(--mint)"></div></div>'
         +'<div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:12px"><div><div class="muted" style="font-size:12.5px">Likely people</div><div class="num" style="font-size:22px;font-weight:600">'+n(hu)+' <span class="muted" style="font-size:13px;font-weight:400">'+pct(hu,d.visitors)+'</span></div></div>'
         +'<div><div class="muted" style="font-size:12.5px">Likely robots</div><div class="num" style="font-size:22px;font-weight:600">'+n(ro)+' <span class="muted" style="font-size:13px;font-weight:400">'+pct(ro,d.visitors)+'</span></div></div></div>'
+        +(d.returning!=null?'<p style="font-size:13px;margin-top:12px"><b class="num">'+n(d.returning)+'</b> of the '+n(d.visitors)+' had been here before '+(WEBDAY?'this day':'these '+d.days+' days')+'.</p>':'')
         +'<p class="muted" style="font-size:12.5px;margin-top:10px">A visitor counts as a likely robot when they opened one page on a computer and left without doing anything. It\u2019s a guess, not a certainty.</p></div>';})():'')
     +'<p class="muted" style="font-size:12px;margin-top:12px">No names, phone numbers or IP addresses are kept: a random id per browser and per visit. Pros "not on BuilderPro yet" are licensed contractors homeowners looked at: good people to invite.</p>'
     +'<div class="card" style="margin-top:14px" id="webrv"><b>Homeowners\u2019 reviews of licensed pros</b>'+sk(3)+'</div>';
@@ -960,11 +995,13 @@ var HOME=null; try{ HOME=JSON.parse(localStorage.getItem('cc_home')||'null'); }c
 function money0(n){ n=Math.round(+n||0); return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString(); }
 async function viewHome(){
   /* last time's numbers show right away, then the fresh ones take their place */
-  if(HOME&&HOME.home&&HOME.revenue) homeDraw(HOME,true);
+  var had=!!(HOME&&HOME.home&&HOME.revenue);
+  if(had) homeDraw(HOME,true);
   else (el('view')||NOEL).innerHTML='<h2>Dashboard</h2><div class="dk">'+[1,2,3,4,5,6].map(function(){return '<div class="card">'+sk(2)+'</div>';}).join('')+'</div><div class="dg">'+[1,2,3,4].map(function(){return '<div class="card">'+sk(5)+'</div>';}).join('')+'</div>';
   var r=await call('cc-money',{op:'home'});
   if(r&&r.ok&&r.home&&r.revenue){ HOME=r; r.seen=Date.now(); try{localStorage.setItem('cc_home',JSON.stringify(r))}catch(e){} PENDING=r.home.approvals||0; ERRS=r.home.errors||0; drawTabs(); }
   if(TAB!=='home')return;
+  if(had) still();
   if(r&&r.ok&&r.home&&r.revenue) homeDraw(r);
   else if(HOME&&HOME.home) homeDraw(HOME,false,1);
   else (el('view')||NOEL).innerHTML='<h2>Dashboard</h2><div class="card now warn"><i class="ti ti-cloud-off"></i><div><b>Couldn\u2019t load the numbers</b><span>'+esc((r&&r.error)||'Try again in a moment.')+'</span></div><button class="btn sm" style="margin-left:auto" onclick="tab(\'home\')">Try again</button></div>';
@@ -1370,8 +1407,8 @@ async function reqListing(id,act,b){if(!await ask(act==='restore'?'Keep this lis
 async function reqDone(id,b){b.disabled=true;var r=await call('cc-requests',{op:'done',id:id});if(!r||r.ok===false){b.disabled=false;say((r&&r.error)||'Failed');return}viewReqs();}
 /* Lisa's call minutes per account this month (usage-sync counts them every hour) */
 async function viewUsage(){
-  var r=await call('usage-sync',{op:'usage'}); var rows=(r&&r.data)||[];
-  var a=await api({op:'accounts'}); var acc={}; (a.data||[]).forEach(function(x){acc[x.user_id]=x});
+  var pr=await Promise.all([call('usage-sync',{op:'usage'}),api({op:'accounts'})]), r=pr[0], a=pr[1]||{}; var rows=(r&&r.data)||[];
+  var acc={}; (a.data||[]).forEach(function(x){acc[x.user_id]=x});
   (el('useC')||NOEL).innerHTML='<b>Lisa call minutes this month</b>'
     +'<div class="muted" style="font-size:12.5px;margin:4px 0 10px">Counted every hour. When a plan\u2019s minutes run out, calls ring through to the contractor until the 1st, so nobody is charged extra.</div>'
     +(r&&r.ok===false?'<span class="muted" style="font-size:13px">'+esc(r.error||'Could not load the minutes.')+'</span>'
@@ -1605,7 +1642,7 @@ async function ssLoad(){ if(SS.busy) return; SS.busy=true; var r=await call('sta
 async function ssRun(b){ b.disabled=true; b.innerHTML='<i class="ti ti-loader-2"></i> Checking…'; var r=await call('status-check',{op:'run'}); if(r&&r.ok){SS.data={status:r.status};} ssDraw(); }
 function viewStatus(){ SS.data=null; ssDraw(); ssLoad(); clearInterval(SS.t); SS.t=setInterval(function(){ if(TAB!=='status'||document.hidden){ if(TAB!=='status') clearInterval(SS.t); return; } ssLoad(); },60000); }
 async function viewErrors(){
-  (el('view')||NOEL).innerHTML='<h2>App errors</h2><div class="muted" style="margin:-6px 0 12px">Crashes people\'s phones and computers reported, the same error merged into one row. Emails, phone numbers, tokens and ids are removed before a report leaves the device. Mark one Fixed once the fix is live: if it shows up again from a newer version it opens again by itself.</div>'
+  (el('view')||NOEL).innerHTML='<h2>Errors</h2><div class="muted" style="margin:-6px 0 12px">Crashes people\'s phones and computers reported, from the app and from the public website, the same error merged into one row. Emails, phone numbers, tokens and ids are removed before a report leaves the device. Mark one Fixed once the fix is live: if it shows up again from a newer version it opens again by itself.</div>'
     +'<div class="ef">'+errSeg('status',[['open','Open'],['fixed','Fixed'],['ignored','Ignored'],['all','All']])+errSeg('area',[['','App and site'],['app','App'],['site','Website']])+'<button class="btn sm" onclick="viewErrors()"><i class="ti ti-refresh"></i> Refresh</button></div>'
     +'<div class="card tw" id="er">'+sk(3)+'</div>';
   var r=await call('app-errors',{op:'list',status:ERRF.status,area:ERRF.area}); var rows=r.data||[];
@@ -1627,6 +1664,50 @@ async function viewErrors(){
   }).join('')+'</tbody></table>':'<div class="muted">'+(ERRF.status==='open'?'No open errors. Nothing has broken on anyone\'s device that hasn\'t been dealt with.':'Nothing here.')+'</div>';
 }
 async function errSet(id,st){ var r=await call('app-errors',{op:'set',id:id,status:st}); if(r.ok===false)say(r.error||'Failed'); countErrors(); viewErrors(); }
+
+/* ---------- Jobs, Messages, Limits: BuilderPro's own versions of the outside tools, read from what the database already keeps ---------- */
+var JOBN={'ai-team-brief':['AI team brief','Writes the team\u2019s summary when one is due'],'ai-team-shift':['AI team shifts','Wakes the AI team to work through its tasks'],'bp-automations':['Automations','Follow-ups, reminders and review requests for contractors\u2019 customers'],'bp-house':['BuilderPro\u2019s own automations','Messages BuilderPro sends to its own leads and clients'],'bp-notify-scan':['Contractor alerts','Looks for things contractors should be told about'],'bp-status-check':['Uptime check','Checks the website, the app and the database are answering'],'bp-texting':['Text queue','Sends the texts that are due'],'bp-weekly-snapshot':['Weekly snapshot','Saves the week\u2019s numbers'],'cc-money-snap':['Money record','Saves the month\u2019s income and costs for the charts'],'gcal-sync':['Google Calendar sync','Keeps contractors\u2019 calendars in step'],'health-check-daily':['Daily health check','The once-a-day look over everything'],'mail-connect-poll':['Inbox sync','Brings in new email for connected inboxes'],'pro-facts-weekly':['Contractor facts','Refreshes the public records behind contractor reports'],'security-check':['Security check','Checks the locks again'],'usage-sync-hourly':['Usage sync','Counts call minutes and running costs']};
+var LIMN={'pros-search':'Website search','app_track':'Activity counter','asset-scan':'Photo scans','homeowner-signup':'Homeowner sign-ups'};
+function cronWords(s){ var p=String(s||'').trim().split(/\s+/); if(p.length!==5||p[2]!=='*'||p[3]!=='*') return s||''; var m=p[0],h=p[1],dow=p[4], ev=function(x){var q=/\/(\d+)$/.exec(x);return q?+q[1]:0;}, num=function(x){return /^\d+$/.test(x);};
+  var at=function(){ var d=new Date(); d.setUTCHours(+h,+m,0,0); return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}); };
+  if(h==='*'&&dow==='*'){ if(m==='*') return 'Every minute'; if(ev(m)) return 'Every '+ev(m)+' minutes'; if(num(m)) return 'Every hour'; }
+  if(ev(h)&&num(m)&&dow==='*') return 'Every '+ev(h)+' hours';
+  if(num(h)&&num(m)){ if(dow==='*') return 'Every day at '+at(); var D=['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'][+dow]; if(D) return D+' at '+at(); }
+  return s; }
+function opsKpis(L){ return '<div class="kpis">'+L.map(function(x){return '<div class="kpi"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div>'+(x[2]?'<div class="muted" style="font-size:12.5px;margin-top:2px">'+x[2]+'</div>':'')+'</div>';}).join('')+'</div>'; }
+function opsTbl(head,rows){ return '<div class="tw"><table><thead><tr>'+head.map(function(x,i){return '<th'+(i?' style="text-align:right"':'')+'>'+x+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i?' class="num" style="text-align:right;white-space:nowrap"':'')+'>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>'; }
+async function opsLoad(name,intro){
+  var v=el('view')||NOEL, t=TAB; v.innerHTML='<h2>'+name+'</h2><div class="muted" style="margin:-6px 0 14px;max-width:72ch">'+intro+'</div><div id="opsB"><div class="card">'+sk(5)+'</div></div>';
+  var r=await call('cc-money',{op:'home'}), o=r&&r.ok&&r.home&&r.home.ops; if(TAB!==t) return null;
+  if(!o){ (el('opsB')||NOEL).innerHTML='<div class="card muted">'+esc((r&&r.error)||'Couldn\u2019t load this. Try again in a moment.')+' <button class="btn sm" style="margin-left:8px" onclick="tab(TAB)">Try again</button></div>'; return null; }
+  return o; }
+async function viewJobs(){
+  var o=await opsLoad('Jobs','Work BuilderPro does by itself on a timer: sending what\u2019s due, syncing calendars and inboxes, checking itself. Each row is one job, with how it went in the last 24 hours.'); if(!o) return;
+  var n=function(x){return Number(x||0).toLocaleString();}, J=o.jobs||[], old=J.filter(function(j){return !j.on&&!JOBN[j.name];}), L=J.filter(function(j){return j.on||JOBN[j.name];}), c=o.calls||{};
+  var on=L.filter(function(j){return j.on;}), runs=on.reduce(function(t,j){return t+(+j.runs||0);},0), bad=on.reduce(function(t,j){return t+(+j.failed||0);},0);
+  var late=function(j){ return j.on&&!j.last&&/minute|Every hour/.test(cronWords(j.schedule)); };
+  var h=opsKpis([['Jobs switched on',n(on.length)],['Runs, last 24 hours',n(runs)],['Failed runs',n(bad),bad?'See the rows marked below':'None'],['Slow calls, last 6 hours',n(c.slow),'of '+n(c.total)+(c.failed?', and '+n(c.failed)+' failed':'')]]);
+  h+='<div class="card">'+opsTbl(['Job','How often','Runs','Failed','Last run'],L.map(function(j){ var nm=JOBN[j.name]||[j.name,''], st=!j.on?'off':(+j.failed||late(j))?'bad':'';
+    return ['<div class="oj"><i class="od '+st+'"></i><div><b>'+esc(nm[0])+'</b><small>'+esc(nm[1])+(!j.on?(j.name==='ai-team-shift'?' \u00b7 Off while the AI team\u2019s shifts are switched off':' \u00b7 Switched off'):'')+(j.why&&+j.failed?' \u00b7 Last failure: '+esc(j.why):'')+(late(j)?' \u00b7 Hasn\u2019t run in the last 24 hours':'')+'</small></div></div>',
+      esc(cronWords(j.schedule)),n(j.runs),n(j.failed),j.last?ago(j.last):'\u2013']; }))+'</div>'
+    +'<p class="muted" style="font-size:12.5px;margin-top:12px">A slow call is one that took longer than the 5 seconds the timer waits. It still finished; it only means that job is heavy.'+(old.length?' '+pl(old.length,'older job is','older jobs are')+' switched off and not shown.':'')+'</p>';
+  (el('opsB')||NOEL).innerHTML=h; }
+async function viewMsgs(){
+  var o=await opsLoad('Messages','Every email and text BuilderPro sent for contractors in the last 14 days, and what didn\u2019t go through. Counts only: nobody\u2019s address or message is shown here.'); if(!o) return;
+  var n=function(x){return Number(x||0).toLocaleString();}, m=o.msgs||{}, D=(m.days||[]).slice().reverse();
+  var h=opsKpis([['Sent, last 14 days',n(m.sent)],['Didn\u2019t go through',n(m.failed)],['Waiting to send',n(m.waiting)],['Skipped',n(m.skipped),'Customer opted out or had no address'],['In-app alerts, 30 days',n(m.alerts_30d)]]);
+  h+='<div class="card"><b>Day by day</b>'+(D.length?opsTbl(['Day','Emails','Texts','Other','Didn\u2019t go through'],D.map(function(x){return [new Date(x[0]+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}),n(x[1]),n(x[2]),n(x[3]),n(x[4])];})):'<p class="muted" style="margin-top:8px">Nothing was sent in the last 14 days.</p>')+'</div>'
+    +'<p class="muted" style="font-size:12.5px;margin-top:12px">\u201cOther\u201d is alerts and posts that aren\u2019t an email or a text. To see one contractor\u2019s messages, open their account.</p>';
+  (el('opsB')||NOEL).innerHTML=h; }
+async function viewLimits(){
+  var o=await opsLoad('Limits','A limit lets each visitor use one part of BuilderPro only so many times in a while, so one robot can\u2019t overload it or run up a bill. Each row is one limit.'); if(!o) return;
+  var n=function(x){return Number(x||0).toLocaleString();}, L=o.limits||[], dur=function(s){ s=+s||0; return s%3600===0?(s/3600===1?'hour':s/3600+' hours'):s%60===0?(s/60===1?'minute':s/60+' minutes'):s+' seconds'; };
+  var ok=L.reduce(function(t,x){return t+(+x.ok||0);},0), bl=L.reduce(function(t,x){return t+(+x.blocked||0);},0), b7=L.reduce(function(t,x){return t+(+x.blocked_7d||0);},0);
+  var h=opsKpis([['Let through, last 24 hours',n(ok)],['Turned away today',n(bl)],['Turned away, 7 days',n(b7)]]);
+  h+='<div class="card">'+(L.length?opsTbl(['Limit','Let through','Different visitors','Turned away today','7 days','Rule'],L.map(function(x){ var nm=LIMN[x.name]||String(x.name||'').replace(/[-_:]+/g,' ').replace(/^./,function(c){return c.toUpperCase();});
+    return ['<div class="oj"><i class="od '+(+x.blocked?'bad':'')+'"></i><div><b>'+esc(nm)+'</b><small>'+(x.last?'Last used '+ago(x.last):'')+'</small></div></div>',n(x.ok),n(x.keys),n(x.blocked),n(x.blocked_7d),x.max&&x.win?n(x.max)+' per '+dur(x.win):'\u2013']; })):'<p class="muted">No limit has been used in the last 24 hours.</p>')+'</div>'
+    +'<p class="muted" style="font-size:12.5px;margin-top:12px">A visitor is counted by a scrambled code, never by name or address. Turned-away counts started on January 2, 2027; a rule shows once its limit has been used since then.</p>';
+  (el('opsB')||NOEL).innerHTML=h; }
 
 /* ---------- Automations ---------- */
 var AUTO={f:'all',q:'',shut:{},open:'',d:null,who:'bp',h:null,view:'wf',p:null,acct:'',test:false};
@@ -1713,9 +1794,9 @@ async function houseSet(key,on){
 }
 async function viewAutos(){
   (el('view')||NOEL).innerHTML='<h2>Automations</h2><div class="muted" style="margin:-6px 0 14px">Every automation in BuilderPro, which ones are live, and how they ran across all accounts. They run every 5 minutes.</div><div id="au">'+sk(3)+'</div>';
-  var r=await call('automations-report',{op:'report'});
+  var pr=await Promise.all([call('automations-report',{op:'report'}),call('house',{op:'status'}).then(function(x){return x&&x.ok?x:null;},function(){return null;})]), r=pr[0];
   if(!r||r.ok===false){ (el('au')||NOEL).innerHTML='<div class="card muted">Could not load: '+esc((r&&r.error)||'')+'</div>'; return; }
-  AUTO.d=r; AUTO.h=await call('house',{op:'status'}).then(function(x){return x&&x.ok?x:null;},function(){return null;});
+  AUTO.d=r; AUTO.h=pr[1];
   WFB.id=''; (el('view')||NOEL).classList.remove('wfb-on'); drawAutos();
 }
 function autoStats(){
