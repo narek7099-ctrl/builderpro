@@ -802,4 +802,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2027-01-01 Yard picture's path redrawn, painter no longer cropped (20270101a): restore to dde4a54 (123 of 123 tests)
 - 2027-01-01 Members ordered like everyone else, ranking explained (20270101b): restore to 64731e5 (123 of 123 tests)
 - 2027-01-02 contractor pages for 3+ permits, 19 cost pages (20270102a): restore to 6178de6 (123 of 123 tests)
-- 2027-01-02 Command Center speed, Jobs/Messages/Limits pages, site error reports, colour pass (20270102b): restore to f1e70ee
+- 2027-01-02 Command Center speed, Jobs/Messages/Limits pages, site error reports, colour pass (20270102b): restore to f1e70ee (123 of 123 tests)
