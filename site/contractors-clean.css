@@ -158,3 +158,17 @@ html body.dl .sol_shot{object-fit:contain;object-position:center;aspect-ratio:1.
 html body.dl:not(#x) .ft-g{padding:.9rem 1.6rem;margin-top:.4rem}
 html body.dl:not(#x) .ft-g .sg-k{margin:0;display:block}
 html body.dl:not(#x) .ft-3 .sg-p p{margin-bottom:0}
+/* colour pass, 2027-01-02: mint is for things you can press and for check marks that mean "included".
+   Headline words, section tags, numbers, bars, bullets and icon tiles are ink or grey. */
+html body.dl:not(#x) .accent{color:inherit!important}
+html body.dl:not(#x) .pill_icon{background:#E3E7EC!important}
+html body.dl:not(#x) .pill_icon *{background-color:#5B6472!important}
+html body.dl:not(#x) .sg-n{color:#5B6472!important}
+html body.dl:not(#x) .gw-bars i.on{background:#5B6472!important}
+html body.dl:not(#x) .gw-l li::before{background:#8A93A1!important}
+html body.dl:not(#x) .gw.is-top .gw-plan,html body.dl:not(#x) .gw-plan{background:#F1F3F6!important;color:#1F2125!important}
+html body.dl:not(#x) .fd-nums li::before{background:#E3E7EC!important}
+html body.dl:not(#x) .cs_stat.is-top{background:#DDE2E8!important;color:#1F2125!important}
+html body.dl:not(#x) .cs_stat.is-top *{color:inherit!important}
+html body.dl:not(#x) .cs_stat.is-bot{background:#E9ECF0!important;color:#1F2125!important}
+html body.dl:not(#x) .at-ic,html body.dl:not(#x) .at-brief li span{background:#F1F3F6!important;color:#1F2125!important}

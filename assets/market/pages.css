@@ -241,3 +241,8 @@ footer.ft{border-top:1px solid var(--edge)}
   .it,.it:last-child{padding:16px}
   .links{columns:2 120px;column-gap:16px}
 }
+/* colour pass, 2027-01-02: mint is for things you can press and for check marks. Labels, icon tiles and step numbers are grey or ink. */
+.hero .kick,.hero .kick .ms,.tl.ai .ms,.vs div .ms,.pills .ms{color:#5B6472}
+.plan .tag{color:#1F2125}
+.card .ic{background:#F1F3F6;color:#1F2125}
+.step::before{background:#F1F3F6;color:#1F2125}
