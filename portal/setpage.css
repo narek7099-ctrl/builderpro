@@ -209,3 +209,23 @@ html[data-bpmotion=less]::view-transition-group(*), html[data-bpmotion=less]::vi
 @uf .ls-way button { height: 36px !important; min-height: 36px !important; padding: 0 16px !important; border: 0 !important; border-radius: 999px !important; background: transparent !important; box-shadow: none !important; font: 600 14px/1 var(--sans) !important; color: #5B6472 !important }
 @uf .ls-way button.on { background: #D5F4E9 !important; color: #075E46 !important }
 @uf .ls-w[hidden] { display: none !important }
+
+/* ---- Settings list in categories (2027-01-02): each category is a block with its name, one line on what is
+   in it, and its rows. On a wide screen the name sits to the left of the rows; on a phone it sits above. ---- */
+@uf #bpxViewArea .st.st-menu .st-cat.st-cat { display: block !important; margin: 0 !important; padding: 0 !important }
+@uf #bpxViewArea .st.st-menu .st-cat.st-cat[hidden] { display: none !important }
+@uf #bpxViewArea .st.st-menu .st-cat.st-cat .st-gh { display: block !important; margin: 26px 0 10px !important; padding: 0 6px !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--uf-ink) !important; font-size: 15px !important; line-height: 1.3 !important }
+@uf #bpxViewArea .st.st-menu .st-cat.st-cat .st-gh b { display: block; font-size: 16px; font-weight: 700; letter-spacing: -.01em; color: var(--uf-ink) }
+@uf #bpxViewArea .st.st-menu .st-cat.st-cat .st-gh span { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; line-height: 1.45; color: var(--uf-mu) }
+@uf #bpxViewArea .st.st-menu .st-find + .st-cat.st-cat .st-gh { margin-top: 18px !important }
+/* the icon tiles are grey: the row is the thing you press, the icon only says what it is */
+@uf #bpxViewArea .st.st-menu .st-cat .st-nav > .ms:first-child { background: #F1F3F6 !important; color: #5B6472 !important }
+@uf.bpx-dark #bpxViewArea .st.st-menu .st-cat .st-nav > .ms:first-child { background: rgba(255,255,255,.08) !important; color: #C3CAD5 !important }
+@media (min-width: 1100px) {
+  @uf:not(.bp-m) #bpxViewArea .st.st-dk.st-menu.st-menu { max-width: 980px !important }
+  @uf:not(.bp-m) #bpxViewArea .st.st-dk.st-menu .st-cat.st-cat.st-cat { display: grid !important; grid-template-columns: 216px minmax(0, 1fr); column-gap: 32px; align-items: start; padding: 26px 0 !important; border-top: 1px solid #DDE2E8 }
+  @uf:not(.bp-m) #bpxViewArea .st.st-dk.st-menu .st-cat.st-cat.st-cat[hidden] { display: none !important }
+  @uf:not(.bp-m) #bpxViewArea .st.st-dk.st-menu .st-find + .st-cat.st-cat.st-cat { border-top: 0; padding-top: 18px !important }
+  @uf:not(.bp-m) #bpxViewArea .st.st-dk.st-menu .st-cat.st-cat.st-cat .st-gh { margin: 8px 0 0 !important; padding: 0 !important }
+  @uf:not(.bp-m).bpx-dark #bpxViewArea .st.st-dk.st-menu .st-cat.st-cat.st-cat { border-color: #34383E }
+}

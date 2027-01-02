@@ -143,9 +143,9 @@
 
   /* ================= Settings for employees and subs ================= */
   var MY = [['owner', 'Your account', 'account_circle', 'Your sign-in, password and devices.', 'account password email sign out log out devices face id id badge phone'],
-    ['private', 'Private info', 'lock', 'Your personal details, locked with a code only you know.', 'private personal info locked code pin emergency contact address birthday'],
     ['notify', 'Notifications', 'notifications', 'What you hear about, and when.', 'notifications bell alerts sound quiet hours'],
-    ['appearance', 'Appearance', 'palette', 'Light or dark, text size and layout.', 'theme dark light text size font motion start page layout menu']];
+    ['appearance', 'Appearance', 'palette', 'Light or dark, text size and layout.', 'theme dark light text size font motion start page layout menu'],
+    ['private', 'Private info', 'lock', 'Your personal details, locked with a code only you know.', 'private personal info locked code pin emergency contact address birthday']];
   window.bpMySettings = function () {
     var area = $('bpxViewArea'); if (!area) return;
     if (!MY.some(function (t) { return t[0] === window._bpSetSec; })) window._bpSetSec = 'owner';
