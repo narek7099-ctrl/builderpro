@@ -571,7 +571,8 @@ async function resume(){
   var b=$('nx');b.disabled=true;b.textContent='Opening checkout…';
   try{ var ses=SB&&(await SB.auth.getSession()).data.session; if(!ses){location.href='app.html?portal=1';return;}
     var r=await fetch(SB_URL+'/functions/v1/account-signup',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_ANON,Authorization:'Bearer '+ses.access_token},body:JSON.stringify({op:'resume'})});
-    var j=await r.json(); if(!j.ok||!j.checkout_url)throw new Error(j.error||'Could not open checkout.'); location.href=j.checkout_url;
+    var j=await r.json(); if(j.ok&&j.has_plan){location.href='app.html?portal=1&card=open';return;}   /* the plan already exists: the card is changed in Settings */
+    if(!j.ok||!j.checkout_url)throw new Error(j.error||'Could not open checkout.'); location.href=j.checkout_url;
   }catch(e){say(e.message);b.disabled=false;b.textContent='Add card and start trial';}
 }
 if(qs.get('done'))done(); else if(qs.get('step')==='pay')payAgain();

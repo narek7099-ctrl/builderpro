@@ -142,9 +142,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20270102-20270102d">
-<link rel="stylesheet" href="site/present.css?v=20270102-20270102d">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20270102-20270102d"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20270102-20270102e">
+<link rel="stylesheet" href="site/present.css?v=20270102-20270102e">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20270102-20270102e"}}</script>
 
 
 <style id="bpi-icons">
@@ -2969,7 +2969,9 @@ function bpBillBanner(){
   var host=document.getElementById('bpxApp'); if(!host)return;
   var d=document.createElement('div'); d.id='bpBill';
   d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:#181a1c;color:#fff;border-radius:999px;padding:10px 12px 10px 18px;display:flex;gap:12px;align-items:center;font-size:14px;box-shadow:0 12px 30px -10px rgba(31,33,37,.5)';
-  d.innerHTML=(a.status==='checkout'?'Add a card to keep your 14-day free trial.':'Your last payment did not go through.')+'<a href="signup.html?step=pay" style="background:#096D4F;color:#fff;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:500">'+(a.status==='checkout'?'Add card':'Update card')+'</a>';
+  d.innerHTML=(a.status==='checkout'?'Add a card to keep your 14-day free trial.':'Your last payment did not go through.')+(a.status==='past_due'&&window.bpCardsHtml&&window.bpSetOpen   /* a failed payment is fixed with a card on file (portal/cards.js), never a second plan */
+      ?'<button type="button" onclick="bpCardsOpen()" style="background:#096D4F;color:#fff;border:0;border-radius:999px;padding:7px 14px;font:500 14px/1.2 inherit;cursor:pointer;margin:0">Update card</button>'
+      :'<a href="signup.html?step=pay" style="background:#096D4F;color:#fff;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:500">'+(a.status==='checkout'?'Add card':'Update card')+'</a>');
   host.appendChild(d);
 }
 function bpLeaveHomeowner(){
@@ -13774,10 +13776,11 @@ function bpSettings(){
             +'<div class="st-price">$'+bpPlanInfo().price+'<span> / month</span></div></div>'
           +'<div class="st-feats">'+feats.map(function(x){return '<div><span class="ms">check_circle</span><span>'+x+'</span></div>';}).join('')+'</div>'
         +'</div>'
+        +(window.bpCardsHtml?bpCardsHtml():'')   /* cards on file, right under the plan: portal/cards.js */
         +'<div id="bpUsageMeter"></div>'
         +((window._bpAcct||{}).plan?planPick:'')
         +'<div class="st-plan-row">'
-          +'<div class="st-plan-card"><div class="st-plan-ic"><span class=ms>receipt_long</span></div><b>Billing</b><p>Questions about an invoice, a card on file, or a change of plan.</p><a class="bpx-rowbtn" style="text-decoration:none;display:inline-block;margin:0" href="mailto:support@builderpro-os.com?subject='+encodeURIComponent('Question about my BuilderPro plan')+'">Contact us about billing</a></div>'
+          +(window.bpCardsHtml?'':'<div class="st-plan-card"><div class="st-plan-ic"><span class=ms>receipt_long</span></div><b>Billing</b><p>Questions about an invoice, a card on file, or a change of plan.</p><a class="bpx-rowbtn" style="text-decoration:none;display:inline-block;margin:0" href="mailto:support@builderpro-os.com?subject='+encodeURIComponent('Question about my BuilderPro plan')+'">Contact us about billing</a></div>')
           +((window._bpAcct||{}).plan==='free'?'':(window._bpAcct||{}).cancel_at&&(window._bpAcct||{}).status!=='cancelled'
             ?'<div class="st-plan-card"><div class="st-plan-ic warn"><span class=ms>event_busy</span></div><b>Your plan is set to end</b><p>'+bpEsc(bpPlanInfo().note)+' Changed your mind? Keep it and nothing changes.</p><button class="bpx-rowbtn" style="margin:0" onclick="bpCancelUndo()">Keep my plan</button></div>'
             :'<div class="st-plan-card"><div class="st-plan-ic warn"><span class=ms>logout</span></div><b>Cancel</b><p>Ends the membership at the end of the current period. On a free trial you\'re never charged. Your data stays for 30 days.</p><button class="bpx-rowbtn st-danger" style="margin:0" onclick="bpCancelOpen()">Cancel my plan</button></div>')
@@ -15922,7 +15925,7 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/hodash.js?v=20261130h5"></script>
 <script src="portal/hnav.js?v=20261128n5"></script>
 <script src="portal/estpick.js?v=20261225j"></script>
-<script src="portal/invpage.js?v=20261226b"></script>
+<script src="portal/invpage.js?v=20270102e"></script>
 <script src="portal/invlist.js?v=20261226b"></script>
 <script src="portal/takepay.js?v=20261226b"></script>
 <script src="portal/reviews.js?v=20261004a"></script>
@@ -15940,17 +15943,18 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261225j"></script>
 <script src="portal/website.js?v=20261225e"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20270102-20270102d"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20270102-20270102d"></script>
-<script src="site/vendor/SplitText.min.js?v=20270102-20270102d"></script>
-<script src="site/site.js?v=20270102-20270102d"></script>
-<script src="site/present.js?v=20270102-20270102d"></script>
+<script src="site/vendor/gsap.min.js?v=20270102-20270102e"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20270102-20270102e"></script>
+<script src="site/vendor/SplitText.min.js?v=20270102-20270102e"></script>
+<script src="site/site.js?v=20270102-20270102e"></script>
+<script src="site/present.js?v=20270102-20270102e"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261224k"></script>
 <script src="portal/slidetabs.js?v=20261209a2"></script>
 <script src="portal/unify.js?v=20261227b"></script>
 <script src="portal/payouts.js?v=20261226b"></script>
+<script src="portal/cards.js?v=20270102e"></script>
 <script src="portal/portfolio.js?v=20261229g"></script>
 <script src="portal/prolist.js?v=20261229g"></script>
 <script src="portal/motion.js?v=20261224k"></script>
