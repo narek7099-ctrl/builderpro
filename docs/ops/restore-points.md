@@ -809,3 +809,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2027-01-02 Finances: Bills page, more expense categories, tax-time report in Tax years (20270102f) (123 of 123 tests): restore to 1bfff52
 - 2027-01-02 Homeowners: Money page (agreed, paid, left, due now, past payments) (20270102g) (123 of 123 tests): restore to 6d0017e
 - 2027-01-02 Finances: a Taxes page: what to set aside by payment period, tax payments made, mileage at the IRS rate, 1099s with a W-9 tick, big purchases, federal dates by kind of business (20270102h) (123 of 123 tests): restore to b96ea05
+- 2027-01-02 Settings: six categories in set-up order (business, getting found, calls and texts, money, team and plan, you), a line on what each holds, a Taxes row, search by category name (20270102i) (123 of 123 tests): restore to 00b3d04
