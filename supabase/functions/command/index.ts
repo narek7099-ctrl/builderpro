@@ -27,7 +27,8 @@
 //
 // Deploy: --no-verify-jwt (the admin check is below)
 // Secrets: ANTHROPIC_API_KEY, ADMIN_EMAILS
-import Anthropic from "npm:@anthropic-ai/sdk";
+// types only: the library itself is loaded the first time the AI is called, so the timer's check and the plain reads start fast
+import type Anthropic from "npm:@anthropic-ai/sdk";
 import { SB_URL, sb } from "./db.ts";
 import { SPECS, SPEC_BY_KEY, SPEC_TABLES, OWNER_COL, type Spec } from "./specialists.ts";
 
@@ -618,7 +619,8 @@ const overMsg = (s: { cents: number; limit: number }) => `Monthly AI limit reach
 async function runAgent(a: Agent, thread: string, userText: string, depth = 0, by = "owner") {
   { const s0 = await spend(); if (s0.over) throw new Error(overMsg(s0)); }
   const apiKey = (Deno.env.get("ANTHROPIC_API_KEY") ?? "").replace(/\s+/g, ""), ws = await workspaceId(apiKey);
-  const client = new Anthropic({ apiKey, defaultHeaders: ws ? { "anthropic-workspace-id": ws } : undefined });
+  const { default: AnthropicSdk } = await import("npm:@anthropic-ai/sdk");
+  const client = new AnthropicSdk({ apiKey, defaultHeaders: ws ? { "anthropic-workspace-id": ws } : undefined });
   const sys = await system(a);
   const messages = await history(thread);
   const conns = await mcpFor(a.key);
