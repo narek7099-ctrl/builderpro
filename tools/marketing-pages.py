@@ -3,7 +3,7 @@ missed-call text-back, cost calculators) in line with the homepage:
 
   - the homepage's nav (tools/mkt_nav.py) in place of the old bar + nav
   - Lisa, not Ridge (her old name)
-  - the trial and walkthrough links in place of the old "Book a Free Demo"
+  - the trial link in place of the old "Book a Free Demo"
     and #booking / #estimator / #atlas spots that no longer exist
   - the trade's live calculator right on the page (#try)
 
@@ -92,7 +92,7 @@ def fix(path):
     for a, b in TEXT:
         s = a.sub(b, s) if hasattr(a, 'sub') else s.replace(a, b)
     s = s.replace('<a href="https://builderpro-os.com/#booking">Book a Free Demo</a>',
-                  '<a href="/#walkthrough">Book a free walkthrough</a>')
+                  '<a href="/signup.html">Start free trial</a>')
 
     # the live calculator: replaces the made-up "$14,200" box on the cost pages,
     # and sits just before the closing call-to-action everywhere else
