@@ -13,15 +13,20 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
   var LS = { get: function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   var anon = function () { return window.BP_ANON || ''; };
+  var MISS = {}, BUSY = {};
   function ask(body) {
     var key = 'bpWx:' + (body.address ? body.address.toLowerCase() : (+body.lat).toFixed(2) + ',' + (+body.lon).toFixed(2));
     var c = LS.get(key);
     if (c && Date.now() - c.at < 20 * 6e4) return Promise.resolve(c.v);
+    /* an address the weather service can't place is not asked about again for a while (it was asked in a loop) */
+    if (MISS[key] && Date.now() - MISS[key] < 20 * 6e4) return Promise.resolve(null);
+    if (BUSY[key]) return BUSY[key];
     var h = { 'Content-Type': 'application/json' }; if (anon()) { h.apikey = anon(); h.Authorization = 'Bearer ' + anon(); }
-    return fetch(FN, { method: 'POST', headers: h, body: JSON.stringify(body) }).then(function (r) { return r.json(); }).then(function (v) {
-      if (v && v.ok) LS.set(key, { at: Date.now(), v: v });
+    return BUSY[key] = fetch(FN, { method: 'POST', headers: h, body: JSON.stringify(body) }).then(function (r) { return r.json(); }).then(function (v) {
+      delete BUSY[key];
+      if (v && v.ok) LS.set(key, { at: Date.now(), v: v }); else MISS[key] = Date.now();
       return v;
-    });
+    }, function (e) { delete BUSY[key]; MISS[key] = Date.now(); throw e; });
   }
   function hour(t) { var d = new Date(t); return isNaN(d) ? '' : d.toLocaleTimeString([], { hour: 'numeric' }).replace(':00', ''); }
   function chip(v) {
@@ -36,11 +41,12 @@
     el.classList.add('busy');
     ask(body).then(function (v) {
       el.classList.remove('busy');
-      if (!v || !v.ok) { el.remove(); return; }
+      /* hidden, not removed: taking it out of the page made the greeting mount a new one and ask again */
+      if (!v || !v.ok) { el.style.display = 'none'; return; }
       el.innerHTML = chip(v); el.classList.add('on');
       el.title = (v.place ? v.place + ': ' : '') + v.text + (v.hi != null ? ', high ' + v.hi + '°, low ' + v.lo + '°' : '') + (v.rain ? ', ' + v.rain + '% chance of rain' : '');
       if (v.rain >= 50) el.classList.add('wet');
-    }).catch(function () { el.remove(); });
+    }).catch(function () { el.classList.remove('busy'); el.style.display = 'none'; });
   }
   /* the computer's dashboard greeting (portal/dash.js topline): a chip beside the date, in line */
   function deskMount() {

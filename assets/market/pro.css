@@ -30,3 +30,10 @@
 @media (max-width:560px){.prs{grid-template-columns:1fr}.fx{gap:10px}.fx .card{padding:14px}.yb{gap:3px}.yb b,.yb span{font-size:10.5px}}
 .gd h2{margin:30px 0 6px;font-size:23px}.gd>*{max-width:720px}.gd li{margin:9px 0}
 .grid2 h3 a{color:var(--ink);text-decoration:none}.grid2 h3 a:hover{color:#0B8E69}
+/* colour pass, 2027-01-02: mint is for things you can press. Charts, tick marks, step numbers and small labels are grey or ink. */
+.yb i{background:#8A93A1}
+.kb i{background:linear-gradient(90deg,#8A93A1 var(--w),#ECEFF3 var(--w))}
+.hero .kick,.tl.ai .ms,.card li .ms,.vs div .ms,.pills .ms,.okrow .ms,.it .s .ms{color:#5B6472}
+.it .x .ok{color:#1F2125}
+.card .ic{background:#F1F3F6;color:#1F2125}
+.step::before{background:#F1F3F6;color:#1F2125}

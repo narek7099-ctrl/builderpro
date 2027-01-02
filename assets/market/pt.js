@@ -19,3 +19,5 @@ var path=location.pathname.slice(0,200),k=document.body.getAttribute('data-k')||
 var ev=[{k:k,p:path,q:document.body.getAttribute('data-q')||undefined,near:document.body.getAttribute('data-near')||undefined,pro:document.body.getAttribute('data-pro')||undefined}];if(first&&k!=='visit')ev.unshift({k:'visit',p:path});send(ev);
 document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('[data-t]');if(el)send([{k:el.getAttribute('data-t'),p:path,pro:el.getAttribute('data-pro')||undefined}]);},true);
 }catch(e){}})();
+/* anything that breaks on this page is reported to Command Center > Errors (the same scrubbed report the app sends: no names, emails or numbers) */
+(function(){try{if(window.bpErrors)return;var s=document.createElement('script');s.src='/portal/errors.js?v=20261118c';s.async=true;document.head.appendChild(s);}catch(e){}})();
