@@ -11,9 +11,9 @@ returns jsonb language sql stable security definer set search_path to 'public' s
       (select e.data from pro_extra e where e.lic=l.lic and e.kind='act') act,
       (select jsonb_build_object('n', sum((e.data->>'n')::int), 'ok', sum((e.data->>'ok')::int), 'l', max(e.data->>'last_on')) from pro_extra e where e.lic=l.lic and e.kind like 'insp%') ins
     from ca_licenses l join ca_license_detail d using(lic)
-      join lateral (select sum(permits)::int permits, sum(homes)::int homes, sum(recent)::int recent, min(first_on) first_on, max(last_on) last_on, sum(done)::int done, sum(judged)::int judged, array_agg(src) src from pro_permits q where q.lic=l.lic) f on f.permits >= 5 and f.last_on >= date '2021-01-01'
+      join lateral (select sum(permits)::int permits, sum(homes)::int homes, sum(recent)::int recent, min(first_on) first_on, max(last_on) last_on, sum(done)::int done, sum(judged)::int judged, array_agg(src) src from pro_permits q where q.lic=l.lic) f on f.permits >= 3 and f.last_on >= date '2021-01-01'
     where l.lic > p_after and l.lic in (select lic from pro_permits)
-      and l.status='CLEAR' and l.expires > current_date + 30 and coalesce(d.db_co,'')='' and coalesce(d.db_reason,'')='' and d.db_required is null
+      and l.status='CLEAR' and l.expires > current_date and coalesce(d.db_co,'')='' and coalesce(d.db_reason,'')='' and d.db_required is null
       and d.pend_susp is null and d.pend_class is null and coalesce(d.status2,'')='' and d.cb_co<>'' and d.cb_cancel is null
       and not exists (select 1 from pro_flags g where g.lic=l.lic) and not exists (select 1 from pro_revoked r where r.lic=l.lic)
       and (d.btype <> 'Sole Owner' or coalesce(nullif(l.dba,''),l.name) ~* '(construct|roof|plumb|electric|build|company|\mco\M|service|heating|\mair\M|hvac|paint|landsc|concrete|floor|remodel|solar|pool|\mtree|fence|design|enterprise|contract|develop|glass|window|door|\mtile|mason|insulat|home|improve|renovat|restor|systems|energy|cooling|refrig|drywall|excavat|grading|\msign|steel|weld)')

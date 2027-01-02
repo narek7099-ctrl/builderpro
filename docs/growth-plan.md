@@ -56,6 +56,8 @@ site more useful to homeowners.
 
 - 2026-12-30: scan a truck, sign or card (camera in every search box; /scan/, /scan/yard-sign/, /scan/business-card/).
 
+- 2027-01-02: contractor pages now cover everyone with 3 or more permits (21,363 pages, was 18,099), since Google started sending people to them on 2026-12-30. 19 new cost pages for Los Angeles and San Francisco (kitchen, bathroom, roof, ADU, pool and more) from real permit values, by year and neighborhood (20270102a).
+
 ## Next steps, in order
 
 ### 1. Get Google to read the site (this week, needs you, free)

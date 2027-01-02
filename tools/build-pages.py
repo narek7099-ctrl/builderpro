@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://builderpro-os.com'
 E = html.escape
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-import license_pages, es_pages
+import license_pages, es_pages, job_cost_pages
 lic_link = license_pages.lic_link
 YEAR = datetime.date.today().year
 DATA_DAY = '2026-12-26'   # when data/ca-city-pages.json was last read
@@ -105,10 +105,11 @@ document.addEventListener('click',function(e){var el=e.target.closest&&e.target.
 def og(path):
     """the picture a shared link shows (assets/og, made by tools/og-home.js)"""
     a = path.split('/')
-    n = 'h-find-%s' % a[1] if a[0] == 'ca' and len(a) > 2 else 'h-numbers' if 'california-contractor-numbers' in path else 'h-guide-%s' % a[1] if a[0] == 'guides' and len(a) > 2 else ''
+    n = 'h-find-%s' % a[1] if a[0] == 'ca' and len(a) > 2 else 'h-numbers' if 'california-contractor-numbers' in path else 'h-costs' if '-cost-' in path and a[0] == 'guides' or 'home-project-costs' in path else 'h-guide-%s' % a[1] if a[0] == 'guides' and len(a) > 2 else ''
     return 'assets/og/%s.jpg' % n if n and os.path.exists(os.path.join(ROOT, 'assets', 'og', n + '.jpg')) else 'assets/og/default.png'
 
 
+WROTE = set()
 def page(path, title, desc, body, kind='visit', q='', near='', graph=None, nav=''):
     url = SITE + '/' + path.replace('index.html', '')
     depth = path.count('/')
@@ -147,7 +148,7 @@ def page(path, title, desc, body, kind='visit', q='', near='', graph=None, nav='
     doc = '\n'.join(head) + '\n<body%s>\n%s\n<main>\n%s\n</main>\n%s\n%s\n</body>\n</html>\n' % (attrs, top, body, foot, TRACK.replace('__ANON__', ANON))
     out = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    if not os.path.exists(out) or io.open(out, encoding='utf-8').read() != doc: io.open(out, 'w', encoding='utf-8').write(doc)
+    if not os.path.exists(out) or io.open(out, encoding='utf-8').read() != doc: io.open(out, 'w', encoding='utf-8').write(doc); WROTE.add(path)
     return path
 
 
@@ -458,6 +459,8 @@ def cities_pages(data):
                  '<div class="res">%s</div><div class="more"><a class="btn mint" href="/?s=%s&near=%s">%s</a></div>'
                  '<p class="note">License facts come from the California Contractors State License Board\'s public list. Check a license before you hire.</p></div></section>') % (
             E(plural.lower()), E(cn), ''.join(rows), q.replace(' ', '+'), near.replace(' ', '+'), 'Search %s near %s' % (E(plural.lower()), E(near)) if co else 'See all %s %s in %s' % (format(n, ','), E(plural.lower()), E(cn)))
+        jc = '' if co else job_cost_pages.links(globals(), slug, cs)
+        if jc: body += '<section class="sec"><div class="wrap"><h2>What jobs cost in %s</h2><p class="sub">From the values on real %s permits, by year and neighborhood.</p><nav class="links">%s</nav></div></section>' % (E(cn), E(cn), jc)
         if '%s|%s' % (t, c) in F['co' if co else 'city']: body += city_numbers(t, c, cn, F, JV, co)
         busy = [] if co else links['busy'].get(slug + '|' + c, [])
         if len(busy) >= 3:
@@ -553,6 +556,7 @@ def costs():
         rows = [(n, K[k][a]) for a, n in ar if a in K[k]]
         body += '<h2 id="%s">%s</h2><div class="ntw"><table class="ntb"><thead><tr><th>Where</th><th>Middle permit</th><th>Half fall between</th><th>Permits</th></tr></thead><tbody>%s</tbody></table></div><p><a href="/ca/%s/">Find %s near you</a></p>' % (
             t if k != 'Addition' else 'additions', label, ''.join('<tr><td>%s</td><td><b>%s</b></td><td>%s to %s</td><td>%s</td></tr>' % (n, usd(v[2]), usd(v[1]), usd(v[3]), format(v[0], ',')) for n, v in rows), t, E(TR[t][1].lower() if t != 'hvac' else TR[t][1]))
+    body += '</div></section><section class="sec"><div class="wrap"><h2>One job at a time</h2><p class="sub">Prices by year and neighborhood, and how long each job takes, in Los Angeles and San Francisco.</p><nav class="links">%s</nav></div></section><section class="sec"><div class="wrap narrow prose gd">' % job_cost_pages.links(globals())
     body += ('<h2>Why your quote may be higher</h2><ul><li>A permit value is what the contractor wrote on the application. It often leaves out design, finishes, permit fees and profit.</li>'
              '<li>Small permits pull the middle down. A “remodel or repair” can be one window or a whole kitchen.</li><li>Where a city doesn\'t say what a building is used for, some permits here are for shops and offices.</li>'
              '<li>We only hold permits for the four places shown, so other parts of California can be higher or lower.</li></ul>'
@@ -756,7 +760,7 @@ def guides():
         made.append(page(path, h1 + ' · BuilderPro', desc, body, kind='more', graph=[crumb([('BuilderPro', '/'), ('Hiring guides', '/guides/'), (h1, '/guides/%s/' % slug)]),
             {'@type': 'Article', 'headline': h1, 'description': desc, 'datePublished': GDATE.get(slug, '2026-12-26'), 'dateModified': GDATE.get(slug, '2026-12-26'), 'author': {'@type': 'Organization', 'name': 'BuilderPro', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'BuilderPro', 'url': SITE + '/'}, 'mainEntityOfPage': SITE + '/guides/%s/' % slug}, faq_ld(qa)]))
     body = ('<section class="hero ph"><div class="wrap"><div class="crumbs"><a href="/">BuilderPro</a> › Hiring guides</div><h1>Hiring a contractor in California</h1><p class="lead">Short guides to the rules that protect you, in plain words.</p></div></section>'
-            '<section class="sec s0"><div class="wrap"><div class="grid2">%s</div></div></section>') % (''.join('<div class="card"><h3><a href="/guides/%s/">%s</a></h3><p>%s</p></div>' % (g[0], E(g[1]), E(g[2])) for g in GUIDES) + '<div class="card"><h3><a href="/guides/california-contractor-numbers/">California contractor licenses, by the numbers</a></h3><p>How many are active, how many are suspended and why, by trade and county.</p></div><div class="card"><h3><a href="/guides/home-project-costs-california/">What home projects cost in California</a></h3><p>Roofs, remodels, AC, pools and more, from the values on real permits.</p></div><div class="card"><h3><a href="/licenses/">Which license does your job need?</a></h3><p>Every California contractor license type and what it covers.</p></div>')
+            '<section class="sec s0"><div class="wrap"><div class="grid2">%s</div></div></section>') % (''.join('<div class="card"><h3><a href="/guides/%s/">%s</a></h3><p>%s</p></div>' % (g[0], E(g[1]), E(g[2])) for g in GUIDES) + '<div class="card"><h3><a href="/guides/california-contractor-numbers/">California contractor licenses, by the numbers</a></h3><p>How many are active, how many are suspended and why, by trade and county.</p></div><div class="card"><h3><a href="/guides/home-project-costs-california/">What home projects cost in California</a></h3><p>Roofs, remodels, AC, pools and more, from the values on real permits. See <a href="/guides/kitchen-remodel-cost-los-angeles/">kitchens</a>, <a href="/guides/bathroom-remodel-cost-los-angeles/">bathrooms</a>, <a href="/guides/adu-cost-los-angeles/">ADUs</a> and <a href="/guides/swimming-pool-cost-los-angeles/">pools</a>.</p></div><div class="card"><h3><a href="/licenses/">Which license does your job need?</a></h3><p>Every California contractor license type and what it covers.</p></div>')
     made.append(page('guides/index.html', 'Guides to hiring a contractor in California · BuilderPro', 'Plain guides for California homeowners: check a license, know the deposit limit, stop a lien, change or cancel a contract, and what to do if the job goes wrong.', body, kind='more', graph=[crumb([('BuilderPro', '/'), ('Hiring guides', '/guides/')])]))
     return made
 
@@ -887,9 +891,10 @@ def not_found():
 
 def sitemap_extra(paths):
     """the city and contractor pages for tools/seo.py's sitemap"""
-    today = PAGES_DAY
-    io.open(os.path.join(ROOT, 'data', 'pages-sitemap.json'), 'w', encoding='utf-8').write(json.dumps(
-        [[SITE + '/' + p.replace('index.html', ''), today, '0.7'] for p in sorted(paths)]))
+    # the day a page last changed: the ones this run left alone keep theirs
+    f = os.path.join(ROOT, 'data', 'pages-sitemap.json'); was = {x[0]: x[1] for x in json.load(io.open(f, encoding='utf-8'))} if os.path.exists(f) else {}
+    today = datetime.date.today().isoformat(); rows = [(SITE + '/' + p.replace('index.html', ''), p) for p in sorted(paths)]
+    io.open(f, 'w', encoding='utf-8').write(json.dumps([[u, today if p in WROTE or u not in was else was[u], '0.7'] for u, p in rows]))
 
 
 if __name__ == '__main__':
@@ -899,7 +904,7 @@ if __name__ == '__main__':
     how(); pricing(); badge()   # contractors.html is the whole contractor homepage now (tools/build-home.py)
     data = json.load(io.open(os.path.join(ROOT, 'data', 'ca-city-pages.json'), encoding='utf-8'))
     trades_hub()
-    made = cities_pages(data) + guides() + scan_pages() + [numbers(), costs()] + license_pages.build(globals()) + es_pages.build(globals())
+    made = cities_pages(data) + guides() + scan_pages() + [numbers(), costs()] + license_pages.build(globals()) + job_cost_pages.build(globals()) + es_pages.build(globals())
     not_found()
     sitemap_extra(made)
     print('pages: 3 contractor pages, %d California pages' % len(made))

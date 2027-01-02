@@ -7,7 +7,7 @@
   data/pros-sitemap.json                 for tools/seo.py (sitemap-pros.xml)
 
 Who gets a page (public.pro_page_rows, supabase/migrations/20261230_pro_pages.sql): an active license, a bond, no open
-suspension or discipline record, 10 or more permits, the latest in 2021 or later. One-person businesses only when they
+suspension or discipline record, 3 or more permits, the latest in 2021 or later. One-person businesses only when they
 trade under a business name, so no page is just a person's name. Everyone else is still in the live search. A page with
 nothing of its own to say is what Google calls thin, and it would drag the good ones down.
 
@@ -17,7 +17,7 @@ tools/data/. This is not run by site/assemble.py: the pages only change when the
 """
 import collections, datetime, gzip, html, io, json, os, re, runpy, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import license_pages
+import license_pages, job_cost_pages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = runpy.run_path(os.path.join(ROOT, 'tools', 'build-pages.py'), run_name='lib')
@@ -92,6 +92,7 @@ def load():
 
 
 CSSV = None
+WROTE = set()
 def shell(path, title, desc, body, graph, attrs, nav_city=True, img='h-pro'):
     url = SITE + path
     t = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
@@ -113,7 +114,7 @@ def shell(path, title, desc, body, graph, attrs, nav_city=True, img='h-pro'):
           '<script src="/assets/market/pt.js" defer></script>\n</body>\n</html>\n') % (attrs, body)
     f = os.path.join(ROOT, path.strip('/'), 'index.html')
     os.makedirs(os.path.dirname(f), exist_ok=True)
-    if not os.path.exists(f) or io.open(f, encoding='utf-8').read() != t: io.open(f, 'w', encoding='utf-8').write(t); return 1
+    if not os.path.exists(f) or io.open(f, encoding='utf-8').read() != t: io.open(f, 'w', encoding='utf-8').write(t); WROTE.add(path); return 1
     return 0
 
 
@@ -139,7 +140,8 @@ def pro_page(p, similar, cities, citypages):
     main = [KINDTXT.get(k, k.lower()) for k, n in kinds if k != 'Other' and n >= .12 * p['n']][:3]
     lead = '%s is %s based in %s, licensed in California since %s. ' % (nm, a_an(kind), where(p), p['iss'][:4])
     lead += 'City and county records show %s in their name since %s%s%s.' % (plural(p['n'], 'permit'), y0, ', mostly for ' + join(main) if main else '', '' if p['thin'] else ', the latest in ' + day(a['last'], False))
-    facts = [('License', '#%s · Active' % lic, 'Issued %s. Runs through %s.' % (day(p['iss']), day(p['exp']))),
+    due = p['exp'] <= (TODAY + datetime.timedelta(60)).isoformat()   # the page may be read after this day, and the state list can lag a renewal
+    facts = [('License', '#%s · %s' % (lic, 'Renewal due' if due else 'Active'), 'Issued %s. %s' % (day(p['iss']), 'Active when we read the state list, and due for renewal on %s. Check that it was renewed.' % day(p['exp']) if due else 'Runs through %s.' % day(p['exp']))),
              ('Workers\' comp', {'i': 'On file', 'x': 'Exempt'}.get(p['wc'], 'Not listed'),
               {'i': ('Insurer: %s.' % nice(p['wco'])) if p['wco'] else 'A policy is on file with the state.', 'x': 'They told the state they have no employees. Ask who will be working at your home.'}.get(p['wc'], 'The state list shows no policy. Ask to see one.')),
              ('Contractor bond', usd(p['bamt']) if p['bamt'] else 'On file', 'Filed with %s.' % nice(p['bco'])),
@@ -163,7 +165,7 @@ def pro_page(p, similar, cities, citypages):
     cs = city_slug(p['city']); hub = cs in cities
     tslug = p['kind'][1]; tcity = (tslug, p['city'].upper()) in citypages
     crumbs = [('BuilderPro', '/'), ('California', '/ca/')] + ([(p['cn'], '/ca/contractors/%s/' % cs)] if hub else [('Contractors', '/ca/contractors/')]) + [(nm, p['url'])]
-    qa = [('Is %s licensed?' % nm, 'Yes. License #%s was active on the state license board\'s list when we last read it on %s, and it runs through %s. <a href="https://www.cslb.ca.gov/%s" rel="nofollow noopener" target="_blank">Check it with the state</a> before you sign.' % (lic, day(p['asof']), day(p['exp']), lic)),
+    qa = [('Is %s licensed?' % nm, 'Yes. License #%s was active on the state license board\'s list when we last read it on %s, and %s. <a href="https://www.cslb.ca.gov/%s" rel="nofollow noopener" target="_blank">Check it with the state</a> before you sign.' % (lic, day(p['asof']), ('it is due for renewal on ' if due else 'it runs through ') + day(p['exp']), lic)),
           ('What kind of work does %s do?' % nm, with_note('Their license covers %s.%s' % (join(l.lower() if l != 'HVAC' else l for l in labels[:6]) if labels else 'contracting work', ' Most of their permits are for %s.' % join(main) if main else ''), lic_note(p['cls']))),
           ('Where does %s work?' % nm, 'They\'re based in %s.%s' % (where(p), ' Their permits are mostly in %s.' % join([c for c, _ in zones[:4]]) if zones else ' Their permits are in %s.' % join(p['areas'])))]
     body = ('<section class="hero ph"><div class="wrap"><div class="crumbs">%s</div><div class="ph1">%s<div><h1>%s</h1><p class="ph2">%s in %s · License #%s</p></div></div><p class="lead">%s</p>'
@@ -182,7 +184,7 @@ def pro_page(p, similar, cities, citypages):
     if similar:
         body += '<section class="sec"><div class="wrap"><h2>Similar contractors%s</h2><p class="sub">Compare at least three before you hire.</p><div class="prs">%s</div><p class="lk">%s</p></div></section>' % (
             ' in ' + E(p['cn']) if all(q['city'] == p['city'] for q in similar) else ' nearby', ''.join(row(q) for q in similar),
-            ' · '.join((['<a href="/ca/contractors/%s/">All contractors in %s</a>' % (cs, E(p['cn']))] if hub else []) + (['<a href="/ca/%s/%s/">%s in %s</a>' % (tslug, cs, E(TR[tslug][1]), E(p['cn']))] if tcity else []) + ['<a href="/check.html">Check any contractor</a>']))
+            ' · '.join((['<a href="/ca/contractors/%s/">All contractors in %s</a>' % (cs, E(p['cn']))] if hub else []) + (['<a href="/ca/%s/%s/">%s in %s</a>' % (tslug, cs, E(TR[tslug][1]), E(p['cn']))] if tcity else []) + ([job_cost_pages.links(B, tslug, cs).replace('</a><a', '</a> · <a').replace('">', '">Cost: ', 1)] if tslug and job_cost_pages.links(B, tslug, cs) else []) + ['<a href="/check.html">Check any contractor</a>']))
     body += ('<section class="sec"><div class="wrap"><div class="band"><div><h2>Is this your business?</h2><p>Claim it free to add photos, reviews and services, so homeowners see your side before they call. No fee per lead.</p></div>'
              '<div class="cl"><a class="btn mint" href="/signup.html?claim=1&amp;lic=%s&amp;utm_source=propage" data-t="pro_signup_click" data-pro="ca:%s">Claim this page</a><a href="/contractors-badge.html?lic=%s" data-t="pro_cta">Rated 4.0 or higher? Get your website badge</a><a href="mailto:support@builderpro-os.com?subject=Page%%20for%%20license%%20%s">Something wrong? Ask us to fix or remove it</a></div></div>'
              '<p class="note">%s hasn\'t joined or paid BuilderPro. This page is made from public records and isn\'t a recommendation.</p></div></section>') % (lic, lic, lic, lic, E(nm))
@@ -253,14 +255,21 @@ def main():
     for base, ok in (('ca/pro', keep), ('ca/contractors', cities)):
         for d in os.listdir(os.path.join(ROOT, base)):
             if d != 'index.html' and d not in ok: shutil.rmtree(os.path.join(ROOT, base, d)); gone += 1
-    asof = max([PAGES_DAY] + [p['asof'] for p in pros])   # when the page last changed: its facts or its wording
-    io.open(os.path.join(ROOT, 'data', 'pros-sitemap.json'), 'w', encoding='utf-8').write(json.dumps([['/ca/contractors/', asof]] + [['/ca/contractors/%s/' % s, asof] for s in sorted(cities)] + [[p['url'], asof] for p in pros], separators=(',', ':')))
+    # the day a page last changed: the ones this run left alone keep their day, so Google only re-reads what is new
+    f = os.path.join(ROOT, 'data', 'pros-sitemap.json'); was = dict(json.load(io.open(f, encoding='utf-8'))) if os.path.exists(f) else {}
+    urls = ['/ca/contractors/'] + ['/ca/contractors/%s/' % s for s in sorted(cities)] + [p['url'] for p in pros]
+    io.open(f, 'w', encoding='utf-8').write(json.dumps([[u, PAGES_DAY if u in WROTE else was.get(u, PAGES_DAY)] for u in urls], separators=(',', ':')))
     # for tools/build-pages.py: who has a page, and the busiest per trade and city
     busy = collections.defaultdict(list)
     for p in sorted(pros, key=lambda p: (-p['n'], p['lic'])):
         k = p['kind'][1] + '|' + p['city'].upper()
         if p['kind'][1] and len(busy[k]) < 9: busy[k].append([p['nm'], p['url'], p['n'], p['since']])
-    gzip.GzipFile(os.path.join(ROOT, 'tools', 'data', 'pro-links.json.gz'), 'wb', mtime=0).write(json.dumps({'url': {p['lic']: p['url'] for p in pros}, 'busy': busy, 'hubs': sorted(cities)}, separators=(',', ':')).encode())
+    # the same by permits on one- and two-family homes, for the cost pages (tools/job_cost_pages.py): no office builders
+    homes = collections.defaultdict(list)
+    for p in sorted(pros, key=lambda p: (-(p.get('h') or 0), p['lic'])):
+        k = p['kind'][1] + '|' + p['city'].upper()
+        if p['city'].upper() in ('SAN FRANCISCO', 'LOS ANGELES') and p['kind'][1] and (p.get('h') or 0) >= 5 and p['since'] and len(homes[k]) < 6: homes[k].append([p['nm'], p['url'], p['h']])
+    gzip.GzipFile(os.path.join(ROOT, 'tools', 'data', 'pro-links.json.gz'), 'wb', mtime=0).write(json.dumps({'url': {p['lic']: p['url'] for p in pros}, 'busy': busy, 'homes': homes, 'hubs': sorted(cities)}, separators=(',', ':')).encode())
     # the badge page (contractors-badge.html) looks a license's page up here, 100 small files by the number's last two digits
     sh = {}
     for p in pros: sh.setdefault(p['lic'][-2:].zfill(2), {})[p['lic']] = p['url'].split('/')[3]
@@ -270,6 +279,6 @@ def main():
     print('contractor pages: %d, city lists: %d, changed %d, removed %d' % (len(pros), len(cities), changed, gone))
 
 
-PAGES_DAY = '2026-12-29'   # bump when the wording of these pages changes
-TODAY = datetime.date(2026, 12, 26)   # the day the data was read: ages and years on the pages count from here
+PAGES_DAY = '2027-01-02'   # bump to the day of each run that changes pages
+TODAY = datetime.date(2026, 12, 31)   # the day the data was read: ages and years on the pages count from here
 if __name__ == '__main__': main()

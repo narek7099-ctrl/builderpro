@@ -9,6 +9,7 @@ const T = { roofers: ['roofers', 'roofer'], plumbers: ['plumbers', 'plumber'], e
   'tree-service': ['tree services', 'tree service'], fencing: ['fence contractors', 'fence contractor'] };
 const C = { check: ['Check a contractor', 'before you hire.', ['License', 'Insurance', 'Permit history', 'Free, no account']],
   pro: ["See this contractor's", 'license and permits.', ['State license', 'Bond', 'Permits on record', 'Free']],
+  costs: ['What home jobs cost,', 'from real permits.', ['By year', 'By neighborhood', 'How long it takes']],
   numbers: ['California contractors,', 'by the numbers.', ['By trade', 'By county', 'Free to quote']] };
 for (const k in T) { C['find-' + k] = ['Licensed ' + T[k][0], 'near you.', ['License', 'Insurance', 'Permit history', 'Free, no account']]; C['pro-' + k] = ["See this " + T[k][1] + "'s", 'license and permits.', ['State license', 'Bond', 'Permits on record', 'Free']]; }
 const G = JSON.parse(fs.readFileSync(path.join(__dirname, 'og-guides.json'), 'utf8'));
