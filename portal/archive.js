@@ -163,7 +163,9 @@
       + '<div class="bpx-cwrap" style="border:0;border-radius:0"><table class="bpx-ctable arc-months"><thead><tr><th class="arc-ck"><input type="checkbox" aria-label="Select all months"' + (allOn ? ' checked' : '') + ' onchange="BP_ARC.pickAll(this.checked)"></th><th>Month</th><th class="bpx-r">In</th><th class="bpx-r">Out</th><th class="bpx-r">Net</th><th class="bpx-r">Jobs</th></tr></thead>'
       + '<tbody>' + mrows + '</tbody><tfoot><tr><td></td><td>Year</td><td class="bpx-r bpx-num">' + money(S.inc) + '</td><td class="bpx-r bpx-num">' + money(S.out) + '</td><td class="bpx-r bpx-num ' + (S.net < 0 ? 'bpx-neg' : 'bpx-pos') + '">' + money(S.net) + '</td><td class="bpx-r bpx-num">' + S.jobs.length + '</td></tr></tfoot></table></div></div>'
       + '<div class="bpx-panel"><div class="bpx-ptitle">Jobs finished<span class="lg2">' + jobs.length + ' in ' + esc(name(y)) + '</span></div>'
-      + '<div class="bpx-cwrap" style="border:0;border-radius:0"><table class="bpx-ctable"><thead><tr><th>Job</th><th>Finished</th><th class="bpx-r">Collected</th><th class="bpx-r">Cost</th><th class="bpx-r">Profit</th></tr></thead><tbody>' + jrows + '</tbody></table></div></div>';
+      + '<div class="bpx-cwrap" style="border:0;border-radius:0"><table class="bpx-ctable"><thead><tr><th>Job</th><th>Finished</th><th class="bpx-r">Collected</th><th class="bpx-r">Cost</th><th class="bpx-r">Profit</th></tr></thead><tbody>' + jrows + '</tbody></table></div></div>'
+      /* tax time (portal/taxtime.js): costs by tax-form line, 1099 totals, the dates */
+      + (window.bpTaxTimeHtml ? bpTaxTimeHtml(y, name(y)) : '');
   }
 
   function render() {
