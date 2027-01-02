@@ -344,7 +344,10 @@ async function bankOrCard(body: Record<string, string>, account: string, idem: s
     const o = await r.json().catch(() => ({}));
     return r.ok && o?.url ? o : null;
   };
-  return (await go({ ...body, "payment_method_types[0]": "card", "payment_method_types[1]": "us_bank_account" }, "b")) ?? (await go(body, "c"));
+  /* Link (2027-01-02) is Stripe's own wallet: a customer who saves a card there once can reuse it with any
+     contractor, and the card never reaches BuilderPro. A Stripe account that can't offer it gets the page without. */
+  const bank = { ...body, "payment_method_types[0]": "card", "payment_method_types[1]": "us_bank_account" };
+  return (await go({ ...bank, "payment_method_types[2]": "link" }, "l")) ?? (await go(bank, "b")) ?? (await go(body, "c"));
 }
 async function pay(b: Row, ip: string) {
   if (!allow("pay:" + ip, 20)) return json({ ok: false, error: "Too many attempts. Try again in a few minutes." }, 429);
