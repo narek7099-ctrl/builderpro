@@ -808,3 +808,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2027-01-02 Cards on file in Plan & billing, past-due fix uses a saved card, invoice page opens only Stripe checkout and says when nothing was charged (20270102e) (123 of 123 tests): restore to f180e1b
 - 2027-01-02 Finances: Bills page, more expense categories, tax-time report in Tax years (20270102f) (123 of 123 tests): restore to 1bfff52
 - 2027-01-02 Homeowners: Money page (agreed, paid, left, due now, past payments) (20270102g) (123 of 123 tests): restore to 6d0017e
+- 2027-01-02 Finances: a Taxes page: what to set aside by payment period, tax payments made, mileage at the IRS rate, 1099s with a W-9 tick, big purchases, federal dates by kind of business (20270102h) (123 of 123 tests): restore to b96ea05
