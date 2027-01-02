@@ -186,6 +186,118 @@ async function cancelPlan(a: any, on: boolean, reason: string, notes: string) {
 const websiteRequest = (a: any) => sb("support_requests", { method: "POST", body: JSON.stringify({ owner: a.user_id, email: a.email, kind: "website_addon",
   subject: "Build a website: " + (a.business || a.email), body: "They added the $49 Website add-on. Build and host their site with their calculator, booking page and Lisa." }) }).catch(() => {});
 
+/* Cards on file (2027-01-02). The card is typed on Stripe's own page (Checkout in setup mode) and lives in
+   Stripe; BuilderPro only ever reads the brand, the last four digits and the expiry. The card that pays is
+   the subscription's default, else the customer's default.
+     { op:"cards" }              -> { ok, cards:[{ id, brand, last4, exp_month, exp_year, wallet, default }], next, due }
+     { op:"card_add" }           -> { ok, url }     Stripe's page; it comes back to app.html?portal=1&card=<session>
+     { op:"card_done", session } -> the new card becomes the default, then the same answer as "cards"
+     { op:"card_default", id } | { op:"card_remove", id } -> the same answer as "cards"
+     { op:"pay_due" }            -> pays the overdue bill with the default card (the app asks twice first) */
+// deno-lint-ignore no-explicit-any
+type Acct = any;
+const subsOf = (a: Acct): string[] => [a.stripe_subscription_id, a.ai_addon_sub_id].filter((x) => typeof x === "string" && x);
+async function custOf(a: Acct): Promise<string> {
+  if (!a.stripe_customer_id) return "";
+  // a customer saved under the other Stripe mode doesn't exist here; anything else (Stripe not answering) is an error, not "no cards"
+  try { const c = await stripe(`/customers/${a.stripe_customer_id}`); return c?.deleted ? "" : a.stripe_customer_id; }
+  catch (e) { if (/no such customer/i.test(String(e))) return ""; throw e; }
+}
+async function cardsOf(a: Acct) {
+  const cust = await custOf(a);
+  if (!cust) return { ok: true, cards: [], next: null, due: null };
+  const [c, pm] = await Promise.all([stripe(`/customers/${cust}`), stripe(`/customers/${cust}/payment_methods?type=card&limit=20`)]);
+  // deno-lint-ignore no-explicit-any
+  let sub: any = null;
+  if (a.stripe_subscription_id) { try { sub = await stripe(`/subscriptions/${a.stripe_subscription_id}`); } catch { sub = null; } }
+  const idOf = (v: unknown) => typeof v === "string" ? v : (v as { id?: string } | null)?.id ?? "";
+  const def = idOf(sub?.default_payment_method) || idOf(c?.invoice_settings?.default_payment_method);
+  // deno-lint-ignore no-explicit-any
+  const cards = ((pm?.data ?? []) as any[]).map((x) => ({ id: x.id, brand: String(x.card?.brand ?? "card"), last4: String(x.card?.last4 ?? ""),
+    exp_month: Number(x.card?.exp_month ?? 0), exp_year: Number(x.card?.exp_year ?? 0), wallet: String(x.card?.wallet?.type ?? ""), default: x.id === def }));
+  let next = null, due = null;
+  if (sub && ["trialing", "active", "past_due"].includes(sub.status) && !sub.cancel_at_period_end) {
+    const t = sub.status === "trialing" ? sub.trial_end : sub.current_period_end ?? sub.items?.data?.[0]?.current_period_end;
+    if (t) next = { at: new Date(t * 1000).toISOString(), amount: Number(a.price_monthly) || 0 };
+  }
+  if (sub && ["past_due", "unpaid"].includes(sub.status)) {
+    try { const iv = (await stripe(`/invoices?subscription=${sub.id}&status=open&limit=1`))?.data?.[0]; if (iv) due = { amount: (Number(iv.amount_remaining) || 0) / 100, since: new Date((iv.created ?? 0) * 1000).toISOString() }; } catch { /* none */ }
+  }
+  return { ok: true, cards, next, due };
+}
+async function cardDefault(a: Acct, cust: string, pm: string) {
+  await stripe(`/customers/${cust}`, { "invoice_settings[default_payment_method]": pm });
+  for (const id of subsOf(a)) await stripe(`/subscriptions/${id}`, { default_payment_method: pm }).catch(() => {});
+}
+async function cardOp(a: Acct, op: string, b: Record<string, unknown>) {
+  if (!a) return json({ ok: false, error: "Only the account owner can manage cards." }, 403);
+  if (!SK) return json({ ok: false, error: "Billing isn't set up yet. Contact support@builderpro-os.com." }, 400);
+  try {
+    if (op === "cards") return json(await cardsOf(a));
+    if (op === "card_add") {
+      let cust = await custOf(a);
+      if (!cust) {
+        cust = (await stripe("/customers", { email: a.email, name: a.business || a.full_name || a.email, "metadata[user_id]": a.user_id })).id;
+        await sb(`accounts?user_id=eq.${a.user_id}`, { method: "PATCH", body: JSON.stringify({ stripe_customer_id: cust }) });
+      }
+      const s = await stripe("/checkout/sessions", { mode: "setup", customer: cust, "payment_method_types[0]": "card", client_reference_id: a.user_id,
+        "metadata[user_id]": a.user_id, "metadata[kind]": "card_on_file", "setup_intent_data[metadata][user_id]": a.user_id,
+        success_url: `${SITE}/app.html?portal=1&card={CHECKOUT_SESSION_ID}`, cancel_url: `${SITE}/app.html?portal=1&card=cancel` });
+      return json({ ok: true, url: s.url });
+    }
+    const cust = await custOf(a);
+    if (!cust) return json({ ok: false, error: "No card on file yet." }, 400);
+    if (op === "card_done") {
+      // the session named in the address, or the newest finished one: either way it must be this customer's own
+      const sid = clean(b.session, 120);
+      // deno-lint-ignore no-explicit-any
+      let ses: any = null;
+      if (/^cs_[A-Za-z0-9_]+$/.test(sid)) { try { ses = await stripe(`/checkout/sessions/${sid}`); } catch { ses = null; } }
+      // deno-lint-ignore no-explicit-any
+      if (!ses) ses = ((await stripe(`/checkout/sessions?customer=${cust}&limit=5`))?.data ?? []).find((x: any) => x.mode === "setup" && x.status === "complete");
+      if (!ses || ses.customer !== cust || ses.mode !== "setup" || ses.status !== "complete") return json({ ok: false, error: "That card wasn't saved. Try adding it again." }, 400);
+      const si = await stripe(`/setup_intents/${typeof ses.setup_intent === "string" ? ses.setup_intent : ses.setup_intent?.id}`);
+      const pm = typeof si.payment_method === "string" ? si.payment_method : si.payment_method?.id;
+      if (!pm) return json({ ok: false, error: "That card wasn't saved. Try adding it again." }, 400);
+      // the same card added twice: keep the new one, let go of the older copy
+      try {
+        const all = (await stripe(`/customers/${cust}/payment_methods?type=card&limit=20`))?.data ?? [];
+        // deno-lint-ignore no-explicit-any
+        const mine = all.find((x: any) => x.id === pm);
+        // deno-lint-ignore no-explicit-any
+        for (const x of all as any[]) if (x.id !== pm && mine?.card?.fingerprint && x.card?.fingerprint === mine.card.fingerprint) await stripe(`/payment_methods/${x.id}/detach`, {}).catch(() => {});
+      } catch { /* the list is only tidied */ }
+      await cardDefault(a, cust, pm);
+      return json({ ...(await cardsOf(a)), added: pm });
+    }
+    if (op === "pay_due") {
+      if (!a.stripe_subscription_id) return json({ ok: false, error: "Nothing is overdue." }, 400);
+      const iv = (await stripe(`/invoices?subscription=${a.stripe_subscription_id}&status=open&limit=1`))?.data?.[0];
+      if (!iv) return json({ ...(await cardsOf(a)), paid: false, note: "Nothing is overdue." });
+      try { await stripe(`/invoices/${iv.id}/pay`, {}); }
+      catch (e) { return json({ ok: false, error: "The card was declined: " + String(e).replace(/^Error: /, "") }, 402); }
+      return json({ ...(await cardsOf(a)), paid: true });
+    }
+    // make default / remove: the card has to be one of this customer's own
+    const id = clean(b.id, 80);
+    if (!/^pm_[A-Za-z0-9]+$/.test(id)) return json({ ok: false, error: "Pick a card." }, 400);
+    const pm = await stripe(`/payment_methods/${id}`).catch(() => null);
+    if (!pm || pm.customer !== cust) return json({ ok: false, error: "That card isn't on this account." }, 404);
+    if (op === "card_default") { await cardDefault(a, cust, id); return json(await cardsOf(a)); }
+    if (op === "card_remove") {
+      const now = await cardsOf(a);
+      const others = now.cards.filter((x) => x.id !== id);
+      const billed = !!now.next || !!now.due;
+      if (!others.length && billed) return json({ ok: false, error: "This card pays for your plan. Add another card first, then remove this one." }, 400);
+      if (now.cards.find((x) => x.id === id)?.default && others.length) await cardDefault(a, cust, others[0].id);
+      await stripe(`/payment_methods/${id}/detach`, {});
+      return json(await cardsOf(a));
+    }
+  } catch (e) { console.error("cards", op, e); return json({ ok: false, error: "Stripe didn't answer. Try again in a minute." }, 502); }
+  return json({ ok: false, error: "unknown op" }, 400);
+}
+const CARD_OPS = ["cards", "card_add", "card_done", "card_default", "card_remove", "pay_due"];
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ ok: false, error: "POST only" }, 405);
@@ -194,7 +306,8 @@ Deno.serve(async (req) => {
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
 
   // a signed-in account that left checkout: hand them a fresh link
-  if (b.op === "resume" || b.op === "change" || b.op === "cancel" || b.op === "uncancel") {
+  const isCard = CARD_OPS.includes(String(b.op));
+  if (isCard || b.op === "resume" || b.op === "change" || b.op === "cancel" || b.op === "uncancel") {
     const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
     const u = await (await fetch(`${SB_URL}/auth/v1/user`, { headers: { Authorization: `Bearer ${token}`, apikey: Deno.env.get("SUPABASE_ANON_KEY") ?? "" } })).json().catch(() => ({}));
     if (!u?.id) return json({ ok: false, error: "Sign in first." }, 401);
@@ -204,14 +317,17 @@ Deno.serve(async (req) => {
     const as = clean(b.as_user, 60);
     if (as) {
       const admins = (Deno.env.get("ADMIN_EMAILS") ?? "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
-      if (b.op === "resume" || !admins.includes(String(u.email ?? "").toLowerCase()) || !/^[0-9a-f-]{36}$/i.test(as)) return json({ ok: false, error: "not authorized" }, 403);
+      if (isCard || b.op === "resume" || !admins.includes(String(u.email ?? "").toLowerCase()) || !/^[0-9a-f-]{36}$/i.test(as)) return json({ ok: false, error: "not authorized" }, 403);
       uid = as;
       await sb("audit_log", { method: "POST", body: JSON.stringify({ actor: String(u.email ?? ""), op: "cc_" + String(b.op), args: { user_id: as, plan: b.plan ?? null }, ok: true, status: 200 }) }).catch(() => {});
     }
     const a = (await (await sb(`accounts?user_id=eq.${uid}&select=*`)).json())[0];
+    if (isCard) return await cardOp(a, String(b.op), b);
     if (b.op === "change") return await change(a, clean(b.plan, 20), (b.addons ?? {}) as Addons);
     if (b.op === "cancel" || b.op === "uncancel") return await cancelPlan(a, b.op === "cancel", clean(b.reason, 200), clean(b.notes, 2000));
     if (!a || !SK || !PAID(a.plan)) return json({ ok: false, error: "Nothing to pay for." }, 400);
+    /* a plan that already exists is never started a second time: a failed payment is fixed with a card on file */
+    if (a.stripe_subscription_id && ["trial", "active", "past_due"].includes(a.status)) return json({ ok: true, has_plan: true, cards_url: `${SITE}/app.html?portal=1&card=open` });
     let c;
     try { c = await checkoutFor(u.id, a.email, a.business, a.plan, a.stripe_customer_id, pickAddons(a.plan, a.profile?.addons ?? {}), a.pilot ? PILOT_DAYS : TRIAL_DAYS); }
     catch (e) { console.error("stripe resume", e); return json({ ok: false, error: "The payment page couldn't be opened. Try again in a minute." }, 502); }

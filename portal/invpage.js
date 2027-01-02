@@ -14,6 +14,8 @@
   var m = /[#&]inv=([a-f0-9]{40})\b/i.exec(location.hash || '');
   if (!m) return;
   var TOKEN = m[1].toLowerCase(), BACK = /[#&]paid=1\b/.test(location.hash || '');
+  /* went to Stripe from this page and came back without paying (2027-01-02) */
+  var LEFT = false; try { LEFT = !BACK && sessionStorage.getItem('bpIvGo') === TOKEN; sessionStorage.removeItem('bpIvGo'); } catch (x) {}
   var URL_FN = (window.BP_URL || 'https://ttzwzouhiwdwamuimhpo.supabase.co') + '/functions/v1/invoices';
   var S = { v: null, busy: false };
   var esc = function (s) { return window.bpEsc ? bpEsc(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -87,7 +89,8 @@
     if (voided) top = '<h1 class="sg-h">This invoice was cancelled</h1><p class="sg-p">There’s nothing to pay on it. Questions? Contact ' + esc((v.business || {}).name || 'your contractor') + (contact() ? ': ' + contact() : '') + '.</p>';
     else if (paid) top = '<div class="iv-paid"><span class="ms">check_circle</span><div><b>Paid in full</b><small>' + money(v.total) + (v.paidAt ? ' · ' + esc(date(v.paidAt)) : '') + '. Thank you!</small></div></div><h1 class="sg-h">' + esc(v.title || 'Invoice') + '</h1>';
     else if (BACK) top = '<div class="iv-paid wait"><span class="ms">hourglass_top</span><div><b>Thank you, your payment is going through</b><small>A receipt is on its way to your email. Card payments clear right away; bank payments take about 4 business days. This page updates once it clears.</small></div></div><h1 class="sg-h">' + esc(v.title || 'Invoice') + '</h1>';
-    else top = '<h1 class="sg-h">' + esc(v.title || 'Invoice') + '</h1><p class="sg-p">' + (first ? 'For ' + esc(first) + '. ' : '') + (late ? 'This was due ' + esc(date(v.dueDate)) + '.' : v.dueDate ? 'Due ' + esc(date(v.dueDate)) + '.' : 'Due when you receive it.') + '</p>';
+    else top = (LEFT ? '<div class="iv-paid wait" id="ivLeft"><span class="ms">info</span><div><b>Payment not finished</b><small>You came back before paying, so nothing was charged. You can try again below whenever you\u2019re ready.</small></div></div>' : '')
+      + '<h1 class="sg-h">' + esc(v.title || 'Invoice') + '</h1><p class="sg-p">' + (first ? 'For ' + esc(first) + '. ' : '') + (late ? 'This was due ' + esc(date(v.dueDate)) + '.' : v.dueDate ? 'Due ' + esc(date(v.dueDate)) + '.' : 'Due when you receive it.') + '</p>';
     var pay = '';
     if (!paid && !voided && !BACK) {
       pay = v.canPay
@@ -110,7 +113,9 @@
     var b = document.getElementById('ivPay'), e = document.getElementById('ivMsg');
     S.busy = true; if (b) { b.disabled = true; b.innerHTML = '<span class="ms">lock</span>Opening secure checkout…'; }
     api({ op: 'pay', token: TOKEN }).then(function (d) {
-      if (d && d.ok && d.url) { location.href = d.url; return; }
+      /* only ever to Stripe's own checkout; the flag lets this page say "nothing was charged" if they come straight back */
+      if (d && d.ok && /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.stripe\.com\//i.test(d.url || '')) { try { sessionStorage.setItem('bpIvGo', TOKEN); } catch (x) {} location.href = d.url; return; }
+      if (d && d.ok && d.url) d = { error: 'The payment page couldn\u2019t be opened safely. Try again, or contact your contractor.' };
       S.busy = false;
       if (d && d.paid) { S.v.status = 'paid'; S.v.due = 0; draw(); return; }
       if (b) { b.disabled = false; b.innerHTML = '<span class="ms">lock</span>Pay ' + money(S.v.due); }
@@ -121,5 +126,11 @@
       if (e) e.textContent = 'Couldn’t reach the payment page. Check your connection and try again.';
     });
   };
+  /* the browser's Back from Stripe can bring this page back exactly as it was left (button greyed out): load it fresh */
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    S.busy = false; try { if (sessionStorage.getItem('bpIvGo') === TOKEN) LEFT = true; sessionStorage.removeItem('bpIvGo'); } catch (x) {}
+    start();
+  });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
