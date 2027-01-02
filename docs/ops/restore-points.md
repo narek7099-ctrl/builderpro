@@ -805,3 +805,4 @@ Plain Needs you rows, number-badge week strip, Week pace showing zeros on a quie
 - 2027-01-02 Command Center speed, Jobs/Messages/Limits pages, site error reports, colour pass (20270102b): restore to f1e70ee (123 of 123 tests)
 - 2027-01-02 Colour pass on the contractor website (20270102c): restore to 9f0863f (123 of 123 tests)
 - 2027-01-02 Walkthrough booking form removed from the contractor website (20270102d): restore to ff29eae (123 of 123 tests)
+- 2027-01-02 Cards on file in Plan & billing, past-due fix uses a saved card, invoice page opens only Stripe checkout and says when nothing was charged (20270102e) (123 of 123 tests): restore to f180e1b
