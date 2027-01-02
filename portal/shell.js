@@ -264,6 +264,7 @@
     finincome: 'Every payment that came in, from jobs and by hand',
     finexpenses: 'Every cost, by kind, and what repeats each month',
     finbills: 'What you owe, and when each bill is due',
+    fintaxes: 'What to set aside, what you’ve paid, mileage and the dates',
     finarchive: 'Finished years, closed and ready for taxes',
     payouts: 'Your bank, your balance and what’s on the way',
     quickbooks: 'Send your invoices and payments to QuickBooks',
