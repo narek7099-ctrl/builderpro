@@ -2809,6 +2809,13 @@ html body:not(#x) .hxp .cs-r{padding:14px 18px;border-radius:20px;background:#ff
 .pjc-n{margin-top:7px;font-size:13px;color:var(--mut)}
 .pjc ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}.pjc ul:empty{display:none}.pjc li{display:flex;gap:9px;align-items:center;font-size:14.5px}.pjc li .ms{font-size:19px;color:#0B8E69}
 .pjc-go{display:flex;align-items:center;gap:5px;margin-top:auto;padding-top:16px;font-size:14.5px;font-weight:600;color:#087355}.pjc-go .ms{font-size:18px;transition:transform .2s}.pjc:hover .pjc-go .ms{transform:translateX(3px)}
+.mny-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;overflow:hidden;border-radius:24px;background:#EDF0F4;box-shadow:0 0 0 1px rgba(21,24,28,.09),0 5px 14px -7px rgba(21,24,28,.2)}
+.mny-k>div{padding:20px 22px;background:#fff}.mny-k small{display:block;font-size:13px;color:#5B6472}.mny-k b{display:block;margin-top:4px;font-size:28px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.mny-k span{display:block;margin-top:2px;font-size:13px;color:#5B6472}
+.mny-due .btn{flex:none;display:inline-flex;align-items:center;gap:6px}.mny-due .btn .ms{font-size:17px}.mny-ask{flex:none;font-size:13.5px;font-weight:600;color:#087355}
+.mny-c{cursor:default}.mny-s{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid #EDF0F4}.mny-s li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #EDF0F4;font-size:14px}.mny-s li span{flex:1;min-width:0}.mny-s li b{font-variant-numeric:tabular-nums;font-weight:650}
+.mny-s em{flex:none;min-width:64px;text-align:right;font-style:normal;font-size:12.5px;font-weight:600;color:#5B6472}.mny-s em.due{color:#1F2125}.mny-s em.ok{color:#087355}
+.mny-fine{display:flex;gap:8px;align-items:flex-start;margin-top:26px;font-size:13.5px}.mny-fine .ms{flex:none;font-size:17px;margin-top:1px}.mny-err{margin:14px 0 0;padding:12px 16px;border-radius:14px;background:#F1F3F6;font-size:14px}
+@media (max-width:640px){.mny-k{grid-template-columns:1fr}.mny-k b{font-size:24px}.mny-due>span:nth-child(2){flex:1;min-width:0}.mny-due .btn{flex:1 0 100%;justify-content:center}.mny-due .mny-ask{flex-basis:100%;margin-left:54px}}
 .pjs{margin-top:38px}.pjs h2{margin:0 0 14px;font-size:22px;font-weight:650;letter-spacing:-.025em}
 .pjl{overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(21,24,28,.09),0 5px 14px -7px rgba(21,24,28,.2)}
 .pjr{display:flex;align-items:center;gap:14px;padding:15px 22px;color:var(--ink0);text-decoration:none;border-top:1px solid #EDF0F4;transition:background .2s}.pjr:first-child{border-top:0}a.pjr:hover{background:#F6F9FA}
@@ -3181,12 +3188,12 @@ function parse() {
   /* the comparison report: two or three contractors by id, and a page for each part */
   var cids = u.get('view') === 'compare' ? (u.get('ids') || '').split(',').map(function (x) { return x.trim(); }).filter(function (x, i, a) { return (/^ca:\d{3,8}$/.test(x) || /^[0-9a-f-]{36}$/i.test(x)) && a.indexOf(x) === i; }).slice(0, 3) : [];
   S.cids = cids.length >= 2 ? cids : [];
-  S.view = u.get('view') === 'saved' ? 'saved' : u.get('view') === 'projects' ? 'projects' : u.get('view') === 'account' ? 'account' : u.get('view') === 'match' ? 'match' : S.cids.length ? 'compare' : u.get('view') === 'compare' ? 'cmpstart' : onCheck ? 'check' : 'results';
+  S.view = u.get('view') === 'saved' ? 'saved' : u.get('view') === 'projects' ? 'projects' : u.get('view') === 'account' ? 'account' : u.get('view') === 'money' ? 'money' : u.get('view') === 'match' ? 'match' : S.cids.length ? 'compare' : u.get('view') === 'compare' ? 'cmpstart' : onCheck ? 'check' : 'results';
   S.cp = S.view === 'compare' && /^(rating|score|license|permits|reviews)$/.test(u.get('p') || '') ? u.get('p') : '';
   if (S.view === 'compare' || S.view === 'cmpstart') { S.id = ''; S.rep = false; S.q = ''; S.near = ls.get('bpm_near') || ''; }
   /* the match questions: a page each (p), and a later page opened cold starts at the first one */
   S.mp = S.view === 'match' ? (MPAGES.indexOf(u.get('p')) >= 0 ? u.get('p') : 'job') : '';
-  if (S.view === 'projects' || S.view === 'account') { S.id = ''; S.rep = false; }
+  if (S.view === 'projects' || S.view === 'account' || S.view === 'money') { S.id = ''; S.rep = false; }
   if (S.view === 'match') { S.id = ''; S.rep = false; if (!MS.a.q && /^(detail|when|want|zip)$/.test(S.mp)) S.mp = 'job'; }
   S.home = S.view === 'results' && !(u.has('s') || u.has('near'));
   S.nearGuess = false;
@@ -3197,7 +3204,7 @@ function href(o) {
   if (o.check) return '/check.html';
   var u = new URLSearchParams();
   if (o.view === 'saved') u.set('view', 'saved');
-  else if (o.view === 'projects' || o.view === 'account') u.set('view', o.view);
+  else if (o.view === 'projects' || o.view === 'account' || o.view === 'money') u.set('view', o.view);
   else if (o.view === 'match') { u.set('view', 'match'); if (o.p && o.p !== 'job') u.set('p', o.p); }
   else if (o.view === 'compare') { u.set('view', 'compare'); if ((o.ids || []).length) u.set('ids', o.ids.join(',')); if (o.p) u.set('p', o.p); }
   else if (o.home) {}
@@ -3312,7 +3319,7 @@ function drawNav() {
     + t(v === 'check', 'verified_user', 'Check', 'return BPM.goCheck(event)', '/check.html').replace('<a ', '<a aria-label="Check a contractor" data-ck ')
     + t(v === 'projects', 'home_work', 'Projects', 'return BPM.projects(event)', '/?view=projects')
     + t(v === 'cmpstart', 'compare_arrows', 'Compare', 'return BPM.goCmp(event)', '/?view=compare')
-    + t(v === 'account', 'account_circle', S.session ? 'Account' : 'Log in', S.session ? 'BPM.acct()' : "BPM.auth('in')", '');
+    + t(v === 'account' || v === 'money', 'account_circle', S.session ? 'Account' : 'Log in', S.session ? 'BPM.acct()' : "BPM.auth('in')", '');
 }
 function BPM_acct() { openDlg('Account', menuHtml().replace('class="menu"', 'class="pm"'), { cls: 'pacc', focus: '.dlg-x' }); }
 /* small pictures for the trades, drawn by us in the same style as the sign-in posters */
@@ -3357,7 +3364,7 @@ function chipRow() {
 function menuHtml() {
   var it = function (href, js, ic, lab) { return '<a role="menuitem" href="' + href + '" onclick="return ' + js + '(event)"><span class="ms">' + ic + '</span>' + lab + '</a>'; };
   var h = '<div class="menu" role="menu">' + (first() ? '<small>Signed in as ' + esc(first()) + '</small>' : '');
-  h += it('/?view=projects', 'BPM.projects', 'home_work', 'My projects') + (S.session ? it('/?view=account', 'BPM.account', 'person', 'Account') : '')
+  h += it('/?view=projects', 'BPM.projects', 'home_work', 'My projects') + (S.session ? it('/?view=money', 'BPM.money', 'payments', 'Money') + it('/?view=account', 'BPM.account', 'person', 'Account') : '')
     + (S.session && !homeowner() ? '<a role="menuitem" href="/app.html"><span class="ms">dashboard</span>Contractor app</a>' : '') + '<hr>';
   h += it('/', 'BPM.home', 'map', 'Find a pro')
     + '<button type="button" role="menuitem" onclick="BPM.menuMatch()"><span class="ms">auto_awesome</span>AI match</button>'
@@ -6792,7 +6799,7 @@ function loadProjects(force) {
       return fetch(FN + 'customer-portal', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: BP_ANON, Authorization: 'Bearer ' + S.session.access_token }, body: JSON.stringify({ op: 'get', token: x.token }) })
         .then(function (y) { return y.json(); }).catch(function () { return null; }).then(function (d) { return { token: x.token, d: d }; });
     })).then(function (ps) { PJ.d = { p: ps, q: r[1], l: r[2], n: r[3] }; PJ.t = Date.now(); });
-  }).catch(function () { PJ.err = 'We couldn\'t load your projects. Check your connection and try again.'; }).then(function () { PJ.busy = false; if (S.view === 'projects') drawProjects(); });
+  }).catch(function () { PJ.err = 'We couldn\'t load your projects. Check your connection and try again.'; }).then(function () { PJ.busy = false; if (S.view === 'projects') drawProjects(); else if (S.view === 'money') drawMoney(); });
 }
 BPM.pjRetry = function () { PJ.err = ''; loadProjects(true); drawProjects(); };
 function pjDay(v) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(v || '')); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''; }
@@ -6842,6 +6849,66 @@ function drawProjects() {
 }
 BPM.pjSeen = function (id) { if (sb) Promise.resolve(sb.from('notifications').update({ read_at: new Date().toISOString() }).eq('id', id)).catch(function () {}); PJ.d = null; };
 
+/* ---------- Money (2027-01-02): what the homeowner has agreed, paid and still owes, across every project.
+   Built from the same project pages My projects loads (customer-portal op get); nothing new is stored.
+   Paying opens the contractor's invoice, which pays on Stripe's checkout: no card is typed or kept here. ---------- */
+BPM.money = function (e) { if (e && e.preventDefault) { if (e.metaKey || e.ctrlKey) return true; e.preventDefault(); } S.menu = false; closeDlg(true); go({ view: 'money' }); return false; };
+function mnyFmt(n) { n = Math.round((+n || 0) * 100) / 100; var c = Math.round(n * 100) % 100 !== 0; return '$' + n.toLocaleString('en-US', { minimumFractionDigits: c ? 2 : 0, maximumFractionDigits: c ? 2 : 0 }); }
+var MNY = { busy: '', err: '' };
+BPM.mnyPay = function (token) {
+  if (MNY.busy || !S.session || !/^[A-Za-z0-9._-]{20,80}$/.test(token || '')) return;
+  MNY.busy = token; MNY.err = ''; drawMoney();
+  fetch(FN + 'customer-portal', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: BP_ANON, Authorization: 'Bearer ' + S.session.access_token }, body: JSON.stringify({ op: 'pay', token: token }) })
+    .then(function (r) { return r.json(); }).catch(function () { return null; }).then(function (d) {
+      /* only ever to this site's own invoice page */
+      var ok = d && d.ok && /^https:\/\/(www\.)?builderpro-os\.com\/[A-Za-z0-9._\/?=&-]*#inv=[A-Za-z0-9._-]+$/.test(d.url || '');
+      if (ok) { location.href = d.url; return; }
+      MNY.busy = ''; MNY.err = (d && d.error) || 'The payment page couldn\'t be opened just now. Try again in a minute.'; drawMoney();
+    });
+};
+function drawMoney() {
+  document.title = 'Money · BuilderPro';
+  var wrap = function (lede, h) { $('main').innerHTML = '<div class="page hxp pjp mnp"><section class="hx one"><div class="hx-t"><h1>Money</h1>' + (lede ? '<p class="lede">' + lede + '</p>' : '') + '</div></section>' + h + '</div>'; };
+  var sec = function (t, b) { return '<section class="pjs"><h2>' + t + '</h2>' + b + '</section>'; };
+  var how = '<p class="muted mny-fine"><span class="ms">lock</span>You pay on Stripe\'s secure checkout, straight to your contractor. Your card and bank details are typed there and never reach BuilderPro.</p>';
+  if (!S.session) return wrap('', '<div class="sve"><span class="pji"><span class="ms">payments</span></span><div><h2>Log in to see your payments</h2><p>What you\'ve agreed, what you\'ve paid and what\'s still to come, for every project a contractor shares with you.</p></div><div class="sve-b"><button type="button" class="btn mint" onclick="BPM.auth(\'in\')">Log in</button></div></div>' + how);
+  if (PJ.err) return wrap('', '<div class="empty"><h2>Couldn\'t load your payments</h2><p>' + esc(PJ.err) + '</p><button type="button" class="btn mint" onclick="BPM.pjRetry()">Try again</button></div>');
+  if (!PJ.d) { loadProjects(); return wrap('', '<div class="skel" style="height:120px;border-radius:24px"></div><div class="skel" style="height:230px;border-radius:24px;margin-top:16px"></div>'); }
+  loadProjects();
+  var ok = PJ.d.p.filter(function (x) { return x.d && x.d.ok && x.d.money; });
+  if (!ok.length) return wrap('', '<div class="sve"><span class="pji"><span class="ms">payments</span></span><div><h2>Nothing to pay yet</h2><p>When a contractor on BuilderPro shares your job, its price, your payments and what\'s left show here.</p></div><button type="button" class="btn mint" onclick="BPM.projects(event)">My projects</button></div>' + how);
+  var agreed = 0, paid = 0, left = 0, dueNow = [], pays = [];
+  ok.forEach(function (x) {
+    var m = x.d.money, b = x.d.business || {}, j = x.d.job || {}, steps = ((x.d.plan || {}).steps) || [];
+    agreed += +m.contract || 0; paid += +m.paid || 0; left += +m.due || 0;
+    var due = steps.filter(function (q) { return q.state === 'due'; });
+    if (due.length) due.forEach(function (q) { dueNow.push({ x: x, name: q.name, amt: Math.max(0, (+q.amount || 0) - (+q.paid || 0)) }); });
+    else if (!steps.length && x.d.canPay && +m.due > 0 && j.status === 'done') dueNow.push({ x: x, name: 'Balance', amt: +m.due });
+    (m.payments || []).forEach(function (q) { if (+q.amount > 0) pays.push({ amt: +q.amount, at: q.at, who: b.name || 'Your contractor', what: j.title || 'Project' }); });
+  });
+  pays.sort(function (a, b) { return String(b.at || '').localeCompare(String(a.at || '')); });
+  var fig = function (l, v, n) { return '<div><small>' + l + '</small><b>' + v + '</b><span>' + n + '</span></div>'; };
+  var h = '<div class="mny-k">' + fig('Agreed', mnyFmt(agreed), ok.length + (ok.length === 1 ? ' project' : ' projects')) + fig('Paid', mnyFmt(paid), agreed > 0 ? Math.round(Math.min(1, paid / agreed) * 100) + '% of the total' : 'so far') + fig('Left to pay', mnyFmt(left), dueNow.length ? dueNow.length + (dueNow.length === 1 ? ' payment due now' : ' payments due now') : 'nothing due right now') + '</div>';
+  if (MNY.err) h += '<p class="mny-err" role="alert">' + esc(MNY.err) + '</p>';
+  if (dueNow.length) h += sec('Due now', pjRows(dueNow.map(function (q) {
+    var b = q.x.d.business || {}, j = q.x.d.job || {}, can = q.x.d.canPay, busy = MNY.busy === q.x.token;
+    return '<div class="pjr mny-due"><span class="ms">payments</span><span><b>' + esc(q.name) + ' \u00b7 ' + mnyFmt(q.amt) + '</b><small>' + esc([j.title || 'Project', b.name || 'Your contractor'].join(' \u00b7 ')) + '</small></span>'
+      + (can ? '<button type="button" class="btn mint" ' + (MNY.busy ? 'disabled ' : '') + 'onclick="BPM.mnyPay(\'' + esc(q.x.token) + '\')"><span class="ms">lock</span>' + (busy ? 'Opening\u2026' : 'Pay securely') + '</button>'
+        : '<a class="mny-ask" href="/app.html#home=' + encodeURIComponent(q.x.token) + '">Ask your contractor how to pay</a>') + '</div>'; })));
+  h += sec('By project', '<div class="pjg">' + ok.map(function (x) {
+    var m = x.d.money, b = x.d.business || {}, j = x.d.job || {}, steps = ((x.d.plan || {}).steps) || [], pct = +m.contract > 0 ? Math.round(Math.min(1, (+m.paid || 0) / +m.contract) * 100) : 0;
+    var tag = { paid: 'Paid', due: 'Due now', upcoming: 'Later' };
+    return '<div class="pjc mny-c"><span class="pjc-b"><span class="pjc-h"><b>' + esc(j.title || 'Project') + '</b></span><span class="pjc-w">' + esc(b.name || 'Your contractor') + '</span>'
+      + '<span class="pjc-bar" role="img" aria-label="' + pct + ' percent paid"><i style="width:' + pct + '%"></i></span><span class="pjc-n">' + mnyFmt(m.paid) + ' paid of ' + mnyFmt(m.contract) + (+m.due > 0 ? ' \u00b7 ' + mnyFmt(m.due) + ' left' : ' \u00b7 paid in full') + '</span>'
+      + (steps.length ? '<ul class="mny-s">' + steps.map(function (q) { return '<li><span>' + esc(q.name) + '</span><b>' + mnyFmt(q.amount) + '</b><em class="' + (q.state === 'due' ? 'due' : q.state === 'paid' ? 'ok' : '') + '">' + (tag[q.state] || 'Later') + '</em></li>'; }).join('') + '</ul>' : '')
+      + (+m.changeOrders ? '<span class="pjc-n">Includes ' + mnyFmt(m.changeOrders) + ' in changes you approved.</span>' : '')
+      + '<a class="pjc-go" href="/app.html#home=' + encodeURIComponent(x.token) + '">Open project<span class="ms">arrow_forward</span></a></span></div>'; }).join('') + '</div>');
+  if (pays.length) h += sec('Payments you\'ve made', pjRows(pays.slice(0, 30).map(function (q) { return '<div class="pjr"><span class="ms">check_circle</span><span><b>' + mnyFmt(q.amt) + '</b><small>' + esc([q.who, q.what, pjDay(q.at)].filter(Boolean).join(' \u00b7 ')) + '</small></span><em>Paid</em></div>'; })));
+  var inv = (PJ.d.l || []).filter(function (x) { return x.kind === 'pay' && x.token; });
+  if (inv.length) h += sec('Invoices', pjRows(inv.slice(0, 12).map(function (x) { return '<a class="pjr" href="/app.html#pay=' + encodeURIComponent(x.token) + '"><span class="ms">receipt_long</span><span><b>' + esc(x.title || 'Invoice') + '</b><small>Invoice \u00b7 opened ' + pjDay(x.opened_at) + '</small></span><em>Open</em></a>'; })));
+  wrap(dueNow.length ? (dueNow.length === 1 ? 'One payment is due now.' : dueNow.length + ' payments are due now.') : 'Nothing is due right now.', h + how);
+}
+
 /* ---------- Account (2026-12-24): the homeowner's account lives in the search, not in the contractor app ---------- */
 BPM.account = function (e) { if (e && e.preventDefault) { if (e.metaKey || e.ctrlKey) return true; e.preventDefault(); } S.menu = false; closeDlg(true); go({ view: 'account' }); return false; };
 function drawAccount() {
@@ -6851,7 +6918,7 @@ function drawAccount() {
   var row = function (ic, t, sub, js, h) { var i = '<span class="ms">' + ic + '</span><span><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><span class="ms pjr-g">chevron_right</span>'; return h ? '<a class="pjr" href="' + h + '"' + (js ? ' onclick="return ' + js + '"' : '') + '>' + i + '</a>' : '<button type="button" class="pjr" onclick="' + js + '">' + i + '</button>'; };
   var sec = function (t, L) { return '<section class="pjs"><h2>' + t + '</h2>' + pjRows(L) + '</section>'; };
   wrap('<div class="sve acm"><span class="pji aci">' + esc(initials(m.full_name || em || '?')) + '</span><div><h2>' + esc(m.full_name || 'Your account') + '</h2><p>' + esc([em, m.phone].filter(Boolean).join(' · ')) + '</p></div></div>'
-    + sec('Your things', [row('home_work', 'My projects', 'Every job your contractors share with you.', 'BPM.projects(event)', '/?view=projects'), row('favorite', 'Saved pros', S.saved.length ? S.saved.length + ' saved' : 'Tap the heart on a pro to keep them.', 'BPM.saved()')].concat(homeowner() ? [] : [row('dashboard', 'Contractor app', 'You\'re logged in with a contractor account.', '', '/app.html')]))
+    + sec('Your things', [row('home_work', 'My projects', 'Every job your contractors share with you.', 'BPM.projects(event)', '/?view=projects'), row('payments', 'Money', 'What you\'ve agreed, paid and still owe on every project.', 'BPM.money(event)', '/?view=money'), row('favorite', 'Saved pros', S.saved.length ? S.saved.length + ' saved' : 'Tap the heart on a pro to keep them.', 'BPM.saved()')].concat(homeowner() ? [] : [row('dashboard', 'Contractor app', 'You\'re logged in with a contractor account.', '', '/app.html')]))
     + sec('Settings and help', [row('lock_reset', 'Change password', '<span id="acPw">We email you a link to set a new one.</span>', 'BPM.acPw()'), row('help', 'Help center', 'Answers to common questions.', '', '/help.html'), row('mail', 'Email us', 'support@builderpro-os.com', '', 'mailto:support@builderpro-os.com'), row('logout', 'Log out', '', 'BPM.signOut()')])
     + (homeowner() ? '<p class="muted pjo">Your details only go to the pros you ask for a quote. <button type="button" class="linkb" onclick="BPM.acDel()">Delete my account</button></p>' : ''));
 }
@@ -7167,6 +7234,7 @@ function route(fresh) {
   if (S.view === 'saved' && !S.id) drawSaved();
   else if (S.view === 'projects') drawProjects();
   else if (S.view === 'account') drawAccount();
+  else if (S.view === 'money') drawMoney();
   else if (S.view === 'check' && !S.id) drawCheck();
   else if (S.view === 'match') drawMatch();
   else if (S.view === 'compare') drawCompare();
