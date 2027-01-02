@@ -142,9 +142,9 @@ section{padding:0;}
 .pj-nophoto{width:100%;height:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg2,#EDF1F6);color:#8a93a3;font-size:12.5px;font-weight:600}.pj-nophoto .ms{font-size:28px}
 .pj-mark{font:600 11px/1 inherit;padding:5px 9px;border-radius:999px;border:1px solid var(--line,#D8DFE7);background:var(--card,#fff);color:#5f6470;cursor:pointer;flex:0 0 auto}.pj-mark.on{background:#202226;border-color:#202226;color:#fff}.pj-img .pj-mark{position:absolute;top:10px;left:10px;z-index:2}
 </style>
-<link rel="stylesheet" href="site/site.css?v=20270102-20270102e">
-<link rel="stylesheet" href="site/present.css?v=20270102-20270102e">
-<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20270102-20270102e"}}</script>
+<link rel="stylesheet" href="site/site.css?v=20270102-20270102f">
+<link rel="stylesheet" href="site/present.css?v=20270102-20270102f">
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js?v=20270102-20270102f"}}</script>
 
 
 <style id="bpi-icons">
@@ -3172,7 +3172,7 @@ function bpLogout(force){
   document.getElementById('bpxLogin').style.display='flex';if(window.bpLgStep)bpLgStep(1);
   document.getElementById('bpxPassword').value='';
 }
-var BPVIEWS={mylisting:{t:'My listing',s:''},mlreviews:{t:'Reviews',s:''},mlshare:{t:'Share',s:''},mlsettings:{t:'Settings',s:''},mldash:{t:'Dashboard',s:''},reviews:{t:'Reviews',s:'What your customers said about your work, and your replies.'},assets:{t:'Equipment',s:''},connections:{t:'Connections',s:''},aiteam:{t:'AI Team',s:''},crewdash:{t:'Home',s:''},crewclock:{t:'Time clock',s:''},crewhome:{t:'My crew',s:''},crewprojects:{t:'Jobs',s:''},crewid:{t:'My ID',s:''},crewmsgs:{t:'Messages',s:''},subjobs:{t:'Jobs',s:''},subinvoices:{t:'Invoices',s:''},subchanges:{t:'Change orders',s:''},subcomply:{t:'Compliance',s:''},subcompany:{t:'My company',s:''},subs:{t:'Subcontractors',s:''},routing:{t:'Driving routes',s:''},quote:{t:'Estimate',s:''},invoicebuilder:{t:'Invoice',s:''},teamchat:{t:'Team chat',s:''},dashboard:{t:'Dashboard',s:''},messaging:{t:'Texts',s:''},email:{t:'Email',s:''},contacts:{t:'Contacts',s:''},calendar:{t:'Calendar',s:''},closedeals:{t:'Close Deals',s:''},activejobs:{t:'Active jobs',s:''},installations:{t:'Installations',s:''},employees:{t:'Employees',s:''},finances:{t:'Finances',s:''},invoices:{t:'Invoices',s:''},estimates:{t:'Estimates',s:''},ledger:{t:'Income & expenses',s:''},finincome:{t:'Income',s:''},finexpenses:{t:'Expenses',s:''},finarchive:{t:'Tax years',s:''},payouts:{t:'Payouts',s:''},quickbooks:{t:'QuickBooks',s:''},checks:{t:'Lead stats',s:''},website:{t:'Website',s:''},automations:{t:'Automations',s:''},leadsources:{t:'Lead Sources',s:''},marketing:{t:'Ads & Listings',s:''},social:{t:'Social Media',s:''},competitors:{t:'Competitors',s:''},reputation:{t:'Reputation',s:''},supply:{t:'Order materials',s:''},supplyorders:{t:'Orders',s:''},matlists:{t:'Order lists',s:''},receipts:{t:'Receipts',s:''},prices:{t:'Prices',s:''},mattemplates:{t:'Templates',s:''},suppliers:{t:'Suppliers',s:''},calculator:{t:'Calculators',s:''},customize:{t:'Customize',s:''},ai:{t:''+BP_AI_NAME+' AI',s:''},settings:{t:'Settings',s:''}};
+var BPVIEWS={mylisting:{t:'My listing',s:''},mlreviews:{t:'Reviews',s:''},mlshare:{t:'Share',s:''},mlsettings:{t:'Settings',s:''},mldash:{t:'Dashboard',s:''},reviews:{t:'Reviews',s:'What your customers said about your work, and your replies.'},assets:{t:'Equipment',s:''},connections:{t:'Connections',s:''},aiteam:{t:'AI Team',s:''},crewdash:{t:'Home',s:''},crewclock:{t:'Time clock',s:''},crewhome:{t:'My crew',s:''},crewprojects:{t:'Jobs',s:''},crewid:{t:'My ID',s:''},crewmsgs:{t:'Messages',s:''},subjobs:{t:'Jobs',s:''},subinvoices:{t:'Invoices',s:''},subchanges:{t:'Change orders',s:''},subcomply:{t:'Compliance',s:''},subcompany:{t:'My company',s:''},subs:{t:'Subcontractors',s:''},routing:{t:'Driving routes',s:''},quote:{t:'Estimate',s:''},invoicebuilder:{t:'Invoice',s:''},teamchat:{t:'Team chat',s:''},dashboard:{t:'Dashboard',s:''},messaging:{t:'Texts',s:''},email:{t:'Email',s:''},contacts:{t:'Contacts',s:''},calendar:{t:'Calendar',s:''},closedeals:{t:'Close Deals',s:''},activejobs:{t:'Active jobs',s:''},installations:{t:'Installations',s:''},employees:{t:'Employees',s:''},finances:{t:'Finances',s:''},invoices:{t:'Invoices',s:''},estimates:{t:'Estimates',s:''},ledger:{t:'Income & expenses',s:''},finincome:{t:'Income',s:''},finexpenses:{t:'Expenses',s:''},finbills:{t:'Bills',s:''},finarchive:{t:'Tax years',s:''},payouts:{t:'Payouts',s:''},quickbooks:{t:'QuickBooks',s:''},checks:{t:'Lead stats',s:''},website:{t:'Website',s:''},automations:{t:'Automations',s:''},leadsources:{t:'Lead Sources',s:''},marketing:{t:'Ads & Listings',s:''},social:{t:'Social Media',s:''},competitors:{t:'Competitors',s:''},reputation:{t:'Reputation',s:''},supply:{t:'Order materials',s:''},supplyorders:{t:'Orders',s:''},matlists:{t:'Order lists',s:''},receipts:{t:'Receipts',s:''},prices:{t:'Prices',s:''},mattemplates:{t:'Templates',s:''},suppliers:{t:'Suppliers',s:''},calculator:{t:'Calculators',s:''},customize:{t:'Customize',s:''},ai:{t:''+BP_AI_NAME+' AI',s:''},settings:{t:'Settings',s:''}};
 /* ---- sidebar: five branches, each a page or a group of pages ---- */
 var BP_ICO={
   dashboard:'<rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>',
@@ -3193,7 +3193,7 @@ var BP_NAV=[
   {id:'leads',l:'Leads',ico:'leads',kids:[['contacts','Contacts'],['checks','Lead stats'],['reviews','Reviews']] /* 2026-11-25: Calculators and Automations live in Settings now */ /* 'leadsources' still opens if called, just out of the menu */},
   {id:'projects',l:'Jobs',ico:'projects',kids:[['activejobs','Active'],['assets','Equipment']]},
   {id:'people',l:'Employees',ico:'hardhat',kids:[['employees','Employees'],['subs','Subcontractors']]} /* its own branch since 2026-11-20 (was under Jobs) */,
-  {id:'finances',l:'Finances',ico:'finances',kids:[['finances','Overview'],['finincome','Income'],['finexpenses','Expenses'],['matlists','Order lists'],['invoices','Invoices'],['estimates','Estimates']]} /* Tax years, Card payments and QuickBooks live in Settings since 2026-12-09 */,
+  {id:'finances',l:'Finances',ico:'finances',kids:[['finances','Overview'],['finincome','Income'],['finexpenses','Expenses'],['finbills','Bills'],['matlists','Order lists'],['invoices','Invoices'],['estimates','Estimates']]} /* Tax years, Card payments and QuickBooks live in Settings since 2026-12-09 */,
   /* 2026-12-08: no Supply section. Order lists sit under Finances next to Expenses; receipts & bills are on the
      Expenses tab. 'prices', 'supply', 'supplyorders' and 'suppliers' still open if called (portal/supply.js). */
   {id:'aiteam',l:'AI Team',ico:'aiteam'},
@@ -3251,7 +3251,7 @@ function bpNav(v){
   else document.getElementById('bpxVtitle').textContent=BPVIEWS[v].t;
   if(!again){ bpSpin(true); area.classList.remove('bpx-in');void area.offsetWidth; }
   if(bpLocked(v)){ area.innerHTML=bpUpgradeCard(v); bpSpin(false); area.classList.add('bpx-in'); if(!again)bpScrollTop(); return; }
-  ({assets:function(){window.bpAssetsPage?bpAssetsPage():bpSpin(false);},crewdash:function(){window.bpCrewDash?bpCrewDash():bpSpin(false);},crewclock:window.bpCrewClock,crewhome:window.bpCrewHome,crewprojects:window.bpCrewProjects,crewid:window.bpCrewId,crewmsgs:function(){window.bpCrewMsgs?bpCrewMsgs():bpSpin(false);},subjobs:function(){window.bpSubJobs?bpSubJobs():bpSpin(false);},subinvoices:function(){window.bpSubInvoices?bpSubInvoices():bpSpin(false);},subchanges:function(){window.bpSubChanges?bpSubChanges():bpSpin(false);},subcomply:function(){window.bpSubComply?bpSubComply():bpSpin(false);},subcompany:function(){window.bpSubCompany?bpSubCompany():bpSpin(false);},subs:function(){window.bpSubsPage?bpSubsPage():bpSpin(false);},quote:function(){window.bpQuotePage?bpQuotePage():bpSpin(false);},invoicebuilder:function(){window.bpInvoicePage?bpInvoicePage():bpSpin(false);},routing:function(){/* 2026-12-07: Driving routes is a pop-up on Active jobs now */setTimeout(function(){bpNav('activejobs');setTimeout(function(){if(window.bpRoutesOpen)bpRoutesOpen();},400);},0);},teamchat:function(){window.bpTeamChat?bpTeamChat():bpSpin(false);},dashboard:bpDashboard,messaging:bpMessaging,email:bpEmailPage,contacts:bpContacts,calendar:bpCalendar,closedeals:bpCloseDeals,activejobs:bpActiveJobs,employees:bpEmployees,installations:function(){window.bpInstalls?bpInstalls():bpSpin(false);},finances:bpFinOverview,invoices:bpFinInvoices,estimates:bpFinEstimates,ledger:bpFinLedger,finincome:bpFinIncome,finexpenses:bpFinExpenses,finarchive:function(){window.bpFinArchive?bpFinArchive():bpSpin(false);},payouts:bpPayouts,quickbooks:function(){window.bpQuickBooks?bpQuickBooks():bpSpin(false);},checks:function(){window.bpChecks?bpChecks():bpSpin(false);},reviews:function(){window.bpReviewsPage?bpReviewsPage():bpSpin(false);},website:function(){window.bpWebsite?bpWebsite():bpSpin(false);},connections:function(){window.bpWebConnections?bpWebConnections():bpSpin(false);},leadsources:bpLeadSources,automations:function(){window.bpAutomations?bpAutomations():bpSpin(false);},marketing:bpMarketing,social:bpSocial,competitors:bpCompetitors,supply:bpSupply,mylisting:function(){bpMyListing.draw();},mlreviews:function(){bpMyListing.draw();},mldash:function(){bpMyListing.draw();},mlshare:function(){bpMyListing.draw();},mlsettings:function(){bpMyListing.draw();},supplyorders:bpSupplyOrders,suppliers:bpSuppliers,matlists:function(){window.bpMatLists?bpMatLists():bpSpin(false);},receipts:function(){/* 2026-12-08: receipts & bills are part of Finances → Expenses */setTimeout(function(){bpNav('finexpenses');setTimeout(function(){var h=document.getElementById('finRcpHost');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});},500);},0);},prices:function(){window.bpPrices?bpPrices():bpSpin(false);},mattemplates:function(){window.bpMatTemplates?bpMatTemplates():bpSpin(false);},reputation:bpReputation,calculator:bpCalculator,customize:bpCustomizeView,ai:bpAiView,settings:bpSettings,aiteam:function(){window.bpAiTeam?bpAiTeam():bpSpin(false);}}[v])();
+  ({assets:function(){window.bpAssetsPage?bpAssetsPage():bpSpin(false);},crewdash:function(){window.bpCrewDash?bpCrewDash():bpSpin(false);},crewclock:window.bpCrewClock,crewhome:window.bpCrewHome,crewprojects:window.bpCrewProjects,crewid:window.bpCrewId,crewmsgs:function(){window.bpCrewMsgs?bpCrewMsgs():bpSpin(false);},subjobs:function(){window.bpSubJobs?bpSubJobs():bpSpin(false);},subinvoices:function(){window.bpSubInvoices?bpSubInvoices():bpSpin(false);},subchanges:function(){window.bpSubChanges?bpSubChanges():bpSpin(false);},subcomply:function(){window.bpSubComply?bpSubComply():bpSpin(false);},subcompany:function(){window.bpSubCompany?bpSubCompany():bpSpin(false);},subs:function(){window.bpSubsPage?bpSubsPage():bpSpin(false);},quote:function(){window.bpQuotePage?bpQuotePage():bpSpin(false);},invoicebuilder:function(){window.bpInvoicePage?bpInvoicePage():bpSpin(false);},routing:function(){/* 2026-12-07: Driving routes is a pop-up on Active jobs now */setTimeout(function(){bpNav('activejobs');setTimeout(function(){if(window.bpRoutesOpen)bpRoutesOpen();},400);},0);},teamchat:function(){window.bpTeamChat?bpTeamChat():bpSpin(false);},dashboard:bpDashboard,messaging:bpMessaging,email:bpEmailPage,contacts:bpContacts,calendar:bpCalendar,closedeals:bpCloseDeals,activejobs:bpActiveJobs,employees:bpEmployees,installations:function(){window.bpInstalls?bpInstalls():bpSpin(false);},finances:bpFinOverview,invoices:bpFinInvoices,estimates:bpFinEstimates,ledger:bpFinLedger,finincome:bpFinIncome,finexpenses:bpFinExpenses,finbills:function(){window.bpBills?bpBills():bpSpin(false);},finarchive:function(){window.bpFinArchive?bpFinArchive():bpSpin(false);},payouts:bpPayouts,quickbooks:function(){window.bpQuickBooks?bpQuickBooks():bpSpin(false);},checks:function(){window.bpChecks?bpChecks():bpSpin(false);},reviews:function(){window.bpReviewsPage?bpReviewsPage():bpSpin(false);},website:function(){window.bpWebsite?bpWebsite():bpSpin(false);},connections:function(){window.bpWebConnections?bpWebConnections():bpSpin(false);},leadsources:bpLeadSources,automations:function(){window.bpAutomations?bpAutomations():bpSpin(false);},marketing:bpMarketing,social:bpSocial,competitors:bpCompetitors,supply:bpSupply,mylisting:function(){bpMyListing.draw();},mlreviews:function(){bpMyListing.draw();},mldash:function(){bpMyListing.draw();},mlshare:function(){bpMyListing.draw();},mlsettings:function(){bpMyListing.draw();},supplyorders:bpSupplyOrders,suppliers:bpSuppliers,matlists:function(){window.bpMatLists?bpMatLists():bpSpin(false);},receipts:function(){/* 2026-12-08: receipts & bills are part of Finances → Expenses */setTimeout(function(){bpNav('finexpenses');setTimeout(function(){var h=document.getElementById('finRcpHost');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});},500);},0);},prices:function(){window.bpPrices?bpPrices():bpSpin(false);},mattemplates:function(){window.bpMatTemplates?bpMatTemplates():bpSpin(false);},reputation:bpReputation,calculator:bpCalculator,customize:bpCustomizeView,ai:bpAiView,settings:bpSettings,aiteam:function(){window.bpAiTeam?bpAiTeam():bpSpin(false);}}[v])();
   area.classList.add('bpx-in');
   if(!again)bpScrollTop();
 }
@@ -7190,7 +7190,8 @@ function bpMoneyFmt(n){var r=Math.round((+n||0)*100)/100,c=Math.round(r*100)%100
 function bpParseMoney(s){return +String(s==null?'':s).replace(/[^0-9.]/g,'')||0;}
 function bpJobExp(j){return (j.expenses||[]).reduce(function(s,e){return s+(+e.amt||0);},0);}
 function bpAgo(ts){if(!ts)return '—';var d=Math.floor((Date.now()-ts)/86400000);return d<=0?'today':(d===1?'yesterday':d+'d ago');}
-function bpCatList(){return ['Materials','Labor / crew','Subcontractor','Ads','Fuel','Tools','Permits','Overhead','Other'];}
+/* 2027-01-02: the everyday overhead kinds get their own names, so a tax-time report can say where each one goes */
+function bpCatList(){return ['Materials','Labor / crew','Subcontractor','Ads','Fuel','Vehicle','Tools','Equipment rental','Permits','Insurance','Rent','Utilities','Office & software','Professional fees','Meals & travel','Taxes & licenses','Loan interest','Overhead','Other'];}
 function bpCatOpts(sel){return bpCatList().map(function(c){return '<option'+(c===sel?' selected':'')+'>'+c+'</option>';}).join('');}
 function bpJobCell(j){
   var av=(j.photos&&j.photos[0])
@@ -8875,7 +8876,7 @@ function bpFinances(){
     +'</div>'
     +'<div class="bpx-chead" style="margin-bottom:16px"><div></div>'
       +'<div class="bpx-finrow-btns"><button class="bpx-btn ghost fin-new-inv" onclick="bpTakePay()">Take payment</button><button class="bpx-addbtn fin-new-inv" onclick="bpInvOpen()">+ New invoice</button><button class="bpx-btn ghost fin-new-est" style="padding:9px 15px" onclick="bpEstOpen()">+ New estimate</button><button class="bpx-addbtn fin-new-incm" onclick="bpFinAddOpen(\'income\')">+ Add income</button><button class="bpx-addbtn fin-new-exp" onclick="bpFinAddOpen(\'expense\')">+ Add expense</button></div></div>'
-    +vp('overview',
+    +vp('overview',(window.bpBillsStrip?bpBillsStrip():'')+
       '<div class="bpx-panel" style="margin-bottom:16px">'+bpFinChart(d)+'</div>'
       +'<div class="bpx-row"><div class="bpx-panel">'+bpFinCatChart(d)+'</div>'
       +'<div class="bpx-panel fin-quick"><div class="bpx-ptitle">Quick add</div><div class="bpx-mut" style="font-size:13px;margin-bottom:12px">Log money that didn\'t come through a job — ad spend, fuel, a side payment. Set it to repeat and it books itself every week, month or year.</div>'
@@ -15894,7 +15895,8 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/quote.js?v=20261230d"></script>
 <script src="portal/prices.js?v=20261224k"></script>
 <script src="portal/dash.js?v=20261229g"></script>
-<script src="portal/archive.js?v=20261001b"></script>
+<script src="portal/archive.js?v=20270102f"></script>
+<script src="portal/taxtime.js?v=20270102f"></script>
 <script src="portal/pfiles.js?v=20261116a"></script>
 <script src="portal/permits.js?v=20261225c"></script>
 <script src="portal/permit-kit.js?v=20261208c1"></script>
@@ -15943,22 +15945,23 @@ window.bpTypeSet=function(k,v,btn){var d=document.documentElement;if(k!=='corner
 <script src="portal/checks.js?v=20261225j"></script>
 <script src="portal/website.js?v=20261225e"></script>
 <!--/app-only-->
-<script src="site/vendor/gsap.min.js?v=20270102-20270102e"></script>
-<script src="site/vendor/ScrollTrigger.min.js?v=20270102-20270102e"></script>
-<script src="site/vendor/SplitText.min.js?v=20270102-20270102e"></script>
-<script src="site/site.js?v=20270102-20270102e"></script>
-<script src="site/present.js?v=20270102-20270102e"></script>
+<script src="site/vendor/gsap.min.js?v=20270102-20270102f"></script>
+<script src="site/vendor/ScrollTrigger.min.js?v=20270102-20270102f"></script>
+<script src="site/vendor/SplitText.min.js?v=20270102-20270102f"></script>
+<script src="site/site.js?v=20270102-20270102f"></script>
+<script src="site/present.js?v=20270102-20270102f"></script>
 <!--app-only-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="portal/ui-kit.js?v=20261224k"></script>
 <script src="portal/slidetabs.js?v=20261209a2"></script>
 <script src="portal/unify.js?v=20261227b"></script>
 <script src="portal/payouts.js?v=20261226b"></script>
+<script src="portal/bills.js?v=20270102f"></script>
 <script src="portal/cards.js?v=20270102e"></script>
 <script src="portal/portfolio.js?v=20261229g"></script>
 <script src="portal/prolist.js?v=20261229g"></script>
 <script src="portal/motion.js?v=20261224k"></script>
-<script src="portal/shell.js?v=20261231b"></script>
+<script src="portal/shell.js?v=20270102f"></script>
 <script src="portal/mobile.js?v=20261231b"></script>
 <script src="portal/stpage.js?v=20261231b"></script>
 <script src="portal/onestep.js?v=20261225e"></script>
